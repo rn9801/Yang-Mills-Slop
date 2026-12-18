@@ -21,9 +21,9 @@ constituents of mass zero and arbitrary contact prescriptions
 are allowed.
 \end{theorem}
 
-We vary the three side lengths of a triangle independently.
+We vary the three squared side lengths of a triangle independently.
 After averaging over orientations, each Wick contraction missing
-an edge is polynomial in that missing length, with a degree
+an edge is polynomial in that missing squared length, with a degree
 bound supplied by the ultraviolet distribution order. Finite
 differences remove all these contractions at once. A remaining
 Wick contraction must use a nonlinear part of the observation
@@ -229,22 +229,27 @@ of integral one. For a large number \(D_0\) use the joint
 test
 \begin{equation}\label{sunwick:probe}
  \Psi_{D_0}(y_1,y_2,y_3)=
- \frac{\gamma(y_1)}{8\pi^2 d_1d_2d_3}
-                         \prod_{i=1}^3 \eta(d_i-D_0).
+ \frac{\gamma(y_1)}{\pi^2}
+                         \prod_{i=1}^3 \eta(d_i^2-D_0^2).
 \end{equation}
 It is extended by zero at coincidences. We require
 \(D_0>C_1+2p+4\), so the support is compact, away from
 every coincidence and entirely within the strict triangle
 region. Integrating any translation-invariant kernel there
 against this test takes its average over orientations
-at each fixed set of lengths, then integrates over the three
-lengths with product weight \(\prod_i\eta(d_i-D_0)\).
+at each fixed set of lengths, then integrates in the three
+variables \(s_i=d_i^2-D_0^2\) with product weight
+\(\prod_i\eta(s_i)\).
 In fact in polar coordinates for the two vectors from
 \(y_1\) the angular measure gives \(4\pi\cdot2\pi\) times
 the differential of their angle cosine. Its absolute
 derivative in \(d_1\) is \(d_1/(d_2 d_3)\). Together with
-the two radial Jacobians this gives the denominator in
-\eqref{sunwick:probe}. The orientation average is Haar
+the two radial Jacobians this gives
+\[
+  8\pi^2 d_1d_2d_3\,\dd d_1\,\dd d_2\,\dd d_3
+                     =\pi^2\,\dd s_1\,\dd s_2\,\dd s_3 .
+\]
+The orientation average is Haar
 probability over proper rotations of the triangle. This
 description also applies when the kernel itself lacks
 rotation symmetry.
@@ -276,10 +281,10 @@ the first plus the sine times a uniform unit vector in
 the perpendicular plane. Odd powers of the perpendicular
 vector average to zero, and even powers of the sine are
 polynomial in the cosine. This proves the bound. The
-degree in the missing length \(d_1\) is less than \(p\).
-The interval of integration in this length contains the
-entire support of \(\eta(d_1-D_0)\) for each of the other
-two lengths in their supports. Its integral is zero.
+degree in \(s_1\) is less than \(p\).
+The interval of integration in this variable contains the
+entire support of \(\eta(s_1)\) for each of \(s_2,s_3\)
+in their supports. Its integral is zero.
 The same reasoning applies to either other missing edge,
 using the corresponding common vertex as reference for
 the uniform orientation average. By \eqref{sunwick:complete}
@@ -338,66 +343,43 @@ The three two-edge terms of \eqref{sunwick:leading} vanish
 on \(\Psi_{D_0}\). We next prove
 \[
                 \int \Psi_{D_0} I_\alpha\,\dd^9 y>0
-                  \qquad\text{for all sufficiently large }D_0 .
+                  \qquad (D_0>C_1+2p+4).
 \]
-The parameter \(D_0\) will be fixed before taking \(g\)
-small. Let \(R=D_0/\sqrt3\) and \(d_i=D_0+s_i\), with
-\(0\le s_i\le p+1\). Uniformly in these shifts,
-\begin{equation}\label{sunwick:asympt}
- I_\alpha =
-  (C_\alpha+o(1)) R^{-3/2} e^{-3\alpha R}
-                         e^{-(\alpha/\sqrt3)\sum_i s_i}
-                       \qquad (R\to\infty),
-\end{equation}
-with \(C_\alpha>0\). To verify this let \(n_i\) be the
-three equilateral unit vectors of Section~\ref{tri:section}.
-By a common translation and rotation write
-\(y_i=R n_i+\zeta_i\), with the \(\zeta_i\) uniformly
-bounded. One can fix the first vertex and the first edge
-direction and use the cosine rule at this nondegenerate
-triangle. The three edge expansions give
+Use the heat kernel representation
 \[
- \sum_i s_i
-  =\frac1{\sqrt3}\sum_{i<j}(n_i-n_j)\cdot(\zeta_i-\zeta_j)
-             +O(R^{-1})
-  =\sqrt3\sum_i n_i\cdot\zeta_i+O(R^{-1}).
+ G_\alpha(x)=\int_0^\infty (4\pi t)^{-3/2}
+              \exp\big(-\alpha^2 t-|x|^2/(4t)\big)\,\dd t ,
 \]
-At \(z=\sqrt R\,v\) with bounded \(v\), the sum of distances
-from \(z\) to the vertices is therefore
+which follows by integrating the heat semigroup or directly
+by Fourier transformation. After integrating the common
+vertex \(z\) by completion of squares, put
 \[
- 3R+\frac1{\sqrt3}\sum_i s_i+
-              \tfrac12 v^t\Big(3I-\sum_i n_i n_i^t\Big)v+o(1).
+   b(t)=\sum_{i=1}^3 t_i^{-1},\qquad
+   c_i(t)=\frac{1}{4t_jt_k b(t)}
+                 \quad (\{i,j,k\}=\{1,2,3\}).
 \]
-The three denominators in \(I_\alpha\) give
-\((4\pi R)^3(1+o(1))\). To justify the integration, for
-some \(c>0\) one has
+We obtain
 \[
-  \sum_i|z-Rn_i|\ge 3R+c\min(|z|^2/R,|z|).
+ I_\alpha=(4\pi)^{-3}
+   \int_{(0,\infty)^3}
+     \frac{\exp\left(-\alpha^2\sum_i t_i
+                                -\sum_i c_i(t)d_i^2\right)}
+                {(t_1t_2t_3 b(t))^{3/2}}\,\dd^3 t .
 \]
-At \(R=1\) the sum is strictly convex by noncollinearity,
-its gradient at zero vanishes and its Hessian there is
-positive definite. Linear growth at infinity and compactness
-on the intermediate annulus give the inequality, which
-then scales. The bounded vertex shifts cost only a constant.
-On \(|z|\le R/2\) the scaled integrand is dominated by a
-Gaussian in \(v\). Outside this region the additional
-exponential \(e^{-c' |z|}\) makes the relative contribution
-negligible. For the singular denominators there use the
-local integrability of a single inverse distance on each
-of the three disjoint unit balls, and the bound by one on
-their complement. This proves \eqref{sunwick:asympt} with
-\(C_\alpha\) given by the positive Gaussian integral times
-\((4\pi)^{-3}\).
-
-Now
+Every \(c_i(t)\) is strictly positive. For \(c>0\) we have
 \[
-  \int\eta(s)e^{-\alpha s/\sqrt3}\,\dd s
-    =(1-e^{-\alpha/\sqrt3})^p
-                        \int\psi(s)e^{-\alpha s/\sqrt3}\,\dd s>0 .
+      \int\eta(s)e^{-cs}\,\dd s
+            =(1-e^{-c})^p\int\psi(s)e^{-cs}\,\dd s>0 .
 \]
-The product of three such factors in
-\eqref{sunwick:asympt} proves the strict positivity for
-large \(D_0\).
+Integration in \(s_1,s_2,s_3\) therefore contributes three
+strictly positive factors at every \(t\), in addition
+to \(\exp(-D_0^2\sum_i c_i(t))\). The exchanges of integration
+hold by Tonelli applied to the finitely many nonnegative terms
+of the difference formula before combining them. Each integral
+is finite since the three vertices stay uniformly separated,
+the single inverse-distance singularities are locally
+integrable, and the product has exponential decay at infinity.
+This proves the strict sign.
 
 \begin{proof}[Conclusion of the proof of Theorem~\ref{sunwick:theorem}]
 Fix \(D_0\) giving this strict sign and satisfying the

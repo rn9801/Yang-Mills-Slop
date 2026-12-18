@@ -1,0 +1,532 @@
+\section{Integration of the massive variables on the comparison tori}
+\label{sunheavy:section}
+
+We now verify the entrance comparison of
+Definition~\ref{sunbridge:entry}. We use the terminal law obtained
+from the Wilson--Higgs density at zero source. On the tori
+needed in that definition the number of sites at mesh one grows
+only polynomially as $g=g_*\downarrow0$. A rarity estimate from
+the microscopic reflection inequalities then suffices to restrict
+the integral to regular fields. All the estimates in this section
+concern \emph{partition functions} at zero test. In particular we
+will not use this restriction at fixed $g$ and unbounded volume.
+
+\begin{theorem}\label{sunheavy:entry}
+Fix $q>2$, $\lambda>0$ and the filters as above and take
+$0<\alpha<1/10$ sufficiently small as in
+Section~\ref{sunbridge:section}. It suffices here to take
+$0<\nu\le 10^{-12}\alpha$ and $0<\eps_0\le\eps<\nu/100$.
+For a sufficiently small fixed $\theta>0$,
+\eqref{sunbridge:entrance} holds with error
+$O(g^{30}|\Lambda|)$ in the logarithm. This conclusion holds
+on rectangular tori of sides between $c_1g^{-2}$ and
+$c_2 g^{-2}$ that are multiples of one sufficiently large
+fixed even integer, for arbitrary fixed $0<c_1<c_2$.
+Use the choice of representatives of Lemma~\ref{sunbridge:shell}.
+The same $a(g)$ and local formulas work on all these boxes.
+\end{theorem}
+
+We give the proof in steps. Use $\mathcal P$ for a fixed
+polynomial in $1+\log(1/g)$ which can change from line to
+line. We keep track of the powers of $r=g^\nu$ separately.
+Constants and degrees of $\mathcal P$ may depend on all the
+fixed choices in the ultraviolet argument.
+
+\subsection{A restriction with small relative error}
+
+At the terminal level write $s_i$ for the three types of
+length of Section~\ref{sungas:section}, $t=g^{1-\eps}$.
+Put $t_0'=g^{1-\eps_0}\le t$, so $t_g=\theta t_0'$.
+For any fixed $0<\eta<1$, under the actual normalized
+zero-source law,
+\begin{equation}\label{sunheavy:rare}
+          \Prb\{\max_i s_i>\eta t_0'\}
+            \le C|\Lambda| e^{-c_\eta g^{-2\eps_0}} .
+\end{equation}
+The estimate holds before taking the cutoff limit, uniformly in
+$n$. Here is the application of Section~\ref{sunscale:local}
+at mesh one. Choose a fixed integer $h$ large enough that
+one length with all its auxiliary reads lies in the interior
+of a translated cube of side $h$. The required margin is
+bounded independently of $n$ by geometric summation over the
+Markov steps. Require every period to be divisible by $2h$.
+The reflection proof of \eqref{sunscale:reflect} uses each axis
+separately and therefore holds with these rectangular periods.
+On the event that all $|\Lambda|/h^3$ reflected copies exceed
+the threshold, distinct direct costs give a penalty of at least
+$c_\eta g^{-2\eps_0}|\Lambda|/h^3$ in the exponent. The upper
+bound on the remaining integral and the lower bound on its
+normalization cost $C|\Lambda|(1+|\log g|)$ as in
+\eqref{sunscale:many}. The lower bound uses balls of radius
+$c g$ about the vacuum and positivity of the \emph{full}
+terminal density. The direct site tails and the absolute label
+sums give the upper bound. Taking the root, then summing over
+lengths, gives \eqref{sunheavy:rare}. In particular no
+reflection inequality for the individual signed terms of the
+terminal density is postulated.
+
+Choose $e$ and the subspaces $\mathfrak h,\mathfrak m$ as in
+Lemma~\ref{sunbridge:shell}. Rotate each nonzero scalar into
+the direction $e$. This uses a measurable section of
+$SU(q)\to S^{2q-1}$, obtained from local sections on a finite
+cover. Conditional on the directions the link measure is
+unchanged. A different such choice changes the resulting links
+by a local $H$ gauge. On the event of no flags, use coordinates
+\begin{equation}\label{sunheavy:chart}
+ h_x=(r+u_x)e,\qquad U_{xy}=\exp(B_{xy})\diag(1,V_{xy}),
+ \qquad B_{xy}\in\mathfrak m,\quad V_{xy}\in H .
+\end{equation}
+The symbol $V$ will also denote the embedded matrix.
+The coordinates $X$ to be integrated at fixed $V$ are the
+$u_x$ and the $B_{xy}$ on the positive bonds. The map
+$B\mapsto\exp(B)e$ is a local diffeomorphism at zero, since
+$B\mapsto Be$ is injective on $\mathfrak m$ and the dimensions
+agree. The site and bond inequalities give
+\[
+ |u_x|\le C t/r,\qquad
+ |(U_{xy}-I)e|\le C t/r,\qquad |B_{xy}|\le C t/r .
+\]
+Indeed $|W_x|\le t$ implies $r+u_x\ge r/2$ for small $g$,
+and the squared bond length is
+$(u_x-u_y)^2+(r+u_x)(r+u_y)|(U_{xy}-I)e|^2$.
+These estimates ensure uniqueness inside the fixed local
+chart, with no restriction on the $H$ factor. The reference
+measure becomes
+\begin{equation}\label{sunheavy:jac}
+       j_0(r)^{|\Lambda|}\exp\bigg(\sum_i j_i(X)\bigg)
+                            \dd X\prod_{e'}\dd V_{e'} .
+\end{equation}
+Here $\dd V_{e'}$ is probability Haar, $\dd X$ is Lebesgue
+in real orthonormal coordinates, $j_0(r)>0$ includes the
+density at zero, and each $j_i(0)=0$. Indeed the sphere
+pushforward of Haar has smooth positive analytic local density
+in $B$, with residual conditional Haar by right invariance.
+The site logarithm is $(2q-1)\log(1+u/r)$. The link density
+in $B$ is invariant under $\Ad_H$ and under $B\mapsto-B$,
+the latter by inversion of the full link followed by invariance
+under $\Ad_H$. More explicitly, inversion acts on the
+coordinates as $(B,V)\mapsto(-\Ad_{V^{-1}}B,V^{-1})$,
+an orthogonal change in $B$ for each $V$.
+
+If in fact $s_i\le\eta t_0'$ everywhere, then
+\begin{equation}\label{sunheavy:project}
+           c_H(V_p)\le C\eta t_0'+C\eta^2(t_0')^2/r^2 .
+\end{equation}
+To see this move all the $V$'s of a plaquette to the right.
+The product on the left of $V_p$ is $I+Z+O(\eta^2(t_0')^2/r^2)$
+with $Z\in\mathfrak m$, by $\Ad_H$ invariance.
+First $c(V_p)\le C\eta t_0'/r$ by the triangle inequality.
+Projecting $U_p-I$ on $\mathfrak h$ now gives
+$k_H(V_p)+O(\eta^2(t_0')^2/r^2)$, which proves
+\eqref{sunheavy:project} by \eqref{sunenergy:chord} for $H$.
+Thus, choosing $\eta>0$ small after $\theta$, this event
+implies both the full regular condition and $\mathcal G_g$,
+since $t_0'/r^2\to0$.
+
+We may therefore restrict to $\mathcal G_g$ and to absence of
+all original flags, with relative error smaller than any power
+of $g$. This follows from \eqref{sunheavy:rare} and
+$|\Lambda|\le c_2^3g^{-6}$. The same statement holds for the
+limiting terminal integral. At fixed $g,\Lambda$, convergence
+of the terminal coefficients and the integrable direct tails
+permit integration against a fixed measurable indicator, by
+Theorem~\ref{sungas:theorem}. All sectors of the regular
+branch are now selected. The forced sum in
+\eqref{sungas:density} equals one. Removing the $E$'s costs
+at most $g^P|\Lambda|$ in the logarithm, by the uniform bound
+on their sum. This last replacement uses positivity on the
+regular branch and requires no comparison with a signed
+integral over arbitrary flags.
+
+\subsection{Uniform coercivity at fixed residual field}
+
+Write the exponent of the remaining base and short terms in
+the coordinates \eqref{sunheavy:chart} as
+\[
+              -g^{-2}\mathcal S(V,X)+\mathcal L(V,X)
+\]
+with the sign convention of Section~\ref{sunng:absolute}.
+We continue these formulas by their regular expressions with
+no predicates. Group the local summands $\mathcal S_i,\mathcal
+L_i$ by anchor and type. We use a range $B_0=\mathcal P$,
+rounded up, for their boxes including their paths. All fixed
+orders of derivatives needed below have absolute sums bounded
+by $\mathcal P$ through a site for $\|X\|_\infty\le r^2$,
+$V\in\mathcal G_g$. Indeed on any box of diameter $C B_0$,
+take an axial tree gauge in $H$. Plaquette slides bound all
+the residual link logarithms by $\mathcal P t_g$. Gauge
+changes are orthogonal on the $B$ coordinates and fix $u$.
+The bounds of Section~\ref{sunng:absolute} apply, also in
+complex neighborhoods of zero of inverse polynomial radius
+in $1+\log(1/g)$ in both link and field coordinates. In
+particular they hold when the residual link logarithms all
+have norm at most $C g^\alpha$, with no complex gauge
+change. Constants from counting arguments on the box are
+included in $\mathcal P$.
+
+Let
+\[
+ A=A(V)=\partial_X^2\mathcal S(V,0),\qquad
+                \lambda_i(V)=\partial_X\mathcal S_i(V,0).
+\]
+At $V=1$ each $\lambda_i$ vanishes, by the first variation
+on the shell. Its first derivatives in the $\mathfrak h$
+link coordinates vanish as well, by the mixed representation
+argument of Lemma~\ref{sunbridge:shell} for each summand.
+The same tree gauges thus give
+\begin{equation}\label{sunheavy:linear}
+              \sum_{i\ {\rm at}\ x}|\lambda_i(V)|_1
+                        \le\mathcal P t_g^2 .
+\end{equation}
+Use $Y_d(V)X$ for the variations of the defects
+$U_p-I,D_{xy}h,W_x$ at $X=0$, in the original normed
+spaces. For the first, after right multiplication by
+$V_p^{-1}$ this is the sum of the oriented $B$'s transported
+to the initial vertex by the residual partial paths. On a
+reversed bond the variable is $-\Ad_{V_{xy}^{-1}}B_{xy}$.
+The other two variations are
+\[
+      (u_y-u_x)e+rB_{xy}e,\qquad
+                     2\sqrt{2\lambda}\,r u_x .
+\]
+The two bond terms are real orthogonal, and $|Be|\ge c|B|$
+on $\mathfrak m$. Uniformly for $V\in\mathcal G_g$ we have
+\begin{equation}\label{sunheavy:coerc}
+   c r^2\|X\|_2^2
+    \le c'\sum_d|Y_d(V)X|^2
+    \le (X,A X)\le C\|X\|_2^2 .
+\end{equation}
+To check the second inequality, the direct squares bound
+the displayed variation squares with a fixed coefficient,
+up to $C t_g\|X\|_2^2$ from the second derivatives paired
+with plaquette defects. For the additional base squares
+keep the nonnegative Hessian terms with two first derivatives.
+The undifferentiated row is bounded by $C t_g$ and pairing
+it with a second derivative costs at most
+$\mathcal P t_g\|X\|_2^2$ in sum. For each classical correction
+apply \eqref{sunjet:localH} in its tree gauge at $V=1$, then
+change the links in the Hessian and on the right of that
+estimate to their actual values. The change costs
+$\mathcal P t_g\|X\|_2^2$ after summing, since the local
+second derivatives and linearized defects have the stated
+derivative bounds and each coordinate changes by an orthogonal
+map in the tree gauge. The unperturbed relative factor is at
+most $\mathcal P r$. Now $\mathcal P r=o(1)$ and
+$\mathcal P t_g=o(r^2)$. The upper estimate uses the
+absolute row and column bounds on the base with orthogonal
+transports, and the same error estimates. This proves
+\eqref{sunheavy:coerc} without making a global choice of
+small residual logarithms.
+
+
+\subsection{Removing the original flags at fixed residual field}
+
+Choose $C_0$ above the upper bound in \eqref{sunheavy:coerc}
+and put
+\[
+ b=\lceil\log^2(1/g)\rceil,\quad n_0=\lceil r^{-2} b\rceil,
+ \quad T=1-A/C_0,\quad
+ M=C_0^{-1/2}\sum_{j=0}^{n_0}4^{-j}\binom{2j}{j}T^j .
+\]
+Use this polynomial for the actual $A(V)$. Take
+$D\le r^{-3}$ large enough to contain, with a fixed margin,
+the paths and reads of these matrix entries and of $M A M$.
+This is possible since $n_0 B_0=o(r^{-3})$. Equations
+\eqref{ir:poly}--\eqref{ir:rows} give
+\begin{align}
+ 0<M,\quad \|M-A^{-1/2}\|+\|\Delta\|&\le C e^{-c b},
+           &\Delta&=M A M-I,\label{sunheavy:M}\\
+ \|M\|_\infty&\le r^{-6},
+           &\|M^{-1}\|_\infty&\le r^{-8}.\notag
+\end{align}
+Use the supremum of the Euclidean norms of individual
+blocks $u_x$ and $B_{xy}$ for the last estimates. The fixed
+dimension factors are absorbed by the same powers as in
+\eqref{ir:rows}, since $D r^3$ may tend to zero by a
+positive power of $r$.
+
+Make the exact substitution $X=g M Z$. By the original regular
+conditions $\|X\|_\infty\le C t/r$, hence $\|Z\|_\infty\le
+r^{-20}$. Insert this last product of balls. On the balls,
+\begin{equation}\label{sunheavy:broad}
+                  \|X\|_\infty\le g r^{-27}\ll r^2 .
+\end{equation}
+There are no chart boundaries in this range. The term
+$-\tfrac12(Z,\Delta Z)$ costs at most $C e^{-c b}|\Lambda|$
+in the logarithm by \eqref{sunheavy:M}, reducing $c$.
+Write $\pi$ for the law of independent standard real Gaussian
+blocks restricted and renormalized on the balls. Apart from
+the Jacobian constant in \eqref{sunheavy:jac}, the Gaussian
+normalizations, powers of $g$, $\det M$ and the exponent at
+$X=0$, the integral is now an expectation over $\pi$ of the
+original no-flag indicator times $\exp(\sum_i R_i)$, with
+\begin{equation}\label{sunheavy:tilt}
+ R_i=-g^{-2}\big(\lambda_i X+
+        \mathcal S_{i,\ge3}(V,X)\big)
+       +\mathcal L_i(V,X)-\mathcal L_i(V,0)+j_i(X).
+\end{equation}
+Here the subscript $\ge3$ denotes the remainder after
+second order in $X$ at fixed $V$. Missing terms are zero.
+After grouping at a common anchor the total bound per
+anchor on \eqref{sunheavy:broad} is
+\[
+  \mathcal P\left(g^{-1}t_g^2 r^{-27}
+                   +g r^{-81}+g r^{-28}\right)\le g^{9/10}.
+\]
+We used \eqref{sunheavy:linear} and the radius $c r$ for
+the site logarithm. This estimate uses the analytic regular
+expression even at fields that would have flags.
+
+
+We claim that the remaining indicator can be deleted at a
+cost $O(|\Lambda|e^{-c g^{-2\eps}})$ in the logarithm.
+Normalize the product of $\pi$ with the positive tilt
+\eqref{sunheavy:tilt}. At one defect, condition on the
+complement of the $Z$ blocks it reads, contained in a
+ball of radius $C D$. At most $C(1+D)^3$ anchors of the
+tilt can change, giving conditional density relative to
+the corresponding product bounded by
+$\exp(C(1+D)^3g^{9/10})\le2$. Under the unrestricted
+Gaussian law the centered linear defect $gY_d M Z$
+has covariance bounded by $C g^2 I$. Indeed
+$\|Y_d A^{-1/2}\|\le C$ by \eqref{sunheavy:coerc}, and
+\eqref{sunheavy:M} applies. The probability of the
+truncating balls for the inspected Gaussian blocks is at
+least $1/2$, by their number and a Gaussian tail bound.
+At zero the defect is bounded by $t_g\le\theta t$ and
+its nonlinear remainder on \eqref{sunheavy:broad} is
+$O(g^2r^{-54})=o(t)$. Choose $\theta<1/4$. Failure at the
+defect then forces a linear Gaussian displacement of size
+at least $t/2$. This gives the claimed cost by the union
+bound and the polynomial size of the tori. In particular
+deletion is a relative estimate for each fixed $V$ on
+$\mathcal G_g$.
+
+The determinant in this calculation satisfies
+\begin{equation}\label{sunheavy:det}
+ \log\det M=-\tfrac12 p|\Lambda|\log C_0+
+        \tfrac12\sum_{j=1}^{n_0}\frac{\Tr T^j}{j}
+                   +O(|\Lambda|e^{-c b}),\qquad
+             p=1+3(2q-1).
+\end{equation}
+This follows from \eqref{ir:det} with \eqref{sunheavy:coerc}.
+Split the finite trace into traces on the diagonal blocks,
+leaving the matrix products intact. Each depends only on
+residual links within distance $D$.
+
+
+\subsection{Finite cumulants and their powers of the coupling}
+
+Taylor expand \eqref{sunheavy:tilt} through degree 120 in
+$X$ to obtain $R_i^{[120]}$. The sum of absolute errors per
+anchor is at most
+$\mathcal P g^{-2}(C g r^{-29})^{121}\le g^{80}$ by Cauchy's
+estimate with radius $c r^2$ and \eqref{sunheavy:broad}.
+We claim that for the unrestricted Gaussian law $\pi_0$
+on the $Z$ blocks,
+\begin{align}
+ \log \E_\pi e^{\sum_i R_i}
+     &= \sum_{k=1}^{120}\frac{1}{k!}
+         \sum_{i_1,\ldots,i_k}
+       \kappa_{\pi_0}(R_{i_1}^{[120]},\ldots,R_{i_k}^{[120]})
+                               + O(g^{50}|\Lambda|).
+                                          \label{sunheavy:cumulant}
+\end{align}
+Here $\kappa$ denotes a joint cumulant, defined by the
+multilinear coefficient of the formal logarithm of the
+moment series. The right side requires only polynomial
+Gaussian moments.
+
+To prove this, first work on the balls with the Taylor
+polynomials grouped by anchor. Write $P_x$ for their sum
+at $x$. Join two anchors if their Gaussian read boxes
+overlap. The maximal degree plus one, denoted by $d$, is
+bounded by $C(1+D)^3$. For $|z|\le g^{-1/2}$ each
+$w_x=\exp(z P_x)-1$ has modulus at most $4g^{2/5}$.
+Expanding the product of $1+w_x$ groups the occupied
+anchors into connected subsets $C$, with weight
+$\E_\pi\prod_{x\in C} w_x$ and exclusion of intersecting
+or adjacent subsets. These weights have modulus at most
+$(4g^{2/5})^{|C|}$ by independence between components and
+the supremum bound.
+
+For completeness let $Q(S)$ denote this sum on a set $S$
+of allowed anchors. Successive deletion of an anchor has
+analytic log ratio of modulus at most $1/d$. Induct on
+the number of allowed anchors, taking the logarithm zero
+at $z=0$. In $Q(S)/Q(S\setminus\{x\})-1$ the component
+containing $x$ removes at most $d|C|$ anchors including
+neighbors. The quotient for these further deletions has
+modulus at most $e^{|C|}$ by induction. The number of
+connected sets of size $k$ through $x$ is at most
+$d^{2(k-1)}$ by a traversal of a spanning tree. Thus the
+displayed ratio minus one is bounded by
+\[
+         \sum_{k\ge1}d^{2(k-1)}(4e g^{2/5})^k
+                                  \le 1/(3d).
+\]
+The series and the inequality follow from
+$d\le C r^{-9}$ and the choice of $\nu$. This proves the
+induction. In particular the analytic logarithm on the disk
+has modulus at most $|\Lambda|$. Cauchy's estimate at $z=1$
+after order 120 gives an error $O(|\Lambda|g^{121/2})$.
+
+
+In these first 120 cumulants, only connected tuples of
+read boxes contribute. For each $k$, the number of such
+ordered anchor tuples through one anchor is at most
+$C_k d^{k-1}$ by joining their positions along a tree,
+allowing coincidences. A product in a moment has bounded
+degree, polynomially many Gaussian coordinates in $g^{-1}$
+and coefficient sum bounded by a fixed power of $g^{-1}$,
+by \eqref{sunheavy:M} and the derivative estimates.
+Changing a moment on the balls to its unrestricted value
+costs less than every power of $g$, by Cauchy--Schwarz
+and the probability of leaving the balls in those read
+boxes. The finite partition formula for cumulants and
+the counting bound thus prove \eqref{sunheavy:cumulant}.
+We have made no assertion on the exponential integral of
+the Taylor polynomials over unrestricted Gaussians.
+
+Apply Wick's formula to \eqref{sunheavy:cumulant}. Keep
+the contractions that join all the vertices, with self
+contractions allowed. Indeed the partition formula sums
+the logarithm coefficients over partitions coarser than
+the components of each pairing, giving one for a single
+component and zero otherwise. Split the vertices according
+to the three terms in \eqref{sunheavy:tilt} and the degrees
+in $X$. If $v$ vertices are classical, $w$ are of the
+other two kinds and $a$ pairs are contracted, a term carries
+\[
+                         g^{2a-2v+2j},\qquad j\ge0 ,
+\]
+where $2j$ counts the explicit powers from the positive
+loop terms. Indeed $X=g M Z$ and every classical vertex
+costs $g^{-2}$. The coefficients including $M$ may still
+depend on $g$. Since $a\ge v+w-1$, the only negative
+power is $g^{-2}$, from a tree with all vertices classical.
+A single vertex of degree zero is excluded by
+\eqref{sunheavy:tilt}. Thus such a tree has at least two
+leaves. At each leaf its coefficient is
+$\lambda_i(V)$, which vanishes through degree one in
+residual logarithms. Every negative-power term of the
+cumulant expansion therefore starts at degree at least
+four.
+
+
+\subsection{Local data for the residual calculation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{sunheavy:entry}]
+In $-g^{-2}\mathcal S(V,0)$ keep the residual base
+$-g^{-2}\mathcal B^H_g$ on $\mathcal G_g$. By
+Lemma~\ref{sunbridge:shell} the remaining summands, before
+multiplication by $-g^{-2}$, start in degree at least three.
+Together with the negative-power terms of
+\eqref{sunheavy:cumulant}, with signs taken as in
+Definition~\ref{sunbridge:entry}, these give the $F_i$.
+
+For the other terms use $\mathcal L(V,0)$, the finite
+block traces in \eqref{sunheavy:det}, and the contractions
+with nonnegative powers of $g$. All are individually
+invariant under residual gauges, keeping a trace or a
+contraction of whole blocks as one formula. In fact at
+each fixed $V$ a gauge change acts orthogonally on $X$
+and $Z$, the Hessian changes by conjugation and the same
+is true of every polynomial in the Hessian. The derivative
+tensors in \eqref{sunheavy:tilt} transform in the
+corresponding tensor spaces. This also proves covariance
+of the sums under signed coordinate permutations. On
+a reversed bond the map on the $B$ block is the
+$V$-dependent orthogonal map after \eqref{sunheavy:jac}.
+It is linear at fixed $V$, so it preserves degrees in
+$X$, all the operations on the Hessian, and the block
+Gaussian contractions. Equivalently one may average the
+resulting local lists over these permutations. Subtract
+the value of each of these remaining formulas at identity
+residual links. The linear coefficient is zero by constant
+$H$ invariance, since the adjoint has no fixed vector.
+The resulting terms give $D_i^+$ with starting degree at
+least two.
+
+
+Here are explicit bounds for locality and analytic size.
+The terms in \eqref{sunheavy:cumulant} are supported in
+boxes of radius $C D$ by connectedness and the fixed
+number of vertices. Use a filled box for each term. The
+same bound holds for the determinant terms and those at
+$X=0$. Thus the boxes have radius below $g^{-\alpha}$ and
+embed without winding. On the residual logarithm polydisc
+of radius $g^\alpha$, the change in $A$ from the flat one
+has absolute row and column sums bounded by
+$\mathcal P g^\alpha=o(r^2)$. For a local calculation one
+can extend the entries of the residual log field by zero
+outside the read box on a larger torus. The matrix norm
+of $T$ on the complexified space is at most $1-c r^2$
+by perturbing its value at the flat field. Consequently
+$\|M\|\le C r^{-1}$, the bound $\|M\|_\infty\le r^{-6}$
+still holds, and the traces through a block cost only
+$C(1+\log n_0)$ in sum. These bounds are for matrix
+products, with no sum of absolute weights of walks of
+length $n_0$.
+
+For the contractions, use the absolute anchored bounds
+on the local derivatives for at most 120 vertices, each
+with at most 120 slots. Cauchy at radius $c r^2$ costs
+at most $C r^{-2}$ per slot besides $\mathcal P$. Each
+slot of $M$ costs at most $C r^{-6}$ for the sum over
+its other endpoint. There are at most
+$C(1+D)^{3\cdot120}$ choices of relative vertex anchors
+and the number of pairings depends only on the fixed
+orders. Thus, after stripping the explicit negative
+power, even $\mathcal P r^{-10^6}$ bounds the sum per
+anchor of the suprema of both families, including the
+subtractions. It is less than $g^{-\alpha}$ for sufficiently
+small $g$ by our choice of $\nu$. The local axial logs
+on a filled good box have size $O((1+D)^2 t_g)=o(g^\alpha)$,
+so the real formulas there agree with these germs.
+
+
+All the constants set aside are exactly proportional to
+volume in the logarithm. The chart and Gaussian factors
+are products with fixed multiplicities, and the vacuum
+values of the finite local sums, including the traces,
+occur with the same translation counts on every such
+torus. Use their total per site for $a(g)$. The estimates
+for the conditional logarithm are uniform in $V$ on
+$\mathcal G_g$. They bound the log of the ratio of the
+two positive integrals there by the same error. Including
+the first restriction and the original regular error gives
+\eqref{sunbridge:entrance} with an error bounded in modulus
+by $C g^{30}|\Lambda|$, as asserted.
+\end{proof}
+
+\begin{corollary}\label{sunheavy:pure}
+Under the parameter choices of Theorem~\ref{sunheavy:entry},
+for every $h>0$ one has
+\[
+ \lim_{\substack{g\downarrow0\\g^2l\to h}} x_*(l)
+       = \lim_{\substack{x\downarrow0\\x^2n\to h}} X^{SU(q-1)}_x(n)
+       = X_{SU(q-1)}(h).
+\]
+The sides $l,n$ in these limits are positive integers.
+If $X_{SU(q-1)}(h)<\sigma$ for some $h>0$, the conclusion
+of Theorem~\ref{sunpr:theorem} holds for all sufficiently
+small $g$. Its lower bound in physical energy units is
+at least $c_h g_{\rm ph}^2$ with $c_h>0$ independent of $g$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{sunbridge:all} with the rectangular
+estimate just proved. In the strict case choose $x_0$ between
+the limit and $\sigma$, and take $l$ nearest to $h/g^2$.
+Equation~\eqref{sunpr:gap} gives a lower bound in terminal
+units of at least $g^2(2h)^{-1}\log(x_0/\Psi(x_0))$.
+Divide by $\ell=g^2/g_{\rm ph}^2$ to convert to physical
+units.
+\end{proof}
+
+The equality of the limits is a decoupling statement for
+a particular ratio. It supplies no upper bound of the required
+size for the pure gauge ratio at any value of $h$. In
+particular the existence of its limit alone leaves the
+higher-rank mass gap open.

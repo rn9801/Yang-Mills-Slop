@@ -1,0 +1,443 @@
+\section{Shell comparisons and a short-scale obstruction}
+\label{sunbox:section}
+
+We give a weaker sufficient test for Theorem~\ref{sunir:theorem}.
+It uses the total variation distance of two joint marginals on
+a shell of thickness equal to the interaction range. The price
+is a signed version of the local resampling. We also show that
+even this weaker test fails on short scales for \(q>2\).
+Throughout, \(\pi\) is the positive auxiliary reference
+\eqref{sunir:reference} on the terminal mesh, including its
+selectors and masks. The actual terminal density still has the
+full signed terms of \eqref{sungas:density}.
+
+\subsection{A comparison of two boundary conditions}
+
+Use \(s,h,l,M_0,B,\partial B,I_J,W,\chi_0\) from
+Definition~\ref{sunir:box}. For a nonempty part \(J\) of
+the collar and \(a\ge0\) set
+\[
+ L_J(a)=\{x\in B:a<\dist_\infty(x,J)\le a+s\}.
+\]
+We write \(P_D\) for a marginal on \(D\), and normalize
+\(\|P-Q\|_{\rm TV}=\sup_A |P(A)-Q(A)|\).
+
+\begin{theorem}[Shell test]\label{sunbox:theorem}
+All conclusions of Theorem~\ref{sunir:theorem} hold if we keep
+the size conditions and condition (ii) of
+Definition~\ref{sunir:box}, and replace (i) by the bound
+\begin{equation}\label{sunbox:tv}
+ \sup_{\eta,\zeta}
+ \left\|(\pi_B^{(\eta,\zeta)})_{L_J(h)}
+       -(\pi_B^{(\eta,\chi_0|_J)})_{L_J(h)}\right\|_{\rm TV}
+ \le p
+ \qquad(\varnothing\ne J\subset\partial B)
+\end{equation}
+for sufficiently small numerical \(p>0\). It suffices to partition
+the collar into \(m_0\le(2M_0+6)^3\) patches of diameter at most
+\(h/2\), and for each patch \(D\) compare any two fillings of
+that patch at a common remaining exterior. In this version use
+\(L_D(h/2)\) and \(p/m_0\).
+\end{theorem}
+
+For the shell test one can restrict the supremum over events to
+gauge-invariant events for the subgroup of gauges fixing the
+exterior spins pointwise. For example the independent gauges at
+vertices of \(B\) off the faces \(x_i=0\) belong to this subgroup,
+since no positive exterior link ends there. Each such gauge acts
+on a shell spin by a transformation of that spin, given the gauge
+itself. Both marginal laws are invariant under the compact subgroup.
+Averaging any distinguishing function with values in \([0,1]\)
+and then using level sets proves the assertion.
+
+\begin{proof}[Proof of Theorem~\ref{sunbox:theorem}]
+First, at a fixed common exterior off \(J\), the TV distance of
+the two marginals on \(\{\dist_\infty(x,J)>a\}\cap B\) is exactly
+their TV distance on \(L_J(a)\). Indeed the remaining spins have
+a common conditional kernel given this shell, since no interaction
+can meet both a site beyond \(a+s\) and a site of \(J\) or of the
+omitted inner strip. Use projection in one direction and application
+of that kernel in the other. For a patch intersecting \(J\) the
+region beyond \(h/2\) from the patch contains \(I_J\). Change
+one such patch at a time, keeping all entries off \(J\) fixed.
+Restriction and the triangle inequality prove the patch version.
+In particular the full-collar comparison and condition (ii) bound
+the conditional probability of any flag in the central window
+by \(2p\) for every exterior.
+
+A common lower measure of mass \(1-p\) implies the pairwise TV
+bound. The converse fails for general families. Uniform laws on
+the unit circle with a moving arc of length \(\delta\) excluded
+have pairwise distance at most \(\delta/(1-\delta)\), but admit
+no common positive lower measure. We now describe the change
+of the proof which avoids that requirement.
+
+\para{Signed heat bath}
+Use the priorities, active origins and reports of
+Section~\ref{sunir:section}. At an active block with nonempty
+uncertain collar \(J\), write \(P\) for its actual marginal on
+\(I_J\) and \(Q\) for that with the uncertain collar filled by
+\(\chi_0\). For \(d=\|P-Q\|_{\rm TV}\le p\), put
+\[
+ R_\pm=\frac{(P-Q)_\pm+(p-d)Q}{p}.
+\]
+Both are probability kernels. The signed parts are obtained from
+the marginal densities by pointwise positive and negative parts,
+so all choices are measurable. Draw a branch \(0,+,-\) with
+respective probabilities \(1,p,p\) divided by \(1+2p\). Draw the
+marginal from \(Q,R_+,R_-\) respectively. Complete the block by
+the actual conditional given this marginal. The positive densities
+allow the conditional kernel to be chosen by integration for
+every finite assignment. On branch 0 report \(I_J\) determined
+and the others uncertain. On either remaining branch report
+the whole block uncertain. The weight of this update is
+\[
+       w=(1+2p)\big(1-2\one_{\{\text{branch }-\}}\big).
+\]
+For empty \(J\), use the same three branch probabilities and
+weight, sampling the true common law and reporting determination
+on every branch. Thus, for each active origin, the sign is a
+function of its fresh branch number alone.
+
+At every input and report the weighted update is its heat bath,
+by \(Q+pR_+-pR_-=P\). The conditional completion is the same
+in these three integrals. Integrating sweeps from the last one
+backwards gives the true composition of heat baths independently
+of the earlier reports. Thus the weighted map preserves \(\pi\).
+We call its unweighted sampling law the proposal. Under this
+law the reports have the previous uncertainty bound with \(2p\)
+in place of \(p\), and each reported determination is independent
+of all inputs. In particular, choosing \(2p\le(M_0+1)^{-3}\),
+the probability of an occupied \(h\)-window after \(k\) sweeps
+is at most \((1-c_0)^k\), with the same numerical \(c_0\).
+
+\para{Localizing the weights}
+Use the cells of side between \(H=20kl\) and \(2H\) as before.
+Denote the proposal map by \(K_\omega\), with all its independent
+numbers denoted by \(\omega\). For a set \(A\) of requested cells
+take the product \(W_A\) of the update weights at active origins
+within lattice distance \(H/2\) of their union, in all \(k\)
+sweeps. For bounded \(F\) of the output on these cells,
+\begin{equation}\label{sunbox:stationary}
+ \pi F=\E_\omega
+ \left[ W_A(\omega)\int F(K_\omega\sigma)\,\pi(\dd\sigma)\right].
+\end{equation}
+Indeed, the output radius including the priority comparisons
+is at most \(H/4\), so every origin affecting it is included,
+even for a two-site halo of the requested cells. Conditional on
+the priorities, all omitted weights are independent of the required
+outputs and retained weights and have mean one. This proves
+\eqref{sunbox:stationary} from the full weighted law. Including the
+priority comparisons at the retained origins still only reads
+numbers in \(\mathcal N(A)\), since \(l+s\le H/2\).
+
+By separation of active origins their retained number is at most
+\(N|A|\), where \(N=C k(1+H/l)^3\) is numerical, independent of
+the number of sites in a cell. Consequently
+\[
+ \gamma=(1+2p)^N,\qquad |W_A|\le\gamma^{|A|},\qquad
+ \E|1-W_{\{C\}}|\le \gamma-1+2\gamma Np .
+\]
+For the last inequality take a union bound on negative signs.
+Apply \eqref{sunbox:stationary} to the event of any output flag
+in \(C\), using also its halo. With stationary input the proposal
+probability of this event exceeds its stationary probability
+by at most \(\gamma-1+2\gamma Np\). If the halo and the cell
+are determined, the event has the same answer for every input.
+Thus the failure probability in the proposal obeys
+\begin{equation}\label{sunbox:failure}
+ \eta\le C(20kM_0)^3\big((1-c_0)^k+2p\big)
+                         +\gamma-1+2\gamma Np .
+\end{equation}
+First take \(k\) sufficiently large, then \(p\) sufficiently
+small. The resulting \(\eta\) and \(\log\gamma\) can be as small
+as any prescribed numerical constants.
+
+\para{Backward histories}
+At each backward step \(j\) of Section~\ref{sunir:section}
+multiply by \(W_{A_j}\). The set \(A_j\) is determined before
+the new independent numbers are used. After this multiplication
+the remaining actual input dependence is still confined to
+\(A_{j+1}\), so \eqref{sunbox:stationary} can be applied again.
+The weights read only numbers in \(\mathcal N(A_j)\) and
+factor over the disjoint spatial components, since their
+retained origin sets are disjoint across these components.
+The original exclusions, the coverage formula
+\eqref{sunir:flags}, and the failure rule are unchanged.
+
+A history with \(f\) failures costs at most an extra
+\(\gamma^{|A_0|+27f}\), also for a prefix. To justify stopping
+with these signs, a prefix unresolved after \(j\) steps has
+\(f\ge j\). At fixed \(j\) the same binary record used in
+\eqref{sunir:count} encodes the prefix. The absolute integral
+of all unresolved prefixes, divided by the product of the
+initial label bounds when nonzero, is therefore at most
+\[
+ ((1+u_0)\gamma)^{|A_0|}
+ \sum_{f\ge j}
+ \left(((1+u_0)\gamma)^{27}u_0^{-1}\eta^{1/125}\right)^f.
+\]
+This tends to zero by \eqref{sunbox:failure}. For stopped
+histories reserve half the failure power for the selected
+\(b_C\)'s as in \eqref{sunir:majorant}. In that majorant replace
+\(1+u_0\) by \((1+u_0)\gamma\), keeping the factor \(u_0^{-1}\)
+in \(\alpha_0\). We can choose
+\(\log((1+u_0)\gamma)<a_1/4\) and \(\alpha_0\) as small as
+needed there. This restores \eqref{sunir:kp} and its remaining
+weights for truncation in cell number, history time and original
+cover cost. The rest of the proof of Theorem~\ref{sunir:theorem}
+applies, including the joint limits, holomorphy, marked summation
+and the rate \(c/l\).
+\end{proof}
+
+\begin{corollary}[A terminal insertion]\label{sunbox:response}
+Under either box hypothesis the estimate \eqref{sunrot:input}
+holds on sufficiently large cutoffs and periods. More precisely
+for any bounded insertion there, and any \(o_X\in X\),
+\[
+ |\mathscr R(F_X)|\le C_g\|F_X\|_\infty
+   \exp\{d_R(X)/4-c\,\dist_\infty(o_X,S)/l\}.
+\]
+For local insertions with convergent lifted data the fixed-cutoff
+thermodynamic responses converge.
+\end{corollary}
+\begin{proof}
+Take the enlarged cells \(S_X\) of Section~\ref{sunir:section}.
+For \(F_X\ne0\), use a parameter on the circle of radius
+\(\delta_0 e^{-a_1 |S_X|}/\|F_X\|_\infty\), with small numerical
+\(\delta_0\). Insert the exponential of the parameter times
+the logarithmic variation, or add the parameter times the forced
+variation as another forced label with the same actual predicates
+and exclusions. Two copies on the same nonempty support exclude
+one another, so this addition is exact even where the original
+coefficient is zero. The extra hit in \eqref{sunir:hit} is
+at most \(2\delta_0\). After taking the difference at ordinary
+tests and at zero, each term contributing to the derivative
+meets both the test support and the cell of \(o_X\).
+Root the logarithm estimate there, use the spare cell weight,
+and apply Cauchy's formula. Since \(a_1 |S_X|\le d_R(X)/4\),
+this gives the claim. Use the larger norm on the two inputs
+for a test-dependent insertion. The truncation argument for
+the local logarithms gives convergence of these responses.
+\end{proof}
+
+\subsection{Exterior tails and the obstruction on small boxes}
+
+We next address the unbounded exterior assignments and the
+possible sizes of a box satisfying the comparison.
+Here \(g\) may tend to zero, \(t=g^{1-\eps}\), \(r=g^\nu\),
+and \(s\) is bounded by a fixed polynomial in \(1+\log(1/g)\).
+
+\begin{lemma}[Uniform scalar truncation]\label{sunbox:tail}
+There are \(c,M_*>0\) such that for all exteriors, all sites
+of \(B\) and \(M\ge M_*\),
+\[
+ \pi_B^\chi(|h_x|>M\mid \text{all other variables})
+                  \le e^{-c t M^2/g^2}.
+\]
+Consequently truncating every interior scalar to radius \(M\)
+changes any conditional marginal in TV by at most
+\(l^3 e^{-c t M^2/g^2}\).
+\end{lemma}
+\begin{proof}
+At an incident bond with neighboring scalar \(h_y\) the direct
+cost in \eqref{energy:clip} satisfies
+\[
+ \big|p_{D,t}(|U h_y-h_x|)-b_0 t |h_y|\big|
+       \le b_0t |h_x|+C t^2 .
+\]
+This holds across the jump at \(t\) since the discrepancy from
+the linear branch at and below that size is \(O(t^2)\).
+Unitarity covers the other orientation. Subtract the constants
+\(b_0 t |h_y|\). All selector terms affected by the site have
+total absolute cost \(O(s^3t^2)\) before division by \(g^2\),
+by the selected row bound. The masked short terms are bounded
+through the site, with at most a polynomial loss in \(s\)
+for the incident reads. Put \(a_g=t/g^2\). Except for the
+site potential itself, the exponent depending on \(h_x\) is
+therefore bounded in modulus by \(C a_g(1+|h_x|)\), since
+\(s^3t=o(1)\). On the unit ball the site cost divided by \(g^2\)
+is at most \(C a_g\). Thus the remaining denominator is at
+least \(e^{-C a_g}\). For \(|h_x|\ge2\) the site cost divided
+by \(g^2\) is at least \(c_\lambda a_g |h_x|^2\). Integrating
+the tail proves the first assertion. The union bound and
+conditioning on the restricted set prove the second.
+\end{proof}
+
+The same comparison gives a weak common lower measure without
+any mixing assumption. For exteriors differing on \(J\), remove
+exterior-only terms and the constants \(b_0t|h_{\rm out}|\)
+on crossing bonds. With all interior radii at most \(M_*\)
+the difference of conditional exponents has oscillation at most
+\(C a_g |J|\). Each exterior spin affects a bounded number of
+direct crossing cells and \(O(s^3)\) selector or mask locations.
+Comparison of the restricted normalizations therefore gives a
+common lower measure of mass at least
+\[
+          (1-l^3 e^{-c a_g M_*^2})e^{-C a_g|J|}
+\]
+on the entire interior. Use the restricted law at the reference
+filling, times this factor. This estimate is uniform even in
+unbounded exterior fields, but its mass is too small for
+Definition~\ref{sunir:box} at weak coupling.
+
+\begin{proposition}[A lower obstruction on the box size]
+\label{sunbox:obstruction}
+Let \(q>2\) and \(g\downarrow0\). If
+\begin{equation}\label{sunbox:size}
+                  l^3(1+|\log g|)\le c_*g^{-2\eps}
+\end{equation}
+with sufficiently small fixed \(c_*>0\), condition (ii) of
+Definition~\ref{sunir:box} holds for any fixed \(p>0\) at
+sufficiently small \(g\). However, the supremal TV distance
+of two \(I_{\partial B}\)-marginals tends to one. In particular
+neither condition (i) there nor \eqref{sunbox:tv} for small \(p\)
+can hold on this range.
+\end{proposition}
+
+\begin{proof}
+Fix the vacuum vector \(e\) and choose \(T_0\in\mathfrak{su}(q)\)
+with \(|T_0|=1,\ T_0e=0\). The latter choice uses \(q>2\).
+For \(\omega=g\sqrt{|\log g|}\) and for \(\omega=0\) separately,
+use the following field on the exterior and consider its extension
+through the box,
+\begin{equation}\label{sunbox:background}
+ U^0_2(x)=\exp(\omega x_1 T_0),\qquad
+ U^0_1(x)=U^0_3(x)=I,\qquad h^0_x=r e .
+\end{equation}
+The scalar gradient and potential vanish. Only the
+\(12\)-plaquettes carry curvature, equal up to orientation to
+\(\exp(\omega T_0)\). On all reads, \(|\omega x_1|\le C l\omega=o(1)\).
+The prescription is local and does not impose a periodic flux.
+
+Let \(G\) be the event that every elementary defect affected
+by the interior is at most \(t\). For either exterior,
+\begin{equation}\label{sunbox:good}
+ \pi_B^\chi(G^c)\le
+       \exp\{-c g^{-2\eps}+C l^3(1+|\log g|)\}.
+\end{equation}
+Indeed a failed direct cost is at least \(c t^2\). Reserve half,
+bound the short corrections by their absolute sums and integrate
+the rest using the compact links and the remaining confining
+direct site costs. The resulting unnormalized upper bound is
+\(e^{-c g^{-2\eps}+C l^3}\). For the denominator use a radius
+\(c g\) product ball around the extension \eqref{sunbox:background}.
+All direct lengths and selected rows there are at most
+\(C(g+\omega)\). The cost per site including volume is at most
+\(C(1+|\log g|)\). The collar only adds \(O(l^3)\) interactions.
+This proves \eqref{sunbox:good}, in particular the vacuum
+flag estimate. Any flat constant vacuum gives the same estimate
+by symmetry. On \(G\) all the selectors are one, since even
+the exterior-only defects are \(o(t)\).
+
+\para{Tree coordinates with fixed incoming links}
+Preserve all exterior spins by fixing the gauge to be the identity
+outside \(B\) and on its three faces \(x_i=0\). On each line
+with \(x_2,x_3\ge1\), set the first-direction links from \(x_1=0\)
+through \(l-2\) to \(I\) by successive gauges at the next vertex.
+Each remaining vertex has one fixing link. Thus Haar elimination
+has factor one and no gauge at a site touched by a fixed incoming
+link has been varied. On \(G\) in this slice,
+\begin{equation}\label{sunbox:axial}
+ \max_{x\in B,i}|U_i(x)-U_i^0(x)|\le C l^2 t,\qquad
+ \max_{x\in B}|h_x-r e|\le C l t .
+\end{equation}
+Every tangential link on \(x_j=0\) is within \(Ct\) of its
+reference value by the plaquette based one step outside the box,
+whose other links are prescribed. This includes tangential links
+crossing out of the box in their own positive direction.
+Consequently first-direction links before the final crossing
+are either the tree identity or within \(Ct\) of it. Propagating
+the \(12\)- and \(13\)-plaquettes in the first direction bounds
+each second- and third-direction link difference by \(Clt\),
+using the unitary triangle inequality. For the first-direction
+crossings at \(x_1=l-1\), start at \(x_2=0\) and propagate in
+the second direction by the \(12\)-plaquettes. Use the preceding
+bound and the fixed second links outside, obtaining \(Cl^2t\).
+The reference plaquette itself differs from identity by at most
+\(C\omega\le Ct\). Propagating the scalar from \(x_1=-1\)
+along the first-direction links proves the other estimate.
+
+\para{Gaussian comparison on the slice}
+Write \(U_i(x)=\exp(A_i^0(x)+\alpha_i(x))\) with
+\(A_2^0(x)=\omega x_1 T_0,\ A_1^0=A_3^0=0\), and put
+\(h=r e+u\). Extend \(\alpha,u\) by zero off \(B\), setting
+\(\alpha=0\) on the tree. These are common injective coordinates
+on \(G\) by \eqref{sunbox:axial}. Denote the constant form
+\(d A^0\) by \(F^0\), and the untransported terminal truncated
+row operator for curvature and gradient by \(\mathcal J_b\).
+Here \(d\) denotes the ordinary lattice differential in the
+appropriate degree. Up to a field-independent factor the density
+on \(G\) with respect to Lebesgue measure on this slice equals
+\begin{equation}\label{sunbox:gaussian}
+          \exp\{-\|\mathcal J_b(d\alpha,du)\|^2/(2g^2)+o(1)\}.
+\end{equation}
+The error tends uniformly to zero under \eqref{sunbox:size}.
+
+Indeed before removing constants the comparison uses the rows
+on \((F^0+d\alpha,du)\). The cross term vanishes because
+\(\mathcal J_b^*\mathcal J_b\) maps constant inputs to constants
+by translation covariance, and the sums of \(d\alpha,du\)
+on the full lattice are zero componentwise. Equivalently
+subtract the energy of the extension before summing. Every
+changed row was included in the conditional density and only
+\(O(l^3)\) terms can change. This calculation uses the actual
+truncated rows and applies to each channel of the signed
+orientations.
+
+More explicitly the chord and tangent errors relative to
+the curvature linearization are bounded by \(Cl^4t^2\), by
+the product expansion in \eqref{sunbox:axial}. For the chord
+compare lengths with \(|F^0+d\alpha|\). The scalar gradient
+error relative to \(du\) is bounded by
+\(C(r l^2t+l^4t^2)\), and the potential length by
+\(C(rlt+l^2t^2)\). In particular the linearized lengths on \(G\)
+are \(O(t)\). Transporting the rows changes them by at most
+\(C b l^2t^2\) by their bounded absolute sums and the path length
+\(b\le l\). Thus the total error in the energy exponent is at
+most
+\[
+             C l^3 g^{-2\eps}(r l^2+l^4 t)=o(1).
+\]
+The logarithm of the Haar Jacobian relative to its constant
+is \(O(l^7 t^2)\), and the short corrections cost at most
+\(C l^3 g^{4\delta}\). Both are \(o(1)\) by
+\(\eps<\nu/100,\ \delta=\nu/16\) and \eqref{sunbox:size}.
+This proves \eqref{sunbox:gaussian}.
+
+The centered Gaussian in \eqref{sunbox:gaussian} exists without
+a uniform mass bound. The linear map
+\(D:(\alpha,u)\mapsto(d\alpha,du)\) is injective by the additive
+version of the axial argument with zero exterior. The direct
+row gives \(\mathcal J_b^*\mathcal J_b\ge c I\), so
+\[
+ D(D^*\mathcal J_b^*\mathcal J_bD)^{-1}D^*
+       \le c^{-1}D(D^*D)^{-1}D^*\le c^{-1} I.
+\]
+Each linearized fluctuation component thus has variance at most
+\(g^2/c\). With Gaussian probability at least
+\(1-C l^3 e^{-c' g^{-2\eps}}\), all defect norms of
+\(D(\alpha,u)\) are at most \(t/10\). On that event the additive
+axial bounds give \(|\alpha|\le Cl^2t,\ |u|\le Clt\).
+The same expansion errors and \(\omega=o(t)\) place its image
+in the injective chart and in \(G\). Thus restricting the
+Gaussian to the good chart loses \(o(1)\) probability. The
+uniform exponent comparison proves TV approximation there,
+and \eqref{sunbox:good} bounds the probability off \(G\).
+
+Finally take an interior \(12\)-plaquette \(p_0\) all of whose
+positive anchor sites lie in \(I_{\partial B}\). With the
+nonzero background, the event
+\(c(U_{p_0})>g\sqrt{|\log g|}/2\) has probability tending to
+one, and with the vacuum background it has probability tending
+to zero. Indeed the variance estimate makes
+\(|(d\alpha)_{p_0}|>g\sqrt{|\log g|}/4\) unlikely and the
+nonlinear error is \(O(l^4t^2)=o(g\sqrt{|\log g|})\).
+This event is gauge invariant, so comparison of the two slices
+gives the assertion for the original marginals.
+\end{proof}
+
+Proposition~\ref{sunbox:obstruction} concerns a sufficient
+mixing test on a particular range of boxes. It leaves open
+the larger sizes allowed in Theorem~\ref{sunbox:theorem}, including
+sizes comparable to \(g^{-2}\). It gives no massless state.

@@ -1,0 +1,358 @@
+\section{A single partition-function test for a gap}
+\label{sunpr:section}
+
+There is a second sufficient infrared condition, requiring just
+two periodic integrals with no exterior assignments. The idea
+of doubling a transfer trace and propagating a small defect in
+the three directions is due here to the work of Alp\"oge and
+Sussman, \emph{Curvature observables, dynamics, and conditional
+confinement in three-dimensional lattice Yang--Mills theory},
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/tree/main/YM3}{part II, Section 18}.
+Their manuscript is a working draft. We give the argument
+independently for the Wilson--Higgs measure, using a direct
+inequality for the purity of a probability vector, and take
+the ultraviolet limit in the criterion. No confinement
+assertion is needed. The numerical inequality on the two
+integrals is \emph{unproved} for the general rank trajectory.
+
+For sufficiently large positive integer physical sides $t,u,v$
+let $Z_n(t,u,v)$ be the rectangular periodic partition function
+at zero sources in \eqref{sungas:bare}. Define
+\begin{equation}\label{sunpr:ratio}
+ d_n(t,u,v)=\frac{Z_n(t,u,v)^2}{Z_n(2t,u,v)}-1,\qquad
+ x_n(t)=d_n(t,2t,2t).
+\end{equation}
+Every side here is in terminal length units.
+
+\begin{theorem}[Conditional spectral bound]\label{sunpr:theorem}
+The limit $x_*(t)=\lim_{n\to\infty} x_n(t)$ exists and is
+given by \eqref{sunpr:ratio} with $Z_n$ replaced by the limiting
+terminal integrals $Z^{[0]}_{\infty}$ of
+Theorem~\ref{sunfixed:torus}. Define increasing functions
+\[
+ f(x)=\frac{x^2}{2-x^2},\qquad
+ b(x)=(1+x)^2(1+f(x))-1,\qquad
+ \Psi(x)=f(b(b(x)))
+\]
+on the interval from zero where every argument of $f$ is
+less than $\sqrt2$. Let $\sigma$ be the positive fixed point
+of $\Psi$ in that interval. It satisfies
+\[
+                0.07878<\sigma<0.07879 .
+\]
+Suppose that for one sufficiently large integer physical side
+$l$ there is an $x_0\in(0,\sigma)$ such that
+\begin{equation}\label{sunpr:check}
+                       x_*(l)<x_0 .
+\end{equation}
+Then the compact-test hierarchy has a joint limit as
+$n\to\infty$ and the integer periods tend to infinity,
+including either iterated limit. Its time generator on the
+vacuum complement has spectrum in $[\mu,\infty)$, where
+\begin{equation}\label{sunpr:gap}
+              \mu=\frac1l\log\frac{x_0}{\Psi(x_0)}>0 .
+\end{equation}
+For each sufficiently large fixed $n$ the full lattice
+vacuum sector obtained from periodic volumes has the
+same exclusion in physical units. No simultaneous
+verification of \eqref{sunpr:check} on further boxes or
+cutoffs is required.
+\end{theorem}
+
+\subsection{The ratio and its recurrence}
+
+The local ultraviolet estimates apply to rectangular tori
+with every period large enough for the comparison boxes.
+Indeed the short kernels and local placements use only
+the lower bound on the shortest period. A winding constraint
+on any of the longer kernels costs at least that period in
+the lifted direction. The fixed-torus convergence and domination
+proofs use the actual number of sites of the rectangle. In
+\eqref{sungas:scalar} the normalization and the counts of
+variables are products or sums with fixed multiplicity per
+block. The flat trace there is the trace of a polynomial
+of the finite-range flat operator. By the lower bound on the
+periods it has no winding paths, so it is exactly proportional
+to volume. The prescribed zero-test pure sums have this same
+property. The long winding terms are retained in the actual
+error lists. Thus \eqref{sungas:identity} gives exactly
+\[
+  \frac{Z_n(t,u,v)^2}{Z_n(2t,u,v)}
+   =\frac{Z^{[0]}_{n,(t,u,v)}(0)^2}
+                {Z^{[0]}_{n,(2t,u,v)}(0)} .
+\]
+The positive limiting denominators of
+Theorem~\ref{sunfixed:torus} prove convergence of this ratio.
+
+We next work at a fixed bare cutoff, omitting $n$ on $d,Z$.
+For a spatial section of sides $u,v$, take the spin variables
+on one plane, consisting of the Higgs fields and spatial links.
+Put half of the in-plane weight at each end of a one-step
+kernel. Between consecutive planes integrate the temporal
+links against probability Haar. The kernel before this
+integration, with temporal links set to the identity, is a
+product of kernels of positive type. For a spatial link the
+factor up to a positive constant is
+$\exp(\Rea\Tr(U^*V)/(2g_n^2))$, positive by the real matrix
+inner product and its exponential series. For a scalar it is
+$\exp(-|h-k|^2/(2g_n^2))$. Multiplication on both sides by the
+in-plane half-weight preserves positivity. Integrating temporal
+links composes with the orthogonal projection onto invariance
+under gauges on a plane, which commutes with this kernel by
+simultaneous gauge invariance. This is the positive self-adjoint
+transfer operator $T$ on the plane. It is Hilbert--Schmidt by
+the scalar quartic and bounded group factors. Contracting the
+kernels gives
+\[
+ Z(t,u,v)=\Tr(T^{t/a_n}),\qquad t/a_n\ge2.
+\]
+All products are trace class. Its largest eigenvalue
+$\lambda_0>0$ is simple by strict positivity of the kernel.
+Indeed if an extremal real eigenfunction changed sign,
+taking its absolute value would strictly increase the
+Rayleigh quotient. Two independent extremal eigenfunctions
+would allow such a linear combination.
+
+Write $p_i=\lambda_i^{t/a_n}/Z(t,u,v)$ for the normalized
+eigenvalue powers, with multiplicity. Then
+$1+d(t,u,v)=1/\sum_i p_i^2\ge1$. Squaring the powers gives
+\[
+ \left(\sum_i p_i^2\right)^2-\sum_i p_i^4
+   =2\sum_{i<j}p_i^2p_j^2
+   \le 2\left(\sum_{i<j}p_i p_j\right)^2
+   =\tfrac12\left(1-\sum_i p_i^2\right)^2 .
+\]
+It follows immediately that
+\begin{equation}\label{sunpr:time}
+ d(2t,u,v)\le f(d(t,u,v))
+               \qquad\text{if }d(t,u,v)<\sqrt2.
+\end{equation}
+By symmetry and $d\ge0$,
+\begin{equation}\label{sunpr:space}
+ 1+d(t,2u,v)
+ \le (1+d(t,u,v))^2(1+d(u,2t,v)).
+\end{equation}
+Indeed in the numerator replace $Z(t,2u,v)$ by its upper
+bound $Z(t,u,v)^2$, then use the two ratios in the display.
+
+Starting from $x=x_n(t)$ the resulting bounds in order are
+\[
+\begin{array}{ll}
+ d(2t,2t,2t)\le f(x), & d(t,4t,2t)\le b(x),\\
+ d(2t,4t,2t)\le f(b(x)), & d(t,4t,4t)\le b(b(x)),\\
+ x_n(2t)\le\Psi(x).&
+\end{array}
+\]
+Each function used has a series of nonnegative coefficients
+throughout the indicated interval. Thus $\Psi(x)/x$ increases
+strictly from zero to infinity, and $\Psi(x)/x^2$ is increasing.
+The stated bracket for $\sigma$ follows by rational substitution
+at the two endpoints. Put $\rho=\Psi(x_0)/x_0<1$. At all
+sufficiently large $n$, \eqref{sunpr:check} gives
+$x_n(l)\le x_0$. Induction then yields
+\begin{equation}\label{sunpr:dyadic}
+ x_n(2^j l)\le x_0 \rho^{\,2^j-1}
+                \qquad(j\ge0).
+\end{equation}
+For $t=2^j l$, $j\ge1$, the other two ratios
+$d_n(t,t,t)$ and $d_n(t,2t,t)$ are bounded by
+$C_{x_0}e^{-\mu t}$ as well, by the first column of the
+array at $t/2$. Here $f(x)$ and $f(b(x))$ are $O(x^2)$.
+
+
+\subsection{Comparison of periods}
+
+We give some details allowing the starting length $l$ to be an
+arbitrary sufficiently large integer and the final periods to
+be arbitrary sufficiently large integers as well. At fixed
+$n$ the normalized pressure $\log Z(t,u,v)/(tuv)$ is
+nonincreasing in each side, since the $\ell^p$ norm of the
+positive transfer eigenvalues is nonincreasing in $p$.
+It is bounded below at fixed cutoff by restricting all scalar
+norms to at most one. Denote its infimum by $P_n$ and set
+\[
+ \Delta(t,u,v)=\log Z(t,u,v)-tuv P_n,\qquad
+ \Delta(t)=\Delta(t,t,t).
+\]
+The excess is nonnegative and $\Delta(t)/t^3\to0$ as
+$t\to\infty$. Telescoping in the three directions gives
+\[
+ 8\Delta(t)-\Delta(2t)=
+ 4\log(1+d_n(t,t,t))+2\log(1+d_n(t,2t,t))
+       +\log(1+x_n(t)).
+\]
+Divide by eight and iterate this equality starting at
+$t=2^j l$ with $j\ge1$. The last term of the telescoping
+sum tends to zero by the pressure limit, while all other
+terms have the common bound from \eqref{sunpr:dyadic} and
+the two estimates after it. Hence
+\[
+ 0\le\Delta(2^j l)\le C_{x_0} e^{-\mu 2^j l}.
+\]
+Monotonicity gives for any $s$ sufficiently large and any
+$t,u,v\in[s,2s]$
+\begin{equation}\label{sunpr:excess}
+ \Delta(t,u,v)\le 64 C_{x_0} e^{-\mu s/2}.
+\end{equation}
+Indeed take the largest $2^j l$ not exceeding $s$ and use
+the ratio of volumes. The estimate is uniform in all $n$
+above the cutoff threshold of \eqref{sunpr:dyadic}.
+
+For a fixed section $(u,v)$ abbreviate $N_t=t/a_n$ and
+write $\widehat T=T/\lambda_0$, with top projection $P_0$.
+The sum of excited eigenvalue powers is bounded by
+\begin{equation}\label{sunpr:trace}
+ R_t=\Tr(\widehat T^{N_t}-P_0)
+ \ \le\ d_n(t,u,v)
+ \ \le\ \exp(2\Delta(t,u,v))-1.
+\end{equation}
+For the first inequality the largest normalized power $p_0$
+is at least $\sum_i p_i^2$, and $1+R_t=1/p_0$. For the second,
+the pressure cancels and $\Delta(2t,u,v)\ge0$.
+
+Take now $s$ dyadic, $t,u,v\in[s,2s]$. Place an observable $A$
+strictly inside a time slab of width $s/2$, between site planes,
+and let $K$ be the transfer kernel of this slab with the
+insertion $A$. For example $A$ may be the exponential of
+\eqref{sunloc:G} with compactly supported tests. The integral
+contact terms are then local to the slab. Put
+$\widehat K=K/\lambda_0^{N_s/2}$. Using $\Theta$ for reflection
+at one of its ends with complex conjugation,
+\begin{align}
+ \langle A\rangle_{t,u,v}
+     &=\frac{\Tr(\widehat K\widehat T^{N_t-N_s/2})}{1+R_t},
+                                                       \notag\\
+ \|\widehat K\|_{\rm HS}^2
+     &=(1+R_s)\langle A\Theta A\rangle_{s,u,v}.
+                                                    \label{sunpr:HS}
+\end{align}
+The second identity follows by closing a slab with its reversed
+copy, including reversal of the temporal current. The kernels
+are Hilbert--Schmidt by boundedness for a bounded insertion, or
+by quartic integrability for the exponential at a fixed cutoff.
+All sides can use the same kernel $K$ for the indicated slab.
+Integer translations here are lattice translations. For tests
+in a fixed compact region one may keep a common origin in the
+slab and move the two cutting planes.
+
+By Hilbert--Schmidt Cauchy--Schwarz,
+\[
+ \left|\langle A\rangle_{t,u,v}-\Tr(\widehat K P_0)\right|
+ \le \|\widehat K\|_{\rm HS}(\sqrt{R_s}+R_s).
+\]
+Indeed the squared Hilbert--Schmidt norm on the excited space
+of $\widehat T^{N_t-N_s/2}$ is at most $R_s$. Thus
+\begin{align}
+ |\langle A\rangle_{t,u,v}|
+  &\le C\langle A\Theta A\rangle_{s,u,v}^{1/2},\notag\\
+ |\langle A\rangle_{t,u,v}-\langle A\rangle_{s,u,v}|
+  &\le C e^{-\mu s/4}
+            \langle A\Theta A\rangle_{s,u,v}^{1/2}.
+                                                     \label{sunpr:change}
+\end{align}
+Use the respective versions of this estimate in each coordinate.
+The first inequality controls the reflected expectation on the
+right of the second by reflecting in the two remaining directions
+and reducing those sides to $s$. At each stage the copies occupy
+the original compact width in each direction still to be reduced.
+After three reflections the resulting observable is a product
+of at most eight copies, with conjugations, on the cube of side
+$s$. For $A=\exp A_{n,T}(\tau)$, \eqref{sunloc:mirror} applies,
+and the supports can be put in distinct tiles of a fixed dyadic
+side, away from tile faces. In detail put a cutting plane at
+distance one quarter of $s$, up to a fixed offset, in each
+coordinate from the compact tests. Use a dyadic tile containing
+the tests with margin at this offset and choose the planes on
+tile faces. Then for large $s$ the mirrored tiles are disjoint.
+The contact subtractions add on these supports. Lemma~\ref{sunloc:tile}
+bounds the final expression independently of $s$ and $n$.
+Bounded local lattice insertions at fixed $n$ instead admit
+the direct bound by their supremum.
+
+Consequently the difference between the normalized expectations
+on any cube of side $t\in[s,2s]$ and the cube of side $s$ is
+$O_A(e^{-\mu s/4})$. The bound is uniform on the small compact
+test balls of Theorem~\ref{sunloc:theorem}, with constants
+depending on the enclosing cube. Taking $t=2s$ and summing
+along dyadic $s$ proves convergence as the period grows, also
+for arbitrary integer periods between these sides. At fixed
+period use Corollary~\ref{sungas:contacts} and the local bounds.
+Convergence near zero at fixed dyadic period extends to the
+interior of each bounded test ball on a finite family by normal
+families. The uniform tail just proved gives the joint limit,
+and Cauchy's formula gives its compact-test moments. The
+distributional growth and reflection properties of this limit
+are those already proved along dyadic subsequences in
+Theorem~\ref{sunloc:theorem}. At fixed sufficiently large $n$,
+the bound for bounded local observables gives convergence in
+total variation on each fixed set of bare variables.
+
+
+\subsection{The uniform exclusion on normalized vectors}
+
+Fix $n$ above the threshold. The periodic law just obtained
+is reflection positive. To preserve the full rate in
+\eqref{sunpr:gap} use square sections of side $t=2^j l$.
+On the section transfer space, \eqref{sunpr:trace} and
+\eqref{sunpr:dyadic} imply
+\[
+ \|\widehat T(I-P_0)\|^{N_t}
+     \le R_t \le C_{x_0}e^{-\mu t},\qquad
+ R_{t/2}\le x_n(t/2)\longrightarrow0 .
+\]
+Let $A$ be a bounded lattice observable in a closed slab of
+$w$ steps from the reflecting plane into positive time, and
+$B_A$ its transfer through the slab divided by $\lambda_0^w$.
+Its norm is at most $\|A\|_\infty$, since the absolute kernel
+acts on $|f|$ with pointwise bound
+$\|A\|_\infty\widehat T^w|f|$. For a nonnegative integer $k$
+write $\tau_k$ for a forward translation by $k$ steps.
+On the cube of side $t$ the reflected pairing equals
+\[
+ \frac{\Tr\bigl(B_A^*\widehat T^k B_A
+                         \widehat T^{N_t-2w-k}\bigr)}{1+R_t}.
+\]
+For fixed $w,k$ and large $j$ replace the long power by $P_0$
+at absolute cost at most $\|A\|_\infty^2 R_{t/2}$. Similarly
+$\Tr(B_A P_0)$ tends to the infinite-volume mean. For a
+centered $A$ the ground projection in the middle thus has
+vanishing contribution. For $k=0$ the limit is precisely the
+squared reflection norm. The bound on the remaining power
+therefore gives
+\[
+ 0\le\langle(\Theta A)\tau_k A\rangle_n
+       \le e^{-\mu k a_n}\langle(\Theta A)A\rangle_n .
+\]
+This extends by density to the lattice vacuum complement.
+Polynomial observables are included by truncation. For
+completeness, scalar moments of each fixed order are bounded
+uniformly in volume at fixed cutoff. At a site maximizing
+$\langle |h_x|^p\rangle$, $p\ge2$, integrate by parts with
+the vector $|h_x|^{p-2}h_x$. In the gradient term each
+neighbor contribution is bounded by that maximal moment
+by H\"older and unitarity. After absorbing the quadratic
+coefficient this yields
+\[
+ 4\lambda\langle |h_x|^{p+2}\rangle
+  \le C_{n,p}\big(1+\langle |h_x|^p\rangle\big).
+\]
+The maximal moment is bounded by the power-mean inequality.
+
+Finally take centered polynomial vectors generated by
+positive-time compact tests in the limiting reflection space.
+Use the corresponding derivatives of the renormalized
+microscopic exponentials on the lattice, centering at each
+cutoff. Reflected products have disjoint supports across the
+plane, so the subtractions factor exactly. Their reflection
+norms and translated pairings converge for $k_n a_n\to s>0$
+by the compact-test convergence and its uniform derivative
+bounds, including for these converging translated tests.
+Passing the lattice inequality to the limit gives
+\[
+ 0\le (v,e^{-s\mathsf H}v)\le e^{-\mu s}\|v\|^2 .
+\]
+Density proves the spectral assertion and simplicity of the
+vacuum in this sector. The same transfer argument applies to
+pure Wilson theory at fixed cutoff with its scalar factors
+omitted. There the verification of the initial ratio at weak
+coupling is a separate infrared problem.

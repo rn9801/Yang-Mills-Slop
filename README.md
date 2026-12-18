@@ -12,12 +12,16 @@ Each model has exactly one Higgs field in the fundamental representation. A choi
 
 ## Three-dimensional result and open question
 
-Pages 1–3 of the 3D manuscript give the scope and guide. Parts I–IV study the fully broken doublet. Part V extends the ultraviolet calculation and the proposed subsequential limits to each fixed N. Part VI tests separated two- and three-point functions and compares them with the predictions of finite local Wick polynomials of free scalar and massive Proca fields. Part VII studies the energy spectrum.
+The first three pages of the [3D manuscript](docs/three-dimensional-higgs.pdf) give the scope and guide. Parts I–IV treat the fully broken doublet. Parts V–VI extend the ultraviolet argument and propose non-Gaussian subsequential limits for each fixed N. The checks include a separated three-point function isolating the cubic interaction, an obstruction to representations by specified Wick polynomials of free fields, and charged determinant probes at a fixed resolution.
 
-**The full gap for N greater than two is open in this draft.** A single fundamental field leaves an SU(N−1) subgroup unbroken. The last section gives a sufficient mixing condition at one physical scale. Its hypothesis has not been verified. Nonzero correlations and spectral weight near two specific energies place no lower bound on all other excitations.
+**The full gap for N greater than two is open in this draft.** One fundamental field leaves SU(N−1) unbroken. Part VII exhibits spectral weight at energies below the Higgs scale using residual curvature measurements in enlarged spaces. It also gives sufficient fixed-box mixing conditions.
+
+Part VIII reduces a sufficient gap test to a ratio of pure SU(N−1) Wilson partition functions. If the limiting ratio `Z(l,2l,2l)^2 / Z(2l,2l,2l)` is below 1.07878 at one physical scale, the argument gives a gap of order the squared physical gauge coupling from below for sufficiently large Higgs scale. The required strict inequality remains unverified.
+
+A [fixed-spacing supplement](3d/residual-lattice.md) covers the fluctuating radius, a strong-coupling criterion and the limit of large bare radius.
 
 ## Rebuilding
 
 Use GNU Make, latexmk and a TeX Live installation with pdfLaTeX, Latin Modern and the extra LaTeX packages. Run `make` from the repository root to regenerate all PDFs under `docs/`. The targets `make planar`, `make weak` and `make three` rebuild individual documents. Temporary TeX files stay in `.build/`.
 
-Run `make check` with Python 3, NumPy and SciPy to run the finite-dimensional checks.
+Run `make check` with Python 3, NumPy, SciPy and SymPy. Use `make check-planar` or `make check-three` for one dimension. See the [3D check index](3d/checks) for what each script exercises and the memory requirements.

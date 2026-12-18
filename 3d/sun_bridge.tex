@@ -1,0 +1,1117 @@
+\section{Comparison with two periodic integrals of the residual group}
+\label{sunbridge:section}
+
+We give a reduction at zero sources. The residual gauge group is
+\(H=SU(q-1)\), \(q>2\). We compare the two partition functions
+of \eqref{sunpr:ratio} at sides of order \(g^{-2}\), where
+\(g=g_*\downarrow0\), with a pure \(H\) calculation independent
+of \(g\). The comparison has an entrance hypothesis concerning
+the integration of the massive variables. Its conclusion still
+requires a numerical inequality for the pure gauge theory to
+obtain a gap. We specify a version of that inequality involving
+only two compact finite-dimensional integrals. The argument
+will use all intermediate signed errors of the pure gauge
+integration.
+
+\subsection{The restriction of the classical action}
+\label{sunbridge:restriction}
+
+Choose \(e\) to be the first unit vector and include \(H\) by
+\(V\mapsto\diag(1,V)\). Its Lie algebra \(\mathfrak h\) has the
+same trace metric at either rank. Use \(\mathfrak m=\mathfrak
+h^\perp\) in \(\mathfrak{su}(q)\).
+
+\begin{lemma}\label{sunbridge:shell}
+At the flat vacuum with constant scalar \(r e\) and
+\(\rho=r^2\), the classical link Hessian on
+\(\mathfrak h\) is the pure free precision, coefficientwise
+through the available grades. All mixed Hessian entries from
+\(\mathfrak h\) to \(\mathfrak m\) or to the scalar vanish.
+In Proposition~\ref{sunjet:reps} one can choose the individual
+ordinary source-free classical corrections so that substituting
+\(h_x=r e,\ U_{xy}=\diag(1,V_{xy})\) gives a germ starting
+in degree at least three in the residual link logarithms.
+\end{lemma}
+
+\begin{proof}
+Under \(H\) the scalar and \(\mathfrak m\) split into trivial
+directions and copies of the underlying real fundamental
+representation. A central element of \(H\) acting by a nontrivial
+phase has no fixed vector on the latter and fixes the adjoint.
+There is no invariant linear form on \(\mathfrak h\). This proves
+the mixed assertion, including when \(H=SU(2)\). It applies to
+the stationary conditional problem on internal trees as well.
+
+At the bare level each residual link acts trivially on \(e\).
+At a flat constant input every differential of a frame in a
+residual link direction is in \(\mathfrak h\), by the derivative
+of the polar projection in \eqref{sunenergy:polar}. It annihilates
+\(e\). The scalar predictor has zero variation in those directions.
+Both penalties vanish at the flat constant solution. The link
+penalty Hessian on this subspace is the usual free one with
+the rooted predictor. Taking its stationary Schur complement with
+the input Hessian, and multiplying by the output factor \(L\),
+gives the pure free precision by Proposition~\ref{flat:gap}.
+The argument is a formal identity in \(r\), using the constant
+and stationary shell from Theorem~\ref{sunjet:formal}. The
+restricted quadratic part of the full uncut regular base is also
+precisely this precision. Indeed the scalar rows vanish on the
+restriction and the derivative of each tangent plaquette is its
+linear curl.
+
+We detail the local choice. Before cutting paths use the
+homogeneous construction of Proposition~\ref{sunjet:reps}, in
+increasing degrees \(d\) counting \(\rho\) twice. At a given
+degree, restrict a corrected local polynomial in independent
+faces and sites to sites \(r e\), \(\rho=r^2\), and faces in
+\(\mathfrak h\). Its constant and linear coefficients vanish
+by the local shell assertions. Its quadratic face part, if
+nonzero, has the form
+\[
+     r^{d-2}\sum_{p,p'} c_{pp'}(F_p,F_{p'})_{\mathfrak h}
+                 \qquad (d\text{ even}).
+\]
+The parity follows from scalar sign. The invariant bilinear
+tensor is unique since the complexified adjoint of a simple
+compact Lie algebra is irreducible in this case. Subtract the
+same expression in the full adjoint space with \(r^{d-2}\)
+replaced by \(\rho^{(d-2)/2}\), using the same face positions.
+This term itself has the required shell cancellations, the
+degree-four constant-field test and the two-defect estimate.
+
+To see why the subtraction preserves the prescribed translation
+kernel at degree \(d\), put \(F=d_1 A\) in it. After summing
+translations the scalar coefficient array on these curls is
+zero by the restricted Hessian identity. In this argument
+lower realizations have no restricted Hessian at any power of
+\(r\). Indeed all transports on the restriction fix \(e\),
+and a realization of faces by actual tangent plaquettes has
+linear term in \(\mathfrak h\). Its higher terms cannot affect the
+second derivative because the open first face derivatives vanish.
+The summed zero on curls holds component by component and thus
+also in the full adjoint space. This proves the induction.
+The sum of the displayed local subtractions is taken into account
+in the subsequent higher-degree restorations. All operations
+have the same absolute path moment bounds as taking a fixed
+Taylor coefficient. Cutting whole labels at the end preserves
+the new property.
+
+Finally \(c_{SU(q)}(\diag(1,V))=c_H(V)\), and the difference
+between the embedded \(k_H(V)\) and \(k_{SU(q)}(\diag(1,V))\)
+is in the one-dimensional commuting diagonal direction and of
+order \(c_H(V)^3\) near the identity. This follows by expanding
+\(\operatorname{Im}\Tr e^A\) for traceless skew-Hermitian \(A\).
+The two parts remain orthogonal under residual transport. Thus
+the restriction of a regular base row square differs from the
+corresponding residual one only by a term of degree at least six
+on the regular branch.
+\end{proof}
+
+
+\subsection{The entrance hypothesis and the comparison}
+
+Fix orders for the pure gauge steps
+\[
+      p_b=40,\qquad k_b=128,\qquad N_b=300,\qquad D_b^{\rm Tay}=1500 .
+\]
+These refer respectively to the error power, grade cutoff, connected
+moment order and an auxiliary Taylor cutoff. Take \(\alpha>0\)
+sufficiently small depending only on these orders, the rank and
+fixed filter parameters. We give the order of the smallness
+requirements below. In particular \(\alpha\) can be fixed before
+\(\nu\), the grade cutoff of the theory with the scalar, and the
+large odd ratio \(L\). One may take \(\nu\) so small that any
+specified finite collection of powers of \(r^{-1}=g^{-\nu}\)
+is bounded by \(g^{-\alpha/2}\).
+
+Fix a constant \(\theta>0\) and \(0<\eps_0\le\eps\). Use the
+following conventions at coupling \(x\) in the pure gauge steps,
+\begin{equation}\label{sunbridge:scales}
+ t_x=\theta x^{1-\eps_0},\qquad b_x=\lceil\log^2(1/x)\rceil,\qquad
+ R_x=\lceil x^{-2\alpha} b_x^3\rceil,\qquad
+ D_x=\lceil x^{-\alpha} b_x^2\rceil .
+\end{equation}
+Let \(\mathcal B^H_x\) use just the plaquette sector of
+\eqref{energy:clipped-base}, the orientations and paths of that
+construction, \(k_H\), and the threshold \(t_x\). Write \(b_H\) for the small coefficient \(b_0\) in
+\eqref{energy:clip} on these steps. Its free
+kernels will be specified at each step. Use \(s=c_H(V_p)\)
+and the flags on all vertices incident to any \(s>t_x\).
+Write \(\mathcal G_x\) for the event that there are no flags.
+
+For a rectangle \(\Lambda\) of integer sides at the terminal
+mesh put \(Z^0_g(\Lambda)=Z^{[0]}_{\infty,\Lambda}(0)\)
+as in Theorem~\ref{sunpr:theorem}. The following hypothesis
+asks only for zero-source partition functions.
+
+\begin{definition}[Entrance comparison]\label{sunbridge:entry}
+On the two shapes \((l,2l,2l)\), \((2l,2l,2l)\), with \(g^2l\)
+in a fixed compact subinterval of \((0,\infty)\), assume
+\begin{equation}\label{sunbridge:entrance}
+ Z^0_g(\Lambda)=
+ e^{a(g)|\Lambda|+o(1)}
+ \int_{\mathcal G_g}
+  \exp\left(-g^{-2}\mathcal B^H_g+\sum_i\Phi_i\right)
+                      \prod_{e}\dd V_e .
+\end{equation}
+The coefficient \(a(g)\) and the lists of local formulas on the
+cover are common to the two shapes. Use probability Haar on \(H\)
+and the limiting free kernels for the ratio \(L\). Here \(o(1)\)
+is in the logarithm as \(g\downarrow0\). In particular an error
+\(O(g^{30}|\Lambda|)\) suffices.
+The \(\Phi_i\) are translates of real gauge-invariant local
+formulas on filled good boxes of radius at most \(g^{-\alpha}\),
+with signed coordinate symmetry of their sum. They have the
+form
+\[
+                       \Phi_i=-g^{-2}F_i+D_i^+ .
+\]
+Their germs in complexified real link logarithm coordinates have
+absolute suprema on the polydisc of radius \(g^\alpha\) summing
+to at most \(g^{-\alpha}\) per anchor, for \(F_i,D_i^+\)
+separately. Each is invariant under local gauges and agrees with
+its germ on the good box in a local axial gauge. The starting
+Taylor degrees of \(F_i,D_i^+\) are at least three and two,
+respectively. The sums of the two families separately have signed
+coordinate symmetry. Local invariant polynomials with these
+bounds suffice.
+\end{definition}
+
+We allow fixed constants and fixed logarithmic losses in the
+entrance bounds by slightly increasing \(\alpha\) within the
+permitted range. Only rectangles of the specified two shapes
+along the sequence actually used in \eqref{sunbridge:entrance}
+are needed. In particular this definition requires no control
+of a residual marginal at an arbitrarily prescribed large-field
+exterior.
+
+Write \(Z^H_x(a,b,c)\) for the pure Wilson partition function
+on \(H\) links of an \(a\) by \(b\) by \(c\) torus with
+exponent \(-\sum_p c_H(V_p)^2/(2x^2)\). Denote its ratio
+minus one at sides \(t,2t,2t\) as in \eqref{sunpr:ratio} by
+\(X^H_x(t)\). For \(h>0\) fix a sufficiently large even integer
+\(t_0\), and set \(\gamma=\sqrt{h/t_0}\).
+
+\begin{theorem}\label{sunbridge:theorem}
+For \(L\) sufficiently large and then \(t_0\) sufficiently large,
+the limit
+\begin{equation}\label{sunbridge:pureref}
+    X_H(h;t_0)=\lim_{j\to\infty}
+             X^H_{\gamma L^{-j/2}}(t_0L^j)
+\end{equation}
+exists. There are even integers \(l=l(g)\) with \(g^2 l\to h\)
+such that, under Definition~\ref{sunbridge:entry} on those sides,
+\begin{equation}\label{sunbridge:limit}
+               \lim_{g\downarrow0} x_*(l(g))=X_H(h;t_0).
+\end{equation}
+Here \(x_*\) refers to the theory with the scalar at its indicated
+value of \(g\). Thus \(X_H(h;t_0)<\sigma\), for \(\sigma\) of
+Theorem~\ref{sunpr:theorem}, suffices for the conclusions of that
+theorem at every sufficiently small \(g\). Its spectral lower
+bound can then be taken to be \(c_h g^2\) in the original terminal
+units, with \(c_h>0\) independent of \(g\).
+\end{theorem}
+
+We will also give finite compact integrals with a geometric
+error for \eqref{sunbridge:pureref}. We will also prove that the pure Wilson limit depends only on
+\(h\) and the group with its stated normalization.
+
+\subsection{Choice of periods and free data}
+
+Allow the two successive block ratios \(L+2\) and \(L\), using
+the first for \(m_1\) steps and the second for \(m_2\) steps.
+Write \(m=m_1+m_2\), let \(B_i\) denote the ratio in step
+\(i\to i+1\), \(0\le i<m\), and put
+\[
+ A_0^{\rm dil}=1,\quad A_i^{\rm dil}=\prod_{j<i} B_j,\quad
+ x_i=g\sqrt{A_i^{\rm dil}},\qquad l(g)=t_0 A_m^{\rm dil}.
+\]
+We can arrange
+\begin{equation}\label{sunbridge:round}
+       m_1=o(\log(1/g)),\qquad m_1,m_2\to\infty,\qquad
+                   x_m/\gamma\to1 .
+\end{equation}
+Indeed \(u=\log_L(L+2)\) is irrational since \(L,L+2\) are
+coprime. Put \(v=\log_L(\gamma^2/g^2)\) and take
+\(m_1\) between \(\lfloor\sqrt v\rfloor\) and
+\(2\lfloor\sqrt v\rfloor\) minimizing distance of
+\(v-u m_1\) to the integers. Consecutive multiples of an
+irrational number modulo one form nets of vanishing maximal
+gap as the length of the string increases, uniformly in the
+initial multiple. To verify it, choose a nonzero multiple within
+\(\delta\) of an integer by subdivision and take enough successive
+multiples of that small displacement to make a \(\delta\)-net.
+Every sufficiently long string contains a translate of this net.
+Now take \(m_2\) to be the nearest integer to \(v-u m_1\).
+
+In the last \(m_2\) steps use the cutoffs and thresholds of
+\eqref{sunbridge:scales} at
+\[
+          y_i=\gamma L^{-(m-i)/2},\qquad m_1\le i\le m .
+\]
+Before those steps use \(y_i=x_i\). This includes a fixed
+convention at the first output with \(i=m_1\). The actual
+action and the normalized block noise always use \(x_i\).
+By \eqref{sunbridge:round}, uniformly over the steps,
+\(y_i/x_i\to1\), and the ratios of successive thresholds
+are at most \(2\sqrt{B_i}\). This convention keeps all
+cutoffs identical in the two calculations at any fixed number
+of levels from the end. For the pure Wilson calculation
+\eqref{sunbridge:pureref} use only ratios \(L\) and \(y_i=x_i\).
+In either case the shortest period at level \(i\) is
+\[
+       t_0 A_m^{\rm dil}/A_i^{\rm dil}
+        =t_0 x_m^2/x_i^2\asymp h/x_i^2 .
+\]
+Consequently it contains all fixed multiples of \(R_{y_i}\)
+needed below for sufficiently large \(t_0\), uniformly over
+the steps. The use of a lower bound on all periods here is
+important for keeping normalization factors proportional
+to the volume.
+
+
+\para{Unequal ratio steps}
+Propositions~\ref{flat:prop} and~\ref{flat:gap} apply with
+\(B_i\) in place of \(L\). To check this, first use finite
+preceding depths. In the expansion following
+\eqref{flat:covrec}, use \(P\) equal to the product of all
+previous ratios and replace \(L^j\) in the noise sum by
+\(P_j\), the product of the last \(j\) ratios, \(P_0=1\).
+Indeed the centered box filters compose by the sine quotient
+and the straight line filters compose by concatenation, also
+for different ratios. The counting factor is multiplicative.
+All alias bounds in \eqref{flat:split} apply at the indicated
+product with \(P_j\ge L^j\), so the noise sum and its analytic
+bounds remain uniform. The identity \eqref{flat:hh} uses the
+same total product \(P\) for every principal factor. The
+one-step column formulas, the deficit bounds and the tree
+inequalities then use just the one-step ratio and these common
+metric estimates. Choose the positive-depth constants in
+\eqref{flat:rows} in the common ranges of that proof, also
+in the preceding construction with the scalar.
+
+For the entrance in \eqref{sunbridge:entrance} let the depth
+of the preceding \(L\) steps tend to infinity. As in
+Section~\ref{flat:limits} the bare part tends to its limiting
+filter and the propagated noises form an absolutely convergent
+sum. When the last \(j\) ratios were all \(L\), the first \(j\)
+noise terms agree with those of the limiting ratio-\(L\)
+calculation, and the remaining sum is \(O(L^{-2j})\).
+The metric, and the columns and conditional inverses for
+another \(L\) step, therefore converge to those of that
+calculation in the exponentially weighted bounds. This also
+holds starting at finite Wilson depth, by the bare estimate
+of Section~\ref{flat:limits}.
+
+\subsection{Stability of the pure gauge coefficients}
+\label{sunbridge:coeff}
+
+Work on the cover with the pure gauge formal rule of
+Section~\ref{formal:map}. Use the predictors for \(H\) and
+omit every scalar coordinate. At the entrance take the full
+uncut regular gauge base and add \(\sum_i F_i\) to the
+classical action and \(-\sum_i D_i^+\) to the index-one action
+in \eqref{formal:jet}. For the comparison starting at finite
+Wilson depth take the Wilson action. The free data are as
+above. Record all pure constants at each step.
+
+We use the norm \eqref{formal:norm} on translation kernels
+of the \(d\) link arguments, with width
+\[
+                        \omega_i=c_L x_i^\alpha
+\]
+for a sufficiently small fixed \(c_L>0\). Let \(S(i)\)
+denote the collection of dynamical coefficients through grade
+\(k_b\). Denote by \(S^\infty\) the stationary collection for
+the fixed ratio \(L\) with limiting free data.
+
+\begin{lemma}\label{sunbridge:stability}
+The collection \(S^\infty\) exists. For the above entrance
+and the Wilson calculation,
+\[
+     |S(i)|_{\omega_i}\le C_L x_i^{-C\alpha}.
+\]
+Along either calculation, at any fixed number \(d_0\ge0\)
+of steps before the end, \(S(m-d_0)\) tends to \(S^\infty\)
+at a positive width depending on \(\gamma,d_0,L\). The
+exponent constant \(C\) in the first bound can be fixed
+before \(L,\alpha\).
+\end{lemma}
+
+\begin{proof}
+The tree quadratic kernel is the free one. The classical
+smooth tests through spatial weight four agree with Wilson's.
+For the full uncut base this follows because the transported
+curvature at a smooth sample has order two and the metric
+at zero momentum is \(I\). The exponentially summable path
+moments justify taking the fixed Taylor orders. For each
+entrance \(F_i\), a smooth sample of scale parameter \(\zeta\)
+in Section~\ref{formal:tests} has plaquettes \(O(\zeta^2)\).
+A tree gauge on its finite box therefore has link logarithms
+\(O_{g}(\zeta^2)\). The local order-three vanishing gives
+\(O_g(\zeta^6)\), which suffices for the zero tests. These
+tests propagate by the stationary argument of
+Lemma~\ref{formal:profiles}. For each positive loop index
+there is no invariant one-link coefficient. The quadratic
+constant moment vanishes by transversality, the first
+moments by inversion in midpoint coordinates, and the
+cubic constant moment by inversion. These are exactly the
+cancellations of Section~\ref{formal:contraction} after
+deleting the scalar sector. They apply to differences as well.
+In particular there is no scalar mass coordinate to tune.
+
+Use the triangular rule \eqref{formal:tri}, subtracting the
+Wilson kernels at tree order. In
+Lemma~\ref{formal:diagonal} the input width can now be
+\(\omega_i\) and the output width \(\omega_{i+1}\). In the
+unsubtracted product bound the exponent on the input diameter
+is \(\omega_{i+1}/B_i\le\omega_i\). The Taylor subtractions
+at bounded displacement use the same common upper bound
+on the widths. With \(s=\max(0,5-j-d)\) the diagonal norm
+is at most \(C_{k_b}/B_i\le L^{-3/4}\) by taking \(L\)
+large. The same estimate holds at fixed width.
+
+For the forcing in \eqref{formal:tri} the polynomial bound
+of Lemma~\ref{formal:continuity} uses no inverse power of this
+shrinking input width. Indeed there are no external Taylor
+shifts in the present recursion. In a connected contraction
+the diameter in output units is bounded by the sum of the
+input diameters divided by \(B_i\), the lengths of the
+propagators and columns in output units, and a bounded
+constant per vertex. The fourth-degree polynomial in the
+diameter is bounded by a fixed constant times the product
+of the corresponding fourth-degree weights. The exponential
+uses \(\omega_{i+1}/B_i\le\omega_i\) on the input kernels.
+The extra distances of flat lines, relative-coordinate changes
+and the centering gauge have their fixed exponential sums.
+Thus the anchored spanning-tree proof gives bounds by
+polynomials in the earlier coefficient norms with constants
+\(C_L\) and degrees depending only on the fixed grades.
+The same proof by telescoping gives the corresponding
+Lipschitz estimates. For two inputs subject to one step of
+the same ratio and with different free data, one can also
+replace a free kernel at a time. This gives the same
+polynomial bound times their difference in a fixed
+exponential norm.
+
+Here is a quantitative induction. Put \(v=g\) in the entrance
+case and use the bare coupling for the Wilson calculation, so
+\(x_i=v\sqrt{A_i^{\rm dil}}\). Initially the coefficient norms
+are bounded by \(C_L v^{-C\alpha}\). Cauchy's estimate at
+fixed order, counting at most \(C g^{-3\alpha}\) possible
+link positions per slot, gives this bound from the
+entrance comparison, since \(\omega_0 g^{-\alpha}\) is bounded.
+In increasing triangular order one has bounds
+\begin{equation}\label{sunbridge:delay}
+            C_L(1+v^{-C_d\alpha}L^{-i/2})
+\end{equation}
+for each remaining position, where \(C_d\) may depend also
+on the loop index. Substitution of the earlier bounds in
+a fixed polynomial gives a bound of the same form with a
+larger \(C_d\), because every decaying product has at least
+one factor \(L^{-i/2}\). Summing against the diagonal
+contraction \(L^{-3/4}\) proves \eqref{sunbridge:delay}.
+All the exponents here are determined by the finitely
+many degrees before choosing \(L\). Since \(B_i\le L^2\),
+choosing \(\max_d C_d\alpha<1/4\) implies
+\[
+            v^{-C_d\alpha}L^{-i/2}
+             \le x_i^{-C_d\alpha}L^{-i/4}.
+\]
+This proves the bound and discards the effect of the possibly
+large initial norms at the terminal scales.
+
+For fixed \(L\) the Wilson formal coefficients converge in
+a fixed positive width by the same triangular contraction,
+using the converging free operators. This constructs
+\(S^\infty\). For convergence in the mixed calculation use
+the last \(j\) steps before \(m-d_0\), with \(j\) fixed
+initially. They all have ratio \(L\) eventually, and all
+their free data converge. At the first remaining coefficient
+the forcing therefore converges. Inductively the earlier
+coefficients converge at each of these steps, at a width
+at least a fixed positive fraction of its limiting
+\(\omega_i\). Use, for example, half the limiting widths
+throughout the last \(j\) steps, so that the same increasing
+width calculation applies. The limiting upper bound on
+the initial discrepancy of these \(j\) steps is at most
+\(C_L\) independently of \(j\), by \eqref{sunbridge:delay}
+with \(i=m-d_0-j\). The terminal discrepancy in the current
+position has upper limit bounded by \(C_L L^{-3j/4}\).
+Letting \(j\to\infty\) proves convergence in every position.
+\end{proof}
+
+
+\subsection{The exact pure gauge steps with long short-action supports}
+\label{sunbridge:exact}
+
+Use the following prescribed representatives at positive levels.
+Subtract the full regular gauge base, and realize the remaining
+jets by the gauge part of the lift of
+Lemma~\ref{sunjet:lift} and Proposition~\ref{sunjet:reps}.
+At each grade use fixed paths and linear choices, and cut whole
+labels at total radius and path length \(D_{y_i}\), allowing a
+fixed multiple in this cutoff. Keep the separate base cutoff
+\(b_{y_i}\). The new tree corrections start in degree three in
+the independent transported faces. Indeed the quadratic
+translation kernel of the full base already agrees, so the lift
+starts at degree three. Positive-loop dynamical terms start at
+degree two. Pure constants of a step are set aside. At level
+zero use the entrance formulas themselves, or the actual Wilson
+action for the other calculation.
+
+We spell out the estimates needed to apply the exact integration
+of Proposition~\ref{sungas:step} in this setting. A short
+interaction can now have radius exceeding any fixed power of
+the logarithm at the entrance. Freezing a neighborhood of that
+radius at every failed plaquette would cost more than the rare
+event estimate permits when \(\eps_0\) is very small.
+
+\begin{proposition}\label{sunbridge:step}
+On the two rectangles of the comparison, use
+\eqref{sungas:density} with the prescribed gauge base, the
+preceding short terms and the flags at \(t_{y_i}\).
+For \(0<\eps_1\le\eps_0\) use the normalized remainder
+ball
+\begin{equation}\label{sunbridge:bounds}
+  \|E\|_{\mathrm a}\le x_i^{p_b},\qquad
+  \|K\|_{\mathrm h}\le e^{-x_i^{-\eps_1}},
+                        \qquad R=R_{y_i}.
+\end{equation}
+Its norm is the maximum of the two left sides divided by
+their respective right sides. At fixed prescription the exact
+integration sends this ball to the next ball and contracts
+differences by at least the factor \(1/4\) in these norms.
+Every scalar set aside in the step is the exponential of a
+real constant independent of the remainders times the number
+of output sites, with the same constant on both rectangles.
+The assertions are uniform in the number of steps when
+\(\gamma\) is sufficiently small.
+\end{proposition}
+
+\begin{proof}
+Write \(x=x_i,\ x'=x_{i+1},\ B=B_i,\ y=y_i\), use primes
+at the next scale, and write \(b=b_y,\ t=t_y,\ R=R_y\).
+In estimates below a loss written
+\begin{equation}\label{sunbridge:loss}
+                   C_L(1+b)^C x^{-C\alpha}
+\end{equation}
+uses an exponent on \(x^{-\alpha}\) depending on the fixed
+orders only. The exponent may increase a fixed finite number
+of times. To justify choosing \(\alpha\) in advance, we track
+the sources of those powers. A power of an arbitrary cluster
+size in a bound per vertex will always be dealt with by
+the support exponent or the stated tree bound.
+
+\para{Analytic formulas}
+In the gauge lift at a fixed degree the coefficient and range
+losses in Section~\ref{alg:section} are polynomial and linear,
+respectively, in the input range. Thus passing from a width
+\(\omega_i\) to a sufficiently small fixed multiple of it in
+the lift costs a fixed power of \(1/\omega_i\).
+For example a factor \((1+d)^a\) on a displacement of size
+\(d\) is bounded by \(C_a(1+\omega_i^{-a}) e^{\omega_i d/2}\).
+A path of length at most a fixed multiple of \(1+d\)
+adds only a fixed power at any retained Taylor order.
+There are finitely many lift and realization operations in
+constructing the representatives from the canonical kernels at
+one level. They are performed anew from the kernels of
+Lemma~\ref{sunbridge:stability}. Their losses do not compound
+in the number of levels. This gives \eqref{sunbridge:loss}
+for the coefficient sums with weight \(e^{c_L x^\alpha d}\)
+on total path length. The discarded tails, including any
+required fixed number of moments, are therefore bounded by
+\(C_L e^{-c_L b}\) after decreasing the rate, by the choice
+of \(D_y\). The direct entrance formulas already fit this
+range. On a complex polydisc of inverse polynomial radius
+in \(1+b,x^{-\alpha}\), analytic sums after removal of the
+explicit coupling powers have bound \eqref{sunbridge:loss}.
+For the path realizations use
+\((1+C_q z)^{C_L D_y}\) for a product at radius \(z\).
+The exponent of the required inverse radius can be chosen
+independently of \(L\). For the entrance use the stated
+polydisc. On good boxes with any fixed enlargement of the
+threshold, a local axial gauge gives link size at most
+\(C_L(1+R)^2t\) by the elementary plaquette exchanges.
+Thus the tree and positive-loop short exponents, summed
+through a site, cost respectively
+\[
+                  x^{-2}t^3,\qquad t^2
+\]
+times \eqref{sunbridge:loss}, by their starting degrees.
+This uses a common dilation in Cauchy's estimate and includes
+the polynomial count of possible anchors for a hit.
+
+\para{Two radii in the exact expansion}
+Use the pure gauge rows of Section~\ref{energy:section} with
+ratio \(B\), and the \(H\) predictor of Section~\ref{sunenergy:section}.
+The noise, compact Haar Jacobian and all tree restrictions are
+the gauge ones. Use the small radii \(b^3,(b')^3\) throughout
+the energy and affine calculation. The estimates there use no
+long analytic corrections in the definitions of the mixed
+rows, copied fields, free precision or mean. In
+Lemma~\ref{energy:reserve} keep just the plaquette and link
+noise terms. The same absorption works with
+\(t'/t\le 2\sqrt B\), first taking \(L\) large and then
+the noise threshold constant large. In the comparison on
+unaffected patches take the auxiliary length
+\(T=t x^{-1/8}\). Only gauge nonlinearities occur there,
+with costs \(C_L(1+b)^C t T^2\) and \(C_L(1+b)^C t^2 T\)
+in \eqref{energy:unaffected}. Both are \(o(t^2)\) after
+any fixed logarithmic losses. The affected-patch proof is
+unchanged since \((1+b)^C t/T=o(1)\). The pure gauge
+analytic error in \eqref{energy:error} on the active
+stencils is \(C_L(1+b)^C t^3+C_L e^{-c_L b}\).
+Indeed the analytic plaquette, transport and noise errors
+in each vector after its linear variation are
+\(O_L((1+b)^C t^2)\). They multiply a vector of size
+\(O_L((1+b)^C t)\) in the energy identity. The same estimate
+from below holds at missing rows by retaining the nonnegative
+squares as in that lemma.
+
+Use the affine substitution and scalar
+\eqref{sungas:scalar}, with the scalar-field blocks deleted.
+The conditional gap and the exponential inverse bounds are the
+gauge blocks of the earlier proofs. The no-seed mean estimate
+\eqref{sungas:mean} has right side
+\(C_L(1+b)^C t(t+e^{-c_Lb})\), since there are no terms
+multiplying an input scalar. This leaves the same strict
+default plateaus at \(|Z_i|\le c_L t/x\) on the read blocks.
+The number of frozen coordinates per seed is
+\(O_L((1+b)^9)\). The cost of their normalizations and tags
+is \(O_L((1+b)^9(1+|\log x|))=o_L(x^{-2\eps_0})\).
+Keep the seed construction of the proof of
+\eqref{sungas:seed} at these small radii, with one change.
+Omit \emph{all} incoming prescribed short corrections
+\(\Phi_i\) from the compulsory seed products. This leaves that
+bound valid by its proof, which used only absolute bounds for
+the short corrections. Each rare numerical test still involves
+a Gaussian set of radius at most \(C_Lb^2\), independent of
+the supports of the \(\Phi_i\). Successive deletion of
+overlaps therefore gives the joint cost
+\(\exp(-c_L x^{-2\eps_0}/(1+b)^9)\) per rare occurrence,
+even when the other labels have larger supports. Neither of
+these two estimates pays a power of \(R\) in its negative
+exponent.
+
+For each incoming \(\Phi_i\) insert one optional factor.
+If any seed is within \(400(b')^3\) of its entire projected
+filled numerical box, take
+\(\exp(\one_{G_{X_i}}\Phi_i)-1\) on the actual fine
+variables. Here and below distance to a box means the
+minimum distance. If there is no such seed, take the
+exponential minus one of its regular analytic formula after
+the no-hole substitution. In the latter case all the
+affine stencils used by this label are the no-hole ones.
+On the intact sector every relevant fine length is on its
+small branch, hence the two choices give the original
+exponent exactly on the respective sectors. On expanding
+other defaults, use the analytic formula on the full
+bounded Gaussian domain in the second case. For an entrance germ use an axial tree
+in its box and evaluate the germ on the resulting logarithms.
+This defines a gauge-invariant extension since a gauge change
+conjugates every tree-fixed link by the common root gauge. The
+conjugation identity continues from the real good neighborhood,
+and all logarithms remain inside the analytic polydisc by the
+plaquette estimate. Its fine lengths are at most \(C_Lt\) by the mean and chart
+estimates. In the first case the good predicate itself
+supplies the domain, and a zero predicate gives zero for
+the optional factor. Both estimates of the short exponents
+above thus apply on the domains where they are needed.
+
+Use overlap supports containing the projected box, its halo
+of queries for these choices and all the original numerical
+reads. Their radius is at most \(C R'\) because
+\(D_y/B+C_L b^2=o(R')\) as \(x\downarrow0\).
+The actual seed neighborhoods, tests and integration
+supports used in defining the compulsory factors can be
+kept at their original small radii. In particular making
+one long query does not enlarge the frozen set. A selected
+optional term in the first case overlaps a compulsory
+component by its query. A selected term in the second
+case uses the same enlarged support to test absence of
+seeds. This gives precisely the dependence rule in the
+proof of \eqref{sungas:bulk}. Changing a queried decision
+forces overlap, and an omitted optional term imposes no
+condition. Thus the disjoint component identity and its
+converse apply, with no new multiplicity. In the connected
+moments with empty geometry only the second case occurs.
+
+
+\para{Summation at the larger radius}
+Use \(R,R'\) for the cover norms and for enlarging the
+integration supports of inherited labels. Here
+\(R/R'\le C B^\alpha\), since \(b/b'\) is uniformly bounded,
+and \(R'\le C R\). The projection estimate
+\eqref{sungas:projection} becomes
+\[
+           d_{R'}(\widehat X)
+                   \le C_{\rm p}(1+B^{-1+\alpha} d_R(X)).
+\]
+Indeed a tour of a covering has length at most \(C R d_R(X)\)
+before projection. Break the tour into pieces of length at most
+\(B R'\). Each projected piece and the added \(20R'\)
+neighborhood fit a bounded number of \(R'\) balls. The
+constant \(C_{\rm p}\) is numerical for \(\alpha<1/4\).
+At every fixed support exponent needed in the tree estimates,
+\(B^{-1+\alpha}\) gives the same spare exponential as before
+for sufficiently large \(L\). Counting old anchors at a hit
+costs at most \(C_L (1+R)^3\) after using the spare exponential.
+In each connected family estimate the overlap cost per vertex
+is bounded by \(C(1+R')^3\) times the hit sum at the next
+support exponent. This is the same rooted tree estimate as in
+Section~\ref{sungas:section}. The large factors \(R^3,(R')^3\)
+are bounded by \eqref{sunbridge:loss}.
+
+For the regular list \(\psi\) of \eqref{sungas:short} this
+gives at any of these fixed exponents
+\[
+        \|\psi\|_{\mathrm h,s}
+              \le C_L(1+b)^C x^{-C\alpha}
+                             (x^{-2}t^3+t)\le x^{3/4}.
+\]
+In fact the affine mean squares cost \(O_L((1+b)^Ct^4/x^2)\)
+up to exponentially small errors, the paired determinant
+traces cost \(O_L((1+b)^Ct)\) by the difference of the flat
+powers, and we proved the remaining estimates above.
+The same bound suffices for the incoming short factors in
+the presence of seeds. Take the extra weights of the proof
+of Proposition~\ref{sungas:step} with \(\delta=1/4\),
+\(P=p_b\), namely \(x^{-1/4}\) per short occurrence,
+\(x^{-p_b+1/16}\) per regular remainder, and \(x^{-p_b-20}\)
+on the tiny and rare factors. The seed products keep their
+exponential reserves. All weighted hits, including the extra
+overlap cost, are bounded by \eqref{sunbridge:loss} times
+\(x^{1/16}\) or a superpolynomially small quantity. This
+uses the small radii in the rare and seed probabilities.
+The counts for seed components are the original tours at
+radius \(O((b')^3)\). One can increase every elementary
+weight by a fixed factor and still apply the connected
+component, regular logarithm and forced regrouping estimates
+of that proof. In particular the forced output is bounded by
+\(e^{-c_L x^{-2\eps_0}}\) in hit norm, also for normalized
+differences after reducing \(c_L\). No division by a forced
+coefficient is involved.
+
+Retaining \eqref{sungas:bulk} through \(N_b\) now leaves
+a tail of order \(x^{(N_b+1)/4}\) in hit norm. Terms with
+a tiny, rare or seed factor in the regular error are
+\(O(x^{p_b+10})\) at zero input remainders. For a normalized
+difference in a regular term with another occurrence the
+bound is \(O(x^{p_b+3/16})\) before any remaining costs
+\eqref{sunbridge:loss}, by undoing the weights. The isolated
+regular input projects without an increase of its supremum.
+Its anchor has \(B^3\) preimages and at exponent one the
+cover estimate costs at most \(e^{C_{\rm p}}\). This term
+therefore contributes \(e^{C_{\rm p}}B^{3-p_b/2}\) in the
+normalized output norm. This last estimate uses no volume
+factor involving \(R\).
+
+\para{Matching in pure gauge variables}
+We include details of the truncation and translation estimates
+since the entrance interactions need not have uniformly
+bounded range. A surviving cumulant of at most \(N_b\)
+short factors has a connected numerical stencil of diameter
+at most \(C_{L,N_b}(D_y/B+b^2)\), with overlap and predicate
+supports inside \(C_{N_b}R'\) of its anchor. This follows by
+the connectedness of its Gaussian reads, with the one-factor
+case included. Enclose all stencils for a given translate in
+a common good box when comparing homogeneous polynomials.
+Use the regular analytic formulas on the numerical boxes.
+On these good boxes the coarse link logarithms in an axial
+gauge cost \(C_L(1+R)^2t'\) and the variables \(Y=xZ\)
+cost \(C_Lt\).
+
+Expand the connected products through total degree
+\(D_b^{\rm Tay}\) in coarse logarithms and \(Y\). Common-dilation
+Cauchy estimates as in the proof of \eqref{sungas:difference}
+give the error per anchor
+\[
+           C_L(1+b)^C x^{-C\alpha}
+                x^{(1-\eps_0)(D_b^{\rm Tay}+1)-2N_b} .
+\]
+Indeed the analytic polydiscs for the affine substitution use
+inverse polynomial radii in \(1+b\), by the bounded power
+series on the no-hole stencils. For the incoming representatives
+composition may additionally shrink the radii by a power of
+\(x^\alpha\), by the path and chart estimates above. There
+are only \(D_b^{\rm Tay}\) differentiations and at most
+\(N_b\) vertex placements in this estimate, each costing at
+most a fixed power of \(1+R\). Delete the quadratic and lower
+classical terms of the individual vertices before contracting,
+at cost \(C_L(1+b)^C x^{-2N_b-C\alpha}e^{-c_L b}\) by
+Section~\ref{energy:jets} and the full flat mean identity.
+The incoming tree representatives already have the required
+starting order. The replacement of the bounded normal moments
+by unrestricted ones costs a superpolynomially small error
+by their Gaussian tail.
+
+Connected pairings leave a term with \(d\) external link
+logarithms and power \((x')^{2j-2}\), with \(j\ge0\) and
+\(d+2j-2\) the sum of the incoming grades minus two per
+vertex. After the above deletions each such summand in the
+grade count is positive. Thus \(N_b\) suffices through
+\(k_b\). For a list of \(a\) vertices at retained grade
+the total degree before pairing is at most \(k_b+2a\),
+which is less than \(D_b^{\rm Tay}\). A discarded grade
+costs at most
+\[
+       C_L(1+b)^C x^{-C\alpha}
+                     x^{(1-\eps_0)(k_b+1)-2}.
+\]
+The factors \(B^{1-j}\) from changing coupling are included
+in the fixed constants. The translation comparison with the
+formal stationary rule is \eqref{sungas:difference} with the
+scalar and all external test slots deleted. In that comparison
+the path lengths now have weight \(e^{c_L x^\alpha d}\)
+instead of a fixed width. Each fixed path moment costs at
+most \eqref{sunbridge:loss}. The truncation at \(D_y\)
+still has exponentially small error in \(b\), and the free
+operators in the substitution use their original fixed
+exponential widths. The product estimates with a shared
+position follow by the same spanning-tree summation, and
+a winding error retains an exponential in \(x^\alpha\)
+times the shortest period. This too is smaller than
+\(e^{-c_L b}\) on the present rectangles. Hence the difference
+of translation kernels through the retained grades is
+bounded by \(C_L e^{-c_L b}\). The equality for the full kernels
+uses the affine and stationary Taylor expansions of the same
+local slice integral, exactly as in the proof of
+\eqref{sungas:difference}. All constants recorded at this step
+are the formal constants, with the flat determinant removed.
+
+
+For the indicator restoration the pure gauge case is simpler.
+A retained tree polynomial after pairing has at least three
+external link arguments. In fact a connected tree of \(k\)
+classical vertices has at least \(3k-2(k-1)=k+2\) of them.
+At loop one there is no retained constant since the
+grade-minus-two count is positive. A higher-loop constant
+costs at least \(x^2\) before the polynomial losses.
+A linear invariant is absent by the constant \(H\) symmetry.
+To pass to independent faces in a good box first take the
+local tree gauge. Its link logarithms start at degree one
+in the face variables. Thus this operation keeps the
+starting orders just stated. The finite-range lift and
+the null relation in Lemma~\ref{sunjet:lift} then apply in
+increasing degree. The lift of each exponentially small
+translation array costs only the polynomial range factors
+\eqref{sunbridge:loss}. For each null relation the translated
+primitive has the same degree. Its realized tree value is
+bounded by \eqref{sunbridge:loss} times \(t'^3/(x')^2\)
+and its positive-loop value by the same loss times \(t'^2\).
+The cube terms increase the degree upon realization, by
+the ordered cube product. No scalar primitive occurs.
+Consequently the changes to common masks, and the removal
+of the masks on extracted pure constants, have hit bounds
+that are positive powers of \(x\). They are supported on
+witnessing flags exactly as in the indicator restoration
+following \eqref{sungas:difference}. Only the old domains
+are needed to estimate these changes. Expanding their
+exponentials and joining all overlaps to the forced
+components keeps the forced estimates at a reduced rate.
+The corrections are independent of the input errors.
+
+For clarity about the small parameter, all losses
+\eqref{sunbridge:loss} in this proof use finitely many
+powers determined by the four stated orders. The elementary
+inputs are fixed-order counts of positions in a ball of
+radius \(C_L(1+R)\), fixed-order path moments and the
+polynomial finite-range divisions of Section~\ref{alg:section}.
+The finite Taylor steps of the latter use the same degrees
+at any \(L\), and fixed-length predictor stencils have
+constants depending on \(L\) only. In the three connected
+expansions the overlap factors are charged at each vertex
+before summing the trees. They are fixed powers per
+vertex, independent of the size of the tree. Thus take
+\(\alpha\) small enough that the exponents \(C\alpha\)
+in each of the resulting error, hit and per-vertex bounds
+are below \(1/64\), in addition to the restriction in
+Lemma~\ref{sunbridge:stability}. The logarithmic factors
+can be absorbed into a further \(x^{-1/64}\) by reducing
+\(\gamma\) after \(L\) has been chosen. The two Taylor
+exponents above exceed \(p_b+20\) with these losses.
+The final regular matching error has norm at most
+\(x^{p_b+5}\), and the estimates on differences yield
+the claimed contraction, since \(3-p_b/2=-17\).
+The forced estimates imply the required bounds for
+\(\eps_1\le\eps_0\).
+
+Finally, the trace polynomial in \eqref{sungas:scalar}
+has range \(C_L b^2\) and hence no winding path on either
+rectangle. The multiplicities of Haar factors and noise
+normalizations per block are the same on both. The formal
+pure terms are placed by translation, with all winding
+errors left in the remainder lists. Therefore the extracted
+logarithmic scalars are exactly proportional to output
+volume as claimed.
+\end{proof}
+
+\subsection{A comparison using a finite number of last steps}
+
+\begin{proof}[Proof of Theorem~\ref{sunbridge:theorem}]
+The entrance integral in \eqref{sunbridge:entrance} has
+\(E=K=0\) in the pure gauge density convention. Indeed, no
+forced coefficient is available to cover even one flag. On
+the empty flag set all prescribed masks are one. For a pure
+Wilson start use the initialization of
+Section~\ref{sungas:section} with the scalar deleted. More
+explicitly, at a plaquette with \(s>t\) the additional exponent
+is \(-x^{-2}(s^2/2-b_Hts)\), where \(b_H\) is the small clip
+coefficient in \eqref{energy:clip}. Group the incident flags
+as in that initialization. One plaquette witnesses at most
+four flags and the cost per witness is at least
+\(c(t/x)^2\). The resulting forced sum has the bound
+\eqref{sunbridge:bounds}, and \(E=0\). Both calculations
+have real nonnegative integrands. At each step the positive
+normalized block kernels preserve this property, and each
+extracted scalar cancels in the ratio.
+
+Fix an integer \(j\ge0\). For either calculation with at least
+\(j\) remaining steps of ratio \(L\) at the end, compare with
+the following modified calculation. At level \(m-j\) reset both
+remainder lists to zero, leaving the prescribed short and base
+terms unchanged. Continue the \(j\) integrations exactly. The
+modified calculation also starts with a nonnegative integrand,
+namely the prescribed exponential restricted to the no-flag
+domain at that level. The contraction of
+Proposition~\ref{sunbridge:step} gives at the common end
+a distance at most \(4^{-j}\) in the normalized remainder
+balls. This comparison is made within each calculation,
+so their different prescribed kernels need no interpolation.
+
+We record a uniform elementary estimate for logarithms at
+that end. Let \(V_0=(2t_0)^3\). At this fixed mesh the summed
+suprema of all masked short exponents through one site, or per
+anchor, are at most one by the estimates above, for small
+\(\gamma\) and sufficiently late members of either sequence.
+The regular errors and forced terms have absolute sums at most
+\(V_0\) each. Dropping exclusions in the majorant of the forced
+products gives \(e^{V_0}\), and telescoping at one factor for
+two lists gives \(V_0 e^{2V_0}\) times their normalized distance.
+The difference of the integrals is therefore bounded by
+\(2 V_0 e^{5V_0}\) times that distance. There is a common
+positive lower bound on both integrals. Choose \(\delta>0\)
+with \(4\delta<t_\gamma\). Restrict each link to
+\(c_H(V)\le\delta\). All flags are absent, every length is
+at most \(4\delta\), and the absolute row bounds of the
+regular base give \(\mathcal B^H\le C_{\rm row} V_0\delta^2\).
+Here \(C_{\rm row}\) can be taken from a common upper bound
+on the absolute row sums of the free factors. The actual
+terminal coupling is at least \(\gamma/2\). With
+\(m_\delta\) the Haar mass of this link ball a lower bound is
+\[
+             a_0=m_\delta^{3V_0}
+              \exp\{-2V_0-4 C_{\rm row}V_0\delta^2/\gamma^2\}.
+\]
+Nonnegativity of the represented densities justifies restriction,
+regardless of the signs of individual forced coefficients.
+It follows that the change of the logarithm of the ratio
+from the reset is at most
+\begin{equation}\label{sunbridge:reset}
+       C_0\,4^{-j},\qquad
+       C_0=6 V_0 e^{5V_0}/a_0 .
+\end{equation}
+The important uniformity here is in \(j\). The size of the
+volume \(t_0^3 L^{3j}\) at the reset does not multiply this
+error.
+
+By cancellation of the extracted scalars, the modified ratio
+can be evaluated directly at the reset. For fixed \(j\)
+this is a compact integral on each of two fixed tori with
+shorter side \(t_0 L^j\). In either calculation the thresholds,
+integer cutoffs, masks and paths there are eventually those
+for \(y=\gamma L^{-j/2}\). The actual coupling tends to \(y\).
+The free kernels converge by the last-run estimate, and all the
+prescribed coefficients converge by Lemma~\ref{sunbridge:stability}.
+The chosen lifts and truncations are continuous for these fixed
+widths and cutoffs, by the polynomial bounds for the divisions
+in Section~\ref{alg:section}. The limiting representatives can
+equivalently be defined by this coefficient limit. The integrands
+on the no-flag domains converge with a common finite bound at
+each fixed \(j\), and their integrals are positive by the same
+link-ball restriction. Denote the common limit of the logarithm
+of this modified ratio by \(U_j\).
+
+In particular \(U_j\) has the following purely finite-dimensional
+description. Use the coupling \(y=\gamma L^{-j/2}\), the limiting
+free base and the prescribed cutoff representatives of
+\(S^\infty\) on \(H\) links. Take the logarithm of the ratio in
+\eqref{sunpr:ratio} of the two no-flag integrals of their
+exponentials with \(t=t_0 L^j\). This description uses no
+massive-variable integration and no signed error lists.
+
+For each fixed \(j\), the upper limit of the absolute difference
+of the logarithm of either original ratio from \(U_j\) is at
+most \(C_0 4^{-j}\), including the \(o(1)\) entrance error
+in the comparison with the scalar. Applying this first to
+the pure Wilson sequence gives
+\[
+            |U_j-U_k|\le C_0(4^{-j}+4^{-k}).
+\]
+It follows that both sequences of logarithms tend to the
+same finite limit. This proves \eqref{sunbridge:pureref}
+and \eqref{sunbridge:limit}. If the limiting ratio minus
+one is below \(\sigma\), choose \(x_0\) strictly between
+it and \(\sigma\). Theorem~\ref{sunpr:theorem} applies
+for all sufficiently small \(g\), and
+\eqref{sunpr:gap} gives the asserted uniform order since
+\(g^2 l\to h\).
+\end{proof}
+
+In particular a sufficient inequality involving a fixed pair of
+compact pure gauge integrals is
+\begin{equation}\label{sunbridge:test}
+                 U_j+C_0 4^{-j}<\log(1+\sigma)
+                 \qquad\text{for some finite } j .
+\end{equation}
+There is no upper bound on \(j\) depending on the Higgs
+coupling. Given a strict inequality in the limiting pure
+gauge test, \eqref{sunbridge:reset} guarantees one such
+finite \(j\). The estimate for \(C_0\) is intentionally
+crude. Neither this estimate nor the weak-coupling integrations
+prove the strict inequality.
+
+
+\subsection{A Wilson cutoff estimate and arbitrary periods}
+\label{sunbridge:arbitrary}
+
+\begin{corollary}\label{sunbridge:wilson}
+At the fixed \(h,t_0,\gamma\) of Theorem~\ref{sunbridge:theorem}
+there is a finite \(C_L\), independent of \(j,m\), such that
+for \(0\le j<m\)
+\begin{align}
+ &\left|\log(1+X^H_{\gamma L^{-m/2}}(t_0 L^m))
+                     -\log(1+X_H(h;t_0))\right|  \notag\\
+ &\hspace{12mm}\le
+  2 C_0\,4^{-j}
+       + C_L V_0 \gamma^{-2} L^{4j-(m-j)/2}.
+                                                  \label{sunbridge:rate}
+\end{align}
+In particular \(m=12j\), \(j\ge1\), gives geometric accuracy
+using only the finite pure Wilson ratios.
+\end{corollary}
+
+\begin{proof}
+At fixed ratio, for the Wilson start the formal coefficient
+differences from \(S^\infty\) at depth \(u\) are
+\(O_L(L^{-u/2})\) in a common fixed positive width. In the
+induction of Lemma~\ref{sunbridge:stability} one may now keep
+the width fixed and the input norms are bounded. The free
+data differ by \(O_L(L^{-2u})\). At each position the earlier
+differences thus give a forcing of order \(L^{-u/2}\),
+which preserves this rate after summation against the diagonal
+contraction \(L^{-3/4}\). Fixed-width lifting and path realization
+preserve the difference bound after finitely many width reductions,
+by the same finite-order estimates as in
+Proposition~\ref{sunbridge:step}. Cutting the same labels on
+the two sides preserves the bound uniformly in the cutoff.
+
+Reset at level \(m-j\). On the common no-flag domain the
+difference of logarithmic integrands from those used in \(U_j\)
+is bounded per anchor by \(C_L y^{-2} L^{-(m-j)/2}\), where
+\(y=\gamma L^{-j/2}\). Indeed transported faces are bounded on
+the compact group, the positive powers of \(y\) are at most
+one, and the free row difference has the stronger free rate.
+The direct coefficients agree at positive depths. For the two
+positive integrals a uniform bound on the difference of log
+integrands also bounds the difference of logarithms of the
+integrals. Multiply by at most \(C V_0 L^{3j}\) sites and use
+\eqref{sunbridge:reset} for the finite and limiting ratios.
+This proves \eqref{sunbridge:rate}.
+\end{proof}
+
+The restriction to products of available odd block ratios in the
+pure Wilson limit can be removed. We include the argument because
+cancellation of an extensive logarithm can make estimates under
+small relative changes of a period delicate.
+
+\begin{proposition}\label{sunbridge:all}
+For arbitrary integer \(n\to\infty\) and \(x>0\) with
+\(x^2 n\to h>0\),
+\[
+                  X^H_x(n)\longrightarrow X_H(h;t_0).
+\]
+Thus the right side is independent of \(t_0,L\) and the block
+choices, and defines a locally Lipschitz function \(X_H(h)\)
+of the positive real side. Suppose \eqref{sunbridge:entrance}
+holds on all rectangles of sides between \(c_1g^{-2}\)
+and \(c_2g^{-2}\) that are multiples of one fixed even
+integer, with the same local data and scalar density for
+these rectangles, for arbitrary fixed \(0<c_1<c_2\).
+Then \(x_*(l)\to X_H(h)\) whenever \(g^2l\to h>0\),
+without any divisibility restriction on the integer \(l\).
+\end{proposition}
+
+
+\begin{proof}
+First consider the pure Wilson theory. The mixed-ratio
+calculation works with the pure Wilson start at coupling \(x\)
+in place of the entrance data. Its initial remainders are the
+ones in the proof of Theorem~\ref{sunbridge:theorem}, the free
+calculation starts at finite depth zero, and the proof of
+Lemma~\ref{sunbridge:stability} applies with this initial action.
+Therefore there are integer products \(N=t_0 A_m^{\rm dil}\)
+with \(x^2 N\to h\), for which
+\(X^H_x(N)\to X_H(h;t_0)\). In particular \(N/n\to1\).
+
+Use the same construction at target \(h/2\), choosing its
+fixed final side sufficiently large. Denote this new product
+by \(A\), so \(A/n\to1/2\). At the nine triples
+\[
+       (t,t,t),\quad(t,2t,t),\quad(t,2t,2t),
+               \qquad t=A,2A,4A ,
+\]
+the logarithms of the ratios \(Z(t,u,v)^2/Z(2t,u,v)\)
+are all uniformly bounded. Indeed all periods are multiples
+of the same dilation product and the proof of
+Proposition~\ref{sunbridge:step} uses only the lower bound
+on the shortest side. The extracted scalars cancel, and
+the final rectangles have fixed bounded volumes. The earlier
+lower and upper bounds for the final integrals apply with
+these volumes. This argument requires no smallness of
+the ratios.
+
+For the present \(x\), write \(F(a,b,c)=\log Z^H_x(a,b,c)\),
+\(B=8A\) and
+\[
+        Q(a,b,c)=F(a,b,c)-abc\, F(B,B,B)/B^3 .
+\]
+The telescoping identity after \eqref{sunpr:dyadic}, applied
+at \(A,2A,4A\), gives \(0\le Q(A,A,A)\le C\) by the nine
+bounds. The pressure \(F(a,b,c)/(abc)\) is nonincreasing
+in each integer side by the positive transfer spectrum.
+Consequently
+\[
+               0\le Q(a,b,c)\le 8^3 C
+                  \qquad (a,b,c\in[A,B]).
+\]
+The function \(Q\) is separately convex in the integer
+lengths. This follows from Cauchy--Schwarz on consecutive
+powers of the positive transfer operator, and the subtracted
+term is separately linear. On the integer subinterval
+\([3n/4,5n/2]\) each first difference is therefore bounded
+in absolute value by \(C'/n\), by comparing to the two
+secants reaching the ends of \([A,B]\). This bound is uniform
+in the other two coordinates in the same subinterval. The
+subtracted volume term cancels in the two periodic ratios.
+Changing \(N\) to \(n\) in their logarithms costs at most
+\(C''|N-n|/n=o(1)\). The same argument compares \(n\)
+with any nearby side at fixed \(x\). Taking \(x\downarrow0\)
+with integer sides asymptotic to \(h/x^2\) and \(h'/x^2\)
+for \(h'\) close to \(h\) gives a locally Lipschitz bound
+for the limiting logarithm, and hence for \(X_H\).
+
+For the last assertion choose the fixed final sides in both
+product constructions to be multiples of the stipulated even
+integer. The stronger entrance hypothesis gives the nine
+bounded ratios of the theory with the scalar by the same
+cancellation, with an extra \(o(1)\). Pressure monotonicity
+and separate convexity hold before the ultraviolet limit by
+the transfer representation in Theorem~\ref{sunpr:theorem}.
+They pass to the limiting terminal logarithms since every
+removed logarithmic scalar is exactly proportional to volume
+on the rectangles in question. Thus the argument with \(Q\)
+applies to all integer sides in the interior range, using
+\eqref{sunbridge:limit} on the mixed-product sides.
+\end{proof}

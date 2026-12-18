@@ -1,0 +1,22 @@
+# Three-dimensional finite checks
+
+Run `python3 run.py` in this directory with Python 3, NumPy, SciPy and SymPy. The runner starts each file separately with assertions enabled. Use the same directory for individual scripts, since some share functions. The Fourier inversions on grids up to 192³ and the SU(3) predictor checks need several GB of available memory.
+
+These calculations check specific finite identities and sign conventions. The grid responses are classical coefficients. None establishes a quantum spectral gap, a continuum limit, or a rigorous error bound for all scales.
+
+| Files with prefix `check_` and suffix `.py` | Calculation |
+| --- | --- |
+| `flat`, `tree` | Free blocking filters and conditional quadratic matrices in a momentum fiber |
+| `energy`, `sun_energy` | Path averages, projection to the compact group, covariance, reversal and color normalization |
+| `slice` | A deliberately altered gauge outside the required tree slice, showing the role of that hypothesis |
+| `determinant`, `formal` | Two calculations of the quadratic mass coefficient and the split between conditional and coarse contributions |
+| `stationary` | Exact rational check of the grading, marking and Taylor truncation in one variable |
+| `gas`, `gas_bounds` | Gaussian rescaling, cancellation, forced coverage, exclusion and mask placement |
+| `terminal`, `terminal_algebra` | Unitary coordinates, low-rank perturbations, determinant and stationary response |
+| `covariance`, `sharp`, `sharp_hessian`, `pins` | Tilted free inverse, filters, nonlinear cost, Gaussian conditioning and forest identities |
+| `latticegap` | Arbitrary probe bookkeeping, transfer positivity conventions and localized inverse |
+| `rotations`, `tensors` | Infinitesimal variations, symmetry counts, and smooth tests |
+| `interaction`, `sun_observables` | Separated scalar–current–current signs, the diagonal vector mass and the dimension of the unbroken Lie algebra |
+| `triangle`, `heat_vertex`, `sun_nontriviality` | Geometry of the cubic, free vector polarizations, polynomial cancellation and the common-vertex heat integral |
+| `sun_light` | Residual plaquette projection, covariance on open cubes, and the proposed low-energy spectral density |
+| `sun_pressure` | Exact rational tests of the transfer purity recurrence, chart inversion, and residual tangent projections |

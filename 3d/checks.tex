@@ -1,0 +1,76 @@
+\section{Reproducible finite calculations}\label{checks:section}
+
+The accompanying \texttt{checks} directory contains independent
+calculations on finite matrices, polynomials, lattices and test
+functions. Run \texttt{python3 checks/run.py} from the source
+directory using Python 3, NumPy, SciPy and SymPy. The runner
+uses one process at a time. These diagnostics test normalization,
+signs and finite identities. In particular, none verifies the
+uniform estimates of the multiscale induction or the residual
+mixing condition.
+
+\para{A separated interaction}
+We used \texttt{check\_interaction.py} and
+\texttt{check\_sun\_observables.py} to compare radial quadrature
+in $\R^3$ with a periodic lattice inversion. Use $y$ units,
+$8\lambda=1$ and
+\[
+   \chi_\rho(y)=
+   \begin{cases}
+   \exp(-3|y|^2/(\rho^2-|y|^2)),&|y|<\rho,\\
+   0,&\text{otherwise}.
+   \end{cases}
+\]
+The two transverse tests are opposite signed curls of bumps
+$\chi_{0.70}$ at $\pm1.5 e_1$ times $e_2$. Write
+$\psi=\chi_{0.65}$ and use $F=(-\Delta+1)\psi$.
+Compare the first coefficient of \eqref{suncur:two} with
+the surviving bulk term $-4\int\psi B_1\cdot B_2$ in
+\eqref{suncur:three}. The lattice has side $12$, uses a
+forward gradient, midpoint sampling of the currents and the
+lattice Laplacian for the scalar probe. The table uses the
+same grid for all four groups.
+\begin{center}
+\begin{tabular}{r r r r r}
+\toprule
+ &\multicolumn{2}{c}{$10^5 JJ$}&\multicolumn{2}{c}{$10^6 OJJ$}\\
+$q$ & continuum & $144^3$ & continuum & $144^3$\\
+\midrule
+2 & 5.62216 & 5.62703 & $-5.65156$ & $-5.56858$\\
+3 & 6.03894 & 6.04336 & $-7.59049$ & $-7.50203$\\
+5 & 6.12710 & 6.13234 & $-8.87992$ & $-8.79086$\\
+8 & 6.11102 & 6.11695 & $-9.50124$ & $-9.41296$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the continuum calculation the convolution of a radial
+bump with $G_m$ outside its ball is $G_m$ times
+$4\pi\int_0^\rho s\chi_\rho(s)\sinh(ms)\,\dd s/m$.
+This follows by one angular integration.
+For the vector calculation include the factor $1/\alpha_q$
+and take $m=\alpha_q^{-1/2}$. The programs also use direct
+sampling of the smooth scalar source, for which exact cancellation
+on a finite lattice is no longer expected.
+
+\para{Additional checks}
+\texttt{check\_sun\_energy.py} tests the matrix projection, the
+scalar transport and the color stabilizer. The general-rank
+response calculation separately tests the diagonal line and
+the dimension of the residual kernel. The finite difference
+and the common-vertex heat integral in
+Section~\ref{sunwick:section} are tested by
+\texttt{check\_heat\_vertex.py}. The remaining files and
+their scopes are indexed in the accompanying documentation.
+
+\para{The unbroken group}
+\texttt{check\_sun\_light.py} compares the Gaussian curvature
+projection with the complement of a Dirichlet inverse on open
+cubes, then tests the spatial and temporal transforms used for
+the positive spectral windows. \texttt{check\_sun\_pressure.py}
+implements \eqref{sunpr:time} using exact rational arithmetic
+and checks the bracket for the fixed point
+$\sigma\simeq0.0787827041354$. It also checks
+\eqref{sunheavy:chart} under bond inversion and the orthogonal
+decomposition of the two tangent projections in
+Lemma~\ref{sunbridge:shell}. The bracket computation does
+not evaluate a Wilson partition function.

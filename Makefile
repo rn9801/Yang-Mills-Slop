@@ -4,7 +4,7 @@ PYTHON ?= python3
 export OPENBLAS_NUM_THREADS = 1
 export OMP_NUM_THREADS = 1
 
-.PHONY: all planar weak three check check-planar
+.PHONY: all planar weak three check check-planar check-three
 all: planar weak three
 
 planar:
@@ -22,7 +22,10 @@ three:
 	cd 3d && $(LATEXMK) $(LATEX_FLAGS) -outdir=../.build/three main.tex
 	cp .build/three/main.pdf docs/three-dimensional-higgs.pdf
 
-check: check-planar
+check: check-planar check-three
 
 check-planar:
-	$(PYTHON) 2d/planar/checks.py
+	$(PYTHON) -B 2d/planar/checks.py
+
+check-three:
+	$(PYTHON) -B 3d/checks/run.py

@@ -1,0 +1,389 @@
+\section{Charged determinant probes at a fixed resolution}
+\label{sunbar:section}
+
+The phase Ward identity can be tested on charged observations
+using the actual normalized block kernels. We retain a finite
+spatial resolution for each such observation. In particular
+no continuum prescription for a thin Wilson line or for a
+pointwise determinant of differentiated fields is needed.
+
+Let \(j\) be a sufficiently fine but fixed observation level.
+Use the joint probability space consisting of the microscopic
+variables and the successive Markov samples of
+Section~\ref{sungas:section}, initially at zero sources. For
+a function \(P\) of finitely many block variables define its lift
+to a microscopic function by
+\[
+     \mathcal L_n(P)=\E[P\mid U_n,h_n].
+\]
+All levels in \(P\) must be at most \(n\). By
+Section~\ref{sunscale:local}, an argument at level \(j\)
+uses only microscopic data within \(C_L a_j\) of its physical
+position, including the random choices on the intervening
+levels. For a path include this neighborhood of each site
+and edge. Call the resulting closed region the support with
+its margin. The lift of a product on mutually disjoint such
+regions is the product of the lifts, by conditional independence.
+For overlapping regions the definition of a joint moment here
+uses the lift of the whole product. This convention specifies
+all moments, including repeated observations.
+
+\subsection{The observations and their reflected pairs}
+
+Write the third coordinate as time. Choose a large positive
+integer \(H\) and put, in native level-\(j\) units,
+\[
+     x_0=(0,0,H),\qquad x_s=(16q Hs,0,H),
+              \quad 1\le s\le q .
+\]
+For each \(s\) let \(\gamma_s\) be the straight path from
+\(x_0\) to \(x_s\). Use the determinant of the \(q\) columns
+\begin{equation}\label{sunbar:baryon}
+       B_j=\det\left[
+               U_j(\gamma_1)h_{j,x_1}/g_j,\ldots,
+               U_j(\gamma_q)h_{j,x_q}/g_j\right].
+\end{equation}
+Let \(\Theta B_j\) be its complex conjugate on the configuration
+reflected in time zero. Take \(H>4C_L+4\) so the positive
+and negative supports with margins are separated. We use
+periods large enough for the two regions, including their
+margins, to fit in the corresponding open halves.
+
+Every column transforms at the root under a local gauge change.
+Its determinant is invariant since the root matrix is in \(SU(q)\).
+Under a phase \(h\mapsto e^{-is\alpha}h\) constant throughout
+the support with margin, the lifted observation has multiplier
+\(e^{-is q\alpha}\). Indeed the scalar projection and predictor
+commute with the phase, the scalar noise has invariant law,
+and the link and frame samples are unaffected. Apply this
+covariance successively on all reads leading to the observation.
+The conjugate has charge \(-q\). Thus the means vanish, including
+for the individual lifts.
+
+\begin{lemma}\label{sunbar:positive}
+One can fix \(H\) and then \(j_0\), depending on the fixed
+parameters and \(q\), such that for \(j\ge j_0,\ n>j\),
+\begin{equation}\label{sunbar:lower}
+ \langle \mathcal L_n(\Theta B_j)\,\mathcal L_n(B_j)\rangle_{n,T}
+        =\E[(\Theta B_j)B_j]\ \ge c_{q,H}>0 .
+\end{equation}
+The constants are independent of the ultraviolet cutoff and
+the admitted large period.
+\end{lemma}
+
+\begin{proof}
+The equality follows from disjointness with the margins. We
+first explain the finite-order version of Lemma~\ref{sunscale:wick}
+needed for degree \(2q\). For a fixed order \(p\) put
+\(0<\epsilon_1<\min(\eps,1/(10^4(p+1)))\) and
+\(\tilde t_l=g_l^{1-\epsilon_1}\). In
+\eqref{sunscale:many} one may test at \(\tilde t_l/4\) and
+replace \(g_l^{-2\eps}\) in the probability penalty by
+\(g_l^{-2\epsilon_1}\). In fact the same actual direct costs
+above that smaller threshold are at least \(c_L\tilde t_l^2\),
+whether on the quadratic or clipped branch. The reflection
+argument, noise bound and scalar iteration then give the
+same exceptional-event estimates with these smaller tolerances.
+This only changes auxiliary cutoffs in the proof. The action,
+the marked norms, the flag predicates and the ultraviolet
+construction retain their original parameters.
+
+Use clipping at \(2g_l^{-2\epsilon_1}\) and the smaller cutoffs
+in the scalar integration by parts. They stay strictly inside
+the active branches, and the cutoff derivative costs at most
+\(C_L g_l/\tilde t_l\). For products of at most \(p\) components,
+the bound preceding \eqref{sunscale:ibp} can be replaced by
+\[
+ C_{L,p}\mathcal P_l
+ \big((a_l M_l)^{3/2} g_l^{-2(p+1)\epsilon_1}
+               + M_l^4 g_l^{1-2(p+2)\epsilon_1}\big)
+                     =O_{L,p}(g_l^{1/2}).
+\]
+Indeed each additional bounded argument costs at most
+\(4g_l^{-2\epsilon_1}\). In the pairing iteration at most
+\(\lfloor p/2\rfloor\) steps have a new pair, so the counting
+loss remains polynomial in \(1+j\). The bound on a surviving
+bottom moment becomes \(C_p g_{j-\lfloor j/2\rfloor}^{-2p\epsilon_1}\).
+The row contraction \(L^{-\lfloor j/2\rfloor/3}\) still absorbs
+this with room for \(O(a_j^{1/12})\). This proves the same
+moment comparison through fixed order \(p\).
+
+For \(n>j\) the clipping can be removed in these moments.
+The predictor has norm at most \(L^{-2}\) at each site, and
+the conditional scalar noise producing level \(j\) is Gaussian
+of variance \(g_j^2/\kappa\) per real component. Thus every
+fixed moment of \(h_j/g_j\) is bounded by a fixed polynomial in
+\(g_j^{-1}\) uniformly in \(n,T\), also conditional on any
+microscopic fields. Cauchy--Schwarz and the exceptional-event
+bounds make the clipping error smaller than any fixed power
+of \(a_j\).
+
+In the path frame used for the moment comparison choose the
+time coordinate first and then the first spatial coordinate.
+The path from zero to each \(x_s\) factors through \(x_0\)
+and \(\gamma_s\), and the analogous statement holds for the
+reflected points. Multiplying all columns by the corresponding
+root frame has determinant one. For \(j\) large the two sets
+of points are inside the comparison patch. Taking \(p=2q\)
+therefore reduces the right side of \eqref{sunbar:lower} to
+\[
+              2^q q!\,\det D +O_{q,H}(a_j^{1/12}),
+       \qquad D_{st}=C_{n-j}(x_s,\vartheta x_t),
+\]
+where \(\vartheta\) reflects the time coordinate. In fact each
+complex Gaussian component has covariance \(2C_{n-j}\) with
+its conjugate of the same color and zero with an unconjugated
+component. Expanding both determinants, a permutation of the
+colors in the first fixes all cross pairings for every permutation
+in the second. Summing the second signs gives the determinant
+of the spatial matrix and there are \(q!\) choices of the first.
+
+The matrix \(D\) is real symmetric by reflection invariance.
+Its diagonal entries are \(1/(8\pi H)+O(H^{-2})\) by
+\eqref{sunscale:free}. Off the diagonal
+\[
+          |D_{st}|\le (64\pi qH)^{-1}+O(H^{-2}).
+\]
+Choose \(H\) large enough at fixed \(q\). The diagonal exceeds
+the sum of the other absolute entries in its row by at least
+\(1/(16\pi H)\), uniformly in the depth \(n-j\). Hence every
+eigenvalue has at least this positive lower bound. Increasing
+\(j_0\) to absorb the moment error gives the assertion.
+\end{proof}
+
+\subsection{Joint limits and positivity}
+
+Take the countable collection of levels \(j\ge j_0\) and all
+their lattice translates of \eqref{sunbar:baryon}, their axis
+images and conjugates, in physical coordinates on the cover.
+One can use any fixed finite word \(P\) in this collection.
+Define the corresponding mixed generating function by
+\[
+      G_{n,T;P}(\tau)
+          =\E\big[P e^{A_{n,T}(\tau)}\big]
+          =\left\langle\mathcal L_n(P)e^{A_{n,T}(\tau)}
+                                         \right\rangle_{n,T} .
+\]
+Here \(A_{n,T}\) is the ordinary source exponent with both
+subtractions in \eqref{sunloc:G}. In particular the charged
+observations require no added subtraction at fixed resolution.
+
+\begin{proposition}\label{sunbar:limits}
+The subsequences of Theorem~\ref{sunloc:theorem} can be further
+extracted to give simultaneous joint moments of all these words
+and every finite list of ordinary scalar and current tests.
+For each word the ordinary arguments give tempered distributions.
+The joint system is reflection positive on words for which the
+block observations with their margins and all ordinary tests
+are in the open positive-time half. It has the prescribed
+charge symmetry and the nonzero reflected pairs
+\eqref{sunbar:lower}.
+\end{proposition}
+
+\begin{proof}
+Fix a finite list of block observations, and let \(J\) here
+denote the finest level used by them. Take \(n>J\). Integrate
+the true source density down to \(J\) with
+\eqref{sungas:identity}. The remaining conditional expectation
+of the word given level \(J\) uses the original kernels at
+the later steps. This is a fixed measurable function of the
+variables at level \(J\), independent of \(n\). Its absolute
+value is bounded by a polynomial in the finitely many read
+level-\(J\) scalar norms, since links are unitary and at every
+coarser observed level the scalar conditional means are bounded
+and the noises have bounded moments. At fixed \(T\), convergence
+of the mixed generating functions now follows from the same
+dominated convergence as in Theorem~\ref{sunfixed:torus} at
+\(J\), with these polynomial factors and the contact argument
+of Corollary~\ref{sungas:contacts}. The finite missing segment
+of the ordinary subtractions below \(J\) has convergent
+coefficients.
+
+For growing periods we need a pressure bound also for products
+of reflected copies of a word. Suppose the copies occupy disjoint
+tiles with all their margins inside them. The scalar norm power
+at any given site of level \(J\) in the preceding bound is then
+bounded independently of the number of copies. To see this
+directly, retain the actual level-\(J\) factors in the product
+and integrate the other levels conditionally in order from
+the coarsest observed variables. Each moment of a group of
+scalar factors at a single output site is bounded by a fixed
+constant using the bounded predictor and its Gaussian noise.
+Distinct output noises are independent conditional on their
+inputs and choices. Thus the bound is a constant per copy
+times a product of polynomials of bounded degree per
+level-\(J\) site. The direct clipped scalar tails integrate
+these factors at finite cost per site. Absolute sums of the
+other density terms, and a lower bound by all-good balls for
+the unperturbed denominator at level \(J\), yield a ratio at
+most \(e^{C_{J,P}T^3}\). The recorded ordinary terms with their
+subtractions have an upper bound of the same form, including
+the finitely many levels below \(J\), by
+Corollary~\ref{sungas:contacts}. Thus the analogue of
+\eqref{sunloc:pressure} holds for these extended products,
+uniformly in \(n,T\) at the fixed levels.
+
+For compact test families and a fixed word use a dyadic tile
+containing them all with the margins. Conditional averaging
+over the auxiliary choices and \eqref{sunscale:reflect} give
+a uniform local bound on the mixed generating function,
+including for complex amplitudes. In particular we never
+take the absolute value inside the microscopic expectation
+of the ordinary current exponential. For a bound independent
+of the positions of \(k\) ordinary arguments on cubes of side
+four, take the dyadic tile side \(h\) sufficiently large in
+terms of \(k\) and the fixed word. Choose an integer grid
+offset so that the word with its margins lies in one tile
+and each ordinary cube is at distance at least two from all
+cutting faces. In one coordinate the forbidden integer offsets
+modulo \(h\) are bounded in number by the extent of the word
+plus \(C(1+k)\). Choosing \(h\) larger gives a simultaneous
+choice in all coordinates. Integer offsets align every level.
+On the resulting tiles use the finite alphabet argument in
+Section~\ref{sunloc:section}, now allowing an ordinary test
+letter with or without the word. Conditional averaging
+commutes with reflection and factors across the tiles.
+The same maximum argument bounds the modulus by
+\(e^{C_{J,P} h^3(k+1)}\), since at most \(k+1\) tiles are
+occupied. The contact subtractions split exactly among them.
+
+Cauchy's estimates therefore bound the \(k\)-linear mixed
+moments by \(C_{P,k}\prod_i\|f_i\|_{C^{K+10}}\) on arbitrary
+translates of these cubes. Localized Fourier expansion as in
+Section~\ref{lim:schwartz} gives a joint tempered bound for
+each fixed \(P,k\). Diagonal extraction on countably many
+words and orders proves convergence, preserving the previous
+ordinary limits. The same estimates work if the continuum
+limit on each fixed period is taken first.
+
+For positivity take any finite linear combination of the
+indicated positive-time words. At the microscopic level
+first average their block factors conditionally. The positive
+and reflected halves have disjoint auxiliary reads with their
+margins. The conditional Gram pairing is consequently the
+ordinary reflected scalar product of the lifted positive
+words. This is nonnegative by site-plane reflection positivity.
+Ordinary contact subtractions are implemented separately on
+each half as in Lemma~\ref{phys:rp}. Passing to the limits
+preserves the inequality, global phase invariance and
+\eqref{sunbar:lower}. This also identifies the lifted
+single-observation vectors in the Gram space. The charged
+variables here remain attached to their fixed block grids.
+\end{proof}
+
+\subsection{Separated Ward identities at every order}
+
+Use a separate formal scalar parameter \(u_b\) with \(u_b^2=0\)
+for each charged observation \(P_b\). Products of parameters
+with different indices are retained. Take the connected
+coefficients of
+\[
+     \log\E\Big[e^{A_{n,T}(\tau)}
+                        \prod_b(1+u_b P_b)\Big].
+\]
+At zero parameters the scalar part is one. Thus this convention
+only involves polynomial insertions, even at high determinant
+degrees. Use the same convention in the limits of
+Proposition~\ref{sunbar:limits}.
+
+\begin{theorem}[Charged Ward identities]\label{sunbar:ward}
+Let \(P_b\) have charge \(Q_b\), and let \(\alpha\) be a real
+smooth compactly supported function constant with value \(c_b\)
+on a neighborhood of the support with margin of each \(P_b\).
+Assume also \(\nabla\alpha=0\) on a neighborhood of each ordinary
+current argument in a product \(D\) of ordinary scalar and
+current observations. Then
+\begin{equation}\label{sunbar:charge}
+ \Big\langle J(\nabla\alpha)\,D\prod_bP_b\Big\rangle_c
+     = i\Big(\sum_b Q_b c_b\Big)
+                          \Big\langle D\prod_bP_b\Big\rangle_c .
+\end{equation}
+There are nonzero connected observations with two charged
+arguments and arbitrarily many currents, with all these supports
+mutually separated. The statements hold also on each sufficiently
+large fixed continuum torus with periodic tests.
+\end{theorem}
+
+\begin{proof}
+Repeat the change of microscopic variables in
+\eqref{sunrot:latticeward}. For sufficiently fine mesh each
+current test sees equal phase at both ends of every tested bond,
+and the derivative of the quadratic subtraction along
+\(\partial^a\alpha\) is zero. A scalar test is unchanged
+everywhere. In the joint expectation the lift of a product of
+charged observations transforms with the product of the
+multipliers already computed. On intersecting margins the phases
+agree. Equivalently, at each intermediate read use the fixed
+phase of any charged observation using that read. This choice
+is consistent on shared reads, and the normalized transition
+laws are preserved by the resulting changes of integration
+variables. Consequently the additional derivative on the
+generating polynomial is
+\(-i\sum_b Q_b c_b u_b\partial_{u_b}\).
+The full identity is
+\[
+ \left(D_\xi[\partial^a\alpha]
+          -i\sum_b Q_b c_b u_b\partial_{u_b}\right)
+       \log\E\Big[e^{A_{n,T}(\tau)}\prod_b(1+u_b P_b)\Big]
+                =0
+\]
+at ordinary arguments supported as specified. Here the first
+derivative is taken before restricting the arguments. Extract
+the coefficient containing all the indicated observations.
+The midpoint difference converges in every fixed smooth test
+norm with common compact support. Proposition~\ref{sunbar:limits}
+and its bounds give \eqref{sunbar:charge}.
+
+For any fixed \(k\) take smooth cutoffs \(\chi_1,\ldots,\chi_k\)
+supported in the open positive-time half, equal to one near
+the positive support with margin of \(B_j\). Take
+\(\chi_{l+1}=1\) on a neighborhood of \(\supp\chi_l\).
+All gradient supports are pairwise disjoint and separated
+from both charged arguments. Application from the outermost
+cutoff inward gives
+\[
+ \left\langle (\Theta B_j) B_j
+           \prod_{l=1}^k J(\nabla\chi_l)\right\rangle_c
+       =(iq)^k\langle(\Theta B_j)B_j\rangle\ne0
+\]
+by Lemma~\ref{sunbar:positive} and vanishing of the one-point
+functions.
+\end{proof}
+
+\begin{corollary}\label{sunbar:sector}
+The reflection-positive space with these observations contains
+nonzero mutually orthogonal vectors of every charge in
+\(q\Z\).
+\end{corollary}
+
+\begin{proof}
+For each fixed positive integer \(d\) take the word \(B_j^d\).
+Apply the finite-order comparison of
+Lemma~\ref{sunbar:positive} at degree \(2dq\), increasing
+\(j\) if necessary. In its reflected Gaussian moment every
+pairing connects opposite halves because the positive word
+is holomorphic and the negative one antiholomorphic.
+The cross covariance in each color is \(2D\). Thus the Gaussian
+answer is exactly \(\E|\det Z|^{2d}\) for a complex Gaussian
+matrix \(Z\) with independent circular rows of covariance
+\(2D\). Writing \(Z=Z_0(2D)^{1/2}\) with standard circular
+entries in \(Z_0\) gives the lower bound
+\[
+       (8\pi H)^{-dq}\,\E|\det Z_0|^{2d}>0 .
+\]
+The comparison error can be made smaller than half this bound
+for the fixed \(d\). The limit therefore has a nonzero vector
+of charge \(dq\), and conjugation gives charge \(-dq\). The
+constant gives charge zero. Simultaneous phase changes act
+unitarily on the Gram space, and integration over this circle
+makes vectors of different charges orthogonal.
+\end{proof}
+
+The center of \(SU(q)\) acts as a phase on the fundamental,
+consistent with the charge spacing in the corollary. The
+observations retain their specified resolutions and grids.
+These conclusions give neither a pointwise charged field nor
+a spectral bound for the charged sector. The nonvanishing
+identities involve the charged arguments and are consistent
+with vanishing of all odd cumulants of the ordinary current
+alone.

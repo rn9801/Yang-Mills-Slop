@@ -1,0 +1,227 @@
+\section{A short-distance obstruction to generalized free constituents}
+\label{sunfree:section}
+
+The short-distance pair in \eqref{sunscale:pair} imposes a
+strong restriction on any free-field explanation of the scalar
+triple. We give a proof that also allows a continuous mass
+distribution. It uses just this pair and
+\eqref{sunng:pair}--\eqref{sunng:cubic} on products of separated
+tests.
+
+\begin{theorem}\label{sunfree:theorem}
+For fixed \(q\ge2\), \(\lambda>0\) and all sufficiently small
+positive \(g=g_*\), the separated scalar correlations of every
+subsequence in Theorem~\ref{sunloc:theorem} have no representation
+by local Wick polynomials of independent free scalars and massive
+Proca fields and their finite derivatives with the reflection
+convention of Theorem~\ref{wick:thm}. One may allow zero scalar
+masses, arbitrary contacts, and different species, masses, degrees
+and coefficients at each coupling. The exclusion holds also for
+the direct integrals specified below.
+\end{theorem}
+
+Use the usual Wick rule and reflection-adjoint convention of
+Section~\ref{wick:section}. In the direct integral version
+replace species sums by integrals over a \(\sigma\)-finite
+measured space \((\mathcal A,\mu)\), a disjoint union of scalar
+and vector species, with measurable finite masses \(m(a)\ge0\),
+positive on the vector part. A free line carries one species
+integrated against \(\mu\). At each fixed order the symmetrized
+row tensor at a point has measurable polynomial coefficients
+in the momenta for almost every species tuple. Assume the
+separated Wick contractions and the reflected sums of
+\eqref{wick:gram} are defined by these integrals, absolutely
+convergent after separated smearing. This includes ordinary
+local Wick polynomials of independent generalized free fields
+with the corresponding spectral measures whenever these Wick
+rules are defined. Singular species kernels outside the stated
+integral convention are not considered.
+
+\subsection{What the short-distance pair permits}
+
+Let \(r=g^\nu\), \(\epsilon_g=g/\sqrt r\),
+\(\alpha=\sqrt{8\lambda}\), and, in \(y=rX\) coordinates, set
+\[
+    \mathsf O(F)=\epsilon_g O\big(r^2 F(r\,\cdot\,)\big),
+    \quad G_m(y)=\frac{e^{-m|y|}}{4\pi |y|},\quad
+    F_\tau(y)=\tau^{-3}F(y/\tau).
+\]
+At each fixed coupling and for real nonzero nonnegative smooth
+positive-time \(F\) with compact support, \eqref{sunscale:pair}
+at \(\eta=\tau/r\) gives
+\begin{equation}\label{sunfree:uv}
+ \lim_{\tau\downarrow0}\tau^2
+      \langle\mathsf O(\Theta F_\tau)\mathsf O(F_\tau)\rangle_c
+     =4q\epsilon_g^2\int (\Theta F)(x)F(y)
+                             G_0(x-y)^2\,\dd x\,\dd y .
+\end{equation}
+
+Suppose a representation exists. Use the on-shell reduction and
+the positive Gram integral in Section~\ref{wick:polynomials}.
+The degree estimate \eqref{wick:degree} uses only the
+short-distance bound and positivity. It applies with \(A=1\)
+by \eqref{sunfree:uv}, without the threshold
+\eqref{wick:threshold}. In detail, for a nonzero reduced
+projected tensor \(Q=P\bigotimes_j\Pi_j\) of order \(k\),
+degree \(D\), with \(k_v\) vector slots, a momentum box
+scaled by \(\tau^{-1}\) contributes at least
+\(c\tau^{-k-2(D-k_v)}\) for all sufficiently small \(\tau\)
+at that tuple. The same \(F\) can be used for every tuple.
+Its transform is nonzero near zero, and a nonvanishing leading
+homogeneous polynomial on a box away from zero remains nonzero
+on the box shrunk by any common positive factor. The constant
+and the box may depend on the tuple. Fatou's lemma applied
+to the nonnegative Gram integrals times \(\tau^2\) thus gives
+\[
+                 k+2(D-k_v)\le2
+\]
+for almost every surviving tuple. Since \(D\ge k_v\) as proved
+there, we have \(k\le2\), \(D=k_v\). The degree filtration
+argument in the same proof shows that the tensor is a linear
+combination of products of constants in scalar slots and
+transverse rows of degree at most one in vector slots.
+
+In fact no vector slot survives. To see this, in one vector
+slot a transverse row of degree at most one has transpose
+\(c+M w\) for a constant column and matrix and
+\(w=(p_1,p_2,iE)^t\). The polynomial
+\(w^t c+w^t M w\) vanishes on the shell and hence is a constant
+multiple of \(w^t w+m^2\) by reduced uniqueness. Comparing
+constants uses \(m>0\) and gives zero for that multiple.
+Thus \(c=0\) and \(M\) is skew. The real unit vector
+\[
+           e(p)=(-p_2,p_1,0)^t/|p|
+\]
+is an eigenvector of \(B=\Pi R_t\) of eigenvalue one. Also
+\(\Pi e(p)=e(p)\). Evaluating a row on \(e(p)\) with
+\(p=\tau^{-1}\rho(\cos\theta,\sin\theta)\) gives
+\[
+ \lim_{\tau\downarrow0}\frac{\tau}{\rho}\, e(p)^t M w
+      = -M_{12}-i M_{13}\sin\theta+i M_{23}\cos\theta .
+\]
+The three angular functions are linearly independent, and
+their tensor products are independent in distinct momentum
+slots. Projecting each vector Gram matrix onto this eigenvector
+therefore gives a lower bound \(c\tau^{-k-2k_v}\) on a
+suitable scaled box for every nonzero tensor with a vector
+slot. Again the box can be shrunk and Fatou's lemma applies.
+This violates \eqref{sunfree:uv}.
+
+Consequently, up to constants and terms invisible on separated
+arguments, the positive-time polynomial has the form
+\begin{equation}\label{sunfree:form}
+ \int a(s)\Phi_s\,\dd\mu(s)
+       +\int b(s,t){:}\Phi_s\Phi_t{:}\,\dd\mu(s)\dd\mu(t),
+                    \qquad b(s,t)=b(t,s),
+\end{equation}
+where only scalar species remain. This is notation for the
+Wick contractions. We use no pointwise product of distributions.
+The quadratic part of the reflected pair has kernel
+\(2\int|b(s,t)|^2G_{m(s)}G_{m(t)}\,\dd\mu(s)\dd\mu(t)\).
+It is nonnegative on the tests of \eqref{sunfree:uv}.
+Scaling and monotone convergence give
+\begin{equation}\label{sunfree:b}
+                   \|b\|_{L^2(\mu^2)}^2\le 2q\epsilon_g^2 .
+\end{equation}
+We keep the inequality since the linear term may have an
+unbounded mass distribution.
+
+\subsection{The linear mass distribution and the cubic}
+
+Suppose such representations exist along \(g\downarrow0\).
+The coefficients and the species spaces in what follows are
+allowed to vary along this sequence. Put
+\[
+       L_g(d)=\int |a(s)|^2 e^{-d m(s)}\,\dd\mu(s).
+\]
+For every \(d>0\) we have
+\begin{equation}\label{sunfree:L}
+                 L_g(d)\longrightarrow 4 e^{-\alpha d}.
+\end{equation}
+Indeed the quadratic part of the reflected pair is
+\(O(\epsilon_g^2)\) at distances bounded away from zero
+by \eqref{sunfree:b}. The remaining kernel
+\(L_g(d)/(4\pi d)\) is nonnegative and decreasing. It is
+finite for each \(d>0\) by testing the reflected pair at
+strictly smaller positive distances. Use nonnegative bumps
+of integral one centered on the time axis at times
+\((d\pm h)/2\) and their reflections, with radii \(h/4\)
+for \(0<h<d/4\). These bound the kernel at \(d\) from
+below and above respectively. Apply \eqref{sunng:pair}
+to these fixed tests, and let \(h\downarrow0\). The limiting
+kernel \(4G_\alpha\) is continuous there, proving
+\eqref{sunfree:L}.
+
+On any fixed compact distance interval \([D,D']\subset(0,\infty)\)
+put \(\delta=D/2\) and
+\[
+ u_g(s)=a(s)e^{-\delta(m(s)-\alpha)/2},\qquad
+ v_g(d,s)=a(s)G_{m(s)}(d).
+\]
+Here we also write \(G_m(d)=e^{-md}/(4\pi d)\) for a radial
+value. Then
+\begin{equation}\label{sunfree:v}
+ \|u_g\|_2^2\longrightarrow4,\qquad
+ \sup_{D\le d\le D'}\|v_g(d,\cdot)-G_\alpha(d)u_g\|_2=o(1).
+\end{equation}
+Indeed \eqref{sunfree:L} at \(\delta,\delta+1,\delta+2\)
+shows that the measure \(|u_g(s)|^2\dd\mu(s)\) has mass
+tending to four and integral of
+\((e^{-m(s)}-e^{-\alpha})^2\) tending to zero. The functions
+\(x^{d-\delta/2}\) on \([0,1]\) are uniformly bounded and
+equicontinuous on this interval of \(d\). Multiplying their
+difference at \(e^{-m(s)}\) and \(e^{-\alpha}\) by the common
+factor \(e^{-\delta\alpha/2}/(4\pi d)\) proves the claim.
+
+Translate any three fixed separated test supports into the
+positive-time half. On their product take \([D,D']\) containing
+all pairwise distances. In the connected three-point Wick
+rule of \eqref{sunfree:form} the contribution with three
+quadratic vertices is \(O(\epsilon_g^3)\) uniformly there.
+Indeed all three lines are bounded by \((4\pi D)^{-1}\) and
+\(\int|b(s,t)b(t,u)b(u,s)|\,\dd\mu^3\le\|b\|_2^3\)
+by Cauchy--Schwarz. The remaining terms have just one quadratic
+vertex. A term with this vertex at \(y_i\) is
+\[
+ 2\int b(s,t) v_g(|y_i-y_j|,s)v_g(|y_i-y_k|,t)\,
+                                           \dd\mu(s)\dd\mu(t).
+\]
+By \eqref{sunfree:b} and \eqref{sunfree:v} it equals
+\[
+    c_g G_\alpha(y_i-y_j)G_\alpha(y_i-y_k)+o(\epsilon_g),
+      \qquad c_g=2\int b(s,t)u_g(s)u_g(t)\,\dd\mu(s)\dd\mu(t).
+\]
+These estimates allow complex coefficients. They hold uniformly
+on the product of the three supports.
+
+We finish with three separated tests that annihilate every
+displayed two-line term. Put \(A=-\Delta+\alpha^2\).
+Before the common time translation take
+\[
+ w_1=\psi,\qquad
+ w_2=\chi_2 e^{\alpha y_1},\qquad
+ w_3=\chi_3(e^{\alpha y_1}+e^{-\alpha y_1}),\qquad
+ F_i=\tfrac12 A w_i .
+\]
+Here \(y_1\) is the first spatial coordinate and
+\(\psi\in C_c^\infty(B_1(0))\) is real. Choose \(\chi_2\)
+equal to one on \(B_2\) and supported in \(B_3\), and
+\(\chi_3\) equal to one on \(B_4\) and supported in \(B_5\).
+The exponential functions solve the homogeneous equation.
+Thus the \(F_i\) have separated supports and
+\(w_i=2G_\alpha*F_i\). The integrals
+\(\int F_2w_1w_3\) and \(\int F_3w_1w_2\) vanish by support.
+Integration by parts gives
+\[
+       \int F_1w_2w_3
+        =\tfrac12\alpha^2\int\psi(1-3e^{2\alpha y_1}),
+ \qquad
+       \int w_1w_2w_3=\int\psi(1+e^{2\alpha y_1}).
+\]
+The two functions against \(\psi\) are linearly independent
+on the unit ball. Choose \(\psi\) making the first integral
+zero and the second nonzero. The Wick bound for the connected
+triple of \(\mathsf O(F_i)\) is now \(o(\epsilon_g)\).
+By \eqref{sunng:cubic} the same triple divided by
+\(\epsilon_g\) tends to \(-24\lambda\int w_1w_2w_3\ne0\).
+This contradiction proves Theorem~\ref{sunfree:theorem}.
