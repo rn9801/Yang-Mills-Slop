@@ -1,0 +1,487 @@
+\section{A uniform bound on spectral weight near zero mass}
+\label{sunnear:section}
+
+There is a smaller fixed window about zero on which the
+mass bounds can be improved. We give the details since a
+bound using only the sizes of the terms of the unmasked
+action would miss the cancellation in this window.
+
+\begin{theorem}\label{sunnear:thm}
+For fixed choices in Theorem~\ref{suncond:theorem} and
+sufficiently small \(g=g_*\), write \(r=g^\nu\). There
+is \(a_0>0\) independent of \(g\) and of the subsequence
+such that
+\begin{equation}\label{sunnear:small}
+ g^2 r^{-3}\kappa+\widetilde\rho_O([0,a_0])+
+        \int_{[0,a_0]} m^{-2}\,\dd\widetilde\rho_J(m)
+                                      \le C g^{1/5}.
+\end{equation}
+As a consequence,
+\begin{align}
+              g^2\chi_J&=\alpha_q+O(r^2),\notag\\
+ \left|g^2\widehat C_O(rp)-\frac4{|p|^2+\alpha_O^2}\right|
+             &\le C\big(r^2+g^{1/5}|p|^{-2}\big)
+                                     \qquad(p\ne0).
+                                                 \label{sunnear:resp}
+\end{align}
+The support in the interval in \eqref{sunnear:small}
+could still reach zero.
+\end{theorem}
+
+\subsection{The part of a broad measurement predicted by residual links}
+
+For fixed smooth compact profiles take tests
+\(r^2 F(r\,\cdot)\) or \(r b(r\,\cdot)\), with arbitrary
+translations. In the current case allow also line averaging
+as in Section~\ref{sunpole:section}. All rescaled profiles
+used below range over bounded smooth sets on a fixed compact
+set. Take \(n,T\) sufficiently large at fixed \(g\) throughout.
+In particular we can take \(T\ge g^{-2}\).
+
+\begin{lemma}\label{sunnear:proj}
+Let \(X\) be the centered microscopic scalar or current
+measurement at one such test. Then
+\begin{equation}\label{sunnear:cond}
+          \|g\E_V X\|_2\le C g^{1/4}.
+\end{equation}
+For these measurements the prefactors in
+\eqref{suncond:cov} and the second norm estimate for the
+difference in \eqref{suncond:local} can be taken at most
+\(C g^{-A}\) with \(A\) fixed.
+\end{lemma}
+
+\begin{proof}
+\para{Uniformity in the measured mesh}
+We first verify the powers in the conditional estimates.
+Let \(k_1\) be the fixed level in the proof of
+\eqref{suncond:many}. We can take the initial \(m_0\)
+in the proof of \eqref{suncond:moment} to be \(k_1\),
+independently of \(g\). The volume, tail and many-cell
+estimates there apply for every \(m\ge k_1\), since
+the cells of side comparable to \(J\) fit by \(T\ge g^{-2}\)
+and \(g_m=g L^{-m/2}\). The step needing a change is the
+scalar construction in Lemma~\ref{suncond:repair}, which
+used \(r_m^2=o(g_m)\).
+
+Here and in this repair use native units at level \(m\),
+so \(t=g_m^{1-\eps}\), \(u_0=g_m^{1-\eps/4}\) and
+\(J\asymp g_m^{-1/2+15\eps/32}\). For
+\(r_m^2\le C_0 u_0\) the same repair works, since only
+the bound \(O(\sqrt{u_0})\) for the radius on the collar
+is needed. Fix \(C_0\) sufficiently large. In the remaining case put
+the scalar in the first coordinate on the good collar.
+There
+\[
+       \big||h|-r_m\big|\le C u_0/r_m,\qquad
+       U=\exp B\,V,\qquad |B|\le C u_0/r_m .
+\]
+Indeed the bond length controls the first column error,
+and we use \eqref{odd:coset} at this mesh. The residual
+plaquettes have length \(O(u_0)\). To see this, commute
+the \(V\)'s to the right around the plaquette. The first
+order term from the other factors is in \(\mathfrak m\)
+and their second order error is \(O(u_0^2/r_m^2)\).
+The residual product is initially within \(O(u_0/r_m)\)
+of the identity by the triangle bound. Project the
+linear expansion of its logarithm onto the residual Lie
+algebra to get \(O(u_0+u_0^2/r_m^2)\).
+
+Apply the same frame construction of
+Lemma~\ref{suncond:repair} to the residual links, giving
+\(V-I=O(J^{-1})\), with no change of scalar direction.
+For the trivial group this is immediate. Thus
+\(U-I=O(J^{-1})\), since \(J\sqrt{u_0}=O(g_m^{11\eps/32})\).
+Keep the indicated interpolation \(\exp(w\log U)\) and
+use scalar \((r_m+w(|h|-r_m))e\), with constant \(r_m e\)
+in the interior. The plaquette cost is still
+\(O(u_0+J^{-2})\). The link action on \(e\) differs
+from the identity by \(O(u_0/r_m)\) throughout, by comparison
+of \(\exp(w\log U)\) with \(\exp(w\log V)\).
+Hence the scalar gradient is bounded by
+\(C(u_0+u_0/(Jr_m))\) using the old radial differences.
+This is \(o(t)\), as are the potential and plaquette
+bounds. Extend frames and undo gauges as in the lemma.
+The replaced scalar norms are uniformly bounded, so
+\eqref{suncond:deletion} and the rest of the argument apply
+unchanged.
+
+For completeness the size of the set \(U\) used in
+\eqref{suncond:Smark} is at most \(C g_m^{-9}\). Even
+counting sites, the support boxes cost
+\(C(1+(a_m r)^{-3})\) times at most fixed powers of
+\(1+\log(1/g_m)\). The pure terms and the masked derivatives
+at zero of the exponential in \eqref{suncond:conditional}
+are bounded by fixed powers of \(g_m^{-1}\). The smooth test
+norms are bounded, the inverse Cauchy radius costs
+\(O(g^{-5})\) per derivative, and the summations in
+\eqref{suncond:moment} cost the same support volumes and
+powers of \(1+\log(1/g_m)\). This applies also to the
+subtracted scalar and to two tests on disjoint boxes.
+The bare power bound in that argument has the same
+uniformity. Thus the iteration \eqref{suncond:bootstrap}
+gives polynomial bounds in \(g_m^{-1}\), with fixed
+constants, for every fixed moment needed here.
+
+For \eqref{suncond:replace} start instead at the least
+\(m\ge k_1\) with \(a_m\le g^2\). The omitted cover cost
+\(1/(a_m R)\) then dominates \(g_m^{-\eps/2}\), and
+all support enlargements fit. In the transfer proof take
+also \(g_m^{-\eps/2}\ge(1+d)^2\). The least \(m\) satisfying
+both bounds has \(g_m^{-1}\) at most a fixed polynomial
+in \(g^{-1},1+d\). The prescribed boxes meet boundedly
+many of the tiles of side \(D\asymp r^{-1}\log(1/g)\)
+in \eqref{odd:path} and \eqref{odd:localized}. In their
+path count the subtracted length is therefore \(O(1)\)
+in tiles and costs at most a power of \(g^{-1}\), since
+the exponent per tile is proportional to \(\log(1/g)\).
+Absorbing powers of \(d\) by reducing the rate also costs
+at most powers of \(r^{-1}\). This verifies the stated
+polynomial dependence.
+
+\para{A fourth norm at a fixed level}
+At level \(m=k_1\) the polynomial bound improves to
+\begin{equation}\label{sunnear:four}
+                 \|g\E_V X\|_4\le C g^{-1/100}.
+\end{equation}
+Indeed use first the conditional measurement at this level.
+Outside an exceptional set of probability at most
+\(C e^{-c g^{-\eps/2}}\), the contribution from differentiating
+the forced ratio in \eqref{suncond:conditional} is smaller
+than every power of \(g\) by \eqref{suncond:Smark}. All
+lengths on a box containing the probe, the short stencils
+and their halos are at most \(u_0\) there, increasing the
+exceptional set by \eqref{suncond:many}. The box can have
+side \(C r^{-1}\) in native units since \(m\) is fixed.
+By the axial estimates of \eqref{sunng:boxchart} there is
+a gauge in which all link logarithms and scalar displacements
+from \(r_m e\) on this box are \(O(r^{-2}u_0)\).
+Subtract the deterministic derivative of the pure factor
+and of the unmasked short exponent at the vacuum.
+The short terms on this box are on the regular branches.
+After multiplying by \(g\), the remaining short derivative
+is at most
+\[
+        C\mathcal P\, g^{-1} r^{-3} r^{-2}u_0
+                                      \le C g^{-1/100},
+\]
+by the same through-site derivative bounds used after
+\eqref{sunng:abs}, here at fixed \(m\). The \(E\) derivative
+is negligible by the hit estimates and the test radius.
+On the exceptional set use the polynomial eighth norm
+and H\"older. Centering the resulting variable costs at most
+a factor two and removes the deterministic number.
+Conditional Jensen onto \(V\) by the Markov property gives
+\eqref{sunnear:four}.
+
+\para{A first norm by reflection}
+Take the tile of side \(h_{\rm tile}\) in
+\eqref{sunng:lengths} centered within a bounded distance
+of the probe center. Let \(A\) be the terminal links within
+\(h_{\rm tile}/16\) of the support box and let \(F_A\) be
+any real Borel residual observation there with
+\(|F_A|\le1\). In pairings with the measurement we may
+average \(F_A\) under residual site gauges. This keeps its
+support and makes its composition with the terminal fields
+gauge invariant, by \eqref{odd:coset} and \eqref{odd:outside}.
+We claim
+\begin{equation}\label{sunnear:trial}
+                |\E(g X F_A)|\le C g^{4/5}.
+\end{equation}
+Use the single-direction polynomial \(Y_i\) of
+Section~\ref{sunng:tiles} or its current version used
+with \eqref{suncur:shift}. The difference from \(gX\)
+is its mean, bounded by \(C g^{4/5}\) by
+\eqref{sunng:target}. We give the modification for
+\(Y_i F_A\).
+
+Lift \(F_A\) to the microscopic mesh by averaging the
+normalized measurements. This uses a fixed enlargement
+inside the tile. Products of lifted functions on the
+reflected tiles equal lifts of their products by independence
+of the disjoint reads. The same is true with the microscopic
+polynomials multiplied in. Thus \eqref{sunng:chess} applies
+to \(Y_i\) times this lift and in the terminal integral we
+obtain one bounded residual function per tile. Reflection
+uses the actual residual reversal in
+Section~\ref{odd:coordinates}. Translation of a smooth
+profile within a bounded distance of the tile center leaves
+all estimates uniform, since the sampled profiles and their
+derivatives satisfy the same bounds. Reflected placements
+are obtained by the integer reflections themselves.
+
+The radial shifts \eqref{sunng:shift} preserve the residual
+functions. For the current we make a change to
+\eqref{suncur:shift} on the localized unmarked part of a
+tile. Put the scalar in the first coordinate at the endpoints
+and, in \eqref{odd:coset}, translate
+\[
+                    B_a\mapsto B_a+g s D_i(a)T_0
+\]
+holding \(V_a\) fixed. Here \(T_0,D_i\) are those of
+Section~\ref{suncur:section}. The localized radii exceed
+\(r/2\) and \(|B_a|\le C t/r\) by the scalar gradient test.
+Thus there is a fixed chart margin. The change is well
+defined independently of the frame choice since \(T_0\)
+commutes with \(H_0\). One can extend the localized
+integrand by zero toward the edge of the chart.
+The logarithmic derivative of the Haar Jacobian is
+\(O(g|D_i(a)|)\) by the smooth density \(j\). After
+division by \(g\), the tangent of this change differs
+from the tangent in \eqref{suncur:shift} by at most
+\(C |D_i(a)|t/r\), using the differential of the
+exponential at \(B_a\). This bound is valid in every
+gauge. In the calculation of \eqref{sunng:point}
+the error in the first direction is therefore still
+\(O(d_*/r)\). The summed Jacobian derivative costs at
+most \(C g h_{\rm tile}^3\) by \eqref{suncur:comp}.
+Only a first derivative per tile is taken, and the cutoff
+derivative has the same bound as before.
+
+In these coordinates the bounded function is exactly
+unchanged even if it is discontinuous. It requires no
+marking of a tile. On the other parts of the integral
+take its absolute value at most one, including for the
+Cauchy estimates on marked tiles. The price of the
+Borel terms, the large length payment and the absolute
+comparison \eqref{sunng:abs} are unchanged. Consequently
+the product bound proving \eqref{sunng:target} gives
+\eqref{sunnear:trial}. Taking the supremum over \(F_A\)
+and applying the polynomial version of
+\eqref{suncond:local} at distance \(h_{\rm tile}/16\)
+gives \(\|g\E_V X\|_1\le C g^{4/5}\), since
+\(r h_{\rm tile}\ge r^{-2}\). Interpolating with
+\eqref{sunnear:four} proves \eqref{sunnear:cond}.
+\end{proof}
+
+\subsection{The residual part of the last transition derivative}
+
+\begin{lemma}\label{sunnear:score}
+For the broad current tests \(B=r b(r\,\cdot)\) and their
+translates, the derivative in \eqref{sunpole:score} satisfies
+\[
+              \|\mathcal L(B)\|_4\le C g^{-A},
+            \qquad \|g\E_V\mathcal L(B)\|_2\le C g^{1/4}.
+\]
+\end{lemma}
+
+\begin{proof}
+First the derivative recursion there gives
+\(\sup_y\|\dot P_{1,y}\|_8\le C\) uniformly for small \(g\).
+In fact by the single-tile consequence of \eqref{odd:ordinary}
+for the potential length, for \(k_1\le l\le n\) one has
+\(\|\widehat h_{l,x}\|_8\le C(a_l r+g_l^{(1-\eps/4)/2})\),
+using the cap on the exceptional set. The finitely many
+lower levels use the cap alone. This proves the uniform
+claim by the same summation. The number of terminal
+terms is \(O(r^{-3})\), giving the first estimate. We
+prove the second by integrating by parts at the last
+step alone.
+
+Use the original sampling coordinates as in the proof
+of Theorem~\ref{sunpole:thm}, keeping the earlier
+measurements and the last tags fixed. Test against a
+bounded function \(F(V)\), averaging under residual
+gauges as before. Denote the last link densities by
+\(p_e(U_e)\). For a terminal scalar \(h_x\ne0\), let
+\(\Omega_x\in\mathfrak{su}(q)\) be orthogonal to its
+stabilizer and chosen so that
+\[
+       \Omega_x h_x=\dot P_{1,x}
+              - h_x\frac{(h_x,\dot P_{1,x})_\R}{|h_x|^2}.
+\]
+It depends smoothly on the nonzero scalar with
+\(|\Omega_x|\le C|\dot P_{1,x}|/|h_x|\), by
+\eqref{sunenergy:orbit} in a local direction frame.
+Choose a smooth radial cutoff \(\zeta_x\) supported at
+\(|h_x|>r/3\) and one at \(|h_x|\ge r/2\), of derivative
+bounded by \(C/r\). Give \(h_x\) velocity
+\(\zeta_x\dot P_{1,x}\) and a terminal link from \(x\)
+to \(y\) velocity
+\[
+                \zeta_x\Omega_x U_e-U_e\zeta_y\Omega_y .
+\]
+This flow changes scalar radii and applies site gauges
+to directions and links. Hence \(F\) is fixed. The link
+velocities have zero Haar divergence at fixed scalars.
+Change variables in the last integral and differentiate
+at zero. This replaces, in pairing with \(F\), the scalar
+part of \(\mathcal L\) with factor \(\zeta_x\) by
+\[
+   \sum_x D\zeta_x[\dot P_{1,x}]
+       +\sum_e D\log p_e[\zeta_x\Omega_x U_e-U_e\zeta_y\Omega_y].
+\]
+The calculation is valid for Borel \(F\) by invariance
+under the flow, using the Gaussian tails. The neglected
+part with \(1-\zeta_x\) has \(L^2\) norm smaller than any
+power of \(g\), by \eqref{odd:rare} for the potential
+length and the eighth moment bound. The first sum is
+bounded by \(C r^{-4}\) in \(L^2\).
+
+Include now the link part of \(\mathcal L\). At each
+fixed set of scalar values, in the frames taking their
+directions to the first coordinate, the link velocity
+in the combined logarithmic derivative has form
+\[
+                Y=A U-U A',\qquad A,A'\in\mathfrak m ,
+\]
+since the right twist generator is also in \(\mathfrak m\).
+Here \(A,A'\) are independent of the link being integrated
+given the terminal scalars and the preceding variables.
+Their eighth norms are at most \(C/r\).
+In the chart \(U=\exp B_e\, V_e\) subtract from \(Y\) the
+velocity \(Z\) with zero residual component and
+\[
+              \dot B_e=\zeta(B_e)(A-\Ad_{V_e} A'),
+\]
+using a smooth cutoff supported inside that chart and one
+near zero. Extend \(Z\) by zero. Since \(F\) is fixed by
+this second flow, \(D\log p_e[Y]\) can be replaced, in
+the same pairing, by
+\[
+                D\log p_e[Y-Z]-\operatorname{div}_{\rm Haar} Z .
+\]
+The divergence is \(O(|A|+|A'|)\) by the chart density.
+Where the cutoff is one, \(Y-Z\) is
+\(O(|B_e|(|A|+|A'|))\) by agreement at \(B_e=0\).
+On the event of the terminal strong bounds,
+\(|B_e|\le C g^{1-\eps/2}/r\) and
+\(\|D\log p_e\|\le C g^{-2}c(U_e Q_e^{-1})
+                              \le C g^{-1-\eps/2}\).
+For this last bound one can take the corresponding
+last noise bound or use directly its compact sampling
+law with the same threshold. On failure use the global
+bounds \(C g^{-2}\) for the logarithmic derivative and
+\(C(|A|+|A'|)\) for the velocities. By \eqref{odd:rare}
+and the noise tail the exceptional contribution is
+negligible in \(L^2\). Thus the total replacement has
+second norm bounded by \(C r^{-5} g^{-\eps}\), including
+the scalar terms. Testing against all bounded \(F\) of
+unit second norm proves the assertion by duality.
+\end{proof}
+
+\subsection{Testing at logarithmic separation}
+
+\begin{proof}[Proof of Theorem~\ref{sunnear:thm}]
+Take a fixed nonnegative even smooth compact \(\psi\) of
+integral one. Work in the rescaled displacement \(Y=rX\).
+For each pair smear the two slots with tests
+\(r^2\psi(r\,\cdot)\) or \(r e_i\psi(r\,\cdot)\) translated
+to separation \(X=Y/r\), and multiply the contacted connected
+pair by \(g^2/r\). Denote the resulting kernels by
+\(\mathcal C_O,\mathcal C_J\). Their Fourier transforms by
+\eqref{sundisp:pair} are
+\begin{align*}
+ \widehat{\mathcal C}_O(p)
+   &=(2\pi)^3 g^2 r^{-3}\kappa\delta_0+
+              |\widehat\psi(p)|^2
+                     \int\frac{\dd\widetilde\rho_O(m)}{|p|^2+m^2},\\
+ \widehat{\mathcal C}_J(p)
+   &=|\widehat\psi(p)|^2\left(
+        g^2 r^{-2}\gamma I-(|p|^2 I-p p^t)
+                     \int\frac{\dd\widetilde\rho_J(m)}{|p|^2+m^2}
+                         \right).
+\end{align*}
+As in Theorem~\ref{sunpole:thm}, for each fixed \(g\)
+along a further subsequence there is a decomposition
+\[
+        \mathcal C_i=\mathcal R_i+\mathcal D_i,\qquad
+        |\mathcal R_i(Y)|\le C g^{2/5},\qquad
+        |\mathcal D_i(Y)|\le C g^{-A}e^{-c|Y|}
+                                               \quad(|Y|\ge C).
+\]
+Indeed in the current proof use precisely \(U\) there and
+the indicated rescaling. The two lemmas give the bound on
+\(\mathcal R_J\) by Cauchy--Schwarz, since
+\(g^{1/2}/r\le g^{2/5}\). The proof of
+\eqref{sunpole:comparison} gives the second estimate with
+polynomial prefactors by the lemmas and the same path count
+for \eqref{sunpole:scorecov}. For the scalar simply take
+conditional means of the centered measurements, applying
+Lemma~\ref{sunnear:proj} and \eqref{suncond:cov} directly.
+As there, average origins on the torus and use compactness
+for translated tests and their derivatives at fixed \(g\).
+In particular \(\mathcal R_J\) remains positive definite
+and transverse in \(Y\).
+
+Choose a large fixed \(C_1\) so that at
+\(s=C_1\log(1/g)\) both \(\mathcal D_i(s e_1)\) are
+\(O(g)\). For the scalar the nonnegative separated kernel
+gives the lower bound
+\[
+       \mathcal C_O(s e_1)\ge g^2 r^{-3}\kappa+
+        \frac c s\int e^{-m(s+C)}\,\dd\widetilde\rho_O(m).
+\]
+For the transverse component \(22\) of the current we have
+\[
+       \mathcal C_{J,22}(s e_1)
+             \ge\frac{c}{s^3}\int e^{-m(s+C)}
+                                           \,\dd\widetilde\rho_J(m).
+\]
+Indeed on \(|Z-s e_1|\le C\) write \(z=|Z|\).
+The multiplier of \(G_m(Z)\) in
+\((m^2-\partial_2^2)G_m(Z)\) is
+\[
+ m^2+\frac m z+\frac1{z^2}
+      -\frac{Z_2^2}{z^2}
+                  \left(m^2+\frac{3m}z+\frac3{z^2}\right).
+\]
+It is at least \(1/(2z^2)\) for large \(s\), uniformly
+in the mass. These bounds survive both smearings.
+Choose \(a_0>0\) smaller than half the two principal masses
+\(\alpha_i\) and with \(a_0 C_1<1/10\). We obtain
+\begin{equation}\label{sunnear:raw}
+ g^2 r^{-3}\kappa+\widetilde\rho_O([0,a_0])+
+                        \widetilde\rho_J([0,a_0])\le C g^{1/4}.
+\end{equation}
+
+It remains to gain the inverse mass weight for the current.
+Keep the contact and the integral over \(m>a_0\) in
+\(\widehat{\mathcal C}_J\), and denote the kernel so obtained
+by \(\mathcal C_>\). By \eqref{sunnear:raw} and the bounded
+matrix multiplier \((|p|^2 I-p p^t)/(|p|^2+m^2)\),
+\[
+             \|\mathcal D_J-\mathcal C_>\|_\infty
+                         \le C g^{1/4}.
+\]
+Moreover \(\mathcal C_>(Y)\) decreases exponentially outside
+a fixed ball, with uniform constants by \eqref{sunlor:mass}
+and \eqref{sunweight:tail}. Indeed the smeared Yukawa
+derivatives there are bounded by a fixed polynomial in
+\(m\) times \(e^{-m|Y|/2}\) at sufficiently large \(|Y|\).
+The same bound with possibly smaller rate and polynomial
+prefactor in \(g^{-1}\) for the difference follows using
+the bound for \(\mathcal D_J\). Thus
+\[
+         \int |Y|^2|\mathcal D_J(Y)-\mathcal C_>(Y)|\,\dd^3Y
+                                             \le C g^{1/5}.
+\]
+Split at a sufficiently large fixed multiple of
+\(\log(1/g)\), using the uniform bound inside.
+
+At zero frequency \(\widehat{\mathcal D}_J(0)=g^2r^{-2}\gamma I\)
+by transversality as in Theorem~\ref{sunpole:thm}. This
+equals \(\widehat{\mathcal C}_>(0)\). The diagonal entries
+are even. Positivity at \(p=t e_1\ne0\) therefore gives
+\begin{align*}
+ 0\le\widehat{\mathcal R}_{J,22}(p)
+     &=\widehat{\mathcal C}_{>,22}(p)
+                      -\widehat{\mathcal D}_{J,22}(p)
+       -|\widehat\psi(p)|^2 t^2
+               \int_{[0,a_0]}\frac{\dd\widetilde\rho_J(m)}{t^2+m^2}
+     \\
+     &\le C g^{1/5}t^2-
+       |\widehat\psi(p)|^2 t^2
+               \int_{[0,a_0]}\frac{\dd\widetilde\rho_J(m)}{t^2+m^2}.
+\end{align*}
+Divide by \(t^2\) and let \(t\to0\), proving
+\eqref{sunnear:small}. Finally apply \eqref{sunlor:mass}
+above \(a_0\) up to fixed \(M>\max_i\alpha_i\). The low
+part omitted changes the three moments by \(O(g^{1/5})\).
+The scalar resolvent and \(m^{-2}\) have uniformly bounded
+second derivatives on this interval. The tail above \(M\)
+costs \(O(r^2)\) by \eqref{sunweight:tail}. In the current
+case use \(g^2\chi_J=\int m^{-2}\dd\widetilde\rho_J(m)\)
+and \(\alpha_J^{-2}=\alpha_q\). In the scalar case bound
+the omitted resolvent by \(|p|^{-2}\). This gives
+\eqref{sunnear:resp}.
+\end{proof}

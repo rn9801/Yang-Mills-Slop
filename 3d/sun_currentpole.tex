@@ -1,0 +1,285 @@
+\section{The infrared moment of the phase current}
+\label{sunpole:section}
+
+Even when charge conjugation acts nontrivially on the
+residual links, there is a restriction on the low masses
+seen by the current. We prove it by keeping the response
+of the residual law to a local phase twist. This response
+is exactly transverse and has a positive covariance under
+the ordinary probability law. The contacted current itself
+does not have this positivity by Corollary~\ref{sundisp:formula}.
+
+\begin{theorem}\label{sunpole:thm}
+Under the hypotheses of Theorem~\ref{suncond:theorem}, at
+every \(q\ge2\) and in every ordinary limiting hierarchy,
+\begin{equation}\label{sunpole:moment}
+          \chi_J=\int_{[0,\infty)}m^{-2}\,\dd\rho_J(m)<\infty.
+\end{equation}
+In particular the current has no massless pole. With
+\(\gamma=\bar O+c_{\rm ph}\),
+\[
+ \widehat C_J(k)=\gamma I-
+        (|k|^2 I-kk^t)(\chi_J+o(1))\quad(k\to0),
+ \qquad C_{J,ij}(X)=o(|X|^{-5})\quad(|X|\to\infty).
+\]
+The estimate does not exclude spectral weight at arbitrarily
+small positive masses.
+\end{theorem}
+
+\begin{proof}
+\para{Twisting the measured fields}
+At depth \(n\ge1\) and period \(T\), take a smooth real
+one-form \(B\) in physical units. Write \(\beta_{xy}(B)\)
+for its integral on the oriented straight segment from
+\(x\) to \(y\), using physical positions and the local lift
+on the torus. For \(a=a_n\) set
+\[
+ B_i^{[a]}(X)=\frac1a\int_{-a/2}^{a/2}B_i(X+t e_i)\,\dd t,
+ \qquad J(B)=J_n(B^{[a]}).
+\]
+In the bare scalar differences of \eqref{sungas:bare}
+replace \(U_{xy}h_y\) by
+\(e^{-i\beta_{xy}(B)}U_{xy}h_y\). The first variation of the
+bare exponent in direction \(B\) at zero is \(J(B)\). Indeed
+the derivative of the real cross term is
+\(g_n^{-2}\beta_{xy}(B)\operatorname{Im}(h_x^* U_{xy}h_y)\).
+
+Use the tree and terminal scalar gauges of
+Section~\ref{odd:coordinates}. At each step \(l\to l-1\)
+replace \eqref{energy:scalar-predictor} by
+\[
+ P_{l,y}^B
+       =L\sum_x w_y(x)\omega_{y,x}
+                        e^{-i\beta_{yx}(B)}\widehat h_{l,x},
+\]
+where \(y\) denotes the coarse root. Leave all frame and
+bond choices unchanged. They depend only on the links.
+Keep \(U_{0,xy}\) as the integration variable for the
+positive terminal bond \((x,y)\), so \(V\) is still
+formed from these variables by \eqref{odd:coset} and
+\eqref{odd:outside}. In the \emph{last link likelihood}
+of \eqref{sunenergy:normal} use
+\[
+ U_{0,xy}S(-\beta_{xy}(B)),\qquad
+ S(t)=\diag(e^{-it},e^{it/(q-1)}I_{q-1})
+\]
+in place of \(U_{0,xy}\). The normalizations are unchanged.
+
+At \(B=\nabla f\) for a real smooth periodic function \(f\)
+the integral of this density times any bounded function
+of \(V\) equals its untwisted value. To see this, extend
+the terminal gauge \(S(f(x))\) to gauges \(G_x\) on all finer
+meshes by successive constant extension on blocks.
+Transform the nonterminal links by these gauges and the
+scalars at every level by \(h_x\mapsto e^{if(x)}G_x h_x\).
+This preserves the tree slices and fixes the terminal
+scalars. The predictor transforms like the scalar at the
+coarse site by \(\beta_{yx}(\nabla f)=f(x)-f(y)\).
+On each positive terminal link use conjugation by
+\(S(f(x))\) at its initial site. This fixes \(V\) by
+equivariance of both sections and commutation with \(H_0\),
+up to the null sets described there. In the modified
+likelihood the terminal link thus becomes
+\(S(f(x))U_{0,xy}S(-f(y))\), exactly the transformation
+of its predictor. All changes preserve the reference
+measures. This proves the identity without differentiating
+a residual coordinate.
+
+\para{A bounded first variation in mean}
+To differentiate, take the nonterminal scalar noises as
+integration variables, writing successively
+\[
+        h_{l-1,y}=P_{l,y}^B+\zeta_{l-1,y}
+                    \qquad(l=n,\ldots,2).
+\]
+These are triangular translations in full scalar spaces
+with the fixed Gaussian noise laws. Keep the bare and
+terminal variables. A dot denotes the derivative at zero
+in direction \(B\) with these noises fixed. Write \(P_1=P_1^0\),
+\(Q_e\) for the last link predictor, and \(\kappa_{\rm bl}\)
+for the coefficient \(\kappa\) of \eqref{sunenergy:normal}.
+The only first variation of the exponent besides \(J(B)\)
+is
+\begin{align}
+ \mathcal L(B)
+   &=\frac{\kappa_{\rm bl}}{g_*^2}
+                 \sum_y (h_{0,y}-P_{1,y},\dot P_{1,y})_\R
+                                                           \notag\\
+   &\quad -\frac{\kappa_{\rm bl}}{2g_*^2}
+       \sum_{e=(x,y)}\left.\frac{\dd}{\dd s}\right|_{s=0}
+              c\big(U_{0,e}S(-s\beta_{xy}(B))Q_e^{-1}\big)^2 .
+                                                 \label{sunpole:score}
+\end{align}
+Here \((u,v)_\R=\Rea(u^*v)\). The projection onto the scalar
+ball is one-Lipschitz and differentiable off its boundary
+sphere, which has zero probability by absolute continuity.
+Dominated differentiation at fixed cutoffs follows from this
+Lipschitz bound, the bounded predictors, the Gaussian tails
+and the bare quartic. With the conditional expectation of
+Theorem~\ref{suncond:theorem} define
+\[
+               U(B)=\E_V\big(J(B)+\mathcal L(B)\big).
+\]
+The integral identity just proved gives
+\begin{equation}\label{sunpole:ward}
+                         U(\nabla f)=0 .
+\end{equation}
+
+For tests in a fixed box, \(\mathcal L(B)\) is supported
+in a fixed enlargement across all levels, since the read
+radii are at most \(C_L a_l\) at step \(l\) and sum to
+a constant. Its fourth norm is bounded by \(C_{g_*}\|B\|_\infty\),
+uniformly in placements and cutoffs. In detail, the scalar
+estimate following \eqref{sunscale:rare} and the cap on the
+exceptional set give
+\[
+        \sup_x\|\widehat h_{l,x}\|_8\le C_{g_*}a_l^{1/8}
+\]
+at large \(l\) and hence at all \(l\) by increasing the
+constant. Set \(d_l=\sup_x\|\dot h_{l,x}\|_8\) for \(l\ge1\)
+and \(d_0=\sup_y\|\dot P_{1,y}\|_8\). The nonnegative
+weights of total mass one and the unitary frames give
+\[
+        d_n=0,\qquad
+        d_{l-1}\le L d_l+C_{L,g_*} a_l^{1+1/8}\|B\|_\infty .
+\]
+Thus \(d_0\le C_{L,g_*}\|B\|_\infty\) by summation.
+The terminal scalar norms have bounded eighth moments by the
+last Gaussian law and the predictor cap. The chord derivative
+is bounded by a constant times the line integral in absolute
+value. Only boundedly many terminal terms occur, proving
+the claimed fourth norm bound.
+
+\para{Orthogonality and conditional decay}
+For an exact orthogonality property return to the original
+positive sampling law before tree and scalar gauges. In
+\eqref{sunpole:score} the right multiplier on \(e=(x,y)\)
+then uses \(s_y^{-1}S(t)s_y\) in place of \(S(t)\), where
+\(s_y\) sends the terminal scalar direction at \(y\) to the
+first coordinate vector. This is independent of the choice
+since \(S(t)\) commutes with \(H_0\). The scalar inner product
+is unchanged, as the noise recursion and its derivative
+are covariant under the coupled root gauges. The original
+\(V\) is a local function of the terminal fields with the
+specified direction gauges. Earlier tree eliminations are
+root preserving at the terminal sites.
+
+Condition now on the measurements up to the last transition
+including its predictor tags. The scalar terms of
+\eqref{sunpole:score} have zero mean under independent
+terminal Gaussian sampling. Given also the terminal scalars,
+each link term has zero mean by translation invariance of
+the Haar integral in \eqref{sunenergy:normal}. Consequently
+\[
+ \E\mathcal L(B)=0,\qquad
+ \E\big(\mathcal L(B)F(V_A)\big)=0,\qquad
+ \E\big(\mathcal L(B)\mathcal L(C)\big)=0
+\]
+when \(A\) with its endpoints, respectively the support of
+\(C\), is outside the fixed enlargement of the box of \(B\)
+with a sufficient margin. The last two assertions follow by
+conditional independence on disjoint sets of terminal outputs.
+Here \(F(V_A)\) can be any square integrable function.
+
+We also have, for separated boxes at distance \(d\),
+\begin{equation}\label{sunpole:scorecov}
+ \E\left|\E_V(\mathcal L(B)\mathcal L(C))-
+         \E_V\mathcal L(B)\,\E_V\mathcal L(C)\right|
+                                \le C_{g_*}e^{-c r_* d}
+\end{equation}
+for bounded test families. To explain the applicability of
+the exchange argument, the score is defined in the fixed
+coordinates of Section~\ref{odd:coordinates}. Separate
+invariance at the different levels is unnecessary for
+\eqref{odd:swap} in these coordinates. Include each entire
+enlarged box, with its frame and bond tags and their reads,
+in the initial freeze. The score in a replica is a measurable
+function of that frozen component and the fixed residual
+links alone. The independent exchange of the replicas on
+one component therefore changes the sign of its difference
+and leaves the difference in any distinct component unchanged.
+The same proof of \eqref{odd:swap} applies. The connection
+bound \eqref{odd:path} depends only on the enclosing boxes,
+so Cauchy--Schwarz with the fourth norm estimate proves
+\eqref{sunpole:scorecov}.
+
+For bounded smooth test families in fixed size boxes,
+\(\|U(B)\|_2\le C_{g_*}\) by \eqref{suncond:local} and
+the fourth norm estimate. For sufficiently separated boxes,
+\begin{equation}\label{sunpole:comparison}
+ \left|\E\big(J(B)J(C)\big)-\E\big(U(B)U(C)\big)\right|
+                                      \le C_{g_*}e^{-c r_* d}.
+\end{equation}
+Indeed the two-current difference with just the conditional
+current means is bounded by \eqref{suncond:cov}. The term
+with two conditional score means is bounded by
+\eqref{sunpole:scorecov} and the last orthogonality above.
+For a cross term write it as
+\(\E\big((\E_V J(B))\mathcal L(C)\big)\). Replace \(\E_V J(B)\)
+by the expectation given the residual links within \(d/3\)
+of the first box. By \eqref{suncond:local} the cost is
+exponentially small, and the resulting term vanishes by
+orthogonality. All these estimates apply to \(B^{[a]}\)
+in the current slot since its test norms are uniformly
+bounded with a fixed enlargement.
+
+\para{A positive transverse kernel}
+Choose a real even smooth compactly supported \(\psi\) with
+integral one. Put \(\psi_{i,Z}=e_i\psi(\cdot-Z)\), periodizing
+on the torus. Form the matrix kernel
+\[
+ R_{n,T,ij}(X)= T^{-3}\int_{\mathbb T_T^3}
+             \E\big(U(\psi_{i,Z+X})U(\psi_{j,Z})\big)\,\dd Z .
+\]
+Averaging the origins makes it positive definite under
+all translations. It is divergence free in its first index
+by \eqref{sunpole:ward}, since the sum of the center
+derivatives of the first tests is a negative gradient.
+It and its derivatives of every fixed order are uniformly
+bounded by the same estimates with differentiated tests.
+Along a further subsequence take a locally uniform limit
+\(R\) with these properties.
+
+Let \(C^\psi\) be the limiting contacted current pair smeared
+on both slots by \(\psi\), so
+\(\widehat C^\psi=|\widehat\psi|^2\widehat C_J\).
+For \(|X|\) outside a fixed ball the first term in
+\eqref{sunpole:comparison} averaged as above converges to
+\(C^\psi_{ij}(X)\). Indeed the mixed contact is zero there,
+and microscopic translations reduce \(Z\) to an error
+\(O(a_n)\) in the test centers. The translated and line
+averaged tests converge in smooth norms, uniformly in \(Z\),
+so \eqref{sunloc:product} gives this convergence on the
+chosen subsequence. Thus
+\[
+                         D=C^\psi-R
+\]
+is continuous and exponentially decreasing, by
+\eqref{sunpole:comparison}. Its Fourier transform is analytic
+near zero. By transversality and \eqref{sundisp:pair},
+\(k^t\widehat D(k)=\gamma|\widehat\psi(k)|^2 k^t\).
+Hence \(\widehat D(0)=\gamma I\). Each diagonal entry is
+even by exchange, so
+\(\gamma|\widehat\psi(k)|^2-\widehat D_{ii}(k)=O(|k|^2)\).
+
+By positive definiteness \(\widehat R_{ii}\) is a positive
+measure. Off zero it is represented by a continuous function
+by \eqref{sundisp:pair} and the formula for \(D\). For
+\(k=p e_j\), \(j\ne i\), \(p\ne0\), this gives
+\[
+ 0\le\widehat R_{ii}(k)
+      =\gamma|\widehat\psi(k)|^2-\widehat D_{ii}(k)
+       -|\widehat\psi(k)|^2 p^2
+                          \int\frac{\dd\rho_J(m)}{p^2+m^2}.
+\]
+Divide by \(p^2\) and use monotone convergence as \(p\to0\)
+to obtain \eqref{sunpole:moment}. The expansion at zero
+follows from \eqref{sundisp:pair}. Finally
+\eqref{sunlor:rep} gives, with \(s=|X|\),
+\[
+       |C_{J,ij}(X)|\le C s^{-3}
+             \int(1+ms)^2 e^{-ms}\,\dd\rho_J(m).
+\]
+Multiply by \(s^5\) and apply dominated convergence against
+\(m^{-2}\dd\rho_J(m)\) to finish.
+\end{proof}

@@ -1,0 +1,225 @@
+\section{A conditional thermodynamic mass from periodic ratios}
+\label{sunrate:section}
+
+The limiting pure gauge ratio gives a definite value for
+the large-section gap if a smallness test succeeds.
+This also gives a lower bound with that coefficient
+for the theory with one fundamental. We use
+\(\eta_i(v,w),E_i(v,w),S(t\mid v,w)\) for the
+\emph{pure} transfer in Section~\ref{sunheat:section}.
+
+\begin{theorem}\label{sunrate:theorem}
+Suppose \(X_H(h)\to0\) as \(h\to\infty\).
+Then there is a number \(0<\mathfrak m_H<\infty\)
+given by
+\begin{align}
+ \mathfrak m_H
+  &=\lim_{h\to\infty}\frac{-\log X_H(h)}h
+    =\sup_{\{h>0:\ D(h)\le1/100\}}
+                    \frac{-\log D(h)-3}{h},
+       \qquad D(h)=\log(1+X_H(h)).                 \label{sunrate:mass}
+\end{align}
+The first relative transfer gap satisfies
+\begin{equation}\label{sunrate:gap}
+       E_1(v,w)\longrightarrow\mathfrak m_H
+ \quad\text{as}\quad \min(v,w)\to\infty,\qquad
+                \log\max(v,w)=o(\min(v,w)).
+\end{equation}
+For any fixed \(R>0\) along the same sections,
+\begin{equation}\label{sunrate:count}
+        N(R\mid v,w)\le (v w)^{R/\mathfrak m_H+o(1)} .
+\end{equation}
+If \(s=\min(t,v,w)\to\infty\) and
+\(\log\max(v,w)=o(s)\), then
+\begin{equation}\label{sunrate:thermal}
+              S(t\mid v,w)-1=\exp(-(\mathfrak m_H+o(1))t).
+\end{equation}
+\end{theorem}
+
+The hypothesis follows from any of the sufficient
+smallness tests for the limiting ratio. Whether it
+holds for the pure Wilson function remains open.
+
+\subsection{Existence of the exponential rate}
+\label{sunrate:differential}
+
+By Theorem~\ref{sunband:theorem} we have \(D(h)>0\).
+Use the notation of \eqref{sunentropy:bound} with
+aspect parameter \(p=2\), writing \(\mathcal E_1,
+\mathcal E_2\) for the logarithmically weighted sums
+called \(E_1,E_2\) there. Thus
+\(M=S(h\mid2h,2h)-1\),
+\(D=2\log(1+M)-\log(1+M_2)\).
+When \(D\le1/100\), one has
+\(M\le e^D-1<1/80\), and
+\[
+      2M(1-M)\le D\le2M,\qquad
+      \mathcal E_2\le M\mathcal E_1,\qquad
+      \mathcal E_1\ge M\log(1/M).
+\]
+Discard the nonpositive transverse entropy term
+in \eqref{sunentropy:bound}. It gives
+\begin{align*}
+ h D'
+     &\le 4M-2(1-4M) M\log(1/M),\\
+ \frac{h D'}D
+     &\le \frac{2}{1-M}-(1-4M)\log(1/M)
+                                             \le\log D+3 .
+\end{align*}
+The last inequality uses \(M\le D\) and
+\(2/(1-M)+4M\log(1/M)<3\) on this range.
+It follows that \(D\) stays below \(1/100\) after
+any such point and that
+\[
+                      \frac{-\log D(h)-3}{h}
+\]
+is then positive and nondecreasing. It is bounded
+above for large \(h\) by \eqref{sunband:ratio}.
+This proves \eqref{sunrate:mass}, since \(D(h)\sim X_H(h)\).
+
+\subsection{From traces to the first excited energy}
+\label{sunrate:sections}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{sunrate:theorem}]
+Write \(\mathfrak m=\mathfrak m_H\) and
+\[
+   d(t,v,w)=e^{2Q(t,v,w)-Q(2t,v,w)}-1,\qquad
+   R_t(v,w)=S(t\mid v,w)-1 .
+\]
+For all positive real periods we have
+\begin{equation}\label{sunrate:relative}
+           R_t\le d(t,v,w)\le2R_t+R_t^2 .
+\end{equation}
+This follows from \(1+d=S(t)^2/S(2t)\) and
+\(1\le S(2t)\le S(t)\).
+
+The recurrences \eqref{sunpr:time} and
+\eqref{sunpr:space} hold for these real periods
+by the same power sum argument. Applying the first
+column of the array following those formulas at
+\(h/2\), we obtain
+\[
+       d(h,h,h)+d(h,2h,h)\le C X_H(h/2)^2
+                                        \qquad(h\text{ large}).
+\]
+Write \(C_0(h)=Q(h,h,h)\). Therefore
+\begin{align*}
+ 8C_0(h)-C_0(2h)
+   &=4\log(1+d(h,h,h))+2\log(1+d(h,2h,h))+D(h)\\
+   &=\exp(-(\mathfrak m+o(1))h) .
+\end{align*}
+The lower bound uses just the last summand.
+The normalized pressure is nonincreasing in all sides,
+so \(P_\infty=\lim_{h\to\infty}C_0(h)/h^3\) exists
+as an extended real number. Dividing by \(8h^3\)
+and summing over dyadic increases of \(h\) proves
+finiteness. Put
+\[
+       \Delta(t,v,w)=Q(t,v,w)-t v w P_\infty,\qquad
+                         \Delta(t)=\Delta(t,t,t).
+\]
+The same dyadic sum gives
+\begin{equation}\label{sunrate:excess}
+ \Delta(t)=\exp(-(\mathfrak m+o(1))t).
+\end{equation}
+Indeed the first term gives the lower bound and each
+term before its dyadic coefficient is bounded above
+by \(C_\epsilon e^{-(\mathfrak m-\epsilon)2^j t}\)
+for every \(0<\epsilon<\mathfrak m\).
+For \(v,w\ge t\), pressure monotonicity gives
+\begin{equation}\label{sunrate:sandwich}
+   \log(1+R_t(v,w))\le \Delta(t,v,w)
+                         \le\frac{v w}{t^2}\Delta(t).
+\end{equation}
+The first inequality holds because
+\(\log\eta_0(v,w)=\lim_{r\to\infty}Q(r,v,w)/r
+\ge v w P_\infty\).
+
+For the section \((2h,2h)\), \eqref{sunrate:relative}
+gives \(R_h=\exp(-(\mathfrak m+o(1))h)\).
+The upper bound in \eqref{sunrate:sandwich} at time
+\(h/2\) gives \(R_{h/2}\le
+\exp(-(\mathfrak m+o(1))h/2)\) on this section.
+Use
+\begin{equation}\label{sunrate:gaptest}
+    e^{-h E_1}\le R_h\le e^{-h E_1/2} R_{h/2}.
+\end{equation}
+The first inequality implies \(\liminf E_1\ge\mathfrak m\)
+and the second gives \(\limsup E_1\le\mathfrak m\).
+This proves convergence on squares.
+
+For general sections in \eqref{sunrate:gap}, let
+\(h=\min(v,w)/2\) and \(b=\max(v,w)\).
+By monotonicity and the square result,
+\begin{align*}
+ \Delta(h,v,w)
+    &\ge\frac{v w}{b^2}\Delta(h,b,b)\\
+    &\ge\frac{v w}{b^2}\log(1+e^{-h E_1(b,b)})
+             =\exp(-(\mathfrak m+o(1))h).
+\end{align*}
+The hypothesis on \(b\) makes all displayed volume
+ratios subexponential in \(h\). Equation
+\eqref{sunrate:sandwich} gives the matching upper bound
+and also \(\Delta(2h,v,w)\le
+\exp(-(\mathfrak m+o(1))2h)\).
+Consequently
+\[
+  \log(1+d(h,v,w))
+         =2\Delta(h,v,w)-\Delta(2h,v,w)
+         =\exp(-(\mathfrak m+o(1))h).
+\]
+Again \eqref{sunrate:relative}, \eqref{sunrate:gaptest}
+and the upper bound at time \(h/2\) give
+\eqref{sunrate:gap}.
+
+For \eqref{sunrate:count}, take \(t=c\log(vw)\)
+with fixed \(c>1/\mathfrak m\). Then
+\(t\le\min(v,w)\) eventually and
+\eqref{sunrate:sandwich} gives \(\log S(t\mid v,w)=o(1)\).
+Use \(N(R\mid v,w)\le e^{t R} S(t\mid v,w)\) and
+let \(c\downarrow1/\mathfrak m\).
+Finally for \eqref{sunrate:thermal},
+\eqref{sunrate:sandwich} gives
+\(R_s(v,w)\le\exp(-(\mathfrak m+o(1))s)\).
+The inequalities
+\[
+          e^{-t E_1}\le R_t\le e^{-(t-s)E_1}R_s
+\]
+and \eqref{sunrate:gap} prove the claim.
+\end{proof}
+
+\subsection{A conditional lower bound at the residual scale}
+\label{sunrate:ymh}
+
+\begin{corollary}\label{sunrate:lower}
+Assume the hypothesis of Theorem~\ref{sunrate:theorem}
+and the parameters of Theorem~\ref{sunheavy:entry}
+with residual group \(H=SU(q-1)\). For every
+\(0<c<\mathfrak m_H\), and all sufficiently small
+terminal \(g\), the conclusion of
+Theorem~\ref{sunpr:theorem} holds with spectral lower
+bound \(c g^2\) in terminal units, including the full
+lattice vacuum sector for all sufficiently large
+microscopic depths at that \(g\).
+\end{corollary}
+
+\begin{proof}
+Take fixed large \(h\) with \(x_0=2X_H(h)<\sigma\).
+For integer \(l\) nearest to \(h/g^2\), Corollary
+\ref{sunheavy:pure} gives \(x_*(l)<x_0\) when \(g\)
+is sufficiently small. The lower bound in
+\eqref{sunpr:gap} divided by \(g^2\) tends to
+\[
+              \frac1h\log\frac{x_0}{\Psi(x_0)} .
+\]
+Since \(\Psi(x)=8x^2+O(x^3)\), this last quantity
+tends to \(\mathfrak m_H\) as \(h\to\infty\).
+Choose \(h\) first so that the last quantity exceeds
+\(c\) and then take \(g\) small enough.
+\end{proof}
+
+The identity of rates in Theorem~\ref{sunrate:theorem}
+is for the spectra counted on finite periodic sections.
+The corollary gives a lower bound in the infinite-volume
+vacuum space. It does not identify the bottom of that
+space with a limit of periodic-section gaps.

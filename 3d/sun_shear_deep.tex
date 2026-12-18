@@ -1,0 +1,1074 @@
+\section{The gauge scale in the local stress spectrum}
+\label{shearflow:section}
+
+We now move the pair test of Theorem~\ref{shear:result}
+to the smaller energies of Theorem~\ref{sundeep:theorem}.
+We keep the local stress of the original action. Its
+representatives on successively coarser meshes will be used
+only inside the calculation.
+
+Use the additional choices of Theorem~\ref{sunheavy:entry}.
+Take \(\tau=10^{-5}\) as before. In this section take
+\(\alpha\) sufficiently small also for the fixed orders
+specified below, before \(\nu\), and allow an increase
+of \(L\) and a decrease of the upper bound on \(g_*\).
+For a nonnegative integer \(j\), write
+\begin{equation}\label{shearflow:units}
+ B_i=L^i,\quad y_i=g\sqrt{B_i},\quad B=B_j,\quad x=y_j,
+ \qquad x^{-\tau}\le d<2x^{-\tau}\ \text{dyadic},\quad
+ R=\sqrt d,\qquad D=Bd .
+\end{equation}
+For a center \(z\) in terminal coordinates define
+\begin{equation}\label{shearflow:profile}
+       U(z)= R^{-3}\mathcal T_{12}
+                       \big(\chi((\,\cdot-z)/(BR))\big)
+\end{equation}
+with \(\chi\) as in \eqref{shear:test}. The factor
+\(R^{-3}\) averages in the last mesh units. This is a
+smooth compactly supported stress test for each choice of
+the parameters.
+
+\begin{theorem}\label{shearflow:thm}
+For \(q>2\) and each fixed positive integer \(s\),
+\begin{equation}\label{shearflow:pair}
+        d^6\langle U(0)U(sD e_3)\rangle
+                  \longrightarrow\frac{q(q-2)}{(4\pi)^2s^6}
+                        \qquad (x\downarrow0)
+\end{equation}
+uniformly in \eqref{shearflow:units}, in all the continuum
+limits of Theorem~\ref{sununiform:ward} and in all the
+fixed-cutoff dyadic thermodynamic limits. In the time
+reflection space of the local stress there is spectral
+weight in
+\[
+          [c g^2,C g^2]\qquad\text{in terminal units}
+\]
+for some \(0<c<C<\infty\) and every sufficiently small
+\(g\). Thus this space already has a positive energy
+at most \(C g_{\rm ph}^2\) in dimensional units.
+\end{theorem}
+
+The stress at a point is quadratic at leading order and
+its fluctuations at the ultraviolet scale need not have a
+bounded second moment in the limit. We compare \emph{pairs
+at separation}, by carrying one linear insertion per support
+through one step at a time. At each comparison we apply a
+small real tilt to the difference of the two pair observations.
+An important feature is that the pressure error is estimated
+at the mesh of that comparison.
+
+\subsection{Placements and positive comparisons}
+
+Use the pure auxiliary kernels at all levels as in
+Section~\ref{sundeep:observation}. They can be defined also
+on exceptional terminal fields. For definiteness use the
+chart formula when available, and independent Haar residual
+links otherwise, with the same link used on reversal.
+If a scalar is zero choose its frame independently by Haar.
+These conventions are local and have the signed coordinate
+symmetries in law. The inserted functions are gauge invariant.
+All cones including the original sites, links, and independent
+randomizers for a read on a level \(i\) link are contained
+within distance \(C_L B_i\) in terminal units.
+
+We record the positive integral comparison we shall use
+several times. Choose \(g^{-90}\le A\le2g^{-90}\) integral,
+with the divisibilities below, and use \(\Lambda'\) of
+side \(2A\), the domain and integral \(J\) of
+\eqref{sundeep:J} and the grid centered as in
+Section~\ref{sundeep:tilt}. The terminal level in \(J\)
+has the actual free depth \(n\). The larger power in \(A\)
+still gives only polynomial volume. Use \(P\ge150\) for
+the original ultraviolet errors. On the domain of \(J\)
+the actual normalized law restricted to that domain has
+density relative to the normalized \(J\) between
+\begin{equation}\label{shearflow:actual}
+         \exp(-C g^P|\Lambda'|)(1-\epsilon_g)
+                   \quad\text{and}\quad
+         \exp(C g^P|\Lambda'|),
+\end{equation}
+where \(\epsilon_g\) is smaller than every power of \(g\).
+Indeed there are no flags, the regular error is bounded
+by \(g^P|\Lambda'|\), and the domain has probability
+at least \(1-\epsilon_g\) by \eqref{sunheavy:rare}.
+This comparison persists with all normalized additional
+measurements. A second comparison, for the marginal on the
+residual links and their descendants, is with the entrance
+law of \eqref{sunbridge:entrance} at depth \(n\). We can use
+\begin{equation}\label{shearflow:entrance}
+         \exp(\pm C g^{45}|\Lambda'|)
+\end{equation}
+for the ratio of densities. Indeed the proof of
+\eqref{sunheavy:cumulant} gives \(O(g^{50})\) per site,
+the remaining matrix tails are smaller than every power,
+and the deletion of the indicators in that proof has the
+same accuracy at the present polynomial volume. Here we
+start with \(J\) itself and use no regular errors.
+This is the finite-depth argument of
+\eqref{sundeep:logcost} with the spare powers retained.
+We use these exponential comparisons only after dividing
+logarithms by a volume.
+
+Tile \(\Lambda'\) by cubes of side \(M=c_s Bd\) in terminal
+units, where \(c_s\) is a fixed even integer sufficiently
+large for the two centers, their \(BR\)-neighborhoods
+and all read margins. Use cuts at half-integer terminal
+coordinates, starting at \(-1/2\). In a first tile take
+centers on the \(B\) grid in the interior with the specified
+relative displacement. In every other tile use the reflected
+copies including all component signs. The grid convention
+of \eqref{sundeep:tilt} makes these reflections preserve
+each auxiliary grid. Require \(A\) divisible by \(4M\)
+and by the further fixed dyadic factors for the microscopic
+estimates. We can change \(A\) between comparisons.
+When using a dyadic final comparison cube or a cube of
+side \(H_i\le 2y_i^{-50}\) in level \(i\) units, take
+\(A\) also divisible by \(4 B_i H_i\). Each separate
+requirement fits the indicated interval, since even the
+product of \(M\) with \(4B_i H_i\) times fixed constants
+is \(O_s(g^{-55})\).
+
+For a real bounded local random variable \(W\) on a tile,
+including any measured variables in its cones, write
+\(W_b\) for these reflected copies. Assume that
+\(\|W\|_\infty\le g^{-20}\) and \(|u|\|W\|_\infty\le1/4\).
+Denote \(N=(2A/M)^3\). In the actual large dyadic tori,
+write \(\langle W\rangle\) for the expectation of one
+placement, with the grids centered accordingly. Then
+\begin{equation}\label{shearflow:lift}
+ \limsup_{T\to\infty} u\langle W\rangle
+ \le \frac1N\log \E_J\prod_b(1+uW_b)
+              +C u^2\|W\|_\infty^2+C_s g^{75}.
+\end{equation}
+Here the upper limit can be taken uniformly in the microscopic
+depth, comparing the two sides at that same depth.
+
+To verify this, use the proof of \eqref{sundeep:thermo}
+for the actual conditional mean of \(W\) given the terminal
+fields. Each placement on the first \(A\)-cube has the
+same expectation by signed coordinate symmetry and integer
+translation invariance, and only these expectations are
+needed in Jensen's inequality. In the mirror comparison
+Jensen replaces the exponential of the conditional mean
+sum by the conditional mean of the exponential. The signs
+and reflected cones agree on the other seven cubes.
+The bound \(e^{uW_b}\le (1+uW_b)e^{C u^2\|W\|_\infty^2}\)
+gives the displayed product. In \eqref{sundeep:few} use
+fraction \(g^{100}\) in place of \(g^{12}\), still giving
+an error smaller than every power for fixed polynomial \(A\).
+In \eqref{sundeep:largeZ} and \eqref{sundeep:thermo} the
+per-site cost is now
+\(C(g^{-3}/A+g^{97}+g^P)+O(g^{-3} A/T)\), since the
+tilt costs at most a constant per placement.
+Multiplying by \(M^3\le C_s g^{-6}\) proves
+\eqref{shearflow:lift}. No divisibility by \(B\) is
+required in the large dyadic torus. This proof also permits
+placing a disjoint grid of \(O(M^{-3})\) observations per
+unit volume as in \eqref{sundeep:mirror}, with the same
+bound and the actual number of observations on \(\Lambda'\).
+
+\subsection{Exceptional plaquettes under a bounded product weight}
+
+For a level \(i\) write \(y=y_i\) and let
+\(V_i=|\Lambda'|/B_i^3\) be its number of sites. Use
+\(\Pr_{\rm act}\) for the original positive joint probability
+on \(\Lambda'\), before the restriction in \(J\).
+A positive product weight on tiles below has one factor
+in each tile with the same reflected placement rule and
+each factor between \(1/2\) and \(2\). Cones of each factor
+are internal with a margin. Let \(\Pr_f\) be the normalized
+law with this weight relative to \(\Pr_{\rm act}\).
+
+\begin{lemma}\label{shearflow:bad}
+Fix \(c_0>0\). The probability under \(\Pr_f\) that a
+specified level \(i\) plaquette has length above
+\(c_0 t_y\) is bounded by
+\[
+                         C e^{-c y^{-2\eps_0}} .
+\]
+We can take \(0\le i\le j\), and use \(M\) as above.
+The probability that the domain of \(J\) fails is smaller
+than every power of \(g\). The estimates also hold without
+the product weight.
+\end{lemma}
+
+\begin{proof}
+We give the reflection details because the additional pure
+gauge steps need not give a reflection-positive marginal
+on observations touching the reflection planes.
+
+\para{Two tilings}
+In the original microscopic measure, a bond reflection
+in a coordinate hyperplane halfway between site planes
+gives the Cauchy--Schwarz inequality for functions of the
+two half slabs after integrating the crossing links.
+Indeed each of the two seams has the positive semidefinite
+kernel of Section~\ref{sunpr:section} between its spatial
+end configurations, with endpoint weights split as there.
+Tensoring the two kernels and integrating each half against
+its internal weight gives the inequality. Here the cuts
+through a half-integer terminal coordinate are microscopic
+bond cuts since \(L\) is odd. Extra measurements whose
+cones are internal can first be integrated conditionally
+to give functions of the microscopic variables of each half.
+The same reasoning holds under a reflected product weight
+when the cuts are tile boundaries, since the two copies
+of the weight are reflected halves. In particular the
+chessboard estimate of \eqref{sunscale:reflect} holds
+also on double tiles made of \(2^3\) adjacent tiles, with
+an arbitrary offset of zero or one tile in each direction.
+The number of double tiles along each axis is even.
+In applying this estimate to a new event with a small
+cone, integrate that event \emph{together} with the
+factors in its double tile. More explicitly, the weight
+on that tile is its conditional expectation given the
+microscopic fields, and the event letter is the conditional
+expectation of the weighted event divided by this positive
+weight. The independence of the random inputs across the
+cuts proves the asserted formulas for all reflected copies.
+
+Given a local event whose support including its cone
+has diameter at most a quarter tile, choose the double
+tile offsets so that it lies strictly inside one double
+tile with a margin. If the tile factors lie between
+\(e^{-a}\) and \(e^a\), this shows that its probability
+under the weighted law is at most
+\[
+       e^{16a}
+       \left(\Pr_{\rm act}
+              \{\text{all double-tile copies occur}\}
+                                           \right)^{1/N_2},
+\]
+where \(N_2\) counts the double tiles. The factor comes
+from eight factors in each double tile and normalization.
+For a terminal defect above \(\eta t_0'\) the last root
+is at most \(C e^{-c_\eta g^{-2\eps_0}}\). Indeed the
+copies are separated and one can use the many-defect
+reflection proof of \eqref{suncond:many} at the terminal
+level with fixed dyadic reflection tiles. To spell out
+the change, use cuts on terminal site planes for this
+unweighted bound. Choose a fixed sufficiently large
+dyadic tile side for the cone of one defect. Retain a fixed
+fraction of the copies with the same type and position
+modulo twice that side, translating the grid to put the
+chosen type in the tile interior. The direct cost above
+\(\eta t_0'\) is at least \(c_\eta g^{-2\eps_0}\).
+The cost of the other factors per tile is at most
+\(C(1+|\log g|)\) by the argument of \eqref{sunheavy:rare}.
+The subset version of the chessboard inequality gives
+the bound after taking the root. The constants account
+for the retained fraction. In particular the conclusion
+for the domain of \(J\) follows by the union bound, even
+if \(a\le c_1 g^{-2\eps_0}\) with \(c_1>0\) sufficiently
+small. Here and below choose all tile sides large compared
+with the terminal read radii.
+
+\para{A reflected norm at level \(i\)}
+Use now smaller tiles of side \(hB_i\) with fixed sufficiently
+large dyadic \(h\), and the test of one level \(i\) plaquette
+in each, placed by reflection. Its cones are disjoint.
+We take \(A\) divisible by \(4hB_i\). Put \(N_1=V_i/h^3\),
+and let \(Z_b\) count the failures of the tests
+\(c_H(V_p^{(i)})\le c_0 t_y\) at the selected plaquettes.
+Use the product weight \(\exp(a Z_b)\), this time with
+\(a=c_2 y^{-2\eps_0}\). The preceding argument for
+terminal defects applies since \(g\le y\) and \(c_2\)
+can be decreased independently of the scales. In
+particular at least half this weighted integral is on
+the domain of \(J\). This argument is unaffected by
+translating the small tiles to center the test,
+with cuts through midpoints and origins chosen so that
+the centered grid at level \(i\) is preserved. For
+example all offsets by integer multiples of \(B_i\)
+from the prescribed cuts have this property. Later levels
+above \(i\) integrate to one for this test under the
+unweighted law, so the cuts need only preserve the grids
+through \(i\).
+
+Use \eqref{shearflow:actual} and \eqref{shearflow:entrance}
+on the retained domain and the exact pure integrations
+through level \(i\). The total comparison in the log is
+bounded by \(C g^{45}|\Lambda'|+C\le C' V_i\). On the
+resulting level \(i\) density each selected failed
+plaquette has direct exponent cost at least
+\(c_3 y^{-2\eps_0}\) by the direct and clipped branches.
+Choose \(c_2<c_3/2\). Bound all short terms and
+remainders by the absolute estimates
+\eqref{sunbridge:bounds} and the paragraph following
+\eqref{sundeep:logcost}. The extra exponential is paid by
+the direct costs, leaving a numerator at most
+\(\exp(C V_i)\) after the common scalars are set aside.
+For the denominator restrict the positive density to
+links within \(c y\) of identity, where the forced list
+is absent. This costs at most \(C V_i(1+|\log y|)\)
+in the log. Thus
+\[
+          \log \E_{\rm act} e^{a Z_b}
+                           \le C V_i(1+|\log y|).
+\]
+In particular the \(N_1\)-th root of the probability of
+all the selected failures is at most
+\(\exp(-c y^{-2\eps_0})\). Taking the restriction to
+\(J\) after introducing the tilt is essential to this
+argument.
+
+Finally for the weight in the lemma take double tiles
+of side \(2M\) containing the given plaquette cone
+with a margin, possible since \(M/B_i\ge c_s d\).
+The \(N_2\) reflected copies of that failure are bounded
+under the original law by
+\(\exp(-c y^{-2\eps_0}N_2)\). Indeed retain a fixed
+fraction with the same orientation convention and anchor
+residue modulo \(2h\) on the level \(i\) grid, and use
+the small-tile reflected norm just obtained and the
+subset estimate. All copies use the same level \(i\)
+grid, by the location of the cuts. The double-tile
+argument with \(a=\log 2\) now proves the claim.
+\end{proof}
+
+\subsection{An upper bound at a measured mesh}
+
+We give a consequence for the use of signed representations.
+For \(y=y_i\) use dyadic \(y^{-50}\le H_i<2y^{-50}\)
+and the extra divisibility for \(A\) above. Call an
+\(H_i\)-cube exceptional if an internal plaquette exceeds
+\(t_y/8\), and let \(\mathcal D_i\) be the event that
+at most a fraction \(y^{60}\) of these cubes are exceptional.
+Under the weights of Lemma~\ref{shearflow:bad} its failure
+probability is at most \(C y^{-60}H_i^3 e^{-c y^{-2\eps_0}}\)
+by Markov's inequality. Thus for all sufficiently small \(x\)
+we can restrict a weighted integral under the actual law
+to the domain of \(J\) and to \(\mathcal D_i\) for a factor
+of at most two. This works even when the total number
+of exceptional cubes has large expectation.
+
+Write \(\mathcal Z_i\) for the unmarked integral of the
+exact pure entrance evolution at level \(i\), without
+its extracted scalars. Write \(D_i^0\) for its base and
+masked short exponent, omitting regular errors and forced
+terms. Then
+\begin{equation}\label{shearflow:regular}
+       \int_{\mathcal D_i} e^{D_i^0}\,\dd V^{(i)}
+              \le \mathcal Z_i \exp(C y^{40} V_i).
+\end{equation}
+Indeed partition into the \(H_i\)-cubes. Let \(I\) be
+the integral on one open cube with all internal lengths
+at most \(t_y/8\), retaining all internal summands of
+\(D_i^0\) using their full numerical and predicate boxes. Choose the
+short lists in signed-axis orbits, transforming both boxes
+together with each summand. At \(i=0\) use the masked
+expressions off \(\mathcal G_g\), retaining the restriction
+to \(\mathcal G_g\) in the exact normalization.
+We have \(I\ge e^{-C H_i^3(1+|\log y|)}\) by the link-ball
+restriction. Dropping crossing terms costs at most
+\(C y^{-3} H_i^2\) per cube in the logarithm. The direct
+terms have nonpositive sign, the other base terms have
+range polynomial in \(1+|\log y|\) and cost at most
+\(C y^{-2}\) each, and the short range including masks
+is \(O_L(R_y)=o(y^{-1})\) with bounded per-site short
+cost. In an exceptional cube dropping the internal terms
+from above loses at most \(C y^{-3}H_i^3\) relative
+to \(I\), by compactness and the same bounds. Summing
+over subsets gives the upper bound
+\[
+       I^{V_i/H_i^3}
+       \exp\{C V_i(y^{-3}/H_i+y^{57}+H_i^{-3})\}.
+\]
+For the lower bound on \(\mathcal Z_i\) use that same
+\(I\). In a collar of width twice the largest range divide
+all link variables into cells of diameter \(y^3\).
+Choose the cell assignment of largest contribution to
+\(I\). Its loss per cube in logarithm is at most
+\(C y^{-3}H_i^2\), from the covering numbers of the
+compact group. Place independent copies with this
+assignment reflected alternately in all axes, taking
+crossing links within \(y^3\) of identity. As in
+\eqref{sundeep:mirror}, crossing plaquettes have lengths
+\(O(y^3)\), all flags are absent, and the extra cost
+is at most \(C y^{-3}H_i^2\) per cube. The number of
+cubes on each axis is even. The full density is positive,
+and the regular error on this event costs at most
+\(y^{40} V_i\). This proves \eqref{shearflow:regular}.
+All scalar normalizations in this comparison are those
+of the unmarked calculation.
+
+In particular on \(\mathcal D_i\) one may integrate an
+absolute majorant with the same \(D_i^0\), regular
+errors of anchor norm \(C y^{40}\) and forced terms of
+hit norm at most \(e^{-c y^{-\eps_1}}\), for the same
+upper bound with an increased \(C\). Expand the absolute
+sums and drop the exclusions. We make no pointwise
+lower bound on the signed sum on a flagged configuration.
+
+\subsection{A marked entrance calculation}
+
+For a single center let \(P_-\) be the prescribed stress
+\(U^\sharp\) of Section~\ref{shear:section} for the larger
+profile \eqref{shearflow:profile}, set to zero unless the
+direct terminal lengths on an enlargement of its support
+are at most \(t\). Choose a box inside the tile with a
+fixed fraction of \(BR\) to spare. Thus on \(J\) we take
+exactly the unmasked expression. In the actual limit,
+replacing a pair of \(U\)'s by a pair of \(P_-\)'s costs
+\(O(g^{20})\). Here are the changes to
+Lemma~\ref{shear:replace}. Subdivide the smooth profile by
+a smooth partition of unity supported on boxes of side
+\(h/16\), where \(h\) is dyadic between \(g^{-\tau}/64\)
+and \(g^{-\tau}/32\). Use reflection tiles of side \(h\). The pieces have bounded amplitude and the derivative
+gains in that proof, since \(BR\ge g^{-\tau/2}\).
+For each pair of pieces the integer offsets of the
+reflection tiles can be chosen to put both pieces in
+distinct tiles with margins. Indeed each coordinate of
+the tile offset must avoid two intervals of length at
+most \(h/4\) modulo \(h\). A coordinate separation
+greater than \(2h\) follows from \(D\ge g^{-\tau}\)
+and \(BR=o(D)\) uniformly as \(x\to0\). There are \(O_s(g^{-12})\) pairs of
+pieces. The error norm \(O(g^{68})\) and the masked
+bound \(g^{-3}\) per piece pay this count. Sum the
+linear coefficients before imposing the final restriction.
+A union bound using the one-length estimate is sufficient
+even with \(O_s(g^{-6})\) sites. By the same subdivision
+and the argument of Lemma~\ref{shear:quad} on each small
+regular box we have
+\begin{equation}\label{shearflow:minus}
+                       |P_-|\le g^{-6-1/10}.
+\end{equation}
+For this last bound use the tree coordinates with direct
+lengths bounded by \(t\) instead of \(t/8\). On the
+unmasked formula the argument is unchanged. Removing
+the normalization of a piece costs at most a constant
+times its volume. Equivalently apply the Taylor estimates
+there with the derivative bounds of each unnormalized
+piece, preserving the vanishing of its linear coefficients.
+A constant term of a piece can be bounded after the sum,
+since at the vacuum the total coefficient is zero by
+reflection.
+
+For the level \(i\) stressed calculation write the same
+smooth test in its native coordinates, with center on
+that grid. Its radius and derivatives are controlled by
+\[
+        R_i'=(B/B_i)R,\qquad
+     \|\partial^b f_i\|_\infty\le C_b R^{-3}(R_i')^{-|b|},
+       \qquad (R_i')^{-1}\le y_i^{\tau/2}.
+\]
+In fact \(R_i'=(x/y_i)^2 R\). In particular
+\((R_i')^3 R^{-3}\le C y_i^{-6}\).
+Use a distinct commuting variable \(\sigma_a\) with
+\(\sigma_a^2=0\) for each center on all the tiles, with
+coefficient weight \(g^{10}\) at the entrance. The norm
+is the sum of absolute coefficients times the products
+of the weights. It is submultiplicative.
+
+\begin{lemma}\label{shearflow:entrancemark}
+In the conditional integration at fixed residual links
+on \(J\), insert \(\prod_a(1+\sigma_a P_{-,a})\).
+After normalization by the conditional integral at
+zero marks the result can be written as
+\begin{equation}\label{shearflow:conditional}
+           \exp\left(\sum_a \sigma_a P_{0,a}+\mathcal E\right),
+                \qquad \|\mathcal E\|\le C g^{45}|\Lambda'| .
+\end{equation}
+Each \(P_{0,a}\) is a sum of local residual invariants
+linear in the prescribed test. After subtracting the
+vacuum value of each summand the sum is unchanged.
+Writing the result as \(g^{-2}\) times a local list,
+the summands start in degree at least two in residual
+link logarithms. They have the analytic and support
+bounds of Definition~\ref{sunbridge:entry}, with the
+test factors removed and with \(\alpha\) allowed to
+be increased by a fixed factor inside the permitted
+range. Their weight-four smooth test after stripping
+\(g^{-2}\) is
+\[
+              \kappa_{g,n}\int f_0(b_1,b_2)_{\mathfrak h},
+                    \qquad \kappa_{g,n}=1+o(1)
+\]
+in the dual curvature notation, uniformly in \(n\).
+For the smooth test the coordinates and fields are rescaled
+as in Section~\ref{formal:tests}. The notation in the
+integral denotes multiplication by the scalar profile.
+\end{lemma}
+
+\begin{proof}
+Use the exact substitution \(X=gMZ\) of
+\eqref{sunheavy:M}. In the exponent of
+\eqref{sunheavy:tilt} add the local classical and loop
+stress insertions, retaining also their terms independent
+of \(X\). On the balls of \eqref{sunheavy:broad} the
+additional terms have total norm per anchor at most
+\(\mathcal P g^8\), using just the \(g^{-2}\) prefactor.
+The marked logarithm without the no-flag restriction therefore
+has the same connected expansion through order 120 as
+\eqref{sunheavy:cumulant} with error bounded in the
+coefficient norm by \(C g^{50}|\Lambda'|\). For clarity,
+the deletion proof there is in the normed algebra, using
+the convergent inverse series for an element within
+\(1/(3d)\) of one, with \(d\) the overlap degree plus
+one. All exponential and Cauchy estimates follow by
+absolute sums. The products with a marked vertex use
+the Taylor polynomial of the analytic stress on the
+same charts and with the same degree cutoff. The
+weighted Taylor error satisfies the same bound, and
+the replacements of Gaussian moments use the same
+finite orders and the number of possible marked
+positions per anchor is bounded. At order at most
+120 no connected tuple can meet two marked regions,
+since its range is at most \(C r^{-3}\ll BR\), whereas
+the separations are at least \(D\) up to fixed factors.
+Thus only a single marked coefficient at a time remains
+in the displayed finite sum.
+
+We justify specifically the removal of the original
+no-flag indicators with marks. On the product of balls
+keep the positive unmarked tilt and take its normalized
+law. Each bad test of Section~\ref{sunheavy:entry}
+reads a set of at most \(C(1+D_0)^3\) independent
+variables, with \(D_0\le C r^{-3}\) a read radius
+in \eqref{sunheavy:M}. Under the product law its
+probability is at most \(C e^{-c g^{-2\eps}}\)
+by the proof after \eqref{sunheavy:tilt}. Do the
+connected logarithm directly with both types of factors,
+\(\exp(R_i+\text{marks})-1\) and minus the indicator
+of each bad test. Here use the actual analytic formulas
+on the balls, including \(-\tfrac12(Z,\Delta Z)\) as
+local factors of superpolynomially small norm. The
+overlap degree plus one is at most \(d_0=C(1+D_0)^3\).
+For a set of \(k\) bad tests a greedy independent
+selection has at least \(k/d_0\) elements. To obtain
+the required small hit even if \(d_0\) exceeds the
+single-test exponent, use the following joint Gaussian
+estimate instead.
+
+For all the \(k\) tests stack the linear variations
+\(Y_d M Z\) of \eqref{sunheavy:coerc}. The stacked
+covariance has bounded operator norm independently of
+\(k\), by the \emph{sum} in that equation and
+\eqref{sunheavy:M}. Its trace is at most \(Ck\).
+Each failure on the broad balls requires a variation
+of norm at least \(c g^{-\eps}\), by the uniform
+quadratic remainder there. Under unrestricted Gaussians,
+the exponential moment of a small fixed multiple of
+the squared norm of the stack is at most \(e^{C' k}\),
+by diagonalization. The normalization for restricting
+the at most \(C k d_0\) inspected Gaussian blocks to the
+balls costs at most \(e^{o(1)k}\). Thus the joint
+probability is at most \(e^{-c' k g^{-2\eps}}\).
+This proof concerns the product Gaussian before the
+local factors are inserted.
+
+It follows that a connected set of \(k\) bad tests and
+\(l\) ordinary factors has expectation in the weighted norm
+at most \(e^{-c' k g^{-2\eps}} (C g^{9/10})^l\).
+One can multiply each bad factor by a parameter of modulus
+\(e^{c' g^{-2\eps}/2}\) in the deletion argument for
+\eqref{sunheavy:cumulant}. The logarithm still has norm
+\(O(|\Lambda'|)\), since \(d_0\le C r^{-9}\).
+Cauchy's estimate on this parameter bounds all terms
+using any such factor by a superpolynomially small
+multiple of volume. An identical argument treats the
+\(\Delta\) terms, using the exponential tail in
+\eqref{sunheavy:M}. Subtract the unmarked logarithm.
+This proves the error in \eqref{shearflow:conditional}
+without dividing by a signed conditional coefficient.
+
+For the finite sum keep whole tensor contractions with
+one mark. Each is invariant by the orthogonal changes of
+variables in Section~\ref{sunheavy:section}. The local
+chart and support bounds there apply, including for
+the marked derivatives. The factor \(g^2\) used in
+stripping the prefactor leaves no negative explicit
+powers by the connected pairing count of
+\eqref{sunheavy:cumulant}, with a classical stress counted
+as a classical vertex. Taking the value at identity out
+of each summand is harmless since the aggregate at that
+point is zero by reflection of the radial test. There
+is no linear term by constant residual gauge invariance.
+
+At the leading smooth order the direct classical stress
+at \(X=0\) has coefficient \(1+o(1)\) by the
+constant-curl argument of \eqref{shear:constant}.
+The terms with at least one extra explicit \(g^2\)
+are \(o(1)\) even after the fixed number of position
+moments and derivatives needed for the smooth test,
+by the last estimates in Section~\ref{sunheavy:section}.
+In a remaining connected tree with at least two vertices,
+every unmarked leaf has order at least two in the residual
+links by \eqref{sunheavy:linear}. Two such leaves exclude
+a quadratic contribution. If the marked vertex is a
+leaf, at quadratic order we need its coefficient at
+identity residual links with one massive derivative.
+At constant external test its aggregate at each differentiated
+coordinate is zero by signed-axis symmetry. In detail
+a scalar variation is even, and a link variation is a
+single spatial vector. Neither has the two distinct
+odd parities of a constant \(12\) shear. Summing all
+marked anchors at that coordinate is legitimate before
+the contraction, since the propagator and other vertices
+do not depend on the marked anchor. A derivative of
+the profile adds a positive weight to the two curls.
+Thus this last contribution to the weight-four test
+also vanishes. On smooth fields a local axial frame
+gives a link of order two in the sampling parameter.
+Consequently only the quadratic coefficient can
+contribute at weight four, and its value is fixed
+by the constant curls. Signed axes and the simple
+residual Lie algebra give just the one tensor
+\((b_1,b_2)_{\mathfrak h}\) at this order. This proves
+the lemma.
+\end{proof}
+
+At level zero extend each dynamical summand of \(P_0\)
+by its own good mask. On the domain \(\mathcal G_g\)
+all masks are one. When the entrance kernel is used on
+an arbitrary field, only the masked representation
+will be used. The constant terms were removed before
+this extension.
+
+\subsection{One marked pure gauge step}
+
+We describe the deterministic prescription for \(P_i\)
+at every remaining level. Use the unmarked pure calculation
+of Proposition~\ref{sunbridge:step}, keeping its free depth
+and formal short data. For the single stress insertion use
+the linear-in-parameter stationary and loop rule of
+Section~\ref{sunstress:section}, deleting the scalar.
+Start with \(P_0\) in Lemma~\ref{shearflow:entrancemark},
+counting the entire stripped list as classical. Its
+coefficients may depend on \(g,n\). This counting is
+permitted since the prescription needs neither an expansion
+of these coefficients in \(g\) nor their convergence.
+Use dynamical grade \(l+2k\le k_b=128\) with \(l\) link
+arguments and loop index \(k\), and keep derivatives
+of the test through the separate order
+\(b_*= \lceil 2000/\tau\rceil\). One may increase the
+original stress jet cutoff, which already exceeds these
+fixed orders under our parameter choices. All derivatives
+are taken in the native coordinates of each step. At
+positive levels use the unmasked lifts of
+Section~\ref{sunbridge:exact} with the external Taylor
+convention, then cut whole labels at the prescribed
+range and use the good masks. Remove pure constant terms
+of the mark after summing the translates. Their sum
+vanishes by the two odd parities about the lattice center.
+Call the resulting single insertion \(P_i\).
+
+\begin{lemma}\label{shearflow:one}
+These choices can be made so that
+\begin{equation}\label{shearflow:markedbound}
+    \|P_i\|_\infty\le y_i^{-6-1/10}.
+\end{equation}
+On the last regular mesh its stripped classical term
+has weight-four test
+\(\kappa_{g,n}\int f_j (b_1,b_2)_{\mathfrak h}\)
+before path cutoff. All its fixed position moments and
+analytic derivative bounds needed in the quadratic
+calculation of Section~\ref{shear:section} cost at most
+\(x^{-\tau/100}\) after stripping the prefactors and
+test weights.
+
+For a step from \(y=y_i\) to \(y'=y_{i+1}\), start
+with the \emph{unmarked} exact density at \(i\) and
+insert \(\prod_a(1+\sigma_a P_{i,a})\), with independent
+parameters of weight \(y^{10}\). The resulting density
+at \(i+1\) has the same scalar normalizations and the
+same base and short exponent \(D_{i+1}^0\), with the
+additional factor
+\[
+                   \prod_a (1+\sigma_a P_{i+1,a}).
+\]
+The regular anchor norm and the forced hit norm in this
+representation are bounded by \(C(y')^{40}\) and
+\(e^{-c (y')^{-\eps_1}}\), respectively, in the weighted
+coefficient algebra. At zero parameters they are the
+actual pure remainders.
+\end{lemma}
+
+\begin{proof}
+We give the changes needed in the proofs of
+Lemma~\ref{sunbridge:stability} and
+Proposition~\ref{sunbridge:step}.
+
+\para{Triangular order}
+Discarding high dynamical grades independently of the
+external derivative index is consistent. In a connected
+term the grade minus two, counting just link slots and
+twice the loops, adds over its vertices. Each unmarked
+nonquadratic vertex contributes at least one. At one
+marked vertex the minimum is zero since a single residual
+link coefficient is forbidden and the constant is set
+aside. The external derivative order can only increase
+under Taylor translation. Consequently an unmarked
+input of dynamical grade above \(k_b\) cannot feed a
+retained mark. In a single marked term the total number
+of vertices through grade \(k_b\) is at most \(k_b+1\).
+At equal loop index and total weight \(l+b\), where
+\(b\) is the external derivative order, the diagonal
+is the centered rule of \eqref{formal:tri} with
+\(d=l+b\). Indeed a nonlinear substitution increases
+\(l\), a Taylor translation with positive order increases
+\(b\), and a contraction which decreases \(l\) increases
+the loop index, except for the tree substitution already
+accounted for by stationarity. The unmarked inputs are
+known at all positions.
+
+At tree order subtract \(\kappa_{g,n}\) times the pure
+clover stress of \eqref{sunstress:T}. The weight-four
+test is preserved by stationary substitution, since the
+ordinary classical fields agree with smooth profiles
+through order two as in Lemma~\ref{formal:profiles}.
+The variation of the mark on the sample starts at weight
+three, by its weight-four test and the lower zeros.
+Thus the difference from the subtracted form has the
+moment cancellations through \(4-d\) of
+Lemma~\ref{formal:moments}. At positive loop order the
+corresponding moments through \(4-k-d\) vanish by
+the linear gauge identity and inversion, as in
+Section~\ref{sunstress:section}. In particular the
+quadratic term at derivative order zero has no constant
+moment, and every odd total weight has zero constant
+moment. The clover itself is used only in this
+estimate on canonical kernels.
+
+Use widths \(c_L y^\alpha\) and the diagonal estimate
+of Lemma~\ref{sunbridge:stability}, now allowing the
+fixed external order. The centering multiplies the
+undisplaced derivative of order \(b\) by \(L^{-b}\).
+The diagonal on the differences just specified is
+bounded by \(L^{-3/4}\). An external Taylor translation
+in a forcing term can cost an extra fixed power of the
+diameter. To give the details of the width bound,
+the part from incoming diameters has output exponential
+rate at most \(c_L y^\alpha L^{-1+\alpha/2}\) on each.
+The difference from \(c_L y^\alpha\) pays a moment of
+order at most \(b_*\) at cost \(C_L y^{-b_*\alpha}\).
+The column and propagator distances have fixed exponential
+bounds. The same argument as in
+\eqref{sunbridge:delay} thus gives bounds
+\(C_L y^{-C\alpha}\) at every position. Explicitly
+the forcing at a new position is bounded by a polynomial
+in the earlier such powers, times another fixed power
+of \(y^{-\alpha}\). If the resulting power is
+\(y^{-a\alpha}\), its propagation over \(h\) steps
+costs at most \(L^{(-3/4+a\alpha/2)h}\) times that
+power at the last coupling. The initial bound in
+Lemma~\ref{shearflow:entrancemark} has the same form
+by Cauchy's estimate. Take all \(a\alpha<1/4\)
+in this finite induction. The exponent constants
+are fixed before \(L\).
+
+\para{Lifts and sizes}
+Apply the external lift of Lemma~\ref{sunjet:lift}.
+The division and path moment costs at finite orders are
+again powers of \(y^{-\alpha}\) times fixed polynomials
+in \(1+\log(1/y)\). A dynamical representative starts
+at two faces, since its constant has been removed and
+there is no invariant adjoint vector. In particular
+on the masked domain the summed bound for its values
+per anchor is
+\[
+    C_L(1+b_y)^C y^{-C\alpha}
+                         y^{-2} t_y^2 R^{-3}.
+\]
+For the analytic entrance formulas the same estimate
+follows in a local axial gauge by the quadratic zero.
+Changing anchor of the profile or cutting whole labels
+costs only the indicated moment bounds. For each of
+the finitely many required estimates we take
+\(C\alpha<\tau/10^4\), also making the numerical ranges
+and the involved fixed powers of \(R_y\) small enough
+with the same rule. Logarithmic factors are absorbed
+after this choice. With the support volume estimate
+for \(R'_i\) this proves \eqref{shearflow:markedbound}
+and the stated final derivative bounds. The uncut
+weight-four test was preserved in the preceding induction.
+
+\para{Exact marked comparison}
+Run the proof of Proposition~\ref{sunbridge:step}
+for just this one step, keeping the absolute coefficient
+norm at weight \(y^{10}\) throughout. The extra weighted
+short terms have size bounded by the previous per-anchor
+estimate times \(y^{10}\), hence satisfy the hit estimates
+with room even after the \(y^{-1/4}\) short weight.
+In the regular affine substitution one may use the
+cruder \(C_L(1+b_y)^C y^{-2-C\alpha}\) before the
+mark weight. On seeds only the original masked
+suprema are needed. One mark fits at an anchor and
+in each finite connected matching box, since the
+minimal distances between different profiles in level
+\(i\) units are of order \((B/B_i)d\) and
+\((B/B_i)d\ge y^{-\tau}\). The same holds across tile
+boundaries. Remainders may meet many different marks.
+Their estimates hold unchanged by submultiplicativity,
+since no weights are changed during or after this step.
+Each step in this assertion starts again with the actual
+unmarked remainders.
+
+Keep the quadratic marked vertex when deleting the lower
+classical terms in the matching. Its weighted coefficient
+pays the order zero of its grade minus two. The ordinary
+cutoffs \(N_b,D_b^{\rm Tay}\) still suffice since
+\(k_b+1<N_b\) and \(k_b+2N_b<D_b^{\rm Tay}\).
+For the external Taylor remainder the additional estimate
+before fixed losses is
+\[
+                 y^{-2N_b} (y^{\tau/2})^{b_*+1}.
+\]
+For a derivative of order \(b\) already present, its
+factor \(y^{b\tau/2}\) is included here. At the first pure
+step an incoming \(P_0\) derivative with \(b>b_*\) may
+simply be assigned to that remainder using its own factor
+\(y^{b\tau/2}\), without a further Taylor translation. The remaining
+position moments are among the finite losses specified
+above. This bound has exponent exceeding \(p_b+20\).
+The identities in the translation comparison are those
+for a single linear perturbation of the stationary
+and affine formulas, as in Section~\ref{sunstress:section}.
+In the restoration at the indicators the marked tree
+may have two faces and a marked positive-loop term may
+be constant. For both, even the crude prefactor \(y^{-2}\)
+times the fixed losses is paid by \(y^{10}\). The
+same holds when removing masks from the pure test terms
+before their translation sums vanish. Thus all extra
+changes on the flags keep the spare forced charge.
+The estimates for the zero-input error and for a
+projected unmarked remainder in
+Proposition~\ref{sunbridge:step} give the stated
+weighted bounds. Setting the parameters to zero returns
+the original calculation.
+\end{proof}
+
+\subsection{The comparison of two adjacent pairs}
+
+For each tile form \(W_i=P_{i,1}P_{i,2}\) from its
+two centers, including \(W_-=P_{-,1}P_{-,2}\).
+Here and for the next comparisons the actual expectations
+are in the joint law with the auxiliary randomizers.
+The \(P_i\) are measured at their own mesh. Write
+\(i^-=i-1\) when \(i\ge1\), and \(0^-=-\).
+Then
+\begin{equation}\label{shearflow:telescope}
+   \limsup_{T\to\infty}
+       |\langle W_{i^-}-W_i\rangle|\le C_s y_i
+                           \qquad (0\le i\le j)
+\end{equation}
+uniformly in the microscopic cutoff.
+
+\begin{proof}
+Use \(y=y_{i^-}\) for \(i\ge1\) and \(y=g\) otherwise.
+Write \(W=W_{i^-}-W_i\), \(u=\pm y^{28}\).
+By \eqref{shearflow:minus} and
+\eqref{shearflow:markedbound}, \(\|W\|_\infty\le
+C y^{-12-1/5}\). Take the product of \(1+uW\) over
+the reflected tiles. These are positive factors in
+\([1/2,2]\), with all their reads in the interior.
+Under \(J\) we may restrict that product integral to
+\(\mathcal D_i\), with a factor \(2\exp(Cg^P|\Lambda'|)\)
+in the upper bound. Indeed compare first from \(J\)
+to the actual law by \eqref{shearflow:actual}, use
+Lemma~\ref{shearflow:bad} in that law with this product
+weight, and compare back on the restricted domain.
+For \(i=0\) we can instead use the defining restriction
+\(\mathcal G_g\) of \(J\).
+
+For \(i\ge1\) all functions in the integral depend only
+on the residual links and descendants. Use
+\eqref{shearflow:entrance} before expanding anything.
+Apply the pure steps up to \(i-1\), and then the
+marked step of Lemma~\ref{shearflow:one}. For \(i=0\)
+first integrate the massive variables at fixed residual
+links by Lemma~\ref{shearflow:entrancemark}. We describe
+the algebra of the cancellation in either case.
+
+Use two parameter families \(\sigma_a,\zeta_a\), weighting
+the centers of the incoming and outgoing pair, respectively.
+At each tile use the linear functional which maps the
+constant one to one,
+\[
+        \sigma_1\sigma_2\longmapsto u,\qquad
+        \zeta_1\zeta_2\longmapsto -u
+\]
+and every other monomial to zero, with the two centers
+numbered within the tile. The product of these functionals
+applied to the two products of linear factors gives exactly
+the desired real weight. We can insert the outgoing factors
+after the marked integration, since their arguments have
+been retained. The restriction on the outgoing fields
+also commutes with the calculation. The resulting regular
+mark factors on a tile are
+\[
+          \prod_{a=1,2}
+                 (1+\sigma_a P_{i,a})(1+\zeta_a P_{i,a}).
+\]
+The tile functional takes this expression to one.
+For any monomial in the remainders, only the tiles
+touched by that monomial need an absolute bound for
+these factors. With weights \(y^{10}\) the functional
+has norm at most one, since \(|u|\le y^{20}\).
+The displayed product has norm at most two on each
+touched tile. Thus the extra loss is at most \(2^k\)
+for a monomial of degree \(k\). Use the marked estimates
+with weights \(2y^{10}\) initially, which their proofs
+allow with no change in powers. This proves a bound
+by the absolute remainder majorants with \emph{no}
+volume factor from untouched tiles.
+
+For \(i=0\) this gives a pointwise upper bound
+\(\exp(Cg^{45}|\Lambda'|)\) on the conditional product
+expectation, so no further comparison is needed. For
+\(i\ge1\), after the absolute bound apply
+\eqref{shearflow:regular} with its stated allowance
+for the remainders. The common scalar factors cancel
+with those in the zero-test integral. We obtain
+\[
+ \frac1N\log \E_J\prod_b(1+uW_b)
+ \le \frac{\log 2}{N}
+      +C_s\big(g^{45}M^3+y_i^{40}(M/B_i)^3\big)
+ \le C_s' y^{34}.
+\]
+Indeed \(M/B_i=c_s(x/y_i)^2d\le C_s y_i^{-2}\),
+\(g\le y\), and \(M^3\le C_s g^{-6}\). Now use
+\eqref{shearflow:lift} for both signs. After dividing
+by \(|u|\), the error from replacing the exponential
+by a linear tilt is bounded by
+\(C y^{28-24-2/5}\), and all the other errors are
+\(O_s(y^6)\). This proves \eqref{shearflow:telescope}.
+\end{proof}
+
+Since \(y_{i+1}=\sqrt L y_i\), the sum of the errors in
+\eqref{shearflow:telescope} is \(O_s(x)\), independently
+of \(j\). Thus the original pair and the last pair agree
+up to \(O_s(x)+O(g^{20})\) in the indicated limits.
+This argument uses one real positive product at a time.
+The use of the coefficient algebra was confined to
+integrating that product.
+
+\subsection{The final pair}
+
+\begin{proof}[Proof of Theorem~\ref{shearflow:thm}]
+Take \(c_s\) dyadic. We claim
+\[
+     \limsup_{T\to\infty}
+       \left|d^6\langle W_j\rangle
+                    -\frac{m}{(4\pi)^2s^6}\right|=o(1),
+                   \qquad m=q(q-2).
+\]
+Use \eqref{shearflow:lift} with \(u=\pm x^{1/100}\),
+and \eqref{shearflow:entrance}. It suffices to estimate
+the tilted pure integral at level \(j\). We give the
+details of the changes to the Gaussian comparison in
+Sections~\ref{shear:section} and~\ref{sundeep:tilt}.
+
+On this level the per-profile absolute sum of all marked
+coefficients after stripping the prefactors is at most
+\(x^{-\tau/100}\), taking the losses as in
+Lemma~\ref{shearflow:one}. The test weights have bounded
+absolute sum. The two-face bound on the masks, including
+the fixed axial powers in that lemma, gives
+\(|P_j|\le x^{-\tau/10}\). In particular the real
+tilt is admissible. Upper bound the product by the
+exponential of the linear sum. Use the unmarked
+upper and lower comparison of Section~\ref{sundeep:tilt}
+with \(H_0\asymp x^{-1/20}\) dyadic, requiring \(A\)
+divisible by \(4BH_0\). The tiling by \(c_s d\) cubes
+in level \(j\) units fits these cubes exactly for small
+\(x\). Ignore placements within distance \(C_s d\)
+of an \(H_0\)-cube face, at a cost
+\(O_s((d/H_0)x^{-\tau/5})\) in the average after
+division by \(|u|\). To apply the interior covariance
+estimate with a growing margin, ignore also centers at
+distance less than \(H_0^{1/2}\) from those faces. This
+costs \(O_s(H_0^{-1/2}x^{-\tau/5})\).
+The Gaussian normalization and all the unmarked costs
+in that section give at most
+\[
+         C_s |u|^{-1}d^3\big(\mathcal P_x/H_0+x^{1/10}\big)
+                   +C_s |u|^{-1}g^{45}M^3
+\]
+in the average. These costs are \(o(d^{-6})\).
+
+For precision about the marks, on the open tree coordinates
+of size \(O(x^{11/15})\) from the broad-length comparison,
+use the homogeneous quadratic part in linear curls of
+the stripped classical insertion, evaluated on \(d_1 A_1/x\).
+Its coefficient sum is at most \(x^{-\tau/100}\) after
+the fixed losses. Every individual stencil is invariant,
+has zero first variation, and can use a local axial frame
+as in the proof of Lemma~\ref{shear:quad}. The Taylor
+error is at most \(x^{-\tau/100}x^{-2}O(x^{33/15})\),
+and the positive loop contributions have two link
+factors with no inverse coupling. Include in these
+bounds any increase of the small losses before the
+choice of \(\alpha\). The comparison holds for all
+placements whose enlarged boxes miss the deleted
+plaquettes. A deletion can cost at most a bounded
+number of placements since the boxes are disjoint.
+With the prefactor \(|u|\) the loss from skipping them
+is absorbed by the deletion charge. The same applies
+to the broad-length cubes by the bound on the tilt.
+
+Clip the entries of the linear curl divided by \(x\)
+at \(x^{-\tau}\) as in Lemma~\ref{shear:gauss}.
+They are below this level at the retained placements.
+The clipped pair functions have gradient and Hessian
+bounded by \(x^{-7\tau}\). The stacked covariance has
+bounded operator norm on the retained curl arrays by
+the direct-term inequality for the deleted quadratic
+form. The rank estimate and the Gaussian interpolation
+of Lemma~\ref{shear:gauss} cost at most
+\(\mathcal P_x x^{-7\tau}\) per deletion before the
+tilt factor, since the only retained energy here is
+the free base. The Gaussian centering cost after
+division by \(|u|\) is at most \(C |u|x^{-14\tau}\).
+Removing the regularization costs at most
+\(C R^3 x^{-7\tau} x H_0^5\) per placement and
+removing the clipping costs less than every power
+of \(x\). These are again \(o(d^{-6})\). This proves
+that the estimate of the true average by both signs
+of the tilt reduces to the pair of quadratic polynomials
+in the open Gaussian, up to the asserted accuracy.
+
+Apply Lemma~\ref{shear:green} with a potential cutoff
+of radius \(H_0^{1/2}/10\) about each source. Its proof
+gives \(O(H_0^{-3/4})\) error per covariance entry,
+which remains \(o(d^{-6})\) after the coefficient costs.
+The full-lattice means vanish, as before. In the two
+cross contractions the rescaled entries at distance
+\(s d\) are constant on the supports up to an error
+\(O_s(R/d+d^{-1})\) and a superpolynomially small
+term. Even after both coefficient sums these errors
+tend to zero. The value on constant curls is
+\[
+                \kappa_{g,n}(b_1,b_2)_{\mathfrak h}
+                                +o(1)|b|^2 .
+\]
+Indeed the terms involving positive test derivatives
+are bounded by \(C x^{-\tau/100}/R\) times the squared
+norm and the total weight of the normalized samples is
+\(1+O(R^{-1})\). The remaining coefficient is the
+weight-four test in Lemma~\ref{shearflow:one}, with
+only the superpolynomial cutoff error. This also applies
+at \(j=0\) by Lemma~\ref{shearflow:entrancemark}.
+Since \(g\le x\), \(\kappa_{g,n}=1+o(1)\) uniformly.
+The same contraction as in \eqref{shear:pair} gives the
+claimed value, also for each reflected placement.
+
+Now \(d^6(x+g^{20})\to0\), so the adjacent comparisons
+give \eqref{shearflow:pair}. Apply the time-moment proof
+at the end of Section~\ref{shear:section} to \(U(2D e_3)\).
+The spectral law of \(D\) times the energy again tends to
+the gamma law, uniformly in the indicated parameters.
+In particular fix any \(0<a<b\), and choose \(x_0\)
+small enough that the weight in \([a/D,b/D]\) is
+positive for all \(x\le x_0\). For each sufficiently
+small \(g\), stop at the largest \(j\) with \(x\le x_0\).
+Then \(x_0/\sqrt L<x\le x_0\), and \(Dg^2=x^2d\)
+is between fixed strictly positive finite constants.
+This proves the asserted spectral weight in the
+gauge-scale interval.
+\end{proof}
+
+The final interval concerns the support of a positive
+measure in a local field. Its lower endpoint is not
+a lower bound on other energies in that measure or on
+the vacuum complement.

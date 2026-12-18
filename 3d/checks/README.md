@@ -28,3 +28,5 @@ These calculations check specific finite identities and sign conventions. The gr
 | `sun_matrix`, `sun_lorentz` | Ward projection, stress matrix and invariant spectral normalizations |
 | `sun_asym`, `sun_heat` | Twisted determinants, cylindrical mode sums and the thermal coefficient |
 | `sun_higgs_zero` | Constant scalar integration, commutators and volume powers on shrinking tori |
+| `sun_shear_flow` | Exact cancellation for two tiles, positive reflected weights on a chain, and the powers of the error estimates |
+| `sun_current_twist` | Phase variation and residual coordinates at four ranks, and a test measure with no gap and finite inverse-square moment |

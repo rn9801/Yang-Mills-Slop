@@ -1,0 +1,124 @@
+\subsection{A scalar criterion from the uniform source pressure}
+\label{sunsusc:section}
+
+For a chosen subsequence of Theorem~\ref{sunloc:theorem}, set
+\[
+            p_{n,T}(u)=T^{-3}\log G_{n,T}(u,0)
+\]
+for a real constant scalar source \(u\). This is convex and
+vanishes at zero. On \(|u|\le b_*\) it is bounded above by
+\eqref{sunloc:pressure} and below by the negative of the
+same bound by convexity. On a further subsequence the
+pressures therefore converge locally uniformly on the
+open interval to a convex function \(p\). We use only
+this subsequential pressure.
+
+\begin{proposition}\label{sunsusc:thm}
+If \(p\) is differentiable at zero, \(\kappa=0\) in
+\eqref{sunlor:rep}. If moreover
+\[
+  L_p=\liminf_{s\downarrow0}
+            \frac{p(s)+p(-s)-2p(0)}{s^2}<\infty ,
+\]
+then
+\begin{equation}\label{sunsusc:bound}
+    \int_{\R^3} C_O(X)\,\dd^3X
+       =\int_{[0,\infty)}m^{-2}\,\dd\rho_O(m)\le L_p .
+\end{equation}
+In particular \(C_O(X)=o(|X|^{-3})\) at infinity under
+this second condition. The condition concerns the response
+to a constant scalar probe.
+\end{proposition}
+
+\begin{proof}
+We record a comparison valid also under a fixed real
+scalar tilt \(u\), using the probability measure
+proportional to \(e^{u O_n(1)}\) times the original one.
+The lattice operator \(O_n\) here is before its linear
+subtraction. Write \(\E_u\) for the tilted expectation.
+Take a fixed integer dyadic side \(h\ge1\). On the grid
+of mesh \(a_n\) let \(w_h\) be the indicator of \([0,h]^3\)
+with a factor \(1/2\) for each boundary coordinate, and
+put \(Y=O_n(w_h)-d_{1,n} h^3\). Use \(O_n\) as the
+site sum for this unsmoothed test. For all sufficiently
+large periods,
+\begin{equation}\label{sunsusc:cell}
+ \log\E_u e^{sY}
+        \le h^3\big(p_{n,T}(u+s)-p_{n,T}(u)\big).
+\end{equation}
+Indeed reflect the tile through site planes. The product
+over a complete tiling has source exactly \(s\) at every
+site since the boundary portions sum to one. The
+subtractions likewise sum to \(-s d_{1,n} T^3\) in the
+logarithm. The chessboard argument of
+\eqref{sunscale:reflect} applies to these closed tiles.
+The shared boundary sites are among the conditioned
+variables in the site reflection proof, so the letters
+in either half may use them with their own prescribed
+portions. The real scalar tilt preserves this reflection
+argument. The same comparison holds on integer mesh
+translates of the tile.
+
+Here are details allowing use of only smooth limiting
+tests. Take a fixed nonnegative compact smooth density
+\(\psi\) of integral one and let \(\psi_n\) be its
+convolution with normalized uniform measure on the cube
+of side \(a_n\) centered at zero. Then both its integral
+and \(a_n^3\sum_x\psi_n(x)\) on the mesh are one. Set
+\[
+        f_{h,n}(X)=a_n^3\sum_x w_h(x)\psi_n(X-x),
+                   \qquad f_h=\one_{[0,h]^3}*\psi .
+\]
+These functions have integral \(h^3\) and support in a
+common compact set for fixed \(h\), with \(f_{h,n}\to f_h\)
+in all smooth norms by quadrature. At the lattice sites the
+subtracted variable \(Y_{h,n}=O_n(f_{h,n})-d_{1,n}h^3\)
+is an average of translates of \(Y\) with nonnegative
+weights of sum one. Jensen's inequality gives
+\eqref{sunsusc:cell} for \(Y_{h,n}\), whose mean is
+\(h^3p_{n,T}'(u)\) by translation invariance.
+
+Use \(u=0\). At differentiability the derivatives converge
+to \(p'(0)\) by convexity. The first two moments of
+\(Y_{h,n}\) converge by Theorem~\ref{sunloc:theorem}.
+Applying \eqref{sunsusc:cell} with both signs to the
+centered variable and using \(2\cosh x\ge2+x^2\) shows
+\begin{equation}\label{sunsusc:both}
+ s^2 C_O(f_h,f_h)
+     \le \sum_{\sigma=\pm1}
+         \left(\exp\{h^3[p(\sigma s)-p(0)-\sigma s p'(0)]\}
+                                                   -1\right).
+\end{equation}
+With \(s=h^{-3}\) the right side tends to zero as
+\(h\to\infty\). The left side is at least \(\kappa\)
+by \eqref{sundisp:pair}, proving the first claim.
+For the second take \(h\) fixed and \(s\) along the
+liminf. The exponents are nonnegative with sum
+\(h^3(L_p+o(1))s^2\), giving
+\(C_O(f_h,f_h)\le L_p h^3\).
+The full scalar pair is the nonnegative locally integrable
+kernel of \eqref{sunlor:rep} by \eqref{sundisp:pair}.
+For each fixed \(X\),
+\(h^{-3}\int f_h(y)f_h(y+X)\,\dd^3y\to1\), by the
+volume of the boundary strips. Thus Fatou's lemma and
+positive integration of the Yukawa kernels prove
+\eqref{sunsusc:bound}, with infinite weight understood
+at mass zero. The decay follows by dominated convergence
+against \(m^{-2}\dd\rho_O(m)\) using the bounded factor
+\((m|X|)^2 e^{-m|X|}\).
+\end{proof}
+
+The cell variance conclusion also holds for almost every
+real tilt \(u\) on the same pressure subsequence. In fact
+a convex function of one variable is twice differentiable
+almost everywhere. Apply the finite-volume proof of
+\eqref{sunsusc:both} at such a point and take the upper
+limit of the variance to get
+\[
+                \limsup_{n,T}\Var_u(Y_{h,n})\le h^3 p''(u).
+\]
+This last assertion needs no extraction of a tilted
+hierarchy. At the original prescribed point \(u=0\)
+we have not proved the additional regularity of \(p\).
+Even finiteness in \eqref{sunsusc:bound} permits support
+arbitrarily close to zero mass.

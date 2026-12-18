@@ -1,0 +1,158 @@
+\subsection{Susceptibility over a range of radii}
+\label{sunavg:section}
+
+The uniform-source comparison also gives a result for a family
+of admissible radii. Here we fix \(0<\nu<10^{-6}\) strictly
+and keep the remaining choices of the ultraviolet construction.
+Use \(r=g^\nu\) and put
+\[
+     I=(-\lambda r^2,0),\qquad
+     r_u^2=r^2+\frac{u}{2\lambda}\qquad (u\in\overline I).
+\]
+We compare the hierarchies at these radii using a common
+sequence of cutoffs and periods. The estimate concerns
+almost every radius in this interval, and is uniform in
+spatial momentum down to zero.
+
+\begin{theorem}\label{sunavg:thm}
+Every such sequence admits a further sequence and a
+nonnegative measurable function \(A_g(u)\) on \(I\), with
+\[
+                \frac1{|I|}\int_I A_g(u)\,\dd u\le C r^2 ,
+\]
+such that the following holds for almost every \(u\in I\).
+For every ordinary limiting hierarchy at \(r_u\) along that
+further sequence, including further subsequential limits,
+\(\kappa_u=0\) and the full scalar pair is integrable.
+In the notation of Theorem~\ref{sunlor:kl}, now using
+\(\widetilde\rho_{O,u}(B)=g^2r_u^{-2}\rho_{O,u}(r_u B)\),
+\begin{align}
+ \int_{[0,\alpha_O/2]} m^{-2}\,\dd\widetilde\rho_{O,u}(m)
+                                     &\le C A_g(u),\notag\\
+ \sup_{p\in\R^3}
+ \left|g^2\widehat C_{O,u}(r_u p)
+                  -\frac4{|p|^2+\alpha_O^2}\right|
+                                     &\le C A_g(u).
+                                            \label{sunavg:result}
+\end{align}
+The constants are independent of the chosen sequence for
+sufficiently small \(g\).
+\end{theorem}
+
+\begin{proof}
+At finite cutoff the real scalar tilt \(u\) is exactly
+the measure at radius \(r_u\), since completing the square
+in the well of \eqref{sungas:bare} changes \(\rho_n\) to
+\(\rho_n+a_n^2 u/(2\lambda)\) and adds only a constant.
+Here the mass inputs at both positive loop orders are
+independent of the numerical value of \(\rho\). They are
+coefficients in the formal prescription with no \(\rho\)
+slot. The same is true for \(d_{1,n},d_{2,n},k_n\), since
+an extra \(\rho\) slot would put each of the corresponding
+pure tests above \(d+j=4\). In particular \(c_{\rm ph}\)
+is common to this family.
+
+We spell out the parameter uniformity. One has
+\(r/\sqrt2\le r_u\le r\) and
+\(r_u=g^{\nu_u}\), where
+\[
+          \nu\le\nu_u\le\nu+\frac{\log 2}{2\log(1/g)}.
+\]
+For sufficiently small \(g\) these exponents lie in a
+fixed compact subinterval of \((0,10^{-6}]\).
+All the formal coefficients and width bounds use the
+same choices of \(K,L\). The ultraviolet inequalities
+on the finite powers \(P,K,N_0\) and the Taylor order in
+Section~\ref{sungas:section} hold throughout by the lower
+bound \(\nu_u\ge\nu\) and \(0<\eps<\nu/100\).
+In the estimates leading to Theorems~\ref{sunlor:kl}
+and~\ref{sunweight:thm} uniformity can also be seen
+directly by retaining the smallness bounds in powers
+of \(g_m^\nu\) for the fields and taking the test balls
+with \(r_u\) in their derivative norm. The radius at
+level \(m\) is at most \(a_m r\). At the terminal scale
+all losses from inverse powers of the radius increase by
+at most a fixed factor per power, since \(r_u\ge r/\sqrt2\).
+The strict inequalities comparing powers of the cutoff
+lengths and \(g\) in the reflected product estimates use
+only \(0<\nu\le10^{-6}\) and retain their margins. Thus
+the fixed profile errors in the mass moments and in
+\(g^2 r_u^{-2}\gamma_u=1+O(r^2)\) have uniform constants.
+Bounds at fixed \(g\) for the existence and rotation
+statements need only hold separately at each \(u\).
+
+The pressures \(p_{n,T}\) of Section~\ref{sunsusc:section}
+have uniformly bounded derivatives at both endpoints of
+\(\overline I\) for fixed \(g\). In fact the derivative
+is the mean scalar density after subtraction in the
+respective model. It can be measured by the smooth test
+\(\one_{[0,1]^3}*\psi\), whose translates on the integer
+grid sum to one. This test has both integral and grid
+integral one on every fine mesh. Apply
+Theorem~\ref{sunloc:theorem} at each endpoint. Convexity
+now gives uniform Lipschitz bounds between them. Extract
+both endpoint hierarchies and a uniform pressure limit
+\(p\) on \(\overline I\).
+
+At any interior point \(u\) of twice differentiability
+the proof of Proposition~\ref{sunsusc:thm} applies to the
+tilted measure. Thus every limiting scalar pair there
+has zero constant and
+\[
+       \int_{[0,\infty)}m^{-2}\,\dd\widetilde\rho_{O,u}(m)
+           \le g^2 p''(u).
+\]
+The integral of \(p''\) over \(I\) is at most the
+difference of the limiting endpoint derivatives, by
+convexity. In particular, using the same \(c_{\rm ph}\)
+at both endpoints,
+\begin{align*}
+ \int_I g^2 p''(u)\,\dd u
+ &\le g^2\big(\bar O_0-\bar O_{-\lambda r^2}\big)
+    = g^2\big(\gamma_0-\gamma_{-\lambda r^2}\big)\\
+ &= r^2/2+O(r^4)=|I|/(2\lambda)+O(r^4).
+\end{align*}
+Any singular part of the second derivative of this convex
+function is nonnegative.
+
+Set \(\alpha=\alpha_O\) and \(M=2\alpha\).
+The mass moments of \eqref{sunlor:mass} give
+\[
+ \int_{[0,M]}\left(\frac1{\alpha^2}
+              -\frac{2(m-\alpha)}{\alpha^3}\right)
+               \dd\widetilde\rho_{O,u}(m)
+                              =\frac1{2\lambda}+O(r^2).
+\]
+At positive \(m\) the remainder after subtracting this
+linear function from \(m^{-2}\) equals
+\[
+              \frac{(m-\alpha)^2(2m+\alpha)}{\alpha^3m^2},
+\]
+which is nonnegative and at least \(1/(4m^2)\) for
+\(m\le\alpha/2\). Thus for sufficiently large fixed \(C_0\)
+the quantity
+\[
+             A_g(u)=g^2 p''(u)-\frac1{2\lambda}+C_0 r^2
+\]
+is at least \(r^2\), and controls one quarter of the
+low-mass integral in \eqref{sunavg:result} and the
+entire integral of \(m^{-2}\) above \(M\). On the exceptional
+null set define \(A_g=0\). The preceding endpoint estimate
+proves its asserted mean bound. This choice uses the
+pressure alone and requires no measurable selection of
+limiting hierarchies at different \(u\).
+
+Finally on \([\alpha/2,M]\) Taylor expansion of
+\((|p|^2+m^2)^{-1}\) about \(\alpha\) has a uniform
+quadratic remainder constant for all \(p\). The removed
+low part changes the zeroth and first moments of
+\eqref{sunlor:mass} by at most \(C A_g(u)\).
+On both complementary mass regions simply bound the
+integrand by \(m^{-2}\). Equation \eqref{sundisp:pair}
+gives \eqref{sunavg:result}, including \(p=0\) by
+integrability of the scalar pair.
+\end{proof}
+
+This estimate permits a tail of small positive masses
+even where the susceptibility is controlled. It neither
+proves a gap nor selects a particular radius with one.

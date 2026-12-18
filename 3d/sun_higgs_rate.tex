@@ -1,0 +1,263 @@
+\section{Simultaneous large sections and weak coupling under the pure test}
+\label{higgsrate:section}
+
+Use the notation of Theorem~\ref{puwin:coupled}, with
+\(q>2\) and the parameters of Theorem~\ref{sunheavy:entry}.
+Let \(C_+<\infty\) be an upper endpoint coefficient in
+\eqref{sundeep:band}, so the full lattice vacuum space
+has positive spectral weight at energies at most \(C_+g^2\).
+Write
+\[
+      X_{{\rm H},g}(t)
+       =\exp\{2Q_{\rm H}(t,2t,2t)-Q_{\rm H}(2t,2t,2t)\}-1 .
+\]
+At the sufficiently large integer sides this equals
+\(x_*(t)\) in Theorem~\ref{sunpr:theorem}.
+The following result is conditional on the same pure
+gauge smallness hypothesis as Theorem~\ref{sunrate:theorem}.
+
+\begin{theorem}\label{higgsrate:theorem}
+Assume \(X_H(h)\to0\) as \(h\to\infty\) for \(H=SU(q-1)\),
+and let \(\mathfrak m_H\) be given by \eqref{sunrate:mass}.
+If \(g\downarrow0\) and the integer physical spatial sides
+\(U,V\) satisfy
+\begin{equation}\label{higgsrate:sides}
+     s=g^2\min(U,V)\longrightarrow\infty,\qquad
+     \log\frac{\max(U,V)}{\min(U,V)}=o(s),
+\end{equation}
+then for any microscopic depths \(n\), including \(n=\infty\),
+\begin{align}
+   \mathfrak m_H
+       &\le\liminf\frac{\mathfrak m_{1,n}(U,V;g)}{g^2}
+        \le\limsup\frac{\mathfrak m_{1,n}(U,V;g)}{g^2}
+        \le C_+ ,                                      \label{higgsrate:two}\\
+    \#\{i:\mathfrak m_{i,n}(U,V;g)\le R g^2\}
+       &\le (g^4 U V)^{R/\mathfrak m_H+o(1)}
+                                  \qquad (R>0\text{ fixed}).
+                                                        \label{higgsrate:count}
+\end{align}
+For small fixed \(g\), the rate
+\begin{equation}\label{higgsrate:rate}
+ \mathfrak m(g)=\lim_{t\to\infty}
+                  \frac{-\log X_{{\rm H},g}(t)}{t}
+\end{equation}
+exists in \((0,\infty)\). It is the limit of the first
+relative energy of the coupled continuum transfer trace
+as the two sides \(v,w\) tend to infinity with
+\(\log\max(v,w)=o(\min(v,w))\). One has
+\[
+       \mathfrak m_H\le\liminf_{g\to0}\mathfrak m(g)/g^2
+                \le\limsup_{g\to0}\mathfrak m(g)/g^2\le C_+ .
+\]
+The gap in the limiting compact-test vacuum space is at
+least \(\mathfrak m(g)\). For each \(0<c<\mathfrak m_H\)
+the full lattice vacuum gap is at least \(c g^2\) for
+all microscopic depths at sufficiently small \(g\).
+\end{theorem}
+
+\subsection{A bound on how small a defect can be}
+\label{higgsrate:floor}
+
+We first note an unconditional consequence of
+Theorem~\ref{sundeep:theorem}, independent of the
+hypothesis on \(X_H\). With a fixed \(c_0>0\),
+\begin{equation}\label{higgsrate:floorbound}
+       x_n(l)\ge c_0 e^{-C_+g^2 l}
+\end{equation}
+for every sufficiently large dyadic integer \(l\),
+uniformly in finite depth \(n\) for all sufficiently
+small \(g\). In fact the fixed-cutoff proof of
+Theorem~\ref{sunpr:theorem} needs only
+\(x_n(l)<x_0<\sigma\) to obtain the transfer
+exclusion \eqref{sunpr:gap} for that \(n\).
+The recurrence \eqref{sunpr:dyadic} is a statement at
+one cutoff, and the normalized vector estimate at
+the end of that proof first uses only the boxes
+of sides \(2^j l\). One can take their dyadic
+subsequential limits for bounded local observables,
+using the scalar moment bounds there for the extension
+by density. The estimates give the same exclusion on
+each such limit. Equivalently one can use the full
+period comparison in that proof at this fixed cutoff.
+Only the passage from a limiting smallness test to
+the initial strict inequality required large \(n\).
+
+If \(x_n(l)<\sigma/4\), take \(x_0\) decreasing to
+\(x_n(l)\) through values below \(\sigma/2\).
+Since \(\Psi(x_0)\le C x_0^2\) there, the exclusion
+and \eqref{sundeep:band} require
+\[
+          \frac1l\log\frac{1}{C x_0}\le C_+ g^2 .
+\]
+This proves \eqref{higgsrate:floorbound}, including
+exclusion of zero. For \(x_n(l)\ge\sigma/4\)
+decrease \(c_0\) if necessary. The same bound holds
+at \(n=\infty\) by the fixed-volume limit.
+
+\subsection{Uniform propagation from a compact interval}
+\label{higgsrate:uniform}
+
+Assume now the pure hypothesis. Fix
+\(0<c<c'<c''<\mathfrak m_H\).
+There are constants \(h_0,C\) such that for small
+enough \(g\), all finite depths \(n\), and all
+integers \(t\ge 4\lceil h_0/g^2\rceil\), the
+bare pressure excess of Section~\ref{sunpr:section}
+satisfies
+\begin{equation}\label{higgsrate:excess}
+            0\le\Delta_n(t,t,t)\le C e^{-c g^2 t}.
+\end{equation}
+To prove it, take \(h_0\) large enough that
+\(X_H(h)\le e^{-c''h}\) for \(h\ge h_0\).
+The subtracted-log convergence on arbitrary scaled
+rectangles in the proof of Theorem~\ref{puwin:coupled}
+is uniform in the cutoff depth when the scaled periods
+stay in a fixed compact interval. Indeed the argument
+there allows every sequence of depths, and the limiting
+function is continuous. In particular for
+\(l_0=\lceil h_0/g^2\rceil\) and \(l_0\le l\le2l_0\)
+one has
+\[
+                    x_n(l)\le2 e^{-c'' g^2 l}.
+\]
+Take \(B>1\) with \(\Psi(x)\le B x^2\) for
+\(0\le x\le\sigma/2\). Increasing \(h_0\) before
+taking \(g\) small, we obtain
+\(x_n(l)\le\sigma/2\) and
+\(B x_n(l)\le e^{-c' g^2 l}\).
+Hence \(B x_n(2^j l)\le e^{-c' g^2 2^j l}\).
+The other two ratios at \(2^j l\), \(j\ge1\),
+have the same exponential upper bound times a fixed
+constant, by the estimates following
+\eqref{sunpr:dyadic}. Telescoping the excess at
+these lengths gives
+\[
+          \Delta_n(2^j l,2^j l,2^j l)
+                            \le C e^{-c' g^2 2^j l}.
+\]
+For arbitrary \(t\ge4l_0\), choose \(j\ge1\) with
+\(l_0\le t/2^j<2 l_0\), and \(l=\lfloor t/2^j\rfloor\).
+Then \(1-1/l_0\le 2^j l/t\le1\). Monotonicity of
+the pressure per volume gives \eqref{higgsrate:excess}
+since \(c'(1-1/l_0)>c\) for small \(g\).
+This use of an interval of starting lengths avoids
+a fixed loss in the exponent from dyadic rounding.
+
+In the fixed-depth application of Theorem~\ref{sunpr:theorem}
+we may take \(l=l_0\) and \(x_0=2 B^{-1}e^{-c' g^2 l_0}\)
+after enlarging \(h_0\). Then \eqref{sunpr:gap}
+is at least \(c' g^2-(\log 2)/l_0\ge c g^2\).
+This proves the assertion for the full lattice space
+uniformly in depth.
+
+\subsection{The two comparisons of gaps}
+\label{higgsrate:gaps}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{higgsrate:theorem}]
+At fixed finite depth write
+\[
+ S_n(t\mid U,V)=\sum_i e^{-t\mathfrak m_{i,n}(U,V;g)},\qquad
+ R_{n,t}=S_n(t\mid U,V)-1.
+\]
+For integers
+\(4l_0\le t\le\min(U,V)\) we have
+\begin{equation}\label{higgsrate:rect}
+   \log S_n(t\mid U,V)\le\Delta_n(t,U,V)
+                    \le C\frac{U V}{t^2} e^{-c g^2 t}
+\end{equation}
+by the pressure comparison in \eqref{sunrate:sandwich}
+and \eqref{higgsrate:excess}.
+Taking \(t=\min(U,V)\) in \eqref{higgsrate:rect}
+gives \(R_{n,t}\le\exp(-(c+o(1))g^2 t)\)
+under \eqref{higgsrate:sides}. Since the first excited
+power is bounded by this sum, we obtain the lower limit
+in \eqref{higgsrate:two} on letting \(c\uparrow\mathfrak m_H\).
+For the count take \(A=g^4 U V\) and
+\(t=\lceil c_1 g^{-2}\log A\rceil\) with \(c_1>1/c\).
+This lies in the indicated interval eventually since
+\(\log A=o(s)\) and \(A\to\infty\). The right side of
+\eqref{higgsrate:rect} tends to zero. The counting
+bound \(e^{t R g^2} S_n(t\mid U,V)\) gives
+\eqref{higgsrate:count} by letting \(c_1\) decrease
+toward \(1/\mathfrak m_H\) with an appropriate \(c\).
+These upper bounds on the relative traces pass to
+the limiting powers at every fixed \(g,U,V\) by
+Theorem~\ref{higgsheat:theorem} and the convergence
+of the leading power there. Hence the lower gap
+and the count apply also at depth infinity.
+
+For the upper bound on the first energy, first use
+a dyadic square \(U=V=2l\) with \(g^2 l\to\infty\).
+By \eqref{higgsrate:floorbound} and
+\eqref{sunrate:relative} at this cutoff,
+\(R_{n,l}\ge c_2 e^{-C_+ g^2 l}\) for a constant \(c_2>0\).
+For any fixed \(0<\epsilon<1\) put
+\(l'=\lfloor\epsilon l\rfloor\).
+Equation~\eqref{higgsrate:rect} gives \(R_{n,l'}=o(1)\).
+Since
+\[
+   R_{n,l}\le e^{-(l-l')\mathfrak m_{1,n}} R_{n,l'},
+\]
+we obtain the upper limit \(C_+\) in
+\eqref{higgsrate:two} on letting \(\epsilon\) decrease.
+
+For a general rectangle choose a dyadic \(b\) with
+\(\max(U,V)\le b<2\max(U,V)\). Fix \(K\) an integer
+with \(K c>C_+\), \(K\ge2\), and put
+\(t=\lfloor\min(U,V)/K\rfloor\). Monotonicity and the
+bound just proved on dyadic squares yield
+\begin{align*}
+ \Delta_n(t,U,V)
+    &\ge\frac{UV}{b^2}\log S_n(t\mid b,b)\\
+    &\ge\frac{UV}{b^2}
+          \log\big(1+\exp(-(C_++o(1))g^2 t)\big)
+         =\exp(-(C_++o(1))g^2 t).
+\end{align*}
+But \(\Delta_n(Kt,U,V)\le\exp(-(Kc+o(1))g^2t)\)
+by \eqref{higgsrate:rect}. The exact cancellation of
+the linear time term gives
+\[
+ \log S_n(t\mid U,V)\ge
+       \Delta_n(t,U,V)-K^{-1}\Delta_n(Kt,U,V).
+\]
+This yields \(R_{n,t}\ge\exp(-(C_++o(1))g^2t)\).
+Again \(R_{n,\lfloor\epsilon t\rfloor}=o(1)\)
+for each fixed \(0<\epsilon<1\), proving
+the upper limit by the previous comparison.
+At fixed \(g,U,V\) the ordered powers converge to
+those at depth infinity. Any sequence using that depth
+can therefore be approximated pointwise by finite depths,
+with error tending to zero in the first relative power
+at time \(1/g^2\). This proves \eqref{higgsrate:two}
+for all the stated sequences.
+
+It remains to verify the fixed-\(g\) limit.
+For small enough \(g\), the estimate at \(l_0\)
+gives \(\log(1+X_{{\rm H},g}(l_0))<1/100\).
+The analytic trace representation in
+Theorem~\ref{higgsheat:theorem} gives strict positivity
+of \(X_{{\rm H},g}\) and the same entropy derivative
+as in \eqref{sunentropy:bound}. The monotonicity
+argument of Section~\ref{sunrate:differential} applies
+from \(l_0\) onward. The dyadic lower bound
+\eqref{higgsrate:floorbound} at depth infinity
+bounds the increasing quantity there from above
+along an unbounded sequence, which suffices.
+Thus the positive finite rate \(\mathfrak m(g)\)
+exists. Section~\ref{sunrate:sections} then proves
+the asserted convergence of the coupled relative gap.
+Using the supremum in \eqref{sunrate:mass} at integers
+nearest \(h/g^2\) gives
+\(\liminf_{g\to0}\mathfrak m(g)/g^2\ge\mathfrak m_H\),
+first fixing \(h\) with \(D(h)<1/100\), then sending
+\(h\to\infty\). The upper bound follows directly from
+\eqref{higgsrate:floorbound}.
+
+Finally use \eqref{sunpr:gap} with \(x_0=2X_{{\rm H},g}(l)\)
+and integers \(l\to\infty\) at fixed \(g\).
+Each resulting bound applies to the same limiting
+compact-test space by the joint convergence in
+Theorem~\ref{sunpr:theorem}. The bounds tend to
+\(\mathfrak m(g)\) by \eqref{higgsrate:rate}
+and \(\Psi(x)=8x^2+O(x^3)\) at zero.
+\end{proof}

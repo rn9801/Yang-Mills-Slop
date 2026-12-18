@@ -113,3 +113,23 @@ respectively.
 These checks test the free contractions used at the end of
 the comparison. They provide no estimate of the errors for
 the original interacting law.
+
+The arithmetic of the transfer of this pair between scales
+is tested in \texttt{check\_sun\_shear\_flow.py}. It enumerates
+all monomials of the square-zero algebra for two tiles, and
+checks both choices of double-tile offset in a positive
+two-state transfer example.
+
+\para{The phase current}
+The script \texttt{check\_sun\_current\_twist.py} checks the
+phase signs of Section~\ref{sunpole:section} and the two
+residual coordinate formulas at ranks $2,3,4,7$. It also
+tests a limitation of the spectral argument. For the
+example $\dd\rho=m^2\one_{(0,1)}\dd m$ the inverse-square
+moment is finite, while every interval $(0,a)$ of positive
+length has positive measure. For $p>0$ one has
+\[
+    1-\int \frac{\dd\rho(m)}{p^2+m^2}=p\arctan(1/p).
+\]
+The example illustrates the distinction between exclusion
+of a pole and the existence of a gap.
