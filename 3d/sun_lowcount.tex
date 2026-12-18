@@ -1,0 +1,337 @@
+\section{Many low-lying levels on large spatial tori}
+\label{sunlowcount:section}
+
+Here \(q>2\) and we use the choices of
+Theorem~\ref{sunheavy:entry}. We give a bound uniform
+even when one or both scaled spatial sides increase
+without bound. It concerns positive levels of the full
+transfer trace in the coupled theory.
+
+\begin{theorem}\label{sunlowcount:theorem}
+For each fixed \(h_1>0\), \(0<a<b\) and integer \(p\ge1\)
+there are positive constants \(c,C,c_0\) such that,
+for sufficiently small \(g=g_*\),
+\[
+   \#\{i:a E\le E_i(v,w)\le b E\}
+                        \ge c(v w E^2)^p
+\]
+whenever \(g^2\min(v,w)\ge h_1\) and
+\(C g^2\le E\le c_0\),
+where \(E_i\) are the relative levels of
+Theorem~\ref{higgsheat:theorem}. In particular the first
+gap is at most a constant times \(g^2\) on this entire
+range of sections.
+\end{theorem}
+
+We use the tensor estimate of Section~\ref{sunpower:section}
+on the residual grid. We detail the passage to this grid
+since a single global restriction to regular fields would
+not suffice on arbitrarily large sections.
+
+\subsection{The grids}
+
+Let \(d_0\) increase to infinity, and set
+\[
+ C=e^{2d_0}/d_0,\qquad c_0=1/(Ld_0),\qquad
+ B=L^j\le1/(E d_0)<L B,\qquad x=g\sqrt B .
+\]
+Thus \(j\ge1\) and \(g\le x\le e^{-d_0}\).
+Put \(l=1+\log(1/x)\), take a dyadic
+\(H_0\in[l^{12},2l^{12})\) and let \(d\) be nearest
+even to \(1/(E B)\). We have \(d_0-1\le d\le L d_0+1\),
+\(E B d=1+o(1)\). Errors below are uniform as
+\(d_0\to\infty\), with \(n\) sufficiently large at
+fixed remaining parameters. Take a fixed dyadic
+\(h\) sufficiently large for the terminal reflection
+estimates and choose \(A\in[g^{-10},2g^{-10}]\)
+divisible by \(h B H_0\), as in
+Section~\ref{sundeep:periodic}. We use the following
+terminal side counts.
+\begin{itemize}
+\item For each spatial length among \(v,w\) at most
+\(g^{-12}\), take the nearest multiple of \(2 h B H_0\),
+leaving this direction periodic in the comparison.
+\item For each spatial length above \(g^{-12}\) take
+the nearest multiple of \(2A\), and for time take any
+large multiple of \(2A\). Cut these directions into
+intervals of length \(A\) sites.
+\end{itemize}
+Write \(K_1,K_2,K_3\) for the counts. The relative
+rounding errors in space are
+\(O_{h_1}(x^2 H_0+g^2)=o(1)\). As in
+Section~\ref{higgsasp:geometry}, put
+\(a^\circ=(v w/(K_1K_2))^{1/2}\) and use the
+corresponding rectangular lists from the original bare
+spacing \(s=L^{-n}\), denoting the list by \(\mathcal L\), with
+\(sP_{\mathcal L}\to a^\circ\) and the prescribed
+final shape. The symbol \(A\) here is the cut length.
+The terminal shape is \(I+o(1)\) in the limit of
+small \(x\), uniformly for sufficiently late lists.
+The physical limiting periods are the requested
+\(v,w,K_3 a^\circ\). The mass comparison following
+Lemma~\ref{higgsasp:mass} applies with \(M=0\).
+Write \(\widehat g,\widehat r\) for the actual terminal
+parameters. We have \(\widehat g/g=1+o(1)\),
+\(\widehat r/g^\nu=1+o(1)\).
+
+
+\para{Admissible rectangular data for the massive integration}
+After the coupled steps take \(j\) pure steps of ratio
+\(L\) on the residual links as in
+Section~\ref{sundeep:observation}. The final coupling
+is \(\widehat x=\widehat g\sqrt B\).
+The free data remain those of the entire list, with the
+new isotropic steps appended. These do not change the
+shape. Use the centered offset of
+Section~\ref{sundeep:tilt}. For a periodic box whose
+side counts in terminal units are \(2A\) in every
+cut direction and \(K_i\) in every uncut direction
+let \(J\) denote the integral of \eqref{sundeep:J}.
+Use the actual parameters in all the thresholds. This box has volume polynomial in
+\(g^{-1}\), and its shortest side at the last residual
+mesh is at least \(c_{h_1} x^{-2}\). At all preceding
+meshes its side counts dominate the required comparison
+radii by geometric growth.
+
+Here are the checks for using
+\eqref{sundeep:narrow}--\eqref{sundeep:logcost} on it.
+The one-length estimate uses the native terminal
+reflections of Section~\ref{higgsasp:geometry}
+at the threshold \(\eta\widehat g^{1-\eps_0}\)
+of Section~\ref{sundeep:periodic}, with \(2h\)
+dividing all side counts. Thus the two bounds of
+\eqref{sundeep:narrow} hold, and the same local
+rarity bound holds in the full terminal torus.
+Lemma~\ref{sunbridge:shell} applies since the
+stationarity and prediction on constant scalars are
+unchanged, the conditional Hessian on residual
+directions is the actual free one, and the removal
+of the local quadratic face coefficients in that
+proof uses only invariance under color and translation.
+In the massive integral the coercivity and inverse
+bounds of Section~\ref{sunheavy:section} use the
+uniform direct coefficients, \eqref{sunjet:localH},
+the regular short bounds and \(\widehat r\asymp
+\widehat g^\nu\). The remaining estimates use only
+this comparison of powers, the polynomial volume
+bound and the fixed local analytic estimates. In
+particular the no-flag indicator deletion still has
+superpolynomial accuracy, and the contraction and
+determinant formulas have the same support and
+coefficient bounds. They have the symmetry of
+coordinate reflections. This proves
+\eqref{sundeep:logcost}, with the actual box volume.
+
+For the pure steps the comparison plaquette coefficients
+in the proof of Lemma~\ref{puasp:step} are constant
+through these steps. The triangular bound with
+incoming radius and width losses follows from
+\eqref{sunbridge:delay}, using the same comparison
+kernels at this shape. The entrance corrections have
+the degree-three classical zero and the degree-two
+loop zero, and the cubic constant moment still vanishes
+by inversion. The weighted diagonal uses only the
+uniform column and moment estimates. Hence all bounds
+of Section~\ref{sunbridge:exact} apply with the actual
+prefix data. No convergence for nonisotropic limiting
+shapes is used.
+
+
+\subsection{Reflected comparison of stacks}
+
+Let \(b_0\in\{1,2,3\}\) be the number of cut axes,
+\(r_0=2^{b_0}\) and \(V=K_1K_2K_3\). The partition
+uses \(m_0\) open boxes with uncut directions periodic
+and cut sides of length \(A\). Each comparison box for
+\(J\) consists of \(r_0\) such boxes. Exactly \(m_0/r_0\)
+comparison boxes fit the full torus.
+
+On the last residual grid use the lists of
+Section~\ref{sunpower:section} with \(H_0,d\) in
+place of its \(H,d\), using the translated time
+list by \(j'd\) for a fixed integer \(j'\ge4\).
+Use \(X_z\) of that section on the residual group
+with its \(m=q(q-2)\) colors and coupling \(\widehat x\).
+This time take the actual additional samplings, using the off-chart convention of
+\eqref{odd:outside} and \eqref{odd:coset} on the
+regular branch.
+Only boundedness and the local cone property will be
+used off that domain. All cones of the observations
+through the residual steps are internal to their
+respective open boxes and separated from every cut.
+For the whole last stack the list sizes satisfy
+\[
+   n_0\asymp K_1K_2/(Bd)^2,\qquad
+   n_t\asymp_{j'} K_3/(Bd),\qquad
+   V/(n_0n_t)\le C_{j'}(Bd)^3.
+\]
+The distributions of the stack at any single time
+and at any such pair of times are independent of
+the common translation on the retained grid.
+
+
+Use either of the tilts \(F,F_+\) of
+Section~\ref{sunpower:section}, for the absolute overlap
+error or for an arbitrary real projection. In addition
+to their two-stack bound there, they satisfy
+\[
+ 0\le F(U)\le C' n_0 n_t,\qquad
+ |F(U)-F(U')|\le C'\sqrt{n_0 n_t}\|U-U'\|_2
+\]
+on the fixed entry box, by the Lipschitz estimates of
+that section. We claim
+\begin{equation}\label{sunlowcount:tilt}
+ \log \E[\one_\Omega e^F]
+       \le r_0^{-1}\log\E_{\rm G}
+                \exp\left(\sum_{\gamma=1}^{r_0}
+                       F_+(Z^{(\gamma)})\right)+o(n_0 n_t).
+\end{equation}
+Here the Gaussian variables are evaluated with the same
+bounded function and centering as in the observations.
+Each \(Z^{(\gamma)}\) reproduces the stack in independently
+sampled open \(H_0\)-cubes at the final mesh, reflected in
+a subset of the cut coordinates. The event \(\Omega\)
+requires at most a fraction \(g^{12}\) of the open boxes
+to be exceptional, meaning that some internal length
+exceeds \(\eta\widehat g^{1-\eps_0}\). As in
+\eqref{sundeep:few}, the local rarity bound gives
+\[
+             \Prb(\Omega^c)\le
+             C g^{-48}\exp(-c g^{-2\eps_0})=o(1)
+\]
+since each box has at most \(C g^{-36}\) terminal sites.
+
+\para{Reduction to regular comparison boxes}
+Use \eqref{sundeep:largeZ} with no remaining sites. In
+the same normalization the full terminal denominator
+is at least
+\[
+                J^{m_0/r_0}\exp(-C g^7 V).
+\]
+In detail use \eqref{sundeep:narrow}, recording the
+maximizing collar cell of diameter \(g^3\) per variable
+at the cut faces, including any wrap links stored
+there. Repeat the restricted comparison integrals,
+retaining wrap links by their initial sites. All lengths
+are below the terminal flag threshold, and the same
+term counts give log cost at most \(C g^{-3} V/A\)
+at the faces and \(C g^P V\) elsewhere.
+
+
+For the numerator take absolute values of the regular errors
+and forced products, drop crossing base terms and omit
+crossing short terms with the same cost as in
+\eqref{sundeep:thermo}, at most \(C g^7 V\) in logarithm.
+All observed conditional sampling laws remain internal.
+Write \(I_F\) for the integral on the resulting \(m_0\)
+independent open boxes with tilt \(e^F\), restricted to
+nonexceptional boxes throughout. This tilt can couple
+the boxes arbitrarily. In a prescribed collection of at
+most \(g^{12}m_0\) exceptions replace the fields there
+by independent nonexceptional ones, sampling also their
+new cones. The change of the stack is at most
+\(C g^6\sqrt{n_0 n_t}\) in Euclidean norm by boundedness
+and equal list sizes in the boxes. Thus the log cost
+in the tilt is \(O(g^6 n_0 n_t)\). The ratio of the
+untilted exceptional to nonexceptional integrals per
+box is at most \(\exp(C g^{-3}V/m_0)\), by the direct
+site tails, the absolute short bounds and restriction
+to small product balls at the vacuum in the denominator.
+This adds at most \(C g^9 V\) in logarithm. There are
+at most \(2^{m_0}\) choices with \(m_0\le V/A\).
+Hence our numerator is bounded by
+\[
+             I_F \exp(C g^7 V+C g^6 n_0 n_t).
+\]
+
+Apply the proof of \eqref{sundeep:mirror} simultaneously
+to all \(m_0\) boxes. Choose a single assignment of
+collar cells on this entire array maximizing its
+contribution to \(I_F\), then take \(r_0\) independent
+copies in that assignment. Reflect each copy according
+to its subset of cut axes and glue into \(m_0\) periodic
+comparison boxes, with crossing links within \(g^3\)
+of identity. As there, each new length is \(O(g^3)\)
+and we obtain configurations in the domain of \(J\).
+The formulas use whole reflection orbits, preserving
+the internal terms. The cost in log weight including
+all collar cell choices is at most \(C g^{-3}V/A\).
+
+
+By the centered offsets the sampled stacks transform
+to the reflected stacks \(X^{(\gamma)}\), using
+reflected paths and plaquettes in their definitions.
+All extra sampling variables integrate to one. Enlarge
+to the entire domain by positivity to obtain
+\[
+             I_F^{r_0}\le
+       e^{C g^7 V}J^{m_0}
+           \E_{J^{\otimes m_0}}\exp
+                   \left(\sum_\gamma F(X^{(\gamma)})\right).
+\]
+We may use \eqref{sundeep:logcost} in the last expression
+at log cost \(C g^{30}V\). Combining all comparisons
+cancels \(J\) and leaves errors \(o(n_0 n_t)\), since
+\(Bd\le C' g^{-2}\).
+
+\para{Final Gaussian comparison}
+The combined tilt now fits \eqref{sunpower:tilt} on
+these \(m_0\) tori with pure residual densities. Use
+independent open \(H_0\)-cubes and reflect the tree
+choices accordingly. Drop the short and error families
+by absolute bounds in the upper comparison, and take
+the regular lower bound for the partition function
+\emph{before} making these cuts. Thus the full comparison
+radii of Section~\ref{sunbridge:exact} fit the tori,
+while in each open cube only the base range \(O(l^2)\)
+is needed. In the Gaussian estimate the regularization
+is \(\widehat x^{3/2}I\), and the shape tends to \(I\).
+The charge \(\gtrsim x^{-2\eps_0}\) on any exceptional
+open cube dominates \(H_0^3 l\), and all logarithmic
+errors divided by \(n_0 n_t\) are bounded by
+\[
+         C d^3(l^3/H_0+x^{1/4}+x^{3/4})+o(1)=o(1).
+\]
+Here \(d\le C_L l\) and \(d\to\infty\), so the paired
+and single-center covariance comparison applies to
+all copies, including the reflected ones. This proves
+\eqref{sunlowcount:tilt}.
+
+
+\subsection{Transfer to the low band}
+
+\begin{proof}[Proof of Theorem~\ref{sunlowcount:theorem}]
+The Gaussian log moment in \eqref{sunlowcount:tilt}
+is a sum over the copies. Apply Jensen's inequality
+conditional on \(\Omega\). The difference between the
+conditional and unconditional means of \(F\) is
+\(o(n_0 n_t)\) by the fixed entry bound and the
+estimate on \(\Prb(\Omega^c)\). We can therefore
+use exactly the proof of \eqref{sunpower:overlap}
+and \eqref{sunpower:projection}, using translation
+invariance for the unconditional means. Here
+\(n_0\asymp vw E^2\to\infty\) by the lower bounds
+on the lengths and on \(E/g^2\).
+
+Use \(D=d B P_{\mathcal L}\) in the proof of
+Theorem~\ref{sunpower:theorem}. The lift takes
+conditional expectation of the whole tensor component
+over \emph{all} sampling steps given the microscopic
+fields. Their cones add at most \(C_L B P_{\mathcal L}\)
+to the microscopic time radius. Site reflections
+through the centers preserve every grid and the
+residual link map intertwines reversal almost surely.
+Thus the reflection and conditional independence used
+in the slab construction hold. Pass first to infinite
+time through the \(K_3\) above. The averaged spectral
+moments again equal \(C_\Lambda(4+i)^p+o(1)\) with
+the residual color dimension \(m\). The positive
+density in that proof gives the same fixed interior
+band bound and hence rank at least \(c n_0^p\), by
+choosing \(\Lambda\) large and then \(d_0\) sufficiently
+large. On removing the cutoff at fixed \(g,E,v,w\)
+we have \(sD\to a^\circ B d\) and \(a^\circ B d E=1+o(1)\).
+The closed interior band therefore gives the asserted
+count. Fixing \(d_0\) now fixes \(C,c_0\). Taking
+\(E=Cg^2\) gives the stated upper bound on the gap.
+\end{proof}

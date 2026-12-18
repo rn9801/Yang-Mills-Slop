@@ -1,0 +1,557 @@
+\section{Mass prescriptions and arbitrary periods for one fundamental}
+\label{higgsasp:section}
+
+Use the isotropic bare theory \eqref{sungas:bare} and the
+normalization of Theorem~\ref{higgsheat:theorem}. The spatial
+lengths in this section are in terminal physical units. As in
+Section~\ref{puasp:section}, a sequence of rectangular
+integrations will suffice. For the coupled problem one has to
+control the two mass coefficients when changing that sequence.
+We give a comparison using just a separated scalar covariance.
+
+\subsection{Rectangular tests and uniform bounds}
+
+Call a finite list \(A\) admissible if it uses the steps of
+Section~\ref{puasp:section} and satisfies \eqref{puasp:shape}.
+Denote its directional products by \(P_{A,i}\), their
+geometric mean by \(P_A\) and their ratios to this mean by
+\(\tau_{A,i}\). Below \(P_A\) denotes a length factor and is
+unrelated to the error exponent \(P\) of
+Section~\ref{sungas:section}. For a single step write
+\(l_i,B\) as in Section~\ref{puasp:section}. The fine
+coupling squared and radius are multiplied by \(B\) in this
+step. Thus with terminal values \(g,r\) the bare values are
+\[
+          g_{\rm b}^2=g^2/P_A,\qquad r_{\rm b}=r/P_A.
+\]
+Use bare coefficients \(c_{1,A},c_{2,A}\) in the convention
+of \eqref{sungas:bare}, obtained by setting both formal
+zero-momentum masses to zero at the end of \(A\). These
+coefficients depend on the list but are independent of \(g,r\)
+and of the torus. The construction is justified below.
+
+Take a torus of bare side counts \(N_i\) divisible by
+\(P_{A,i}\), with the terminal side counts sufficiently
+large even multiples of the dyadic comparison lengths in
+\eqref{sunng:lengths}. For a test \(f\) at the terminal
+physical scale put
+\[
+     O_A(f)=\frac{1}{P_A^2 g_{\rm b}^2}
+                  \sum_{x} f(x/P_A)|h_x|^2 .
+\]
+The coordinates are centered, and we periodize compact
+tests using the periods \(N_i/P_A\).
+
+\begin{lemma}\label{higgsasp:pair}
+For \(g\) small and \(r/g^\nu\) in a fixed compact
+subinterval of \((0,\infty)\), let
+\(f_i(X)=r^2 F_i(rX)\) with \(F_1,F_2\) fixed smooth
+real compact tests having separated supports. Uniformly
+over admissible lists and the above tori one has
+\begin{equation}\label{higgsasp:radial}
+ \frac{g^2}{r}\operatorname{Cov}\big(O_A(f_1),O_A(f_2)\big)
+       =4\int_{\mathbb R^3}F_1(-\Delta+8\lambda)^{-1}F_2+o(1)
+                             \qquad(g\downarrow0).
+\end{equation}
+The unmarked ultraviolet bounds through the terminal
+marginal also hold with only \(0\le r\le C g^\nu\),
+on periods satisfying the local stencil lower bounds of
+Section~\ref{sungas:section}.
+\end{lemma}
+
+\begin{proof}
+We detail the additional parts of the rectangular calculation
+beyond Lemma~\ref{puasp:step}. Throughout this calculation we
+use the thresholds \(t,b,R\) and the grade and error exponents
+of Section~\ref{sungas:section}, evaluated at the local
+coupling. We need estimates uniform in depth, without any
+limit of the prescribed kernels. At a prefix with mean
+product \(P_0\) and shape \(\tau\) put
+\[
+  \ell=P_0/P_A,\qquad D_\tau=\diag(\tau_i),\qquad
+  x^2=\ell g^2,\quad r_x=\ell r,\quad
+             z(y)=\ell^2 z_*(\ell D_\tau y).
+\]
+Here \(x\) denotes the coupling at that prefix. A change of
+the constants in the terminal derivative bounds by a fixed
+factor costs only fixed constants at each of the finitely
+many Taylor orders. We use no current sources.
+
+
+\para{Scalar free column}
+In the rectangular filters of Lemma~\ref{puasp:step} retain
+the fourth index of Section~\ref{flat:section}, with
+\[
+ q_4=0,\qquad E_{4,\mathbf P}=P_0,\qquad
+                l_4=B,\qquad\tau_4=1 .
+\]
+This is a constant multiplier with no additional translation
+or alias. Take \(Q=\diag(Q_1,BQ_0)\) and use the actual scalar
+\(G_4\) in \eqref{flat:lambda}. The fourth component satisfies
+the covariance recursion with the same \(B^{-4}\) factor.
+The principal numerator in the prefix formula is
+\((b_{\mathbf P}b_{\mathbf P}^*)(\mathbf P^{-1}p)\)
+and in the one-step formula it is
+\(b_0 b_0^*\widehat G_{4,0}\). In particular
+\(\widehat G_4(0)=1\). It has the same upper and lower
+bounds as the spatial entries. It does not occur in
+\(h_G\). The cancellation in the two columns of
+Lemma~\ref{puasp:step} applies also to \(i4\), since
+\(q_4 E_{4,\mathbf P}=0\) and the expression for
+\(a_i a_j/(\widehat G'_i\widehat G'_j)\) there uses the
+same principal numerator for each index. We obtain
+\[
+ H_{i4,i4}(0)=\tau_i^{-2},\quad
+ A_{0,4}(0)=B^{-1},\quad
+ T_{i4,i4}(0)=l_i/B^3,\quad
+ \Psi_{i4,i4}(0)=1/(B l_i).
+\]
+Here the last three are principal values at a single step.
+The scalar midpoint is the site, and the affine estimate
+uses its indicated amplitude. The arguments for the
+complementary completion and for the rooted gap apply
+on the two exterior blocks separately. Indeed the scalar
+block has the ordinary three-dimensional exterior complex
+with degrees shifted by one. The uniform lower bound for
+the scalar conditional precision on a fixed block uses
+its internal gradient and the nonzero coefficient \(B\)
+of the average on constants.
+
+\para{Predictors and rows}
+Use the rectangular frames and noises of
+Lemma~\ref{puasp:step}, with scalar predictor
+\(B\sum_y w(y)\omega_y\widehat h_y\) in coordinates around
+a root, cap \(\eta=B^{-3}\) and scalar noise precision
+\(\kappa/(B x^2)\). At small enough \(g\) all \(r_x\le\eta\).
+For the gradient estimate of Proposition~\ref{sunenergy:prop},
+parallel paths have at most \(C B\) uses per edge,
+\(\max w\le B^{-3}\), and the predictor multiplier \(B\)
+gives \(C B^{-1}\sum s_e\). Replacing endpoint frames
+gives \(C\eta\sum s_p\) by the rectangular alignment
+bound. In the site variance estimate the pair average
+of covariant scalar differences costs
+\(C B^{-2}\sum s_e+C\eta B^{-1}\sum s_p\) by the same
+path counts. Thus after multiplication by \(B^2\eta\)
+the site estimate, including the term \(C B^{-1}\sum s_x\)
+from the mean, is exactly the one with \(B\) replacing
+\(L\) in its upper bound. Use \(B^{-3/2}\) on each of the
+\(B^3\) repeated site entries in the isometry. The target
+is \(W'_{\pi y}/B^2\) and the copied scalar is \(H_{\pi y}/B\).
+
+The six-row identity is therefore exact. In the reserve
+proof the mixed rows still cost \(C B^{-3/2}\), the
+ratio of thresholds is at most \(\sqrt B\) and the
+affected output sum has the same \(C/B\) transfer
+with bounded overlap. On unaffected patches use
+\(T=t x^{-\nu/4}\) as in Proposition~\ref{sunenergy:prop}.
+The errors from the transported scalars and the site
+squares are bounded using \(O_L(r_x+\sqrt T)\) for
+the scalars and \(O_L(T)\) for their difference from
+the copied values. The small-box proof uses paths of
+length \(O(L)\) and these same new averages. All the
+bounds on conditional analytic derivatives then cost
+only fixed \(L\) constants, with the powers of \(x\)
+unchanged. In particular the proof of
+Lemma~\ref{energy:gram} still applies with the rectangular
+precision. Average orientations over the coordinate
+reflections, using the same choice at both uses of each
+level.
+
+
+\para{Classical tests, tuning and estimates}
+For the comparison action at shape \(\tau\) use the
+plaquette coefficients \((\tau_i\tau_j)^{-2}\) and
+the gradient coefficients \(\tau_i^{-2}\), with the
+original well and scalar source. The free metric just
+computed gives these same leading quadratic terms.
+Use the profiles in the proof of Lemma~\ref{puasp:step}
+on links, with the site samples
+\[
+ \theta u_0(\theta D_\tau y),\qquad
+ \theta^2 R_0,\qquad \theta^2 Z_0(\theta D_\tau y)
+\]
+for \(h,\rho,z\). At the output use \(B\theta,\tau'\)
+where \(B\tau'_i=l_i\tau_i\). The leading scalar gradient
+in direction \(i\) gains the factor \(\tau_i\), canceled
+in the quadratic form by \(\tau_i^{-2}\). The scalar
+predictor has mismatch \(O_L(\theta^3)\) by centering of
+its offsets and of the linear frame on constant links.
+Hence the stationary argument of
+Theorem~\ref{sunjet:formal} applies with force
+\(O_L(\theta^3)\) and multiplier \(B^4\) including counting.
+The continuum tests, including \(-Z_0|u_0|^2\), are
+preserved. In particular \(\det D_\tau=1\), and the
+moment cancellations for differences with the comparison
+hold in native positions by the invertible linear change
+of variables. Homogeneous vacuum stationarity follows
+from exact prediction of constants, with output \(B h\).
+
+At positive loops the same zero tests as in
+Theorem~\ref{sunjet:formal} hold with just reflections.
+In fact central inversion removes every odd constant
+weight and the first moments of the quadratics, since
+the scalar degree is even. Transversality removes the
+constant link quadratic and constant color invariance
+excludes a single adjoint. Only the scalar mass requires
+adjustment at \(j=1,2\), and among pure test terms with
+\(d+j\le4\) only a term linear in \(z\) occurs, at these
+two indices. For dynamical kernels the diagonal estimate
+is \(C B^{4-j-d-s}\) with \(s\) moment gains. Besides
+the spatial estimates of Lemma~\ref{puasp:step}, each
+scalar column costs \(C/B\), each further difference
+\(C/B\) and the scaling of a scalar test with \(a\)
+external derivatives costs \(C_a B^{-2-a}\).
+Translation of the external evaluation points obeys
+the same Taylor composition rule, since the diagonal
+coordinate dilations compose. This proves the estimate
+by the argument of Lemma~\ref{formal:diagonal}. It is
+strictly contracting at every remaining unknown position
+for \(L\) large. All connected products still have the
+common positive width bounds at each of the finitely
+many positions.
+
+In particular the scalar constant moments obey
+\[
+           c'_j=B^{2-j}c_j+f_j,\qquad j=1,2.
+\]
+The centered scalar column maps constants to \(1/B\)
+times the same constants. Thus other quadratic kernels
+with zero constant moment do not enter \(f_j\).
+The first forcing uses only bounded classical data,
+so backward summation with the terminal condition zero
+fixes a unique bounded first mass. The contracting
+positions at \(j=1\) are now uniformly bounded. This
+bounds the second forcing, which uses only those data
+and the classical ones. Backward summation fixes the
+second mass with modulus \(O_L(s_0)\) at distance \(s_0\)
+steps from the end. All remaining entries have bounds
+polynomial in \(1+s_0\), absorbed by polynomials in
+\(1+\log(1/x)\). This argument does not require an
+asymptotic formula for either forcing.
+
+
+\para{Local representatives and matching}
+Use the reflection subgroup in Lemma~\ref{sunjet:lift}.
+The invariant color tensors and the vanishing of each
+open-face derivative are unchanged. For the local
+cancellations of Proposition~\ref{sunjet:reps} one needs
+the full regular quadratic base at every momentum, the
+vacuum value and first variations, and the constant-field
+degree-four polynomial. All three were just verified.
+Consequently the two-defect estimates, the null relation
+and \eqref{sunjet:localH} hold with common constants. In
+particular the difference of the classical action from
+the base still starts at degree three. The algebra of
+transported paths, including the local comparisons in
+matching, uses the new one-step paths of length \(O(L)\)
+and ordinary orientation reversal.
+
+For Proposition~\ref{sungas:step}, the grade expansion and
+the comparison of equal coefficients take place with the
+new stationary map and its own conditional precision.
+All centered substitutions and conditional contractions
+above are exact for that map. In the remaining estimates
+there are \(B^3\) residues, an input cover tour scales by
+at most \(1/\min l_i\) before rounding and \(R/R'\le2\).
+The enlarged short supports still have radius \(o(R')\)
+in output units at fixed \(L\). The inherited isolated
+term of \eqref{sungas:contract} thus costs
+\(C_0 B^{3-P/2}\) in the ordinary norm. All other losses
+in that proof are fixed \(L\) factors and polynomials
+in \(1+\log(1/x)\) with the same strict power margins.
+In particular \(r_x\le C x^\nu\), and the native test
+bounds are obtained by multiplying derivatives by
+\(\ell\) times bounded shape factors, using
+\(\ell=x^2/g^2\). The initial flag payment uses only
+the boundedness of \(c_1+x^2c_2\). This proves the
+uniform estimates \eqref{sungas:weights} and the exact
+marginal, allowing any extensive constants and keeping
+the actual pure test terms. These arguments through
+the unmarked marginal used no lower bound on \(r\).
+
+\para{Uniform finite-volume pair}
+Now assume \(r\asymp g^\nu\).
+The proof of Lemma~\ref{sunng:pressure} partitions
+the terminal torus in native lattice coordinates. Its
+comparison integral on a single open cube uses the
+same actual Hessian in both bounds. Its positivity
+estimate \eqref{sunng:boxH} follows unchanged from
+the direct rows and \eqref{sunjet:localH}. All upper
+bounds on short derivatives and on the costs along
+the cube boundaries are uniform by the preceding
+estimates. Thus \eqref{sunng:abs} holds with \(T^3\)
+replaced by the terminal site count.
+In Section~\ref{sunng:response} use the profiles
+\[
+       \widetilde U_i(y)=r w_i(rD_\tau y),\qquad
+            w_i=2(-\Delta+8\lambda)^{-1}F_i ,
+\]
+where now \(\tau=\tau_A\). The radial kinetic symbol
+through second order is \(\sum_j \tau_j^{-2}p_j^2\)
+up to exponentially small cutoff errors. Its action
+on the sampled profile has the same principal
+\(-r^3\Delta w_i\) as before. The mass and source
+terms give \(r^3(8\lambda w_i-2 F_i)\).
+The remaining pointwise bound is \(C r^4\) times
+a periodized exponentially decreasing envelope in
+\(rD_\tau y\), by the uniform position moments.
+This proves \eqref{sunng:comp} and hence
+\eqref{sunng:tree2} with exactly the stated integrals
+since \(\det D_\tau=1\).
+
+The tiling argument of Section~\ref{sunng:tiles} uses
+only the three coordinate reflections and integer
+translations of the native terminal grid. These lift
+to the isotropic bare torus and preserve the short
+representatives and all pure terms. No continuum contact
+subtraction is needed. In the definition of \(Y_i\)
+omit \(d_{1,n}\int f_i\) and use in \(\ell_i\) the
+derivative of the actual pure factor's logarithm, prior
+to any subtractions. Mixed derivatives on distinct
+directions vanish for that logarithm since each pure
+test polynomial uses one evaluation point and all
+the supports are disjoint. Thus \eqref{sunng:pure}
+is unchanged. For the Cauchy bounds use again the
+simultaneous discs of radius \(c_F g^4\), reducing
+\(c_F\) for the fixed upper bound on \(r/g^\nu\).
+The support test \eqref{sunng:marks} uses native
+terminal distance, in which all the projected stencils
+have the same bounds. This proves
+\eqref{sunng:target} for the single and pair polynomials,
+with constants independent of the list. In particular
+already at finite cutoff
+\[
+       g^2\operatorname{Cov}(O_A(f_1),O_A(f_2))
+           =-\mathcal S''[V_1,V_2]+O(g^{4/5}).
+\]
+The asserted formula follows from the radial comparison.
+\end{proof}
+
+
+\subsection{Comparison of mass prescriptions}
+
+\begin{lemma}\label{higgsasp:mass}
+For any two admissible lists \(A,D\) with
+\(d=P_D/P_A\) in a fixed compact subinterval of
+\((0,\infty)\) one has
+\begin{equation}\label{higgsasp:bound}
+       P_A|c_{1,D}-c_{1,A}|+|c_{2,D}-c_{2,A}|\le C .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(X=P_A(c_{1,D}-c_{1,A})\) and
+\(Y=c_{2,D}-c_{2,A}\). Suppose \(|X|+|Y|\to\infty\)
+along a sequence. We may choose \(g\to0\) and pass to
+a subsequence so that
+\[
+          g^{2-2\nu}X+g^{4-2\nu}Y=\sigma
+\]
+for a fixed small nonzero \(\sigma\) with
+\(|\sigma|<\lambda\). Indeed put
+\(M=\max(|X|^{1/(2-2\nu)},|Y|^{1/(4-2\nu)})\).
+At one of \(g=1/M,2/M\) the modulus is bounded
+below by a fixed positive number, by invertibility
+of the two by two evaluation matrix. Use continuity
+from zero and select the sign along a subsequence.
+
+Let \(b_1>0\) satisfy \(b_1^2=1+\sigma/(2\lambda)\).
+Use terminal parameters
+\[
+    g_A=g,\quad r_A=g^\nu,\qquad
+    g_D^2=d g^2,\quad r_D=d b_1 r_A .
+\]
+Then the bare coupling is the same, and
+\[
+   2\lambda(r_D^2/d^2-r_A^2)
+                        = g^2 X+g^4 Y .
+\]
+Expanding the bare well in \eqref{sungas:bare} shows
+that the two bare probability measures are identical.
+In fact in the exponent the coefficient of \(|h|^2\)
+is \(2\lambda r_{\rm b}^2/g_{\rm b}^2-c_1-g_{\rm b}^2c_2\).
+We can always use the same bare torus for the two lists,
+taking \(N_i\) sufficiently large multiples of
+\(P_{A,i}P_{D,i}\) times a sufficiently large power of
+two. The uniformity in arbitrarily large periods in
+Lemma~\ref{higgsasp:pair} is useful here.
+
+Use the same microscopic scalar tests, expressed as
+\[
+ \begin{split}
+   f_i^A(X')&=r_A^2 F_i(r_A X'),\\
+   f_i^D(X')&=d^2 f_i^A(d X')
+           =r_D^2 b_1^{-2}F_i(r_D X'/b_1).
+ \end{split}
+\]
+Then \(O_A(f_i^A)=O_D(f_i^D)\) exactly.
+By \eqref{higgsasp:radial} their common covariance
+multiplied by \(g_A^2/r_A\) has the two limits
+\[
+  4\int F_1(-\Delta+8\lambda)^{-1}F_2,\qquad
+  4 b_1^2\int F_1(-\Delta+8\lambda b_1^2)^{-1}F_2 .
+\]
+The second formula uses \(g_A^2/r_A=b_1 g_D^2/r_D\)
+and a change of coordinates by \(b_1\) in the integral.
+Since \(b_1^2\ne1\), the difference of the two Yukawa
+kernels has a strict sign at sufficiently small positive
+distances, by the coefficients of \(1/|X'|\).
+Nonnegative nonzero smooth bumps in sufficiently close
+disjoint balls contradict equality. This proves the bound.
+\end{proof}
+
+
+\para{Using the original bare action}
+In particular, take \(n>M\) and a list \(A\) with
+\(a=L^{-n}P_A\in[L^{-M}/2,2L^{-M}]\). Use the
+\emph{original} \(n\)-step masses in \eqref{sungas:bare}.
+Compare first with the cubic list of length \(n-M\).
+Equations \eqref{sunjet:mass} and \eqref{sunjet:mass2}
+give differences \(O_L(L^{-(n-M)})\) and \(O_L(1+M)\)
+respectively. Thus by Lemma~\ref{higgsasp:mass} the
+differences from the masses tuned for \(A\) obey
+\[
+ |c_{1,n}-c_{1,A}|\le C_L/P_A,\qquad
+ |c_{2,n}-c_{2,A}|\le C_L(1+M).
+\]
+Keep also the original bare coupling and radius, so
+the end parameters along \(A\) are
+\[
+              g=\sqrt a\,g_*,\qquad r=a g_*^\nu .
+\]
+
+We verify the uniform unmarked bounds for this use
+of \(A\). At a prefix with remaining mean product \(P_s\)
+the change in the first mass is at most \(C_L/P_s\),
+since the forcing is unchanged. The same bound holds
+for the other one-loop kernels by induction in the
+triangular order. At each such position the difference
+is bounded by the contracting diagonal times the previous
+difference and \(C_L\) times the changes at lower
+positions, by the product bounds of
+Lemma~\ref{formal:continuity}. The incoming \(1/P_s\)
+increases by a factor at least \(L\) at the step, so
+the iteration gives the assertion. The change of
+the second forcing is thus \(O_L(1/P_s)\) at each
+step. Its sum is bounded and the second mass has
+size at most \(C_L(1+M+s_0)\) at \(s_0\) steps
+from the end. As \(x^2=g_*^2 a/P_s\), this quantity
+is bounded by \(C_L(1+\log(1/x))\). The induction
+for all higher positions and the exact unmarked
+estimates of Lemma~\ref{higgsasp:pair} therefore
+apply unchanged, uniformly in \(n,M\). In this
+argument no retuning was done on the bare torus.
+
+
+\subsection{Spatial periods and the retained geometry}
+\label{higgsasp:geometry}
+
+Fix \(v,w>0\) and let \(\ell_0=\min(1,v,w)\).
+Take a sufficiently large fixed \(M_0\) and
+\[
+ M=M_0+\left\lceil 4\log(1/\ell_0)/\log L\right\rceil,
+       \qquad a_0=L^{-M},\qquad \bar g=g_*\sqrt {a_0}.
+\]
+Thus \(a_0\asymp\ell_0^4\), \(\bar g\asymp\ell_0^2\),
+with constants allowed to depend on \(M_0\). Put
+\(R_x=\lceil\log^2(1/x)\rceil^3\). Choose a power of two
+\(N\) between \(C_0 R_{\bar g}\) and \(2C_0 R_{\bar g}\)
+with \(C_0\) a sufficiently large fixed constant. Require
+\(N\) also to be a multiple of the fixed power of two
+\(h_0\) in \eqref{odd:ordinary}. Take \(K_1,K_2\) nearest
+multiples of \(2N\) to \(v/a_0,w/a_0\), respectively, and
+put
+\[
+       a^\circ=\sqrt{\frac{vw}{K_1K_2}},\qquad
+       c=\frac{v}{K_1 a^\circ},\qquad
+       c^{-1}=\frac{w}{K_2 a^\circ}.
+\]
+As \(M_0\) increases, \(a^\circ/a_0\to1\) and
+\(|\log c|\le1/L\) eventually, uniformly in \(v,w\).
+In fact \(\min(K_1,K_2)\) dominates
+\(N+\bar g^{-1/2}\) by an arbitrarily large factor,
+since \(\ell_0/a_0\ge L^{M_0}\ell_0^{-3}\).
+Fix \(M_0\) after all fixed smallness and range
+requirements have been imposed.
+
+The paired steps constructed in Section~\ref{puasp:section}
+give admissible lists with shapes tending to
+\((c,c^{-1},1)\) and \(P_{A,3}=P_A\) exactly.
+Append isotropic steps of side \(L+2\) to each list
+so that along a subsequence of integers \(n\to\infty\)
+one has in addition
+\[
+                         L^{-n}P_A\to a^\circ .
+\]
+Indeed \(\log(L+2)/\log L\) is irrational by coprimality,
+so the fractional part of \(\log P_A/\log L\) can be
+approximated as prescribed using arbitrarily many such
+steps. These steps do not change the shape. On the
+original isotropic bare lattice of spacing \(L^{-n}\)
+use the three integer side counts
+\begin{equation}\label{higgsasp:counts}
+          K_1P_{A,1},\qquad K_2P_{A,2},\qquad 4kP_A
+\end{equation}
+with \(k\) a sufficiently large dyadic integer.
+The physical periods tend to \(v,w,4k a^\circ\).
+The retained mesh has coupling \(g\asymp\bar g\)
+and radius \(r=O_{g_*}(g^2)\), and the preceding
+unmarked estimates apply on these tori. Indeed the
+side counts in any prefix are bounded below by the
+final counts times \(P_s/4\), and the required
+comparison lengths there are at most \(C_L R_x\)
+with \(R_x\le C R_{\bar g}(1+s_0)^6\). The same
+holds for time counts \(N P_A,2N P_A\), increasing
+\(C_0\) before fixing \(M_0\).
+
+
+\para{Uniform local inputs for exchanges}
+At a prefix of coupling \(x\) use
+\(W_x=x^{1-\eps/4}\), \(S_x=x^{1-\eps/2}\), and
+work in terminal native units for distances. The nested
+widths for freezing, including the enlarged stencils,
+are bounded by
+\[
+ C_L\sum_{\mathrm{prefixes}}R_x/P_s\le C'_L R_g
+\]
+using \(P_s\ge L^{s_0}\) and \eqref{puasp:shape}.
+One can take widths from the same sum restricted to
+finer steps, using each step's output scale and rounding
+out to whole tree blocks. This leaves the same nested
+interface margins after a fixed enlargement of
+\(C_L\). For fixed interfaces Proposition~\ref{odd:uv}
+then applies with the new one-step rows. Its conditional
+precision uses the rooted gap and uniform analytic bounds
+verified in Lemma~\ref{higgsasp:pair}. The nesting gives
+the required regular comparison neighborhoods at every
+active coarse coordinate. The projected cover estimate
+uses \(1/\min l_i\) in place of \(1/L\), and the
+isolated inherited cost is \(C_0' B^3 x^P\) compared
+with \(B^{P/2}x^P\) at output. This gives
+\eqref{odd:errors} including all frozen reads.
+
+At each prefix the ordinary estimate \eqref{odd:ordinary}
+holds in native coordinates. The three side counts are
+even multiples of \(h_0\) for the large times used in
+\eqref{higgsasp:counts}. Lifted supports are within
+fixed native distance by the geometric sum of predictor
+ranges, and site-plane reflections commute with the
+sampling laws. The upper and lower integrals there use
+only the unmarked bounds proved above. Noise and
+relative-coordinate estimates follow by the same
+normalized densities and small-box bounds. For a
+prescribed set of \(j\) separated boxes of side
+\(D\ge N\) in terminal units, at most polynomial
+in \(1/g\), the chance of a length or noise failure
+at threshold \(c_L W_x\) somewhere in each at some
+level is at most \(\exp(-c' g^{-\eps/2}j)\).
+Indeed there are at most \(C_L D^3 P_s^3\) witness
+choices per box at this prefix. Their log cost is
+absorbed by \(c x^{-\eps/2}\), even after the mixed
+level H\"older allocation proportional to
+\(L^{-s_0\eps/8}\), since
+\(x^{-\eps/2}=g^{-\eps/2}P_s^{\eps/4}\).
+This uses the same sum over level assignments as
+in \eqref{odd:rare}. One can include fixed box
+halos and allow adjacent boxes in a tiling with
+comparable sides by keeping a fixed separated fraction.

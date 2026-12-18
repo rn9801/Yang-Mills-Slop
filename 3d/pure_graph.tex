@@ -1,0 +1,497 @@
+\section{A lower bound at every spatial aspect ratio}
+\label{pugraph:section}
+
+A flat cut across a large spatial torus can encounter
+many large fields. We allow the height of the cut to
+vary over the section. Its slope stays bounded, so the
+number of choices of the cut and the cost of filling
+a strip around it can both be controlled in terms of
+the area. This yields a common estimate for the two
+limiting transfers.
+
+For the pure theory use the ordered powers
+$\eta_i(v,w)$ of Proposition~\ref{sunentropy:analytic}.
+For the theory with one fundamental use those of
+Theorem~\ref{higgsheat:theorem}, in its units and at
+its fixed parameters. In each case write
+\[
+        m(v,w)=\log\frac{\eta_0(v,w)}{\eta_1(v,w)},\qquad
+        \ell_0=\min(1,v,w).
+\]
+The groups are $SU(q)$ with $q\ge2$.
+
+\begin{theorem}\label{pugraph:gap}\label{higgsasp:theorem}
+For each fixed choice of the parameters there are
+finite positive constants $C,b$ such that
+for every $v,w>0$ in either problem,
+\begin{equation}\label{pugraph:area}
+                m(v,w)\ \ge\
+                    \exp\{-C vw\,\ell_0^{-b}\}.
+\end{equation}
+The first entry of the transfer list is simple.
+The gap is positive, finite and continuous throughout
+the positive quadrant. The microscopic gaps in the
+corresponding physical units converge to it along every
+sequence of spatial sections approaching $(v,w)$ in
+the cutoff limit.
+\end{theorem}
+
+In particular one has the lower bound $e^{-C vw}$ for
+$v,w\ge1$, including arbitrary real periods. No lower
+bound independent of the spatial volume is asserted.
+
+\subsection{The geometry and the short-distance input}
+
+We use the geometry of Section~\ref{higgsasp:geometry}
+and the counts \eqref{higgsasp:counts}. Write
+$F=K_1K_2$ for the number of sites of a retained spatial
+section. Use its native lattice units for distances.
+Let $s$ be the physical spacing of the microscopic
+lattice, so $sP_A\to a^\circ\asymp\ell_0^4$.
+In the coupled case use precisely the construction
+and the original bare parameters of that section.
+In the pure case use the same choice of counts with
+$\bar g=\sqrt{a_0}$ and take $s=a^\circ/P_A$ equal
+to the square of the bare coupling. No extra cubic
+steps are needed in this case. The coupling $g$ at
+the retained mesh then equals $\sqrt{a^\circ}$.
+Both constructions use
+\begin{equation}\label{pugraph:counts}
+          F=vw/(a^\circ)^2,\qquad g\asymp\bar g
+                        \asymp\ell_0^2 .
+\end{equation}
+Use $W_x=x^{1-\epsilon/4}$ and $S_x=x^{1-\epsilon/2}$
+at coupling $x$, with $\epsilon=\eps$ in the coupled
+case and $\epsilon=\eps_0$ of \eqref{sunbridge:scales}
+in the pure case. Set
+$J=\lceil g^{-1/2+3\epsilon/16}\rceil$.
+For small enough $g$ one has $R_g\ll J$ and
+\begin{equation}\label{pugraph:scales}
+       J^2 W_g=o(1),\qquad
+        W_g+J^{-2}+\sqrt{W_g}/J+g^4=o(S_g).
+\end{equation}
+We increase $M_0$ in Section~\ref{higgsasp:geometry}
+as needed for all fixed margins. In particular
+$\min(K_1,K_2)$ can be taken larger than any required
+fixed multiple of $J$. All subsequent bounds are
+uniform for large cutoffs.
+
+\para{The pure gauge case of the local estimates}
+We check that the local input at the end of
+Section~\ref{higgsasp:geometry} is available also for
+the pure theory. For a Wilson start one may take
+$\alpha=0$ in the bounds of Lemma~\ref{puasp:step}.
+Indeed there are no entrance losses. The same induction
+for \eqref{sunbridge:delay} starts from bounded
+coefficients at fixed positive width and preserves
+boundedness. Use this fixed width throughout,
+$D_x=b_x^2$ and $R_x=b_x^3$. The lifted path tails are
+still at most $C_L e^{-c_L b_x}$ and every power of
+$x^{-\alpha}$ in \eqref{sunbridge:loss} is now one.
+Projected prescribed boxes have radius $O_L(b_x^2)=o(R_{x'})$
+at the next level. Thus the short estimates, summation
+and matching of Section~\ref{sunbridge:exact} hold with
+the same powers and only polynomial logarithmic losses.
+
+The tiled probability estimate uses just the plaquettes
+and noises. The direct charge on a repeated length
+exceeding $c_L W_x$ is at least $c'_L x^{-\epsilon/2}$
+in the exponent, and the integral costs at most
+$C_L(1+|\log x|)$ per site in the logarithm, by the
+small-ball lower estimate and the absolute sums of
+the prescribed and error terms. There are even numbers
+of tiles along all axes, and the reflections in native
+site planes lift to the microscopic grid. This proves
+\eqref{odd:ordinary} with the indicated exponent.
+The same mixed level estimate as at the end of
+Section~\ref{higgsasp:geometry} follows, since the
+ratios of products obey \eqref{puasp:shape}.
+
+For fixed interfaces use the proof of
+Proposition~\ref{odd:uv} with the scalar entries deleted.
+In detail, the nested widths have the same bound $C_L R_g$.
+The conditional precision has the same uniform gap at
+fixed $L$ on every active subset. In the interior the
+mean length bound with input $S_{x'}$ is
+$C B^{-2}S_{x'}+o_L(S_x)$, where $B$ is the one-step
+geometric mean. The noise bound is $C S_{x'}+o_L(S_x)$,
+by the pure calculation of \eqref{sungas:mean} in
+Section~\ref{sunbridge:exact}. At an interface the
+corresponding bounds are $C_L W_x$ by the nested weak
+bounds on the frozen displacements and output plaquettes.
+The strict margins on the mean thus give the joint
+cost $\exp(-c_L x^{-\epsilon}/(1+R_x)^3)$ per failed
+strong predicate in that proof. The non-small
+deterministic terms at the interface have only frozen
+arguments. On the enlarged Gaussian domain the remaining
+analytic errors cost $C_L(1+b_x)^C t_x^3$ before division
+by $x^2$, with the negligible kernel tails as in
+Section~\ref{sunbridge:exact}.
+This gives the short bound $x^{3/4}$ there. Use the
+same weights $x^{-1/4}$ per short occurrence,
+$x^{-p_b+1/16}$ on inherited errors and $x^{-p_b-20}$
+on rare and tiny terms. There are no forced labels in
+this constrained calculation. The connected sums through
+order $N_b$ on boxes meeting active output variables are
+the ordinary pure calculation, since all their necessary
+fine coordinates are active. Hence the same finite
+matching applies, and any unmatched translates are
+supported on frozen arguments in one comparison box.
+The remaining estimates give \eqref{odd:errors} with
+$p_b$ in place of $P$ there. Indeed the isolated
+inherited cost is $C_0 B^3 x^{p_b}$ compared with
+$B^{p_b/2}x^{p_b}$ at output, and the other terms
+have the strict gains of Section~\ref{sunbridge:exact}.
+These verifications use only the fixed interface
+geometry and the nested margins of
+Section~\ref{odd:selection}.
+
+\subsection{Finding two regular separating surfaces}
+
+Use two independent copies of the positive chain of
+measurements from the microscopic to the retained grid.
+For the time period $4k$ of \eqref{higgsasp:counts}
+in retained units take $k$ dyadic and larger than
+a sufficiently large fixed multiple of $J$.
+The spatial section is partitioned into rectangles $p$
+using intervals of integer lengths in $[J,2J]$ on each
+circle. Two distinct rectangles are neighbors when
+their closures meet. The degree is at most eight.
+
+We work first inside $[k/2,3k/2]$ and then inside
+$[5k/2,7k/2]$. In either interval take consecutive
+multiples $i J$ of $J$ staying at distance at least
+$2000J$ from its endpoints. The number $H$ of choices
+is comparable with $k/J$. Call $(p,i)$ bad if in
+either copy, over rectangle $p$ and within time
+$1000J$ of $iJ$, there is a length or noise at
+any level exceeding $c_L W_x$ at its level of
+coupling $x$. Use a fixed small $c_L>0$ sufficient
+for the weak interface bounds, including the frozen
+relative coordinates by \eqref{energy:small-box}.
+Include a spatial halo of $10J$ and each test whose
+anchor is in this box. In the case of noise use the
+input coupling of its step.
+
+For any $d$ distinct pairs, their probability of all
+being bad is at most
+\begin{equation}\label{pugraph:rare}
+                       e^{-c g^{-\epsilon/2}d}.
+\end{equation}
+Indeed we can retain a fixed fraction with separated
+boxes, since the enlarged boxes have a bounded number
+of neighbors at the scale of their diameter. For each
+assignment to copies, retain a fixed fraction in a
+single copy. Apply the mixed level estimate of
+Section~\ref{higgsasp:geometry} to these boxes of side
+$O(J)$, which dominate $N$ and are polynomial in $1/g$.
+Absorb the factor $2^d$ by decreasing $c$ and taking
+$M_0$ sufficiently large.
+
+We claim that except on a set of probability at most
+\begin{equation}\label{pugraph:fail}
+               C F \exp(-c g^{-\epsilon/2} k/J)
+\end{equation}
+one can choose in \emph{each} interval a family of
+heights $i(p)$ such that $(p,i(p))$ is good for every
+$p$ and neighboring heights differ by at most one.
+To prove this, number the levels in one interval
+$0,\ldots,H-1$ temporarily. Start from all pairs at
+level zero, and consider reachability by the following
+steps on levels $0,\ldots,H$.
+\begin{itemize}
+\item One may go up one level over the same rectangle
+only from a bad pair.
+\item One may go down one level to a neighboring
+rectangle without restriction.
+\end{itemize}
+If level $H$ is not reached, take the largest reachable
+level over each rectangle. The upward rule makes that
+pair good, and the downward rule gives the neighbor
+bound. If $H$ is reached, erase loops from a path reaching
+it. The resulting path of length $d\ge H$ has at least
+$d/2$ upward steps from distinct bad pairs. There are at
+most $F 9^d$ paths of this length. Summing with
+\eqref{pugraph:rare} and including the other interval
+proves \eqref{pugraph:fail}.
+
+The number of possible pairs of height families is at
+most $C k^2 e^{C F}$. For each family choose the root
+height in at most $H$ ways, then at most three choices
+per edge of a fixed spanning tree. This count permits
+us to use the union bound over deterministic surfaces,
+without conditioning on the process which finds them.
+
+\subsection{The exchange cost at a fixed pair}
+
+Use microscopic gauge-invariant plane events $E,G$ at
+times $0,2k$ in retained units. Let $\mathbb P$ be the
+microscopic law with the measurements attached, and use
+numerical superscripts for the two copies. Fix a pair of
+height families satisfying the neighbor condition and
+write $\mathcal H$ for the event that all their selected
+pairs are good. We prove that
+\begin{equation}\label{pugraph:exchange}
+ \mathbb P^{\otimes 2}
+       (E^{(1)},G^{(2)},\mathcal H)
+                      \le e^{C F g^{-4}}\mathbb P(E\cap G).
+\end{equation}
+This is the fixed-interface comparison
+\eqref{odd:seamfixed} with a variable height and an
+explicit cost.
+
+In each family interpolate the heights $i(p)J$ bilinearly
+from the centers of the spatial rectangles, periodically
+in the two spatial directions. Denote the functions
+by $u_1,u_2$. Their Lipschitz constants in maximum
+distance are at most two, since the centers in either
+axis are separated by at least $J$. Over a rectangle
+the height differs from its chosen height by at most
+$J$ by the neighbor condition. Write
+\[
+                d_i(z,t)=t-u_i(z)
+\]
+near each graph, using the lift of time in its chosen
+interval. In particular all needed bounds on the
+event $\mathcal H$ hold in the bands $|d_i|\le 500J$.
+
+\para{Interfaces}
+Take as frozen set the complement of the two bands
+$|d_i|<100J$. Add the nested neighborhoods at the
+successive meshes from Section~\ref{higgsasp:geometry},
+using the tree convention of Section~\ref{odd:selection}.
+The total width of the neighborhoods and the enlarged
+comparison radii is less than $J/100$ for $M_0$ large.
+The two frozen sides are the regions containing times
+zero and $2k$, respectively. Even after their enlargements
+no short comparison box can meet both, by the Lipschitz
+bound. The designations are fixed by geometry alone.
+
+Use the strong length and noise tests of
+Section~\ref{odd:selection} at $S_x$ on stencils
+touching active coordinates, including the retained
+lengths at $S_g$. In strips of width $J$ at the
+interfaces use the weak tests at $W_x$ on fully
+frozen stencils, including item one of the boundary
+tests there. At the retained mesh the weak tests
+concern just physical lengths. In the upper integral
+also require all retained lengths in $|d_i|\le110J$
+to be at most $W_g$. This enlarges the domain of
+the left side of \eqref{pugraph:exchange}, because
+all the stated restrictions hold on $\mathcal H$.
+For the lower comparison keep the same constraints
+apart from the additional retained $W_g$ requirement.
+These constraints are actual indicators in the original
+positive laws.
+
+Integrate the active coordinates strictly finer than the
+retained mesh by Proposition~\ref{odd:uv}, using the
+local estimates verified above. The geometry enters that
+proof through the nested neighborhoods, the frozen
+comparisons and the bound on the restricted precision.
+All hold for these bands, as the precision bound applies
+to any subset. The microscopic event indicators refer
+only to frozen arguments. As in \eqref{odd:seamfixed},
+apart from the remaining constraints we obtain a common
+constant depending on the geometry, nonnegative factors
+on the two frozen sides separately, and a remaining
+positive factor $B_{\rm reg}$ with
+\begin{equation}\label{pugraph:log}
+                |\log B_{\rm reg}|\le C F J g^{-2}.
+\end{equation}
+The same frozen factors occur for both comparison
+domains and in both copies.
+
+Here is the count for \eqref{pugraph:log}. Each retained
+short term involving active fields has its stencil
+in the regular band or its weak margin. Per anchor the
+absolute logarithmic cost is at most $C g^{-2}$.
+Indeed the base has uniformly bounded rows on this
+domain, the summable short perturbations have the
+bounds of the regular calculation, and the retained
+scalar radii in the coupled case are bounded. There
+are at most $C F J$ such anchors, by counting in each
+vertical column. Every other short term or frozen
+comparison belongs to a single side.
+For errors keep in \eqref{pugraph:log} all labels
+whose connected cover meets either band with a fixed
+projected margin. At cover cost $d$ there are at most
+$C_L F(J+d R_g)$ possible anchors. Indeed each lies
+within $C_L d R_g$ in maximum distance of a band,
+and the height functions have bounded slope. Use the
+exponential weight of \eqref{odd:errors} and sum over
+$d$. The recorded projections of the finer frozen
+arguments ensure that every label which can read both
+sides is included in this count. A remaining label
+has readings on just one side and its exponential
+joins the factors on that side. This also explains
+why the logarithmic cost in \eqref{pugraph:log} has
+no factor growing with the time period.
+
+\para{Exchanging one side}
+Set aside for filling the retained sites and positive
+bond anchors with $|d_i|\le20J$ for either $i$.
+Call the remaining coordinates exterior. Exchange
+the two copies on the finer frozen fields of the
+side containing time $2k$ and on the retained exterior
+between the graphs containing that time. This preserves
+the product reference measures, including any retained
+auxiliaries. The nonnegative factors on the frozen sides
+are preserved in product. The finer frozen tests at
+the interfaces have only frozen reads at the coarser
+levels, so all their arguments are subject to the same
+permutation. The required indicators on the exterior
+alone are preserved as well. In particular the event
+indicators after the change are $E^{(1)}$ and $G^{(1)}$.
+
+We verify the volume available for filling the two
+central bands. For any exterior admitting a filling in
+the upper integral, take one witnessing configuration.
+For each graph use on either side the corresponding
+template of this pair of configurations after assigning
+the exchanged exterior. On each template the retained
+lengths are at most $W_g$ in the full band
+$|d_i|\le110J$. The frame construction in the proof
+of Lemma~\ref{suncond:repair} applies on the closed
+cells of sizes in $[J,2J]$ meeting the two collars
+$8J\le |d_i|\le16J$.
+Use the original spatial rectangles and partition
+time into intervals of comparable integer lengths.
+The change of $d_i$ on a cell is at most $6J$.
+Thus these cell unions on opposite sides are disjoint,
+all required faces lie in the good band, and the
+construction gives consistent frames in which each
+collar link differs from the identity by at most $C/J$,
+since $J^2 W_g=o(1)$. It works also on a periodic
+spatial section by the face and cell extensions proved
+in that lemma.
+
+Keep the template on each side through $|d_i|\ge15J$
+and interpolate in its frame to the identity links
+and, if present, zero scalars by $|d_i|=9J$. Use
+$\exp(\chi\log U)$ and $\chi h$, with $\chi$ linear
+in $|d_i|$ on the intervening range and evaluated at
+midpoints or sites. Extend the frames arbitrarily
+through the middle, use flat links and zero scalar
+there in those frames, then undo the frame changes.
+This yields the required exterior unchanged. The
+weight $\chi$ has Lipschitz constant $C/J$, so
+linearizing the four link logarithms on a plaquette
+and replacing the four weights by one costs $O(J^{-2})$.
+The scalar radius in the collar is $O(\sqrt{W_g}+g^2)$
+since the well radius is $O_{g_*}(g^2)$.
+Consequently all new lengths are at most
+\[
+                 C(W_g+J^{-2}+\sqrt{W_g}/J+g^4)
+                             =o(S_g)
+\]
+by \eqref{pugraph:scales}. This is the same bound
+as in the flat slab interpolation. The unchanged
+template ends also have strict margin on all tests
+meeting the filling.
+
+Perturb each of at most $C F J$ filling variables
+independently by $c S_g$ in its own space. The
+lengths still satisfy their required tests since every
+stencil has bounded size and bounded derivatives,
+or the corresponding chordal Lipschitz bound.
+This gives product reference volume at least
+$e^{-C F J(1+|\log g|)}$ by the compact group chart
+and the Euclidean ball volumes. The original filling
+has available volume at most $e^{C F J}$ by compactness
+and the site constraint. Comparing these volumes and
+\eqref{pugraph:log} at each exterior proves
+\eqref{pugraph:exchange}, since $J\le C g^{-1}$.
+No measurable selection of templates is used.
+The lower integral is a restriction of the original
+two-copy integral with the transformed event indicators.
+
+Combining the union bound over the height families
+with \eqref{pugraph:fail} and \eqref{pugraph:exchange}
+gives
+\begin{equation}\label{pugraph:plane}
+  \mathbb P(E)\mathbb P(G)
+    \le C F e^{-c g^{-\epsilon/2}k/J}
+          + C k^2 e^{C F g^{-4}}\,\mathbb P(E\cap G).
+\end{equation}
+
+\subsection{The spectral estimate}
+
+\begin{proof}[Proof of Theorem~\ref{pugraph:gap}]
+Let $\widehat T$ be the microscopic transfer divided
+by its first eigenvalue, and put $\mathsf A=\widehat T^{P_A}$,
+$\mu=(\lambda_1/\lambda_0)^{P_A}$. Its thermal traces
+satisfy, for all sufficiently large cutoffs on the
+chosen sequence,
+\[
+             1\le\Tr\mathsf A^d\le D=e^{C F},\qquad
+                              d\in\Z,\ d\ge1 .
+\]
+Indeed at $d=1$ the physical time tends to $a^\circ$,
+so the trace converges to the relative trace at that
+time by the ordered-power convergence in
+Proposition~\ref{sunentropy:analytic} or
+Theorem~\ref{higgsheat:theorem}.
+The upper estimate follows from
+\eqref{sunheat:thermal} or \eqref{higgsheat:thermal}.
+Both apply uniformly because $a^\circ\asymp\ell_0^4$
+can be taken small enough that
+$v,w\ge (a^\circ)^{31/32}$, and
+$vw/(a^\circ)^2=F$. The rest follows by monotonicity.
+
+If $\mu^{4k}>1/2$, the two-eigenfunction argument
+in the proof of Theorem~\ref{suncyl:theorem} supplies
+gauge-invariant events on the two indicated planes
+with
+\begin{equation}\label{pugraph:two}
+    \min\{\mathbb P(E),\mathbb P(G)\}\ge c/D,\qquad
+        \mathbb P(E\cap G)\le C D(1-\mu^{2k}).
+\end{equation}
+For clarity, that argument uses only the nonnegative
+kernel of $\mathsf A$, positive semidefiniteness, the trace
+bound, and gauge invariance of its first two states.
+Both transfers have these properties. The unit vector
+of the first two normalized eigenfunctions, obtained
+by dividing their pair by its Euclidean length, has
+two separated regions of positive mass under half the
+sum of their squares. Restricting the diagonal of
+$\mathsf A^{2k}$ there to at most a constant times $D$
+times that sum retains a fixed positive fraction of
+each mass. This gives precisely the events and bounds
+\eqref{pugraph:two}, independently of all other
+eigenvalues.
+
+Choose $k$ dyadic between $C_1 F\bar g^{-3}$ and
+$2 C_1 F\bar g^{-3}$, with $C_1$ large enough.
+This choice is independent of the cutoff.
+Since $J\le C g^{-1}$ and $g\asymp\bar g$,
+the first term of \eqref{pugraph:plane} is at
+most $c^2/(2D^2)$ with the constant of
+\eqref{pugraph:two}.
+Therefore
+\[
+             -\log\mu\ \ge\ \frac{1-\mu^{2k}}{2k}
+                         \ \ge\ e^{-C F\bar g^{-4}},
+\]
+absorbing fixed powers of $k$ in the exponential.
+When $\mu^{4k}\le1/2$ the bound follows directly.
+Taking the cutoff limit on this sequence gives
+$a^\circ m(v,w)\ge e^{-C F\bar g^{-4}}$. Using
+\eqref{pugraph:counts} and $a^\circ\le1$ proves
+\eqref{pugraph:area}, for instance with $b=16$.
+
+The relative powers at a fixed positive time are
+continuous in the spatial periods. In fact on any
+converging sequence a smaller positive trace power
+is uniformly bounded, so every diagonal subsequential
+list reproduces all the positive trace powers of
+the limit by summable domination. Taking successively
+large roots, subtracting each largest term with its
+multiplicity, identifies every ordered entry.
+The first two are positive by the high-temperature
+theorems. Thus the stated gap is finite and continuous.
+The same argument for the microscopic powers applies
+along arbitrary approximating sequences of sections
+in the two convergence theorems. This proves all the
+claims.
+\end{proof}

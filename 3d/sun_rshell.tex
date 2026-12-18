@@ -1,0 +1,350 @@
+\section{A conditional relativistic band on large pure gauge sections}
+\label{rshell:section}
+
+We use the rational rotations of Theorem~\ref{suntilt:rational}
+and the rate of Theorem~\ref{sunrate:theorem}. Under its
+hypothesis we obtain a lower bound of order area on the
+number of energies near the first excited level. More
+precisely, up to twice the limiting first energy, the bottoms
+of translation sectors follow a relativistic dispersion
+law. The sectors here are defined by finite translation
+groups on periodic sections.
+
+\begin{theorem}\label{rshell:count}
+Assume \(X_H(h)\to0\) as \(h\to\infty\) for the pure Wilson
+function, and put \(m=\mathfrak m_H\). For \(m<R\le2m\) we have
+\begin{equation}\label{rshell:lower}
+   \liminf_{\substack{\min(v,w)\to\infty\\
+             \log\max(v,w)=o(\min(v,w))}}
+       \frac{N(R\mid v,w)}{v w}\ \ge\ \frac{R^2-m^2}{4\pi}.
+\end{equation}
+\end{theorem}
+
+For the sector statement, first take rational \(v,w>0\)
+tending to infinity under the same condition as in
+\eqref{rshell:lower}. Choose \(T\to\infty\) with
+\begin{equation}\label{rshell:scales}
+      \log(vw)=o(T),\qquad T=o(\min(v,w)).
+\end{equation}
+Use \(v_1=v,v_2=w\) and \(N_i=\lceil T v_i\rceil\).
+On each section use translations by integer multiples of
+\(v_i/N_i\). Index the characters of this finite group
+by pairs \(k=(k_1,k_2)\) with
+\(-N_i/2\le k_i<N_i/2\), and write
+\[
+                     p_k=2\pi(k_1/v,k_2/w).
+\]
+A realization means a labeling of the ordered entries of
+\eqref{sunentropy:spectrum} by these characters, obtained
+by taking a subsequence of the Wilson transfers with these
+periods and translations exact. More explicitly, take
+\(x^2=1/n\) with \(n\) suitably divisible, diagonalize
+the two translations on every eigenspace, and take the
+limit of each character label along a common subsequence
+on which it stabilizes. The ordered positive powers
+converge by Proposition~\ref{sunentropy:analytic} and its
+proof. The top state has the trivial character. Write
+\(E_*(k)\) for the least energy in sector \(k\) with
+the top entry removed, using infinity for an empty sector.
+
+\begin{theorem}\label{rshell:disp}
+With the same hypothesis, there are realizations on these
+rational sections for which
+\begin{equation}\label{rshell:shell}
+ \sup_k\left|
+   \min(E_*(k),2m)-\min(\sqrt{m^2+|p_k|^2},2m)
+                       \right|\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+The realization in this assertion may depend on the
+section. In particular we do not assume convergence of
+all joint translation labels. Nor do we infer from
+\eqref{rshell:shell} an isolated mass shell in a
+vacuum space on the infinite plane.
+
+\subsection{Pressure accuracy on the relevant rectangles}
+\label{rshell:rect}
+
+Throughout this proof put \(A=vw\) and use \(t=T,T/2\).
+An error denoted by \(O_2\) has absolute value at most
+\(\exp(-(2m-o(1))t)\). In particular it may be multiplied
+by any fixed powers of \(v,w,T\) or added over
+\(\exp(o(t))\) choices. We require uniformity over both
+times and all translations in the chosen finite group.
+
+Use \(\Delta\) and \(R_s\) from
+Section~\ref{sunrate:sections}. If the shortest of the
+three sides is \(a\ge(1-o(1))t\), with all sides at
+most \(\exp(o(t))\), then
+\begin{equation}\label{rshell:easy}
+   0\le\log S(s\mid b,c)\le \Delta(s,b,c)
+                \le \exp(-(m-o(1))a) .
+\end{equation}
+The first inequality involving \(\Delta\) holds in
+any time direction. The last bound uses symmetry,
+\eqref{sunrate:sandwich} and \eqref{sunrate:excess}.
+In particular \(\Delta=O_2\) if \(a\ge(2-o(1))t\).
+
+If \(t\le s\le 2t,\ b,c\ge 4t\) and
+\(\log(bc)=o(t)\), then, uniformly,
+\begin{equation}\label{rshell:dens}
+       R_s(b,c)=\Delta(s,b,c)+O_2
+                  = b c\, f_t(s)+O_2,\qquad
+       f_t(s)=\frac{R_s(4t,4t)}{16t^2}.
+\end{equation}
+Indeed
+\[
+ 0\le\Delta(s,b,c)-\log S(s\mid b,c)
+      =s(\log\eta_0(b,c)-bc P_\infty)
+      \le \tfrac12\Delta(2s,b,c)=O_2 .
+\]
+Replacing the logarithm by \(R_s\) costs \(O_2\)
+by \eqref{rshell:easy}. For the second equality,
+begin with \(b=c=4t\) and double either spatial side,
+say \(b\). The numerator in the difference of the
+normalized excesses is
+\[
+   2\Delta(s,b,c)-\Delta(s,2b,c)
+       =2\log S(b\mid s,c)-\log S(2b\mid s,c).
+\]
+This lies between zero and \(2 R_b(s,c)\). The latter
+is \(O_2\) since \(R_b(s,c)\le R_s(s,c)^{b/s}\),
+\(b/s\ge2\), and \eqref{rshell:easy} applies.
+Use enough doublings to dominate both given sides
+and use monotonicity of the pressure per volume to
+bracket arbitrary intermediate sides. All volume
+ratios and the number of doublings are \(\exp(o(t))\).
+This proves \eqref{rshell:dens}.
+
+\subsection{Two rotations and the cost of a spatial shift}
+\label{rshell:rotate}
+
+Represent a group translation by \((u,d)\), where
+\(|u|\le v/2,\ |d|\le w/2\). We claim that in a common
+realization at both times and for all these translations,
+\begin{equation}\label{rshell:twist}
+   \sum_{i>0}e^{-t E_i}\exp\{\,\mathrm i p_{k(i)}
+                                      \cdot(u,d)\}
+       =\frac{At}{z} f_t(z)+O_2,\qquad
+                       z=\sqrt{t^2+u^2+d^2}.
+\end{equation}
+The function on the right is given by the power sum in
+\eqref{rshell:dens} also for \(z>2t\).
+
+Here are the comparisons, initially with rotations at
+rational shapes. Use shifted periods
+\[
+     (t,u,d),\quad(0,v,0),\quad(0,0,w).
+\]
+Subtract the volume term in \eqref{suntilt:shape} from
+the logarithm of each partition function and also
+subtract physical volume times \(P_\infty\).
+Call the resulting number the excess. These subtractions
+are the same after rotation or unimodular changes of
+period basis. At a rectangular spatial section with
+a time shift, the excess differs from the rectangular
+excess by the logarithm of the shifted trace divided
+by the unshifted trace. Indeed one inserts the translation
+at the end of the trace. At positive cutoff the integral
+is positive. In the regime of \eqref{rshell:easy} the
+shifted relative trace is \(1+O(R_s)\) in any limit,
+since the ground state is invariant and all other
+characters have modulus one. Thus the absolute excess
+under such a shift is bounded by
+\(C\exp(-(m-o(1))a)\), also for every limit along
+the indicated rational subsequences. When the time is
+\(t\) and the sides are \(v,w\), the shifted excess
+equals the left side of \eqref{rshell:twist} up to
+\(O_2\), by the first estimate of \eqref{rshell:dens}
+and its proof for the ground contribution.
+
+Rotate the first two coordinates and reorder the periods.
+The new time is \(p=tv/r\), where \(r=\sqrt{t^2+u^2}\),
+and the period vectors are
+\begin{equation}\label{rshell:rotate1}
+        (p,vu/r,0),\quad (0,r,d),\quad(0,0,w).
+\end{equation}
+In particular \(p\ge(2-o(1))t\).
+We can drop the time shift \(vu/r\) at cost \(O_2\).
+To see this, the unshifted time-\(p\) transfer has
+spatial period vectors \((r,d),(0,w)\). At finite
+cutoff it is a positive transfer also on this skew
+spatial torus. The spatial Wilson weights are positive
+multipliers, and the temporal convolution with Gauss
+projection in Section~\ref{sunpr:section} is unchanged
+except for the permutation identifying spatial neighbors.
+Its top vector is simple and invariant under the
+translations by the same positivity argument. Denote the
+relative excited sum in this transfer at time \(p/2\)
+by \(R'\). The ratio of the square of the unshifted
+partition function at \(p/2\) to that at \(p\) is at
+least \(1+R'\). The two logarithmic excesses in this
+ratio are bounded in the limit by
+\(\exp(-(m-o(1))t)\) in absolute value. In fact
+taking \(r\) as time in each gives an ordinary spatial
+rectangle with shift \(d\), with shortest side at least
+\((1-o(1))t\). Hence
+\[
+       \limsup R'\le \exp(-(m-o(1))t),\qquad
+       \limsup R'_{p}\le \limsup (R')^2=O_2 ,
+\]
+where \(R'_{p}\) denotes the corresponding excited sum
+at \(p\). This proves the claimed shift removal. The
+argument uses no continuum transfer assumption on a
+skew spatial section.
+
+If \(r\ge2t\), the unshifted excess in \eqref{rshell:rotate1}
+is already \(O_2\), by taking \(r\) as time and using
+\eqref{rshell:easy} with shift \(d\). Otherwise
+\(p\ge v/2\). Take \(r\) as time and rotate in the
+plane of \(r,w\) in the same way. The new time is
+\(q=rw/z\), the section is \(z,p\), and the time
+shift is \(wd/z\). Again this shift costs \(O_2\),
+by the same half-time comparison since
+\(q\ge(2-o(1))r\). Thus the excess is
+\(\Delta(z,p,q)+O_2\). If \(z\ge2t\) it is \(O_2\).
+For \(z\le2t\) both \(p,q\) are at least \(4t\) for
+large sections, and \(p q=At/z\). Apply
+\eqref{rshell:dens}. Finally for \(z\ge2t\) the
+proposed right side of \eqref{rshell:twist} is also
+\(O_2\), since \(R_z\le R_t^{z/t}\) on the reference
+square. This proves the comparison wherever the two
+rotations can be made exactly.
+
+\para{Simultaneous rational comparisons}
+For completeness, simultaneous rationality of the two
+rotations for a prescribed \(t,u,d\) is unnecessary.
+Fix a single section and its finite translation group
+first. For each time and translation replace \(t\) by
+a positive rational \(t'\) arbitrarily close to \(t\)
+for which \(r'=\sqrt{(t')^2+u^2}\) is rational. For
+\(u\ne0\) this follows by choosing \(r'+t'\)
+rational and \(r'-t'=u^2/(r'+t')\), and the case
+\(u=0\) is immediate. The first rotation is rational
+and \(p'=t'v/r'\) is rational. After the shift removal
+and the choice of \(r'\) as time with spatial sides
+\(p',w\), replace \(r'\) by an arbitrarily close
+rational time \(\rho\) with \(\sqrt{\rho^2+d^2}\)
+rational. This makes the second rotation rational.
+Include both rotations for the entire finite family in
+Theorem~\ref{suntilt:rational}. Take the divisibility
+there to include all translation and half-time periods.
+The theorem then identifies the excesses at each
+rotation in a common cutoff limit.
+
+The two time changes have arbitrarily small cost.
+Indeed on a fixed rectangular spatial section the
+difference of two shifted relative traces, with the
+same translation, is bounded by the absolute difference
+of the unshifted relative traces at these times, term
+by term. These converge to the continuous power sums
+of Proposition~\ref{sunentropy:analytic}, including
+for real transfer powers. The ground term in the
+excess converges to a linear function of time.
+The limits of all the unshifted rectangle quantities
+used here are continuous in the periods by power sum
+convergence and continuity of the leading power.
+For each fixed pair of sides \(v,w\) we may thus
+take the time perturbations small enough to make
+all these costs less than \(e^{-3mt}\), including
+the change of the proposed answer. Thresholds such as
+\(2t\) in the preceding estimates can change by
+\(o(1)\) without affecting the \(O_2\) bounds. Extract
+a further subsequence giving the character labels at
+this fixed section. Convergence of shifted relative
+traces at the original times follows by the uniform
+tail bound in the proof of
+Proposition~\ref{sunentropy:analytic}. This proves
+\eqref{rshell:twist} with the same labels for both
+times and all translations.
+
+\subsection{Fourier inversion below twice the first energy}
+\label{rshell:invert}
+
+\begin{proof}[Proof of Theorems~\ref{rshell:disp} and~\ref{rshell:count}]
+Use the realization just obtained and write
+\[
+   M_t(k)=\sum_{\substack{i>0\\ k(i)=k}}e^{-t E_i},
+       \qquad e_j=E_j(4t,4t).
+\]
+Fourier inversion in \eqref{rshell:twist} gives, uniformly in \(k\),
+\begin{equation}\label{rshell:profile}
+     M_t(k)=\frac{2\pi t}{16t^2}\sum_{j>0}
+              \frac{\exp(-t\sqrt{e_j^2+|p_k|^2})}
+                   {\sqrt{e_j^2+|p_k|^2}}+O_2 .
+\end{equation}
+To verify this formula, let \(h_i=v_i/N_i\).
+The normalized group sum has factor
+\(1/(N_1N_2)=h_1h_2/A\). Extend the main term
+in that sum to the full lattice of steps \(h_i\).
+The omitted tail is \(O_2\), since \(e_1\to m>0\)
+by \eqref{sunrate:gap},
+\(\min(v,w)/t\to\infty\), and
+\[
+      \sum_{j>0}e^{-t e_j}
+                       =\exp(-(m+o(1))t)
+\]
+by \eqref{sunrate:thermal}. The planar Fourier
+transform needed for the extended sum is
+\[
+   \int_{\R^2}
+    \frac{t\,e^{-E\sqrt{t^2+|y|^2}}}{\sqrt{t^2+|y|^2}}
+                 e^{-\mathrm i p\cdot y}\,\dd^2 y
+         =2\pi t\,\frac{e^{-t\sqrt{E^2+|p|^2}}}
+                            {\sqrt{E^2+|p|^2}}\qquad(E>0).
+\]
+For example insert
+\(e^{-E z}/z=\pi^{-1/2}\int_0^\infty
+ s^{-1/2}e^{-s z^2-E^2/(4s)}\,\dd s\) and integrate
+the Gaussian. Periodization on the two step lattices
+adds the images \(p_k+2\pi(l_1/h_1,l_2/h_2)\),
+\(l\in\Z^2\). For nonzero \(l\) their lengths
+are at least \(c T|l|\). Their sum is \(O_2\)
+by \(\sqrt{e_j^2+|p|^2}\ge(e_j+|p|)/2\)
+and \eqref{sunrate:thermal} at \(t/2\).
+All series and periodizations converge absolutely.
+This proves \eqref{rshell:profile}.
+
+Set \(\omega_k=\sqrt{m^2+|p_k|^2}\).
+For every fixed \(\epsilon>0\), on \(\omega_k\le2m-\epsilon\)
+we have
+\begin{equation}\label{rshell:weight}
+                  M_t(k)=\exp(-t(\omega_k+o(1))).
+\end{equation}
+The single term at \(e_1\) gives the lower bound.
+For the upper bound the number of \(e_j\le 3m\)
+is at most polynomial in \(t\) by \eqref{sunrate:count}.
+For the remaining terms bound the sum of the exponentials
+by
+\[
+       e^{-3mt/2}R_{t/2}(4t,4t)=\exp(-(2m+o(1))t).
+\]
+This also proves the uniform upper bound
+\(M_t(k)\le\exp(-t(\min(\omega_k,2m)-o(1)))\)
+for all \(k\).
+Since \(e^{-T E_*(k)}\le M_T(k)\), the lower bound
+on the sector energies follows. On
+\(\omega_k\le2m-\epsilon\) we also have
+\[
+          M_T(k)\le e^{-T E_*(k)/2} M_{T/2}(k) .
+\]
+Use \eqref{rshell:weight} at both times to obtain the
+upper bound there. Letting \(\epsilon\) decrease proves
+\eqref{rshell:shell}.
+
+For \(m<R'<R\le2m\) count the distinct characters
+in the disk \(|p_k|^2\le (R')^2-m^2\). Eventually
+each gives at least one level at energy at most \(R\).
+The count divided by \(v w\) tends to
+\(((R')^2-m^2)/(4\pi)\) by rectangle sums.
+This lower bound extends to arbitrary real sections
+by continuity of the ordered energies. Indeed at each
+section, when testing a strict threshold below \(R\),
+one needs only a given finite number of levels.
+If the claimed bound failed along real sections, one
+could approximate each by a rational section preserving
+failure at a slightly decreased threshold and preserving
+the asymptotic sides. Then take \(R'\uparrow R\).
+This proves \eqref{rshell:lower}.
+\end{proof}

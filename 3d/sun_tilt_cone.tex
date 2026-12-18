@@ -1,0 +1,330 @@
+\section{An asymptotic energy bound at fixed spatial periods}
+\label{suntiltcone:section}
+
+The modular relation for the sheared partition functions
+gives a restriction on the high momentum spectrum. The
+argument keeps both spatial periods fixed. In particular,
+it uses neither infinite-volume reconstruction nor a mass
+gap hypothesis.
+
+\begin{theorem}\label{suntiltcone:bound}
+For the pure Wilson spectrum of
+Proposition~\ref{sunentropy:analytic}, choose the two
+translation characters together as in
+Theorem~\ref{suntilt:real}. Write
+\[
+ E_i=\log(\eta_0/\eta_i),\qquad
+ P_i=2\pi(k_i/v,l_i/w),\qquad k_i,l_i\in\Z .
+\]
+For every \(0<\varepsilon<1\), with a finite constant
+depending on the two lengths and \(\varepsilon\),
+\begin{equation}\label{suntiltcone:box}
+       E_i\ge(1-\varepsilon)\|P_i\|_\infty-C_{\varepsilon,v,w}.
+\end{equation}
+If \(v/w\) is rational, this holds with \(\|P_i\|_2\)
+in place of \(\|P_i\|_\infty\). In particular the trace
+\[
+                \sum_i e^{-t E_i+iP_i\cdot u}
+\]
+is holomorphic in complex time \(t\) and complex shift
+\(u\in\C^2\) for \(\|\Im u\|_1<\Rea t\), or for
+\(\|\Im u\|_2<\Rea t\) in the rational aspect case.
+\end{theorem}
+
+\subsection{Fixed rational shapes and complex lengths}
+
+For a rational invertible matrix \(D\) and three positive
+lengths \(t_1,t_2,t_3\), consider periods given by the
+columns of \(\diag(t_1,t_2,t_3)D\). In the microscopic
+limit take periods \(\diag(n_1,n_2,n_3)D\) with the
+\(n_i\) multiples of a common denominator and \(s n_i\to t_i\).
+Use the Wilson partition function with the same extensive
+subtraction as in Lemma~\ref{suntilt:fixed}, using the
+actual volume.
+
+\begin{lemma}\label{suntiltcone:tube}
+The resulting limit \(\mathcal Z_D(t_1,t_2,t_3)\) exists
+and extends holomorphically to
+\[
+                  \sum_i|\arg t_i|<\pi/2,\qquad t_i\ne0 ,
+\]
+using principal arguments.
+\end{lemma}
+
+\begin{proof}
+We spell out the extension of the fixed-denominator argument.
+Taking any axis \(i\) as time, the time projections of the
+periods generate \(d_i n_i\Z\), for \(d_i>0\) rational
+depending only on the matrix. By integral column operations
+choose a basis with one such positive time displacement
+and two purely spatial periods. Closing a slab of this
+duration inserts a spatial translation on the fixed
+spatial quotient. Thus as a function of \(s n_i\) the
+normalized trace extends to the right half-plane with
+modulus bounded by the untwisted trace at the real
+part. The multiplier for the volume subtraction is
+included in the time powers. For real grid times the
+untwisted trace in turn is bounded by a rectangular one.
+Indeed in the spatial lattice of periods apply the
+same integer basis choice in a second axis, leaving
+the third period purely axial. Use this second axis
+as time in the untwisted trace, now bounded by deleting
+its spatial translation. All three rectangular lengths
+are fixed positive rational multiples of the corresponding
+\(n_j\), with the volume unchanged. Logarithmic convexity
+of the first untwisted powers handles non-grid times.
+The ordinary bounds of
+Proposition~\ref{sunentropy:analytic} thus give uniform
+one-variable holomorphic bounds over compact ranges
+for the other lengths and the real part.
+
+The quotient limit at rational lengths follows by the
+ordinary reset for rational periods, as in
+Lemma~\ref{suntilt:fixed}. The same separate Lipschitz
+estimates now give convergence at all positive lengths
+and the one-variable bounds pass to the limit by
+normal families. To see the size of the holomorphic
+domain, use coordinates \(t_i=\exp z_i\). In each
+\(z_i\) separately we have the strip \(|\Im z_i|<\pi/2\),
+with locally uniform bounds for the remaining real
+coordinates. Fix real centers \(x_i\), put
+\(z_i=x_i+R\cos\phi_i\), and use Fourier series in the
+three \(\phi_i\). For each \(0<\beta<\pi/2\) the
+coefficients are bounded by
+\[
+           C_{x,R,\beta}
+                \exp\{-\operatorname{arsinh}(\beta/R)
+                                      \max_i |m_i|\} .
+\]
+Indeed shift the contour of a largest frequency, keeping
+the others real. This gives joint holomorphy where
+\(\sum_i|\Im\phi_i|<\operatorname{arsinh}(\beta/R)\).
+For \(\sum_i|y_i|<\beta\), take \(R\) large so that
+\(\sum_i\operatorname{arsinh}(|y_i|/R)<
+\operatorname{arsinh}(\beta/R)\). The point \(x+i y\)
+is then included by taking
+\(\phi_i=\pi/2-i\operatorname{arsinh}(y_i/R)\).
+These continuations agree on overlaps. For example use
+the branch \(0<\Rea\phi_i<\pi\) over
+\(|\Rea z_i-x_i|<R\). Each such domain includes the
+vertical segment to the real part, since at fixed real
+part \(|\Im\phi_i|\) decreases with \(|\Im z_i|\)
+decreasing, by the ellipse formula for cosine. The same
+holds in intersections, so uniqueness from the real
+open box gives agreement throughout. This proves the
+claimed domain.
+\end{proof}
+
+In particular the time period
+\((t,\theta v,\psi w)\) on the rectangular spatial
+section \(v,w\) gives, for rational shifts, a limit
+of the form
+\begin{equation}\label{suntiltcone:joint}
+     Y_{\theta,\psi}(t,v,w)
+       =\sum_i\eta_i^t e^{2\pi i(k_i\theta+l_i\psi)} .
+\end{equation}
+Indeed the two spatial translations commute with one
+another and with the transfer. Use the common diagonal
+subsequence of Lemma~\ref{suntilt:fixed} for both sets
+of rational shifts on sections having both divisibility
+properties. The argument of Theorem~\ref{suntilt:real}
+applies to each marginal character. Lemma~\ref{suntiltcone:tube}
+identifies the rational joint trace and hence the
+multiplicities of each pair at each positive eigenvalue,
+by extracting the distinct powers and using Fourier
+uniqueness. At fixed section the series is continuous
+in both real shifts and positive time, by the ordinary
+power tails.
+
+\subsection{A positivity argument on an arc}
+
+\begin{lemma}\label{suntiltcone:arc}
+Suppose \(A_i,B_i\) are real and \(\sum_i e^{-t A_i}\)
+is finite for every \(t>0\). Suppose a function holomorphic
+on \(|\Rea z|<\pi/2\) agrees on a real neighborhood
+of zero with
+\begin{equation}\label{suntiltcone:angular}
+                \sum_i e^{-A_i\cos z+i B_i\sin z}.
+\end{equation}
+For each \(\varepsilon>0\) one has
+\(A_i\ge(1-\varepsilon)|B_i|-C_\varepsilon\).
+\end{lemma}
+
+\begin{proof}
+First we prove \(A_i\ge c|B_i|-C\), where \(c>0\)
+requires only the size of a complex neighborhood at
+zero and of its real interval of agreement. Remove the
+finitely many terms with \(A_i<0\), subtracting entire
+functions. Denote the remaining holomorphic function
+by \(F\). Choose \(0<d<\pi/4\) so the square
+\(|\Rea z|,|\Im z|\le d\) lies in the neighborhood and
+there is agreement on \([-d,d]\). For \(N>1\) real,
+\(\sigma=\pm1\), integrate
+\[
+ I_N=\frac1{2\pi}\int_{-d}^d
+       e^{N(\cos z-1)-i\sigma N\sin z}F(z)\,\dd z .
+\]
+Moving the contour to height \(-\sigma d\) gives
+\(|I_N|\le C e^{-c_d N}\) for some \(c_d>0\).
+Indeed \(\cos z-i\sigma\sin z=e^{-i\sigma z}\) has
+real part at most \(e^{-d}\) on the horizontal segment
+and at most \(\cos d\) on the two vertical segments.
+
+On the real arc the terms \(A_i>N/2\) cost at most
+\(C e^{-N\cos(d)/4}\) by the sum at time \(\cos(d)/2\).
+For \(A_i\le N/2\) extend each integral to
+\([-\pi,\pi]\). The omitted arcs have total absolute
+cost at most
+\[
+       e^{-N(1-\cos d)/2}\sum_i e^{-A_i}.
+\]
+The full integrals are \(e^{-N}J(N-A_i,B_i-\sigma N)\),
+where
+\[
+ J(a,b)=\frac1{2\pi}\int_{-\pi}^{\pi}
+                        e^{a\cos z+i b\sin z}\,\dd z
+       =\sum_{m\ge0}\frac{(a^2-b^2)^m}{4^m(m!)^2}.
+\]
+The series follows by multiplying the two exponential
+series in \(e^{iz},e^{-iz}\). Hence \(J\ge0\) if
+\(|b|\le a\), and otherwise \(|J|\le1\) by replacing
+the pair by \(0,\sqrt{b^2-a^2}\). All negative
+contributions together cost at most
+\(e^{-N/2}\sum_i e^{-A_i}\). For any index with
+\(B_i=\sigma N,\ A_i\le N/2\), the full integral
+is at least \(c N^{-1/2}e^{-A_i}\), by restricting
+to \(|z|\le N^{-1/2}\). Taking \(N=|B_i|\) proves
+the asserted first bound, with slope depending only
+on \(d\).
+
+If \(|B_i|\) is unbounded write
+\(\mu=\liminf_{|B_i|\to\infty} A_i/|B_i|>0\).
+Suppose \(\mu<1\) and choose a sequence attaining
+this lower limit, with \(B_i\) of fixed sign
+\(\sigma\). For \(|\tanh y|<\mu\) set
+\[
+ A_i'=A_i\cosh y+B_i\sinh y,\qquad
+ B_i'=A_i\sinh y+B_i\cosh y .
+\]
+The series \eqref{suntiltcone:angular} converges normally
+on compact subsets of the strip with this additional
+restriction on the imaginary part \(y\). Indeed there
+\(A_i'\ge c A_i-C\) for some \(c>0\) by the lower limit
+and the terms have modulus \(e^{-A_i'\cos(\Rea z)}\).
+Uniqueness gives agreement with the holomorphic function
+there. At \(z=x+i y\) its series is the original one
+in \(x\) with the primed parameters. Apply the first
+bound at this center. One can use the same \(d\) for
+every such \(y\), since the function itself is
+holomorphic in the full vertical strip and agreement
+is needed only on a real arc at the chosen height.
+Thus \(A_i'\ge c|B_i'|-C_y\) with \(c>0\) independent
+of \(y\). Divide by \(|B_i|\cosh y\) and take the
+chosen sequence. This yields
+\[
+            \mu+\sigma\tanh y
+                  \ge c|\sigma+\mu\tanh y| .
+\]
+Letting \(\tanh y\to-\sigma\mu\) contradicts \(\mu<1\).
+This proves the lemma, including the immediate case of
+bounded \(|B_i|\).
+\end{proof}
+
+\subsection{Rotation of the arc}
+
+\begin{proof}[Proof of Theorem~\ref{suntiltcone:bound}]
+Put
+\[
+ c(z)=\cos(\pi/4-z/2),\qquad d(z)=\cos(\pi/4+z/2).
+\]
+For \(|\Rea z|<\pi/2\) these functions have positive
+real parts and
+\[
+                 |\arg c(z)|+|\arg d(z)|<\pi/2 .
+\]
+Indeed their absolute tangents of argument are
+\(|\tanh(\Im z/2)|\) times two reciprocal positive
+numbers. Thus for any fixed rational shape in
+Lemma~\ref{suntiltcone:tube} the function at lengths
+\(r d(z),2r c(z),b\), with \(r,b>0\), is holomorphic
+throughout that strip.
+
+For the first coordinate take \(r=v,\ b=w\).
+Equation~\eqref{suntilt:angle} with shift \(1/2\),
+using \(2c(z)d(z)=\cos z\) and \(2c(z)^2=1+\sin z\),
+gives on the real arc
+\[
+        Y_{1/2}(r d(z),2r c(z),b)
+              =Y_{\sin z}(r\cos z,r,b).
+\]
+The left side has the stated holomorphy by the fixed
+rational shape. For the right side apply
+Lemma~\ref{suntiltcone:arc} with
+\(A_i=-r\log\eta_i,\ B_i=2\pi k_i\).
+The additive change from \(-\log\eta_i\) to \(E_i\)
+is constant. Interchanging the spatial coordinates
+gives \eqref{suntiltcone:box}.
+
+For the Euclidean bound take \(v/w\) rational. Choose
+a unit vector \(n\) in the spatial plane with rational
+entries. There are coprime integers \(a_1,a_2\) such
+that
+\[
+            (a_1 v,a_2 w)=r n,\qquad r>0 .
+\]
+Take \(b_1,b_2\) with \(a_1 b_2-a_2 b_1=1\).
+In the oriented frame with first unit vector \(n\)
+the spatial period basis becomes
+\[
+        (r,0),\qquad (\rho r,b),\qquad
+ \rho=\frac{a_1 b_1 v^2+a_2 b_2 w^2}{r^2},\qquad b=vw/r .
+\]
+Here \(r,b\) are rational multiples of \(v\) and
+\(\rho\) is rational. We claim
+\begin{equation}\label{suntiltcone:rotate}
+ Y_{a_1\sin z,a_2\sin z}(r\cos z,v,w)
+       =\mathcal Z_D(r d(z),2r c(z),b),\qquad
+ D=\begin{pmatrix}
+        1&0&\rho\\
+        1/2&1&\rho/2\\
+        0&0&1
+     \end{pmatrix}
+\end{equation}
+on the real arc. In the new spatial frame the periods
+on the left have columns
+\[
+        p=(r\cos z,r\sin z,0),\quad x=(0,r,0),
+                          \quad y=(0,\rho r,b).
+\]
+Use \(x,p+x,y\) as a basis, and in the first plane
+use \((-c(z),d(z))\) as time direction and
+\((d(z),c(z))\) as spatial direction. This gives
+the right hand matrix with its row lengths. For
+rational \(v,c(z),d(z)\) this is a rational rotation
+and integral change of period basis. Hence the identity
+follows from Theorem~\ref{suntilt:rational} by taking
+a common compatible sequence. One may choose the
+fixed terminal size to meet all divisibility conditions
+including those after the basis change. The equal
+volume subtractions preserve equality. At fixed
+rational circle coordinates extend to all \(v>0\)
+at the fixed ratio using length continuity for the
+fixed rational shapes. Finally use density on the
+circle and the continuity of \eqref{suntiltcone:joint}
+in the shifts to obtain \eqref{suntiltcone:rotate}.
+
+Apply Lemma~\ref{suntiltcone:arc} with
+\(A_i=-r\log\eta_i\) and \(B_i=r n\cdot P_i\).
+The resulting directional bounds yield the Euclidean
+one by taking finitely many rational unit vectors so
+that the maximum of the absolute projections is at
+least \(1-\varepsilon/2\) times the Euclidean norm,
+and using \(\varepsilon/2\) in each bound.
+The holomorphy assertion follows by absolute convergence
+uniform on compact subsets, comparing with the unshifted
+trace at a smaller positive time.
+\end{proof}
+
+These estimates allow an additive constant at every fixed
+aspect and slope. They place no positive lower bound on the
+first excitation as the spatial periods tend to infinity.

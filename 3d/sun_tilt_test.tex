@@ -1,0 +1,172 @@
+\section{A two-fifths test for the pure gauge limit}
+\label{suntilttest:section}
+
+\begin{theorem}\label{suntilttest:criterion}
+Suppose the pure Wilson function of
+Proposition~\ref{sunbridge:all} satisfies
+\[
+                       X_H(h)\le 2/5
+\]
+at some \(h>0\). Then \(X_H(4h)<3/8\) and
+\(X_H(128h)\le0.029\). In particular \(X_H(s)\to0\)
+as \(s\to\infty\). With the rectangular entrance comparison
+this gives the lower spectral bound \(c_h g^2\) at all
+sufficiently small \(g\).
+\end{theorem}
+
+\begin{proof}
+Use the notation of Section~\ref{sunskew:section} with
+\(a=\sqrt2\), working now with the limiting spectra.
+To justify the passage, take even integral microscopic
+times tending in scaled units to \(h,ah,\ldots,a^4h\).
+For each section use the transfer normalization giving
+\(e^Q\) on rectangles. Extract the joint lists of
+eigenvalues at scaled time one and their two parity
+signs on a common subsequence, as in
+Lemma~\ref{suntilt:fixed}. The tail argument there gives
+all the identities and inequalities
+\eqref{sunskew:trace}--\eqref{sunskew:pressure} at the
+limiting powers. The multiplicity bounds persist.
+Indeed the indices sharing any fixed positive limiting
+value are contained in a fixed finite initial segment
+with a strict separation at its end. The top index,
+chosen with both signs positive, is retained since the
+unshifted trace is positive with vanishing tails. As
+before, in each step normalize by a common volume factor
+to make \(\alpha_0=1\). This preserves the rotation
+identity \eqref{suntilt:identity}. The pure ratios are
+unchanged.
+
+Write \(T\) for the current scaled time and
+\(R=2aT\). We have two new relations
+\begin{equation}\label{suntilttest:twists}
+     C_a^{10}=B_2=A_{2a},\qquad B_1^{10}\ge\sqrt{B_2}\ge1 .
+\end{equation}
+In fact at a half shift in a direction of length \(2t\),
+\eqref{suntilt:identity} gives
+\[
+             Y_{1/2}(t,2t,w)=Y_0(at,at,w).
+\]
+Apply this at \(t=aT,w=R\) and at \(t=T,w=R\). The
+first equality gives \(C_a^{10}=B_2\). Also
+\[
+ B_2=Y_{1/2}(aT,2aT,R)
+     \le Y_0(aT,2aT,R)
+     \le Y_0(aT,aT,R)^2=(B_1^{10})^2
+\]
+by the trace bound and the power-sum inequality.
+Here \(Y\) includes the common volume adjustment.
+
+\para{Updated bounds}
+Retain the calculation from \eqref{sunskew:inputs}
+through \eqref{sunskew:corners} with \(a=\sqrt2\),
+so \(V=(1+m)^2\), and make the following replacements
+\[
+ \begin{split}
+      1&\le u\le(U+H)/2,\qquad
+      o=\min\{U-u_-,u_+-1\},\\
+      d_-&=\max\{b_*,\,1+f(f/e)^{2+a}\},\qquad
+                            f=(\xi_-)_+ .
+ \end{split}
+\]
+Indeed \(u=B_1^{10}+I_1+K_1\), giving both improvements
+from \eqref{suntilttest:twists}. The exponent in the
+lower bound follows from the same interpolation since
+\(a/(a-1)=2+a\).
+
+On any subrectangle of the \(j,d\) rectangle take
+\(c_*\) by the same four-corner test as in
+Section~\ref{sunskew:section}. Define
+\[
+  P=(X-c_*)_+^a,\qquad M=4(Y/2)^a,\qquad
+  W'=4(W/4)^a,\qquad P'=d_+-c_*^a+W'.
+\]
+In \(C_a^{10}\) the contributions of the two mixed
+classes cancel. The excited sum in class \(00\) of
+\(C_a\) equals \(A_{2a}-c^a\) plus the sum in class
+\(11\), hence is at most \(P'\). It is also at most
+\(P\). Thus the new tests for \(m',e'\) are
+\[
+ \min_{D'\in\{P,P'\}}\max_{\rm corners}(D'+M+W')
+              \le m'c_*^a,\qquad
+ \min_{D'\in\{P,P'\}}\max_{\rm corners}D'
+              \le e'c_*^a .
+\]
+Each maximum applies to a convex function on the
+subrectangle. The choice between bounds is made after
+taking the maximum.
+
+\para{Four steps}
+The rows below give sufficient bounds. In the last
+column we count the terminal \(\xi,u\) boxes, including
+discarded ones.
+\[
+\begin{array}{rrrrrr}
+10^4m &10^4e &10^4(b_*-1)&10^4m'&10^4e'&\#\\ \hline
+2070&2070&0&2160&1370&899\\
+2090&2090&100&2160&1370&156\\
+2160&1370&0&2100&1150&2071\\
+2100&1150&0&1930&1050&3891\\
+1930&1050&0&1710&1000&120
+\end{array}
+\]
+We give the verification algorithm, implemented with
+integer arithmetic in \texttt{check\_sun\_tilt.py}.
+Follow Lemma~\ref{sunskew:table} with the displayed
+replacements and changes below. At each \(\xi,u\)
+box first try the entire \(j,d\) rectangle. If the
+corner root checks pass but a new test fails, bisect
+its longer side, choosing \(j\) for ties, and try both
+halves with new corner tests. Allow depth
+\(\max(0,\min(10,42-b))\), with \(b\) the binary length
+of the larger \(\xi,u\) side in units of \(1/S\),
+\(S=10^{14}\). On failure return to subdivision of the
+\(\xi,u\) box. Each bisection uses a midpoint rounded
+down, shared by both halves.
+
+Use multiples of \(1/S\), rounding outward after
+products and quotients. Use the lower square root
+\(\lfloor S\sqrt{x}\rfloor/S\) and upper square root
+one unit higher. For the power \(a\) use
+\[
+                181/128<\sqrt2<1449/1024
+\]
+choosing the exponent for the indicated bound according
+as the base lies above or below one. Multiply the base
+by successive square roots for the set bits of the
+fractional exponent, starting with the half bit,
+rounding roots and products in the same direction.
+For \(f^{1/a}\) use the lower square root of the lower
+power \(f^a\). For \(d_-\) round \(f/e\) down and take
+the product of \(f\), its ratio squared and the lower
+power of its ratio before rounding down. Compute
+\(\ell\) as a sum of squares of lower powers rounded
+down after addition, checking \(2r\ge k\) for the
+rounded lower \(r\). In the corner checks use upper
+\(X,Y,W\), lower \(g\), and upper \(X'\) formed using
+this lower \(g\). Compare the updated bounds by exact
+cross multiplication. These choices preserve the
+inequalities by the monotonicities used in
+Lemma~\ref{sunskew:table}.
+
+As in Theorem~\ref{sunskew:criterion} the initial
+excited sum \(m_0\) satisfies \(m_0\le2/5\) and
+\(2m_0/(1+m_0^2)\le2/5\), so \(m_0\le0.209\).
+Use the first row if \(m_0\le0.207\). Otherwise
+put \(\delta=(1.207)^2/(1.4)-1\). Then
+\(A_2-1\ge\delta\). Interpolation and \(2a-1<11/6\)
+give
+\[
+   B_2-1\ge\delta^{2a-1}/(0.209)^{2a-2}
+      \ge\delta^{11/6}/(0.209)^{5/6}>0.0100,
+\]
+where the last comparison follows by taking sixth
+powers. This allows the second row. Continuing from
+the third row we reach \(a^4h=4h\) with excited sum
+at most \(0.171\). Thus \(1+X_H(4h)\le(1.171)^2<11/8\).
+The remaining conclusions follow from
+Theorem~\ref{sunskew:criterion}.
+\end{proof}
+
+The test still requires a bound for the actual pure gauge
+function at some positive side.

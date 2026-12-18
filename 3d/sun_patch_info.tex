@@ -1,0 +1,1045 @@
+\section{Local exchanges and simplicity at arbitrary spatial periods}
+\label{sunpatch:section}
+
+The estimates for a complete spatial section in
+Section~\ref{suncyl:section} used periodic block grids.
+Here we show that the limiting largest entry is simple
+even when neither spatial period fits such a grid.
+The argument uses an exchange on a small box, with two
+copies sharing fields on part of the box. The shared set
+may cut across the region of exchange. To deal with this
+boundary we condition also on some local auxiliary fields.
+Their supports in the microscopic configuration can be
+made arbitrarily close to the shared set. The same argument yields a
+statement about the full laws of separated sets of
+microscopic fields, also in growing volume.
+
+Use the coupled theory of Theorem~\ref{higgsheat:theorem}
+and its ordered entries \(\eta_i(v,w)\).
+Let \(\mathsf T_n\) denote the transfer at bare mesh \(a_n\)
+on a section with spatial periods \(v_n,w_n\in a_n\Z\).
+Use the physical transfer including the Gauss projection.
+Write \(A_n=(\mathsf T_n/\lambda_{0,n})^{1/a_n}\).
+
+\begin{theorem}\label{sunpatch:gap}
+For all \(v,w>0\) we have \(\eta_1(v,w)<\eta_0(v,w)\).
+For every compact subset of \((0,\infty)^2\) there is
+\(c>0\) such that whenever the spatial periods are in that
+set, for all sufficiently large \(n\),
+\[
+     \|\mathsf T_n(I-P_{0,n})\|\le \lambda_{0,n}e^{-c a_n}.
+\]
+Here \(P_{0,n}\) is the projection onto the top state.
+The bound passes to the limiting relative powers on that
+compact set. No uniformity as either period tends to
+infinity is asserted.
+\end{theorem}
+
+\begin{theorem}[Separated sets of fields]\label{sunpatch:split}
+Consider either the cylinders above with spatial periods
+tending to \(v,w>0\) and periodic time lengths tending
+to infinity, or the growing dyadic tori of
+Theorem~\ref{sunloc:theorem}. Take \(n\to\infty\).
+Let \(X_n,Y_n\) be deterministic sets of microscopic site
+and link variables at mutual physical distance at least
+\(\gamma>0\), with \(X_n\) in a box of uniformly bounded
+physical size. For links use the initial sites to locate
+them. Write \(\nu_n\) for the joint law of the two sets
+and \(\nu_n^\times\) for the product of its marginals.
+These laws are mutually contiguous. More explicitly,
+for any Borel tests \(0\le J_n\le1\) on the product,
+\begin{equation}\label{sunpatch:contiguous}
+        \nu_n(J_n)\to0\qquad\Longleftrightarrow\qquad
+                         \nu_n^\times(J_n)\to0 .
+\end{equation}
+The second set may contain the entire exterior at the
+stated separation.
+Moreover the mutual information
+\(I(X_n;Y_n)=D(\nu_n\Vert\nu_n^\times)\) satisfies
+\begin{equation}\label{sunpatch:area}
+              I(X_n;Y_n)\le C_\gamma N_\rho(\partial X_n).
+\end{equation}
+Here \(D\) denotes relative entropy with natural logarithms,
+\(\partial X_n\) consists of variables of \(X_n\)
+occurring in a bare term also reading its complement, and
+\(N_\rho\) is the least number of physical maximum-norm
+boxes of radius \(\rho\) covering the given anchors.
+The radius is a sufficiently small positive constant
+depending on \(\gamma\) and the fixed parameters. In
+\eqref{sunpatch:area} there is no size restriction on
+\(X_n\). The constant is independent of \(n\) sufficiently
+large and of the observation sets. In the cylinder case
+these constants may also depend on the limiting spatial
+periods. Thus for a cubic region of side \(d\ge1\)
+containing all its microscopic variables the bound
+is \(O_\gamma(d^2)\).
+\end{theorem}
+
+\subsection{Local regularity without periodic block grids}
+
+Consider a sequence with \(v_n,w_n\to v,w>0\) and time
+period \(T_n\in a_n\Z\) tending to infinity. At zero
+tests denote the actual periodic law by \(\mu_n\).
+Fix \(h_0\) as in the proof of \eqref{odd:ordinary}
+and choose an integer \(d\) so large that
+\(r_0=h_0 L^{-d}<\min(v,w)/10\).
+Choose a physical length \(0<\rho<r_0/100\). We will
+work on translates of a maximum-norm cube of radius
+\(10\rho\) centered at time zero, using a lift of
+the microscopic grid in each such cube.
+
+For \(n>m\) carry out the normalized measurements locally
+from the bare grid through mesh \(m\), with any fixed
+alignment of the nested grids in the lift. We need data
+only within radius \(8\rho\) and take \(m\) sufficiently
+large.
+ All required finer auxiliaries may be included
+by extending the region for the finer fields at each
+step by the measurement range. Indeed each output at
+level \(l\) depends on microscopic fields and local
+randomness at distance at most \(C_L a_l\) by geometric
+summation. Use the actual shared choices in all these
+kernels. No measurement is needed outside the larger
+cube and the microscopic law is unchanged.
+
+Set
+\[
+  \widehat W_l=g_l^{1-\eps/8},\qquad
+  W_l=g_l^{1-\eps/4},\qquad S_l=g_l^{1-\eps/2}.
+\]
+Call a history good if in radius \(7\rho\) all physical
+lengths at \(l=m,\dots,n\) and all noise lengths of
+\(l\to l-1\) at \(l>m\) are at most \(\widehat W_l\).
+Then for all sufficiently large \(n>m\) we have
+\begin{equation}\label{sunpatch:rare}
+              \Prb(\text{not good})
+                   \le C\exp(-c g_m^{-\eps/4}).
+\end{equation}
+Constants may depend on the fixed parameters and limiting
+periods.
+
+To see this first take all periods equal to \(2r_0\).
+The local history is the restriction of the complete
+measurement chain down to \(m\), since all the required
+levels fit and the sides are divisible at every step.
+The calculation of \eqref{odd:ordinary} applies with
+\(\widehat W_l\), replacing the exponent \(\eps/2\)
+there by \(\eps/4\). Indeed at \(l\ge m\ge d\) the
+number of \(h_0\)-tiles in each direction is
+\(2L^{l-d}\), and taking \(m\) large puts all comparison
+boxes inside these physical periods. Use the reflected
+tiled bound for one prescribed position, with the
+same choice of offset for its margin. Noise tails obey
+the same estimate directly. Sum over \(O_{r_0}(a_l^{-3})\)
+positions per level and over \(l\ge m\). This proves
+\eqref{sunpatch:rare} on the small torus.
+
+Here is the comparison to arbitrary periods. For a test
+of modulus at most one, nonnegative and supported inside
+a slab of width \(r_0\), write \(\mathbb E_t\) for the
+normalized expectation at period \(t\) in that coordinate,
+with the other two periods fixed. At \(t\ge2r_0\),
+\begin{equation}\label{sunpatch:slab}
+  \mathbb E_t F\le
+  \left(\frac{Z_n(2r_0)Z_n(2t-2r_0)}{Z_n(t)^2}\right)^{1/2}
+                                         (\mathbb E_{2r_0} F)^{1/2}.
+\end{equation}
+Use Hilbert--Schmidt Cauchy--Schwarz on the two slab
+kernels. Closing the first with its reflection inserts
+\(F\Theta F\le F\) in the doubled period. The partition
+ratio is bounded by the trace of the transfer at time
+\(2r_0\) after normalization of the top eigenvalue.
+Indeed the normalized trace is nonincreasing and at
+least one. Apply this comparison first in the time
+direction, then in both spatial directions. The transverse
+periods in each step converge to finite positive values.
+The normalized trace bounds therefore follow from
+Theorem~\ref{higgsheat:theorem} and its ordered-entry
+convergence. Use for \(F\) the conditional probability
+of a failure given the microscopic fields. The same
+local function applies throughout the comparison, with
+the alignment of the grids translated with its box.
+Three square roots simply reduce \(c\) in
+\eqref{sunpatch:rare}.
+
+For the growing dyadic tori use \eqref{odd:ordinary}
+directly with the same modified threshold. These
+periods admit the full grid, and the count of positions
+in a fixed patch is independent of the periods. Thus
+\eqref{sunpatch:rare} holds also in this case.
+In either setting the patch may be translated to
+any center, using the corresponding local alignment.
+
+\subsection{Removing observations from a box}
+
+Let \(X_n\) be any deterministic set of microscopic sites
+and links, and \(Y_n\) a set outside radius \(10\rho\).
+Write \(x_n,y_n\) for the corresponding field arrays.
+For a set \(X\) use \(X^\delta\) for the set of all
+site and link anchors at distance at most \(\delta\)
+from \(X\), with the empty set unchanged.
+
+\begin{lemma}\label{sunpatch:erase}
+Let \(C_n\) be the part of \(X_n\) outside the cube of
+radius \(2\rho\) at the chosen center, and let \(C^\circ\)
+be its part within radius \(7\rho\). For fixed
+\(0<\delta<\rho/10\) put
+\[
+    X'_n=C_n\cup (C^\circ)^\delta .
+\]
+Suppose \(X'_n\) is disjoint from \(Y_n\). There is
+auxiliary information \(\mathcal D\), generated from
+the array \(x'_n\) and independent randomness, such
+that
+\begin{equation}\label{sunpatch:info}
+ I(X_n;Y_n\mid\mathcal D)\le C_{\rho,\delta},\qquad
+ I(X_n;Y_n)\le I(X'_n;Y_n)+C_{\rho,\delta}.
+\end{equation}
+These are bounds on the mutual information of the
+associated field arrays.
+Each Borel test
+\(0\le J_n(x_n,y_n)\le1\) has a replacement
+\(0\le J'_n(x'_n,y_n)\le1\) on \(X'_n,Y_n\) satisfying
+\[
+    \nu_n^\times(J_n)=(\nu'_n)^\times(J'_n).
+\]
+With primes on laws denoting the new sets, for any
+\(s\) sufficiently large we have
+\begin{align}
+ \nu'_n(J'_n)&\le e^{s/2}\nu_n(J_n)+e_s,\qquad
+ \nu_n(J_n)\le e^{s/2}\nu'_n(J'_n)+e_s,\label{sunpatch:change}\\
+ e_s&=C\exp(-c s^{\eps/32}).\notag
+\end{align}
+All constants here are uniform for sufficiently large
+\(n\), depending only on the fixed parameters, the
+physical patch and \(\delta\).
+\end{lemma}
+
+We give the exchange used for this assertion. All
+the following boxes use maximum distance from the
+chosen center. Choose a fixed sufficiently large
+\(M\). Generate the local measurements through mesh
+\(M\). For \(l=M,\dots,n\) put
+\[
+  \mathfrak j_l=L\lceil g_l^{-1/2+3\eps/32}/L\rceil,\qquad
+                   \Delta_l=\mathfrak j_l a_l .
+\]
+In the comparison below we may stop at any
+\(M\le m<n\), using \(a=a_m,\ g=g_m,\ J=\mathfrak j_m\),
+\(\Delta=\Delta_m\). In particular
+\begin{equation}\label{sunpatch:J}
+ J^2\widehat W_m=o(1),\qquad
+ \widehat W_m+J^{-2}+\sqrt{\widehat W_m}/J+r_m^2=o(W_m).
+\end{equation}
+Take \(20\Delta_M<\delta\).
+The nested widths
+\[
+   \sigma_l=C_{\rm lay}\sum_{j=l+1}^n a_{j-1}R_{j-1},
+                 \qquad M\le l\le n ,
+\]
+are \(O_L(a_l R_l)=o(\Delta_l)\).
+As in Section~\ref{odd:selection} take \(C_{\rm lay}\)
+sufficiently large compared with all fixed comparison
+constants.
+
+\para{Shared information}
+On each mesh \(l\) use cubes made of whole rooted
+\(L\)-blocks, with \(\mathfrak j_l/L+1\) blocks in each direction,
+origins spaced \(\mathfrak j_l/L\) blocks apart. At \(l=M\) use
+the same division into blocks without doing another
+measurement. Neighboring cubes overlap by one block.
+Select all vertices of cubes meeting the
+\(4\Delta_l\)-neighborhood of \(C^\circ\). Take the
+fields on these vertices and all links internal
+to them. Include the microscopic fields of \(C_n\)
+themselves. Write \(\mathcal D\) for the resulting data
+on all meshes. They can be generated from \(x'_n\)
+and independent auxiliary randomness alone, by the
+cone radii. The selected neighborhoods extend at most
+\(6\Delta_l\) from \(C^\circ\), and
+\(\Delta_l/\Delta_{l-1}\le 2L^{-3/4}\) for \(M\) large.
+Thus the selection on the next coarser mesh includes an
+entire comparison neighborhood of every preceding
+selected argument, with the same nested margins as
+the widths \(\sigma_l\). In this part of the argument
+\(L\) is the sufficiently large fixed block ratio.
+
+Take two histories independently conditional on
+\(\mathcal D\), with \(\mathcal D\) given its true law.
+Write \(\mathbb E^{[2]}\) for this expectation, and use
+superscripts \(1,2\) for the copies. Their marginals are
+the original laws. In the joint integral use the product
+of their densities, counting shared reference variables
+only once and dividing by the marginal density of
+\(\mathcal D\). Indeed the output laws have densities
+by the noises, after summing the local tags, and this
+is just disintegration. The divisor depends only on
+common fields and will remain unchanged. Local tags
+can be retained separately in each copy in the
+numerators, with their original reference measures and
+likelihoods.
+
+Allow \(J_n\) also to depend on \(\mathcal D\) and set
+\(J^i=J_n(x_n^i,y_n^1,\mathcal D)\), \(i=1,2\). We
+will prove
+\begin{equation}\label{sunpatch:exchange}
+         \mathbb E^{[2]}J^i\le e^{C g_m^{-8}}
+                 \mathbb E^{[2]}J^{3-i}
+                             +C e^{-c g_m^{-\eps/4}} .
+\end{equation}
+All microscopic reads are frozen including their endpoints,
+so these can be arbitrary Borel tests in \([0,1]\).
+
+\para{The coarser shared fields}
+Keep \(\mathcal D\) fixed and integrate out the nonshared
+variables coarser than \(m\). The extra likelihood in one
+numerator is the joint density of the coarser shared
+outputs given the fields at \(m\). Its logarithm has
+absolute value bounded by
+\[
+       C g_m^{-8}+C Z,\qquad
+       Z=\sum_{l=M}^{m-1}g_l^{-2}
+                  \sum_{\text{shared sites at }l}|h_x|^2 .
+\]
+Indeed in each transition condition first on the predictor
+choices. Each shared link density has absolute log bounded
+by \(C_L g_l^{-2}\), and each shared site by
+\(C_L g_l^{-2}(1+|h_x|^2)\), by the scalar cap and
+\eqref{sunenergy:normal}. The other outputs and the
+choices have normalized laws. These bounds iterate by
+integration from the coarsest end, and the number of
+fields at \(l\) in the patch is \(O(a_l^{-3})=O(g_l^{-6})\).
+Also
+\[
+                         \E e^{c Z}\le e^{C g_m^{-8}}
+\]
+by the same cap and the conditional Gaussian moments.
+Thus on \(\{Z\le C' g_m^{-8}\}\) this likelihood costs
+at most \(C''g_m^{-8}\) in absolute log, and for large
+\(C'\) the complement costs at most \(e^{-c g_m^{-8}}\)
+in probability. This event uses only shared data. The
+argument also holds at \(m=n\). It permits dropping the
+likelihood for an upper comparison and restoring it for
+the lower comparison, keeping the common denominator.
+
+\para{Frozen and integrated variables}
+Use as the active region the open annulus between radii
+\(3\rho\) and \(6\rho\), with all shared data frozen.
+At \(l>m\) freeze the blocks whose roots have radius
+at most \(3\rho+\sigma_l\) or at least
+\(6\rho-\sigma_l\), together with the selected
+shared blocks. At \(m\) use the same radial rules for
+the vertices together with the selected shared cells.
+A site variable is frozen on this union and a link
+with both endpoints frozen is frozen. The remaining
+variables are active. In particular every nonshared
+frozen field is on the inner or outer side, allowing
+an offset \(O_L(a_{l-1})\) at \(l>m\) and \(O(a_m)\)
+at \(m\). The only frozen fields through the middle
+of the annulus are shared. All variables outside the
+local construction are unchanged.
+
+We record details about the application of
+Proposition~\ref{odd:uv} with this geometry. At every
+transition all stencils at the coarser level needed
+around a finer frozen field are frozen, by the nested
+radial widths and the enlargements of the selected sets.
+This property holds for entire comparison boxes, with
+room for moving from a link to either endpoint.
+The use of internal frozen links here in place of
+the initial-site convention of
+Section~\ref{odd:selection} changes the margin by
+at most a link. Every tree block is wholly on one
+side of the vertex rule. One can set the trees to
+identity on the active blocks by independent gauge
+changes, fixing the roots. These changes do not act
+on frozen data. On the frozen blocks used for comparisons
+use the same rooted tree frames, determined by frozen
+data. This last operation is a choice of coordinates
+on given arguments. In particular it uses identical
+frames in the copies on shared blocks. Any rooted
+gauge change on a later active block lifts through
+the finer levels by transformations trivial on all
+their frozen variables, by nesting. In particular
+the common divisor is unaffected.
+
+Impose the strong length and noise tests of
+Proposition~\ref{odd:highmesh} on stencils touching
+active variables. On fully frozen stencils between
+radii \(5\rho/2\) and \(13\rho/2\) use the weak tests of
+item one of Section~\ref{odd:selection}, including the
+relative-coordinate bounds on the frozen tree frames.
+On mesh \(m\) use just the corresponding physical
+length tests. In the upper integral additionally
+require all mesh-\(m\) lengths in this radial range
+to be at most \(\widehat W_m\).
+All these restrictions hold for good histories by
+\eqref{energy:small-box} and \(\widehat W_l=o(W_l)\).
+For the lower comparison omit only the additional
+mesh-\(m\) requirement. Neither integral constrains the
+far interiors. The common denominator of the two-copy
+law is left intact.
+
+Integrate the active variables at levels strictly
+finer than \(m\) by the proof of
+Proposition~\ref{odd:uv}, for each copy separately.
+Only the active annulus and its local margins are
+needed, so this proof also works for the partial grids.
+In detail the active variables have the same kernels
+as on a full grid. The omitted measurements are beyond
+the comparison boxes at every step. Outside the active
+calculation, retain the original local factors, including
+any tags. Translation matching uses only centers with
+complete comparison boxes, and the leftover translates
+have frozen arguments exactly as in that proof.
+The connected error covers may be taken in the lifted
+grid throughout. All anchors at \(m\) from the active
+integration lie within the fixed patch with its margin,
+so \eqref{odd:errors} costs at most \(C g_m^{-6}\) in absolute
+sum. This uses that the contraction retains projected
+positions of frozen reads. Long labels, regardless
+of the number of these reads, are allowed in this sum.
+
+Apart from constants, constraints and the common divisor,
+the resulting density has the following factors.
+\begin{enumerate}
+\item A product of the same nonnegative frozen factors
+in each copy. Each such individual factor uses at most
+one of the inner and outer sides for its nonshared fields,
+and can also use shared fields.
+\item A factor between \(e^{-C g_m^{-8}}\) and \(e^{C g_m^{-8}}\).
+\end{enumerate}
+Indeed the individual frozen terms in
+Proposition~\ref{odd:uv} can be kept separately even
+if the entire frozen union is connected. The omitted
+rows, boundary mean costs, polynomial determinants,
+finite short cumulants and unmatched translates in its
+proof each use just a comparison box, much smaller than
+the distance between the two sides. The unintegrated
+original factors are local as well. In the strip the
+regular predictor branches are used and ignored tags
+integrate to one. Elsewhere all tags used by a factor
+on a given side can be assigned to that side by position.
+All longer terms of the integration are included in
+the bounded absolute sum in item two. The regular short
+terms involving active mesh-\(m\) coordinates there
+cost at most \(C g_m^{-8}\), since their absolute log
+cost per site is bounded by \(C g_m^{-2}\) and there
+are \(O(g_m^{-6})\) sites in the local box.
+
+\para{The exchange and filling with a common boundary}
+Exchange the inner nonshared frozen fields and their
+tags between the copies, keeping the outer side intact.
+On the remaining mesh-\(m\) fields set aside for filling
+the nonshared coordinates with radii between \(4\rho\)
+and \(5\rho\), using a link's midpoint. Exchange the other
+nonshared coordinates on the inner side of this band
+and leave the outer ones unchanged. This permutes the
+remaining reference measures. All the factors in item
+one taken together are unchanged. The finer frozen
+constraints are unchanged as well. In fact where a finer
+frozen stencil reaches this band, all its arguments at
+mesh \(m\) are shared by nesting. The same holds for the
+frozen relative-coordinate tests. The integrand
+\(J^i\) becomes \(J^{3-i}\),
+since all reads of \(x_n\) outside the innermost
+\(2\rho\) box are common and all reads of \(y_n\)
+are outside the patch.
+
+We verify a uniform lower bound on the volume of fillings
+satisfying the lower constraints for every choice of the
+remaining variables admitting a filling before exchange.
+Take one such original filling as a template. Apply the
+frame construction of Lemma~\ref{suncond:repair} on
+the closed \(J\)-cells meeting the band, with two extra
+layers, in both templates. Make the frames equal at
+all shared vertices of the
+band with a one-cell margin as follows. Start with
+independent frames \(P_1,P_2\) in the two templates.
+On shared vertices the matrix \(Q=P_1P_2^{-1}\) varies
+by at most \(C/J\) along a shared edge, since the raw
+links there agree and the two transformed links are
+within \(C/J\) of the identity by \eqref{sunpatch:J}.
+On the shared vertices in this margin the map \(Q\)
+is \(C'/J\)-Lipschitz for ambient native distance.
+Indeed any two of them less than \(J/2\) apart belong
+to the same or neighboring selected cubes. Those cubes
+overlap, and one can join the two points through their
+intersection by a shortest coordinate path in the union.
+The path lies within the available extra layer. For
+larger distances use compactness.
+
+Extend the real matrix entries to the full grid with
+the same order of Lipschitz bound, for example by infima
+of cones. On a neighborhood of native width \(c_1 J\)
+of these shared vertices the smooth projection
+\eqref{sunenergy:polar} gives a group-valued extension
+with the same type of bound. On a new grid of cells of
+side \(\lfloor c_1J/10\rfloor\), keep those values on
+all closed cells touching the prescribed vertices.
+On the remaining cells extend in order along edges,
+faces and three-cells exactly as in the frame construction
+of Lemma~\ref{suncond:repair}, now with identity
+connection. This gives a \(C''/J\) neighbor bound
+throughout the band and its ends. Multiplying the
+second frame on the left by the extension makes the
+two frames equal on the required vertices, preserving
+the \(O(1/J)\) transformed link bound.
+
+In these frames interpolate the two sets of link logarithms
+and scalars linearly. Use the exchanged assignment through
+radius \(4.2\rho\), the original assignment from radius
+\(4.8\rho\), and opposite linear blends in the two copies
+between them. Evaluate the weight at midpoints or sites.
+On every shared link and site the two inputs agree,
+so this operation leaves the common transformed fields
+fixed. Undo the frames, using the common one at all shared
+vertices and the respective template frames in the two
+unchanged ends of the band. On the remaining vertices
+choose any frames. The resulting field agrees with
+all required shared and exterior variables, including
+links crossing the band ends.
+
+The new lengths at mesh \(m\) meeting the filling
+are at most
+\[
+     C_L(\widehat W_m+J^{-2}+\sqrt{\widehat W_m}/J+r_m^2).
+\]
+Indeed, in each plaquette linearize at the identity
+at cost \(O(J^{-2})\) and replace the four weights
+by one at the same cost. Scalar radii in the templates
+are \(O(\sqrt{\widehat W_m})\), and the weight variation
+per link is \(O(a_m/\rho)=O(1/J)\). Taking ordinary
+differences first and restoring the link matrices costs
+\(O(\sqrt{\widehat W_m}/J)\) in the gradients. This
+also handles crossings with unchanged common fields.
+By \eqref{sunpatch:J} the new lengths are \(o(W_m)\).
+One can therefore perturb all the nonshared filling
+variables independently in balls of uniform positive
+radius \(c_L W_m\) by the uniform local Lipschitz bounds
+on the lengths here. The lower volume costs at most
+\(C g_m^{-6}(1+|\log g_m|)\) in negative logarithm. The upper
+volume is bounded by the potential restriction on sites
+and compactness on links. This volume comparison uses
+no measurable choice of a witnessing template.
+
+Integrating the fillings first and using the bounds
+in item two now gives \eqref{sunpatch:exchange}, including
+the exceptional costs from \eqref{sunpatch:rare} and \(Z\).
+In this comparison the upper integral dropped conditions
+only from the good histories, and the integral after
+exchange with the lower restrictions is bounded above
+by the original two-copy integral with the new integrand.
+All terms depending on the common conditioning, including
+its normalizing density, are unchanged pointwise.
+
+\para{Comparison at any cost}
+We claim that for all sufficiently large real \(s\),
+\begin{equation}\label{sunpatch:cost}
+           \mathbb E^{[2]}J^i
+                  \le e^{s/2}\mathbb E^{[2]}J^{3-i}
+                                      +C e^{-c s^{\eps/32}} .
+\end{equation}
+Choose a sufficiently large constant \(B\). When
+\(s<B g_n^{-8}\), take the largest \(m<n\) such that
+\(B g_m^{-8}\le s\). This exists for \(s\ge B g_M^{-8}\).
+Then \(s/(B L^4)<g_m^{-8}\le s/B\), giving
+\eqref{sunpatch:cost} from \eqref{sunpatch:exchange}.
+
+For \(s\ge B g_n^{-8}\) use the bare variables. Integrate
+the coarser likelihoods as above at \(m=n\) and use
+\(Z\le c_2 s\) with \(c_2\) small fixed. Failure costs
+\(e^{-c s}\) for sufficiently large \(B\).
+Exchange the nonshared microscopic variables inside
+radius \(9\rho/2\) and leave the rest unchanged. At
+every microscopic site of the patch require the scalar
+norm in both histories to be at most
+\(R=(s g_n^8/B)^{1/2}\ge1\). Failure costs at most
+\[
+          C e^{-c R^4/g_n^2}\le C' e^{-c' s^{1/4}} .
+\]
+Indeed repeat \eqref{sunpatch:slab} and the reflected
+tile proof of \eqref{sunpatch:rare} directly on the
+bare fields. The quartic cost above \(R\) pays
+\(cR^4/g_n^2\), including absorption of the bounded
+mass coefficient times \(|h|^2\) for large \(n\).
+The denominator and the number of positions cost
+only \(O(1+|\log g_n|)\) per specified site in log.
+Now all site factors are preserved in pairs. The
+plaquette and gradient costs can change by at most
+\(C g_n^{-8}R^2=C s/B\) in total by the number of sites.
+Together with the coarser likelihood comparison this
+proves \eqref{sunpatch:cost} after taking \(c_2\)
+small enough and \(B\) large enough.
+
+\begin{proof}[Proof of Lemma~\ref{sunpatch:erase}]
+Denote the laws of \((\mathcal D,x_n^i,y_n^1)\)
+by \(\lambda_i\). They have the same first marginal,
+and conditionally on it \(\lambda_2\) is the product
+of the two remaining conditional marginals of
+\(\lambda_1\). They are mutually absolutely continuous
+by \eqref{sunpatch:cost} as \(s\to\infty\). On
+\(E=\{\dd\lambda_1/\dd\lambda_2>e^s\}\) we have
+\(\lambda_2(E)\le e^{-s}\), whence
+\(\lambda_1(E)\le e^{-s/2}+C e^{-c s^{\eps/32}}\).
+This is integrable in \(s\), giving a uniform bound
+on \(D(\lambda_1\Vert\lambda_2)=I(X_n;Y_n\mid\mathcal D)\).
+The chain rule and data processing now give
+\[
+   I(X_n;Y_n)\le I(\mathcal D;Y_n)+I(X_n;Y_n\mid\mathcal D),
+       \qquad I(\mathcal D;Y_n)\le I(X'_n;Y_n).
+\]
+Here we use the usual identities for relative entropy,
+obtained by splitting log likelihoods into marginal and
+conditional parts and using Jensen's inequality under a
+probability kernel. This proves \eqref{sunpatch:info}.
+
+Let \(M_n(x'_n,\dd x)\) be the probability kernel
+obtained by generating \(\mathcal D\) from \(x'_n\),
+then drawing \(x\) from the actual conditional law
+of \(x_n\) given these data. Define
+\[
+           J'_n(x'_n,y)=\int J_n(x,y)\,M_n(x'_n,\dd x).
+\]
+All the spaces are standard Borel. The marginal law of
+\(x'_n\) followed by \(M_n\) is precisely the original
+law of \(x_n\), proving the product identity. On the
+other hand
+\[
+           \nu'_n(J'_n)=\mathbb E^{[2]}J_n(x_n^2,y_n^1).
+\]
+Indeed given the first microscopic configuration, the law
+of the shared data depends only on \(x'_n\), since their
+auxiliary randomness is independent of that configuration.
+Use \eqref{sunpatch:cost} in the two directions to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sunpatch:split}]
+Reduce \(\rho\) if necessary so that \(20\rho<\gamma\).
+Cover the original anchors in \(X_n\) by \(N\) cubes
+of radius \(\rho\) centered at such anchors, where \(N\)
+is bounded independently of \(n\) by the diameter bound.
+Use a common \(N\), repeating centers if necessary, and
+omit the trivial case of the empty set. Apply
+Lemma~\ref{sunpatch:erase} successively at these centers
+with \(\delta<\rho/(4N)\). At each stage replace the
+current observation set by the indicated \(\delta\)-neighborhood
+after removing the \(2\rho\) box. The final set is empty.
+Indeed a surviving anchor would trace back to a point
+of the original set by steps totaling at most \(N\delta\).
+On removal at a center covering that original point, its
+intermediate anchor would have been strictly inside the
+removed box. The exterior array \(y_n\) stays outside all
+patches.
+
+The product expectation has not changed and now equals
+the joint one. To propagate a zero limit of the joint
+expectation to the product, choose the cost parameter \(s\) in
+the last step so large that its additive error is less
+than a prescribed tolerance divided by \(N\). Work
+backwards, making each preceding error this small
+after multiplication by the finite constants of all
+later steps. These choices are fixed before sending
+\(n\to\infty\). For the converse use the second inequality
+in \eqref{sunpatch:change} and choose cost parameters in
+forward order. This proves \eqref{sunpatch:contiguous}.
+
+For the information bound start with \(\partial X_n\)
+in place of \(X_n\). Indeed conditional on these boundary
+variables the remaining interior is independent of the
+exterior by the finite-range bare density, so this leaves
+the information unchanged. Cover the boundary by boxes
+of radius \(\rho\) as before, choosing a maximal
+\(\rho\)-separated net among its anchors. The number
+is at most \(C N_\rho(\partial X_n)\) by packing.
+Use a bounded number \(b\) of colors so that centers
+with a common color are at distance more than \(30\rho\),
+by the same packing bound and greedy coloring.
+Use \(\delta<\rho/(4b)\) and remove all boxes of each
+color successively before going to the next color.
+In the definition of \(X'_n\), additions within
+\(\delta\) are made only in the local patch.
+Thus any traced anchor moves by at most \(\delta\)
+per color. Indeed the neighborhoods of that color
+are disjoint with gaps exceeding \(\delta\).
+The same trace-back argument gives an empty final set
+and keeps it disjoint from \(Y_n\) throughout.
+Summing \eqref{sunpatch:info} over the removals proves
+\eqref{sunpatch:area}.
+\end{proof}
+
+In particular the assertion passes to local observations
+with independent randomizations on the two sides, for
+instance measured fields whose full microscopic cones
+obey the separation and size conditions. Take the conditional
+average of a test over that randomness on the two arrays.
+If these observations have joint weak limits in fixed
+Polish spaces, the joint limit and the product of its
+marginals are mutually absolutely continuous. Indeed
+\eqref{sunpatch:contiguous} gives a uniform implication
+for small expectations at sufficiently large \(n\), in
+each direction, by contradiction along a subsequence.
+It passes to bounded continuous tests in \([0,1]\) by
+weak convergence, then to Borel sets by simultaneous
+approximation for the two limiting measures. Also the mutual information
+of the limiting pair is at most the lower limit of the
+microscopic bounds by data processing and lower
+semicontinuity. For the latter use the variational
+formula for relative entropy as the supremum of
+\(\nu(f)-\log\nu^\times(e^f)\) over bounded continuous
+functions, obtained by truncating the log density ratio
+and approximating simultaneously for the two measures.
+This is
+a local assertion at positive separation. It gives no
+rate of clustering as the separation increases.
+
+\subsection{The spectral implication}
+
+\begin{proof}[Proof of Theorem~\ref{sunpatch:gap}]
+Use the ordered-entry convergence in
+Theorem~\ref{higgsheat:theorem}. If the top entry has
+multiplicity \(M\ge2\) in the limit, the first \(M\)
+eigenvalues of \(A_n\) tend to one and the next is
+bounded strictly below one. Their sum at any fixed
+positive power is bounded. Choose integer \(t_n\to\infty\)
+so slowly that even after taking the \(2t_n\)-th power
+the first \(M\) eigenvalues still tend to one. Write
+\(K_n=A_n^{t_n}\) for its nonnegative kernel and
+\(P_n\) for the projection onto these \(M\) eigenvectors.
+Then
+\[
+           \|K_n-P_n\|_{\rm HS}\longrightarrow0 ,
+            \qquad \Tr K_n^2\longrightarrow M
+\]
+by the trace bound and the strict separation.
+
+Take an orthonormal real family \(\psi_{i,n}\),
+\(0\le i<M\), of these plane eigenvectors, with
+\(\psi_{0,n}>0\). They are gauge invariant.
+Put
+\[
+ s_n(x)=\left(\sum_{i<M}\psi_{i,n}(x)^2\right)^{1/2},
+ \qquad z_n(x)=(\psi_{i,n}(x)/s_n(x))_{i<M}.
+\]
+
+Use period \(T_n=2t_n\). The plane law converges in
+total variation distance to \(s_n^2\,\dd x/M\), by
+the diagonal expansion of \(K_n^2\).
+Under this last law the squared norm of the mean of
+the unit vector \(z_n\) is at most \(1/M\), by
+Bessel's inequality applied to \(s_n\).
+Yet the two observations at times zero and \(t_n\)
+approach one another in second norm. Indeed their joint
+density is \(K_n(x,y)^2/\Tr K_n^2\), and
+\[
+ \int K_n(x,y)s_n(x)s_n(y)|z_n(x)-z_n(y)|^2\,\dd x\dd y
+       =2(s_n,K_n s_n)-2\Tr(K_n P_n)\longrightarrow0 .
+\]
+For this limit use nonnegativity of the integral,
+\((s_n,K_n s_n)\le M\) and \(\Tr(K_n P_n)\to M\).
+Since \(P_n(x,y)\le s_n(x)s_n(y)\), replacing
+\(s_n(x)s_n(y)\) by \(K_n(x,y)\) in the integral gives
+an upper bound by its original value plus
+\(4\|K_n\|_{\rm HS}\|K_n-P_n\|_{\rm HS}\), as required.
+
+Apply Theorem~\ref{sunpatch:split} to these two planes,
+with test \(|z_n(x)-z_n(y)|^2/4\). Its joint expectation
+tends to zero. Its product expectation has lower limit
+at least \((1-1/M)/2>0\), since the plane marginals
+are identical. This is a contradiction.
+
+This rules out every multiplicity greater than one.
+If there were no uniform gap on a compact set of
+sections, take a violating sequence and pass to
+convergent spatial periods. The relative ordered
+entries would then give just such a multiplicity
+at the limiting section. The limiting bound follows
+likewise, using a slightly larger compact neighborhood
+for approximating the periods by lattice lengths.
+\end{proof}
+
+\subsection{The pure Wilson sections}
+
+\begin{corollary}\label{sunpatch:pure}
+For the pure sequence in \eqref{sunentropy:spectrum}
+one has \(\eta_1(v,w)<\eta_0(v,w)\) for all \(v,w>0\).
+For that sequence and the coupled sequence of
+Theorem~\ref{higgsheat:theorem}, the first energy
+\(\log(\eta_0/\eta_1)\) is positive, finite and continuous
+on the positive quadrant. The corresponding microscopic
+first gaps in physical units converge locally uniformly
+on approximating sections.
+\end{corollary}
+
+\begin{proof}
+To establish simplicity in the pure case it suffices to
+choose one approximating lattice sequence per section by
+Proposition~\ref{sunentropy:analytic}. Fix small \(y>0\),
+take bare Wilson coupling \(x_n=y L^{-n/2}\), and use
+spacings \(s_l=x_l^2=y^2 L^{-l}\) in the physical units
+of that proposition. Choose lattice spatial periods tending
+in these units to \(v,w\). The same local patch argument
+applies. Here are the changes for this use of that proof.
+
+Use just a Wilson start and the fixed ratio \(L\) in
+Section~\ref{sunbridge:section}. There is no entrance
+change of data. The formal estimates for this start have
+a fixed positive width by Lemma~\ref{sunbridge:stability}.
+Consequently in the proof of
+Proposition~\ref{sunbridge:step} one can use
+\(D_x=b_x^2,\ R_x=b_x^3\). Indeed every support or
+width loss from the initial change of data is absent,
+the homogeneous coefficient and path bounds have fixed
+width, and the short lift and truncation errors are
+exponentially small in \(b_x\). The remaining cover
+projection uses \(R_x/R_{x'}\le2\) at small coupling.
+Use \(\theta=1\) and a fixed small \(\eps_0>0\) in
+\eqref{sunbridge:scales}. The exact unmarked estimates
+therefore apply on the comparison tori as above.
+
+Take \(r_0=h_0 y^2 L^{-d}\) in the patch construction.
+Use \(s_l,x_l,\eps_0\) in place of \(a_l,g_l,\eps\).
+For \eqref{sunpatch:slab} use the trace limits of
+Proposition~\ref{sunentropy:analytic}. The repeated-test
+argument for \eqref{sunpatch:rare} uses just the plaquette
+penalty and the Haar lower volume near the identity.
+For the constrained integration of Proposition~\ref{odd:uv}
+keep the gauge block of the six rows. The precision on
+its tree slice has the same uniform bounds, since the
+gauge and scalar blocks were separate in the free
+calculation. The plaquette and noise mean estimates and
+the frozen boundary displacement tests use just the gauge
+rows and are unchanged. Thus the failed constraints
+have the same superpolynomially small joint weights.
+All short terms and matching at interior sites now use
+the pure prescribed coefficients and their fixed-width
+bounds. The logarithm uses the same cover estimate
+and inherited isolated bound \(C_0 L^3 x_l^P\) with
+the pure error power of Section~\ref{sunbridge:section}.
+Smaller short supports only improve the polynomial
+losses in this estimate. This gives the same frozen
+factorization and \eqref{odd:errors}. For the fillings
+keep just the link interpolation of \eqref{sunpatch:J}.
+These are all inputs to the exchange and contiguity
+argument. The spectral contradiction applies using
+times \(t_n\in s_n\Z\) tending sufficiently slowly to
+infinity, proving simplicity.
+
+For both sequences the first two ordered powers are
+positive by \eqref{sunheat:thermal} and
+\eqref{higgsheat:thermal}, respectively. They are
+continuous by the power extraction argument in
+Proposition~\ref{sunentropy:analytic}. Indeed on
+converging sections all smaller positive power sums
+are bounded, so each diagonal subsequential list
+reproduces the limiting power sums by summable
+domination. Those sums determine every entry. The
+same argument on approximating grids gives the
+claimed locally uniform convergence by compactness.
+\end{proof}
+
+\subsection{Tested limits on arbitrary rectangles and cylinders}
+
+We record the corresponding conclusions for the coupled
+theory at fixed \(g_*\). Keep both contact subtractions
+of \eqref{sungas:W}. Ordinary moments below are derivatives
+of the resulting exponential, including its local
+counterterms. For varying tori, smooth tests may be
+identified by scaling each physical coordinate by the
+ratio of the corresponding periods. Equivalently one can
+use compatible local charts and converging smooth tests.
+
+\begin{theorem}\label{sunpatch:words}
+On any rectangular torus of positive physical periods
+the ordinary moment hierarchy has a unique limit along
+arbitrary approximating periods as in
+Theorem~\ref{higgsheat:theorem}. The same holds on
+\(\mathbb R\times\mathbb T_v\times\mathbb T_w\) for
+any \(v,w>0\) when the time period tends to infinity,
+including simultaneous limits and both iterated limits.
+Here cylinder tests have compact time support.
+
+For tests with supports in the interior of one fixed
+rectangular chart shorter than each of the periods,
+the subtracted generating functions on each finite family
+converge locally uniformly near zero. Their finite-period
+limits are real analytic in the periods while the physical
+tests in this chart are held fixed. The finite-set laws
+of locally measured fields in such a chart converge in
+total variation, using one fixed alignment of the local
+grids with the full cones in the chart.
+
+Reflection positivity holds for the ordinary hierarchy.
+On the cylinder its time semigroup has simple vacuum
+and the energy on the vacuum complement is bounded
+below by \(\log(\eta_0(v,w)/\eta_1(v,w))\).
+\end{theorem}
+
+\begin{proof}
+\para{Insertion in one chart}
+Take a compact box of supports contained in an open
+rectangular chart as stated, using a fixed coordinate
+origin for sampling on \(a_n\Z^3\). In each direction
+choose a slab with endpoints in \(\Z[1/L]\) strictly
+containing the supports and of width strictly smaller
+than the corresponding period. We work first with
+the periods in small compact neighborhoods preserving
+all these margins. Write \(Z_n(1,1,1)\) for the
+unmarked reference of \eqref{higgsheat:shape}. Subtract
+its logarithm times physical volume from the logarithm
+of every unnormalized integral, including the analogous
+scalar factors on slabs. Thus the unmarked closed
+integrals are bounded above and away from zero on
+compact period sets. For an insertion we use either
+the ordinary exponential with its two contact terms
+or the conditional lift of a bounded measured test of
+modulus at most one.
+
+For a period \(s\) along one coordinate and chosen
+slab width \(b\), the resulting unnormalized insertion
+integral is
+\begin{equation}\label{sunpatch:analytic}
+                    \Tr(B_n D_n^{s-b}).
+\end{equation}
+Here \(D_n\) is the unit physical time power of the
+transfer, including the volume subtraction and using
+that coordinate as time. The slab kernel \(B_n\)
+is independent of \(s\). There is no seam dependence
+of the contact integrals because of the strict margins.
+For bounded measured tests the absolute slab kernel is
+bounded by the unmarked one. For the ordinary
+exponential, \(\|B_n\|_{\rm HS}^2\) is the closed
+integral on the doubled slab with the test and its
+reflected, conjugated copy. This is \eqref{sunpr:HS}
+with the volume subtraction. The current test uses the
+reflected bond orientation. The two contact subtractions
+add exactly and the extended tests are smooth, since the
+supports have a margin to the ends.
+
+These Hilbert--Schmidt norms are uniformly bounded
+on a sufficiently small fixed smooth-test ball. To see
+this for the doubled integral use Cauchy--Schwarz in
+the next coordinate in \eqref{sunpatch:analytic} and
+then again in the remaining one. The supports after
+each doubling keep their margins in the unused
+coordinates. The unmarked factors
+\(\|D_n^{s-b}\|_{\rm HS}\) are uniformly bounded by
+\eqref{higgsheat:shape} at time \(2(s-b)\).
+The last fully doubled integral has fixed periods in
+\(\Z[1/L]\). On this torus
+Corollary~\ref{sungas:contacts} applies just as in
+the stopping argument of Corollary~\ref{suncyl:limit}.
+Indeed one need only stop at a sufficiently fine
+fixed mesh, with the finitely many missing contact
+levels included numerically. Thus the last integral
+is bounded on a ball in the fixed smooth norm used
+there. All the doubled tests have norm at most a fixed
+multiple of the original norm. This proves the claim.
+For the measured insertion use simply the unmarked
+trace at time \(2b\).
+
+In \eqref{sunpatch:analytic} one can now vary \(s\)
+in a fixed complex neighborhood of the real interval.
+Indeed omit the kernel of \(D_n\) and use its positive
+spectral powers there. Their Hilbert--Schmidt norms
+are controlled by the trace at \(2(\Rea s-b)>0\),
+using interpolation between adjacent lattice powers.
+The same estimates on a slightly larger interval
+give holomorphy by summable domination. Cauchy bounds
+therefore give a uniform Lipschitz estimate in each
+period, holding the other two periods on their
+respective grids. At each fixed triple in \(\Z[1/L]\)
+the limits exist by the same stopping proof, including
+total variation convergence of the fixed measured laws.
+For that assertion take the fixed alignment on the
+lifted chart, translate its grid origin to zero and
+stop at a mesh above all observed levels. Then apply the fixed local kernels for the remaining
+steps within the chart, using contraction of total
+variation. The observation cones fit by hypothesis,
+even if no periodic grid exists at an observed level.
+Translation back does not affect the comparison of laws.
+
+Density and the Lipschitz estimates in the three
+coordinates give the result along arbitrary periods,
+after division by the unmarked integral. The bounds
+for measured tests were uniform over all Borel tests
+of modulus at most one, giving total variation convergence
+also here. The ordinary bounds are uniform on smaller
+test balls, and locally uniform convergence on finite
+families gives all the amplitude derivatives. Converging
+smooth profiles on common supports are allowed by
+the same Cauchy estimates in test directions. For
+real analyticity in the periods first take the
+one-coordinate normal family limits for the
+unnormalized integrals, using their uniform bounds
+on the complex neighborhoods with all remaining
+periods real. This gives separate holomorphic
+extensions with uniform bounds. The cosine-series
+argument in Proposition~\ref{sunentropy:analytic}
+gives joint real analyticity. Divide by the positive
+real analytic unmarked limit.
+
+\para{Arbitrary supports at each moment order}
+Fix \(k\). Resolve each test by a smooth partition
+of unity in boxes with every side less than
+\(1/(10k)\) times the corresponding period. For
+each tuple of \(k\) boxes there is in each direction
+a cut with a positive margin from all their supports,
+since the sum of the lengths of their projections is
+less than the period. The cuts may be held fixed in
+a neighborhood of the limiting periods. Lift the
+tests to the resulting chart, translating individual
+pieces by periods as necessary. At each cutoff the
+periods are actual lattice lengths, so the insertion
+of every lifted piece and the contact integrals are
+unchanged. Each tuple now falls under the one-chart
+proof, also for profiles varying smoothly under the
+coordinate identifications.
+ Multilinearity gives convergence
+of the full moments and bounds in products of smooth
+norms with constants depending on \(k\). Thus these are
+distributional limits also for joint test functions,
+by Fourier summation as after \eqref{sungas:kinetic}.
+No estimate uniform in \(k\) is required for this
+partition argument.
+
+\para{The cylinder}
+For a fixed time slab containing all test supports use
+the same insertion kernel normalized now by the top
+eigenvalue of the transfer. Its Hilbert--Schmidt norm
+is bounded uniformly in the approximating spatial periods
+by the doubled integral just proved and the convergence
+of the positive top power in
+Theorem~\ref{higgsheat:theorem}. As in
+Corollary~\ref{suncyl:limit}, closing a slab of width
+\(b\) at time period \(T\) differs from the vacuum
+pairing by at most \(C_b e^{-cT}\) uniformly in large
+\(n\), using Theorem~\ref{sunpatch:gap} and the bounded
+normalized trace at any fixed sufficiently large
+time. This works also for bounded measured tests.
+Taking a large fixed reference time period first
+and using the compact-period limits proves the joint
+and both iterated limits. One can take the time
+period through arbitrary multiples of \(a_n\).
+At each fixed order use the same finite partition
+in the spatial directions. Ordinary translations
+pass by approximating them by lattice translations
+and using the bounds in smooth norms. Time reflection
+positivity follows from the lattice reflection form
+on strictly positive-time supports, with contacts
+adding on the two halves.
+
+Finally for every centered positive-time ordinary
+polynomial vector the microscopic vacuum pairing with
+its forward translate through \(s_n\in a_n\Z_{\ge0}\)
+lies between zero and
+\(\|A_n(I-P_{0,n})\|^{s_n}\) times its squared norm,
+by the spectral theorem. Center each microscopic
+vector in its stationary vacuum. Taking \(s_n\to s\)
+and using the moment limits gives the assertion
+with \(e^{-s\log(\eta_0/\eta_1)}\) on the resulting
+reflection space. Translated pairings are continuous
+at zero by the smooth test bounds. This gives the
+strongly continuous symmetric contraction semigroup
+and the stated spectral conclusions.
+\end{proof}

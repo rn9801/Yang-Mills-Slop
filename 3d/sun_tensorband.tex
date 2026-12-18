@@ -1,0 +1,435 @@
+\section{Polynomial lower counts of arbitrary degree in an energy band}
+\label{sunpower:section}
+
+We consider either limiting spectrum of
+Proposition~\ref{sunentropy:analytic} and
+Theorem~\ref{higgsheat:theorem}, in its own units. We
+write \(E_i=\log(\eta_0/\eta_i)\), counting multiplicities.
+We give a lower count for both theories on arbitrary spatial
+rectangles. Products of observations are important here.
+The proof does not require asymptotic independence of
+observations over the whole section.
+
+\begin{theorem}\label{sunpower:theorem}
+Fix \(0<a<b<\infty\) and an integer \(p\ge1\). There
+are \(c>0,E_0<\infty\) such that for \(E\ge E_0\),
+\begin{equation}\label{sunpower:count}
+ \#\{i:aE\le E_i\le bE\}
+       \ \ge\ c(v w E^2)^p,\qquad
+                 \min(v,w)\ge (1+\log E)^{16}/E .
+\end{equation}
+In particular, if \(\ell_0=\min(1,v,w)\), then
+\[
+              E_1(v,w)\le
+                C \ell_0^{-1}(1+|\log\ell_0|)^{16}.
+\]
+\end{theorem}
+
+The threshold and the constant in \eqref{sunpower:count}
+are allowed to depend on \(p\). The energy here can
+be bounded as the area tends to infinity.
+
+\subsection{Lengths and observation}
+
+Put \(l=1+\log E\), take \(a_0=L^{-M}\asymp(E l)^{-1}\)
+and let \(H=\lceil l^{12}\rceil\). As in
+Section~\ref{higgsasp:geometry} take \(K_1,K_2\) nearest
+multiples of \(2H\) to \(v/a_0,w/a_0\), respectively,
+and put
+\[
+       a^\circ=\sqrt{v w/(K_1K_2)},\qquad
+           c_1=v/(K_1 a^\circ),\qquad c_2=1/c_1 .
+\]
+Here \(\min(K_1,K_2)\ge c l^{17}\).
+Thus \(a^\circ/a_0=1+o(1)\) and both \(c_i=1+o(1)\)
+uniformly as \(E\to\infty\). Use paired rectangular
+lists \(A\) as there, with \(P_A=P_{A,3}\) and final
+shape tending to \((c_1,c_2,1)\), and with the original
+isotropic microscopic actions. In the coupled case the
+bare spacing \(s=L^{-n}\) satisfies \(sP_A\to a^\circ\)
+by adding isotropic steps as before. In the pure case
+take \(s=a^\circ/P_A\) equal to the bare coupling squared.
+For the retained coupling \(x\) one has respectively
+\(x^2=g_*^2sP_A\) or \(x^2=sP_A\). Use spatial side
+counts \(K_iP_{A,i}\) and time count \(K_3P_A\) with
+\(K_3\) any sufficiently large multiple of \(H\).
+All estimates below hold for all sufficiently late
+members of these sequences, when in particular
+\(x^2\asymp (E l)^{-1}\) and the terminal shape differs
+from \((1,1,1)\) by \(o(1)\) as \(E\to\infty\).
+
+Apply the unmarked estimates following
+Lemma~\ref{higgsasp:mass} and the pure estimates of
+Lemma~\ref{puasp:step}. For the pure Wilson start one
+may use \(\alpha=0\) in \eqref{sunbridge:scales}, since
+the initial analytic width is fixed and there is no
+entrance term. In fact the coefficient induction in
+that lemma uses bounded initial data and fixed positive
+widths, with \(D_x=b_x^2=o(R_x)\) still giving the
+required path tails and cover margins. At each
+prefix the periods dominate the comparison ranges by
+the suffix bound of Section~\ref{higgsasp:geometry}.
+For both theories we may thus keep only the clipped base
+in an upper bound on any nonnegative tilted integral,
+at cost \(C x^\zeta V\) in the logarithm, where
+\(V=K_1K_2K_3\) and \(\zeta>0\) is fixed.
+Indeed take absolute values of all the remaining
+exponents and forced products, using
+\eqref{sungas:weights} and Proposition~\ref{sunjet:reps}
+or the short and error estimates of
+Proposition~\ref{sunbridge:step}. Field-independent
+factors are taken out of all integrals.
+In a lower bound for the normalization the same
+comparison holds on the set with all lengths regular
+by positivity and absence of flags.
+
+Let \(d\) be nearest even to \(1/(a^\circ E)\), so
+\(d\asymp l\). At a retained site \(z\) use the bounded
+function \(X_z=W_z-\mu_\Lambda\) of
+Section~\ref{sunband:observation}, now using all
+\(m=q^2-1\) colors of \(SU(q)\) in both theories.
+In particular \(Y_z\) uses the transported spatial
+plaquette projection and the normalization \(x d^{3/2}\)
+in \eqref{sundeep:W}. Use \(W_z=\Lambda(1-e^{-|Y_z|^2/\Lambda})\)
+and the Gaussian centering \(\mu_\Lambda\) from that
+section. Fix \(\Lambda\) for now.
+
+
+\subsection{The open comparison with these cutoffs}
+
+Partition into \(H\)-cubes and use an ordered coordinate
+tree in each as in Lemma~\ref{sundeep:pressure}. Retain
+the internal direct plaquettes and gradients and the
+secondary rows with their entire stencils internal. In
+the coupled case use Cartesian coordinates on every
+scalar, including the root. Let \(Q\) be the quadratic
+form on the remaining link logarithms and the scalar
+coordinates given by replacing plaquettes by curls and
+gradients by ordinary differences in the regular base,
+with trivial transports. Omit the well. The two blocks
+are independent in \(Q\), which satisfies \(0\le Q\le C I\)
+with direct lower bounds on curls and differences.
+Use the open Gaussian of precision
+\[
+                       (Q+x^{3/2}I)/x^2
+\]
+and denote its integral with the constant density at
+zero, including the Haar factors, by \(J\). In particular
+\(\log J\ge-C H^3 l\). All bounds here are uniform in
+the lists. A fixed power of \(x\) with positive exponent
+tends to zero faster than any inverse power of \(l\).
+
+\para{Lower bound}
+In the strip of width \(C(1+\log^2(1/x))\) next to the
+faces restrict all retained coordinates to balls of
+radius \(x^4\). The covariance is between \(c x^2 I\)
+and \(x^{1/2}I\), so the log cost is at most \(C H^2 l^3\)
+per cube. The conditional mean in Euclidean norm is
+at most \(C x^{-3/2}H^{3/2}x^4=o(x)\).
+Each linear curl and scalar difference has conditional
+covariance bounded by \(C x^2 I\) by the direct terms.
+Hence with conditional probability at least \(1/2\)
+all such lengths are below \(t_x/8\), using for \(t_x\)
+the respective flag threshold. Indeed \(t_x/x\) grows
+by a positive power of \(1/x\). The tree bound gives
+links of size \(O(H^2 t_x)\) in these coordinates,
+and paths from the boundary give \(|h|\le C H t_x\).
+All nonlinear lengths are regular, since in the coupled
+case also \(r=O_{g_*}(x^2)\). The well in the exponent
+costs at most \(C x^{-2}((H t_x)^4+r^4)\) per site.
+On links crossing faces take balls of radius \(x\)
+at the identity. This costs at most \(C H^2 l\) in
+log volume, and all crossing and omitted base rows
+have lengths \(O(x)\) since their reads fit the strips.
+
+\para{Upper bound}
+Drop all crossing terms in the base. Call a cube
+exceptional if any internal elementary length, including
+the site lengths, exceeds \(t_x/8\). The direct charge
+on such a cube in the exponent is at least
+\(c(t_x/x)^2\). Keep half of the site costs for scalar
+integration, whose cost is at most \(e^{C H^3}\) by
+the clipped tails. Thus each exceptional cube costs
+at most \(J\exp(-c'(t_x/x)^2)\) before including the
+tilt, since \((t_x/x)^2\gg H^3 l\).
+On every other cube the tree gauge puts the link
+logarithms within \(C H^2 t_x\) of zero. The scalar
+norms are at most \(C\sqrt{t_x}\) by the site lengths,
+and ordinary differences have size \(O(t_x)\) since
+\(H^2\sqrt{t_x}=o(1)\).
+
+In either comparison the Haar and quadratic replacement
+errors have absolute logarithm per site at most
+\[
+ C(1+H)^C \left(
+   t_x+x^{-2}t_x^{5/2}+x^{-1/2}t_x\right)
+                                               \le C x^{1/4}.
+\]
+In fact the linear curl error is \(O(H^4 t_x^2)\)
+and the error in a gradient \(O(H^2 t_x^{3/2})\).
+The secondary rows have bounded absolute sums and
+transport errors at most \(C H^3 t_x\). The last
+term pays for adding \(x^{3/2}I\) in the upper
+comparison, where one drops the well entirely.
+In particular the untilted normalization is at least
+\[
+      J^{V/H^3}\exp\{-C V(l^3/H+x^{1/4}+x^\zeta)\}.
+\]
+
+
+\para{Simultaneous observation bounds}
+Take a spatial list \(\mathcal I\) spaced by \(4d\)
+in the middle third of each \(H\)-square. For a
+fixed integer \(j\ge4\) take a time list \(\mathcal J\)
+in the middle third of each \(H\)-interval with
+spacing \((j+8)d\). Include the translated list of
+times by \(jd\). All observations lie a distance
+at least \(H/8\) from cube faces for \(E\) large,
+and their sampling regions are disjoint. Write
+\[
+    n_0=|\mathcal I|\asymp K_1K_2/d^2,\quad
+    n_t=|\mathcal J|\asymp_j K_3/d,\qquad
+          X(t)=(X_{(i,t)})_{i\in\mathcal I} .
+\]
+Let \(Z\) denote the entire stack of linear sampled
+curls divided by \(x\), with the \(d^{-3/2}\) profile
+normalization, in the independent open Gaussians.
+Its covariance has operator norm at most \(C\) by
+disjointness and the direct terms. Its one-center
+and paired covariances converge uniformly to
+\eqref{sunlight:matrix} with \(s=j\).
+Indeed the open curl block has lower bound
+\(c H^{-5} I\) on its tree slice, so the regularization
+has relative cost \(O(x^{3/2}H^5)\). The proof of
+\eqref{sunlight:metric} applies since the full symbol
+at zero is \(I+o(1)\) by \eqref{puasp:metric}, its
+absolute first moments are bounded and all sampled
+compact profiles in \(d\)-units eventually have their
+stencils internal. Use the same decomposition into
+curls and codifferentials and the same harmonic
+averaging as in Section~\ref{sunlight:gaussian}.
+
+For any two bounded Borel functions \(F,F_+\) on the
+fixed entry box containing the observation stack, suppose
+\[
+              F(U)\le F_+(U')+C_F\|U-U'\|_1
+\]
+for every pair of stacks there, with \(C_F\) fixed
+independently of the list sizes. In the evaluation
+of \(F_+\) on \(Z\), denoted by \(F_{\rm G}\), use
+the same bounded function of each linear vector as
+in \(X\), including the subtraction of \(\mu_\Lambda\).
+Then
+\begin{equation}\label{sunpower:tilt}
+        \log\E e^F\le \log\E_{\rm G} e^{F_{\rm G}}
+                                     +o(n_0 n_t) .
+\end{equation}
+In fact on a regular cube replacing each \(Y_z\) by
+its linear sample costs \(C(1+H)^C t_x^2/x=o(1)\)
+by the transport and plaquette estimates.
+On each exceptional cube replace all observations
+there by an independent open Gaussian stack at cost
+\(C_F' H^3\) in the exponent, since each observation
+is bounded. Equivalently integrate that Gaussian stack
+with normalized measure, using the comparison to
+\(J\) already proved. This gives the \emph{same}
+full Gaussian expectation for each set of exceptional
+cubes. Sum over these sets with the remaining exponential
+suppression. The stated error follows since
+\(V/(n_0 n_t)\le C_j d^3\) and
+\(d^3(l^3/H+x^{1/4}+x^\zeta)=o(1)\).
+
+
+\subsection{Tensor observations and projections}
+
+By translation invariance and \eqref{sunpower:tilt} we have
+\begin{equation}\label{sunpower:overlap}
+    \E\left|\frac{(X(0),X(jd))}{n_0}
+                          -C_\Lambda(j)\right|=o(1)
+\end{equation}
+with \(C_\Lambda\) as in \eqref{sunband:pair}.
+To see this, take \(F=F_+\) equal to
+\(\beta\sum_{t\in\mathcal J}|(X(t),X(t+jd))-n_0 C_\Lambda(j)|\)
+for fixed \(0<\beta\le1\). Under the Gaussian estimate
+each inner product has expectation
+\(n_0(C_\Lambda(j)+o(1))\) by the covariance convergence.
+As a function of independent standard normal variables
+it has Lipschitz constant \(C_\Lambda'\sqrt{n_0}\),
+using the stacked covariance bound and the bounded
+first derivative of \(W\) on its input vectors.
+The expected absolute deviation after the indicated
+centering is thus \(o(n_0)\), by the Gaussian variance
+bound and \(n_0\to\infty\). The same calculation for
+the whole sum gives Lipschitz constant
+\(C_\Lambda'\beta\sqrt{n_0 n_t}\) since the gradient
+blocks are disjoint before applying the covariance
+square root. Thus the right side of \eqref{sunpower:tilt}
+is at most \(C_\Lambda'\beta^2 n_0 n_t+o(n_0 n_t)\)
+by the Gaussian rotation bound of \eqref{sunlight:tilt}.
+Apply Jensen's inequality, divide by \(\beta n_0 n_t\)
+and let \(\beta\) decrease to zero after taking the
+upper limit. This proves \eqref{sunpower:overlap}.
+
+For every real orthogonal projection \(\Pi\) on
+\((\R^{n_0})^{\otimes p}\), we claim
+\begin{equation}\label{sunpower:projection}
+    \E\|\Pi X(0)^{\otimes p}\|^2
+                   \le C_{p,\Lambda}\operatorname{rank}\Pi
+                                             +o(n_0^p)
+\end{equation}
+uniformly in the projection.
+
+\para{Gaussian second moments}
+First take a single Gaussian stack of observations
+\(U\) at one of the listed times, where each entry
+is the bounded function of its sampled Gaussian vector
+minus \(\mu_\Lambda\). We have
+\(\|\E U\|^2=o(n_0)\) by covariance convergence, and
+the derivative of the vector \(U\) in standard Gaussian
+coordinates has operator norm at most \(C_\Lambda'\).
+Thus its centered covariance has bounded operator norm
+by Gaussian Poincar\'e. For every fixed \(h\ge1\),
+\[
+                    \|\E U^{\otimes h}\|^2=o(n_0^h).
+\]
+For \(h\ge2\) use an independent copy \(U'\). The left
+side equals \(\E(U,U')^h\), and
+\(\E(U,U')^2=\Tr((\E UU^t)^2)=o(n_0^2)\).
+Bound any further factors by \(C_\Lambda' n_0\).
+
+For a real tensor \(B\) of order \(h\), Gaussian
+Poincar\'e and the derivative bound give
+\[
+  \E|(B,U^{\otimes h})|^2
+   \le |(B,\E U^{\otimes h})|^2+
+    C_{h,\Lambda}\sum_{j'=1}^{h}\sum_i
+           \E|(B_{j',i},U^{\otimes(h-1)})|^2 ,
+\]
+where \(B_{j',i}\) fixes slot \(j'\) at index \(i\).
+Iterate this bound down to order zero and sum over an
+orthonormal basis of the range of \(\Pi\).
+Order zero contributes at most
+\(C_{p,\Lambda}\operatorname{rank}\Pi\), by the sum of
+squares of all entries of each basis tensor.
+At order \(h\ge1\), for any choice of the \(p-h\)
+fixed slots, Bessel's inequality bounds the sum of the
+mean contributions by \(n_0^{p-h}\|\E U^{\otimes h}\|^2\).
+Indeed for each assignment to the fixed slots pair the
+basis with the mean tensor tensored with the indicated
+coordinate vectors. Thus \eqref{sunpower:projection}
+holds in this Gaussian law.
+
+
+\para{Transfer of the projection bound}
+For the whole observation stack define
+\[
+  \mathcal Y(U)=n_0^{(1-p)/2}
+                   \big(\Pi U(t)^{\otimes p}\big)_{t\in\mathcal J},
+          \qquad F(U)=\beta\|\mathcal Y(U)\|^2 .
+\]
+On stacks bounded by the fixed entry bound, the map
+\(\mathcal Y\) is \(C_{p,\Lambda}\)-Lipschitz in Euclidean
+norm. This follows by telescoping the tensor product
+and using \(\|U(t)\|\le C_\Lambda'\sqrt{n_0}\).
+Hence \(F(U)\le 2 F(U')+C_{p,\Lambda}\beta\|U-U'\|_1\)
+using boundedness once more. Use \(F_+=2F\) in
+\eqref{sunpower:tilt}.
+
+In standard Gaussian coordinates the norm
+\(D=\|\mathcal Y\|\) is \(C_{p,\Lambda}\)-Lipschitz
+by the stacked covariance bound. Its second moment
+is at most
+\[
+    C_{p,\Lambda} n_t n_0^{1-p}\operatorname{rank}\Pi
+                                               +o(n_0 n_t)
+\]
+by the preceding one-time argument. The centered
+sub-Gaussian bound gives
+\(\E_{\rm G}\exp(4\beta(D-\E_{\rm G}D)^2)\le C\)
+for sufficiently small fixed \(\beta>0\).
+Consequently the log moment with \(F_+\) is at most
+\(4\beta \E_{\rm G}D^2+C\). Use \eqref{sunpower:tilt},
+Jensen's inequality and time translation invariance
+to obtain \eqref{sunpower:projection}.
+
+\subsection{Rank in the band}
+
+\begin{proof}[Proof of Theorem~\ref{sunpower:theorem}]
+Use the transfer construction of
+Section~\ref{sunband:transfer} with \(D=dP_A\).
+For a spatial \(p\)-tuple \(I\in\mathcal I^p\) insert
+in the slab the conditional expectation given the bare
+fields of the entire entry \((X(0)^{\otimes p})_I\).
+This convention allows repeated sites and overlapping
+lifts. The support in time is strictly within
+\(3D/2\) of the center, since the predictors enlarge it
+by at most \(C_L P_A\) microscopic steps. The insertion
+is bounded by a fixed constant and intertwines time
+reflection by the centered filters and reflected path
+law. Two such insertions at separation \(jD\),
+\(j\ge4\), use independent samplings given the bare
+fields for long enough time period. This gives the
+vectors \(z_I\) and identity \eqref{sunband:moment}
+for the normalized bare transfer \(\widehat T\),
+with the indicated tensor components on the right.
+The proof also applies to the coupled transfer, since
+a bounded slab insertion is dominated in kernel
+absolute value by a constant times the uninserted
+Hilbert--Schmidt power.
+
+Use the positive measure on \([0,1]\) obtained by
+averaging the spectral measures of \(\widehat T^D\)
+in all \(n_0^p\) of these vectors. Its moment of
+order \(i\ge0\) equals
+\[
+ \lim_{K_3\to\infty}
+      \E\left(\frac{(X(0),X((4+i)d))}{n_0}\right)^p
+                   = C_\Lambda(4+i)^p+o(1)
+\]
+by \eqref{sunpower:overlap} and boundedness.
+As \(\Lambda\to\infty\) these limiting moments are
+\((2m B_\chi^2)^p(4+i)^{-6p}\) by
+\eqref{sunband:wick}. They correspond to the image
+under \(y\mapsto e^{-y}\) of
+\[
+       \frac{(2m B_\chi^2)^p}{(6p-1)!}
+                           y^{6p-1}e^{-4y}\,\dd y ,
+                    \qquad y>0.
+\]
+For \(a<a'<b'<b\) choose a continuous bump in
+\((e^{-b'},e^{-a'})\) and approximate by polynomials
+as in the proof of \eqref{sunband:weight}. Fix
+\(\Lambda\) large enough and then \(E_0\) large enough
+to obtain a positive lower bound on the averaged mass
+of \([e^{-b'},e^{-a'}]\).
+
+
+Let \(R\) be the projection in this band,
+\(G=((z_I,z_J))\) and \(G_R=((z_I,R z_J))\).
+Thus \(\Tr G_R\ge c n_0^p\).
+Use \(\Pi\) projecting onto the range of \(G_R\).
+By the transfer identity, Cauchy--Schwarz at the two
+times and \eqref{sunpower:projection},
+\[
+    c n_0^p\le\Tr G_R\le\Tr(\Pi G)
+        \le C_{p,\Lambda}\operatorname{rank}\Pi+o(n_0^p).
+\]
+All these matrices are real. Hence
+\(\operatorname{rank}R\ge c' n_0^p\).
+
+Now take the prescribed lists to the cutoff limit
+at fixed \(v,w,E\). The decreasing relative powers
+converge with multiplicities and \(s D\to a^\circ d\).
+The passage to a closed band is therefore justified
+as in the proof of \eqref{sunband:rank}, by bounding
+the number of entries away from zero with one fixed
+positive trace power. Since \(a^\circ d E=1+o(1)\),
+the resulting band is contained in \([aE,bE]\)
+for \(E_0\) sufficiently large. Finally
+\(n_0\asymp v w E^2\) uniformly, giving
+\eqref{sunpower:count}. For the assertion on \(E_1\)
+use \(a=1,b=2,p=1\) and
+\(E=C\ell_0^{-1}(1+|\log\ell_0|)^{16}\).
+A sufficiently large \(C\) satisfies both lower
+conditions since \(C/(1+\log C)^{16}\to\infty\).
+\end{proof}

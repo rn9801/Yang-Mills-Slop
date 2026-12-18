@@ -1,0 +1,382 @@
+\section{A sharper concentration estimate from stationary response}
+\label{sunsharp:section}
+
+For two insertions we can recover all the retained
+small-momentum coefficients at once. This uses the
+prediction of a fine stationary response with zero
+linearized penalty at every step. Only the ordinary
+unmarked tree data enter the identity.
+
+\begin{theorem}\label{sunsharp:thm}
+Under the hypotheses of Theorem~\ref{sunnear:thm},
+all the \(O(r^2)\) errors in \eqref{sunlor:mass},
+\eqref{sunweight:tail} and \eqref{sunnear:resp} can
+be taken \(O(g^{1/5})\). In particular for every fixed
+\(M>\alpha_i\),
+\[
+  \int_{[0,M]}(m-\alpha_i)^2\,\dd\widetilde\rho_i(m)
+       +\int_{(M,\infty)}\frac{\dd\widetilde\rho_i(m)}{1+m^2}
+                                      \le C_M g^{1/5}.
+\]
+\end{theorem}
+
+\subsection{The plane wave identity}
+
+For fixed dimensionless \(p\in\R^3\), write
+\[
+                 k=r p,\qquad
+       d_l(p)=\left(\frac{2\sin(a_l r p_j/2)}{a_l r}\right)_j.
+\]
+Use bond midpoint phases for links and current tests.
+Regard \(r\) for the moment as a formal variable, with
+\(\rho_l=a_l^2 r^2\), keeping the range cutoffs at their
+numerical choices. For a scalar wave of amplitude \(r^2\)
+in terminal units and a current wave of amplitude \(r b\)
+the bare amplitudes are \(a_n^2 r^2\) and \(a_n r b\).
+Wave pairings below use the opposite wave in the first
+slot and are per unit volume. Equivalently sum the
+translation kernels with the displayed phases. They are
+absolute sums at each fixed depth.
+
+Use \(\mathcal S\) as in Section~\ref{suncur:section}
+with the actual path cutoff and terminal depth \(n\).
+At the constant shell use one of the following two
+directions \(V\), linear in the respective wave amplitudes.
+For \(O\) use the wave and the radial polynomial response
+of \eqref{sunng:U}. For \(J\) use the current wave and
+the diagonal polynomial response \eqref{suncur:local}.
+Let \(Z_{i,n}(p)\) be the scalar, respectively matrix,
+of the resulting form
+\[
+               -r^{-4}\mathcal S''[\overline V,V]
+                         \qquad(i=O,J)
+\]
+per terminal site. Both responses are finite range. The
+profile arguments at a source can be at noninteger
+positions and can include derivatives. We evaluate them
+on the plane wave, not on its reduction modulo reciprocal
+lattice vectors.
+
+\begin{lemma}\label{sunsharp:wave}
+At each fixed \(p\), uniformly in \(n\),
+\begin{align}
+ Z_{O,n}(p)&=\frac{4}{|d_n(p)|^2+8\lambda}+O_p(g^{50}),
+                                                        \notag\\
+ Z_{J,n}(p)&=\Big[I+\alpha_q
+            \big(|d_n(p)|^2 I-d_n(p)d_n(p)^t\big)\Big]^{-1}
+                                                   +O_p(g^{50}).
+                                                 \label{sunsharp:waveest}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We first compare Taylor series at fixed finite depth.
+In the bare action take unitary gauge at the shell.
+The radial Hessian on this wave is
+\((a_n r)^2(|d_n|^2+8\lambda)\) and its mixed row with
+the source is \(-2(a_n r)^3\). The corresponding diagonal
+link Hessian in units of \(T_0\) is
+\[
+             (a_n r)^2\big[I+\alpha_q
+                        (|d_n|^2 I-d_n d_n^t)\big],
+\]
+with mixed row \(-(a_n r)^3 b\). These follow from
+the forward differences in midpoint phases and
+\eqref{sunjet:tests}. In each case solve the forced
+equation by taking the negative inverse of the Hessian
+times the mixed row. Use only these field components.
+This gives stationarity in all fields to first order
+in the wave amplitude. Indeed the same stabilizer and
+charge parity as in \eqref{suncur:stationary} leave at
+most the scalar phase direction besides these components,
+and the gauge identity gives the phase equation from
+the diagonal link equation. Equivalently take the
+unitary slice and test the remaining gauge variations
+separately. Both solutions are of order \(a_n r\).
+They are analytic near \(r=0\), since the factor
+\((a_n r)^2\) cancels explicitly. Here the continuation
+of the opposite wave uses momentum \(-p\) with conjugate
+amplitudes, and \(d_n^t d_n\) is continued bilinearly.
+
+At every next level choose the field variation to be
+the linearized prediction of the preceding one. Hence
+all penalty mismatches vanish to first order. In this
+construction we may return to unitary gauge at each step.
+
+For a current response restrict the links to the
+generator \(T_0\) of Section~\ref{suncur:section} and
+put the scalar in unitary gauge. If the scalar variation
+vanishes on a fine level, the variation of a frame
+\(\omega_{y,x}\) is \(T_0\phi_{y,x}\) for a real linear
+functional \(\phi_{y,x}\) before complexification.
+Set \(\bar\phi_y=\sum_x w_y(x)\phi_{y,x}\).
+The predicted scalar variation is
+\(i r_{l-1}\bar\phi_y e\). The predicted link amplitude
+from \(y\) to \(z\) is the weighted mean of straight
+line sums plus \(\bar\phi_y-\bar\phi_z\), by the same
+frame rule at both endpoints. Returning to unitary gauge
+with infinitesimal generator \(-T_0\bar\phi_y\) removes
+both extra terms. Thus one step on these physical
+coordinates is exactly \(Q_1\). For a radial response it
+is \(L Q_0\), with no link variation. The centering
+gauge can be extended to all preceding levels by constants
+on the finer blocks, preserving the zero mismatches.
+
+To justify the resulting series identity, consider one
+step with the fields just specified and both the input
+and output sources representing the same physical wave.
+On the input tree slice make the root-preserving gauge
+change killing the tree variations. This does not change
+the predicted output. The joint quadratic first variation
+in every field equation is zero, by input stationarity and
+the zero linearized mismatches. In particular the input
+variation is the derivative of the stationary substitution
+for the prescribed output and test. The conditional
+precision has invertible constant term by
+Theorem~\ref{sunjet:formal}, so this statement holds
+coefficientwise without dividing by a vanishing mass.
+The output equation follows by differentiating the
+stationary value. Its paired second derivative is that
+of the input since the penalty contributes zero and
+the background is stationary. The factor per site is
+\(L^4\), from \(L\) in the stationary action and \(L^3\)
+from volume. This argument uses the full uncut tree
+series at each fixed order, which can be constructed
+at any fixed finite depth by the local stationary recursion.
+Finite series agree through their retained orders. There
+are no classical pure source terms by the zero-field
+identity of Theorem~\ref{sunjet:formal}.
+
+In particular, if \(V^{\rm pred}\) denotes the resulting
+terminal wave and field direction, then in the uncut
+series the field force on it is zero, and the paired
+second derivative per site is the bare one times
+\(a_n^{-4}\). After multiplication by \(-r^{-4}\)
+the bare calculation gives exactly the leading terms in
+\eqref{sunsharp:waveest}. These are statements on the
+cover. They also follow by working with waves on repeated
+large boxes and taking only the constant mode of the
+paired expression. Each source translation through
+the retained order is correct since a derivative of the
+wave adds one power of \(r\).
+
+We give uniform error bounds when using these identities.
+The predicted amplitudes have size \(O_p(|r|)\) on a
+complex disk about zero independent of \(n\). Indeed the
+bare amplitudes have this bound with an additional factor
+\(a_n\), on a sufficiently small disk by the sine formula.
+After the factor \(L\) has been removed from each step,
+the two linear maps \(LQ_0,Q_1\) average phases over
+offsets of length at most \(C_L a_l\) in physical units,
+componentwise. Thus the product of their norm bounds
+is at most \(\exp(C_L|p|\,|r|\sum_{l\ge1}a_l)\), where
+for complex \(r\) one uses its modulus. The removed factors
+cancel \(a_n\).
+
+Take \(d_*=\lceil100/\nu\rceil\), less than \(K-4\).
+Use now the numerical terminal action and keep its
+\(b_0=\lceil\log^2(1/g)\rceil\) fixed while Taylor expanding
+in the radius. The expansion of the paired Hessian on
+\(V^{\rm pred}\), before division by \(r^4\), and the force
+tested against an opposite unit field wave agree with
+the preceding formal identities through order \(d_*\)
+up to \(C_{L,p}\mathcal P e^{-c_L b_0}\) in each coefficient.
+Indeed each field or current slot carries at least one
+power of the radius, each scalar test and \(\rho\) carry two,
+and each source derivative carries its indicated additional
+power. The unit variation in the force can lose one power.
+Expansion of phases requires only the corresponding fixed
+displacement moments in Proposition~\ref{sunjet:reps}.
+The other coefficients of the predicted waves through
+these orders are uniformly bounded by the disk estimate.
+These comparisons take place directly at the terminal
+mesh, so no error per preceding scale is being summed.
+
+The numerical remainders through these orders are bounded
+by \(C_{L,p}\mathcal P r^{d_*+1}\) before division by
+\(r^4\). In fact at a fixed anchor the terminal analytic
+bounds of Proposition~\ref{sunjet:reps} and the same
+bounds for the base hold on a disk of inverse polynomial
+radius in \(1+b_0\). Shrink it by a further fixed polynomial
+if necessary to bound the phases on the finite stencils.
+The opposite phases cancel the common translation.
+Cauchy's estimate then gives the bound with a possibly
+larger polynomial \(\mathcal P\) in \(1+\log(1/g)\).
+After inserting the numerical \(r=g^\nu\), the force
+therefore has size \(O_p(g^{90})\) and the value identity
+has the same accuracy before normalization. For the
+radial or diagonal wave the Hessian is at least \(c r^2 I\)
+and at most \(C I\), by the bounds used for
+\eqref{sunng:U} and \eqref{suncur:local}. These also hold
+on the Fourier symbol by continuity. The exact solution
+of this restricted linear equation is thus within
+\(C_p r^{-2}g^{90}\) of the predicted amplitude. Replacing
+the exact inverse by the polynomial changes the result by
+less than every power of \(g\), by its geometric error
+\(C r^{-2}e^{-c b_0}\). These errors also suffice after
+pairing and dividing by \(r^4\). This proves the lemma.
+\end{proof}
+
+\subsection{Recovery from three momentum values}
+
+\begin{proof}[Proof of Theorem~\ref{sunsharp:thm}]
+Take the smearings and notation \(\mathcal C_i\) of
+Section~\ref{sunnear:section}, with \(\psi\) supported
+sufficiently close to zero that
+\(|\widehat\psi(p)|\ge1/2\) on \(|p|\le3\).
+Use the scalar and the \(22\) current component.
+Let \(\mathcal C_{i,>}\) keep only the mass integral over
+\(m>a_0\) and, for \(J\), the full contact. Thus the
+scalar constant is omitted. Then
+\begin{equation}\label{sunsharp:remove}
+          \|\mathcal C_i-\mathcal C_{i,>}\|_\infty
+                                               \le C g^{1/4}.
+\end{equation}
+This follows from \eqref{sunnear:raw} in Fourier space.
+For the scalar low-mass part use
+\(\int |\widehat\psi(p)|^2 |p|^{-2}\,\dd^3p<\infty\).
+For the current use the bounded transverse multiplier.
+Outside a fixed ball both \(\mathcal C_{i,>}\) decrease
+exponentially at a uniform rate as in the proof of
+Theorem~\ref{sunnear:thm}.
+
+For two such tests at separation \(Y/r\) in terminal
+units, let \(\mathcal Q_{i,n}(Y)\) be
+\[
+                    -r^{-1}\mathcal S''[V_1,V_2]
+\]
+with the polynomial responses to the two tests, averaged
+over a common displacement of their centers uniformly
+over a terminal unit cell. Use the calculation on the
+cover. These kernels have support inside
+\(|Y|\le C_L\mathcal P r^{-1}\) by \eqref{sunng:U}
+and \eqref{suncur:local}. Denote their fixed-coupling
+limit at infinite depth by \(\mathcal Q_i\). It exists
+by fixed-level coefficient convergence and the finite
+stencils. At each fixed \(p\),
+\begin{equation}\label{sunsharp:cell}
+            \widehat{\mathcal Q}_{i,n}(p)=
+                         |\widehat\psi(p)|^2 Z_{i,n}(p)
+\end{equation}
+using the indicated entry. Indeed the expression is a
+finite sum of translated bilinears in values and derivatives
+of the two tests. For each common anchor \(z\) and center
+displacement \(w\), the arguments have the form
+\(r(z-w+u)-Y,\ r(z-w+v)\). Integrating \(w\) on the unit
+cell and summing \(z\) gives the continuous integral
+with factor \(r^{-3}\). Transformation in \(Y\) gives
+the two opposite phases and derivative factors at
+momentum \(r p\). Together with \(-r^{-1}\) this is the
+normalization of \(Z_{i,n}\). The averaging removes
+any issue of frequencies identified on the terminal grid.
+
+We use the following uniform comparison on the growing ball,
+\begin{equation}\label{sunsharp:Q}
+      \sup_{|Y|\le r^{-3/2}}
+        |\mathcal C_i(Y)-\mathcal Q_i(Y)|\le C g^{1/2}.
+\end{equation}
+In the proof of \eqref{sunweight:test} retain the
+unexpanded second derivative \(c_{12}\) and use the two
+different translated tests. More explicitly, the reflected
+polynomial on one tile is
+\(Y_1Y_2-c_{12}-g^2 R_{12}\) with the additional
+\(-2g^2d_{2,n}\int \xi_1\cdot\xi_2\) in the current
+case. Here \(Y_1,Y_2\) are the centered-by-prescription
+variables of that proof. The changes in the proof for
+overlapping tests are exactly those for coinciding tests,
+using the bilinear contact. All profiles and the polynomial
+response supports fit with the required margins in a tile
+of side \(h_{\rm tile}\ge r^{-3}\), since the separation
+in terminal units is at most \(r^{-5/2}\) and the response
+radii are at most \(C_L\mathcal P r^{-2}\). Each single
+direction has the same norm bounds and stationarity
+errors as in \eqref{sunng:comp}, \eqref{suncur:comp},
+uniformly under arbitrary translations of its center.
+Indeed the profile bounds and their discrete sampling
+estimates are uniform in the fractional position, and
+the stationary formulas commute with integer translations.
+The two-direction constants have at most the crude
+bounds used in the marked tiles, by the same mixed-row
+and response estimates and the local second probe
+derivative bound. The single-direction centering errors
+are \(O(g^{4/5})\). Thus the reflected product calculation
+gives \(c_{12}/r\) with error
+\(O(g^{4/5}/r+g^2 r^{-4})\), including
+\(|R_{12}|\le C r^{-3}\) as there. Unit-cell averaging
+and passage to the subsequence prove \eqref{sunsharp:Q}
+by translation invariance of the limiting pair and
+convergence on bounded translated test families.
+This uses the contacted, connected pair even at \(Y=0\).
+
+The ball in \eqref{sunsharp:Q} contains the support of
+\(\mathcal Q_i\) for sufficiently small \(g\). Consequently
+\eqref{sunsharp:remove}, \eqref{sunsharp:Q} and the
+exponential tails give
+\[
+       \|\mathcal C_{i,>}-\mathcal Q_i\|_1
+          \le C g^{1/4} r^{-9/2}+C e^{-c r^{-3/2}}
+                                            \le C' g^{1/5}.
+\]
+Take Fourier transforms. Use \eqref{sunsharp:cell} and
+Lemma~\ref{sunsharp:wave}, with \(d_n(p)\to p\).
+For the current component at \(p=0\) we obtain
+\[
+                       g^2r^{-2}\gamma=1+O(g^{1/5}) .
+\]
+At \(p=e_1,2e_1,3e_1\), divide out
+\(|\widehat\psi(p)|^2\), using the transverse component
+of the current and subtracting its known contact.
+For each measure we obtain
+\begin{equation}\label{sunsharp:three}
+ \int_{(a_0,\infty)}\frac{\dd\widetilde\rho_i(m)}{z+m^2}
+            =\frac{c_i}{z+\alpha_i^2}+O(g^{1/5}),
+                         \qquad z=1,4,9.
+\end{equation}
+
+Take the linear combination of these identities whose
+integrand is
+\[
+            \frac{(m^2-\alpha_i^2)^2}
+                 {(m^2+1)(m^2+4)(m^2+9)} .
+\]
+It exists by partial fractions. The leading value on the
+right is zero. The nonnegative integrand bounds a fixed
+positive multiple of \((m-\alpha_i)^2\) on \([a_0,M]\)
+and a fixed positive multiple of \(1/(1+m^2)\) above
+\(M\). This gives the stated second moment and tail,
+adding back \eqref{sunnear:raw}. Using now \(z=1,4\)
+on \([a_0,M]\), Taylor expand about \(\alpha_i\). The
+two coefficient rows for the zeroth and first moments
+are independent since the ratio of derivative to value
+is \(-2\alpha_i/(z+\alpha_i^2)\). Thus those moments on
+\([0,M]\) are \(c_i+O_M(g^{1/5})\) and \(O_M(g^{1/5})\)
+respectively, again including the low part. This proves
+the improved estimates of \eqref{sunlor:mass} and
+\eqref{sunweight:tail}. The proof of
+\eqref{sunnear:resp} now applies verbatim with the
+improved powers.
+\end{proof}
+
+\begin{corollary}\label{sunsharp:shell}
+Both sectors in Proposition~\ref{sunlor:cone} contain
+the respective shells with
+\[
+                  m_i=r\big(\alpha_i+O(g^{1/10})\big).
+\]
+\end{corollary}
+
+\begin{proof}
+By the improved zeroth and second moments and Chebyshev's
+inequality, the rescaled mass measure assigns positive
+mass to \([\alpha_i-Cg^{1/10},\alpha_i+Cg^{1/10}]\)
+for sufficiently large fixed \(C\). This interval stays
+away from zero. Every positive mass in its support,
+after restoring units, supplies points in the joint
+spectral support by the shell representation in the
+proof of Theorem~\ref{sunlor:kl}. Indeed the scalar
+weight there is positive, and in the current case a
+spatial diagonal component is strictly positive on
+each massive shell. The spectral measures came from
+the reflection space, so the boost orbit is contained
+in its support.
+\end{proof}

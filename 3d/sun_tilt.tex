@@ -1,0 +1,824 @@
+\section{Rotating a pure gauge period lattice}
+\label{suntilt:section}
+
+We prove a comparison for the partition functions themselves.
+This requires some care because a rotation of a period lattice
+need not be a symmetry of the microscopic grid. The observable
+rotation identities on infinite space do not supply this
+comparison. We use the pure gauge integrations of
+Section~\ref{sunbridge:section}, with a change of the very
+first dilation only.
+
+For an invertible integral matrix \(C\) let \(Z_x[C]\) be
+the pure Wilson integral on \(\Z^3/C\Z^3\), at coupling \(x\)
+as in Proposition~\ref{sunbridge:all}. The columns are period
+vectors. Keep only periods whose shortest nonzero period tends
+to infinity in microscopic units. For a rational invertible
+\(3\)-by-\(3\) matrix \(A\), set
+\begin{equation}\label{suntilt:shape}
+   F_n(A)=\log Z_{1/\sqrt n}[nA]
+                       -|\det A|\log Z_{1/\sqrt n}[nI]
+\end{equation}
+when \(nA\) is integral.
+
+\begin{theorem}\label{suntilt:rational}
+Take finitely many rational invertible matrices \(A\) and
+rational orthogonal matrices \(O\). There is a sufficiently
+large odd integer \(L\) such that, for sufficiently large
+\(t_0\) divisible by a fixed integer, along \(n=t_0 L^j\)
+all the corresponding limits of \(F_n(A),F_n(OA)\) exist
+and satisfy
+\begin{equation}\label{suntilt:rotate}
+               \lim_{j\to\infty}\big(F_n(OA)-F_n(A)\big)=0 .
+\end{equation}
+\end{theorem}
+
+For rectangles this normalization gives \(Q\) of
+Proposition~\ref{sunentropy:analytic}. Below we remove
+the subsequence restriction for a family of shears. The
+application to twisted traces will only use rotations
+within one coordinate plane.
+
+\subsection{A first block with rotated axes}
+
+Write \(B=L O\) and require \(B\) integral.
+This can be done simultaneously for any finite set of the
+rotations, since all denominators are odd. Indeed if an
+integer vector has squared length an even square then each
+entry is even, by reduction modulo four. Apply this to
+primitive representations of the columns. Use roots \(By\)
+for \(y\in\Z^3\), and \(L^3=|\det B|\) residues. Between the
+two grids use distances equivalent to \(|x/L-Oy|\).
+
+\para{Block and filter choices}
+For the tree blocks assign a site to a nearest root in
+graph distance, resolving ties by the lexicographic order
+of root indices. This rule commutes with translations by
+\(B\Z^3\). Every site has distance \(O(L)\) to its assigned
+root, by rounding \(B^{-1}x\). A shortest path to the root
+stays inside the block. Indeed a strictly closer or preferred
+root anywhere on this path would have given a closer or
+preferred root at the starting point. Thus each block has
+an internal tree of depth \(O(L)\), and translation gives
+exactly \(L^3\) sites per block.
+
+For averaging use a different transversal
+\[
+      S=\Z^3\cap B[-1/2,1/2]^3 .
+\]
+There are no boundary ties since \(B^{-1}=B^t/L^2\) has odd
+denominator. Use for \(w\) the \(J\)-fold convolution of
+uniform measure on \(S\), taking \(J\ge 12\) fixed for the
+whole calculation. Then \(w\) is centered, inversion symmetric,
+supported at distances \(O_J(L)\), and bounded by \(L^{-3}\).
+For the straight segment in direction \(i\) use an average
+of two translated lattice paths from \(0\) to \(B e_i\).
+Take one path by sorting the coordinate steps by the times
+when the segment meets the coordinate half-integer planes,
+breaking ties in any fixed order. Take the second by
+reflection about the midpoint followed by path reversal.
+Each has length at most \(\sqrt3 L\) and stays within a
+bounded distance of the segment.
+
+Use the matrix predictor of Section~\ref{sunenergy:section}.
+Keep the coordinate path frames on ordinary cubes of side
+\(C_J L\) around the roots containing the averaging sites.
+Average the two path connectors as well as their locations
+in the projected matrix mean. On the failed guard sample
+one connector with these same weights, with the reversed
+bond using its inverse. All rules in the analytic branch
+respect simultaneous spatial inversion on both grids.
+The frames and connectors give the derivative
+\[
+               Q_r=Q+d'_0\psi,\qquad
+                     Q_r d_0 f=d'_0(f|_{\rm roots})
+\]
+exactly as in \eqref{energy:root}, with \(Q\) the averaged
+line integral. Here and in this section use only the gauge
+coordinates. The bound on the rows of \(\psi\) is \(C L\).
+
+\para{Free filters}
+For a coarse wave \(p\) use fine aliases
+\[
+       k_l=O(p+2\pi l)/L,\qquad
+               l\in\Z^3\cap B^t[-1/2,1/2]^3.
+\]
+The counting adjoint is still \(L^{-3}\) times the adjoint
+of each alias multiplier by character orthogonality. Put
+\[
+ b(k)=\left(L^{-3}\sum_{r\in S}e^{ik\cdot r}\right)^J,\qquad
+ f_1=b E,\qquad f_2=b\,\bigwedge\nolimits^2 E,
+\]
+where \(E(k)\) is the matrix of the two-path average of
+the line integrals, before smoothing. Its \(i,j\) entry is
+the average sum of \(e^{ik\cdot x}\) over positive representatives
+\((x,j)\) traversed in path \(i\), with the traversal signs.
+Then \(E q=q'\) by telescoping, and \(f_2 D=D'f_1\)
+by exterior multiplication.
+
+Use the complex cubes of Section~\ref{flat:metric}.
+With \(\omega_l=(1+|l|)^{-J}\) we have
+\begin{align}
+ |b(k_l)|&\le C\omega_l,\qquad
+ \|E(k_l)\|\le CL,\qquad
+       |b(k_0)|^{-1}+L\|E(k_0)^{-1}\|\le C,\notag\\
+ |\Delta(k_l)|&\ge c(1+|l|)^2/L^2\quad(l\ne0),\qquad
+                    |q(k_l)|\le C(1+|l|)/L .
+                                              \label{suntilt:filters}
+\end{align}
+Indeed \(k_l\) has real coordinates of absolute value at most
+\(\pi+C/L\) and imaginary part \(O(\eta/L)\), and for
+\(l\ne0\) its real length is comparable to \((1+|l|)/L\).
+This gives the difference and Laplacian bounds as in
+\eqref{flat:sine}. Translating \(S\) by one coordinate unit
+alters at most \(CL^2\) summands by the boundary layer volume.
+Choosing a coordinate with largest real frequency gives
+\(C/(1+|l|)\) for the absolute normalized sum. The principal
+average differs by \(O(1/L)\) from
+\(\prod_i\operatorname{sinc}(p_i/2)\), by integration
+on unit cubes and the same boundary estimate. The path
+length gives the upper bound on \(E\), and
+\[
+       L^{-1} E(k_0)
+        =\diag_i\left(\int_0^1 e^{itp_i}\,\dd t\right) O^t
+                         +O(1/L).
+\]
+For each coordinate group of steps the crossing times form
+a midpoint mesh of size \(1/|(B e_i)_j|\) when that entry
+is nonzero. Moving to the actual base point costs \(O(1/L)\)
+per term before the normalization. The Riemann sum in
+this group costs \(O(1/L)\) after normalization even for
+a group of bounded size. This proves the invertibility
+on the indicated cubes for large \(L\). At zero coarse
+momentum \(E(0)=L O^t\), and every nonprincipal \(b(k_l)\)
+vanishes to order at least \(J\) by character orthogonality.
+
+\subsection{Matrix version of the free completion}
+\label{suntilt:matrix}
+
+We give the changes to Proposition~\ref{flat:prop}, since after
+one rotated step the covariance can have off-diagonal entries.
+Use \eqref{flat:covrec} with \(f_1\) above at the first
+step and with the ordinary filters thereafter. For the
+auxiliary scalar in \eqref{flat:lambda} use the same rule
+with filter \(Lb\) at the first step. This scalar only
+distributes an exact gauge gradient.
+
+\para{Pole and metric}
+After the first step put \(s_R(p)=L^2\Delta(Op/L)\).
+The split \(G=\alpha/s_R+R\) of \eqref{flat:split} holds
+with \(\alpha=L^{-2} f_1(k_0)f_1(k_0)^*\) and the remaining
+regular terms in \(R\). The estimates \eqref{suntilt:filters}
+give bounded analytic \(\alpha,\alpha^{-1},R\), and \(R\ge0\)
+on the real cube. Put \(\widehat G=\alpha+s_R R\).
+The periodized covariance away from zero is unchanged by
+reindexing aliases on overlapping cubes. As before
+\(\widehat G^{-1}\) is bounded on a smaller cube. The
+replacement for \eqref{flat:hh} is
+\[
+ h_G=\frac{q^*\widehat G^{-1}q}{s_R}
+      =\frac{1}{b(k_0)b(k_0)^*}
+                -q^*\alpha^{-1} R\widehat G^{-1}q .
+\]
+Here \(q=q(p)\) and the identity uses
+\(f_1(k_0)^{-1}q=q(k_0)/b(k_0)\).
+In particular \(h_G(0)=1\) and both \(h_G\) and its inverse
+are bounded analytic on a smaller cube. For the lower bound
+on the real cube use \(s_R(p)\asymp |p|^2\) and ellipticity.
+
+After a further ordinary dilation product \(P=L^i\),
+write \(G_R,\widehat G_R,h_R\) for these first-step data.
+The corresponding pole and principal numerator are
+\[
+  s=P^2s_R(p/P),\qquad
+  \alpha=P^{-2} f^{(P)}_1(p/P)\widehat G_R(p/P)
+                                      f^{(P)}_1(p/P)^* .
+\]
+Indeed the input covariance of the ordinary steps is
+\(G_R\). The regular remainder now uses \(G_R\) at
+nonprincipal aliases and the ordinary propagated noises.
+The first term in the formula for \(h_G\) becomes
+\(h_R(p/P)/(b_P b_P^*)(p/P)\), by the same gradient
+identity. All the bounds persist by \eqref{flat:filters}
+and \eqref{flat:sine}, since \(s_R(k)\) has the same
+quadratic comparison near the origin as \(\Delta(k)\)
+and is bounded away from zero on the rest of the real
+cube. In particular at the ordinary nonprincipal aliases
+\(w/P,\ w=p+2\pi l\), the lower bound is
+\(c(1+|l|)^2/P^2\) on the common smaller complex cube.
+
+At every stage put
+\[
+       H=h_G^{-1}\bigwedge\nolimits^2\widehat G^{-1},
+               \qquad K=D^*HD .
+\]
+This extends \eqref{flat:metricdef}. Away from zero,
+\(H=(\bigwedge^2 G^{-1})/\rho_G\).
+The formula for the inner product of two exterior products
+is the determinant of the two-by-two matrix of pairings,
+which gives exactly \eqref{flat:schur} for the matrix
+\(G\). Thus \(H\) is periodic, analytic, uniformly elliptic
+and equals \(I\) at zero.
+
+\para{Stationary columns}
+For one step keep \eqref{flat:lambda}, \eqref{flat:column}
+and \eqref{flat:Tdef}. Their algebraic identities use
+\eqref{flat:schur} and \(f_2D=D'f_1\) and so hold without
+diagonality. To check regularity use \(s'\) for the output
+pole and write
+\[
+  \widehat G'=L^{-2}f_{1,0}\widehat G_0 f_{1,0}^*+s'R',
+           \qquad s(k_0)=s'/L^2 .
+\]
+At the first step the input pole is the bare \(\Delta\).
+Here \(R'\) contains the one-step noise and nonprincipal
+terms and is uniformly bounded. Put \(F_l=L^{-4}G_l
+f_{1,l}^*G'^{-1}\). Then
+\[
+ A_{0,l}=F_l+(q_l W_l-F_l q')\,\frac{q'^*\widehat G'^{-1}}{s'h'_G},
+ \qquad
+       F_0=f_{1,0}^{-1}(I-s' R'\widehat G'^{-1}).
+\]
+Since \(f_{1,0}^{-1}q'=q_0/b_0\) and
+\(W_0=1/b_0+O(s')\) with analytic bounded quotient
+as in Section~\ref{flat:columns}, this is regular.
+For \(l\ne0\), \(F_l\) and \(W_l\) already contain
+\(s'\) as a factor. The bounds are \eqref{flat:Aest},
+with the envelope of \eqref{suntilt:filters} on the
+rotated step and principal value \(L^{-1}O\) there.
+Indeed \(F_l/s'\) costs \(CL^{-1}\omega_l/(1+|l|)^2\)
+and \(W_l/s'\) costs \(C\omega_l/(1+|l|)^2\) at the
+nonprincipal aliases.
+
+For the dual column, the principal cancellation follows from
+\[
+ L^{-4}Y_0 f_{2,0}^* H'f_{2,0}
+     = h_{G,0}^{-1}\bigwedge\nolimits^2
+               \big(L^{-2} f_{1,0}^*\widehat G'^{-1} f_{1,0}\big).
+\]
+Indeed \(Y_0=b_0 b_0^* h'_G/h_{G,0}\) and
+\(f_{2,0}=(\bigwedge^2 f_{1,0})/b_0\). Replacing
+\(\widehat G'\) by its principal term gives \(H_0\),
+and the resolvent identity shows that the difference
+is \(s'\) times a bounded analytic matrix. This gives
+the regular \(H_\Delta\) in Section~\ref{flat:columns}.
+The rest of the argument for \eqref{flat:Test} uses
+\(D_0=f_{2,0}^{-1}D'f_{1,0}\) and operator norm bounds.
+In particular the principal value is \(L^{-2}\bigwedge^2 O\)
+on the rotated step and the nonprincipal estimates hold
+with the same envelope as for \(A_0\). Summation yields
+the original row and column estimates, including up to
+four fine differences since \(J\ge12\).
+Coordinatewise transfer of differences in
+\eqref{flat:transfer} is only used on ordinary steps.
+
+\para{Completion and limits}
+The gauge part of Lemma~\ref{flat:factor} needs no point
+symmetries for the division. Retain only simultaneous
+inversion in the symmetry averaging there. In the estimates
+\eqref{flat:deficit} and \eqref{flat:perp} the same
+calculation works with the new envelope. In fact the
+nonprincipal \(Y_l\) still costs
+\(C\omega_l^2 |q'|^4/(1+|l|)^4\), and
+\(\|f_{2,l}\|\le C L^2\omega_l\). Thus the choices of
+\(\sigma,c_d\) and the row formulas in \eqref{flat:rows}
+apply with constants uniform before taking \(L\) large.
+All same-grid kernels use their own coordinates and the
+mixed kernels use the new root locations. Their residue
+Fourier series give the same exponential bounds, since
+\(|r|/L\) is bounded for the chosen block representatives.
+
+After \(i\) ordinary steps these data converge to the
+ordinary limiting data in the same weighted estimates.
+Indeed simultaneous inversion gives
+\(\widehat G_R(k)=I+O(|k|^2)\) and \(h_R(k)=1+O(|k|^2)\)
+near zero. For the matrix, the midpoint reflection phases
+cancel in the derivative at \(I\). Also
+\(s_R(k)=\sum k_i^2+O(|k|^4)\).
+The principal numerator and pole at product \(P\)
+therefore have errors \(O(P^{-2})\) relative to the
+limiting expressions in Section~\ref{flat:limits}, in
+absolute analytic norm. At the ordinary nonprincipal
+aliases,
+\[
+   \left\|P^{-2}G_R(w/P)-\frac{I}{\sum_i w_i^2}\right\|
+                                        \le C P^{-2}
+\]
+by the lower bounds above, using the Taylor estimates
+near zero and the separated bounds elsewhere.
+Multiplication by the squared ordinary filter envelope
+makes these estimates summable. The noise tail and
+all subsequent operations giving the columns and rows
+are the ones in Section~\ref{flat:limits}, with fixed
+linear choices of the division maps on both sides of the
+comparison. The auxiliary scalar obeys the same estimates.
+
+
+\subsection{The exact comparison on a quotient}
+
+We give details about extending the pure calculation to this
+one changed step. They also explain which symmetries of a
+period lattice are needed.
+
+\para{Tree bounds and energy}
+A fine bond between two blocks can now have root indices
+differing by several unit steps. Fix a shortest coarse
+coordinate path between the indices, using its reversal
+for the inverse bond. Its length is bounded by a numerical
+constant because the two roots are \(O(L)\) apart.
+Copy the ordered product along this path for \(\bar V\);
+within a block use the identity. The potential argument
+of Proposition~\ref{flat:gap} applies by telescoping along
+this path. In its local bound for \(A_e\), replace the
+single coarse term by the sum of the absolute rooted
+predictor rows on the path. The enlarged boxes still
+have bounded overlap at fixed \(L\), including periodic
+copies on the cover. The proof of the tree column uses
+only the row bound of \(\psi\), the tree depths and the
+root identity, hence also holds.
+
+For the exact predictor use the alignment argument of
+Section~\ref{sunenergy:section} on ordinary fine boxes
+of side \(C_J L\). For either of the two connector paths
+each fixed edge is used by at most \(\sqrt3 L\) translates,
+since specifying the step specifies the translate.
+Together with \(\|w\|_\infty\le L^{-3}\) this gives the
+same \(C L^{-1}\) coefficient per unit of input plaquette
+length in \eqref{energy:growth}. The boxes about coarse
+sites have uniformly bounded overlap by the root separation.
+For \eqref{energy:relative} compare the tree path through
+the fine edge and the bounded sequence of predictors along
+the copied path in the common aligned frame. This replaces
+the single noise length by a sum over this sequence and
+preserves the \(C_L\) estimate. On a good axial patch each
+copied link differs from identity by \(O_L(t')\), so the
+copied plaquettes obey this bound too. These estimates
+suffice for the proof of Lemma~\ref{energy:gram}, using
+the preceding local potential inequality in its lower bound.
+
+Use the same averaging over identity and inversion in
+both the axial and rotated calculations for the orientation
+channels, representatives and paths, starting at the bare
+scale. Only simultaneous inversion is imposed. The mixed
+transports in a channel can always use the fixed tree
+assignment and copied field on the actual links, reversing
+paths for adjoints. There is no requirement that the tree
+assignment intertwine inversion. In detail, take the
+orientations, base vertices and path choices of both
+same-grid bases in that channel, change the flat mixed
+maps by the corresponding changes of coordinates and use
+the copied field on the connecting paths. The linear
+identities and absolute sums are preserved. The proof
+of the six-row identity \eqref{energy:rows} uses the actual
+adjoints, and the comparisons on small stencils use the
+flat identities with transports replaced by identity.
+Thus no symmetry of the copied fields is used there.
+In particular the same-grid bases have the same choices
+in both their uses. The regular formal action depends
+only on the bare action and the analytic predictors.
+Changing the root-preserving tree in the full integral
+is a gauge change with Haar Jacobian one, including its
+germ in the stationary expansion, as in
+Section~\ref{formal:map}. This gives inversion invariance
+of the formal rule even with asymmetric tree choices.
+
+For clarity, the large-\(L\) absorptions of
+Lemma~\ref{energy:reserve} are unaffected. The mixed fine
+row sum is \(C L^{-3/2}\) by the free calculation. The
+witness multiplicity for missing selectors still uses
+the same-grid volume of a ball. For the affected anchors
+the output length term in \eqref{energy:affected}
+uses \(t/\sqrt L\) times the output column sum followed
+by \eqref{energy:growth}, so its fine-input coefficient
+is \(C L^{-3/2}t\) also here. The noise coefficient is
+at most \(C t\). The other losses in the pure calculation
+are \(C_L\) times polynomial factors in the logarithmic
+radii and use only the copied-path, axial and analytic
+estimates just checked. The predictor paths have bounded
+length at fixed \(L\) and all actual guards have the
+same small-field margins. The mixed tails are still
+\(C_L e^{-c_L b}\) after truncation at \(b\) fine units,
+since paths between roots have length at most \(C L\)
+per coarse step. The seed and affine estimates of
+Proposition~\ref{sunbridge:step} thus have their stated
+powers and reserves.
+
+\para{Formal estimates}
+On a smooth sample \(f\) in the fine frame the output
+profile in coarse coordinates is
+\[
+                       f'(z)=O^t f(O z).
+\]
+The prediction on the link in direction \(i\) is, in
+logarithms,
+\[
+        L\theta f'_i(L\theta(y+e_i/2))+O_L(\theta^3).
+\]
+Indeed opposite path choices pair each signed step with
+a step having the same displacement and reflected midpoint,
+so the linear path sums on affine data are exact about
+the center. The averaging offsets are centered, \(\psi\)
+vanishes on constants, and the quadratic term at constant
+links vanishes by simultaneous inversion and bond reversal.
+This proves the estimate by the argument of
+Lemma~\ref{energy:profiles}. As in Lemma~\ref{formal:profiles}
+the input first variation on a sample and the noise
+mismatch are both \(O_L(\theta^3)\). Root-preserving
+tree reduction and the bounded conditional inverse then
+give the stationary solution through order two. The
+density through weight four is unchanged since the
+continuum curvature transforms by the exterior square
+and the volume multiplier is \(L^3\). Thus the input
+of the first ordinary step obeys the classical tests
+of Lemma~\ref{sunbridge:stability}. The positive-loop
+tests there require only the gauge identities and
+inversion. Finite-order bounds at this first output
+follow from the fixed-\(L\) analytic predictor and
+conditional inverse estimates. No diagonal contraction
+is needed in the rotated step. For all subsequent ordinary
+steps Lemma~\ref{formal:diagonal} uses the same difference
+and exponential bounds already proved. The triangular
+argument of Lemma~\ref{sunbridge:stability} now yields
+the same stationary prescription on both sides of the
+comparison, because all future predictors are identical
+and the free data have the same limit. Use the same
+choices in the lift and realization. The algebraic
+division and matching for pure gauge terms require
+color invariance and translation on the cover, with
+the final averaging restricted to inversion. In particular
+no separate coordinate reflection is used to rule out
+a mass or a linear face term.
+
+\para{Locality on the quotient}
+A fixed rational period shape \(A\) has shortest period
+at least \(c_A\) times its dilation in any of our
+lattice norms, since \(A\) is invertible. Matched
+dilations periodize the block and root assignments.
+Every use of a local box, the polynomial trace cutoff
+and the winding bounds in Proposition~\ref{sunbridge:step}
+therefore carries over, with the shortest nonzero period
+as the lower bound on winding length. To be explicit
+about the support estimate, the projection of a string
+of fine length \(r\) has diameter at most \(C(1+r/L)\)
+in coarse units by the root distances. Splitting covering
+tours at length \(L R'\) gives the same estimate
+\(C_{\rm p}(1+L^{-1+\alpha}d_R(X))\) with a numerical
+constant in the rotated step. Fixed boxes of radius
+\(C_L b^2\) still fit inside the seed margins at small
+coupling. The tree estimates and disjoint-component
+identities use only this projection bound, the row and
+column sums and local Haar changes. The affine and
+stationary Taylor comparisons use the same slice integral
+with these root variables. Each residue occurs exactly
+once per coarse site, so all extracted constants still
+have the same extensive density on different quotients
+of a given calculation. These checks give the normalized
+remainder contraction of Proposition~\ref{sunbridge:step}
+and its reset argument for the stated quotients. They
+do not use reflection positivity on a skew torus.
+
+\begin{proof}[Proof of Theorem~\ref{suntilt:rational}]
+Take \(L\) large and compatible with the chosen rotations.
+Take \(t_0\) sufficiently large and divisible to make all
+required terminal periods integral. The terminal coupling
+is \(\gamma=t_0^{-1/2}\). The shortest side dominates all
+required multiples of the support radii, since at
+coupling \(y\) it is at least \(c_A y^{-2}\). In the
+ordinary calculation for \(nA,nI\), the fixed-distance
+reset of Section~\ref{sunbridge:exact} proves existence
+of the limit \(F(A)\) in \eqref{suntilt:shape}. Indeed use
+the larger terminal volume for the two integral bounds in
+\eqref{sunbridge:reset} and include the fixed factor
+\(|\det A|\) in the logarithm estimate. All extensive
+terms cancel and the reset error is \(C4^{-k}\) at
+distance \(k\) from the end.
+
+For \(nOA,nO\), make the first block with \(B=L O\).
+The new period matrices are \((n/L)A,(n/L)I\).
+The last \(k\) steps after a reset have exactly the same
+limiting prescriptions as in the ordinary calculation.
+Thus
+\[
+               F(OA)-|\det A|F(O)=F(A) .
+\]
+We may add finitely many shapes and rotations before
+choosing \(L,t_0\). For a rational orthogonal reflection
+\(S\), use \(O=A=S\). As \(F(I)=0\), this gives
+\(2F(S)=0\). Every rational orthogonal matrix is a product
+of rational reflections. For example, to send its first
+column \(v\ne e_1\) to \(e_1\), reflect with normal
+\(v-e_1\), then proceed on the orthogonal complement
+of \(e_1\), omitting a step when the vector already
+agrees. Add these reflections and the successive partial
+products acting on the required shapes. Applying the
+last displayed identity one reflection at a time gives
+\eqref{suntilt:rotate}.
+\end{proof}
+
+
+\subsection{Shears at rational shifts}
+
+For \(s=x^2\downarrow0\) use the same subtraction as in
+Proposition~\ref{sunentropy:analytic}. For integers \(a,b,c\)
+with \(s(a,b,c)\to(t,v,w)>0\) and fixed rational \(\theta\)
+with \(\theta b\) integral, let \(Y_{\theta,s}(a,b,c)\)
+be the partition function, including the subtraction in
+its exponent, with periods
+\[
+                 (a,\theta b,0),\qquad (0,b,0),\qquad
+                 (0,0,c) .
+\]
+
+\begin{lemma}\label{suntilt:fixed}
+For each rational \(\theta\) these functions converge to
+a nonnegative limit \(Y_\theta(t,v,w)\), real analytic in
+the three positive lengths. The functions are periodic of
+period one and even in \(\theta\), and
+\(Y_0(t,v,w)=e^{Q(t,v,w)}\).
+For fixed \(v,w\) there are characters \(\chi_i\) of
+the additive group \(\mathbb Q/\Z\), counted with the multiplicities
+of \eqref{sunentropy:spectrum}, such that
+\begin{equation}\label{suntilt:character}
+             Y_\theta(t,v,w)=\sum_i\eta_i(v,w)^t\chi_i(\theta).
+\end{equation}
+For the moment these are characters of an abstract group.
+The family \(Y_\theta\) for all rational \(\theta\) is
+locally uniformly equicontinuous in the three lengths.
+\end{lemma}
+
+\begin{proof}
+\para{Fixed denominator}
+Write \(\theta=p/q\) in lowest terms, \(q>0\).
+Take the first direction as time and insert the spatial
+translation by \(\theta b\) in the trace. As in
+Section~\ref{sunentropy:section} the function of \(s a\)
+continues to the right half-plane by transfer powers,
+bounded at each real part by the unshifted sum at that
+power. Thus on compact ranges it and its first derivative
+are uniformly bounded, by the ordinary trace bounds and
+Cauchy's formula. The same argument applies to \(s b\)
+by interchanging the first two axes. Indeed the new
+duration is \(b/q\), the new first spatial period is
+\(q a\), and the shift fraction is \(r/q\) where
+\(r p\equiv1\bmod q\). Use the two integer combinations
+\((q a,0)\) and \((r a,b/q)\), taking \(r=0\) when \(q=1\).
+At fixed \(q\) the new unshifted lengths still lie in
+compact positive intervals. In the last coordinate use
+the ordinary positive transfer for the skew spatial
+section, as in \eqref{sunskew:pressure}. Its sums at
+integer durations are bounded by the untwisted original
+rectangular traces, by the first direction representation.
+Logarithmic convexity then bounds the interpolated powers.
+These bounds give separate Lipschitz estimates in scaled
+lengths on the allowed grid for fixed \(\theta\).
+
+At rational \(t,v,w\) take \(N\) a common product size as
+in Proposition~\ref{sunbridge:all}, with \(sN\to1\).
+Choose the fixed last size \(t_0\) so that all columns of
+\(t_0 A\) are integral, where \(A\) has columns
+\((t,\theta v,0),(0,v,0),(0,0,w)\).
+The pure axial reset on \(N A,N I\) gives a finite limit
+of the difference of the two logarithms in the ratio
+with volume multiplier \(|\det A|\). This is the ordinary
+quotient calculation just proved. The mixed products
+approximating \(1/s\) use the ordinary unequal-ratio
+steps of Section~\ref{sunbridge:section}, with the
+same shortest-period and projected-tour estimates as
+above. They have the same reset limit as the pure
+\(L\)-power sequence, by the last-run convergence there.
+The subtracted logarithm for \(NI\) tends to zero by
+Proposition~\ref{sunentropy:analytic}, proving convergence
+to a strictly positive limit on these rational triples.
+The separate Lipschitz estimates prove convergence on
+all allowed grids by approximation. The uniform
+one-variable holomorphic bounds pass to each limit
+with the other lengths real, by normal families.
+The Fourier argument in Proposition~\ref{sunentropy:analytic}
+then gives joint real analyticity for this fixed shift.
+The symmetry assertions follow from the period bases
+and coordinate reflections.
+
+\para{Character expansion}
+The positive unshifted powers at time one in physical
+units, in decreasing order and with zeros appended,
+converge to \(\eta_i(v,w)\) along every sequence of
+sections tending to \(v,w\). Indeed the compactness and
+tail argument of Proposition~\ref{sunentropy:analytic}
+applies and the positive series in all real powers
+determines the list, by extracting successive largest
+terms and multiplicities at large powers. The same argument
+within the continuum gives continuity of the ordered list
+entrywise in \(v,w\).
+
+At fixed \(v,w\) take a sequence of microscopic sections
+with \(b\) eventually divisible by every fixed positive
+integer, possible by choosing the divisibility requirements
+to grow slowly enough. Choose a simultaneous translation
+eigenbasis on each positive transfer eigenspace. For
+each retained positive index and rational shift the phase
+takes values in a fixed finite set. Take a diagonal
+subsequence so that the phases stabilize for each index
+and shift. Their multiplicative laws give the characters,
+and the ordinary power tail bound gives
+\eqref{suntilt:character}. At a multiple eigenvalue the
+sum of the characters over its eigenspace is fixed by
+the function at all positive times. Indeed successively
+extracting the coefficients in order of decreasing
+positive eigenvalue works for these absolutely bounded
+multipliers as well.
+
+\para{Equicontinuity without a denominator bound}
+Fix a section and select finitely many top eigenspaces
+ending at a strict separation, with a uniformly small
+remaining power tail on a compact range of times. Such
+choices exist by the ordinary tail bound. In a connected
+neighborhood of this section the selected clusters stay
+separated from one another and from the tail, by entrywise
+continuity. For each rational \(\theta\) the sum of the
+characters in each selected cluster is constant throughout
+this neighborhood, even when an eigenvalue splits inside
+the cluster. In fact it takes values in a finite set.
+To prove continuity take a converging sequence of sections
+there and extract a subsequence on which the individual
+phases stabilize at all retained indices, using successively
+larger cutoffs. The series at the limiting section then
+has these coefficients, by continuity for fixed \(\theta\)
+and the unshifted tail bound. Uniqueness of the sum at
+each distinct eigenvalue identifies every selected cluster
+sum. This proves the claim. The neighborhood was determined
+solely by the unshifted separations. Replacing the powers
+inside each cluster by their common value at the original
+section now costs a quantity tending to zero uniformly in
+\(\theta\), by continuity of the finitely many powers and
+unit modulus. Together with the tails this proves the
+asserted equicontinuity.
+\end{proof}
+
+
+\subsection{Continuous shifts and the momentum identity}
+
+\begin{theorem}\label{suntilt:real}
+The limits of Lemma~\ref{suntilt:fixed} have a unique jointly
+continuous extension to \(\theta\in\R\) and positive lengths.
+In \eqref{suntilt:character} each character is
+\(\chi_i(\theta)=e^{2\pi i k_i\theta}\) for an integer \(k_i\).
+For all real \(\theta\), with \(r=(t^2+\theta^2v^2)^{1/2}\),
+\begin{equation}\label{suntilt:identity}
+       Y_\theta(t,v,w)=Y_{\theta v^2/r^2}(tv/r,r,w).
+\end{equation}
+For each section and each \(t>0\) the momentum second moment
+\[
+       K(t,v,w)=\frac{\sum_i k_i^2\eta_i(v,w)^t}
+                           {Y_0(t,v,w)}
+\]
+is finite. In terms of the two transfer entropies at
+\((t,v,w)\) in Section~\ref{sunentropy:section},
+\begin{equation}\label{suntilt:ward}
+ 4\pi^2\left(K(t,v,w)-\frac{v^4}{t^4}K(v,t,w)\right)
+           =\frac{v^2}{t^2}\big(S_1(t,v,w)-S_2(t,v,w)\big).
+\end{equation}
+Here the real-shift assertion concerns the extension from
+rational shifts. It does not assume uniform convergence
+over growing microscopic denominators.
+\end{theorem}
+
+\begin{proof}
+First take an angle \(\phi\in(0,\pi/2)\) with
+\(c=\cos\phi,\ d=\sin\phi\) rational and a rational
+\(\theta>0\). For any \(v,w>0\) the rational rotation
+comparison gives
+\begin{equation}\label{suntilt:angle}
+ Y_\theta(vd,vc/\theta,w)
+                   =Y_{c^2/\theta}(v c d/\theta,v,w).
+\end{equation}
+Indeed the two period vectors in the first plane on
+the left are \(v(d,c)\) and \(v(0,c/\theta)\).
+Use \((d,c)\) as the spatial unit vector and \((-c,d)\)
+as the temporal one and exchange the roles of the two
+periods. This proves the identity for rational \(v,w\)
+by Theorem~\ref{suntilt:rational}, since changing the
+period basis by an integral permutation does not change
+the quotient. For fixed rational angles in the stated
+sense and rational shift, the length continuity just
+proved gives the result for real \(v,w\).
+
+\para{Excluding discontinuous characters}
+We show that the characters on each fixed section \(v,w\)
+are continuous at zero in the ordinary rational topology.
+The uniformity in Lemma~\ref{suntilt:fixed} will matter here.
+Choose an angle \(\phi_0\) with rational cosine and sine
+\(c_0,d_0\), and write \(b=d_0/c_0\). Let \(\phi_0\)
+vary in any fixed compact subinterval of \((0,\pi/2)\).
+Take \(\theta=c_0^2\) and \(\phi=\phi_0+\psi\) in
+\eqref{suntilt:angle}, with \(u=\cos\psi,\ z=\sin\psi\)
+also rational. The shift on the right is \((u-bz)^2\).
+At \(\psi=0\) this equals one, so the right side is
+unshifted. As \(\psi\to0\) the left side differs from
+its value there by \(o(1)\) uniformly in \(\phi_0\),
+since the lengths stay in compact positive intervals.
+The unshifted right side has the same continuity in
+its time argument. Consequently
+\[
+       \sum_i\eta_i(v,w)^{v c d/\theta}
+              |1-\chi_i((u-bz)^2)|^2=o(1)
+\]
+uniformly in those angles, by taking twice the real
+trace difference. Each fixed positive index has weight
+bounded below on this range of times. Applying the result
+also at \(-\psi\) and using the character law gives
+\[
+                \chi_i(4b u z)=1+o(1)
+\]
+uniformly for \(b\) in any fixed compact subinterval of
+\((0,\infty)\) with \(b=d_0/c_0\) as above.
+
+For rational \(y>1\), the number
+\(b(y)=(y-y^{-1})/2\) is such a slope since
+\((1+b(y)^2)^{1/2}=(y+y^{-1})/2\).
+The identity \(4b(2y)-2b(y)=3y\) therefore gives
+\[
+             \chi_i(6y u z)=1+o(1)
+                      \quad (2\le y\le4,\ y\in\mathbb Q)
+\]
+uniformly. Divide by the same phase at \(y=3\). Thus
+\(\chi_i(x u z)\to1\) uniformly over rational
+\(|x|\le6\). Every nonzero rational \(\delta\to0\)
+can be written \(\delta=xuz\) with such an \(x\) and
+with rational circle coordinates tending to \((1,0)\).
+For instance choose \(u=(1-\delta^2)/(1+\delta^2)\),
+\(z=2\delta/(1+\delta^2)\). This proves continuity.
+
+A continuous character extends by density and its
+multiplicative law to the circle. Taking a continuous
+argument near zero gives a locally additive real function,
+hence a linear function, and period one gives the integer
+frequency. The series \eqref{suntilt:character} now extends
+continuously in the shift. The length equicontinuity
+persists by density, giving joint continuity. Rational
+points on the unit circle are dense by the same
+parametrization used for \(u,z\), so
+\eqref{suntilt:angle} extends to arbitrary angles in
+the open quadrant and positive shifts. This is
+\eqref{suntilt:identity} for positive shifts by the
+stated orthogonal change of coordinates. Evenness and
+continuity give the other cases.
+
+\para{Second moments}
+For \(0<\lambda<1\) rational, put \(c^2=\lambda(1+\delta)\)
+and \(d=(1-c^2)^{1/2}\) for real \(\delta\) near zero.
+Equation~\eqref{suntilt:angle} gives
+\[
+ Y_\delta(\tau(\delta),v,w)
+     = Y_\lambda(vd,vc/\lambda,w),\qquad
+                  \tau(\delta)=v c d/\lambda .
+\]
+The right side is real analytic in \(\delta\) by
+Lemma~\ref{suntilt:fixed}. The trace difference
+\(Y_0(\tau(\delta),v,w)-Y_\delta(\tau(\delta),v,w)\)
+is therefore nonnegative real analytic with value zero
+at zero, hence \(O(\delta^2)\). Apply Fatou's lemma
+to its sum of nonnegative terms
+\(\eta_i^{\tau(\delta)}(1-\cos(2\pi k_i\delta))\)
+divided by \(\delta^2\). This proves second moment
+finiteness at \(\tau(0)=v\sqrt{(1-\lambda)/\lambda}\).
+Taking \(\lambda\) arbitrarily close to one gives the
+result at all positive times by comparison of tails.
+
+For use on the right of \eqref{suntilt:identity}, we
+justify continuity of this second moment also when the
+section changes. For each fixed \(\lambda\) the coefficient
+of \(\delta^2\) of the preceding analytic trace difference
+is \(2\pi^2\sum_i k_i^2\eta_i^{\tau(0)}\), by dominated
+convergence using the finite sum at a smaller time.
+The coefficient is continuous in \(v,w\) by the same
+joint analyticity at fixed \(\lambda\). Consequently
+on any compact positive range the second moment sum
+at a uniformly earlier time is bounded, by choosing
+\(\lambda\) sufficiently close to one. This yields
+uniformly small tails at the times in question, since
+\(\eta_i\le C/(i+1)\). On each of the separated finite
+clusters of the preceding proof the multiset of integers
+\(k_i\) is constant in the same connected neighborhood.
+Indeed the sum of the characters there is constant at
+each rational shift, and hence everywhere by continuity.
+Taking its Fourier coefficients gives the multiplicities.
+It follows as before that the second moment sums vary
+continuously. Taylor expansion in the shift through
+second order is locally uniform, by truncating to these
+clusters and bounding the remaining difference quotients
+by the second moment tails.
+
+Finally apply this expansion to \eqref{suntilt:identity}.
+The change of the ordinary logarithm \(Q\) on the right
+has coefficient
+\[
+     \frac{v^2}{2t^2}
+             \big(t Q_1(t,v,w)-v Q_2(t,v,w)\big)
+           =-\frac{v^2}{2t^2}\big(S_1-S_2\big)
+\]
+in \(\theta^2\), using interchange of the first two
+arguments. The shift terms have coefficients
+\(-2\pi^2 K(t,v,w)\) on the left and
+\(-2\pi^2(v/t)^4 K(v,t,w)\) on the right. This proves
+\eqref{suntilt:ward}.
+\end{proof}

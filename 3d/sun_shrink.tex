@@ -1,0 +1,667 @@
+\section{Spectral density below the inverse size of a small section}
+\label{shrink:section}
+
+We consider a spatial square of side \(s\downarrow0\) and
+times that are large compared with \(s\), but still go to
+zero. This resolves a band of the spectrum below \(1/s\).
+The calculation applies to the pure trace of
+Section~\ref{sunheat:section} and to the one-fundamental
+trace of Section~\ref{higgsheat:section} at fixed parameters.
+Write \(S(t\mid s,s)\) for the corresponding relative
+trace and \(E_i(s,s)\) for its energies. We use \(B,D\)
+and \(\gamma,\iota\) as follows,
+\[
+\begin{array}{c|cccc}
+ &B&D&\gamma&\iota\\ \hline
+ \text{pure }SU(p)&1&p^2-1&\max(p-1,D/4)&\one_{\{p=3\}}\\
+ \text{one fundamental of }SU(q)&g_*^2&d_A+d_h&D/4&0.
+\end{array}
+\]
+In the following constants, \(j\) is the probability Haar
+density at the identity at the indicated rank. Use the
+unit shape \(\mathbf c=(1,1,1)\) in the integrals
+of Sections~\ref{sunasym:integrals} and~\ref{higgszero:section}.
+Put
+\begin{equation}\label{shrink:K}
+ \mathcal K=
+ \begin{cases}
+  \pi^2/16,&\text{pure }SU(2),\\
+  1/128,&\text{pure }SU(3),\\
+  p^3 j (2\pi)^{-D} K_p,
+                                        &\text{pure }SU(p),\ p\ge4,\\
+  j(2\pi)^{-d_A-d_h/2}\mathcal I_{(1,1,1)},
+                                        &\text{one fundamental}.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{shrink:theorem}
+There is \(\theta_0>0\) such that for \(0<\theta<\theta_0\),
+putting \(\epsilon_s=B s^{1-3\theta}\), one has for
+each \(t>0\) and \(z>0\)
+\begin{align}
+ \frac{\epsilon_s^\gamma}{(\log(1/\epsilon_s))^\iota}
+           S(t s^{1-\theta}\mid s,s)
+       &\longrightarrow \mathcal K\, t^{-3\gamma},
+                                                   \label{shrink:trace}\\
+ \frac{\epsilon_s^\gamma}{(\log(1/\epsilon_s))^\iota}
+           \#\{i:s^{1-\theta}E_i(s,s)\le z\}
+       &\longrightarrow
+            \frac{\mathcal K\, z^{3\gamma}}{\Gamma(3\gamma+1)} .
+                                                   \label{shrink:number}
+\end{align}
+In particular each fixed ordered level satisfies
+\(E_i(s,s)=o(s^{-1+\theta})\).
+\end{theorem}
+
+This is a counting result including multiplicities. Its
+energy regime differs from the high-density regime in
+\eqref{sunheat:count}. The proof first estimates periodic
+integrals on long thin tori. A second time length then
+removes the vacuum energy.
+
+\subsection{A determinant with one long period}
+\label{shrink:det}
+
+Use spatial periods \(M,M\) and time period \(aM\) in
+lattice units, with \(aM\) integral. Assume \(a\to\infty\)
+and \(a\log M/M\to0\). Put \(V=a M^3\).
+Let \(\alpha\in[-\pi,\pi]\) be the temporal twist and
+\(\eta\in[-\pi,\pi]^2\) the spatial twist. Use the grid
+\[
+     \xi=\left((2\pi n+\eta)/M,(2\pi k+\alpha)/(aM)\right)
+\]
+on the momentum torus. The principal index is
+\((n,k)=(0,0)\). In the statements below \(f\) is either
+the one-color gauge log symbol \(f_u\) or the scalar log
+symbol \(f_{h,u}\), and \(I\) its normalized integral.
+
+\begin{lemma}\label{shrink:phase}
+There is a continuous real function \(b(\eta)\) on the
+two-torus with \(b=b(0)\), such that
+\[
+       b(\eta)>b\quad(\eta\ne0),\qquad
+       b(\eta)-b=|\eta|+O(|\eta|^2)\quad(\eta\to0).
+\]
+Uniformly in depth and twists,
+\begin{align}
+ \sum_{(n,k)\ne0}f(\xi)-V I
+     &= 2\log(Ma)+a b+o(1) &&(\alpha=0,\ \eta=0),
+                                                       \label{shrink:zero}\\
+ \sum_{n,k} f(\xi)-V I
+     &= a b(\eta)+\log|1-e^{-a|\eta|+i\alpha}|^2+o(1)
+                            &&((\alpha,\eta)\ne0).
+                                                       \label{shrink:shift}
+\end{align}
+In all cases the nonprincipal sum minus \(V I\) is at
+least \(a b-C\log(Ma)\).
+\end{lemma}
+
+\begin{proof}
+First remove \(f-\log\Delta\), with its average.
+Its discrepancy in either sum is \(O(a(1+\log M)/M)\).
+Indeed cut off within \(1/M\) of zero as in the proof of
+Lemma~\ref{sunasym:finite}. The integral times \(V\) costs
+\(O(a/M)\) there, and the same holds in the sum since
+there are \(O(a)\) grid points with values \(O(1/M)\).
+The fourth derivative integral is \(O(1+\log M)\).
+The nonzero frequencies contributing to the sum have
+form \((M z_1,M z_2,aM z_3)\) and norm at least \(M|z|\).
+This proves the stated bound.
+
+For the remaining Laplacian use the frequency \(\omega\)
+of Section~\ref{sunheat:sum}, and set
+\[
+ b_M(\eta)=M\left[\sum_n\omega((2\pi n+\eta)/M)
+        -M^2\int\omega(y)\frac{\dd^2y}{(2\pi)^2}\right].
+\]
+The product in the time direction gives, after subtraction
+of the extensive integral at nontrivial twist,
+\begin{equation}\label{shrink:prod}
+  a b_M(\eta)+
+    \sum_n\log|1-\exp(-a M\omega((2\pi n+\eta)/M)
+                                      +i\alpha)|^2 .
+\end{equation}
+At zero twists, omit the \(n=0\) term and add
+\(2\log(Ma)\), since the product of the nonzero
+one-dimensional Laplacian eigenvalues is \((Ma)^2\).
+
+We check the uniform approximation
+\(b_M(\eta)=b(\eta)+O((1+\log M)/M)\).
+Take \(a=1,\alpha=\pi\) in \eqref{shrink:prod}.
+The full shifted Laplacian discrepancy has this convergence
+rate by the proof of Lemma~\ref{sunasym:finite}. More
+explicitly, the fourth derivatives of the rescaled smooth
+logarithm there differ from the limiting ones in \(L^1\)
+by \(O((1+\log M)/M)\), on the cutoff annulus and its
+tail. This bounds the error in the summable Fourier
+coefficients by this quantity times \(|z|^{-4}\).
+The regular remainder has the same rate. The sum of
+the logarithms on the right of \eqref{shrink:prod} at
+\(a=1,\alpha=\pi\) converges uniformly with error
+\(O(M^{-2})\) to the sum over \(n\in\Z^2\) with
+\(|2\pi n+\eta|\) replacing \(M\omega\).
+Indeed the frequency error is \(O(|2\pi n+\eta|^3/M^2)\),
+and the log derivative in its positive frequency argument
+decays exponentially. Use centered frequency representatives,
+with the omitted tail exponentially small. This proves
+the uniform approximation and continuity.
+
+For clarity we verify the local form and minimum of \(b\).
+Apply the one-dimensional product in the first spatial
+direction to the time integral giving \(\omega\).
+The difference \(b_M(\eta_1,\eta_2)-b_M(0,\eta_2)\)
+has the limit
+\begin{equation}\label{shrink:diff}
+  \sum_{j\in\Z}\int_{\R}
+   \log\left(1+
+       \frac{\sin^2(\eta_1/2)}
+            {\sinh^2(\sqrt{p^2+(2\pi j+\eta_2)^2}/2)}
+               \right)\frac{\dd p}{2\pi}.
+\end{equation}
+Indeed before the limit take \(p\in[-\pi M,\pi M]\),
+the \(M\) centered indices \(j\), and replace the square
+root by \(M\omega(p/M,(2\pi j+\eta_2)/M)\). This
+quantity is bounded below by a fixed multiple of the
+square root for the indicated representatives. The
+logarithm is bounded near zero by \(C(1+|\log|p||)\)
+for \(j=0\), and has exponentially decreasing tails.
+This proves the limit by domination. Each difference
+is positive for \(\eta_1\ne0\), and the same applies
+after exchanging the coordinates.
+
+Near zero the \(j\ne0\) terms in \eqref{shrink:diff}
+are \(O(\eta_1^2)\). In the remaining term replace
+the logarithm by
+\(\log(1+\eta_1^2/(p^2+\eta_2^2))\) at integrated
+cost \(O(\eta_1^2)\). For \(|p|\le1\) the relative
+error in the quotient inside the logarithm is
+\(O(\eta_1^2+p^2+\eta_2^2)\), multiplied in the log
+error by at most \(C\eta_1^2/(\eta_1^2+p^2+\eta_2^2)\).
+Outside this interval both integrals cost \(O(\eta_1^2)\).
+The replacement integral equals \(|\eta|-|\eta_2|\)
+by differentiating in \(\eta_1^2\).
+Adding the corresponding formula for the second
+coordinate alone proves the asserted expansion.
+
+Now \(a(b_M(\eta)-b(\eta))=o(1)\).
+At \(a\to\infty\) the terms with \(n\ne0\)
+in \eqref{shrink:prod} cost \(O(e^{-c a})\).
+In the \(n=0\) term the replacement of
+\(M\omega(\eta/M)\) by \(|\eta|\) costs \(O(M^{-2})\),
+even for small twists. The two positive frequencies
+are relatively within \(1+O(M^{-2})\) when \(\eta\ne0\),
+and the absolute logarithmic derivative with respect
+to their logarithm is bounded by
+\(2z/(e^z-1)\) at \(z=a M\omega\). For \(\eta=0\)
+no replacement is needed. This proves
+\eqref{shrink:zero} and \eqref{shrink:shift}.
+For the last assertion at a nontrivial twist
+subtract the principal term, which for the Laplacian
+is at most \(\log(C M^{-2}(|\eta|^2+\alpha^2/a^2))\).
+Use
+\[
+      |1-e^{-a|\eta|+i\alpha}|^2
+                    \ge c\min(1,a^2|\eta|^2+\alpha^2)
+\]
+and the minimum of \(b\). This proves the lower bound.
+\end{proof}
+
+\subsection{The estimate on long thin tori}
+\label{shrink:boxes}
+
+Write \(\ell_s=\log(1/s)\). We use
+\begin{equation}\label{shrink:scales}
+ \begin{gathered}
+  M\asymp s^{-2\theta},\qquad
+       c s^{-\theta}\le a\le C s^{-\theta}\ell_s^2,\qquad
+       A_0=a M\le s^{-4\theta},\\
+  \sigma=M x^2\asymp s,\qquad l=1+\log(1/x)\asymp\ell_s .
+ \end{gathered}
+\end{equation}
+Here \(x\) is the final coupling. Take \(M\) and \(aM\)
+integral multiples of the fixed even integer needed in
+the reflection bounds. In the pure case apply the
+calculation of Section~\ref{sunsmall:stop} from coupling
+\(xL^{-u/2}\) with arbitrary depth \(u\). In the coupled
+case take \(x=g_m\) with \(a_m M\asymp s\) and arbitrary
+depth \(u=n-m\). Write \(Z\) for the final integral
+after removal of the extensive scalars from the preceding
+steps, and \(a_u^0(x)\) for \(a_u(x)\) in
+Section~\ref{sunheat:box} or \(a_u^{\rm H}(x)\) in
+\eqref{higgsheat:site}, respectively.
+
+\begin{proposition}\label{shrink:asym}
+For all sufficiently small fixed \(\theta>0\), uniformly
+in the depths and in \eqref{shrink:scales},
+\begin{equation}\label{shrink:asymptotic}
+  Z\,e^{-V a_u^0(x)+Da b/2}
+     =(1+o(1))\,\mathcal K(\sigma a^3)^{-\gamma}
+                       \left(\log\frac1{\sigma a^3}\right)^\iota .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We give the details of the uniformity in aspect ratio.
+All estimates below use the ordinary tree with the
+time coordinate last. We will use cutoffs
+\(\tau=s^\delta\) or \(s^{2\delta}\) and
+\(\zeta=s^{\delta'}\), where
+\(0<\theta\ll\delta\ll\delta'\ll1\) are fixed.
+These exponents are unrelated to exponents used in
+the block recursion. We indicate the losses to justify
+the choices at the end of the proof.
+
+\para{Reduction to displacements}
+The regular event of maximum lengths at most \(x l\)
+has probability \(1-o(1)\) by the same reflected
+one-length estimate as before, since the cost
+\(C V e^{-c l^2}\) tends to zero.
+The shortest period dominates all the comparison boxes.
+The sum of the short and regular errors on this event
+is \(O(V x^{c_1})\) for a fixed \(c_1>0\), by
+Section~\ref{sunsmall:stop} or the argument after
+\eqref{higgszero:reg}. Here \(V\le A_0^3\).
+It suffices to evaluate \(Z_{\rm reg}\).
+
+In \eqref{sunsmall:slide} and \eqref{higgszero:slides}
+use \(A_0\) in place of the bound on the periods,
+so \(\delta_+=C A_0^2 x l\).
+At a fixed holonomy triple \(G\), use a commuting
+approximation \(\widehat G\) for the upper Gaussian
+comparison of \eqref{sunsmall:affine}. In the coupled
+case include also the pinned scalar comparison at fixed
+\(\xi\) preceding \eqref{higgszero:fixed}.
+All comparisons here have exponent errors at most
+\[
+       C A_0^C\left(x^{1/2}+ e^{-c b_x}\right) .
+\]
+In fact the position bounds for \(Y,\varphi\) are
+\(A_0^C x\), with \(|\xi|\le C\sqrt{x l}\) when present.
+The distance to \(\widehat G\) costs \(C\sqrt{\delta_+}\)
+in the variation of any transport after using the path
+moments. Thus the vector errors are \(O(A_0^C x^{3/2})\)
+with the same affine terms kept as in those comparisons.
+The number of rows is \(O(A_0^3)\), and the Haar errors
+are bounded by \(C A_0^3\delta_+^2\).
+For determinants the rank arguments in
+Lemma~\ref{sunsmall:det} and the proof of
+\eqref{higgszero:scalar} have cost \(O(1+\log A_0)\)
+in logarithm. They use the polynomial lower bounds
+from the slides and \(\Delta\ge c A_0^{-2}\)
+at nonprincipal frequencies. By Lemma~\ref{shrink:phase}
+the fixed-holonomy upper bound after division by
+\(\exp(V a_u^0(x)-Da b/2)\) is consequently
+\begin{equation}\label{shrink:coarse}
+                    A_0^C x^{-2d_A-d_h}.
+\end{equation}
+Here and below take \(d_A=D,d_h=0\) for the pure case.
+In the coupled case this bound is at fixed \(\xi\).
+In particular it has no exponential loss in \(a\).
+
+\para{The central contribution}
+For the coupled case use only the identity triple,
+and for the pure case with \(p\ge3\) use all central
+triples. Write \(G_i=Z_i\exp B_i'\) in these
+neighborhoods, taking
+\[
+    \max\big(a|B_1'|,a|B_2'|,|B_3'|\big)\le\tau .
+\]
+The central comparisons of Sections~\ref{sunasym:central}
+and~\ref{higgszero:central} apply. The vector errors
+there on a range of fixed polynomial size are bounded
+by \(A_0^C x(\tau+\sqrt x)\), so the exponent errors
+are at most \(A_0^C(\tau+\sqrt x+e^{-c b_x})\).
+Use the translations removing the mean-zero parts
+of the wrap commutators and, when present, the scalar
+wrap increments. Substitute
+\[
+   B_i'=\sigma^{1/4}a^{-1/4} c_i A_i,\qquad
+   (c_1,c_2,c_3)=(1,1,a),\qquad
+   \xi=\sigma^{1/4}a^{-1/4} z/M .
+\]
+The constant energy becomes the unit-shape energy
+of the matrix integral, with the scalar terms of
+\eqref{higgszero:V} in the coupled case. The matrix
+cutoff is precisely \(\max_i|A_i|\le R\), where
+\[
+                    R=\tau/(\sigma a^3)^{1/4}
+                           \longrightarrow\infty .
+\]
+For the upper bound extend the translated Gaussians
+to all displacements. For the lower bound in the
+convergent matrix integrals one can first use fixed
+bounded sets of the scaled variables. In the pure
+\(p=3\) case keep the entire cutoff but require
+\(\max|[A_i,A_j]|\le l\). This removes at most
+\(C R^{3D}e^{-c l^2}=o(1)\) from that integral.
+In all cases retain centered Gaussian curls and
+gradients at most \(x l/4\), with probability \(1-o(1)\)
+by the direct terms and the volume bound.
+Indeed each constant curvature and scalar gradient
+is bounded by \(C x l/(M^{3/2}\sqrt a)\) in the
+indicated sets. The unaveraged wrap terms are at
+most \(A_0^C x\), hence their centering displacements
+have this bound by the slides and the rooted tree.
+The scalar potential length in the coupled case
+is \(o(x l)\). Thus the same vector errors verify
+the actual regular predicates.
+
+By \eqref{sunasym:trivial} and \eqref{shrink:zero}
+the gauge Gaussian after the extensive subtraction
+gives \(j^{-2}(2\pi x^2)^{-d_A}(Ma)^{-d_A}\)
+up to its factor \(e^{-d_A a b/2}\) and relative
+error \(o(1)\). The scalar Gaussian gives
+\((2\pi x^2)^{-d_h/2}(Ma)^{-d_h} V^{d_h/2}\)
+up to \(e^{-d_h a b/2}\) and the same relative error,
+by the pinned cofactor. The Jacobian of the last
+substitution, including the three Haar densities,
+is
+\[
+     (1+o(1))j^3 \sigma^{(3d_A+d_h)/4}
+                            a^{(d_A-d_h)/4}M^{-d_h}.
+\]
+Consequently the contribution to the left side of
+\eqref{shrink:asymptotic} is the asserted equivalent
+for the coupled case and for pure \(p\ge4\).
+For pure \(p=3\) put
+\(\mathcal K_*=3^3 j (2\pi)^{-8}K_3/4\).
+The central contribution is
+\begin{equation}\label{shrink:central3}
+ (\sigma a^3)^{-2}
+ \left[4\mathcal K_*\left(\tfrac14\log\frac1{\sigma a^3}
+                                    +\log\tau\right)
+                                    +o(\ell_s)\right],
+\end{equation}
+using the limit for \(\mathcal I_3(R)/\log R\).
+
+\para{Contributions estimated by volume}
+Outside these central neighborhoods at least one
+matrix is at distance \(\ge c\tau/a\) from the
+identity in the coupled case. The complex-component
+bound following \eqref{higgszero:fixed}, using
+\(\tau/a\) for the separation, shows that this
+contribution divided by \((\sigma a^3)^{-\gamma}\)
+is at most \(A_0^C x^{1/2}\tau^{-2}\).
+For pure \(p\ge4\) the largest spectral diameter
+is at least \(c\tau/a\), and \eqref{sunsmall:annular}
+and \eqref{shrink:coarse} give a relative upper bound
+\(A_0^C\tau^{-C} x^{c_p}\) with some \(c_p>0\).
+
+For the remaining pure ranks use the commuting
+approximation of Lemma~\ref{sunsmall:triple}.
+If \(\rho_*\le2\zeta\) for that approximation,
+the volume is bounded by \(C\zeta\delta_+^4\)
+for \(p=2\) by \eqref{sunsmall:local}, without
+any central restriction. For \(p=3\) outside the
+central region it is at most \(C\delta_+^{12}a\zeta/\tau\)
+by \eqref{sunasym:bad}. Its hypotheses hold since
+\(\zeta\ll\tau/a\) and
+\(\sqrt{\delta_+}\ll \zeta\tau/a\).
+By \eqref{shrink:coarse} the relative costs after
+division by \((\sigma a^3)^{-\gamma}\) are at most
+\(A_0^C\zeta/\tau\) in either case.
+
+\para{The regular commuting tube for the two lower ranks}
+For \(p=2,3\) use Section~\ref{sunasym:tube} with
+\(\rho_*\ge\zeta\). In that argument the inverse
+derivative and first two derivatives in local charts
+have polynomial bounds in \(\zeta^{-1}\). The overlap
+test for ordering the labels costs \(C/\zeta\).
+An approximation with \(\rho_*\ge2\zeta\) gives the
+tube coordinates, with normal displacement at most
+\(C\delta_+/\zeta\), by the exterior multiplication
+argument there. These assertions require only
+\(A_0^C\zeta^{-C}\sqrt{x}=o(1)\) for sufficiently
+large fixed exponents. The same bound on the losses
+suffices for the Taylor errors in the exponent and
+the relative volume errors. For a lower bound use
+the Gaussian curl event of that section with
+\(\rho_*\ge2\zeta\), since the resulting normal
+displacements are at most \(C A_0^2 x l/\zeta\)
+and the link displacements are at most \(C A_0^2 x l\).
+Thus the lower bound applies on this shrinking
+tube as well.
+
+For a pair of colors write \((\alpha,\eta)\) for
+its joint phase difference with time first. Use
+\[
+      r_a(\alpha,\eta)=\sqrt{\alpha^2+a^2|\eta|^2},
+ \qquad
+      F_a(\alpha,\eta)=
+       \frac{\exp(-a(b(\eta)-b))}
+                         {|1-e^{-a|\eta|+i\alpha}|^2}.
+\]
+For \(p=3\) the complement of the central neighborhoods
+places the additional restriction
+\(\max_{\rm pairs} r_a\ge c\tau\) for the upper bound.
+For the lower bound use \(\max_{\rm pairs} r_a\ge C\tau\)
+with large fixed \(C\). Indeed small spectral
+diameters in each direction are comparable to distances
+from the corresponding central matrices, by the
+determinant-one condition. The normal displacement
+multiplied by \(a\) is \(o(\tau)\). There is no such
+additional restriction for \(p=2\).
+
+The Jacobian cancellation of \eqref{sunasym:tubeupper}
+is exact in the linear determinants at these periods.
+In the \(r=p-1\) diagonal colors use \eqref{shrink:zero},
+and in the conjugate pairs use \eqref{shrink:shift}.
+Thus up to the indicated upper and lower cutoffs and
+relative error \(o(1)\), the tube contribution to the
+left of \eqref{shrink:asymptotic} is
+\begin{equation}\label{shrink:tube}
+   (\sigma a)^{-r}
+    \frac{j\,{\rm vol}(SU(p)/T)\,{\rm vol}(T)^3}
+                {p!(2\pi)^r}
+     \int \prod_{\rm pairs} F_a(\alpha,\eta)\,\dd\mu ,
+\end{equation}
+where \(\mu\) is probability Haar on \(T^3\).
+In the consecutive simple-root phase differences
+this is product probability Haar, by the finite
+covering of phase tori.
+
+For \(p=2\), put \(u=a\eta\). The integrand in these
+variables converges to
+\[
+                   \frac{e^{-|u|}}{|1-e^{-|u|+i\alpha}|^2}.
+\]
+It is bounded by
+\(C e^{-c|u|}(1+(|u|^2+\alpha^2)^{-1})\) by
+Lemma~\ref{shrink:phase}. The two cutoffs have the same
+limit by domination, since \(a\zeta\to0\). Integration
+in \(\alpha\) by the geometric series gives
+\[
+  \lim a^2\int F_a\,\dd\mu
+    =\int_{\R^2}\frac{e^{-|u|}}{1-e^{-2|u|}}
+                                       \frac{\dd^2 u}{(2\pi)^2}
+    =\frac1{2\pi}\sum_{k\ge0}(2k+1)^{-2}
+    =\frac{\pi}{16}.
+\]
+Here \({\rm vol}(T)=2\pi\) in the specified metric,
+and \(j\,{\rm vol}(SU(2)/T)=1/{\rm vol}(T)\).
+This proves the first case of \eqref{shrink:K}.
+
+For \(p=3\) use \((\alpha_i,u_i)\), \(i=1,2\),
+for the two independent phase differences, with
+\(u_i=a\eta_i\). The third is the sum modulo the
+periods \(2\pi,2\pi a,2\pi a\). The Jacobian
+factor is \(a^{-4}\). Apart from this factor, the
+integral is
+\begin{equation}\label{shrink:angular}
+                   C_3\log(1/\tau)+O(1)
+\end{equation}
+with a constant independent of the two cutoffs.
+Here are the estimates. In the region of small
+\(r_*=\max_{\rm pairs}r_a\), there is no wrapping of
+the sum and the product of the three factors is
+\[
+             (1+O(r_*))\prod_{\rm pairs}r_a^{-2}.
+\]
+This holds uniformly by \(b(\eta)-b=|\eta|+O(|\eta|^2)\)
+and the Taylor expansion of the exponential. The product
+on the right is homogeneous of degree \(-6\) on
+the six real coordinates. Its integral on a unit
+annulus of \(r_*\) is finite and positive since at
+least two lengths are bounded below and the third
+inverse square is locally integrable in three
+dimensions. Thus the integral from either fixed
+multiple of \(\tau\) to a fixed small radius gives
+\eqref{shrink:angular}, with a bounded contribution
+from the \(O(r_*)\) term. Removing the points with
+\(\rho_*\le2\zeta\) costs \(O(a\zeta/\tau)=o(1)\)
+there. Indeed on a dyadic annulus of radius \(d\)
+one of the lengths must be \(O(a\zeta)\), giving
+a cost \(O(a\zeta/d)\) after rescaling the annulus.
+Outside the fixed small radius at least two lengths
+are bounded below by a constant by the triangle
+inequality on the phase torus. Bound one corresponding
+factor by a constant, then integrate the two others
+in their independent phase variables using the same
+integrable bound as for \(p=2\). This proves
+\eqref{shrink:angular}.
+
+The result from \eqref{shrink:tube} at \(p=3\) is
+therefore
+\[
+      (\sigma a^3)^{-2}
+                \big(C_3'\log(1/\tau)+o(\ell_s)\big)
+\]
+with \(C_3'\) independent of \(\tau\). Adding
+\eqref{shrink:central3} computes exactly the same
+integral for \(\tau=s^\delta\) and \(\tau=s^{2\delta}\)
+to errors \(o(\ell_s)\) in the parentheses. Subtracting
+these two expressions forces \(C_3'=4\mathcal K_*\).
+Thus the cutoff logarithms cancel.
+
+The angular coefficient can be evaluated exactly.
+With \(x,y\in\R^3\) denoting the two independent
+three-vectors in the singular integral, put
+\(r_*=\max(|x|,|y|,|x+y|)\). Then
+\[
+ C_3=\frac1{(2\pi)^6}\int_{1\le r_*\le e}
+            \frac{\dd^3 x\,\dd^3 y}{|x|^2 |y|^2 |x+y|^2}
+      =\frac1{16\pi^2}.
+\]
+In fact we may replace the radial interval by
+\(1\le|x|\le e\). Along almost every ray in \(\R^6\)
+both conditions give radial integral one for
+\(\dd r/r\). For \(x\ne0\) the integral in \(y\) of
+\((|y|^2|x+y|^2)^{-1}\) is \(\pi^3/|x|\).
+Use \(1/(ab)=\int_0^1((1-t)a+t b)^{-2}\,\dd t\),
+translate \(y\) by \(t x\), and integrate the radial
+square denominator to obtain
+\(\pi^2/(|x|\sqrt{t(1-t)})\) before the \(t\)-integral.
+This yields the value of \(C_3\).
+The prefactor from \eqref{shrink:tube} multiplying
+\(C_3\) is \({\rm vol}(T)^2/(6(2\pi)^2)=\pi^2/2\),
+since the two independent diagonal angles have metric
+matrix with diagonal one and off-diagonal \(1/2\).
+Therefore \(C_3'=1/32\) and \(\mathcal K_*=1/128\),
+as in \eqref{shrink:K}. In particular the logarithmic
+coefficient \(K_3\) in the unit-shape algebra integral
+of Section~\ref{sunasym:integrals} is
+\(8\sqrt3\,\pi^{13}/27\) by \eqref{sunenergy:haar}.
+
+\para{Order of the choices}
+The estimates used only fixed polynomial powers of
+the maximum period, the inverse tube separation,
+and the inverse central cutoff. The other logarithms
+are bounded by fixed powers of \(A_0\) for any fixed
+\(\theta>0\). More explicitly the small errors are
+bounded by fixed sums of
+\[
+ A_0^C x^{c_2}\zeta^{-C}\tau^{-C},\qquad
+ A_0^C \zeta/\tau,\qquad A_0^C\tau,\qquad
+                 a(1+\log M)/M ,
+\]
+with \(c_2>0\) and fixed powers, or by the vanishing
+tails from the displayed integrable limits. The
+powers in the first expression also cover the
+requirements for the coordinate inverses, the lower
+Gaussian events and \(\sqrt{\delta_+}\ll\zeta\tau/a\).
+They are fixed by finite derivative orders, dimension
+and the fixed group ranks. Choose \(\delta'>0\) so
+small that the \(x^{c_2}\) powers can absorb the
+inverse-cutoff losses with room, then take
+\(0<\delta<\delta'/4\) also smaller than \(1/32\).
+Take \(\theta_0>0\) small enough that
+\(A_0^C\le s^{-4C\theta}\) preserves these margins and
+the next two terms tend to zero. This ensures
+\(R\to\infty\) for both cutoffs, and the last error
+tends to zero by \eqref{shrink:scales}. This completes
+the uniform bounds and the proof of the proposition.
+\end{proof}
+
+\subsection{Removing the vacuum energy}
+\label{shrink:finish}
+
+\begin{proof}[Proof of Theorem~\ref{shrink:theorem}]
+Let \(t_s=t s^{1-\theta}\), \(t_s'=\ell_s^2 t_s\).
+Write \(Q^0\) for \(Q\) in the pure case and
+\(Q_{\rm H}\) in the coupled case. Compare the normalized
+pressures at \((t_s,s,s)\) and \((t_s',s,s)\).
+In the pure case use a grid of physical mesh
+\(x^2=s/M\) with \(M\asymp s^{-2\theta}\) a multiple
+of the required integer. In the coupled case take
+the least \(m\) with \(s L^m\ge s^{-2\theta}\) and
+use mesh \(a_m\). Bracket each period above and
+below by the required fixed multiples of this mesh.
+All the resulting periods satisfy \eqref{shrink:scales}
+and the numbers \(x\) and the preceding depths are
+common to the calculations at the two time lengths.
+In each comparison write \(M\) for the actual rounded
+spatial period in native units.
+
+The pressure per physical volume is nonincreasing
+in every coordinate. Bound the difference by
+taking the lower box at the first time and the
+upper box at the second, then the opposite choices.
+The extensive terms in \eqref{shrink:asymptotic},
+the logarithms removed by the recursion and the
+reference subtraction all cancel before taking the
+continuum limit. After multiplying by \(t_s s^2\),
+the factors on the remaining logs are
+\(1+O(1/M)\) at the first time and
+\(\ell_s^{-2}(1+O(1/M))\) at the second.
+The two terms linear in the aspect ratio,
+\(-D a b/2\), therefore cancel to an error
+\(O(s^{-\theta}/M)=o(1)\). Indeed the rounded
+aspects are \(t_s/s\) and \(t_s'/s\) up to the
+same relative error \(O(1/M)\). Moreover
+\(\sigma=B s(1+O(1/M))\). The remaining logs in
+\eqref{shrink:asymptotic} have size \(O(\ell_s)\),
+so the second one after multiplication costs \(o(1)\).
+We obtain
+\begin{align*}
+  Q^0(t_s,s,s)-\ell_s^{-2} Q^0(t_s',s,s)
+   &=\log\left[
+        \mathcal K (\epsilon_s t^3)^{-\gamma}
+                      (\log(1/\epsilon_s))^\iota\right]+o(1).
+\end{align*}
+The left side equals
+\(\log S(t_s\mid s,s)-\ell_s^{-2}\log S(t_s'\mid s,s)\)
+and lies between \(1-\ell_s^{-2}\) times the first
+logarithm and that logarithm itself. Since
+\(\ell_s^{-2}O(\ell_s)=o(1)\), this proves
+\eqref{shrink:trace}.
+
+Finally place the weight
+\(\epsilon_s^\gamma(\log(1/\epsilon_s))^{-\iota}\)
+at each \(y_i=s^{1-\theta} E_i(s,s)\).
+Multiply this measure by \(e^{-y}\) and send
+\(y\) to \(e^{-y}\in[0,1]\). Equation~\eqref{shrink:trace}
+gives convergence of all nonnegative integer moments,
+including the total mass, to those of the image of
+\[
+             \frac{\mathcal K}{\Gamma(3\gamma)}
+                    e^{-y}y^{3\gamma-1}\,\dd y ,
+                     \qquad y>0 .
+\]
+Polynomial approximation gives weak convergence on
+the compact interval. The limiting measure has no
+atoms, so one may undo the weight on every bounded
+interval of \(y\) to get \eqref{shrink:number}.
+The right side is positive for every \(z>0\) and
+the weight per level tends to zero. This proves the
+last assertion.
+\end{proof}

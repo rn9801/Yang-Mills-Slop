@@ -1,0 +1,155 @@
+\section{Ground energy and the thermal trace on a strip}
+\label{pustrip:section}
+
+The simple leading entry also yields a strict thermodynamic
+inequality with just one spatial period sent to infinity.
+The strictness will follow from the short-period coefficient
+and analyticity at finite spatial periods.
+
+Use either theory of Theorem~\ref{pugraph:gap}. Write
+$Q$ for its normalized logarithm of the partition function,
+so that
+\[
+        Q(t,v,w)=t\,a(v,w)+\log S(t\mid v,w),
+        \qquad a(v,w)=\log\eta_0(v,w).
+\]
+Put $A$ equal to $a_p$ of Theorem~\ref{sunheat:theorem}
+or $a_{\rm H}$ of Theorem~\ref{higgsheat:theorem},
+respectively.
+
+\begin{proposition}\label{pustrip:statement}
+The function $a(v,w)$ is real analytic and strictly
+convex in each variable separately. There is a finite
+convex function
+\[
+                 p(w)=\lim_{u\to\infty}\frac{a(u,w)}{u}.
+\]
+For each $v,w>0$ we have
+\begin{equation}\label{pustrip:thermal}
+ \lim_{u\to\infty}\frac{\log S(v\mid u,w)}{u}
+                    =f(v,w)=a(v,w)-v p(w)>0 .
+\end{equation}
+The convergence is locally uniform, also after any
+fixed number of derivatives in $v$. The energy and entropy per unit
+length given by $-\partial_v f$ and
+$f-v\partial_v f$ are positive and strictly decreasing
+in $v$. For fixed $w>0$ as $v\downarrow0$ these three
+quantities satisfy
+\[
+ f(v,w)\sim\frac{A w}{v^2},\qquad
+ -\partial_v f(v,w)\sim\frac{2A w}{v^3},\qquad
+ f(v,w)-v\partial_v f(v,w)\sim\frac{3A w}{v^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+We first verify analyticity of the leading entry. Consider
+the product
+\[
+              D(z;v,w)=\prod_{i\ge0}(1-z\eta_i(v,w))
+                        =\sum_{j\ge0}d_j(v,w)z^j .
+\]
+It is entire in $z$ by the trace bound at time one.
+On any compact rectangle of positive $v,w$ take $C\ge1$
+bounding that trace. For integers $k\ge1$ the power
+sums $p_k=\exp Q(k,v,w)$ are bounded by $C^k$.
+By symmetry and the trace representations in each
+variable, the same bound holds in modulus with either
+one of $v,w$ complex with real part in the rectangle,
+the other real. These are holomorphic extensions in
+that single variable.
+The recursion
+\[
+              j d_j=-\sum_{k=1}^j p_k d_{j-k},\qquad d_0=1,
+\]
+gives bounds $C^j$ there, while for real arguments
+the elementary symmetric sums have modulus at most
+$C^j/j!$. Parametrize two slightly smaller intervals by
+$c_i+b_i\cos\theta_i$ with $c_i>b_i>0$.
+As in Proposition~\ref{sunentropy:analytic} shift the
+contour in the variable of largest absolute frequency.
+The Fourier coefficients in the two angles satisfy
+\[
+       |\widehat d_j(k)|\le
+        C^j\min\{(j!)^{-1},e^{-\delta|k|_\infty}\}
+              \le\frac{C^j}{\sqrt{j!}}e^{-\delta|k|_\infty/2}
+\]
+for a common $\delta>0$. Thus the Fourier series and
+the series in $z$ converge normally for bounded $z$
+on a smaller product of strips. Inverting the angular
+parametrizations at interior points gives joint
+analyticity of $D$. Since its first zero is simple
+by Theorem~\ref{pugraph:gap} and continuous in the
+two real arguments, the implicit function theorem
+gives real analyticity of $a$.
+
+In fact $Q(u,v,w)-u\,a(v,w)$ and every fixed spatial
+derivative of this difference are exponentially small
+as $u\to\infty$ on compact sets of $v,w$. To see this
+write $u=n c$ with $n$ an integer and $1\le c\le2$.
+Use the same determinant argument with $\eta_i^c$
+in place of $\eta_i$. All complex neighborhood bounds
+above hold uniformly for this range of $c$, using
+$p_k=\exp Q(c k,v,w)$ and a common bound on $p_1$.
+They also give continuity in $c$ by the same normally
+convergent Fourier series. In this determinant replace
+$z$ by $z e^{-c a(v,w)}$ and divide by $1-z$, using
+the removable value at $z=1$. The zero there persists
+on the complex neighborhood by the identity theorem.
+On the real compact set the quotient has no zero on
+$|z|\le 1+\delta$ for a common $\delta>0$ by
+Theorem~\ref{pugraph:gap}. By continuity it has the
+same property on a smaller complex neighborhood.
+The coefficient of $z^n$ in minus $z$ times its
+logarithmic derivative is, on real arguments,
+\[
+             e^{Q(nc,v,w)-nc\,a(v,w)}-1 .
+\]
+It is $O((1+\delta)^{-n})$ by the contour formula,
+uniformly on the smaller neighborhood. Taking the
+logarithm after adding one and using Cauchy estimates
+proves the derivative assertion.
+
+By symmetry, $Q(t,v,w)$ is separately convex and
+$Q(t,v,w)/v$ is nonincreasing in $v$. These follow
+from the positive power sums, using the logarithmic
+convexity of the sum and monotonicity of the corresponding
+sequence norms. Also $Q(t,v,w)/t\to a(v,w)$ as
+$t\to\infty$, by extracting the largest entry. Thus
+$a(v,w)$ is separately convex, and $a(v,w)/v$ is
+nonincreasing. A supporting affine lower bound for
+$a(\cdot,w)$ shows that the limit $p(w)$ is finite.
+Convexity in $w$ passes to that limit, so it is
+continuous. The convergence to $p$ is locally uniform
+by monotonicity. The same reasoning gives local
+uniformity for the extraction of $a$.
+
+Now use the exact identity
+\[
+ \frac{\log S(v\mid u,w)}u
+           =\frac{Q(u,v,w)}u-v\,\frac{a(u,w)}u.
+\]
+This proves the limit in \eqref{pustrip:thermal}
+with $f\ge0$. The derivative assertion just proved
+applies to the first term, and the second term is
+linear in $v$ with locally uniformly converging slope.
+The short-period coefficient is uniform
+for large $u$ with $w$ fixed and $v$ small. Passing
+first to $u\to\infty$ thus gives the asserted
+equivalent for $f$ at zero. This excludes an affine
+$a(\cdot,w)$ even on an interval, by analyticity.
+Convexity is therefore strict. Likewise $f(\cdot,w)$
+is strictly convex with derivative strictly negative,
+since it is nonincreasing as a limit of nonincreasing
+functions. This proves $f>0$, also giving both
+strict assertions for the energy. The entropy is
+positive and its derivative is $-v\partial_{vv}f$,
+nonpositive and not identically zero on any interval.
+Finally bound $\partial_v f$ by the secants to
+$(1\pm\delta)v$ and then send $\delta\downarrow0$
+to obtain the two remaining equivalents.
+\end{proof}
+
+This result keeps the width $w$ finite. It supplies no
+uniformly positive entropy per unit area as both
+spatial periods tend to infinity.

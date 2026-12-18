@@ -1,0 +1,453 @@
+\section{Arbitrary spatial aspect ratio}
+\label{puasp:section}
+
+We remove the restriction on $v/w$ in
+Theorem~\ref{puvol:theorem}. Density of rational ratios
+and continuity of the trace would allow a degeneracy at
+an irrational ratio. Instead we choose a sequence of bare
+rectangles approaching the desired shape for which all
+the retained section spaces in the proof are the same.
+
+\begin{theorem}\label{puasp:theorem}
+The conclusions of Theorem~\ref{puvol:theorem} hold for
+all $v,w>0$. Moreover $\eta_1/\eta_0$, interpreted as zero
+for a single entry, is bounded strictly below one on
+every compact subset of $(0,\infty)^2$.
+\end{theorem}
+
+Only the pure Wilson steps are varied in the proof. We
+need uniform bounds on the retained actions and the
+contraction for a change of remainders with prescribed
+data held fixed. In particular no universality assertion
+for a new anisotropic continuum theory is used. The bare
+action, the bare transfer and the limiting function $Q$
+are the original isotropic ones.
+
+\subsection{Rectangular steps}
+
+Take a fixed sufficiently large odd integer $L$. In one
+step let $l_i\in\{L,L+2,L+4\}$ be the three directional
+dilations and put
+\[
+       B=(l_1l_2l_3)^{1/3},\qquad (x')^2=B x^2 .
+\]
+For a prefix of steps write $P_i$ for the product in
+direction $i$, $P=(P_1P_2P_3)^{1/3}$ and $\tau_i=P_i/P$.
+Assume
+\begin{equation}\label{puasp:shape}
+                   1/2\le\tau_i\le 2
+                \qquad\text{at every prefix}.
+\end{equation}
+In particular for any consecutive sublist its directional
+products divided by their geometric mean are in $[1/4,4]$.
+Blocks are centered boxes of side counts $l_i$ with the
+corresponding rectangular centered filters. Straight paths
+for the $i$th link have length $l_i$. In the normalized
+block noise use $\kappa/(2Bx^2)$. At a level of coupling
+$x$ use all thresholds and cutoffs of
+\eqref{sunbridge:scales} at $x$ itself.
+
+\begin{lemma}\label{puasp:step}
+For a pure Wilson start, the uniform bounds and contraction
+of Proposition~\ref{sunbridge:step} hold for the preceding
+lists of steps when the final coupling is small enough
+and the periods contain the required comparison boxes.
+The same holds for the uniform short-term and time-record
+bounds used in Lemma~\ref{puvol:local}. The constants can
+be chosen independently of the number and order of steps
+under \eqref{puasp:shape}.
+\end{lemma}
+
+\begin{proof}
+We give the changes in the free calculation, the prescribed
+coefficients and the estimates for the local integration.
+
+\para{Free filters}
+Use only the gauge coordinates in
+Section~\ref{flat:section}. Put $\mathbf l=\diag(l_i)$
+and $\mathbf P=\diag(P_i)$. The counting factors are
+exactly $B^3$ in one step and $P^3$ for the prefix.
+In the cumulative filter put
+\[
+ b_{\mathbf P}(k)=\prod_{i=1}^3
+       \left(\frac{\sin(P_i k_i/2)}
+                       {P_i\sin(k_i/2)}\right)^J,\qquad
+ E_{i,\mathbf P}(k)=\sum_{t=0}^{P_i-1}e^{itk_i}.
+\]
+Use $f_{a,I}=b_{\mathbf P}\prod_{i\in I}E_{i,\mathbf P}$.
+The alias range has $|m_i|\le(P_i-1)/2$ at momentum
+$k_m=\mathbf P^{-1}(p+2\pi m)$. The filters compose by
+the same telescoping identities, and
+$q_i(k)E_{i,\mathbf P}(k)=q_i(\mathbf P k)$ gives
+\eqref{flat:commute}. The bounds
+\eqref{flat:filters}--\eqref{flat:sine} hold with the
+geometric mean $P$ throughout their right sides, since
+$P_i/P$ is bounded above and away from zero. This also
+applies to the products of suffixes in the noise terms.
+
+With $s(p)=P^2\Delta(\mathbf P^{-1}p)$ one has
+$s(\mathbf l^{-1}p)=s'(p)/B^2$. For a nonprincipal
+one-step alias the bound in \eqref{flat:scaledpole}
+holds with $B$ in place of $L$ by the same sine estimate.
+The coefficient of the alias sum in \eqref{flat:covrec}
+is $B^{-4}$, one factor from coupling and three from
+counting. Thus the prefix bare contribution has coefficient
+$P^{-4}$, and the successive noises have the same formula
+with the products on their suffixes. The $i$th principal
+numerator and the identity for the pole are
+\[
+ \begin{split}
+ \alpha_i&=P^{-2}(b_{\mathbf P}b_{\mathbf P}^*
+               E_{i,\mathbf P} E_{i,\mathbf P}^*)
+                                  (\mathbf P^{-1}p),\\
+ h_G&=\frac1{(b_{\mathbf P} b_{\mathbf P}^*)
+                                  (\mathbf P^{-1}p)}
+        -\sum_{i=1}^3\frac{q_i^* q_i R_i}{\alpha_i\widehat G_i}.
+ \end{split}
+\]
+Indeed $\sum_i q_i^*q_i/\alpha_i$ equals $s$ times
+the first term of the second line. The remainders have
+the same uniform analytic bound since a propagated noise
+after $a$ steps costs at most $C L^{-2a}$. All lower
+bounds for the real regularized symbols and their bounded
+analytic inverses follow as in \eqref{flat:split}--\eqref{flat:hh}.
+In particular $h_G(0)=1$, $\widehat G_i(0)=\tau_i^2$,
+and the metric \eqref{flat:metricdef} has
+\begin{equation}\label{puasp:metric}
+               H_{ij,ij}(0)=(\tau_i\tau_j)^{-2}.
+\end{equation}
+It is uniformly elliptic with the same type of exponential
+bounds.
+
+\para{Columns and positive completion}
+Use \eqref{flat:column} and \eqref{flat:Tdef} with
+$B^{-4}$ in place of $L^{-4}$, rectangular aliases,
+and the line factors just defined. The auxiliary entry
+$G_{4,l}$ used only in the weights $W_l$ of
+\eqref{flat:lambda} may be taken to be the average of the
+three entries $G_{i,l}$. It has the same pole with positive
+regularized numerator and the required bounds. To check
+regularity at the principal alias, the one-step numerator
+is
+\[
+   a_i=B^{-2}b_0b_0^* e_{i,0} e_{i,0}^*
+                              \widehat G_{i,0},
+      \qquad \widehat G'_i=a_i+s'R'_i
+\]
+in the notation of Section~\ref{flat:columns}. This follows
+from the scaling of $s$. Consequently the two quotients
+$(W_l-C_{i,l})/s'$ there are unchanged with $B$ replacing
+$L$. Likewise $Y_0=b_0b_0^* h'_G/h_{G,0}$ and
+\[
+ [B^{-4}Y_0 f_{2,0}^*H'f_{2,0}]_{ij,ij}
+       =[H_0]_{ij,ij}
+            \frac{a_i a_j}{\widehat G'_i\widehat G'_j}.
+\]
+These are exactly the cancellations for the two columns.
+The one-step alias estimates use
+$|e_{i,l}|\le C B$ and
+$|q(k_l)|\le C(1+|l|)/B$ with the same summable weights.
+In particular \eqref{flat:Aest} and \eqref{flat:Test}
+hold as bounds with $B$, with respective principal values
+$1/l_i$ and $l_i l_j/B^4$ at zero. The value of $\Psi$
+there is $1/(l_i l_j)$ by \eqref{puasp:metric} and
+$\tau'_i=\tau_i l_i/B$. The mixed distance is
+$|\mathbf l^{-1} z-y|_1$ for input site $z$ and output
+site $y$. Summing residues costs exactly $B^3$ and each
+fine difference gains $C/B$.
+In \eqref{flat:transfer} the principal quotient
+$q_i(k_0)/q_i(p)$ equals $1/E_{i,\mathbf l}(k_0)$
+and the zeros for the other quotients have the
+original orders. In \eqref{flat:affine} use the above
+principal values in place of $L^{-s_X}$ and the argument
+$\mathbf l^{-1}(z+t_I)$. Indeed the regularized
+numerators are even, the principal line phases in
+direction $i$ now use $1-1/l_i$, and the off-diagonal
+terms still contain at least two differences.
+
+The counting identities \eqref{flat:stationary} and
+\eqref{flat:dual} follow by multiplication with these
+same factors. The gauge part of Lemma~\ref{flat:factor}
+uses only the two contractions and their exterior degree
+two. The final symmetry average may use the group of
+coordinate reflections alone. Thus \eqref{flat:deficit}
+holds for the deficit with $B T^*H^{-1}T$. The extra
+fine difference and the counting factor $B^3$ give
+$\|C_f w\|^2\le C B^{-2}\|A_\perp w\|^2$ in
+\eqref{flat:perp}. The rest of
+Section~\ref{flat:positive} is pointwise matrix algebra
+with these bounds. The same uniformly bounded completion
+constants work for all steps, and \eqref{flat:rows}
+has the indicated isometries and bounds with $B$.
+Changing the metric on the complementary space preserves
+\eqref{puasp:metric} since $\delta(0)=0$.
+The rooted tree and conditional gap proof in
+Section~\ref{flat:tree} uses only the gradient identity,
+trees of depth $O(L)$ and stencils of size $O(L)$.
+These are unchanged for the rectangular blocks.
+
+
+\para{Energy and local analytic branch}
+Use the pure plaquette and bond-noise part of
+Proposition~\ref{sunenergy:prop}. Center the rectangular
+blocks at $\mathbf l y$. The smoothing weights have
+maximum at most $B^{-3}$ and are centered in each axis.
+Use comparison boxes of sides comparable to $B$. The
+axial fallback can use enclosing cubes, enlarging the
+fixed multiple of $L$. The path-pair bound counts at
+most $C B^4$ pairs per edge out of order $B^6$, and any
+edge of the parallel straight paths has at most $C B$
+uses. Thus the alignment and plaquette transfer estimates
+retain $C B^{-1}\sum c_H(U_p)$ with constants independent
+of $L$. The rooted comparison and analytic guards use
+path lengths at most $C_L$. The frame derivative on
+constant links has zero mean by centering. The rooted
+derivative has the same form $Q+d'_0\psi$ with the
+rectangular filter. Reversal in all three axes still
+kills a constant quadratic term of the predictor logarithm.
+Individual axis reflections preserve the predictor law.
+
+Use these reflections for the orientation average in
+Section~\ref{energy:section}, with the same choice on
+both uses of each level. Each complete reflected identity
+holds by the free equations and actual path reversal.
+The bare action is Wilson in all channels. Count $l_i$
+fine steps for a mixed path along a coarse link in
+direction $i$. The discarded tails at fixed $L$ retain
+bounds $C_L e^{-c_L b_x}$. With $B$ in the temperature
+factors, \eqref{energy:flat-mismatch} follows from
+\eqref{flat:isometry}--\eqref{flat:pull}. In
+\eqref{energy:affected} the mixed row contributes
+$C B^{-3/2}$ and the output rows use
+$B^{-1/2}\cdot C B^{-1}$ by the plaquette transfer.
+The short boxes have bounded overlap since each
+directional dilation is at least $L$. Also $t'/t\le
+\sqrt B$. Thus the reserve estimates still apply by
+taking $L$ large and then the noise threshold large.
+For unaffected patches the axial and path estimates
+with $T=t x^{-1/8}$ give
+$C_L(1+b_x)^C(tT^2+t^2T)$ and exponentially small tails
+as in Section~\ref{sunbridge:exact}. The conditional
+precision uses the local tree inequalities verified
+above. The remaining predictor and transported
+analytic error bounds have the same powers of $x$,
+since only fixed-$L$ stencil bounds enter at that stage.
+
+
+\para{Classical tests and the coefficient recursion}
+For the prefix with ratios $\tau_i$ use as comparison
+action at tree order the sum of the Wilson plaquette
+terms with coefficients $(\tau_i\tau_j)^{-2}$.
+These are bounded above and away from zero. The bare
+comparison is the original action. At parameter $\theta$
+sample the fine link logarithms at
+\[
+       \theta \tau_i f_i\big(
+              \theta\,\diag(\tau_1,\tau_2,\tau_3)(z+e_i/2)\big)
+\]
+and use $B\theta$ and $\tau'_i$ for the output. The
+coarse sampling points then agree with the physical
+root geometry. The leading plaquette is
+$\theta^2\tau_i\tau_j$ times the continuum curvature.
+Thus the comparison action and the full free-metric
+base give the same order-four density
+$\frac12\sum_{i<j}|F_{ij}|^2$ by \eqref{puasp:metric}.
+The tests and position moments in
+Lemma~\ref{formal:moments} remain equivalent because
+the change of momentum coordinates and the three
+amplitude rescalings are invertible, and
+$\prod_i\tau_i=1$.
+
+These tests propagate in the tree calculation.
+Indeed the straight-path linear response on an affine
+profile uses the midpoint identity for a line of length
+$l_i$ and zero mean offset, while the endpoint-frame
+difference costs two differences by the vanishing mean
+on constants. The constant quadratic cancellation checked
+above gives predictor error $O_L(\theta^3)$.
+The first variation of the input action on the sample
+is $O_L(\theta^3)$ by its second order kinetic zero and
+the zero cubic constant moment. Applying the rooted
+inverse as in Lemma~\ref{formal:profiles} therefore gives
+stationary error $O_L(\theta^3)$ through these Taylor
+orders. The tree multiplier is $B$ and the number of
+residues is $B^3$. The factor $B^4$ preserves the
+order-four test at $B\theta$. In particular at every
+step the difference with the comparison action has
+all the required vanishing tree moments. At positive
+loops the absence of a one-link term uses constant color
+symmetry. Transversality removes the quadratic constant
+moment. Midpoint inversion removes the first quadratic
+moments and the cubic constant moment. These arguments
+require no permutation of the three axes.
+
+In \eqref{formal:tri} for the pure gauge calculation
+the multiplier is $B^{1-j'}$ at loop index $j'$.
+For a kernel of degree $d$ and $s$ moment gains the
+same Taylor subtraction as in Lemma~\ref{formal:diagonal}
+now bounds the diagonal by
+\[
+                   C B^{4-j'-d-s}.
+\]
+Indeed each fine difference costs $C/B$, there are
+$B^3$ residues, and an input diameter contributes
+at most its size divided by $\min l_i$ to the scaled
+diameter. The latter suffices since
+$\omega_{\rm out}/\min l_i\le\omega_{\rm in}$.
+For tree terms subtract the comparison kernels at
+their respective input and output shapes. Their
+bounded norms enter only the forcing. Thus the
+diagonal gains $L^{-3/4}$ as in
+Lemma~\ref{sunbridge:stability} after choosing $L$.
+The connected products have the same moment estimates
+since the columns and conditional inverses have the
+weighted bounds already proved. Induction in the
+triangular order gives \eqref{sunbridge:delay}, using
+$B\le L^2$ in each step. Only this bound is needed.
+For the realizations and null relations of
+Section~\ref{alg:section} use the linear lifts with
+the symmetry average restricted to reflections. In
+particular the quadratic tree part already agrees
+with the full metric base and new tree corrections
+start in degree at least three in the faces.
+
+
+\para{Remainder estimates}
+The changes in Section~\ref{sunbridge:exact} after the
+local energy and coefficient bounds are counts and
+projections. There are $B^3$ possible input residues
+at an output site. Projecting a tour of a cover scales
+its length by at most $1/\min l_i$ before rounding.
+The cover bound becomes
+\[
+        d_{R'}(\widehat X)\le C_{\rm p}
+                         (1+C L^{-1+\alpha} d_R(X))
+\]
+since $R/R'\le C B^\alpha$. A projected prescribed
+box has radius at most
+$C_L(D_x/L+b_x^2)=o(R')$. Hence the seed, rare
+and optional-factor estimates use the same powers,
+with spare exponent for the intervals of
+Lemma~\ref{puvol:local}. The isolated inherited term
+costs $e^{C_{\rm p}} B^{3-p_b/2}$ in normalized norm.
+All other changes are in the constants $C_L$ of
+\eqref{sunbridge:loss}, since the matching uses the
+same bounded Taylor orders, the same lifted path
+estimates, and the same lower bounds on periods.
+Decreasing the maximal coupling after fixing $L$ gives
+the stated contraction. The flat trace polynomial
+and the other extracted scalars are again proportional
+to the output volume, with the coefficient allowed to
+depend on the list of directional dilations. This proves
+the lemma.
+\end{proof}
+
+\subsection{Choosing independent side lengths}
+
+For $A,B_1\in\{L,L+2,L+4\}$ take the two rectangular
+steps
+\[
+             (A,B_1,A),\qquad(A,B_1,B_1).
+\]
+Their directional products are $(A^2,B_1^2,A B_1)$.
+The geometric mean product is $A B_1$, so at the end
+of the pair the relative shape has been multiplied by
+$(A/B_1,B_1/A,1)$. In particular the time factor is
+unchanged relative to the coupling.
+
+The two positive numbers
+\[
+              a=\log((L+2)/L),\qquad
+              b'=\log((L+4)/(L+2))
+\]
+have irrational ratio. The three positive odd integers
+$L,L+2,L+4$ are pairwise coprime, so a relation between
+positive integer powers of these two quotients is
+impossible. Hence sums of signed copies of $a,b'$
+approximate any real number. For instance subdivision
+modulo $b'$ gives nonzero integer combinations of
+arbitrarily small magnitude, and integer multiples of
+one such combination form a net. For a target logarithm
+of absolute value at most $1/L$, choose approximations
+of absolute value at most $2/L$. Their summands can be
+ordered so that every partial sum has absolute value at
+most $\max(a,b',2/L)$. Whenever both signs remain choose
+a sign opposite to the current sum, and at the end the
+remaining partial sums are monotone. This gives
+\eqref{puasp:shape} at every pair boundary for $L$
+large, and within a pair the additional ratios lie in
+$[L/(L+4),(L+4)/L]$. The number of pairs can always
+be made to tend to infinity by adding inverse pairs.
+
+
+\begin{proof}[Proof of Theorem~\ref{puasp:theorem}]
+Fix $v,w>0$ and take large even integers $M_1,M_2$ so that
+\[
+       y_0^2=\sqrt{\frac{vw}{M_1 M_2}},\qquad
+       c=\frac{v}{M_1 y_0^2},\qquad
+       c^{-1}=\frac{w}{M_2 y_0^2}
+\]
+have $|\log c|\le1/L$ and $y_0$ as small as needed.
+This is possible by rounding a common large multiple
+of $v,w$. Choose $u$ sufficiently large as in
+Section~\ref{puvol:section}, now an integer multiple of
+$8y_0^2$ so that both buffer endpoints are on the grid.
+Let $y=y_0 L^{-j/2}$. At the retained mesh
+choose spatial side counts $M_1 L^j,M_2 L^j$ and time
+step $y^2$. Choose a sequence of lists of the above
+pairs with relative shape $(c_n,c_n^{-1},1)$ tending to
+$(c,c^{-1},1)$ and with geometric mean products $P_n$
+tending to infinity. Use the isotropic bare Wilson
+lattice with
+\[
+             x_n^2=y^2/P_n .
+\]
+Its integer periods are obtained from the retained ones
+by multiplying in each direction by the corresponding
+directional product. Thus the bare time periods in the
+scaled units of \eqref{sunentropy:spectrum} are exact
+and the two bare spatial lengths in those units are
+$M_1 y_0^2 c_n$ and $M_2 y_0^2/c_n$. They tend to $v,w$.
+
+Use the indicated pairs to reach the retained mesh and
+$j$ ordinary cubic steps afterwards for the reset.
+The minimum period bound required in
+Lemma~\ref{puasp:step} holds throughout since directional
+lengths are uniformly comparable with their geometric
+means. All local reads at the retained layer use bare
+variables within $C_L y^2$ in physical distance by
+\eqref{puasp:shape} and geometric summation. The same
+retained spaces, hard tests, constants in the joining
+bound and bounds on interval weights now work uniformly
+in $n$ at each fixed $j$. The estimates at the last
+mesh of the reset are uniform in $j,n$ even though
+their coefficients can vary. The transfer and observation
+identities use only time translations by the buffer
+spacing and products of positive local sampling kernels.
+These translations are respected because the full
+time dilation is exactly $P_n$. The fixed-time trace
+and eigenvalue limits used in \eqref{puvol:near} hold
+along these bare rectangles by
+Proposition~\ref{sunentropy:analytic}. The proof of
+Theorem~\ref{puvol:theorem} from
+Lemma~\ref{puvol:reset} onwards now applies and gives
+simplicity at $(v,w)$.
+
+Finally the ordered entries $\eta_i(v,w)$, with zeros
+appended if necessary, are continuous. Along any sequence
+of spatial sections converging in the positive quadrant
+use continuity of $Q$, the uniform bound on any smaller
+positive trace power, and the diagonal subsequence and
+power extraction argument preceding \eqref{puvol:A}.
+This gives convergence to the unique list for the
+limiting section. Compactness and $\eta_0>0$ therefore
+give the last assertion.
+\end{proof}
+
+Consequently in \eqref{puwin:two} one may also use
+arbitrary integer rectangular sections with
+$(g^2U,g^2V)$ in a fixed compact subset of the positive
+quadrant. Indeed \eqref{puwin:levels} applies to every
+converging subsequence there, and
+Theorem~\ref{sunheat:theorem} gives $E_1(v,w)<\infty$
+throughout the quadrant.
