@@ -1,0 +1,30 @@
+\begin{corollary}\label{sunsmall:rank}
+For every \(v,w>0\), the positive spectrum in
+\eqref{sunentropy:spectrum} has infinitely many distinct
+entries. Equivalently the trace has infinitely many
+distinct exponents at every fixed transverse section.
+\end{corollary}
+
+\begin{proof}
+Let \(P_j(u,v,w)\) be the elementary symmetric sum of
+degree \(j\) in the entries \(\eta_i(v,w)^u\).
+It is real analytic by Newton's identities applied to
+the power sums \(e^{Q(ku,v,w)}\), \(1\le k\le j\),
+using Proposition~\ref{sunentropy:analytic}. The identities
+pass from finite sums by absolute convergence.
+If some section \((v_0,w_0)\) has fewer than \(j\)
+entries, then \(P_j(u,v_0,w_0)=0\) for every \(u>0\).
+For any integer \(l\ge1\),
+\[
+             0\le P_j(u,v,w)\le P_j(u/l,v,w)^l
+\]
+by nonnegativity of the terms. At fixed \(u\) the right
+side vanishes to order at least \(l\) in \(v,w\) at
+the specified section. Thus the left side vanishes to
+all orders and is identically zero by analyticity.
+Every section would have at most \(j-1\) entries.
+Cauchy--Schwarz in \eqref{sunentropy:spectrum} would
+give \(1+X_H(h)\le j-1\) for every \(h>0\), contradicting
+Theorem~\ref{sunsmall:theorem}. Finally each positive
+entry has finite multiplicity since the trace is finite.
+\end{proof}

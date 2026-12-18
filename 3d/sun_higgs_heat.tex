@@ -1,0 +1,314 @@
+\section{The high-temperature coefficient with one fundamental}
+\label{higgsheat:section}
+
+We now return to the original theory with one fundamental,
+including the fully broken case. Fix \(q\ge2\), \(\lambda>0\),
+and the parameters of Theorem~\ref{sungas:theorem}, keeping
+\(g_*\) fixed. Use physical lengths in terminal units and
+the zero-source partition functions of \eqref{sungas:bare}.
+Put \(d_A=q^2-1\), \(d_h=2q\).
+
+\begin{theorem}\label{higgsheat:theorem}
+For physical periods \(t_n,v_n,w_n\in a_n\Z\) tending to
+\(t,v,w>0\), the limit
+\begin{equation}\label{higgsheat:shape}
+ Q_{\rm H}(t,v,w)=\lim_{n\to\infty}
+ \left(\log Z_n(t_n,v_n,w_n)
+             -t_n v_n w_n\log Z_n(1,1,1)\right)
+\end{equation}
+exists. It is symmetric and real analytic, with
+\[
+   \exp Q_{\rm H}(t,v,w)=\sum_i \eta_i(v,w)^t,\qquad
+       \eta_0(v,w)\ge\eta_1(v,w)\ge\cdots>0.
+\]
+The list is for this theory at the fixed parameters.
+With \(E_i=\log(\eta_0/\eta_i)\),
+\(S_{\rm H}(t\mid v,w)=\sum_i e^{-t E_i}\), one has
+\begin{equation}\label{higgsheat:thermal}
+ \log S_{\rm H}(t\mid v,w)
+       = (a_{\rm H}+o(1))\,\frac{v w}{t^2},\qquad
+       a_{\rm H}=(d_A+d_h)\frac{\zeta(3)}{2\pi}
+                   \qquad (t\downarrow0),
+\end{equation}
+uniformly for \(v,w\ge t^{31/32}\).
+In particular \eqref{sunheat:count} holds with
+\(a_{\rm H}\) in place of \(a_p\), with the same
+uniformity at large energy density.
+\end{theorem}
+
+Thus each real scalar direction contributes the same leading
+thermal coefficient as one gauge color in three dimensions.
+The limit in this theorem is at fixed spatial periods.
+The theorem does not require a spectral gap in infinite
+volume.
+
+\subsection{Arbitrary physical periods}
+\label{higgsheat:periods}
+
+First take the limiting periods in \(\Z[1/L]\) and choose
+a fixed \(m\) large enough that their multiples by \(L^m\)
+are integers and their shortest such multiple dominates
+the prescribed fixed multiples of \(R_m\) in
+Section~\ref{sungas:section}. The same is true for the
+reference box of side one. Stop the exact marginal at
+level \(m\). The hypotheses on the periods for applying
+the step and the fixed-period convergence hold at every
+level \(j\ge m\). Indeed the periods in lattice units
+increase by \(L^{j-m}\) and \(R_j\) grows at most
+polynomially in \(j\). The proof of
+Theorem~\ref{sunfixed:torus} at this fixed \(m\) uses
+only those levels. Its local estimates and the winding
+comparisons hold with the lower bound on the shortest
+period, and the final dominance uses the actual number
+of sites. The mass coefficients are unchanged, as
+they were fixed on the cover before choosing the torus.
+In particular the exact calculation need never be
+continued on the smaller lattices with \(j<m\).
+The extracted zero-source logarithms above \(m\) are
+extensive with a common coefficient on both tori
+by the argument of Section~\ref{sunpr:section}.
+They cancel in \eqref{higgsheat:shape}. This proves
+convergence at the dense triples taken exactly.
+
+At finite cutoff the pressure after this subtraction,
+divided by the physical volume, is nonincreasing in each
+side by the transfer of Section~\ref{sunpr:section}.
+On a compact positive cube, bracket by a larger cube
+with endpoints in \(\Z[1/L]\). The normalized pressures
+at its two diagonal corners are bounded by the preceding
+argument, so the subtracted logarithms are uniformly bounded
+throughout it. They are separately convex on the grid
+by the transfer powers. Interior secant bounds therefore
+give local uniform Lipschitz bounds for the interpolants.
+This proves convergence for arbitrary approximating periods.
+The proof of Proposition~\ref{sunentropy:analytic} from
+the transfer powers onward applies with \(a_n\) as the
+grid spacing, using the actual scalar and gauge transfer
+at bare mesh \(a_n\) and the subtraction in
+\eqref{higgsheat:shape}. It gives the representation and
+joint real analyticity. In particular the individual
+positive relative powers converge in decreasing order
+with multiplicities by uniqueness of a decreasing list
+from all its positive power sums, extracting its
+successive largest entries by taking large roots.
+
+\subsection{The cylinder with scalar coordinates}
+\label{higgsheat:cylinder}
+
+For small \(t\) choose the least \(m\ge0\) with
+\(t L^m\ge(1+\log(1/t))^8\), and use
+\[
+       a_m=L^{-m},\qquad x=g_m=g_*\sqrt{a_m},\qquad
+       r_m=g_*^{\nu-2} x^2,\qquad l=1+\log(1/x).
+\]
+Here \(t L^m\asymp_L l^8\). In the native units of mesh
+\(a_m\) take \(P\asymp l^8\) integral as temporal period,
+or its square. The spatial periods \(S_1,S_2\) are
+positive multiples of an integer \(H_0\) with
+\[
+                       x^{-1/32}\le H_0<2x^{-1/32}.
+\]
+All fixed multiples of \(R_m=O(l^6)\) fit for small \(t\).
+Stop the exact recursion at level \(m\), from cutoff
+\(n\ge m\), using the representation \eqref{sungas:density}.
+The estimates here are uniform in \(n\) and all stated
+periods.
+
+Write \(u=n-m\) and let \(f_{h,u}\) be the log symbol
+of the flat scalar gradient Hessian in one real scalar
+direction,
+\[
+       f_{h,u}(k)=\log(d_0^*\widetilde H_h d_0)(k),\qquad
+       I_{h,u}=\int f_{h,u}(k)\frac{\dd^3 k}{(2\pi)^3}.
+\]
+Here \(\widetilde H_h\) is the scalar block of the
+curvature metric and \(d_0\) the forward gradient.
+The bounds through four derivatives for
+\(f_{h,u}-\log\Delta\) are those for \(R_u\) in
+Section~\ref{sunheat:sum}, by the same proof.
+Define
+\begin{equation}\label{higgsheat:site}
+ a_u^{\rm H}(x)=
+      2\log j+(d_A+d_h/2)\log(2\pi x^2)
+               -\tfrac12(d_A I_u+d_h I_{h,u}),
+                  \qquad j=1/\operatorname{Vol}_q .
+\end{equation}
+Here \(I_u\) is the one-color integral of
+Lemma~\ref{sunsmall:det}. The analogue of
+\eqref{sunheat:last} for the original unmarked integral is
+\begin{equation}\label{higgsheat:last}
+ \frac{\log Z_n(Pa_m,S_1 a_m,S_2 a_m)}{P S_1 S_2}
+      = c_{n,m}+a_u^{\rm H}(x)+\frac{a_{\rm H}}{P^3}
+                           +o(P^{-3})
+\end{equation}
+where \(c_{n,m}\) denotes the extensive extracted
+logarithms per level-\(m\) site, independent of the periods.
+
+\begin{proof}[Proof of \eqref{higgsheat:last}]
+The cost of dropping the masked exponents and forced
+sum for an upper bound, or restricting to all regular
+fields for the lower comparison, is at most
+\(x^{4\delta}+x^{P_{\rm err}}+e^{-x^{-\eps}}\)
+per level-\(m\) site by Theorems~\ref{sungas:theorem}
+and~\ref{sunfixed:torus}. Here \(P_{\rm err}\) denotes
+the fixed error power called \(P\) there. For the lower
+bound one uses the forced sum equal to one on that
+set and positivity of the actual marginal.
+These errors are \(o(P^{-3})\) for fixed \(\delta>0\).
+
+Use the spatially open boxes of Section~\ref{sunheat:box},
+of volume \(V=H_0^2 P\), with the same tree and the
+temporal holonomy \(G\). The tree rotations on all
+scalars preserve their real Lebesgue measure. In addition
+to \(Y\) use the root value \(\xi=h(0)\) and write
+\(h(z)=\xi+\varphi(z)\), \(\varphi(0)=0\).
+This change has unit Jacobian.
+Denote by \(D_G\) the gradient on the flat reference
+with all temporal wraps equal to \(G\), now in the
+fundamental representation. The comparison quadratic
+for \(\varphi\) keeps the direct internal edges and
+the scalar secondary rows internal to the spatial box,
+with the same strip convention as for \(Y\). Its
+matrix \(Q_{h,G}\) on the pinned variables satisfies
+\[
+  c\|D_G\varphi\|^2\le
+       (\varphi,Q_{h,G}\varphi)\le C\|D_G\varphi\|^2,\qquad
+                 c H_0^{-4}I\le Q_{h,G}\le C I .
+\]
+Indeed the gradient along each rooted tree path
+telescopes and the path length is \(O(H_0)\).
+Replace the Gaussian factor \(J_G\) of
+Section~\ref{sunheat:box} by
+\[
+       J_G^{\rm H}=J_G\,
+              \frac{(2\pi x^2)^{d_h(V-1)/2}}
+                         {\sqrt{\det Q_{h,G}}} ,
+\]
+using \(d_A\) gauge colors in \(J_G\).
+
+\para{Upper comparison}
+Drop crossing terms and noninternal rows. If any of
+the internal lengths, now including the potential
+lengths, exceeds \(x^{7/8}\), half of its direct cost
+is at least \(c x^{-1/8-\eps}\) in the exponent.
+The remaining direct site costs give integrals bounded
+by \(C\) per site on all scalar values by the large
+radius estimate of Theorem~\ref{sunfixed:torus}.
+As \(V\le C x^{-1/16}P\), this case is negligible
+compared with \(J_G^{\rm H}\ge e^{-C V l}\).
+Otherwise the following bounds hold in the box,
+\[
+   \|Y\|_\infty\le C H_0^2 x^{7/8}\le C x^{13/16},
+   \qquad
+   \|h\|_\infty\le r_m+C x^{7/16}\le C' x^{7/16}.
+\]
+The latter uses \(\lambda>0\) and fixed \(g_*\).
+Ignore the nonnegative potential terms in this
+case. Use the deletion procedure of
+Lemma~\ref{sunheat:gauss} for plaquettes and edges
+above \(x^{1-\eps}/8\), dropping their secondary
+read neighborhoods as well. For the retained scalar
+rows keep the affine gradient
+\[
+                 D_G\varphi + D_G\xi ,
+\]
+where \(D_G\xi\) is supported at temporal wraps.
+The error from the change in the link matrices
+is \(O(x^{13/16+7/16})=O(x^{5/4})\) per edge.
+The secondary transport error is bounded by
+\(C\mathcal P_l x^{13/16}x^{7/8}\) using the actual
+gradient bound and the path moments. Thus the
+squared-norm error per site in the exponent is at
+most \(C\mathcal P_l x^{7/8+5/4-2}
+=C\mathcal P_l x^{1/8}\).
+The gauge errors are bounded by
+\(C\mathcal P_l(x^{39/16-2}+x^{13/16})\).
+Use regularization \(x^{3/2}I\) on the remaining
+quadratic in \(Y,\varphi\). This costs at most
+\(C x^{3/2+7/8-2}\) per site on the indicated
+domain. After extension to all linear coordinates,
+the affine shift can only reduce the centered
+Gaussian integral at each \(\xi\), by completing
+the square with the regularization included.
+Integration in \(\xi\) uses a bounded ball.
+The rank cost per deletion remains polynomial in
+\(l\) and is absorbed as in Lemma~\ref{sunheat:gauss}.
+The resulting per-site errors are bounded by
+\(C(\mathcal P_l/H_0+x^{1/16})\).
+
+\para{Lower comparison}
+Restrict \(G\) and the spatial strip as in
+Lemma~\ref{sunheat:gauss}, including the scalar
+coordinates \(\varphi\) of the strip, and take
+\(|\xi|\le x H_0^{-30}\). These extra restrictions
+cost \(O(\mathcal P_l H_0 P)\) in the logarithm of
+the box integral. The same covariance and conditional
+mean estimates apply, now with the direct scalar
+gradients as well. Retain all linear curls and
+linear gradients of \(\varphi\) of length at most
+\(x^{1-\eps}/8\), at probability at least \(1/2\)
+for small \(x\). The tree bound gives
+\(\|h\|_\infty\le C H_0 x^{1-\eps}\). Restoring
+\(D_G\xi\) costs a vector error at most
+\(C x^2 H_0^{-60}\), and the nonlinear bounds above
+apply. The potential length is
+\(O(H_0^2 x^{2-2\eps}+r_m^2)\), well within the
+threshold, and its cost per site is
+\(O(H_0^4 x^{2-4\eps}+x^{-2}r_m^4)\).
+The omitted boundary rows are \(O(x)\) before
+squaring by the strip restrictions on links and
+scalars. Thus the lower estimate also holds
+with the indicated \(o(P^{-3})\) errors.
+
+\para{The additional determinant}
+The open-to-periodic rank cost in the scalar block
+is again \(O(\mathcal P_l H_0 P)\) in the log
+determinant. Spatial seam terms and strips affect
+only that many rows, and both forms have the same
+rooted lower bound by the internal tree.
+At periodic boundaries the real scalar block
+complexifies into \(d_h\) twist colors with phases
+of the real action of \(G\) on \(\C^q\).
+In each color the periodic determinant on pinned
+variables differs in logarithm by \(O(\log H_0)\)
+from the sum of \(f_{h,u}(\xi(n,\phi))\) over
+nonprincipal frequencies in Section~\ref{sunheat:sum}.
+Indeed enlarging by a unit entry at the root and
+restoring the missing row and column changes rank
+by at most two, and replacing the principal Fourier
+mode by one adds at most one to this rank. The two
+endpoints of the comparison have inverse polynomial
+lower bounds. The uncut metric may be used by
+ellipticity and the absolute path tails. Thus all
+the quadrature and phase bounds of
+Section~\ref{sunheat:sum} apply. Each scalar color
+gives the additional \(\zeta(3)/(2\pi P^3)\) in
+the upper estimate, attained to the same accuracy
+when \(|G-I|\le xH_0^{-30}\). This proves
+\eqref{higgsheat:last}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{higgsheat:theorem}]
+Take \(P=\lfloor t L^m\rfloor\) or \(\lceil t L^m\rceil\).
+For the first time argument bracket \(t\) by the
+corresponding values \(a_m P\), and for the second
+take \(t'=a_m\lceil t L^m\rceil^2\).
+Bracket the spatial lengths by positive multiples of
+\(a_m H_0\), possible since
+\(a_m H_0\le C_{g_*}a_m^{31/32}=o(t^{31/32})\).
+Apply \eqref{higgsheat:last} to the lower and upper
+triples in opposite orders and divide by the physical
+volume. As in Section~\ref{sunheat:countproof}, the
+common per-site terms cancel before passing to the
+limit \(n\to\infty\). Monotonicity of
+\(Q_{\rm H}\) divided by volume gives
+\[
+   Q_{\rm H}(t,v,w)-\frac t{t'}Q_{\rm H}(t',v,w)
+       =(a_{\rm H}+o(1))\,v w/t^2 ,
+\]
+since \(a_m P/t\to1\) and \(t/t'\to0\).
+This proves \eqref{higgsheat:thermal} by the
+normalized power sum bounds in
+Section~\ref{sunheat:countproof}. Its counting
+argument applies to these powers as well.
+\end{proof}

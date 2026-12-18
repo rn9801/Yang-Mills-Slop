@@ -1,0 +1,203 @@
+\subsection{The residual test for the full lattice space}
+\label{odd:fixedsection}
+
+At a fixed cutoff the same test has an interpretation for
+\emph{all} local gauge-invariant observations. This also gives a
+comparison between the test and the first excited eigenvalue on
+a finite spatial torus.
+
+\begin{proposition}\label{odd:fixed}
+Take a dyadic thermodynamic subsequence at a fixed \(n\ge0\)
+as in Section~\ref{sunlight:lattice}. Use the full reflection
+space there, with unit-time operator \(S=T_n^{L^n}\). Alternatively
+keep the spatial periods \(u,v\) fixed and sufficiently large
+dyadic, and take the time period to infinity through dyadic
+values. In this case use the gauge-invariant plane space of
+Corollary~\ref{odd:thermal} and
+\(S=(\mathsf T/\lambda_0)^{L^n}\). Write \(\Omega\) for the
+unit vacuum vector, respectively \([1]\) and \(\psi_0\).
+
+Apply the same normalized measurements to mesh zero, using
+the original variables there when \(n=0\). Form the residual
+law \(\nu_V\) and subspace \(\mathcal K\) of
+Section~\ref{suncond:residual} on this lattice, with periodic
+spatial coordinates in the second case. The subspace reduces
+the one-step transfer, and
+\begin{equation}\label{odd:fixedcomp}
+                      \|S|_{\mathcal K^\perp}\|\le e^{-c r}.
+\end{equation}
+Let \(z=\lim_{j\to\infty}\Gamma_j^{1/(2j)}\) using the
+corresponding residual law and the walks of
+Corollary~\ref{suncond:resolvent}. Then
+\begin{equation}\label{odd:fixedbound}
+           z\le\|S|_{\Omega^\perp}\|\le\max(z,e^{-c r}).
+\end{equation}
+On the cylinder the middle norm is
+\((\lambda_1/\lambda_0)^{L^n}\) for the largest transfer
+eigenvalue on the top vector's orthogonal complement, using zero
+if the restriction vanishes. The constant \(c>0\) is independent
+of the cutoff, the sufficiently small \(g\) and the allowed sides.
+\end{proposition}
+
+\begin{proof}
+First consider the cylinder. Its stationary plane process has
+density \(\psi_0^2\) on a plane and transition kernel
+\[
+    \frac{\mathsf T(x,y)\psi_0(y)}{\lambda_0\psi_0(x)}
+                       \,\dd\lambda_{\rm pl}(y),
+\]
+where \(\lambda_{\rm pl}\) is the plane reference measure.
+Between successive planes draw the temporal links conditionally
+with their original factors, independently for the different
+slabs. This is the time limit of the periodic laws. Indeed a
+fixed bounded observation in \(p\ge1\) successive steps gives
+an insertion kernel bounded in modulus by its supremum times
+\(\mathsf T^p\) pointwise. It is Hilbert--Schmidt and thus
+bounded. Closing with the remaining transfer powers and passing
+to the top projection as in Corollary~\ref{odd:thermal} gives
+exactly the stated process. Reflection exchanges past and future
+given the plane at zero. Their conditional independence identifies
+a bounded positive-time observation \(F\) with the plane vector
+\[
+                      \psi_0(x)\E(F\mid x_0=x).
+\]
+Here the time-zero plane is allowed in the positive half.
+Indeed scalar products of these vectors are the reflected
+pairings, by conditional independence. A one-step forward
+shift acts as \(\mathsf T/\lambda_0\) by the transition
+formula. Gauge-invariant plane functions give a dense set
+of vectors since \(\psi_0>0\) almost everywhere.
+
+On the full lattice the convergence of the microscopic laws on
+fixed finite sets is in total variation. To see the strengthening
+of the local argument of Section~\ref{sunlight:lattice}, the
+conditional density on such a set is a continuous function of
+its finite exterior neighborhood with values in \(L^1\) of
+the reference measure. The microscopic quartic gives domination
+on compact sets of exterior data and the normalizer is strictly
+positive. The exterior laws are tight. On each compact set the
+conditional densities have finite nets in \(L^1\), so their
+mixtures are precompact in \(L^1\) by the convex hull argument of
+Theorem~\ref{suncond:reduction}, with the exterior tail contributing
+at most its probability to the norm. The local weak limit identifies
+every cluster point. This proves the claim. The cylinder has the
+same property, also directly by the bounded insertion estimate
+above, which is uniform for observations of supremum at most one.
+The fixed-depth measurements on any finite region are a fixed
+Markov kernel on a finite enlargement. Hence all these local
+joint laws converge in total variation as well.
+
+For both spaces the finite residual marginals are absolutely
+continuous against product Haar. At \(n=0\) this follows from
+the microscopic conditional densities and Haar disintegration,
+and at \(n>0\) also from the last transition. The residual
+reflection pairing follows from disjointness of opposite
+measurement regions as in \eqref{suncond:residualpair}. Thus
+all bounded invariant functions of admissible \(V_B\) give
+vectors in \(\mathcal K\), by the finite graph argument there.
+This includes the periodic graph on the cylinder. Integer-time
+translation preserves \(\mathcal K\), so it reduces the
+self-adjoint \(S\) and also its positive \(L^n\)-th root, the
+one-step transfer.
+
+Take any bounded local gauge-invariant \(F\) in the microscopic
+positive half. For large integer \(j\) put \(X_j=\tau_j F\)
+and let \(B\) contain the residual links anchored within
+distance \(j-b_1'\) of the translated box as in the proof of
+Theorem~\ref{suncond:reduction}. At a finite period indexed by
+\(i\) denote the conditional means of \(X_j\) given \(V\)
+and \(V_B\) by \(u_i,v_i\), respectively. Use
+\eqref{odd:conditionalcov} and \eqref{odd:localized}, whose
+proofs apply on the rectangles of Corollary~\ref{odd:thermal}.
+In the second estimate the prescribed exterior tiles need only
+be frozen with their fixed margins, regardless of their number.
+Then
+\[
+ \begin{aligned}
+ \|[X_j]-[v_i]\|_{\mathrm{refl},i}^2
+ &\le \E\big|\E_V((\Theta X_j)X_j)-(\Theta u_i)u_i\big|
+                       +\|u_i-v_i\|_2^2 \\
+ &\le C_F e^{-c r j}.
+ \end{aligned}
+\]
+Here \([v_i]\) uses its microscopic conditional lift. The identity
+before taking absolute values is the one in the proof of
+Theorem~\ref{suncond:reduction}, and
+\(\|u_i-v_i\|_2^2\le2\|F\|_\infty\|u_i-v_i\|_1\).
+The prefactor may depend on \(F,n,g\) and the fixed spatial
+periods, independently of \(j\).
+
+For fixed \(j\), let \(p_i,p\) denote the densities on \(V_B\)
+at finite period and in the limit, and \(h_i,h\) those of the
+corresponding complex measures weighted by \(X_j\). These
+converge in \(L^1\) by local total variation convergence.
+The limit conditional mean \(v\) can be taken invariant by
+the residual site gauges and bounded by \(\|F\|_\infty\).
+Then
+\[
+       \int |v_i-v|p_i\le \|h_i-h\|_1+
+                                  \|F\|_\infty\|p_i-p\|_1.
+\]
+Boundedness also gives convergence in second norm with weight
+\(p_i\), thus in the reflection seminorm. Passing to the limit
+and reducing \(c\), we obtain
+\[
+       \operatorname{dist}(S^j[F],\mathcal K)
+                                    \le C_F e^{-c r j}.
+\]
+The spectral theorem on the reducing complement now proves
+\eqref{odd:fixedcomp}. Bounded local gauge-invariant observations
+are dense, using truncation in the full reflection space.
+Finally the single-trace density proof and the norm-convergent
+walk expansion of Corollary~\ref{suncond:resolvent} apply
+unchanged. On the cylinder auxiliary plaquettes for the two
+holonomies can be taken on distinct later spatial planes.
+Consequently \(z=\|S|_{\mathcal K\ominus\C\Omega}\|\), giving
+\eqref{odd:fixedbound}.
+\end{proof}
+
+
+\begin{corollary}\label{odd:bottom}
+Let \(q>2\) and \(g=g_*\) be sufficiently small. Use any
+thermodynamic limit in the first case of
+Proposition~\ref{odd:fixed} or the continuum enlargement of
+Theorem~\ref{suncond:reduction}, with
+\(S=e^{-\mathsf H_{\rm ext}}\) and \(\Omega=[1]\) in the
+latter case. In both cases
+\begin{equation}\label{odd:bottomformula}
+   e^{-2r^2}\ \le\
+   \lim_{j\to\infty}\Gamma_j^{1/(2j)}
+           \ =\ \|S|_{\Omega^\perp}\|\ \le\ 1 .
+\end{equation}
+Under the parameter choices of Theorem~\ref{sundeep:theorem},
+the first lower bound on this norm can be strengthened to
+\(e^{-C g^2}\) with \(C\) fixed. The infimum of the energy
+on the vacuum complement is exactly the negative logarithm
+of the limit. This includes the possibility of zero.
+\end{corollary}
+
+\begin{proof}
+Use Theorem~\ref{sunlight:theorem} with
+\(D=\lceil r^{-2}\rceil\) and \((a,b)=(1,2)\). For sufficiently
+small \(g\), \eqref{sunlight:range} holds and there is nonzero
+spectral weight at energies in \([1/D,2/D]\). In the continuum
+the space of Section~\ref{sunlight:space} embeds with its
+time translations into the enlargement used here by taking
+the same joint subsequence of Gram limits. In both settings
+the stated spectral interval lies strictly between zero and
+\(c r\), so its subspace lies in \(\mathcal K\ominus\C\Omega\)
+by \eqref{odd:fixedcomp} or \eqref{suncond:complement}.
+Consequently the norm there is at least \(e^{-2r^2}\), strictly
+larger than the norm bound on \(\mathcal K^\perp\).
+This proves \eqref{odd:bottomformula} by the residual test.
+The same argument with \eqref{sundeep:band} gives the
+strengthening. The energy assertion follows from the spectral
+theorem, using the positive transfer spectrum at a fixed
+cutoff.
+\end{proof}
+
+The equality in \eqref{odd:bottomformula} is for these
+particular spaces. We have not identified this spectral
+infimum with that of the smaller continuum space generated
+by the scalar density and phase current. Nor does the
+formula bound the limit strictly below one.

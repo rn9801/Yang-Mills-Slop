@@ -1,0 +1,690 @@
+\section{Uniform removal of the cutoff on a finite spatial torus}
+\label{suncyl:section}
+
+The charged estimate of Corollary~\ref{odd:thermal} is uniform
+in the spatial periods. For the full spectrum including neutral
+states we can prove a weaker bound that still survives removal
+of the microscopic cutoff. The spatial periods in this section
+are kept finite.
+
+Use the hypotheses of Theorem~\ref{odd:thm}, for any \(q\ge2\).
+On a spatial torus of sufficiently large dyadic physical periods
+\(u,v\) write \(\mathcal A=uv\) and let \(\mathsf T_n\)
+be the one-step positive transfer operator of
+Section~\ref{sunpr:section} for the original theory with
+one fundamental. Write \(\lambda_{0,n}>\lambda_{1,n}\ge0\)
+for its largest and second eigenvalues, with zero allowed
+on the orthogonal complement of the invariant plane space.
+A constant denoted by \(C\) below may depend on \(g_*\) and
+the fixed parameters, including \(q\), and may increase.
+It is independent of \(u,v,n\) and the time period.
+
+\begin{theorem}[Gap on a cylinder]\label{suncyl:theorem}
+There is a finite \(C\) such that for every \(n\)
+\begin{equation}\label{suncyl:gap}
+       \frac{\lambda_{1,n}}{\lambda_{0,n}}
+                     \le \exp\{-a_n e^{-C\mathcal A}\}.
+\end{equation}
+For fixed sufficiently large integer \(h\) and integers
+\(t\ge h\) in physical units, the normalized transfer trace
+satisfies
+\begin{equation}\label{suncyl:trace}
+ 0\le
+ \Tr\left[(\mathsf T_n/\lambda_{0,n})^{t/a_n}\right]-1
+            \le \exp\{C\mathcal A-(t-h)e^{-C\mathcal A}\}.
+\end{equation}
+The normalized traces have limits as \(n\to\infty\) at each
+such \(t\), with simple leading eigenvalue one. In particular
+the ratio \(d_n(t,u,v)\) in \eqref{sunpr:ratio} tends to zero
+exponentially in \(t\) uniformly in \(n\) at fixed \(u,v\).
+\end{theorem}
+
+The proof has two parts. First we show that two events on
+widely separated spatial planes of a periodic cylinder cannot
+be nearly disjoint in probability unless one has small marginal
+probability. For this step we exchange the two copies of the
+field over a time interval at a fine but \emph{fixed} mesh.
+The signed sum in \eqref{sungas:density} needs control in
+both directions under that exchange. We give the argument
+below. The second part constructs two plane events using just
+the top two transfer eigenfunctions. The construction is
+insensitive to how many further eigenvalues are near the top.
+
+\subsection{Exchange of two time intervals}
+
+Use a physical time period \(4k\) with \(k\) a sufficiently
+large dyadic integer. Take two independent copies of the
+zero-test fields \(\omega=(\sigma^1,\sigma^2)\) at mesh \(m\)
+as in Section~\ref{suncond:section}, with \(n>m\). Denote
+their product law by \(\mathbb P_m\). Let \(\mathcal E\)
+exchange the variables whose anchors are in times
+\([k,3k)\) between the copies, with a positive link anchored
+at its initial site. This preserves the product reference
+measure and is an involution. We use \(\mathbb E_m\) for
+expectation under \(\mathbb P_m\).
+
+\begin{lemma}\label{suncyl:exchange}
+One can fix \(m\) sufficiently large depending only on the
+fixed parameters, and choose \(\theta>0\) and a finite \(C\)
+such that the density ratio
+\[
+ R_{\mathcal E}
+    =\frac{\dd(\mathbb P_m\circ\mathcal E^{-1})}
+                     {\dd\mathbb P_m}
+\]
+obeys
+\begin{equation}\label{suncyl:inversemoment}
+                    \mathbb E_m R_{\mathcal E}^{-\theta}
+                                         \le e^{C\mathcal A}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the local estimates let \(g=g_m\) and use the large cells,
+small cells, \(u_0,J,R,Q\) of Section~\ref{suncond:section}.
+We specify when a constant may depend on \(m\). The estimates
+there apply on our rectangular tori. The local comparison
+formulas require a lower bound on the shortest side, and the
+reflection argument uses even counts of tiles on each axis
+as in Corollary~\ref{odd:thermal}. Choose the large time
+intervals in the grid to have the two exchange faces as
+cutting planes, subdividing the two half periods separately.
+This is possible since \(J a_m\to0\).
+
+\para{The set of changed predicates}
+Let \(A_0\) consist of the large cells in two layers on
+both sides of each exchange face. Write \(U\) for the
+corresponding set of small cells. In particular
+\[
+                |A_0|+|U|\le C_m \mathcal A .
+\]
+Declare all cells in \(A_0\) bad, and let \(\mathcal D_1\)
+be the set of other large cells which are bad in either
+copy, using threshold \(u_0\). This designation is unchanged
+by \(\mathcal E\). A defect anchored outside \(A_0\)
+uses variables all on the same side and keeps its value
+up to the permutation of the copies. For every specified
+set \(A\) outside \(A_0\) we have
+\begin{equation}\label{suncyl:many}
+        \mathbb P_m\{A\subset\mathcal D_1\}
+                               \le e^{-c g^{-\eps/2}|A|}.
+\end{equation}
+Indeed use \eqref{suncond:many}, assigning each witness to
+a copy and retaining at least half in a single copy. Absorb
+the \(2^{|A|}\) choices by increasing \(m\). The constant
+\(c>0\) is independent of \(m\).
+
+Define islands \(P_i\) with this common bad set
+\(A_0\cup\mathcal D_1\) as before. For sets \(A\) of large
+cells put
+\[
+  M(A)=|A|+\sum_{x\in P(A)}\sum_{\ell=1}^2
+                              (|h_x^\ell|^2-1)_+ ,
+\]
+where \(P(A)\) includes ten layers in large cells. It is
+also unchanged by exchange. The repair proof of
+Lemma~\ref{suncond:repair} applies to each copy separately,
+on the same islands for both. Indeed every length anchored
+outside the indicated bad cells is at most \(u_0\) in both
+copies. Declaring further cells bad preserves the required bounds
+on the new collars and the same comparison cost per cell.
+The comparison for the product of the forced sums thus has
+cost at most \(\exp(C_0 g^{-5}M(A))\) for repairs of islands
+whose bad cells have union \(A\). The same holds after
+exchange, since the product reference measure is preserved.
+Here and below \(C_0\) denotes a constant independent of
+\(m\), which may increase.
+
+Write \(S_2(\omega)=S(\sigma^1)S(\sigma^2)\) for the
+product of the forced sums at zero probes. Use the length
+\(\ell(U,A)\) of \eqref{suncond:R}, with value zero
+for the empty set. We claim that for fixed positive
+\(C_0,c_0\), independent of \(m\), almost surely
+\begin{align}
+ \frac{|S_2(\mathcal E\omega)|}{|S_2(\omega)|}
+ &\le e^{\eta |U|+C_0 g^{-5}M(A_0)}
+                        \mathcal R,\qquad \eta=g^{10}, \notag\\
+ \mathcal R
+   &=\sum_{A\subset\mathcal D_1}
+           \exp\{C_0 g^{-5}M(A)-c_0\ell(U,A)\}.
+                                          \label{suncyl:queue}
+\end{align}
+The same bound will apply to the reciprocal. In particular
+the estimate is uniform in the length of the exchanged
+interval.
+
+\para{Two lists on one set of islands}
+For clarity we give the modifications of
+Section~\ref{suncond:forced} needed for
+\eqref{suncyl:queue}. Use a doubled lattice of vertices
+\((x,\ell)\) with \(\ell\in\{1,2\}\). Index the original
+and exchanged lists by \(b=0,1\), respectively. In list
+zero the support of a label in copy \(\ell\) is
+\(X_\alpha\times\{\ell\}\). In list one apply
+\[
+                  (x,\ell)\longmapsto(x,\vartheta_x\ell)
+\]
+to this support and to the recorded flags, where
+\(\vartheta_x\) is the transposition in the exchanged
+interval and the identity elsewhere. Use the corresponding
+permutation on the actual flags of \(\mathcal E\omega\).
+The permutation is a bijection, so all required coverages
+and exclusions for the exchanged sum are precisely those on
+these transformed sets. Coefficients in list one are the
+actual coefficients evaluated on \(\mathcal E\omega\).
+In both lists use the original spatial and temporal small-cell
+footprints \(Y_\alpha\) of \eqref{suncond:hit}, without
+doubling the small cells. When a footprint misses \(U\),
+all arguments and predicates see the same permutation, since
+the footprint is connected and includes every read. Identify
+the label with its corresponding label on the other list
+in that case. Use separate copies otherwise.
+
+Let \(D_i^b\) be the doubled flag set on island \(i\) in
+list \(b\). Outside \(U\) the two flag sets agree. Use
+the indices \(I\) for which \(D_i^0\cup D_i^1\) is
+nonempty. Within each list form the groups in the proof of
+\eqref{suncond:leaf}, using all possible selections covering
+the prescribed sets \(D_i^b\), regardless of the numerical
+values of their weights. In particular, a recorded set must
+be a subset of the flags to be covered. A group covers all
+flags on a nonempty set \(T_C\subset I\) of islands, and
+is connected by incidence with those islands. All labels
+on one island in a selection belong to a single group,
+including when they occur in different copies of the field.
+If \(D_i^b\) is empty for an index \(i\in I\), put in
+list \(b\) a single extra group with \(T_C=\{i\}\),
+weight one and no ordinary label. It has no exclusions
+other than the island coverage. This is possible only on
+an island meeting \(U\).
+
+Take the union of the two group lists, identifying groups
+of common labels with the same covered islands. Two groups
+can occur together exactly when their \(T_C\)'s are disjoint
+and their doubled supports are disjoint. Give groups absent
+from a list weight zero on that list. Then the two covering
+polynomials on \(I\) equal \(S_2(\omega)\) and
+\(S_2(\mathcal E\omega)\), respectively. For \(B\subset I\)
+use the repaired original field, retaining the islands in
+\(B\) and also those outside \(I\) unchanged. The original
+list restricted to \(T_C\subset B\), evaluated on this field,
+gives the product of the two full repaired sums. Indeed
+the remaining flags are exactly the corresponding \(D_i^0\).
+All groups that can acquire nonzero coefficients upon the
+other repairs were included, since every recorded flag
+of such a group is among these remaining flags.
+
+For each island meeting \(U\) choose a cell of \(P_i\cap U\)
+as a marker. Include its marker in \(Y_C\) whenever
+\(i\in T_C\), in addition to the ordinary footprints in that
+group. Keep \(y_C\) equal to the sum of the ordinary footprint
+sizes and \(p_C=\sum_{i\in T_C}|P_i|\), counting small cells.
+Thus \(|Y_C|\le y_C+p_C\). This convention ensures that
+the two weights coincide on every group missing \(U\).
+It covers even the case when one list acquires a new flag
+on an island but the old group on that island read only
+distant sites. A repair changes an original coefficient
+only if its footprint meets the island, and an exclusion
+of two groups with disjoint covered islands requires
+intersecting footprints.
+
+The estimate \eqref{suncond:group} still holds. The
+elementary hit cost is multiplied by at most four before
+adding the island vertices. For a hit at a marker, root
+the connected tree bound at its island vertex. At most
+one such vertex has that marker, with
+\[
+       |P_i|\ge c(J/R)^3,\qquad
+                  e^{-c'|P_i|}=o(g^{10}).
+\]
+The unused exponential in \(p_C\) thus pays the desired
+small hit, including the extra groups with no ordinary
+label. All other hits have the original elementary root
+estimate. More explicitly the extra group has \(y_C=0\),
+\(v_C=1\), with the empty product convention. A nonempty
+group is determined by its elementary vertices and their
+island incidences within a list. At most a factor two for
+the two lists is needed in the tree bound.
+
+Use now the telescoping recursion \eqref{suncond:leaf}
+with the original weights as the reference and the exchanged
+weights as the initial list. The marker convention has
+preserved all its hypotheses. In particular on deleting
+\(T_C\) from \(B\), the region to be added is contained in
+\(Y_C\cup\bigcup_{i\in T_C}P_i\) of size at most
+\(y_C+p_C\), and this set is connected. Thus
+\eqref{suncond:queue} holds unchanged. For a record of
+deletions, let \(A\) be the union of their bad cells
+outside \(A_0\). As in the proof of \eqref{suncond:Smark},
+\[
+    \ell(U,A)\le C_0\sum_C(y_C+p_C),\qquad
+    \sum_C p_C\le C_0 J^3 (|A|+|A_0|).
+\]
+The sums here are over the groups deleted in that record.
+Use the comparison on the product of repaired sums,
+\(M(A\cup A_0)\le M(A)+M(A_0)\), and the same absorption
+of \(p_C\) as in \eqref{suncond:Smark}. Summing the
+weighted records at each \(A\), including the empty
+record when \(A\) is empty, proves \eqref{suncyl:queue}.
+
+\para{An area bound in fractional moment}
+The regular exponential in the density changes only in
+terms whose footprints cross the exchange faces. For the
+base and the prescribed short exponents these lie in \(U\)
+with their arguments, by the fixed short radii and
+\(R\ll J\). In the sum over both fields the remaining
+terms cancel by the exchange. The direct costs have the
+same quadratic upper bound in the scalar norms as in
+Lemma~\ref{suncond:repair}, and the selected rows are
+bounded by \(C_0 t\) before squaring. A longer \(E\) that
+can change in this sum has a connected footprint meeting
+\(U\). Its total contribution is bounded by \(C_m |U|\)
+using the hit conversion in \eqref{suncond:hit} with the
+regular error norm. Consequently the right side of
+\eqref{suncyl:queue} times the regular comparison is
+at most
+\[
+                e^{C_m\mathcal A+C_0 g^{-5}M(A_0)}
+                                      \mathcal R .
+\]
+All terms of this bound are invariant under \(\mathcal E\).
+The same argument starting on the exchanged field proves
+this pointwise upper bound on \(R_{\mathcal E}^{-1}\)
+almost everywhere. Positivity uses the full measured
+density as in \eqref{suncond:ratio}.
+
+Take \(\theta=g^5\). By \eqref{suncond:tail},
+\[
+        \mathbb E_m e^{2C_0 M(A_0)}\le e^{C_m\mathcal A}.
+\]
+We claim also that
+\begin{equation}\label{suncyl:fraction}
+                 \mathbb E_m\mathcal R^{2\theta}
+                                    \le e^{C_m\mathcal A}.
+\end{equation}
+Use subadditivity, Cauchy--Schwarz,
+\eqref{suncyl:many} and \eqref{suncond:tail} as in
+\eqref{suncond:fraction}. The expected weight of a
+fixed set \(A\subset\mathcal D_1\), including the
+indicator of this containment, is bounded by
+\[
+        e^{-c g^{-\eps/2}|A|-2c_0\theta\ell(U,A)}.
+\]
+We must allow a root set \(U\) of arbitrary area in
+summing this bound.
+
+Tour a shortest tree with \(U\) contracted, starting and
+ending at the root, using each edge twice. Break the tour
+at each visit to the root. Retain each of the prescribed
+small cells for \(A\) at its first visit only, skipping
+all other intermediate vertices. Discard empty lists.
+This gives an unordered collection of disjoint ordered
+lists of these cells. Charge each list the distance from
+\(U\) to its first point and the successive ordinary
+graph distances between its points. The sum is at most
+\(2\ell(U,A)\), since between visits to the root the
+walk uses actual edges in the original graph. For a list
+of length \(s\ge1\), summing these distance weights at
+exponent \(c_0\theta\) costs at most
+\[
+                         |U|(C_0\theta^{-3})^s .
+\]
+Indeed the first point can use any root in \(U\), and
+subsequent displacements use the polynomial volume bound
+on the periodic small-cell grid. Each prescribed point
+identifies its large cell. The disjoint nonempty lists
+are distinct, so summing unordered collections gives the
+upper bound
+\[
+  \exp\left\{|U|\sum_{s\ge1}
+               \big(C_0\theta^{-3}e^{-c g^{-\eps/2}}\big)^s\right\}.
+\]
+For \(m\) large the base is less than \(1/2\), proving
+\eqref{suncyl:fraction}. Finally apply Cauchy--Schwarz
+to the two moment estimates. Fix this \(m\) henceforth,
+absorbing its constants into \(C\). This proves
+\eqref{suncyl:inversemoment}.
+\end{proof}
+
+\subsection{A lower estimate for two plane events}
+
+Let \(E\) and \(G\) be gauge-invariant events of the
+microscopic variables of the planes at times 0 and \(2k\)
+respectively. The plane variables are the site fields and
+the two spatial link directions. Write \(\mathbb P\)
+for the zero-test law on this periodic box, including the
+block samples when present. We claim that there exist
+fixed \(p>1\) and \(c>0\) such that
+\begin{equation}\label{suncyl:plane}
+ \mathbb P(E\cap G)
+ \ \ge\ e^{-C\mathcal A}\big(\mathbb P(E)\mathbb P(G)\big)^p
+                           -e^{C\mathcal A-c k}
+\end{equation}
+for all \(n\), with no regularity assumptions on the events.
+
+First suppose \(n>m\). For \(f=\one_E,h'=\one_G\) use
+\eqref{odd:conditionalcov} and \eqref{odd:localized}
+on the rectangular torus. Let \(B_1,B_2\) consist of
+terminal links anchored within distance \(k/4\) of
+the respective planes. Then
+\[
+ \left|\E(f h')-
+        \E\big(\E_{V_{B_1}} f\,\E_{V_{B_2}} h'\big)\right|
+                                   \le e^{C\mathcal A-c k}.
+\]
+Indeed \eqref{odd:conditionalcov} bounds the error at
+fixed residual data in mean absolute value. Apply
+\eqref{odd:localized} to each mean and use the bound
+by one on the other. Here \(c\) may include \(r_*\)
+since \(g_*\) is fixed. To check the dependence of the
+prefactor, use the rectangular argument in the proof of
+Corollary~\ref{odd:thermal}. The number of prescribed
+tiles at either plane with fixed tile margin is at most
+\(C\mathcal A\). In the path estimate
+\eqref{odd:path}, at most that many distinct vertices
+of a simple path are excluded before charging its
+remaining vertices, and there are at most \(C\mathcal A\)
+choices of the initial tile. In the comparison with the
+exterior of \(B_i\) stop on its first approach as in
+Corollary~\ref{odd:localmean}. All probability estimates
+outside these margins and the counting degree are unchanged.
+This gives precisely the indicated prefactor bound, independent
+of the cutoff.
+
+Conditional on \(\sigma_m\), the two sets of residual
+arguments are independent. This follows by the cone
+estimate in Section~\ref{sunscale:local}, since the
+physical enlargements by the remaining kernels have
+bounded radius. The same argument shows that
+\[
+ a(\sigma_m)=\E(\E_{V_{B_1}} f\mid\sigma_m),
+   \qquad b(\sigma_m)=\E(\E_{V_{B_2}} h'\mid\sigma_m)
+\]
+are supported respectively strictly outside and strictly
+inside the exchanged time interval for large \(k\).
+Thus the expectation of the product of the two residual
+means is \(\E(a b)\). Each function lies in \([0,1]\)
+and their expectations are \(\mathbb P(E),\mathbb P(G)\).
+On the independent pair put \(H=a(\sigma^1)b(\sigma^2)\).
+By H\"older and Lemma~\ref{suncyl:exchange},
+\[
+  \mathbb E_m H
+     \le \big(\mathbb E_m H R_{\mathcal E}\big)^{\theta/(1+\theta)}
+                    \big(\mathbb E_m R_{\mathcal E}^{-\theta}
+                         \big)^{1/(1+\theta)} .
+\]
+But \(\mathbb E_m H R_{\mathcal E}=\mathbb E_m(H\circ\mathcal E)
+=\E(a b)\). This proves \eqref{suncyl:plane} with
+\(p=1+1/\theta\).
+
+For the finitely many \(n\le m\) exchange at the microscopic
+mesh directly. The log density ratio in either direction is
+bounded above by \(C\mathcal A+C\sum |h_x|^2\) on the two
+layers of sites incident to each face, in both copies.
+Indeed only crossing gradients and plaquettes can change.
+For a fixed finite quadratic tilt of any set of sites
+\(B\) the exponential moment of \(\sum_B |h_x|^2\) at
+that tilt is at most \(e^{C|B|}\). To see this, perform
+the radial integration by parts of the proof of
+\eqref{suncond:moment} at power two under each intermediate
+tilt. Choose a site of maximal second moment. There the
+kinetic contribution is nonnegative by Cauchy--Schwarz
+and maximality. The quartic controls this maximal second
+moment uniformly, since its square is bounded by the fourth
+moment. Integrate the derivative of the logarithm of the
+tilted integral in the tilt parameter. This gives the
+claimed exponential moment, with constants bounded over the
+finite range of meshes. The same H\"older argument with
+the original indicators gives \eqref{suncyl:plane}, even
+without the subtracted error for these depths.
+
+\subsection{Using the two largest eigenfunctions}
+
+\begin{proof}[Proof of Theorem~\ref{suncyl:theorem}]
+Put
+\[
+         A=(\mathsf T_n/\lambda_{0,n})^{1/a_n},
+         \qquad \mu=(\lambda_{1,n}/\lambda_{0,n})^{1/a_n}.
+\]
+This positive self-adjoint operator has norm one and a
+nonnegative kernel. Write \(Z(t)=\Tr A^t\) temporarily.
+For a fixed sufficiently large integer \(h\) there is
+a bound
+\begin{equation}\label{suncyl:tracebound}
+   1\le Z(h)\le Z(h)^2/Z(2h)=1+d_n(h,u,v)
+                                    \le D=e^{C_0\mathcal A}.
+\end{equation}
+The first two inequalities follow from the leading
+eigenvalue one and monotonicity of the trace. For the
+last inequality use the cancellation of volume terms in
+Section~\ref{sunpr:section}. On either rectangular torus
+the terminal integral at zero sources has logarithm
+bounded in absolute value by a constant times volume,
+as in \eqref{sunloc:pressure}. This is uniform in \(n\).
+In particular \(Z(t)\le D\) for integer \(t\ge h\).
+From now on all constants can depend on \(h\).
+
+Choose \(k\) dyadic, \(2k\ge h\), to be specified below.
+If \(\mu^{4k}\le1/2\) we already have
+\(-\log\mu\ge(\log2)/(4k)\), with the infinite value
+allowed. In the other case use orthonormal real top
+eigenfunctions \(\psi_0,\psi_1\) of \(A\) at \(1,\mu\),
+in the plane space with reference measure \(\dd x\).
+Both are gauge invariant by the Gauss projection, and
+\(\psi_0>0\) almost everywhere. Set
+\[
+ s(x)=\sqrt{\psi_0(x)^2+\psi_1(x)^2},\qquad
+ z(x)=\frac{(\psi_0(x),\psi_1(x))}{s(x)},\qquad
+                \dd\rho(x)=\tfrac12 s(x)^2\dd x .
+\]
+Under the probability \(\rho\), \(z\) is a unit vector
+in \(\R^2\) and \(\E_\rho zz^t=I/2\). Hence there are
+two subsets of the circle of mutual distance at least
+\(1/4\) each having probability at least a numerical
+\(c_0>0\). Indeed choose a ball of radius \(1/8\) about
+a unit vector \(a\) from a fixed finite cover having
+probability at least the reciprocal cover size. Use also
+the set \(|a\cdot z|\le\sqrt{3}/2\), of probability at
+least \(1/3\) by the second moment.
+
+Write \(K(x,y)\) for the kernel of \(A^{2k}\), and
+\(w(x)=K(x,x)\). Use the version obtained by composing
+two kernels of \(A^k\). Then
+\[
+        0\le K(x,y)\le\sqrt{w(x)w(y)},\qquad
+        \int w(x)\,\dd x=Z(2k)\le D .
+\]
+Intersect the two events just obtained with
+\(w(x)\le M s(x)^2\), where \(M=2D/c_0\). Each has
+remaining \(\rho\)-probability at least \(c_0/2\)
+since the common discarded probability is at most
+\(D/(2M)\). Denote these plane events by \(E,G\),
+placing them at times \(0,2k\) respectively. They are
+gauge invariant. The density of a single plane in the
+time period \(4k\) is \(A^{4k}(x,x)/Z(4k)\). It is at
+least \(s(x)^2/(2D)\) since \(\mu^{4k}>1/2\), by
+orthogonal projection of the row \(K(x,\cdot)\) onto
+\(\psi_0,\psi_1\). Thus each event has thermal probability
+at least \(c_0/(2D)\).
+
+On the other hand
+\begin{align*}
+ \int K(x,y)s(x)s(y)|z(x)-z(y)|^2\,\dd x\dd y
+    &=2\big((s,A^{2k}s)-1-\mu^{2k}\big)\\
+    &\le2(1-\mu^{2k}),
+\end{align*}
+by \(\|s\|_2^2=2\). The joint density of the two planes
+is \(K(x,y)^2/Z(4k)\). On \(E\times G\) this is at most
+\(M K(x,y)s(x)s(y)\), while \(|z(x)-z(y)|\ge1/4\).
+Consequently \eqref{suncyl:plane} gives
+\[
+        32 M(1-\mu^{2k})
+          \ \ge\ \mathbb P(E\cap G)
+          \ \ge\ e^{-C_1\mathcal A}-e^{C_2\mathcal A-c k}.
+\]
+Choose \(k\) the least dyadic integer above \(C_3\mathcal A\)
+with \(C_3\) sufficiently large. The last term costs
+at most half of the first and every lower requirement
+on \(k\) holds. Since \(M\le e^{C\mathcal A}\), this
+proves \(-\log\mu\ge(1-\mu^{2k})/(2k)\ge e^{-C\mathcal A}\),
+also allowing for the first case. This is \eqref{suncyl:gap}.
+Summing the eigenvalue powers beyond the first and using
+\eqref{suncyl:tracebound} gives \eqref{suncyl:trace}.
+
+Finally, at fixed \(u,v,t\) with \(t\ge h\), for an
+integer \(b\ge2\) the expression
+\[
+                \log Z(t)-\frac1b\log Z(bt)
+\]
+has a limit as \(n\to\infty\). Both the leading
+eigenvalue normalization and the volume terms of the
+ultraviolet integration cancel. The remaining rectangular
+terminal integrals converge by Theorem~\ref{sunfixed:torus}
+as in Section~\ref{sunpr:section}. The discarded logarithm
+divided by \(b\) is bounded by \(C\mathcal A/b\), proving
+convergence of \(\log Z(t)\). To see its spectral meaning,
+take a subsequence on which every ordered eigenvalue of
+\(A\) has a limit. The bound on the trace at \(h\)
+ensures summable domination of the ordered eigenvalue
+powers at every integer \(t>h\), by \((D/i)^{t/h}\)
+at index \(i\ge1\) counting the largest first.
+The traces at those times are sums of the limiting
+powers. Taking the initial trace bound at a slightly
+smaller fixed integer gives the same at \(h\) if desired.
+The leading eigenvalue is one and is simple by
+\eqref{suncyl:gap}. Since \(d_n(t,u,v)=Z(t)^2/Z(2t)-1\),
+the final assertion follows.
+\end{proof}
+
+The area dependence of \eqref{suncyl:gap} allows the bound
+to vanish when both spatial periods grow. In particular
+\eqref{suncyl:trace} does not imply the near-cubic
+inequality \eqref{sunpr:check}.
+
+\subsection{The continuum process at fixed spatial periods}
+
+Write \(\mathbb Z_L=\Z[1/L]\). For the rest of this section
+fix the transverse periods \(u,v\) in Theorem~\ref{suncyl:theorem}.
+Constants in the next assertions can depend on these periods.
+
+\begin{corollary}\label{suncyl:limit}
+At any fixed observed mesh the laws on finite time intervals
+converge in total variation as \(n\to\infty\) and the integer
+time period tends to infinity, jointly or in either order.
+This holds also for any fixed finite list of observed meshes.
+The corresponding limits of the ordinary generating functions
+with both contacts exist locally uniformly on a neighborhood
+of zero on each finite family of tests of bounded time support.
+Fixed measured polynomials may be inserted, with the same
+assertion. These conclusions use no spatial limiting procedure.
+
+Put \(A_n=(\mathsf T_n/\lambda_{0,n})^{1/a_n}\).
+For every real \(s>0\) one has
+\begin{equation}\label{suncyl:traceall}
+               \sup_{n\ {\rm sufficiently\ large}}\Tr A_n^s<\infty .
+\end{equation}
+The ordered eigenvalues of \(A_n\) converge, and their limiting
+powers sum to \(\lim_n\Tr A_n^s\) for each \(s>0\).
+The trace convergence extends to locally uniform holomorphic
+convergence for \(\Rea s>0\), with zero eigenvalues omitted.
+\end{corollary}
+
+\begin{proof}
+We record an observation about short physical periods.
+Take any positive \(s_0\in\mathbb Z_L\), possibly below
+the stated period threshold at mesh one. Choose \(M\)
+sufficiently large that \(s_0/a_M\) is an integer and
+at every level \(l\ge M\) the three native sides contain
+all required local comparison boxes. This is possible
+since the radii grow at most polynomially in \(l\).
+Apply the proof of Theorem~\ref{sungas:theorem} just
+through the transitions from \(n\) down to \(M\) on
+the rectangular box. The sides are divisible by \(L\)
+at every required transition. The period restriction was
+used for the finite local computations, all of which fit.
+Long labels keep the actual periodic exclusions. In the
+proof of convergence at fixed \(M\), all truncations of
+the prehistory and all contractions likewise take place
+only at levels \(l\ge M\).
+Thus the convergence and domination proof of
+Theorem~\ref{sunfixed:torus} applies at \(M\). At zero
+sources the limiting integral there is finite and strictly
+positive. All scalar normalizations down to \(M\) are
+extensive, by the same argument as in
+Section~\ref{sunpr:section}. The ratio with time periods
+\(s_0,2s_0\) therefore has a finite limit as \(n\to\infty\).
+This argument requires only \(n\ge M\).
+
+The inequality of \eqref{suncyl:tracebound} at time
+\(s_0\) gives \eqref{suncyl:traceall}, choosing \(s_0<s\).
+Order the eigenvalues nonincreasingly and take any
+coordinatewise convergent subsequence. If
+\(\Tr A_n^{s_0}\le C_{s_0}\), the power at index \(j\)
+with \(\Rea s\ge s_1>s_0\) is bounded by
+\(\min(1,C_{s_0}/j)^{s_1/s_0}\).
+This gives the claimed convergence along this subsequence
+and summability at every positive time. The limiting list
+is unique. Indeed its power sums at all sufficiently large
+integers are determined by Theorem~\ref{suncyl:theorem}.
+For example, weighting each eigenvalue by its \(h\)-th
+power gives a finite measure on \([0,1]\) whose polynomial
+moments are these sums. They determine every positive
+eigenvalue and its multiplicity. Missing entries are zeros.
+This proves the spectral assertions.
+
+For local observables first use fixed sufficiently large
+integer time period \(T\). The density at the finest of
+the fixed observed meshes converges in \(L^1\) by the
+fixed-volume argument and the remaining kernels are fixed,
+proving total variation convergence. In the presence of
+ordinary probes iterate the integral identity with the
+subtractions as in Corollary~\ref{sungas:contacts}. At
+any stopping mesh \(M\), the contribution of the finitely
+many missing levels below \(M\) to the subtractions has
+convergent coefficients. On each fixed test family the
+remaining integrals are holomorphic locally uniformly
+near zero. A polynomial of any fixed order in measured
+fields is allowed by the scalar tail estimates. More
+explicitly its conditional average given \(\sigma_M\)
+for \(M\) above the fixed observed levels is bounded,
+by the scalar cap and fixed Gaussian moments.
+The same convergence holds for products of lifts on
+disjoint cones, translated separately by elements of
+\(\mathbb Z_L\). Choose \(M\) still larger so that the
+translations are by multiples of \(a_M\). Through mesh
+\(M\) the grids coincide and the remaining shifted
+averages can be taken separately, as in the proof of
+Corollary~\ref{suncond:baryon}.
+
+Now place the entire microscopic observable, using the
+lift of all measured factors in a word, in the interior
+of a fixed slab of integer width \(w\), with all its
+read margins inside. Use its insertion kernel \(\widehat K\)
+normalized by \(\lambda_{0,n}^{w/a_n}\). If the measurable
+test of the observed variables has modulus at most one and
+there are no ordinary sources, the absolute kernel is bounded
+by that of \(A_n^w\). Hence its operator norm is at most
+one. With ordinary probes and fixed polynomials use the
+Hilbert--Schmidt identity \eqref{sunpr:HS} at side \(2w\).
+This bounds the norm uniformly in sufficiently large \(n\)
+on a small fixed polydisc by the fixed-period result just
+proved. In this identity opposite cones are disjoint and
+the integral contacts split. The same bound applies to
+amplitude derivatives on smaller polydiscs.
+
+Writing \(P_{0,n}\) for the top projection, the insertion
+at time period \(T>w+h\) differs from
+\(\Tr(\widehat K P_{0,n})\) in the normalized expectation
+by at most
+\[
+        2\|\widehat K\|_{\rm op}
+                 \exp\{C\mathcal A-(T-w-h)e^{-C\mathcal A}\}.
+\]
+Indeed close with \(A_n^{T-w}\) and use \eqref{suncyl:trace}
+also on the denominator. Taking the supremum over all
+bounded measurable tests of modulus at most one gives the
+total variation assertion. The same argument gives the
+locally uniform holomorphic assertion and convergence of
+the corresponding derivatives. This proves the joint
+limits.
+\end{proof}

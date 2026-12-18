@@ -1,0 +1,248 @@
+\subsection{Recovering the off-diagonal stress entries}
+\label{sunmatrix:section}
+
+For each cyclic ordering \(i,j,l\) of the three axes let
+\(a=p_i\), \(b_i=(p_j^2+p_l^2)^{1/2}\).
+Write \(P_i=T_{in}\), \(Q_i=T_{ii}-T_{nn}\) as above,
+where \(n\) is the unit vector in the transverse direction
+of \(p\). Put
+\[
+ {\cal O}=\{p\in(0,\infty)^3:\ p_i^2\ne b_i^2
+                                  \text{ for all }i\}.
+\]
+The notation \(O(s^\beta)\) throughout this subsection is in
+distributions, uniformly on bounded families of smooth tests
+supported in a compact subset of the indicated open set.
+All changes to squared coordinates below are diffeomorphisms
+on the open octant. Coefficients of stress combinations that
+depend smoothly on \(p\) multiply the distributions after
+Fourier transformation.
+
+\begin{lemma}\label{sunmatrix:bound}
+For each \(i\ne j\) one has
+\[
+                      M_{X_{ij},X_{ij}}=O(s^{3/2})
+                                        \quad\text{on }{\cal O}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the estimates just obtained,
+\begin{equation}\label{sunmatrix:input}
+ \begin{aligned}
+ M_{P_i,P_i},\ M_{Q_i,Q_i}&=O(s^{7/4}),\\
+ (p_i^2-b_i^2)M_{P_i,U}-p_i b_i M_{Q_i,U}&=O(s^2)
+ \end{aligned}
+\end{equation}
+for every stress component \(U\). The covariance matrix is
+symmetric by simultaneous inversion and exchange of the two
+ends, with the same symmetry for the subtracted constants.
+
+Suppose the conclusion holds with exponent \(\beta<7/4\)
+in place of \(3/2\) for all off-diagonal components. We
+will improve the exponent to
+\[
+                       \beta'=\tfrac12(\beta+7/4).
+\]
+One may start with \(\beta=-3\) directly from
+\eqref{suncover:extend}. In fact on a fixed ball about
+zero the Taylor remainder pairing of the dilated test
+is uniformly bounded, and on the exterior the bounded
+kernel costs at most the \(L^1\) norm of that test,
+\(O(s^{-3})\).
+
+First consider an increment in \(p_i\), keeping the transverse
+momenta fixed and requiring both endpoints in \({\cal O}\).
+For distinct positive longitudinal frequencies
+Lemma~\ref{suncover:mono} gives
+\begin{equation}\label{sunmatrix:increments}
+ \Delta_i M_{Q_i,X_{jl}}=O(s^{\beta'}),\qquad
+ \Delta_i M_{P_i,X_{ij}}=O(s^{\beta'}),\qquad
+ \Delta_i M_{P_i,X_{il}}=O(s^{\beta'}).
+\end{equation}
+Indeed both entries of the first pair are even in direction
+\(i\), while both entries in each of the other pairs are
+odd. The transverse coefficients do not change under the
+increment. In the Cauchy--Schwarz bound the two diagonal
+increments cost \(O(s^{7/4})\) and \(O(s^\beta)\) respectively
+by \eqref{sunmatrix:input} and the induction hypothesis.
+The errors of order \(s^{7/4}\) are within these bounds.
+For signed test families use a common nonnegative smooth
+cutoff dominating the absolute values of the real and
+imaginary parts and take differences of nonnegative tests.
+The same conclusions hold for increments in \(p_i^2\).
+All Jacobians on the tested compact subsets are smooth
+and strictly positive in absolute value. These are estimates on the open sets of pairs of frequencies,
+with no restriction of a distribution to a single frequency.
+
+\para{Three linear combinations}
+Put \(U_i=p_jp_l X_{jl}\) for each of the three choices of
+the complementary pair, and set
+\[
+ d_i=M_{U_i,U_i},\qquad d=\sum_i d_i,\qquad
+ h_i=d_i+d,\qquad W_i=U_j+U_l=p_i b_i P_i .
+\]
+Since \(M_{W_i,W_i}=O(s^{7/4})\), each mixed entry
+\(M_{U_j,U_l}\) equals \(-(d_j+d_l)/2+O(s^{7/4})\).
+Consequently
+\[
+ M_{W_i,U_i}=-\tfrac12 h_i+O(s^{7/4}),\qquad
+ M_{W_l,U_i}=\tfrac12(h_i-h_j)+O(s^{7/4}).
+\]
+In the coordinates
+\[
+  x=p_i^2,\qquad y=p_j^2,\qquad z=p_l^2,\qquad
+  \Delta_x=x-y-z,\quad\Delta_y=y-x-z,\quad\Delta_z=z-x-y
+\]
+the second line of \eqref{sunmatrix:input} and these formulas
+give
+\begin{align}
+ \frac{\Delta_x h_i}{x}
+       &=-2(y+z)\sqrt{yz}\,M_{Q_i,X_{jl}}+O(s^{7/4}),
+                                                  \notag\\
+ \frac{h_i-h_j}{z}
+       &=2\sqrt{x+y}\sqrt y\,M_{P_l,X_{jl}}+O(s^{7/4}).
+                                           \label{sunmatrix:relations}
+\end{align}
+Crucially the prefactor in the first line is independent of
+\(x\), and that in the second is independent of \(z\).
+
+Thus there exist distributions \(B_x(y,z),B_y(x,z),D_z(x,y)\)
+on the respective positive quadrants such that on \({\cal O}\)
+\begin{equation}\label{sunmatrix:reduced}
+ \Delta_x h_i=x B_x+O(s^{\beta'}),\qquad
+ \Delta_y h_j=y B_y+O(s^{\beta'}),\qquad
+ h_i-h_j=z D_z+O(s^{\beta'}).
+\end{equation}
+They may depend on \(s\). For example define \(B_x\) by
+averaging \(\Delta_x h_i/x\) with the smooth density
+\((y+z)^{-1}\chi(x/(y+z))\,\dd x\), where
+\(\chi\) has integral one and is supported in \((2,3)\).
+The entire averaging interval is away from all three exceptional
+planes. Compare to any compact test in \({\cal O}\) by
+\eqref{sunmatrix:increments} and \eqref{sunmatrix:relations}.
+To avoid equal frequencies first compare both to an average
+in a third interval farther to the right than either compact
+range, also away from the exceptional planes. This uses only
+smooth tests of two longitudinal frequencies and the transverse
+variables. The other two averages are constructed in the same
+way. In particular the distributions used on opposite sides
+of a plane in \eqref{sunmatrix:reduced} are the same.
+
+\para{Polynomial elimination}
+It remains to show \(B_x=O(s^{\beta'})\) on its entire
+positive quadrant. The other axes will follow by permutation.
+Eliminating \(h_i,h_j\) from \eqref{sunmatrix:reduced} gives
+\begin{equation}\label{sunmatrix:R}
+ {\cal R}=x\Delta_y B_x(y,z)-y\Delta_x B_y(x,z)
+             -z\Delta_x\Delta_y D_z(x,y)
+                     =O(s^{\beta'})\quad\text{on }{\cal O}.
+\end{equation}
+The expression defining \({\cal R}\) makes sense on the
+full positive octant. The estimate is only known away
+from the three planes. Each of the three summands is a
+polynomial of degree at most three in one of the coordinates,
+with distribution coefficients in the other two. We use
+this property to test the identity entirely by smooth tests
+off the planes.
+
+Fix \(y_0,z_0>0\), put \(x_0=y_0+z_0\) and take a small box
+about this point. Choose intervals \(I_x,I_y,I_z\) displaced
+slightly from the center, upwards for \(x\) and downwards
+for \(y,z\). They and the box can be chosen so that replacing
+\emph{any nonempty subset} of the coordinates of a point of
+the box by arguments in the corresponding intervals gives
+\(\Delta_x>0\) bounded away from zero, with all coordinates
+bounded below by positive constants. Indeed take each
+displacement of size \(h<\min(y_0,z_0)/4\) and all radii
+less than \(h/10\). Then \(\Delta_y,\Delta_z\) are strictly
+negative as well.
+
+For each coordinate choose an integral operator \(\Pi_x\)
+with kernel \(K_x(x,x')\) polynomial of degree at most three
+in \(x\), smooth and compactly supported in \(x'\in I_x\),
+reproducing every cubic or lower polynomial. One construction
+uses the inverse Gram matrix of \(1,x',x'^2,x'^3\) in a
+smooth nonnegative bump positive on a subinterval of \(I_x\).
+Use corresponding operators for \(y,z\). They commute, and
+the polynomial structure gives the exact distributional
+identity
+\[
+  {\cal R}=\big[1-(1-\Pi_x)(1-\Pi_y)(1-\Pi_z)\big]{\cal R}.
+\]
+Take a smooth test \(F(y,z)\) near \((y_0,z_0)\), and a
+compactly supported smooth approximate identity
+\(\psi_\epsilon(u)=\epsilon^{-1}\psi(u/\epsilon)\) of
+integral one. Test this last identity against
+\(F(y,z)\psi_\epsilon(x-y-z)\), supported in the box for
+sufficiently small \(\epsilon>0\).
+
+Every term on the right uses at least one projection.
+After transposing it the resulting test is supported in a
+fixed compact subset of \({\cal O}\). All its smooth seminorms
+are bounded independently of \(\epsilon\) for \(F\) in a
+bounded family. In fact in any one of the integrated
+coordinates use \(u=x-y-z\) as the variable of integration.
+Its Jacobian in absolute value is one, and all remaining
+derivatives then hit only smooth kernels and \(F\). Hence
+\eqref{sunmatrix:R} bounds the right side by
+\(O(s^{\beta'})\) uniformly in \(\epsilon\).
+
+On the left side integrate out the polynomial coordinate
+in each summand before applying its two-variable distribution.
+In the last two terms the factor \(\Delta_x=u\) gives a test
+tending to zero in every smooth norm by this same substitution.
+The first term tends to the pairing of \(B_x\) with
+\(-2z(y+z)F(y,z)\). Taking this limit at fixed \(s\) proves
+\(B_x=O(s^{\beta'})\), since this multiplier has no zero on
+the patch. The argument is uniform on bounded test families
+and a finite partition handles each compact subset of the
+positive quadrant. No value of a covariance on an exceptional
+plane has been used.
+
+Now \eqref{sunmatrix:reduced} gives \(h_i=O(s^{\beta'})\)
+on \({\cal O}\) for every \(i\). Since
+\(d=\frac14\sum_i h_i\), the same bound holds for all the
+\(d_i\), and division by the nonzero momentum factors proves
+the improvement. Iterating finitely many times gives the
+stated exponent. Indeed after five improvements starting
+at \(-3\) the exponent is \(7/4-(19/4)2^{-5}>3/2\).
+\end{proof}
+
+\begin{corollary}\label{sunmatrix:octant}
+On the full positive octant \(M_{U,V}=O(s^{3/2})\)
+for any two components of the traceless stress.
+\end{corollary}
+
+\begin{proof}
+First take \(U=V=X_{jl}\) and vary the complementary
+frequency \(p_i\). Near each point of the positive octant
+one can choose two disjoint intervals bracketing that
+frequency such that their products with a neighborhood
+of the transverse frequencies lie in \({\cal O}\).
+Indeed the three exceptional equations exclude only
+finitely many longitudinal frequencies at fixed transverse
+momentum. For any nonnegative test on the smaller patch
+compare its pairing to those obtained by leaving the
+transverse variables unchanged and averaging in these two
+intervals with smooth probability densities. The even
+increment inequality of Lemma~\ref{suncover:mono} bounds
+it from both sides by the corresponding nonresonant
+pairings up to \(O(s^{7/4})\). Lemma~\ref{sunmatrix:bound}
+gives the claim, also for signed tests by smooth
+domination and for compact subsets by a finite partition.
+
+Now the identities for \(M_{W_i,W_i}\) give the same
+bound for the mixed off-diagonal entries without any
+exceptional equations. In the second line of
+\eqref{sunmatrix:input} divide by \(p_i b_i\), first
+for \(U\) off-diagonal, then for \(U=Q_j\), using
+symmetry between the two ends. This bounds all entries
+with \(Q_i\) as well. Finally,
+\[
+ \frac{b_i^2 Q_i+2p_jp_l X_{jl}}{|p|^2}
+            = T_{ii}-\frac{\sum_k p_k^2 T_{kk}}{|p|^2}.
+\]
+Taking differences of these identities recovers every
+diagonal difference, completing the proof.
+\end{proof}

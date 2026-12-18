@@ -1,185 +1,159 @@
-"""Certified bounds for the eight half-period transfer steps.
+"""Exact rational certificate for the two-parity transfer test.
 
-Only Python integer operations enter the checks. Endpoints are multiples of
-10**-26. Products, quotients and square roots round outwards. The logarithm
-and exponential enclosures use absolutely convergent series with explicit
-remainders. No partition function of an interacting model is evaluated.
+Uses outward rounding only at square, fourth and cube roots.
+No interacting partition function is evaluated.
 """
-
+from fractions import Fraction as F
 from math import isqrt
 
-
-SCALE = 10**26
-
-
-def ceil_ratio(num, den):
-    return -((-num) // den)
+S = 10**14
+UNIT = F(1, S)
 
 
-class Interval:
-    def __init__(self, low, high):
-        assert low <= high
-        self.lo, self.hi = low, high
-
-    def __lt__(self, other):
-        return self.hi < exact(other).lo
-
-    def __gt__(self, other):
-        return exact(other) < self
-
-    def __add__(self, other):
-        other = exact(other)
-        return Interval(self.lo + other.lo, self.hi + other.hi)
-
-    __radd__ = __add__
-
-    def __neg__(self):
-        return Interval(-self.hi, -self.lo)
-
-    def __sub__(self, other):
-        return self + (-exact(other))
-
-    def __rsub__(self, other):
-        return exact(other) - self
-
-    def __mul__(self, other):
-        other = exact(other)
-        products = [x*y for x in (self.lo, self.hi) for y in (other.lo, other.hi)]
-        return Interval(min(products) // SCALE, ceil_ratio(max(products), SCALE))
-
-    __rmul__ = __mul__
-
-    def __truediv__(self, other):
-        other = exact(other)
-        assert other.lo > 0
-        return self * Interval(SCALE**2 // other.hi, ceil_ratio(SCALE**2, other.lo))
-
-    def __rtruediv__(self, other):
-        return exact(other) / self
-
-    def __pow__(self, exponent):
-        if type(exponent) is int and exponent >= 0:
-            result = exact(1)
-            for _ in range(exponent):
-                result *= self
-            return result
-        return exp(log(self) * exponent)
-
-    def __rpow__(self, base):
-        return exact(base) ** self
+def iroot(n, d):
+    """Largest integer r >= 0 with r**d <= n."""
+    assert n >= 0
+    if n == 0:
+        return 0
+    if d == 2:
+        r = isqrt(n)
+    elif d == 4:
+        r = isqrt(isqrt(n))
+    else:
+        assert d == 3
+        r = 1 << ((n.bit_length() + 2) // 3)
+        while True:
+            t = (2*r + n // (r*r)) // 3
+            if t >= r:
+                break
+            r = t
+    assert r**d <= n < (r+1)**d
+    return r
 
 
-def exact(value):
-    if isinstance(value, Interval):
-        return value
-    assert type(value) is int
-    return Interval(value * SCALE, value * SCALE)
+def root(x, d=2):
+    return F(iroot((x*S**d)//1, d), S)
 
 
-def sqrt(x):
-    x = exact(x)
-    assert x.lo > 0
-    return Interval(isqrt(x.lo * SCALE), isqrt(x.hi * SCALE) + 1)
+def up(x):
+    return root(x**4, 3) + UNIT
 
 
-def near_log(x):
-    # 0 <= v <= 1/3. The omitted tail is at most
-    # 2*(1/3)**81 / (81*(1-1/9)) < 10**-26.
-    assert SCALE <= x.lo <= x.hi <= 2*SCALE
-    v = (x-1)/(x+1)
-    t = v
-    acc = exact(0)
-    for i in range(40):
-        acc += t / (2*i+1)
-        t *= v*v
-    return 2*acc + Interval(0, 1)
+def down(x):
+    return root(x**4, 3)
 
 
-LOG_TWO = near_log(exact(2))
+def pos(x):
+    return max(F(0), x)
 
 
-def log(x):
-    assert x.lo > 0
+def prove(m, e, base, m1, e1):
+    U = up(1+m)
+    V = up(U)
+    H = up(1+e)
+    assert U**2 < 2
+    d0 = 1 + max(up(e)**2+4*up((m-e)/4)**2, 4*up(m/4)**2)
+
+    def check(lo, hi, low, high):
+        # first interval for xi, second for u
+        K = (high+1+hi)/2
+        assert K <= U
+        Z = (high-1-lo)/2
+        O = U-low
+        if Z < 0 or K < 1/U:
+            return True
+        spare = m-root(pos(lo)**3, 4)
+        if spare < 0:
+            return True
+        R = 4*up(spare/4)
+        dplus = min(d0, 1+(pos(hi)+R/2)**2+R**2/4)
+        dminus = max(base, 1+pos(lo)**5/e**4)
+        D = dminus - (Z**2+O**2)/2
+        if D > K*K or dminus > dplus:
+            return True
+        if 2*D <= K*K:
+            return False
+        r = (K + root(2*D-K*K))/2
+        ell = down(r)**2+down(K-r)**2
+        t = min(K, (K+root(2*min(dplus, K*K)-K*K)+UNIT)/2)
+        J = up(t)+up(K-t)
+        j0 = down(r)-2*up(O/2)
+        dlo, dhi = -4*up(O/4), 2*up(Z/2)
+        if j0 > J:
+            return True
+        corners = []
+        for j in (j0, J):
+            for d in (dlo, dhi):
+                X = (V + 3*j + d)/4
+                Y = pos((V-j+d)/4)
+                W = pos((V-j-3*d)/4)
+                G = ell - Y**2-W**2/4
+                if G <= 0:
+                    return False
+                Xcap = max(X, root(G)+UNIT)
+                if Xcap*V > 2*ell or Xcap**2 >= 2*G:
+                    return False
+                z = (Xcap+root(2*G-Xcap**2))/2
+                corners.append((X, Y, W, z))
+        z = min(row[3] for row in corners)
+        for X, Y, W, _ in corners:
+            E = up(pos(X-z))
+            if E >= e1*down(z) or E+4*up(Y/2)+4*up(W/4) >= m1*down(z):
+                return False
+        return True
+
+    boxes = [(-2*up(m/4),up(e),1/U,(U+H)/2)]
     n = 0
-    while x.lo < SCALE:
-        x *= 2
-        n -= 1
-    while x.hi > 2*SCALE:
-        x /= 2
-        n += 1
-    return near_log(x) + n*LOG_TWO
+    while boxes:
+        lo, hi, low, high = boxes.pop()
+        if check(lo,hi,low,high):
+            n += 1
+            continue
+        if max(hi-lo, high-low) <= F(1, 10**7):
+            print('Failed', float(m), float(e), float(hi), float(high))
+            raise AssertionError('raise the ceiling or refine the subdivision')
+        if hi-lo >= high-low:
+            mid = (lo+hi)/2
+            boxes.extend([(lo,mid,low,high),(mid,hi,low,high)])
+        else:
+            mid = (low+high)/2
+            boxes.extend([(lo,hi,low,mid),(lo,hi,mid,high)])
+    return n
 
 
-def exp(x):
-    # The order-32 Taylor error for |x| <= 1 is <= 3/33! < 10**-26.
-    n = 0
-    while max(abs(x.lo), abs(x.hi)) > SCALE:
-        x /= 2
-        n += 1
-    result = exact(1)
-    for i in range(32, 0, -1):
-        result = 1 + x*result/i
-    result += Interval(-1, 1)
-    for _ in range(n):
-        result *= result
-    return result
-
-
-# Columns are m in thousandths, r and z in millionths, then m' in thousandths.
+# m, e, lower bound for B_2, new m, new e in units 10^-5
 ROWS = (
-    (172, 980605, 951259, 170),
-    (170, 981159, 952779, 166),
-    (166, 982234, 955705, 158),
-    (158, 984256, 961132, 143),
-    (143, 987617, 969940, 117),
-    (117, 992111, 981466, 81),
-    (81, 996389, 991900, 43),
-    (43, 999027, 997907, 16),
+    (19200, 19200, 100000, 20470, 13980),
+    (19461, 19461, 101010, 20470, 13980),
+    (20470, 13980, 100000, 20550, 12600),
+    (20550, 12600, 100000, 20300, 12100),
+    (20300, 12100, 100000, 19750, 11650),
+    (19750, 11650, 100000, 18850, 11050),
+    (18850, 11050, 100000, 17400, 10100),
+    (17400, 10100, 100000, 15200, 8800),
+    (15200, 8800, 100000, 13000, 8000),
+    (13000, 8000, 100000, 9600, 5200),
+    (9600, 5200, 100000, 6100, 3200),
+    (6100, 3200, 100000, 3150, 1500),
+    (3150, 1500, 100000, 1350, 690),
 )
 
 
-def check_step(row):
-    m, r, z, out = [exact(n)/d for n, d in zip(row, (1000, 10**6, 10**6, 1000))]
-    a = sqrt(2) + Interval(-SCALE//10**9, SCALE//10**9)
-    u, v = (1+m)**a, (1+m)**(a*a)
-    c = 1 + m**(2*a)
-    k = (u+1+m**a)/2
-    assert 1 < k < u and 1 < c < k*k < 2*c
-    assert u*u < 2 and c/u < r < 1
-    assert r*r+(u-r)**2/2 < 1
-    assert r*r+(k-r)**2+(u-k)**2/2 < 1
-    b = r**a + (u-r)**(2-a) * (c-r*r)**(a-1)
-    ell = r**(2*a) + (1-r*r)**(2*a-1)/(u-r)**(2*a-2)
-    t = (k+sqrt(2*c-k*k))/2
-    assert c/k < t < k
-    j = t**a + (k-t)**a
-    lo = 2*r**a - b
-    assert lo < 2*j-b < b < v
-    if row[0] == 172:
-        assert 9536 < 10**4*ell < 9538
-        assert 11018 < 10**4*b < 11020
-        assert 10704 < 10**4*j < 10705
-    assert (v+3*b)/8 < ell/v < z
-    corners = ((lo, lo), (lo, b), (b, lo), (b, 2*j-b), (2*j-b, b))
-    bounds = []
-    for p, q in corners:
-        x, y, w = (v+2*p+q)/4-z, (v-q)/4, (v-2*p+q)/4
-        # At all tabulated corners the positive parts are unnecessary.
-        assert x > 0 and y > 0 and w > 0
-        assert z*z + x*x + y*y + w*w/4 < ell
-        new = (x**a + 4*(y/2)**a + 4*(w/4)**a) / z**a
-        assert new < out
-        bounds.append(ceil_ratio(new.hi*10**6, SCALE))
-    return max(bounds)
-
-
 def main():
-    assert 2*172*1000*3 > 1000**2+172**2
-    assert (1000+16)**2 < 1033*1000
-    assert all(first[3] == second[0] for first, second in zip(ROWS, ROWS[1:]))
-    limits = [check_step(row) for row in ROWS]
-    assert limits == [169907, 165673, 157478, 142097, 116450, 80238, 42795, 15700]
-    print("Half-period transfer bounds in millionths", limits)
+    m = F(19461,100000)
+    assert 2*m/(1+m*m) > F(3,8)
+    assert ((1+F(192,1000))**2*8/11-1)**5 > F(101,10000)**3*m**2
+    a = 32*F(3,4)**12
+    assert 4*a*a-2*a < F(21,10)
+    assert (1+F(1350,10**5))**21 < F(1029,1000)**10
+    assert ROWS[0][3:] == ROWS[1][3:]
+    assert all(r[3:] == t[:2] for r,t in zip(ROWS[1:], ROWS[2:]))
+    counts = []
+    for row in ROWS:
+        n = prove(*(F(k,10**5) for k in row))
+        print(row, n, flush=True)
+        counts.append(n)
+    assert counts == [30, 25, 51, 46, 49, 32, 26, 21, 6, 13, 8, 5, 2]
 
 
 if __name__ == "__main__":

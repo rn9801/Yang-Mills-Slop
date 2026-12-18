@@ -1,0 +1,967 @@
+\section{Reflection spaces of the measured fields}
+\label{odd:measuredsection}
+
+We can describe a larger reflection space directly from
+the probability laws at fixed resolutions. Each measured
+mesh supplies a closed subspace. Their increasing union
+is dense, and the energy on the complement of a given
+subspace tends to infinity as its mesh tends to zero.
+This conclusion also applies when the spatial periods
+are kept fixed. We give a further estimate on that
+geometry for use in identifying thermal states.
+
+Use the zero-test joint laws of
+Section~\ref{suncond:section}, on sufficiently large
+dyadic cubes or dyadic rectangles as in
+Corollary~\ref{odd:thermal}. The fields on mesh \(m\)
+are denoted by \(\sigma_m\), prior to any gauge choice.
+Write \(R_m=\lceil\log^2(1/g_m)\rceil^3\). Lengths in
+separation estimates are in physical units.
+
+\subsection{Conditioning at a fine measured mesh}
+
+\begin{proposition}\label{odd:highmesh}
+There is a fixed \(m_0\) such that for \(n>m\ge m_0\)
+we may use
+\[
+                         b_m=\frac{c}{a_m R_m}
+                                \longrightarrow\infty
+\]
+in the following estimates. Take bounded gauge-invariant
+local observations \(F,G\) as in
+Theorem~\ref{odd:thm} but using meshes from \(m\) to \(n\)
+only. With \(d\) the periodic distance between enclosing
+boxes, and \(\E_m\) denoting expectation given \(\sigma_m\),
+\begin{equation}\label{odd:highcov}
+ \E\big|\E_m(FG)-\E_m F\,\E_m G\big|
+            \le C_m\|F\|_\infty\|G\|_\infty e^{-b_m d}.
+\end{equation}
+If \(B\) contains all mesh-\(m\) sites and positive link
+anchors within distance \(d\) of the box of \(F\), then
+\begin{equation}\label{odd:highlocal}
+  \|\E_m F-\E(F\mid\sigma_{m,B})\|_1
+                   \le C_m\|F\|_\infty e^{-b_m d}.
+\end{equation}
+For the first box of diameter at most \(M\) one can take
+\[
+                C_m=C_L(1+M/(a_m R_m))^3 ,
+\]
+uniformly in the positions, finer meshes and periods.
+On fixed spatial tori the boxes can be entire spatial
+sections of bounded time extent.
+\end{proposition}
+
+\begin{proof}
+Repeat the two-copy construction of
+Section~\ref{odd:selection} with the following changes.
+Keep the chain down to \(m\). Fix the trees on meshes
+\(n,\ldots,m+1\), leaving \(\sigma_m\) unchanged.
+There is no gauge choice for the scalar direction.
+For \eqref{odd:highcov} the two copies have common
+\(\sigma_m\), distributed according to its true marginal,
+and are otherwise independent given this field.
+
+Use tiles of side \(D_m=a_m N_m\), where \(N_m\)
+is the smallest power of \(L\) at least \(C_0 R_m\)
+for a sufficiently large fixed \(C_0\). For \(m\)
+large this divides every period in native units.
+The nested frozen widths at levels \(l\ge m\) are
+\(C_{\rm lay}\sum_{j=l+1}^n a_{j-1} R_{j-1}\) as
+before. The largest is at most \(C_L a_m R_m\).
+Choose \(C_0\) so large that the widths and enlarged
+comparison boxes fit in the stated tile margins.
+The frozen designation at \(m\) is used to locate
+the interfaces and predicates even though the entire
+field is conditioned on.
+
+Use just the physical length and noise tests in the
+strong selection and item one of the boundary tests,
+including the relative displacements on the finer
+tree slices. At level \(m\) use only physical lengths.
+There is no terminal chart, residual plaquette or
+terminal mean test. Keep only the union answers
+as before. For a prescribed set of \(j\) tiles the
+probability of failures in all of them, allowing a
+fixed tile halo, is at most
+\[
+                       \exp(-c_L g_m^{-\eps/2}j).
+\]
+Indeed use \eqref{odd:ordinary} and the noise and
+relative-displacement arguments following it. At
+\(l\ge m\) the number of possible positions in a tile
+with its halo is at most \(C_L(N_m L^{l-m})^3\),
+whose logarithm is absorbed by the cost at that mesh.
+The H\"older weights in the proof of \eqref{odd:rare}
+can now be taken proportional to \(L^{-\eps(l-m)/8}\).
+This uses the true marginals in each copy. No bound
+conditional on a particular \(\sigma_m\) is needed.
+
+Apply Proposition~\ref{odd:uv} just through the
+integration to \(m\). Its proof uses the physical
+length and noise bounds, the nested margins and the
+weak frozen boundary conditions only. In particular
+through these steps the field at \(m\) is only an
+output of the normalized kernel. None of its scalar
+or link variables needs the terminal change of variables.
+The primary short terms of \eqref{odd:conditional}
+are now fixed. The remaining nonnegative factors
+are on single frozen components, and the two copies'
+real error terms can be paired, reading only the common
+field and their indicated finer frozen arguments.
+There is no further Gaussian integration.
+
+For these pairs use connected tile covers \(Y_i\)
+and bounds \(p_i\) on the absolute values of the paired
+logarithmic terms, including all projections of their
+frozen reads. For a fixed \(A>6(\log(21^3)+2)\) we
+have, by increasing \(C_0\) and then \(m_0\),
+\[
+             \sup_x\sum_{i:\ x\in Y_i}p_i e^{A|Y_i|}
+                                      \le g_m^{1/4},
+\]
+where \(x\) ranges over tiles. Indeed if \(j\) is the
+mesh-\(m\) cover cost, a tour of the cover, sampled
+at intervals of one tile side with a bounded tile
+halo, uses at most \(C(1+j R_m/N_m)\) tiles.
+The total error from projecting the physical arguments
+to this mesh is \(O_L(a_m)\). A hit at a specified
+tile allows at most \(C_L(N_m+jR_m)^3\) anchors
+at this cost. Use \eqref{odd:errors}, reserving half
+of its exponential for this polynomial and the sum
+over \(j\). This proves the bound.
+
+The positive selection and swap of
+Section~\ref{odd:connectivity} thus apply with \(A\)
+in place of the logarithmically growing exponent there.
+An exchange on a component preserves all its predicates
+and factors. For the prefactor in \eqref{odd:path},
+surround each prescribed box by the fixed tile margin
+used there. On a connecting path stop at its first visit
+to the second margin and start at its last visit to the
+first margin before that stop. The resulting simple path
+has no interior vertices in either prescribed margin.
+There are at most \(C(1+M/D_m)^3\) possible initial
+tiles. At least \(d/(C D_m)-C\) interior vertices
+are required and the same probability estimate and
+degree count apply to all of them. If the margins touch,
+use the trivial bound. This gives the asserted prefactor
+and rate \(c/D_m\). For \eqref{odd:highlocal}
+first use the set specified by the distance test alone.
+Take two replicas independent given \(\sigma_{m,B}\)
+and prescribe the exterior tiles as in the proof of
+Corollary~\ref{odd:localmean}. Keep all unshared
+mesh-\(m\) variables as part of this one frozen component.
+The original reference measures on them are product
+Haar and Lebesgue. The two conditional normalizers
+depend only on the shared data. All short terms involving
+an unshared variable are either fixed on the exterior
+component or involve shared data as well, without
+any reads at other components. The longer terms
+retain all such reads in their tile covers. Hence the
+same argument for a connection to the first visit to
+the exterior margin proves \eqref{odd:highlocal}.
+Enlarging \(B\) costs at most a factor two by conditional
+Jensen. The rectangular version uses the same local
+calculations, as in Corollary~\ref{odd:thermal}.
+\end{proof}
+
+\subsection{Exchange on two regular slabs}
+
+For this subsection hold the sufficiently large dyadic
+spatial periods \(u,v\) fixed. Put the time period equal
+to \(4k\) with \(k\) dyadic. The following variant of
+\eqref{suncyl:plane} has no power loss in either probability.
+The cost in front will depend on the desired exponential
+rate and we do not control its dependence on the area.
+
+\begin{proposition}\label{odd:seam}
+For all sufficiently large \(m\) there are
+\(c_{m,u,v}>0\) and \(\beta_m\to\infty\) such that for
+\(n>m\), all sufficiently large dyadic \(k\) and all
+gauge-invariant microscopic plane events \(E,G\) at times
+\(0,2k\), respectively,
+\begin{equation}\label{odd:seambound}
+ \mathbb P(E\cap G)
+        \ge c_{m,u,v}\mathbb P(E)\mathbb P(G)
+                                                - e^{-\beta_m k}.
+\end{equation}
+The threshold on \(k\) may depend on \(m,u,v\).
+\end{proposition}
+
+\begin{proof}
+Keep two independent copies of the original positive
+chain down to \(m\), using the same tree conventions as
+in Proposition~\ref{odd:highmesh}. In this proof put
+\[
+  g=g_m,\quad J=\left\lceil g^{-1/2+3\eps/16}\right\rceil,
+  \quad \Delta=J a_m,\qquad W_l=g_l^{1-\eps/4},\quad
+                  S_l=g_l^{1-\eps/2}.
+\]
+Thus \(R_m=o(J)\), \(\Delta\to0\), and
+\begin{equation}\label{odd:seamscales}
+     J^2 W_m=o(1),\qquad
+      W_m+J^{-2}+\sqrt{W_m}/J+r_m^2=o(S_m).
+\end{equation}
+Use candidate slab centers in the two time intervals
+\([k/2,3k/2]\) and \([5k/2,7k/2]\), respectively.
+In each interval take centers on the mesh \(a_m\)
+at spacing \(2000\Delta\) with the same margin to
+the ends. There are between \(c k/\Delta\) and
+\(C k/\Delta\) choices per interval.
+
+Call a center good if, within time distance \(500\Delta\)
+of it, all physical lengths at every \(l\ge m\) in
+both replicas are at most \(c_L W_l\) and all noise
+lengths of steps from \(l>m\) at most \(c_L W_l\).
+Use the actual predictors and take \(c_L>0\) small
+enough to imply the weak interface bounds, including
+the relative coordinates, on the smaller slabs below.
+For any \(j\) prescribed candidates in an interval
+the probability that all are bad is bounded by
+\[
+                       e^{-c g^{-\eps/2}j}
+\]
+for \(m\) sufficiently large at fixed \(u,v\).
+Indeed the packing in \eqref{odd:ordinary} works
+between different candidates by time separation.
+At level \(l\) there are at most
+\(C_L uv\Delta a_l^{-3}\) choices of type and position
+for a witness per candidate. Absorb the logarithm in
+the penalty as in Proposition~\ref{odd:highmesh},
+then use the same mixed-level H\"older estimate.
+For \(N\) candidates in an interval sum over all
+subsets of at least \(N/2\) bad candidates. The factor
+\(2^N\) is absorbed by decreasing \(c\) for large \(m\).
+Consequently the probability that one of the intervals
+has fewer than half its candidates good is at most
+\[
+                        2e^{-c g^{-\eps/2}k/\Delta}.
+\]
+
+We claim that for each fixed pair of centers \(s_1,s_2\)
+in the indicated order, with \(\mathbb P^{\otimes2}\)
+the independent law, we have
+\begin{equation}\label{odd:seamfixed}
+ \mathbb P^{\otimes2}
+  (E^{(1)},G^{(2)},\ s_1,s_2\text{ good})
+                         \le C_{m,u,v}\,\mathbb P(E\cap G).
+\end{equation}
+No condition on any of the other candidates is imposed.
+We detail the change at a fixed pair, since an exchange
+of the original links across a microscopic cut would
+have a cost depending on \(n\).
+
+\para{Integration at fixed interfaces}
+Use as the initial frozen region the complement of
+the two open time slabs
+\[
+                              |t-s_i|<100\Delta .
+\]
+At each level freeze the same additional widths as
+in Proposition~\ref{odd:highmesh}, assigning whole
+tree blocks as before. These widths and all short
+comparison ranges are less than \(\Delta/100\)
+in physical units once \(m\) is large. There are two
+frozen components, one containing time zero and one
+containing time \(2k\). Integrate only the active
+variables at levels \(l>m\).
+
+Here are the restrictions in this integration. Use
+the strong upper bounds on lengths and noises touching
+active variables. Use the weak tests of item one in
+Section~\ref{odd:selection} on fully frozen stencils
+in the strips of width \(\Delta\) on each side of the
+four interfaces, with the same convention on tags.
+On the mesh \(m\) retain the strong constraints on
+lengths touching active variables and the corresponding
+weak constraints on frozen lengths at the interfaces.
+For the upper bound on the left of \eqref{odd:seamfixed}
+require additionally that all mesh-\(m\) lengths within
+\(110\Delta\) of the two centers be at most \(W_m\).
+All these conditions hold at a good pair, so the
+resulting integral bounds the left side from above.
+For the lower comparison use the same restrictions
+without the additional mesh-\(m\) requirement. Neither
+integral places extra restrictions in the far interiors
+of the frozen components.
+
+The proof of Proposition~\ref{odd:uv} applies at these
+fixed interfaces with the mesh-\(m\) field held as
+input data to the integral. In fact all hypotheses
+used there are exactly the strong active conditions,
+the weak frozen strip conditions and the nested
+buffer for comparison. The finite component geometry
+was fixed independently of all field predicates.
+There is no terminal unitary gauge or further
+change of variables. After the integration the
+remaining reference variables are the finer frozen
+coordinates and all the fields at \(m\), with their
+own measures. The factors in either density, apart
+from the constraints just specified on these remaining
+variables, can be arranged as follows.
+\begin{enumerate}
+\item There is a common constant determined by the
+geometry and cutoffs, and a product of nonnegative
+factors on each of the frozen components, separately
+for the two copies and given by the same formulas.
+\item The remaining factor, on its admissible domain,
+is between \(\exp(-C_{m,u,v})\) and \(\exp(C_{m,u,v})\).
+\end{enumerate}
+For this assertion include the short terms supported
+on frozen arguments alone on their respective components.
+Those involving the mesh-\(m\) active field have bounded
+absolute logarithm in sum. Indeed their stencils are
+regular, and the number of mesh-\(m\) sites in the
+slabs with their fixed margins is at most
+\(C uv J a_m^{-2}\). All individual base and short
+bounds at this mesh are uniform in \(n,k\) with
+\(m\) fixed. For the errors of \eqref{odd:errors}
+retain in item two any label whose connected cover
+meets a slab, including a fixed projected margin.
+At cover cost \(d\) this permits at most
+\[
+                   C_L uv a_m^{-2}(J+d R_m)
+\]
+anchors. The exponential cover weight gives the
+required bound. Every other error reads just one
+frozen component by retention of projected positions,
+so its exponential can be included in item one.
+The same reasoning includes terms with no active
+argument which read both components. Their connected
+cover must meet a slab. Thus the bound in item two
+does not grow with \(k\). This comparison uses only
+ordinary real logarithms from the constrained
+positive integrals.
+
+\para{Filling the two centers}
+In the remaining mesh-\(m\) fields set aside as core
+variables all the sites and positive link anchors with
+\(|t-s_i|\le20\Delta\) for either center. All the
+other variables will be called the exterior.
+Exchange the two copies on the finer frozen coordinates
+of the component containing time \(2k\), and on the
+mesh-\(m\) exterior between the centers, counting each
+variable once. This permutes the exterior reference
+measures and exchanges the corresponding factors of
+item one. The two event indicators become \(E^{(1)}\)
+and \(G^{(1)}\). All tests on the exterior alone
+required for the lower comparison hold on this
+transformed exterior, because near each interface
+the same permutation acts on all the variables
+used there.
+
+For each such exterior which admits a core in the
+upper comparison, the transformed exterior admits
+cores of reference volume at least \(c_{m,u,v}>0\)
+in the lower comparison. To verify this, choose any
+witnessing cores before the exchange. On each side
+of a center use the corresponding copy of its field
+as a template, retaining that template down to a
+collar inside the core. On that collar all lengths
+are bounded by \(W_m\). Work in the consistent frames
+of Lemma~\ref{suncond:repair}, taking closed cells
+of sides in \([J,2J]\) in native units in the two
+spatial directions and \(J\) in the time direction.
+Use for example the two collars
+\(5\Delta\le |t-s_i|\le19\Delta\). They are disjoint
+and the good bounds include their faces. In these
+frames all links on a collar are \(O_L(1/J)\)
+from identity. The frame construction applies on
+the periodic spatial section by the same extension
+over cells.
+
+Use the template unchanged for \(|t-s_i|\ge15\Delta\)
+on that side of a center and interpolate to zero
+scalar and identity links by \(|t-s_i|=9\Delta\).
+In the collar replace a link by \(\exp(w\log U)\)
+and a scalar by \(w h\), with \(w\) varying linearly
+from one to zero and evaluated at the bond midpoint
+or site. Extend the frames arbitrarily through the
+central region, using flat links there in those
+frames, then undo the gauges. This gives a single
+field joining the two templates, with the prescribed
+exterior unchanged. As in Lemma~\ref{suncond:repair}
+the new lengths on the interpolation region are at most
+\[
+             C_L(W_m+J^{-2}+\sqrt{W_m}/J+r_m^2).
+\]
+The mixed plaquettes use the Lipschitz bound \(C/J\)
+on \(w\) in native units and the link bound \(C_L/J\),
+and the gradients use \(|h|\le C_L\sqrt{W_m}\).
+By \eqref{odd:seamscales} this gives strict margins
+below \(S_m\) on every test meeting a core, including
+those on the unchanged template near its ends.
+All core variables can therefore be varied in product
+balls of a fixed positive radius at this \(m\), with
+uniform positive reference volume for fixed \(u,v\).
+There are at most \(C uv J a_m^{-2}\) such variables.
+The corresponding upper-comparison core volume is
+bounded by a constant at the same parameters by the
+potential bounds and compact link group.
+
+Now integrate first over the cores at fixed exterior.
+The comparison of their volumes and the bounds in
+item two show that the upper integral is at most
+\(C_{m,u,v}\) times the lower integral after the
+exterior permutation. No measurable choice of a
+template is needed for this pointwise volume bound.
+The common normalization and the paired component
+factors in item one are unchanged. The lower integral
+is at most \(\mathbb P(E\cap G)\), proving
+\eqref{odd:seamfixed}. The restrictions used to define
+the comparison integrals concern actual lengths,
+noises and frozen data. In particular no condition on
+unintegrated fine variables is dropped from the lower
+integral when comparing the core volumes.
+
+Finally average \eqref{odd:seamfixed} over all pairs.
+Off the exceptional set estimated above at least one
+quarter of the pairs are good. Thus the left side of
+the averaged inequality is at least
+\[
+       \tfrac14\big(\mathbb P(E)\mathbb P(G)
+                          -2e^{-c g^{-\eps/2}k/\Delta}\big).
+\]
+Rearranging gives
+\eqref{odd:seambound}, for instance with
+\(\beta_m=c' g_m^{-\eps/2}/\Delta\) and \(c'>0\)
+sufficiently small.
+\end{proof}
+
+\subsection{Local approximations including stress insertions}
+
+In this subsection permit a microscopic word \(F\) of
+Section~\ref{suncond:section} to include a finite product of
+the stress insertions \eqref{sunstress:T}. Require the closed
+supports of these insertions to have positive gaps from one
+another and from the ordinary tests in the word. Ordinary
+tests may overlap one another. Retain the two ordinary
+contact subtractions. Use smooth tests with fixed compact
+supports, on the cover or on the cylinder with spatial
+torus of fixed sides \(u,v\). Constants can depend on
+the number of insertions, the supports, the gaps and the
+fixed smooth norms. Invariance of a mixed observation \(P\)
+is as in Section~\ref{suncond:section}. In particular \(P\)
+may be of polynomial growth in measurements at finitely
+many fixed meshes.
+
+\begin{lemma}\label{odd:stressmoment}
+The estimates \eqref{suncond:moment}, \eqref{suncond:replace}
+and \eqref{suncond:double} hold for these words. In the
+replacement estimates one may use any fixed enlargement
+radius \(\eta>0\) in physical units and require the two
+supports in \eqref{suncond:double} to be at distance at least
+\(5\eta\). Take \(m\) sufficiently large depending on these
+choices. For each fixed such \(m\) the replacements can be
+chosen to converge in supremum on their finite mesh-\(m\)
+variable sets as \(n,T\to\infty\), where on the cylinder
+\(T\) denotes the time period. The conditional estimates
+\eqref{suncond:cov} and \eqref{suncond:local} hold also
+with the indicated stresses in the mixed words.
+\end{lemma}
+
+\begin{proof}
+For the stress slots use separate square-zero parameters
+\(s_\alpha\) with their products retained. Use no vector
+variation. Work down to a fine \(m\) as in the separated
+calculation of Section~\ref{sunstress:section}. In particular
+all short stencils, indicator sets and Taylor segments
+there keep the indicated gaps. At every level \(l\ge m\)
+use the sum of coefficient supremums with weight
+\(g_l^{20}\) per stress parameter. The proof using
+\eqref{sunstress:packing} gives the bounds on the whole
+coefficient lists in this norm. At this stopping mesh
+the pure factor \(R_{n,m}\) of
+\eqref{suncond:conditional} has no stress parameters.
+Indeed there is no pure single stress and a retained
+short calculation cannot involve more than one stress,
+or both a stress and an ordinary source.
+
+Apply \eqref{suncond:conditional} in this finite
+parameter algebra. Conditional expectation is taken
+coefficientwise and the denominator is the actual
+zero-test, zero-stress density. The forced-sum comparison
+\eqref{suncond:Smark} holds in the coefficient norm.
+In detail, for a footprint meeting the projected
+supports use the coefficient norm for its \(v_\alpha\)
+in \eqref{suncond:hit}, on the same ordinary amplitude
+ball. At a footprint missing the supports the weight
+is unchanged. The replacement differences in
+\eqref{suncond:queue} cost at most \(2v_C\) by
+submultiplicativity, and all leaf comparisons involve
+only the original unmarked densities. Thus the
+exceptional probability and the good error are unchanged.
+The set \(U\) now includes the stress reads, still with
+size at most \(C g_m^{-9}\) for a fixed number of
+fixed-size supports. At the output the extraction
+of \(j\) stress parameters costs \(g_m^{-20j}\).
+All derivatives of fixed orders at zero in the regular
+exponential are bounded by a polynomial in \(g_m^{-1}\),
+since the constant part of its exponent at zero vanishes
+and one differentiates only a fixed number of times.
+This gives the good estimate preceding
+\eqref{suncond:bootstrap}. The bare estimate used in
+that recursion still holds. Each additional stress is
+a sum over at most \(C a_n^{-3}\) stencils with a
+factor \(g_n^{-2}\), bounded group entries and scalar
+degree at most two. Thus \eqref{suncond:moment} follows
+from the same iteration.
+
+For the local approximants retain the full \(R_{n,m}\)
+and the changes to the regular exponent whose entire
+reads fit in the stated \(\eta\)-neighborhood. Denote
+the resulting coefficient at mesh \(m\) by
+\(\widehat F_{n,T,m}\). For omitted changes the cover
+cost is at least \(c\eta/(a_mR_m)\) once \(m\) is
+large. The weight loss on any fixed stress coefficient
+is polynomial, so the proof of \eqref{suncond:replace}
+applies. For a product on two separated regions use
+both neighborhoods with the same rules. The retained
+exponents split and the ordinary contacts add, proving
+\eqref{suncond:double}. Distances here concern the
+supports of the tests themselves. The finitely many
+lattice offsets in \eqref{sunstress:T} are contained
+in the enlargement for sufficiently fine meshes.
+
+For fixed \(m\), convergence of the numerical
+\(R_{n,m}\) with its finitely many missing levels
+is the contact calculation in
+Corollary~\ref{sungas:contacts}. For the local list of
+regular changes, use the last \(h\) steps argument in
+the proof of Theorem~\ref{sungas:theorem}. Its uniform
+truncation error tends to zero as \(h\to\infty\)
+also in the stress norm by the contraction following
+\eqref{sunstress:packing}. At fixed \(m,h\) the
+prescribed stress data converge by the coefficient
+calculation in Section~\ref{sunstress:section}, and
+the continuity of the local operations is unchanged
+for finitely many polynomial coefficient slots.
+The cut retaining the indicated reads is on the common
+label lists, including their geometric comparison
+supports. Thus absolute convergence of the local lists
+gives uniform convergence of these replacements on
+the measured variables. For the spatial torus use
+periodic geometry in its two fixed coordinates. The
+last \(h\) steps with finite label truncations still
+stabilize locally in the remaining time coordinate.
+The shortest period suffices for all short stencils.
+The reflection estimates at high meshes use even
+counts of tiles in every coordinate as in
+Proposition~\ref{odd:highmesh}. No symmetry interchanging
+different period lengths is needed here.
+
+Finally choose \(m\) as in the proof of
+Theorem~\ref{suncond:theorem} for each large separation.
+The replacements and the moment estimate are all that
+was needed from the microscopic words in that proof.
+Use the same Markov identity also when multiplying by
+\(P\). This proves the conditional estimates.
+\end{proof}
+
+\subsection{Increasing measured subspaces}
+
+Take a sequence with \(n\to\infty\) and the dyadic periods
+tending to infinity, either on cubes or with fixed spatial
+periods \(u,v\) as above and time period \(T\to\infty\).
+Assume that for every fixed mesh \(m\) the zero-test law
+of \(\sigma_m\) converges on finite subsets in total
+variation to a law denoted by \(\mu_m^\infty\). On cubes
+this can be arranged by further extraction along any
+subsequence of Theorem~\ref{sunloc:theorem}. Indeed at
+each fixed mesh the last transition into that mesh gives
+the compact mixture argument of
+Theorem~\ref{suncond:reduction}. Take a diagonal subsequence
+over the meshes and finite subsets. The same proof shows
+that local weak convergence on the full sequence would
+suffice for the stated assumption. On cylinders this
+assumption follows without extraction by
+Corollary~\ref{suncyl:limit}.
+
+Choose a fixed \(R_0'>0\) large enough that in the
+step producing mesh \(m\), all reads, including auxiliary
+random choices, are within physical distance
+\(R_0'(a_m-a_{m+1})\) of the outputs. Include both endpoints
+of any link. Such a choice follows from the predictor
+stencils. For a single mesh use bounded Borel local
+gauge-invariant functions of \(\sigma_m\) supported in
+times \(>R_0'a_m\). Write \(\mathcal H^{(m)}\) for their
+completion modulo null vectors in the form
+\begin{equation}\label{odd:measuredform}
+                    ([f],[h])=\mu_m^\infty((\Theta f)h).
+\end{equation}
+Use the constant \(\Omega=[1]\) as the unit vacuum vector.
+
+\begin{theorem}\label{odd:measured}
+The forms \eqref{odd:measuredform} are positive. Conditional
+averaging over one step embeds
+\(\mathcal H^{(m)}\) isometrically into \(\mathcal H^{(m+1)}\).
+Their increasing union gives a separable space
+\[
+                   \mathcal H_{\rm meas}
+                          =\overline{\bigcup_m\mathcal H^{(m)}}
+\]
+with a strongly continuous semigroup of forward time
+translations and nonnegative generator
+\(\mathsf H_{\rm meas}\). Each \(\mathcal H^{(m)}\)
+reduces this semigroup. For all sufficiently large \(m\),
+\begin{equation}\label{odd:fineexclusion}
+ \mathsf H_{\rm meas}|_{(\mathcal H^{(m)})^\perp}
+                               \ \ge\ \tfrac14 b_m I .
+\end{equation}
+
+Every mixed word \(P F\) of
+Lemma~\ref{odd:stressmoment} has a limiting expectation
+along the sequence, determined by the \(\mu_m^\infty\)
+and the fixed prescriptions. With each measured support
+including its margin as in Section~\ref{sunbar:section},
+suppose all supports lie in the open positive-time half.
+Then the corresponding reflection vectors and their forward
+translates are included isometrically in
+\(\mathcal H_{\rm meas}\). In particular on the full
+space the enlargement of Theorem~\ref{suncond:reduction}
+is included with its translations, and the same
+residual subspace \(\mathcal K\) satisfies
+\begin{equation}\label{odd:measres}
+               \mathsf H_{\rm meas}|_{\mathcal K^\perp}
+                                          \ \ge\ c r I .
+\end{equation}
+Thus the trace criterion and resolvent test of
+Section~\ref{suncond:residual} extend to
+\(\mathcal H_{\rm meas}\). They apply on the cylinder
+as well with periodic spatial coordinates.
+\end{theorem}
+
+\begin{proof}
+\para{The inclusions and time translations}
+Take the conditional expectation of a mesh-\(m\)
+function \(f\) given mesh \(m+1\) using the normalized
+kernel, and denote the resulting function by \(Q_m f\).
+Its support lies at times \(>R_0'a_{m+1}\), and it is
+gauge invariant by covariance of the kernel under the
+finer gauges and their restrictions to the roots.
+The limiting laws are consistent under these kernels
+by local total variation convergence. Opposite supports
+with their full enlargements are disjoint, so
+\[
+       \mu_{m+1}^\infty((\Theta Q_m f)Q_m h)
+                          =\mu_m^\infty((\Theta f)h).
+\]
+The same argument at finite depth identifies the
+reflected pairing with that of the microscopic lifts,
+giving positivity by passage to the limit. This proves
+the asserted isometries. Each reflection space is
+separable since the ordinary \(L^2(\mu_m^\infty)\)
+norm dominates the reflection seminorm and the
+configuration space is countably generated.
+
+For \(s\in\Z[1/L]\), \(s\ge0\), translate forward by
+\(s\) after passing to any common finer grid containing
+this shift. This is consistent by translation covariance
+of each kernel for shifts on its output grid. The
+operator is symmetric in the reflection pairing.
+For a fixed bounded measured function \(f\) consider
+\[
+  q_{n,T}(s)=
+       \left\langle(\Theta\mathcal L_n(f))\,
+                            \tau_s\mathcal L_n(f)\right\rangle_{n,T}.
+\]
+These quantities are bounded by \(\|f\|_\infty^2\)
+even at arbitrary microscopic shifts. For the indicated
+fixed \(s\), their limits are the pairings just defined
+by common refinement. Near zero they are nonnegative
+and convex on the microscopic grid by the site and link
+inequalities in Section~\ref{sunlight:space}. Indeed the
+lift has a fixed positive time margin which allows a
+fixed backward shift as well. At any given bounded
+forward shift the same inequalities hold for sufficiently
+large periods. In particular the limiting pairings are
+continuous at zero on the dense time set, by the uniform
+slope bound on a smaller interval. Writing these pairings
+as \(q_f(s)\), Cauchy--Schwarz gives
+\[
+                  q_f(s)^2\le q_f(0)q_f(2s).
+\]
+Iteration and boundedness give \(q_f(2s)\le q_f(0)\).
+Thus the shifts are well defined on the quotient as
+contractions, and continuity at zero in vector norm
+follows from \(q_f(2s)-2q_f(s)+q_f(0)\to0\).
+Every finite linear combination can be represented on
+one common finer mesh. This constructs the strongly
+continuous symmetric contraction semigroup on the
+completion, with nonnegative generator. Since
+\(\mathcal H^{(m)}\) is invariant under its self-adjoint
+step at \(a_m\), it reduces the step, and the spectral
+calculus gives reduction for the full semigroup.
+
+\para{Exclusion estimates}
+Fix \(m\) sufficiently large and a bounded generator
+\(f\) on a fixed grid \(l\ge m\). For a large integer
+\(j\) set \(F=\tau_j f\). Enclose the observation in
+a translated fixed box and take for \(B\) the mesh-\(m\)
+sites and positive links anchored within distance
+\(j/2\) of that box. All these variables are admissible
+for \(\mathcal H^{(m)}\) at large \(j\). Work first
+at finite depth and period, taking the period in time
+large at fixed \(j\). Write
+\(u'=\E_m F\), \(w=\E(F\mid\sigma_{m,B})\). The second
+function may be taken gauge invariant by averaging
+over the site gauges on its finite set, since these
+extend to the finer levels, preserving the law down
+to \(m\) and the observation. Using opposite lifts
+and disjointness of their cones as in
+Theorem~\ref{suncond:reduction}, we have
+\begin{align*}
+ \|[F]-[w]\|_{\rm refl}^2
+ &\le \E\big|\E_m((\Theta F)F)-(\Theta u')u'\big|
+                          +\|u'-w\|_2^2\\
+ &\le C_{f,m}e^{-b_m j/2}.
+\end{align*}
+Here we used \eqref{odd:highcov} at distance at least
+\(2j-O_f(1)\), \eqref{odd:highlocal} and boundedness.
+
+At this fixed \(m,l,j\) the joint finite-set laws
+converge in total variation by using the fixed
+transitions after mesh \(l\). Thus \(w\) can be
+replaced in the limit by the conditional mean for
+the limiting law. More explicitly, let \(\rho_i,\rho\)
+be the marginal laws on \(B\) and \(\lambda_i,\lambda\)
+the measures there weighted by \(F\), at sequence
+index \(i\) and in the limit. Denote corresponding
+bounded conditional means by \(w_i,w_\infty\), taking
+invariant versions. Then
+\[
+   \int |w_i-w_\infty|\,\dd\rho_i
+         \le \|\lambda_i-\lambda\|_{\rm TV}
+                       +\|f\|_\infty\|\rho_i-\rho\|_{\rm TV},
+\]
+where the norm is total mass of the variation.
+Boundedness gives the same convergence in second norm,
+and hence in reflection seminorm. We conclude
+\[
+  \dist(e^{-j\mathsf H_{\rm meas}}[f],\mathcal H^{(m)})
+                              \le C'_{f,m}e^{-b_m j/4}.
+\]
+The projections of these vectors at \(j=0\) onto the
+reducing complement have dense span there. The spectral
+theorem gives \eqref{odd:fineexclusion}.
+
+Use instead the terminal \(V\)'s and admissible links of
+Section~\ref{suncond:residual}. Their local laws also
+converge in total variation by the measurable map at
+mesh zero. Use \eqref{odd:conditionalcov} and
+\eqref{odd:localized} in the preceding argument.
+Bounded invariant functions of the admissible residual
+links give vectors in \(\mathcal H_{\rm meas}\).
+Indeed if a previously specified cone has a smaller
+margin constant than \(R_0'\), take the conditional
+average given a sufficiently fine measured mesh.
+Its reads remain inside the original positive-time
+cone, with a fixed margin from time zero, so it is
+admissible on that finer mesh. These vectors lie in
+the closed trace span \(\mathcal K\) by the finite
+graph argument of Theorem~\ref{suncond:reduction}.
+Their reflected pairings are precisely
+\eqref{suncond:residualpair}, and \(\mathcal K\)
+again reduces the semigroup by integer-time translation
+and spectral calculus. This proves \eqref{odd:measres}.
+The single-loop density and resolvent expansion use
+only this reflection pairing and finite-set absolute
+continuity, which holds also on the cylinder by the
+last transition. This gives the stated tests.
+
+\para{Identification of microscopic words}
+Choose \(m\) strictly larger than every level used
+in \(P\). Let \(P_m\) be its conditional average
+given \(\sigma_m\), using the lift of the whole
+measured product on the overlapping cones.
+This is a fixed local function, independent of \(n\)
+and of the sufficiently large periods in the growing
+coordinates. It is bounded uniformly in \(m\), since
+each observed output is strictly coarser than \(m\)
+and has bounded scalar means and fixed Gaussian
+moments at its level. Use H\"older for their products.
+Also \(\mathcal L_n(P_m)=\mathcal L_n(P)\) by the
+normalized Markov property. In particular on
+the original joint space
+\[
+           \E(P F)=\E(P_m F_m),\qquad
+                    F_m=\E(F\mid\sigma_m).
+\]
+This last identity uses conditional independence
+of the coarser draws and the microscopic word given
+\(\sigma_m\). By Lemma~\ref{odd:stressmoment} the
+difference from \(\E(P_m\widehat F_{n,T,m})\)
+is bounded by \(C e^{-c g_m^{-\eps/2}}\).
+At each fixed sufficiently large \(m\), this last
+expectation converges to
+\(\mu_m^\infty(P_m\widehat F_m)\), with
+\(\widehat F_m\) the uniform limit of the replacements.
+Sending \(m\) to infinity proves existence and
+identification of the mixed expectations.
+
+For a positive-time word take \(\eta\) less than a
+tenth of the positive margin and then take \(m\)
+large. The mesh-\(m\) function
+\(P_m\widehat F_{n,T,m}\) is admissible for
+\(\mathcal H^{(m)}\). At finite cutoff compare its
+lift with the desired microscopic vector. One has
+\begin{equation}\label{odd:worderror}
+ \left\|[\mathcal L_n(P)F]-
+              [\mathcal L_n(P_m\widehat F_{n,T,m})]
+              \right\|_{\rm refl}^2
+                  \le C e^{-c g_m^{-\eps/2}} .
+\end{equation}
+Indeed the squared distance is the expectation of
+\((\Theta P_m)P_m\) times
+\[
+ \E_m((\Theta F)F)-(\Theta F_m)\widehat F_{n,T,m}
+ -(\Theta\widehat F_{n,T,m}) F_m
+ +(\Theta\widehat F_{n,T,m})\widehat F_{n,T,m}.
+\]
+Opposite cones are disjoint and all products here
+can be taken on a common measured history.
+Use \eqref{suncond:double} for the first term and
+\eqref{suncond:replace} on each side. A separately
+chosen replacement for the reflected word differs
+from the reflection of the replacement by at most
+the sum of the two approximation errors in first
+norm, by reflection covariance of conditional expectation.
+All other factors cost at most fixed powers of
+\(g_m^{-1}\), absorbed in the stated error.
+
+At fixed \(m\) the approximating vectors have the
+Gram limits of \([P_m\widehat F_m]\). Inequality
+\eqref{odd:worderror} makes these limiting vectors
+Cauchy in \(\mathcal H_{\rm meas}\) as \(m\to\infty\)
+and gives the exact limiting reflected pairings also
+between different words. The same argument works
+after any forward shifts in \(\Z[1/L]\), using a
+common finer mesh for the approximants. For example
+the shifted error is bounded by the same proof with
+both factors shifted in the corresponding half,
+since at sufficiently large \(m\) the shift belongs
+to the mesh and the reflected supports remain
+separated. The replacement lists for translated
+profiles may be translated on that grid, or compared
+to the translated replacements in first norm as
+for reflection. Finally the continuity argument
+of Corollary~\ref{suncond:baryon} applies to these
+words using \eqref{suncond:moment} from
+Lemma~\ref{odd:stressmoment}, also in the common
+finer grid for the two backward shifts. This gives
+the same limiting translations at arbitrary real
+forward times. It proves the asserted inclusion
+with all original Gram entries preserved.
+\end{proof}
+
+\subsection{All bounded local observations}
+
+The measured space also captures bounded local
+observations that vary arbitrarily with the cutoff.
+Here boundedness refers to the supremum of the
+Euclidean function of the fields.
+
+\begin{corollary}\label{odd:compact}
+Fix a box \(Q\) in times \(t\ge\delta_0>0\) and
+\(0<\epsilon<1\). There exist a fixed mesh \(m\)
+and finitely many gauge-invariant bounded Borel tests
+\(w_1,\ldots,w_N\) of \(\sigma_m\), each of modulus
+at most one, with the following property. For every
+\(n>m\), every sufficiently large period and every
+gauge-invariant microscopic Borel observation \(F\) of
+modulus at most one supported in \(Q\),
+\begin{equation}\label{odd:finiteapprox}
+     \min_{1\le i\le N}
+          \left\|[F]-[\mathcal L_n(w_i)]\right\|_{\rm refl}
+                                         <\epsilon .
+\end{equation}
+The measured tests need only use sites and positive link
+anchors within physical distance \(\delta_0/4\) of \(Q\).
+This holds also at fixed spatial periods as above.
+
+In particular along a sequence as in
+Theorem~\ref{odd:measured}, any countable collection of
+families of uniformly bounded local observations in
+fixed positive-time boxes can be included in a further
+joint Gram limit, with their forward translations.
+Every such extension lies in \(\mathcal H_{\rm meas}\).
+The vectors obtained with a common \(Q\) and bound one
+lie in a compact subset of this space.
+\end{corollary}
+
+\begin{proof}
+Take for \(B\) the indicated finite set of measured
+variables and choose \(m\) sufficiently large to keep
+the cone in the positive half. In the finite joint law
+put \(w=\E(F\mid\sigma_{m,B})\), a gauge-invariant
+function after averaging with modulus bounded by one.
+Argue as in the proof of \eqref{odd:fineexclusion}
+but before any limits and without translating \(F\).
+The distance for the conditional covariance is at least
+\(2\delta_0\) at sufficiently large time period.
+For the local mean use distance \(\delta_0/4\).
+The polynomial prefactor in Proposition~\ref{odd:highmesh}
+is absorbed by reducing the rate, giving
+\[
+   \|[F]-[\mathcal L_n(w)]\|_{\rm refl}
+              \le C_Q \exp\{-c\delta_0/(a_m R_m)\}.
+\]
+In particular the right side can be made smaller
+than \(\epsilon/2\) uniformly by fixing \(m\).
+
+To obtain finitely many tests, condition on the input
+and predictor choices of the transition to \(m\).
+The law of the output variables in \(B\) is a product
+of translates of the fixed group and Gaussian noise
+laws with centers in compact sets. These product
+laws form a compact family in total variation. The
+reflected variables, written in the same coordinates,
+also use this family, since reversing a bond replaces
+its center by the inverse and leaves the noise law
+of the same form. Take a finite
+\(\epsilon/16\)-net in total variation. For all
+gauge-invariant Borel functions bounded by one,
+record the list of their integrals on this net
+in a finite partition of the unit disk with cell
+diameters at most \(\epsilon/8\). From each nonempty
+class choose one representative \(w_i\). For every
+\(w\) in its class, the integral of \(w-w_i\)
+against any product law of the family has modulus
+at most \(\epsilon/4\). Conditional on the indicated
+input and choices, the outputs on \(B\) and the
+reflected copy are independent. The reflected squared
+norm of the difference is therefore bounded by
+\((\epsilon/4)^2\). This proves \eqref{odd:finiteapprox}
+with a list independent of \(n\), the time period and
+the observation. On the cover identify the finite
+set \(B\) across all sufficiently large periods.
+
+For the last assertion include the countable lists
+for \(\epsilon=2^{-j}\), \(j\ge1\), in the measured
+generators used in taking Gram limits. All extra
+observations are uniformly bounded on fixed boxes
+and have a positive time margin. The reflection
+and continuity argument of
+Theorem~\ref{odd:measured} therefore gives a joint
+extension by diagonal extraction on a countable
+dense set of times and generators. The minimum in
+\eqref{odd:finiteapprox} is over a fixed finite list
+so the bound passes to the limiting distance with
+a weak inequality. Letting \(\epsilon\) tend to zero
+puts each new generator in the original closed
+space, which already contains all its forward
+translates. The same lists give total boundedness,
+hence compactness of the closure.
+\end{proof}
+
+For example, two systems of normalized measurement
+kernels on the same microscopic sequence, each
+satisfying the preceding approximation and convergence
+statements, yield unitarily equivalent measured spaces
+after a common Gram extraction. Indeed the lifts of
+the bounded generators of either are bounded local
+microscopic observations with the required margin,
+so the two closed spans in this extraction coincide.
+Their forward translations agree there. This
+comparison requires no identification of individual
+sampled fields of the two systems.

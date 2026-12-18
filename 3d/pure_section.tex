@@ -1,0 +1,881 @@
+\section{The vacuum on a fixed spatial torus}
+\label{puvol:section}
+
+We return to the limiting powers of the pure gauge transfer
+in Proposition~\ref{sunentropy:analytic}. Although the finite
+cutoff has a simple first eigenvalue, the convergence of
+traces by itself allows that eigenvalue to acquire multiplicity.
+Here we exclude this on squares and more generally on
+rectangles of rational aspect ratio. The spatial sides stay
+fixed in physical units during the ultraviolet limit.
+
+\begin{theorem}\label{puvol:theorem}
+Let $H=SU(k)$, $k\ge2$, and let $v,w>0$ with $v/w$ rational.
+The largest entry $\eta_0$ in \eqref{sunentropy:spectrum}
+for this section is simple. In particular for some
+$\delta(v,w)>0$ one has
+\begin{equation}\label{puvol:fixed}
+      \frac{\exp Q(t,v,w)}{\eta_0^t}
+                   =1+O_{v,w}(e^{-\delta(v,w)t}),
+                       \qquad t\longrightarrow\infty .
+\end{equation}
+For the pure Wilson transfer at bare coupling $x$, the
+ratio of the second to the first eigenvalue in the gauge
+invariant space is at most $\exp(-\delta(v,w)x^2)$ for
+all sufficiently small $x$ along any sequence of spatial
+sections whose sides multiplied by $x^2$ tend to $v,w$,
+after reducing $\delta(v,w)$ if necessary.
+\end{theorem}
+
+We give details of the proof since a fixed-volume estimate
+on the ultraviolet errors cannot in general be iterated
+over an unbounded time interval. We use the reset in
+Section~\ref{sunbridge:exact} on a cylinder of \emph{fixed}
+length to compare two operators. One of them keeps only
+histories with no flags at a chosen intermediate mesh.
+In that operator long time intervals can be analyzed by
+joining two sections with bounded positive weights. The
+joining cost is allowed to depend arbitrarily on the fixed
+section and mesh.
+
+The argument has two distinct uses of positivity. A
+multiplicity in the limiting unmarked transfer would
+give asymptotically disjoint nonnegative directions. Every
+bounded local observation of the retained histories would
+then have vanishing matrix elements between these directions.
+On the other hand, cutting and rejoining two long retained
+histories probes the trace, including all of those directions.
+We give the comparison quantitatively below. In particular
+we will not compare the small probability of a flag with
+a lower bound on the probability of joining the entire
+section.
+
+\subsection{Scales and the restriction to histories without flags}
+
+Write $v=b_1 h$, $w=b_2 h$, $b_1,b_2$ positive integers.
+Let $m$ be the multiplicity of $\eta_0$ and set
+$\xi=\eta_m/\eta_0<1$, using zero if the sequence ends.
+The multiplicity is finite by \eqref{sunentropy:spectrum}.
+Choose $u$ a positive integer multiple of $4h$, large
+enough that $\xi^{3u/4}<10^{-10}$. Put
+\[
+                 r=u/4,\qquad q_0=u-r .
+\]
+Use pure gauge steps of a fixed sufficiently large ratio
+$L$ as in Section~\ref{sunbridge:exact}. Choose $y_0>0$
+small with $h/y_0^2$ a large even integer and put
+\[
+ y=y_0 L^{-j/2},\qquad x_n=y L^{-n/2},\qquad s_n=x_n^2 .
+\]
+We shall fix $j$ large and then take $n\to\infty$.
+Time and lengths here use the scaled units in
+Proposition~\ref{sunentropy:analytic}. The bare mesh is
+$s_n$, and after $n$ steps it is $y^2$. The periods just
+chosen are integer multiples of both meshes. We take
+$y_0$ small enough for all comparison boxes to fit at
+every step, including $j$ further steps down to mesh
+$y_0^2$. Indeed $R_z$ in \eqref{sunbridge:scales} grows
+strictly slower than $z^{-2}$.
+
+Use the actual normalized block kernels, retaining all
+links at mesh $y^2$. Their joint tests of absence of flags
+are the plaquette tests $c_H(V_p)\le t_y$. Two properties
+of this construction will be used.
+
+\begin{lemma}\label{puvol:reset}
+On the periodic box of sides $2(3u-r),v,w$, the probability
+of any flag at mesh $y^2$ is at most $C4^{-j}$ uniformly in
+$n$. Each output variable and each of its incident tests
+can be generated from bare links and independent random
+inputs within distance $C_L y^2$ of its location.
+\end{lemma}
+
+\begin{proof}
+In \eqref{sungas:density} at mesh $y^2$ retain the regular
+list and set only the forced list to zero. This multiplies
+the represented density by the indicator of no flags.
+Continue both evolutions for $j$ more steps. Their
+normalizing scalars agree and their normalized remainder
+distance at mesh $y_0^2$ is at most $4^{-j}$ by
+Proposition~\ref{sunbridge:step}. As in the proof of
+\eqref{sunbridge:reset}, at this last fixed volume the
+integrals differ by at most a fixed constant times that
+distance, and the original integral is bounded below by
+a positive constant by restricting all links to a small
+ball. The rectangular versions of these bounds use only
+the shortest period and the total volume at that last
+mesh. This proves the probability assertion. For the
+second assertion use the finite predictor stencils of
+Section~\ref{sunenergy:section}, with shared choices made
+using a random input at their common location. The
+conditional noise can be sampled independently on the
+output bonds by \eqref{sunenergy:normal}. Summing the
+ranges over the successive meshes gives the stated bound.
+\end{proof}
+
+We record explicitly the locality in time of the restricted
+action. The spatial periods at mesh $y^2$ are fixed for
+this statement. A section variable $z_i$ consists of the
+spatial links $U_i$ and all outgoing temporal links $h_i$.
+Use product Haar, restricted on $U_i$ to
+\[
+              \mathcal S=\{U:c_H(U_p)<t_y
+                              \text{ on all spatial plaquettes}\}.
+\]
+The boundary of any one test has Haar measure zero.
+Write $K(z_i,z_{i+1})$ for the indicator that all temporal
+plaquette tests between the two sections hold strictly.
+Equivalently the links of $U_i$ and $h_i\cdot U_{i+1}$
+must be within chordal distance $t_y$ on every edge.
+
+\begin{lemma}\label{puvol:local}
+Let $T$ be a sufficiently large integer time period in
+units of $y^2$. The joint density of the retained links on
+the no-flag event, without normalizing that event, is, up
+to a factor exponential in $T$ with coefficient independent
+of $T$, of the form
+\begin{equation}\label{puvol:ring}
+ \left(\prod_{i\bmod T} K(z_i,z_{i+1})\right)
+ \exp\left\{\sum_{i\bmod T}\sum_{\ell<T/4}
+       \phi_{n,\ell}(z_i,\ldots,z_{i+\ell}) + e_{n,T}\right\}.
+\end{equation}
+Here $\ell$ starts at zero. The real bounded measurable
+functions $\phi_{n,\ell}$ are independent of $T$. For
+some $c>0$ independent of $j,n$ and $C_j<\infty$
+independent of $n,T$ one has
+\begin{equation}\label{puvol:tail}
+ \sum_{\ell\ge0} e^{c\ell/R_y}
+              \|\phi_{n,\ell}\|_\infty\le C_j,\qquad
+             \|e_{n,T}\|_\infty\le C_j e^{-cT/R_y}.
+\end{equation}
+One may decrease $c$ in the second bound. The density
+uses the product of the restricted section measures
+just specified. The extensive factor here includes any
+normalization of the bare transfer by its first eigenvalue.
+\end{lemma}
+
+
+\begin{proof}
+On this event the forced product is empty, all regular
+masks are one, and the remaining exponent is the prescribed
+base and short list plus the regular errors. We use real
+formulas at real fields, or take the real part of the
+exponent since its exponential is positive there. The
+scalars of Proposition~\ref{sunbridge:step} are extensive.
+The prescribed terms have finite time range at most
+$C_L R_y$ and bounded sum per site, with the bound here
+allowed to depend on $j$. This includes the retained
+paths in the representative construction. It suffices to
+check the assertion for the regular list.
+
+We explain how to use the cover bounds with just the time
+coordinate lifted. Spatial windings are kept unchanged.
+Retain the separate placement and history labels in
+\eqref{sungas:density}, including the sites of the original
+reads under projection. Local choices of anchors can always
+use the anchor of a constituent, with an average over
+possible constituents if needed. In particular no ordering
+from a distinguished seam in time is used. One can keep
+with each label a connected time interval on the time circle
+containing the projection of all its reads and the paths
+of its construction. In a step from mesh coupling $z$ to
+$z'=\sqrt L z$ carry the interval to the next scale by
+projection and take the connected union with the intervals
+of the other constituents and their overlap neighborhoods.
+Count a full circuit as at least the period. The following
+are details of the exponential weight for this convention.
+
+A prescribed local operation, including the common boxes
+of the finite-order matching, has time range at most
+$C_{L,N_b}R_{z'}$ in output units. A connected set of
+seed boxes or trace steps costs at most $C_{L}R_{z'}$
+per member in time length. The seed and trace estimates
+in Proposition~\ref{sunbridge:step} have a spare exponential
+in these counts. For an inherited interval of length $a$
+the projected length with the overlap halo is at most
+$a/L+C R_{z'}$. Thus a weight $e^{c a'/R_{z'}}$ on the
+output interval of length $a'$ is bounded by the product
+of a fixed factor per local operation, seed or trace step,
+and the weights
+\[
+                  \exp\left(\frac{c a}{R_z}
+                              \frac{R_z}{L R_{z'}}\right)
+\]
+on inherited intervals. Here $R_z/(L R_{z'})\le
+C L^{-1+\alpha}<1/2$ by the choice of $L$. Connectivity
+is enough for the length bound since the added neighborhoods
+are included at each overlap. If a cover is used to join
+separated reads, its tour adds at most $C R_z d_{R_z}(X)$
+before projection. This is paid by the spare cover
+exponential in the projection estimate of that proposition.
+The same construction applies to old forced labels and to
+all regular components joined to them. In particular a
+long term whose numerical value is constant after contraction
+keeps its history interval.
+
+For precision, these bounds allow the same induction in
+the two normalized remainder norms with the additional
+interval weight and the original cover weight. Choose $c$
+sufficiently small after $L$ so that all fixed factors per
+operation fit in the spare factors in the summation at
+the larger radius in Proposition~\ref{sunbridge:step}.
+For an isolated projected regular term the old interval
+pays the displayed inherited weight and the halo costs
+at most $e^{Cc}$ in the coefficient
+$e^{C_{\rm p}}L^{3-p_b/2}$. The $L$ here can be chosen
+with this room. For the other terms the extra factors
+per vertex are absorbed before the connected sums, as
+in that proof. The initial Wilson sites have bounded
+intervals. The finite-range matching and indicator
+corrections use fixed boxes, so they also admit these
+weights. This proves a uniform summed exponential bound
+at mesh $y^2$.
+
+Perform the operations also on the cylinder infinite in
+time, by the absolutely summable local lists. Equivalently
+use the records of finite operations on increasing periods,
+as in the local convergence proof of
+Section~\ref{sungas:section}. A history whose time interval
+fits in less than one quarter of the final period lifts
+uniquely after its first time is fixed. At every finer
+level the period is enlarged by the same projection
+factor, and the recorded intervals include the projected
+reads at that level. Hence its placements, overlaps,
+predicates and coefficients agree with the lifted ones.
+Conversely such a lifted history projects unchanged.
+The matching of prescribed translation kernels uses fixed
+local boxes and the kernels on the cover. Any discrepancy
+in a closed chain from time winding has a recorded circuit.
+Equivalently, one may cut off the retained histories at
+a smaller fixed fraction of the time period and include
+those between the two cutoffs in the error. No spatial
+winding has to be discarded in this comparison.
+
+Group the lifted terms by the first and last sites of
+their intervals. Moving the anchor to the first time costs
+at most $\ell+1$ choices for the old time coordinate, and
+a fixed spatial volume factor. The interval weight absorbs
+this polynomial loss at a reduced exponent. A formula on
+a good stencil may be extended by zero off its tested
+domain. The discarded histories on either geometry cost
+at most $C_j T e^{-c' T/R_y}$ by the same weight. A
+further reduction of the exponent gives
+\eqref{puvol:tail}.
+\end{proof}
+
+
+\subsection{A uniformly positive join at fixed mesh}
+
+We need a property of small plaquettes on a two-dimensional
+torus. Restricting all of them at once could otherwise
+leave disconnected classes for the retained transfer.
+
+\begin{lemma}\label{puvol:connect}
+For $t>0$ sufficiently small and $F t$ sufficiently large,
+where $F$ is the number of spatial plaquettes, the set of
+$SU(k)$ links with $c_H(U_p)<t$ on every spatial plaquette
+is path connected.
+\end{lemma}
+
+\begin{proof}
+Make all the horizontal links except the seam equal to
+the identity, and all the vertical links of column zero
+except the seam equal to the identity. This tree gauge can
+be reached by a continuous gauge change. Write $A_j$ for
+the horizontal seam link on row $j$ and $B$ for the
+remaining vertical link of column zero. In each strip
+between adjacent rows take the plaquettes based at their
+lower left corners and oriented first to the right, and
+multiply them in order from right to left. The product is
+$A_j A_{j+1}^{-1}$ except in the last strip, where it is
+$A_{\rm last} B A_0^{-1}B^{-1}$. Indeed the nonseam
+plaquettes are consecutive vertical link increments and
+telescope. Thus the coordinates are $A=A_0,B$ and an
+ordered list $P_1,\ldots,P_F$ with
+\[
+                  P_1\cdots P_F=ABA^{-1}B^{-1}.
+\]
+Conversely these data recover the links continuously by
+the vertical increments and then the successive row
+products.
+
+Use the bi-invariant metric induced by the matrix norm.
+For small $t$ the chordal ball $c_H<t$ is geodesically
+convex, since $c_H^2$ has strictly positive Hessian near
+the identity and the ball lies in a normal convex
+neighborhood. For fixed product first replace adjacent
+increments $P,Q$ by $R,R$ with $R=(PQ)^{1/2}$ the short
+root. This can be done continuously without increasing
+the maximum chordal radius. Indeed $R$ is the geodesic
+midpoint of $P$ and $RP^{-1}R$, the latter conjugate to
+$Q$. Move $P$ along the geodesic to $R$ and set the other
+increment to the inverse of the first times $PQ$.
+This second motion is also a geodesic to $R$. The sum of
+the two squared distances from the identity strictly
+decreases unless $P=Q$, by strict convexity of squared
+distance in a small neighborhood.
+
+Cycle through all adjacent pairs. Along some subsequence
+of the starts of cycles the lists converge by compactness.
+The total decrease per cycle tends to zero, so continuity
+and strict decrease show that every adjacent pair in the
+limit is equal. The limiting list still lies in the
+strict ball since the original maximum radius never
+increases. To reach it by a finite concatenation stop
+sufficiently close and use a small coordinate neighborhood
+of the fixed-product fiber, parametrized by the first
+$F-1$ increments with the last one determined. We have
+therefore reached increments $\exp(X/F)$ with
+$X\in\mathfrak{su}(k)$ and $\exp X=ABA^{-1}B^{-1}$.
+
+Diagonalize $X$ with eigenvalues $i\theta_a$. If the range
+of the $\theta_a$ exceeds $2\pi$, take its extreme pair
+and write the two angles as $\zeta\pm\alpha_0$, with
+$\alpha_0>\pi$. In this two-dimensional subspace put
+$Z=\operatorname{diag}(i,-i)$. Replace the path
+$\exp(\alpha_0 t' Z)$, $0\le t'\le1$, by the homotopy
+\[
+        \exp(\pi t' Y)\exp((\alpha_0-\pi)t' Z),
+\]
+moving $Y$ on the conjugacy sphere of $Z$ from $Z$ to
+$-Z$. Keep the scalar phase $\exp(i\zeta t')$ and the
+other diagonal entries unchanged. The endpoint is fixed
+since $\exp(\pi Y)=-I$. Take consecutive increments at
+the times $l/F$. In the $SU(2)$ part the speed in the
+unit sphere metric is at most $\alpha_0$ by the triangle
+inequality. Each such increment has angles $\pm\theta$
+with $|\theta|\le\alpha_0/F$. After multiplication by
+the common phase its real trace is
+$2\cos(\zeta/F)\cos\theta$, at least the original real
+trace since the original logarithms were small. Thus no
+chordal bound increases. The final constant increments
+transfer $2\pi$ from the larger angle to the smaller one.
+Repeating this terminates because the sum of the squared
+angles strictly decreases and only finitely many shifts
+by multiples of $2\pi$ are possible in a bounded set.
+
+The angles now have range at most $2\pi$ and sum zero.
+Consequently $\|X\|\le C_k$. Compress the constant
+increments into the first $\lfloor F/2\rfloor$ positions
+by continuously redistributing the coefficients of $X$
+there, maintaining sum one and individual sizes at most
+$3/F$. These chords are strictly inside the ball by the
+assumption on $Ft$. Move $A,B$ to the identity along
+bounded-speed geodesics. The path of their commutator
+has speed bounded by a constant depending only on $k$.
+Use the remaining positions for consecutive increments
+along the portion of that path traversed so far, with
+equal time subdivisions. Each new chord is at most
+$C'_k/F$. This preserves the required product and ends
+with total product the identity. Repeat the equalization
+and angle reduction at that fixed product. A traceless
+logarithm of the identity whose eigenangles have range
+at most $2\pi$ must vanish. The resulting links are all
+the identity in the tree gauge.
+\end{proof}
+
+In our application $F=vw/y^4$ and $t=t_y$, so the
+hypotheses hold for large $j$. Let $\omega$ denote the
+single-section measure of Lemma~\ref{puvol:local}. There
+exist an integer $d\ge2$ and $c_j>0$ such that
+\begin{equation}\label{puvol:join}
+ \int\prod_{i=0}^{d-1} K(z_i,z_{i+1})
+                       \prod_{i=1}^{d-1}\dd\omega(z_i)
+                 \ \ge\ c_j
+\end{equation}
+for all end sections in the support of $\omega$. In
+fact first undo the outgoing temporal gauge of $z_0$
+and approximate its spatial links and those of $z_d$
+by interior ones. Use a continuous path in
+Lemma~\ref{puvol:connect} between these interior sections,
+subdividing so the temporal plaquettes are strictly inside
+the bound with all interior temporal links equal to one.
+The first and last transitions have room by the interior
+approximations. This gives open neighborhoods at both ends
+and positive-measure choices in the interior. Compactness
+of the support gives a finite cover of endpoint pairs.
+The paths can all be padded to the same length by repeating
+interior sections. Shrinking the interior neighborhoods
+after padding proves \eqref{puvol:join}.
+
+
+\subsection{Two identities for long periodic chains}
+
+Put $b=3u/y^2$, the number of retained time steps in a
+block of physical length $3u$. Write $Z_{n,N}$ for the
+periodic integral at time $3uN$ with the retained no-flag
+restriction, divided by the largest bare transfer eigenvalue
+to the number of bare steps. Denote the corresponding
+normalized law by $\mathbb P_{n,N}$. All constants in
+this subsection may depend on $j,u,v,w$, but the estimates
+are uniform in $n$. Increase $j$ so that the time tail
+in \eqref{puvol:tail} over a distance $pb/4$ is at most
+$C_j16^{-p}$ for $p\ge1$. This is possible since
+$b/R_y\to\infty$.
+
+\begin{lemma}\label{puvol:splice}
+The restricted integrals satisfy
+\begin{equation}\label{puvol:double}
+       \lim_{N\to\infty}\frac{Z_{n,2N}}{Z_{n,N}^2}=1
+                             \quad\text{uniformly in }n .
+\end{equation}
+For each sufficiently large integer $p$ there is also
+a measurable function $J_{n,p}$ of two windows of $2p$
+blocks each, with $0<c_j\le J_{n,p}\le C_j$ uniformly in
+$p,n$, such that for $N,M\ge4p$
+\begin{equation}\label{puvol:spliceid}
+ \frac{Z_{n,N}Z_{n,M}}{Z_{n,N+M}}
+      =\E_{\mathbb P_{n,N+M}} J_{n,p}
+                                   +O(C_j16^{-p}).
+\end{equation}
+The windows are centered at block boundaries $0,N$ on
+the longer circle. The formula for $J_{n,p}$ is independent
+of the two lengths.
+\end{lemma}
+
+\begin{proof}
+For an open interval use the product of the internal
+$K$ factors and the exponential of all terms from
+\eqref{puvol:ring} whose whole interval is internal.
+Here and below use the infinite list $\phi_{n,\ell}$.
+The sum of absolute interaction bounds crossing a specified
+cut is at most $\sum_\ell(\ell+1)\|\phi_{n,\ell}\|_\infty$,
+uniformly bounded by \eqref{puvol:tail}. The same sum
+restricted to spans at least $a$ is at most
+$C_j e^{-c a/(2R_y)}$.
+
+At each chosen boundary remove $d-1$ successive sections
+immediately to its right. Take $p$ large enough that
+$d<pb/4$. The weight for joining two open ends across the
+removed interval is the integral over these $d-1$ sections
+of the $d$ hard transitions and the exponential of all
+terms meeting the removed interval or crossing either
+cut, retaining just the terms contained within the $2p$
+block window centered at the boundary. Call it $C_{n,p}(R,L)$
+for the right end $R$ of the previous open interval and
+left end $L$ of the next one. By \eqref{puvol:join} and
+the interaction bounds it is bounded above and bounded
+strictly away from zero uniformly in $n,p$. With one
+or two such cuts the full integral is given by the open
+weights times the joining factors, to relative error
+$O(C_j16^{-p})$. Indeed a term omitted at a cut must
+span at least $pb/2$, and the sum of missing terms over
+all other sites from the periodic cutoff is bounded by
+$C_j T e^{-c T/(4R_y)}$ at period $T$. Include also the
+error of \eqref{puvol:tail}, decreasing its exponent and
+increasing $j$ as needed. These comparisons hold before
+integrating the open variables. The extensive scalars are
+the same for the same total length.
+
+In the longer circle let the two remaining open intervals
+have ends $(L_1,R_1)$ and $(L_2,R_2)$. The two joins there
+are $(R_1,L_2)$ and $(R_2,L_1)$. The two shorter circles
+use $(R_1,L_1)$ and $(R_2,L_2)$. Thus \eqref{puvol:spliceid}
+holds with
+\[
+  J_{n,p}=\frac{C_{n,p}(R_1,L_1) C_{n,p}(R_2,L_2)}
+                    {C_{n,p}(R_1,L_2) C_{n,p}(R_2,L_1)} .
+\]
+The removed sections in the longer circle are ignored in
+this observable.
+
+For \eqref{puvol:double} we need only qualitative
+independence of the two ends of a long open interval,
+uniform in $n$ at fixed $j$. We include the argument.
+In the open law consider the conditional future for two
+different pasts of equal length. It has the open future
+weight times the hard transition from the past and a
+factor from the crossing terms. The latter factor and
+its reciprocal are bounded by $C_j$. After integrating
+the next $d-1$ sites the laws of the future starting at
+site $d$ both dominate $c'_j$ times the same normalized
+open weight there, by \eqref{puvol:join}. The bounds on
+all terms touching the $d-1$ integrated sites are uniform
+in the total remaining length. In particular the next
+$d-1+l$ sites can be coupled with probability at least
+$c'_j$ of agreement in the last $l$ sites. Sample these
+$l$ sites first using the common part of their marginal
+laws, then fill the preceding $d-1$ conditionally.
+
+If the pasts agree in the last $l\ge1$ sites, the hard
+transition is identical and the conditional future laws
+have density ratio between
+$\exp(\pm C_j e^{-c l/(2R_y)})$, using the crossing tail.
+Thus after agreement of $l$ sites one may couple successive
+sites with probability of any subsequent disagreement at
+most $\sum_{a\ge l} C'_j e^{-c a/(2R_y)}$. Given a desired
+error, first take $l$ so this is small. Before the first
+agreement try successive groups of $d-1+l$ sites. The
+probability of failure in all of $s$ groups is at most
+$(1-c'_j)^s$. This proves that the joint law of any fixed
+two end windows approaches the product of its marginals
+in total variation, uniformly in $n$ as the separation
+increases. The argument conditions on the left window
+and compares arbitrary admissible left assignments.
+
+Apply the join formula to two open intervals each of
+length $Nb-d+1$, using the same $p$ for the two separate
+circles and the doubled circle. Under the two independent
+normalized open laws, replacing each pair of ends by its
+product law costs $o(1)$ uniformly in $n$ as $N\to\infty$
+at fixed $p$. For independent ends the expectations of
+the two products of joins are equal by interchanging
+the two left ends. Each is bounded below. The remaining
+error in the ratio is $O(C_j16^{-p})$. Now let $p\to\infty$.
+\end{proof}
+
+
+\subsection{A marked operator on a thick section}
+
+Let $P_n$ be the bare projected transfer divided by its top
+eigenvalue, conjugated to act as a self-adjoint Markov operator
+on $L^2(\mu_n)$ by its positive normalized first eigenfunction.
+Thus $\mu_n$ is the square of this eigenfunction times
+spatial Haar. Write $P_n[t]=P_n^{t/s_n}$ for integer numbers
+of steps. The normalized transfer powers in
+Proposition~\ref{sunentropy:analytic} imply that for each
+fixed positive $t$ on our grid the eigenvalues of $P_n[t]$
+converge in decreasing order to $(\eta_i/\eta_0)^t$,
+and the traces converge. Indeed the diagonal subsequence
+argument there recovers the sequence of limits uniquely
+from all the positive powers. One can successively extract
+the largest entry and its multiplicity by taking powers
+to infinity, subtracting these terms and repeating.
+In particular all the Hilbert--Schmidt norms at such fixed
+$t$ stay bounded.
+
+Consider the stationary Markov paths with this transfer.
+Inside each bare step retain the temporal links sampled
+from their conditional law given the two spatial sections,
+so that cyclic paths have exactly the original Wilson
+weights after undoing the normalization. Also attach the
+independent random inputs of Lemma~\ref{puvol:reset} at
+their locations. Use identical choices under translation
+by $u$, assigning inputs on cuts by a fixed half-open
+convention. Center a buffer of length $r$ at each time
+$lu$, $l\in\Z$. The buffer state $X$ consists of the
+whole path there, with both endpoint sections and its
+auxiliary inputs. Its stationary distribution is denoted by
+$\nu_n$. Let $J_-,J_+$ send a function of one section
+to that function evaluated at the initial and final
+buffer endpoints, respectively. They are isometries into
+$L^2(\nu_n)$ and $J_-^*J_+=P_n[r]$.
+
+The transition from one buffer to the next has operator
+and powers
+\begin{equation}\label{puvol:A}
+ A_n=J_+P_n[q_0]J_-^*,\qquad
+ A_n^l=J_+P_n[lu-r]J_-^*\quad(l\ge1).
+\end{equation}
+For instance the kernel relative to $\nu_n$ is the
+transition density over the gap of length $q_0$ evaluated
+at the outgoing and incoming endpoints. The gap path
+conditional on these endpoints, including its auxiliary
+inputs, is sampled separately. The kernel is nonnegative,
+the operator is a contraction and its Hilbert--Schmidt
+norm is bounded uniformly in $n$. We use $L^2$ operator
+norm unless otherwise indicated.
+
+Assign to a transition the retained sections and all
+plaquette tests based in the half-open interval between
+the two buffer centers. For large $j$, the buffer
+half-length exceeds the read radius of
+Lemma~\ref{puvol:reset}. Hence all those variables and
+tests use only the two buffers and the intervening gap.
+Define $G_n$ by multiplying the kernel of $A_n$ by the
+conditional probability that these tests all pass, given
+the two buffers. Write
+\[
+               D_n=A_n-G_n,\qquad B_n=G_n^3.
+\]
+These operators have nonnegative kernels, with $G_n,D_n$
+dominated pointwise by $A_n$. Products of marked
+transitions are exact, since all reads shared between
+successive transitions are in the buffer and the gap
+paths are conditionally independent. In particular
+\begin{equation}\label{puvol:trace}
+                         Z_{n,N}=\Tr B_n^N .
+\end{equation}
+For a run of $l$ blocks of length $3u$ there is a
+nonnegative kernel with values in measures on its
+retained variables,
+\[
+           \mathcal M_{n,l}(\dd z),\qquad
+                  \int\mathcal M_{n,l}(\dd z)=B_n^l .
+\]
+This is obtained by recording the variables in the same
+path integral, keeping the passing indicators. Its
+integral against any function of modulus at most one
+is dominated in kernel modulus by $B_n^l$. This statement
+uses genuine positive sampling, independently of the signs
+of the forced lists in an expansion.
+
+We need only a sandwiched estimate on the change of the
+operator.
+\begin{lemma}\label{puvol:sandwich}
+For all sufficiently large $j$ uniformly in $n$,
+\[
+                       \|A_n D_n A_n\|_{\rm HS}
+                                      \le C 2^{-j}.
+\]
+\end{lemma}
+
+\begin{proof}
+Factor the two exterior maps in \eqref{puvol:A}. The
+operator between the isometries has a nonnegative kernel
+$H_n$ on the bare endpoint sections. It is the transition
+density over $3u-r$ with a failure of the middle group
+of tests. In particular $H_n\le P_n[3u-r]$ pointwise.
+The squared Hilbert--Schmidt norm is at most
+\[
+           \Tr\big(H_n P_n[3u-r]\big)
+       \le \Tr P_n[2(3u-r)]\, C 4^{-j}.
+\]
+The first inequality uses symmetry of the unmarked density.
+For the second one, closing the path gives the periodic
+law on exactly the box of Lemma~\ref{puvol:reset}. All
+reads for the failure are internal to the marked part.
+The trace on the right stays bounded, since the physical
+periods are fixed and $s_n=y_0^2 L^{-j-n}$.
+\end{proof}
+
+Let $\Pi_n$ be the orthogonal projection in the buffer
+space onto the images under $J_+$ of the first $m$
+bare eigenfunctions. We have, for every fixed $l\ge1$,
+\begin{align}
+ \limsup_{n\to\infty}\|A_n^l-\Pi_n\|&\le \xi^{lu-r}, \notag\\
+ \|A_n\Pi_n-\Pi_n\|+\|\Pi_n A_n-\Pi_n\|&\longrightarrow0 .
+                                                  \label{puvol:near}
+\end{align}
+In fact on a normalized eigenfunction with eigenvalue
+$\lambda$ of $P_n[r]$ the difference of its two buffer
+images has squared norm $2(1-\lambda)$. Thus the first
+$m$ images agree asymptotically and the rest in
+\eqref{puvol:A} have limiting norm at most $\xi^{lu-r}$.
+For the second assertion one can also use directly that
+$A_n J_+=J_+P_n[u]$ and that $A_n$ is a contraction.
+
+It follows from Lemma~\ref{puvol:sandwich} and
+\eqref{puvol:near} that
+$\limsup_n\|\Pi_nD_n\Pi_n\|\le C2^{-j}$.
+Consequently
+\[
+ \limsup_n\big(\|G_n\Pi_n-\Pi_n\|+
+                      \|\Pi_nG_n-\Pi_n\|\big)\le C'2^{-j/2}
+\]
+by applying the contraction inequality
+$\|G f-f\|^2\le 2\Rea\langle f,(I-G)f\rangle$ to
+$G_n$ and its adjoint. Also $G_n D_n G_n$ is dominated
+in kernel by $A_n D_n A_n$. The identity
+$B_n=G_n A_n G_n-G_n D_n G_n$ now gives
+\begin{equation}\label{puvol:small}
+                    \|B_n-\Pi_n\|\le 10^{-6}
+\end{equation}
+by taking $j$ large and then $n$ large. Fix such a $j$
+for the remainder of the proof. No comparison of
+$2^{-j}$ with the constants of \eqref{puvol:join} is
+needed.
+
+
+\subsection{Separation of the possible leading directions}
+
+We work along subsequences in $n$ without changing any
+limiting unmarked powers. First there is a real orthonormal
+basis $e_{a,n}$, $1\le a\le m$, of $\Pi_n$ with
+\begin{equation}\label{puvol:positive}
+                    \|(e_{a,n})_-\|_2\longrightarrow0
+\end{equation}
+after taking a subsequence. Here the subscript denotes the
+negative part. To see this take any real orthonormal basis
+and write its column of values as $e$. For $f$ in the
+range of $\Pi_n$ one has
+\[
+ \langle |f|,\Pi_n|f|\rangle
+ \ge \langle f,\Pi_n f\rangle
+                         -2\|A_n^l-\Pi_n\|\,\|f\|_2^2
+\]
+by positivity of the kernel of $A_n^l$. Taking $n$ and
+then $l$ large in \eqref{puvol:near} shows that the
+distance of $|f|$ to the range tends to zero uniformly on
+its unit sphere.
+
+Push $|e|^2\dd\nu_n$ forward by $e/|e|$ to the unit sphere
+of $\R^m$, ignoring zeros, and take a weak limit $\zeta$.
+Its coordinate functions are orthonormal. Their real
+span is closed under absolute value by the preceding
+approximation, since distances to that span are computed
+by the coordinate inner products. The equalities hold
+pointwise on the support by continuity. Divide the span by
+the strictly positive function $\sum_a|\theta_a|$ of the
+sphere coordinate $\theta$, which belongs to the span.
+The resulting $m$-dimensional space contains constants,
+separates the support points, and is closed under maximum
+and minimum. On any finite set of these points it realizes
+the indicators of individual points by taking minima of
+functions separating one point from the others and then
+the positive part. The support thus has at most $m$ points.
+Orthonormality implies that it consists of exactly $m$
+orthogonal unit vectors of mass one. Rotating the bases
+by a fixed orthogonal matrix gives \eqref{puvol:positive}.
+
+For $a\ne b'$ and any kernel $C_n$ dominated in modulus
+by $A_n^l$ for fixed $l\ge1$, we have
+\begin{equation}\label{puvol:off}
+              \langle e_{a,n},C_n e_{b',n}\rangle=o(1)
+\end{equation}
+uniformly over such kernels. Indeed its absolute value
+is bounded by $\langle |e_{a,n}|, A_n^l|e_{b',n}|\rangle$,
+which tends to zero by \eqref{puvol:positive} and
+\eqref{puvol:near}. This applies to any fixed word of
+passing transitions and bounded observations.
+
+We give the spectral consequences including the estimate
+on arbitrary joint observations needed for the join formula.
+Let $E_n:\C^m\to L^2(\nu_n)$ be the isometry with these
+columns. Write $R_n$ for the spectral projection of $B_n$
+in the disk $|z-1|<1/16$. By \eqref{puvol:small} the
+spectrum lies in the two disks of radius $10^{-6}$ about
+zero and one. On the two circles of radius $1/16$ the
+resolvents have norm at most $17$, by the resolvent
+identity and a geometric series. In particular
+$\|R_n-\Pi_n\|<10^{-3}$ by integrating that identity,
+and $R_n$ has rank $m$. Put
+\[
+ \Phi_n=R_nE_n,\qquad
+ \Psi_n=(E_n^*R_n E_n)^{-1}E_n^*R_n,\qquad
+             D'_n=\Psi_n B_n\Phi_n .
+\]
+Then $\Phi_n\Psi_n=R_n,\ \Psi_n\Phi_n=I$.
+All these maps are uniformly bounded and preserve real
+vectors. Along another subsequence
+\begin{equation}\label{puvol:diagonal}
+              D'_n\ \longrightarrow\
+          \operatorname{diag}(d_1,\ldots,d_m),\qquad
+                         0.99<d_a\le1 .
+\end{equation}
+Indeed $R_n$ is approximable in norm uniformly in $n$ by
+polynomials in $B_n$. For instance the polynomials
+$\sum_{i=l}^{2l}\binom{2l}{i}z^i(1-z)^{2l-i}$ converge to
+zero and one on the two respective circles by the bound
+$4(1/16)(1+1/16)<1$ on the geometric rate. Apply contour
+integration. Thus \eqref{puvol:off} shows that
+$E_n^*R_n E_n$ and $E_n^*R_n B_n R_n E_n$ have vanishing
+off-diagonal entries. The inverse of the first has the
+same property. This proves the diagonal assertion, and
+the eigenvalue bounds follow from the disk containing this
+part of the spectrum and contraction. By the same
+polynomial approximation the matrix of measures
+\[
+    \mathcal L_{n,l}(\dd z)=
+             \Psi_n\mathcal M_{n,l}(\dd z)\Phi_n
+\]
+has entries of total variation at most a constant independent
+of $n,l$, and for every fixed $l$ the off-diagonal entries
+tend to zero in total variation. Indeed integrate against
+arbitrary functions of modulus at most one and use
+\eqref{puvol:off} on the fixed polynomial words. The
+approximation errors are controlled in operator norm.
+
+The remainder in
+\[
+       B_n^l=\Phi_n (D'_n)^l\Psi_n+H_{n,l}
+\]
+has Hilbert--Schmidt norm for $l\ge1$ and trace norm for
+$l\ge2$ at most $C4^{-l}$. This follows by contour
+integration on the circle about zero for the operator
+norm, reserving one or two factors of $B_n$ with uniformly
+bounded Hilbert--Schmidt norm. Thus after a diagonal
+subsequence the limits $Z_N=\lim_n Z_{n,N}$ exist for
+$N\ge2$ and
+\begin{equation}\label{puvol:traceapprox}
+                Z_N=\sum_a d_a^N+O(C4^{-N}).
+\end{equation}
+Write $d_*=\max_a d_a$ and let $m_*$ count its multiplicity.
+Using \eqref{puvol:double} for large fixed $N$ and then
+letting $N\to\infty$ gives $1/m_*=1$. Thus $d_*$ is simple.
+This step alone does not exclude other values close to $d_*$.
+
+
+\subsection{Excluding the other values near one}
+
+For fixed $p$ and $N,M\ge4p$, put $l=N-2p$,
+$l'=M-2p$. The unnormalized expectation on the right of
+\eqref{puvol:spliceid} is
+\begin{equation}\label{puvol:marked}
+ \int J_{n,p}(z,z')\,
+  \Tr\!\left(\mathcal M_{n,2p}(\dd z) B_n^l
+             \mathcal M_{n,2p}(\dd z') B_n^{l'}\right).
+\end{equation}
+The expression denotes integration of the kernels along the
+circle, including the recorded variables. In particular no
+factorization of $J_{n,p}$ into functions of the individual
+windows is being assumed. Insert the two spectral expansions.
+For the product of the leading parts, \eqref{puvol:diagonal}
+and the total variation bounds show that the limit is
+\[
+ \sum_a d_a^{N+M-4p} I_{a,p},\qquad
+ I_{a,p}=\lim_n\int J_{n,p}(z,z')\,
+       \mathcal L_{n,2p}^{aa}(\dd z)\,
+       \mathcal L_{n,2p}^{aa}(\dd z') ,
+\]
+passing to a common subsequence for these bounded numbers
+for all $a,p$. They are independent of $N,M$.
+
+The remaining terms have upper limit in absolute value
+bounded by
+\begin{equation}\label{puvol:err}
+        C_j\big(4^{-l}d_*^{l'}+4^{-l'}d_*^{l}\big).
+\end{equation}
+To check this with a joint mark, take absolute values of
+the kernels after expanding. The two nonnegative kernels
+of measures then integrate to $B_n^{2p}$. Absolute values
+of Hilbert--Schmidt kernels have unchanged Hilbert--Schmidt
+norm. The integral around the circle is bounded by the
+product of those norms, by composing and using
+Cauchy--Schwarz. The leading kernel of length $l$ has
+limiting upper bound $C d_*^l$ in that norm by its finite
+rank and \eqref{puvol:diagonal}. The marked blocks have
+uniformly bounded norm and the remainder estimate gives
+\eqref{puvol:err}. This also justifies the kernel integrals
+for arbitrary bounded Borel marks.
+
+Pass first to the subsequence limit in
+\eqref{puvol:spliceid} using \eqref{puvol:marked} divided
+by $Z_{n,N+M}$, and then let $M\to\infty$ at fixed $N,p$.
+Equation \eqref{puvol:traceapprox} and simplicity of $d_*$
+give
+\begin{equation}\label{puvol:comparison}
+ \left|\frac{Z_N}{d_*^N}-d_*^{-4p} I_{*,p}\right|
+ \le C_j16^{-p}
+        + C_j d_*^{-4p}(4d_*)^{-(N-2p)} .
+\end{equation}
+Here $I_{*,p}$ uses the unique largest entry. The fixed
+volume $Z_N$ is thus compared with a number independent of
+$N$ to an error controlled by the spectral circle about
+zero and the interaction tail. At fixed $p$ let $N$ tend
+to infinity to obtain
+$|1-d_*^{-4p} I_{*,p}|\le C_j16^{-p}$. Returning to
+\eqref{puvol:comparison} with $p=\lfloor N/4\rfloor$ and
+using $d_*>0.99$, we get
+\[
+                      Z_N/d_*^N=1+O(C_j(3/4)^N).
+\]
+Comparison with \eqref{puvol:traceapprox} rules out every
+other $d_a$, since $d_a/d_*>0.99$. We conclude that $m=1$.
+
+Finally \eqref{puvol:fixed} follows by summing the positive
+powers in \eqref{sunentropy:spectrum}, reserving one fixed
+positive time for the trace bound. The convergence of
+individual scaled eigenvalues used above applies to every
+sequence of spatial sections in the theorem, giving the
+last assertion. This proves Theorem~\ref{puvol:theorem}.
+
+\para{Dependence on the spatial volume}
+The waiting time $u$ in the argument was chosen after the
+section was fixed, using the separation below its possibly
+multiple leading value. The join probability and the
+constants in the open chain estimates can likewise depend
+on that section. The proof gives no uniform lower bound
+on $\delta(v,w)$ as $v,w$ increase. In particular
+\eqref{puvol:fixed} does not justify substituting
+$v=w=2t$ into that asymptotic.

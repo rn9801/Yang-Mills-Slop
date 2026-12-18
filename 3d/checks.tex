@@ -80,9 +80,36 @@ intervals in \texttt{check\_sun\_entropy.py}.
 
 For the half-period translations in Section~\ref{sunskew:section},
 the program \texttt{check\_sun\_skew.py} uses integer interval
-arithmetic to verify eight successive bounds conditional on
+arithmetic to verify the two initial cases and the subsequent bounds conditional on
 the initial ratio.
 \texttt{check\_sun\_small.py} tests finite determinants and
 volume powers in the small-side calculation.
 \texttt{check\_sun\_deep.py} and \texttt{check\_plane.py} test
 changes of variables, gluing and plaquette insertions.
+
+\para{The local stress}
+The test in \texttt{check\_sun\_shear.py} starts with the
+unit-metric Gaussian curl on the infinite cubic lattice.
+For axial displacement $D e_3$ integrate the third momentum
+analytically. With $u_j=4\sin^2(p_j/2)$ and
+$\cosh \gamma=1+(u_1+u_2)/2$, the scalar Green factor is
+$e^{-D\gamma}/(2\sinh\gamma)$. Use the symbol of the
+projection onto closed two-forms to obtain the entries
+of $K$. Independent Wick contractions for the two and three
+points of Theorem~\ref{shear:result} give the following
+numbers per color, at $s=1$. The table uses point samples
+of the dual curvature with internal contractions omitted.
+The scaling factors are $(4\pi D^3)^2$ and $(4\pi D^3)^3$,
+respectively.
+\[
+ \begin{array}{r r r}
+   D&\text{pair}&\text{triangle}\\ \hline
+   8&1.090334&0.275037\\
+   32&1.004919&0.251281\\
+   128&1.000305&0.250078\\
+   \text{limiting coefficient}&1&1/4
+ \end{array}
+\]
+These checks test the free contractions used at the end of
+the comparison. They provide no estimate of the errors for
+the original interacting law.

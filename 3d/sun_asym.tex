@@ -1,0 +1,673 @@
+\section{The leading coefficient and the logarithm for residual SU(3)}
+\label{sunasym:section}
+
+The powers in Theorem~\ref{sunsmall:theorem} come from two
+kinds of flat fields. For a residual \(SU(2)\) the leading
+term is an integral along the regular commuting triples. For
+\(SU(p)\) with \(p\ge4\) it is a matrix integral around the
+central triples. At \(p=3\) the central matrix integral grows
+logarithmically. We compute these terms using the
+three fixed circle products of Section~\ref{sunsmall:slice}.
+
+\begin{theorem}\label{sunasym:theorem}
+Let \(H=SU(p)\), \(p\ge2\), and put
+\[
+ m=p^2-1,\qquad r=p-1,\qquad
+ \gamma=\max(r,m/4),\qquad \iota=\one_{\{p=3\}} .
+\]
+There are strictly positive finite constants
+\(A_p(\mathbf c)\), given in \eqref{sunasym:constants}
+for \(\mathbf c=(1,2,2),(2,2,2)\), such that
+\begin{equation}\label{sunasym:result}
+  1+X_H(h)=
+  \frac{A_p(1,2,2)^2}{A_p(2,2,2)}
+   h^{-\gamma} \big(\log(1/h)\big)^\iota (1+o(1))
+                  \qquad (h\downarrow0).
+\end{equation}
+The same equivalent holds after the first limit in
+Corollary~\ref{sunheavy:pure}, with \(q=p+1\).
+\end{theorem}
+
+Use the scales of \eqref{sunsmall:scales}, write
+\(a_i=M c_i\), \(v=\prod_i c_i\), \(V=M^3 v\), and put
+\(j=1/\operatorname{Vol}_p\) as in \eqref{sunenergy:haar}.
+All group and algebra volumes below use that metric,
+with unnormalized Riemannian volume denoted by \(\dd{\rm vol}\).
+The notation \(\dd U\) continues to mean probability Haar.
+Write \(a_u(x)\) for the per-site number denoted by
+\(f_u(x)\) immediately before \eqref{sunsmall:center}.
+We show that the regular integral in \eqref{sunsmall:integral}
+satisfies
+\begin{equation}\label{sunasym:one}
+ e^{-V a_u(x)} Z_{\rm reg}
+    = A_p(\mathbf c) h^{-\gamma}
+                   \big(\log(1/h)\big)^\iota(1+o(1))
+\end{equation}
+uniformly in the depth \(u\). In passing from the Wilson
+integral to the regular integral the logarithmic error,
+after removing the extensive constants, tends to zero.
+Indeed the proof in Section~\ref{sunsmall:stop} bounds the
+probability of \(\mathcal R^c\) by
+\(C V\exp(-c l^2)=o(1)\), and the remaining short terms
+on \(\mathcal R\) cost \(o(1)\).
+
+\subsection{Finite parts of the determinants}
+\label{sunasym:det}
+
+For \(\phi\in[-\pi,\pi]^3\) write
+\[
+ \xi_i(n,\phi)=(2\pi n_i+\phi_i)/a_i,\qquad
+ |\phi|_{\mathbf c}^2=\sum_i\phi_i^2/c_i^2 ,
+\]
+using the momentum torus and one complete set of indices
+containing \(n=0\). Put
+\begin{align*}
+ J^\circ(\phi)&=\lim_{M\to\infty}\left[
+    \sum_{n\ne0}\log\Delta(\xi(n,\phi))
+    -V\int\log\Delta(k)\frac{\dd^3 k}{(2\pi)^3}
+    -2\log M\right],\\
+ J_0&=J^\circ(0),\qquad
+ J(\phi)=J^\circ(\phi)+\log|\phi|_{\mathbf c}^2
+                           \quad(\phi\ne0).
+\end{align*}
+Here and below the dependence of these quantities on
+\(\mathbf c\) is understood.
+
+\begin{lemma}\label{sunasym:finite}
+The limit is uniform, with \(J^\circ\) continuous on the
+closed cube. The function \(J\) is periodic away from zero.
+For the Fourier symbol \(f_u\) of Section~\ref{sunsmall:determinant},
+\begin{align}
+ \sum_{n\ne0} f_u(\xi(n,0))
+         &= V I_u+2\log M+J_0+o(1), \notag\\
+ \sum_n f_u(\xi(n,\phi))
+         &= V I_u+J(\phi)+o(1) \qquad(\phi\ne0).
+                                               \label{sunasym:finitepart}
+\end{align}
+The errors are uniform in depth and in the indicated phases,
+including nonzero phases arbitrarily close to zero.
+\end{lemma}
+
+\begin{proof}
+Near zero the matrix inside the log determinant defining
+\(f_u\) is \(|k|^2 I+O(|k|^3)\), by
+\(\widetilde H(0)=I\) and the exterior algebra identity.
+Hence \(f_u(k)-\log|k|^2\) has derivatives of orders
+\(0\le d\le4\) bounded by \(C_d |k|^{1-d}\), using the
+uniform free moments after factoring out \(|k|^2 I\).
+The same applies to \(\log\Delta(k)-\log|k|^2\).
+Take a smooth cutoff \(\theta\) equal to one near zero
+and supported inside the momentum cube. After subtracting
+\(\theta(k)\log|k|^2\), the sum of the remainder on the
+shifted grid differs from \(V\) times its integral by
+\(o(1)\). To see this, cut the remainder off within
+\(1/(2M)\) as in Lemma~\ref{sunsmall:det}. This costs
+\(O(M^{-1})\) in the sum and the scaled integral.
+The integral of its absolute fourth derivatives is
+\(O(1+\log M)\), so the nonzero Fourier terms contribute
+\(O((1+\log M)/M)\). Its principal value on the grid
+is also \(O(1/M)\), with the remainder set to zero at zero.
+
+It remains to treat the common logarithm. Choose smooth
+\(\chi_0\) equal to one near zero and supported in the
+unit ball. Subtract
+\(\chi_0(Mk)\log|Mk|^2\) from
+\(\theta(k)\log|k|^2\), leaving a smooth function \(F_M\).
+The nonprincipal summands are unchanged.
+The scaled integral of the subtracted term is independent
+of \(M\), and the principal summand of \(F_M\) equals
+\[
+     -2\log M+
+       \big(1-\chi_0(\phi/\mathbf c)\big)\log|\phi|_{\mathbf c}^2 ,
+\]
+with the second term defined continuously.
+The discrepancy between the full shifted sum of \(F_M\)
+and its scaled integral converges uniformly to a continuous
+function. Indeed its Fourier coefficients in \(\phi\)
+are \(V\widehat F_M(M\mathbf c z)\) for
+\(0\ne z\in\Z^3\), with coordinatewise multiplication.
+Change variables \(Q=M k\) and integrate four times by
+parts in a coordinate of largest \(|c_i z_i|\).
+The fourth derivatives of \(F_M(Q/M)\), extended by
+zero outside its support, converge in \(L^1(\R^3)\)
+to those of \((1-\chi_0(Q))\log|Q|^2\).
+On \(|Q|\le c M\) they agree, the tails of the latter
+are \(O(|Q|^{-4})\), and the other cutoff annulus costs
+\(O((1+\log M)/M)\) in \(L^1\) by the product rule.
+Thus each coefficient converges and they are dominated
+by \(C|z|^{-4}\). This proves the first assertion and
+the formula for the nonprincipal sum with an arbitrary
+shift. Adding back the principal term for \(\phi\ne0\)
+uses \(f_u(\xi(0,\phi))=\log|\phi|_{\mathbf c}^2-
+2\log M+O(1/M)\). Periodicity of the full sums gives
+that of \(J\).
+\end{proof}
+
+We record two exact changes of variables in the curvature
+determinants. Use \(S,N,P,D\) as in the proof of
+Lemma~\ref{sunsmall:det}. Let \(W'\) replicate the three
+wrap entries on all wraps of their respective directions,
+so \(N W'=I\). Use the untruncated \(Q\) in one color.
+
+For a color with trivial phases the kernel of \(Q\)
+is spanned by \(P\) and the three constant fields
+\(C_i(z)=e_i/a_i\). One has \(N C=I\), so
+\([P,C,S]\) has determinant of modulus one by replacing
+\(W\) in \(\mathscr L\). The Gram determinant of
+\([P,C]\) is
+\[
+      \frac1V\prod_{n\ne0}\Delta(\xi(n,0))
+                      \prod_i\frac V{a_i^2}
+           =\prod_{n\ne0}\Delta(\xi(n,0)).
+\]
+The first factor uses the cofactor of \(D^*D\) at the
+root, obtained by projecting onto its constant unit
+null vector in the adjugate. The columns of \(C\)
+are orthogonal to \(P\). It follows that
+\begin{equation}\label{sunasym:trivial}
+           \det(S^*Q S)=\exp\sum_{n\ne0} f_u(\xi(n,0)).
+\end{equation}
+Indeed projecting \(S\) onto the orthogonal complement
+of the kernel gives the reciprocal Gram determinant.
+The determinant of \(Q\) there is the product of the
+determinants of \(Q+D D^*\) divided by \(\Delta\)
+at nonzero momenta, giving the other factor.
+
+For a color with \(\phi\ne0\) put
+\(\sigma=(e^{i\phi_i}-1)_{i=1}^3\). Now \(D\) is
+injective and spans the kernel of \(Q\).
+Let \(B\) be an isometry onto the two-dimensional
+complex orthogonal complement of \(\sigma\) in \(\C^3\).
+Put \(S_B=[W' B,S]\). We have
+\[
+              |\det[D,S_B]|=|\sigma|.
+\]
+Indeed take the rooted site potentials and the constant
+site vector of value one as domain basis, a change of
+determinant one in modulus. The constant has gradient
+\(W'\sigma\), and \([P,W',S]\) has determinant of modulus
+one. The Gram determinant of \(D\) is now
+\(\prod_n\Delta(\xi(n,\phi))\). The same projection gives
+\begin{equation}\label{sunasym:twist}
+      \det(S_B^*Q S_B)=|\sigma|^2
+                            \exp\sum_n f_u(\xi(n,\phi)).
+\end{equation}
+Conjugate colors are counted together in using these
+identities on the real algebra. Replacing the full
+metric by its actual cutoff changes either log determinant
+by \(o(1)\), even without a bound on the smallest phase.
+Indeed the two curl norms are relatively within
+\(1+O(e^{-c b_x})\) by ellipticity and the path tails.
+The dimension is \(O(V)\).
+
+\subsection{The two integrals in the coefficient}
+\label{sunasym:integrals}
+
+Let \(T\) denote the diagonal torus of \(H\). For
+\(t\in T^3\), write \(\phi_{\alpha\beta}\) for the three
+arguments of \(t_{i,\alpha}/t_{i,\beta}\), \(1\le i\le3\),
+where \(t_{i,\alpha}\) is the \(\alpha\)-th diagonal
+entry of \(t_i\). Define
+\[
+ \rho_*=\min_{\alpha<\beta}
+       \left(\sum_i |e^{i\phi_{\alpha\beta,i}}-1|^2\right)^{1/2},
+ \qquad
+ \Psi(t)=\exp\left(-\sum_{\alpha<\beta}J(\phi_{\alpha\beta})\right)
+                         \quad(\rho_*>0).
+\]
+For commuting triples we use the same \(\rho_*\) after
+simultaneous diagonalization. Define the algebra integral
+\[
+ \mathcal I_p(R)=
+   \int_{\max_i|A_i|\le R}
+     \exp\left[-\frac v2\sum_{i<j}
+          \frac{|[A_i,A_j]|^2}{c_i^2 c_j^2}\right]\prod_i\dd A_i ,
+           \qquad A_i\in\mathfrak{su}(p).
+\]
+Its dependence on the shape is understood. We will use
+\[
+ K_3=\lim_{R\to\infty}\frac{\mathcal I_3(R)}{\log R},
+ \qquad K_p=\lim_{R\to\infty}\mathcal I_p(R)
+                                      \quad(p\ge4).
+\]
+The constants in the theorem are
+\begin{equation}\label{sunasym:constants}
+ A_p(\mathbf c)=
+ \begin{cases}
+ \displaystyle
+ \frac{j\,{\rm vol}(H/T)}{p!(2\pi)^r}\, e^{-r J_0/2}
+                \int_{T^3}\Psi(t)\,\dd{\rm vol}(t),&p=2,\\[3mm]
+ \displaystyle
+ \frac{p^3 j}{(2\pi)^m}\,e^{-m J_0/2}\,4^{-\iota}K_p,&p\ge3 .
+ \end{cases}
+\end{equation}
+Use the Riemannian quotient metric on \(H/T\).
+
+\begin{lemma}\label{sunasym:integrable}
+All the constants in \eqref{sunasym:constants} exist
+and are strictly positive and finite. For \(p=3\),
+\[
+         \int_{\rho_*\ge\zeta}\Psi(t)\,\dd{\rm vol}(t)
+                      \le C(1+\log(1/\zeta))
+                            \qquad(0<\zeta<1).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{sunasym:finite} a pair of distinct colors
+contributes a factor comparable to the inverse square of
+the distance of its phase triple to zero on the torus.
+For \(p=2\) there is just one inverse square in three
+dimensions, locally integrable. For \(p=3\) take the two
+phase triples for the consecutive pairs as torus variables.
+This is a finite covering and the third is their sum.
+In an annulus with largest distance comparable to \(t_0\)
+at least two distances are comparable to \(t_0\).
+Integrating the remaining inverse square over a ball of
+radius \(C t_0\) costs \(O(t_0)\), and the volume of the
+other variable is \(O(t_0^3)\). Thus each annulus costs
+\(O(1)\), proving the logarithmic bound.
+
+For the algebra integrals we detail an estimate near
+the singular commuting triples. First work on the group
+with \(p=3\), commutator bound \(\delta\), and
+\(\max_i \rho(U_i)\ge t_0\) in the notation of
+Section~\ref{sunsmall:section}. Suppose there exists a
+commuting triple within \(C_0\sqrt\delta\) with
+\(\rho_*\le\zeta\), where
+\[
+       0<\zeta\le c t_0,\qquad
+                         \sqrt\delta\le c t_0\zeta .
+\]
+Then the Haar probability of this set is at most
+\begin{equation}\label{sunasym:bad}
+                       C\delta^{12}\zeta/t_0 .
+\end{equation}
+The constants here can depend on \(C_0\).
+To see this, split into the annuli of
+\eqref{sunsmall:annular}, with largest diameter comparable
+to \(t\ge t_0\). In the matrix of largest diameter the
+pair of close joint eigenlines of the approximation lies in one cluster
+of size two, separated from the third by at least \(c' t\).
+The actual matrix has the corresponding separated split.
+Indeed in the eigenbases of the two matrices the overlap
+of two eigenvectors times the difference of their eigenvalues
+is bounded by \(C_0\sqrt\delta\). The two nearby eigenvalues
+of the commuting matrix must together account for two
+of the actual eigenvalues, by orthonormality and the
+gap. The two-dimensional spectral projections therefore
+differ by \(O(\sqrt\delta/t)\). On that two-dimensional
+space the diagonal blocks of all three actual matrices are
+within \(C(\zeta+\sqrt\delta/t)\le C'\zeta\) of scalars.
+In the product coordinates used in
+Lemma~\ref{sunsmall:triple}, the diagonal blocks change
+by \(O((\delta/t)^2)\). Thus in the estimate before
+\eqref{sunsmall:annular} replace \(P_2(Ct,C\delta)\)
+by \(P_2(C\zeta,C\delta)\le C'\zeta\delta^4\).
+The other factors are \(C t^4(\delta/t)^8t^3\).
+Summing \(C\delta^{12}\zeta/t\) over the dyadic ranges
+proves \eqref{sunasym:bad}.
+
+On the fixed algebra annulus
+\(1<\max_i|X_i|\le2\) use the embedding
+\(X_i\mapsto\exp(\epsilon X_i)\) for small fixed
+\(\epsilon>0\). Its volume density is bounded above and
+below, the largest group diameter is bounded below, and
+group commutator differences cost at most a constant
+times the algebra commutators by the exponential series.
+Here a traceless anti-Hermitian matrix of norm at least
+one has an eigenvalue separation bounded below. Thus
+\eqref{sunsmall:annular}, with \(t\) bounded below,
+gives for \(p\ge4\)
+\[
+  {\rm vol}\{\max_{i<j}|[X_i,X_j]|\le\delta\}
+       \le C\delta^{3m/2+\alpha_p}
+\]
+on this annulus, for some \(\alpha_p>0\), absorbing
+any logarithms by reducing \(\alpha_p\).
+Under \(A_i=R X_i\) the annulus in the integral has
+volume factor \(R^{3m}\). Splitting the largest
+commutator of the \(X_i\) into intervals
+\([n/R^2,(n+1)/R^2]\), \(n\ge0\), gives an upper bound
+\(C R^{-2\alpha_p}\) on the annular integral by summing
+a polynomial times \(e^{-c n^2}\). This proves convergence
+and positivity for \(p\ge4\).
+
+For \(p=3\) we show that the integral on
+\(R<\max_i|A_i|\le2R\) converges to a finite positive
+constant. The commuting triples on the closed unit
+annulus with distinct joint eigenvalue triples form
+the regular part of the commuting set. Locally they
+are parametrized by the three traceless diagonal
+matrices and their common eigenbasis modulo the torus.
+Indeed a real linear combination of the three at such
+a point has distinct eigenvalues, and diagonalizing
+that combination is smooth in local coordinates.
+The normal space has dimension \(2(m-r)=12\).
+In a pair of colors the derivative of the three
+commutators is exterior multiplication by the vector
+of three eigenvalue differences, up to an overall sign.
+Its kernel consists of the common conjugation direction.
+Thus the derivative is injective on the normal space,
+and the weighted sum of squared commutators has positive
+normal Hessian.
+
+Fix small \(\zeta>0\). In the \(X\) variables use a smooth
+cutoff between zero and one in a finite union of regular
+coordinate neighborhoods, equal to one near all commuting
+triples of the closed annulus whose exponentials have
+\(\rho_*\ge\zeta\). The integral with cutoff converges by
+ordinary Gaussian rescaling. In local normal coordinates
+\(b\), substitute \(b=R^{-2}b'\), with Jacobian factor
+\(R^{-24}\) canceling \(R^{3m}\). The exponential converges
+to its normal Gaussian and is bounded by
+\(e^{-c_\zeta |b'|^2}\) on sufficiently small patches.
+One can sum with a partition of unity. The two boundary
+levels of the annulus have zero measure on the regular
+commuting set by radial scaling. In particular the limit
+is positive for small \(\zeta\).
+
+The omitted part has limsup at most \(C\zeta\).
+Indeed, for sufficiently small commutators depending on
+\(\zeta\), any commuting approximation in
+Lemma~\ref{sunsmall:triple} to these exponentials must
+have \(\rho_*\le2\zeta\) wherever the cutoff is less
+than one. Otherwise compactness gives a commuting
+limit in the neighborhood where it equals one.
+The separation of the joint eigenvalues is continuous
+on commuting triples by compactness of the diagonalizers.
+Apply \eqref{sunasym:bad} with a fixed lower bound \(t_0\)
+and sum the same commutator intervals as above. The
+volume factor \(R^{24}\) cancels \(R^{-24}\).
+Intervals above the small fixed threshold have exponentially
+small total contribution as \(R\to\infty\).
+Letting \(\zeta\) decrease proves existence of the positive
+finite annular limit. Summing over dyadic annuli and
+using monotonicity for the last incomplete one proves
+the claim for \(K_3\), which is the annular limit divided
+by \(\log 2\).
+\end{proof}
+
+\subsection{A tube of regular commuting triples}
+\label{sunasym:tube}
+
+We describe the contribution of this tube for \(p=2,3\).
+Take a cutoff \(\zeta=M^{-B_1}\) with arbitrarily large
+fixed \(B_1\). For \(\rho_*(t)\ge\zeta\), let
+\(T_i'=k t_i k^{-1}\), \(k\in H/T\), and use the
+group coordinates
+\begin{equation}\label{sunasym:tubecoords}
+     G_i=\exp(b_i) T_i',\qquad b\in\mathcal N_{T'},
+\end{equation}
+where \(\mathcal N_{T'}\) is the orthogonal complement
+of the regular commuting tangent space in left displacements.
+Conjugating back to the diagonal basis, this means zero
+Cartan components and the orthogonal complement of
+\(\sigma_{\alpha\beta}=(e^{i\phi_{\alpha\beta,i}}-1)_i\)
+in each pair of colors. On \(|b|\le M^C x\) for any fixed
+\(C\), the volume formula is
+\begin{align}
+ \prod_i \dd G_i
+  &=(1+o(1))\,\frac{j^3}{p!}
+     \prod_{\alpha<\beta}|\sigma_{\alpha\beta}|^2
+       \,\dd{\rm vol}(k)\,\dd{\rm vol}(t)\,\dd b .
+                                               \label{sunasym:tubevolume}
+\end{align}
+Here we integrate over all ordered labels, and the error
+is uniform. To check this, at \(b=0\) the three torus
+coordinates and the normals have unit Jacobians on
+orthogonal subspaces. In each two-real-dimensional
+conjugation plane the infinitesimal conjugation is an
+isometry times \(|\sigma_{\alpha\beta}|\).
+The common eigenlines are uniquely determined up to
+permutation.
+
+We justify the use of these coordinates when the
+separation shrinks. In a finite family of compact
+charts for the quotient and the torus, smooth normal
+frames are available with first two derivatives bounded
+by a polynomial in \(1/\zeta\). For example in each
+root pair divide \(\sigma_{\alpha\beta}\) by its length
+and use smooth orthogonal frames on a finite cover
+of the unit sphere by smaller coordinate patches.
+On the zero section the inverse derivative costs
+\(O(1/\zeta)\). On a parameter ball of radius
+\(c\zeta^{C'}\), with fixed \(C'\) large, the derivative
+then differs from its central value by less than half
+the smallest singular value. This gives injectivity
+there and an image containing a ball of radius
+\(c'\zeta^{C'+1}\), by the contraction mapping argument
+after applying the central inverse. The bounds hold
+also at the cutoff by first using the larger open set
+\(\rho_*>\zeta/2\).
+For two commuting triples with separation at least
+\(\zeta/2\) and mutual distance \(\epsilon'\ll\zeta\),
+the distance between their ordered parameters after
+permuting labels is \(O(\epsilon'/\zeta)\).
+Indeed each eigenvector overlap times the distance
+of the corresponding joint eigenvalues is \(O(\epsilon')\).
+Some overlap in each row is at least \(1/\sqrt p\),
+forcing a unique nearby joint eigenvalue, with every
+other overlap \(O(\epsilon'/\zeta)\). This also bounds
+the quotient distance by choosing phases for the
+matched eigenvectors. Hence at the radii \(M^C x\) the
+only multiplicity is the displayed \(p!\). These
+bounds prove the relative Jacobian estimate and
+the asserted change of variables.
+
+For a triple satisfying \eqref{sunsmall:slide} with
+\(s\le x l\), suppose it has a commuting approximation
+as in Lemma~\ref{sunsmall:triple} with \(\rho_*\ge2\zeta\).
+The inverse estimate puts it in \eqref{sunasym:tubecoords}
+with \(\rho_*\ge\zeta\) and \(|b|\le M^{C''}\sqrt{\delta_+}\).
+In fact \(|b|\le C\delta_+/\zeta\). The linearized
+commutators on each normal plane are exterior multiplication
+by \(\sigma_{\alpha\beta}\), up to a unitary factor,
+and the remainder costs \(O(|b|^2)\). Thus the maximal
+commutator controls \(c\zeta|b|-C|b|^2\), proving the
+stronger bound. The triple therefore lies in the tube
+of radius \(M^C x\) for fixed \(C\) sufficiently large.
+All these estimates use \(x M^a\to0\) for every fixed
+\(a\).
+
+With \(Y\) as in Section~\ref{sunsmall:finish}, the
+linearized displacement at the commuting reference is
+\[
+                         S Y+ W' b .
+\]
+Indeed \(U_e=\exp((S Y)_e)\overline U_e(G)\) and
+\eqref{sunasym:tubecoords} varies every wrap in its
+direction. On \(\mathcal R\) inside this tube,
+\(\|Y\|_\infty\le C\delta_+\). Uniformly on any such
+ranges \(\|Y\|_\infty+|b|\le M^C x\), the error in
+the linearized regular vectors is \(O(M^{2C}x^2)\)
+per row by the path moment argument of
+\eqref{sunsmall:affine}. The resulting exponent error
+is \(o(1)\), since \(V M^{3C}x\to0\).
+The Haar densities for \(Y\) are still \(j^{2V-2}(1+o(1))\).
+
+For an upper bound extend the Gaussian in \(Y,b\) to
+the full linear space. There are
+\(2m(V-1)+2(m-r)=2mV-2r\) real integration variables.
+Apply \eqref{sunasym:trivial} in the \(r\) Cartan colors
+and \eqref{sunasym:twist} in each of the remaining colors.
+The pair of conjugate colors for \(\alpha,\beta\) gives
+a factor \(|\sigma_{\alpha\beta}|^2\) in the square root
+of the determinant. This cancels the same factor in
+\eqref{sunasym:tubevolume}. The volume-dependent parts
+of the Gaussian integral combine to \(e^{V a_u(x)}\).
+By \eqref{sunasym:finitepart} the leftover powers are
+\((2\pi x^2)^{-r} M^{-r}=(2\pi h)^{-r}\).
+Thus the contribution of the tube to the left side
+of \eqref{sunasym:one} is at most
+\begin{equation}\label{sunasym:tubeupper}
+ (1+o(1))\,h^{-r}
+ \frac{j\,{\rm vol}(H/T)}{p!(2\pi)^r}\,e^{-rJ_0/2}
+      \int_{\rho_*(t)\ge\zeta}\Psi(t)\,\dd{\rm vol}(t).
+\end{equation}
+
+A lower bound with the same expression holds on
+restricting the torus integral to \(\rho_*\ge\zeta_0\)
+for any fixed \(\zeta_0>0\) and taking the tube radius
+large enough in the indicated polynomial range. In
+the Gaussian retain the event
+\[
+        \|d_{1,T'}(S Y+W' b)\|_\infty\le x l/4 .
+\]
+It has probability \(1-o(1)\) by the direct term and
+the union bound. The linearized versions of both
+inequalities in \eqref{sunsmall:slide} give
+\(\|Y\|_\infty\le C M^2 x l\) and
+\(|b|\le C M^2 x l/\zeta_0\) on this event.
+For the latter use the linearized commutator bound
+on the normals. For the former, the terms varying
+the reference wraps cancel on the left hand side.
+The actual plaquette lengths are below \(x l\) there
+by the quadratic error estimate. Thus the retained
+region lies in the chart and in \(\mathcal R\).
+
+\subsection{Central triples}
+\label{sunasym:central}
+
+Take \(p\ge3\), \(\tau=M^{-B_0}\) with \(B_0>30\)
+fixed, and the \(p^3\) central neighborhoods
+\[
+             G_i=Z_i\exp(A_i),\qquad Z_i\in Z(H),
+                   \qquad \max_i|A_i|\le\tau .
+\]
+They are disjoint and \(\prod_i\dd G_i=(1+o(1))
+j^3\prod_i\dd A_i\) in each. Define a periodic algebra
+two-form \(K\) with \(ij\)-entry
+\([A_i,A_j]\) where both directions wrap and zero
+elsewhere, for \(i<j\). At \(Y=0\) the plaquette
+differences on these intersections are \([A_i,A_j]\)
+up to errors \(O(\tau |[A_i,A_j]|)\). Indeed in the
+exponential series for
+\(e^{A_i}e^{A_j}-e^{A_j}e^{A_i}\), move each \(A_i\)
+past each \(A_j\) and bound the terms of total degree
+at least three by \(C\tau|[A_i,A_j]|\). Multiplying
+by \(e^{-A_i}e^{-A_j}\) gives the same estimate.
+In particular on \(\mathcal R\),
+\(\max_{i<j}|[A_i,A_j]|\le C\delta_+\).
+
+For \(\|K\|_\infty+\|Y\|_\infty\le M^4 x\) the
+regular exponent agrees within \(o(1)\) with
+\begin{equation}\label{sunasym:centralenergy}
+  \frac1{2x^2}
+       \big(K+d_1 S Y,\widetilde H (K+d_1 S Y)\big)
+\end{equation}
+in ordinary untwisted coordinates. Here \(\widetilde H\)
+is the uncut metric. To verify this, at the central
+reference every adjoint transport is the identity.
+Changing transports costs at most \(C\tau\) in the
+summable row bounds, by the first path moments.
+The tangent plaquette agrees with the actual chord
+vector through linear order. Thus the vector errors
+are at most \(C(\tau+M^4x)M^4 x\) per row, by the
+preceding commutator estimate and expansion in \(Y\).
+For the linear terms the signed orientations give
+the flat metric on the two-form, including the constant
+mode. The exponent error is bounded by
+\(C V M^8(\tau+M^4x+e^{-c b_x})=o(1)\).
+The coordinate range includes the entire central part
+of \(\mathcal R\) for small \(x\).
+
+The form \(K\) is closed since each component is
+constant in the remaining direction. Its average is
+\[
+                  \overline K_{ij}=[A_i,A_j]/(a_i a_j).
+\]
+At each nonzero momentum every closed two-form is a
+curl. The range of \(d_1 S\) is all periodic curls,
+since \(P,C,S\) in the proof of \eqref{sunasym:trivial}
+span the link fields, with the first two killed by
+\(d_1\). Consequently there is a unique \(Y_0\) with
+\(d_1 S Y_0=\overline K-K\). The mean is orthogonal
+to every curl for the translation-invariant metric
+and \(\widetilde H(0)=I\). On shifting by \(Y_0\)
+the remaining constant in \eqref{sunasym:centralenergy}
+is therefore
+\[
+    \frac V{2x^2}|\overline K|^2
+           =\frac v{2h}\sum_{i<j}
+                        \frac{|[A_i,A_j]|^2}{c_i^2 c_j^2}.
+\]
+Use \eqref{sunasym:trivial} in all colors and substitute
+\(A_i=h^{1/4}X_i\). The full shifted Gaussian integral
+and the three algebra integrals give the following upper
+bound on the central contribution to the left side of
+\eqref{sunasym:one},
+\begin{equation}\label{sunasym:centralvalue}
+ (1+o(1))\,
+ \frac{p^3 j}{(2\pi)^m} e^{-mJ_0/2}\,
+             h^{-m/4}\mathcal I_p(\tau h^{-1/4}) .
+\end{equation}
+
+For the matching lower bound impose
+\(\max_{i<j}|[X_i,X_j]|\le l\) and
+\(\|d_1 S(Y-Y_0)\|_\infty\le x l/4\).
+The first restriction removes at most
+\(C h^{-3m/4}e^{-c l^2}=o(1)\) from the algebra
+integral and the second has Gaussian probability
+\(1-o(1)\). Now \(\|K\|_\infty\le x\sqrt M\, l\), so
+\(\|Y_0\|_\infty\le C M^{5/2}x l\)
+by \eqref{sunsmall:coerc}, and the fluctuation has
+bound \(C M^2 x l\). Thus we remain in the coordinate
+range used above. The linearized curvature is bounded
+by \(x l/4+C x l M^{-3/2}\), and the actual plaquette
+lengths are below \(x l\) by the vector error estimate.
+This proves the matching bound. Lemma~\ref{sunasym:integrable}
+now gives exactly the second case of
+\eqref{sunasym:constants}, since
+\(\log(\tau h^{-1/4})\sim\frac14\log(1/h)\).
+
+\subsection{Exhausting the integral}
+\label{sunasym:finish}
+
+\begin{proof}[Proof of Theorem~\ref{sunasym:theorem}]
+The upper bound at fixed \(G\) in
+\eqref{sunsmall:center}, divided by \(e^{V a_u(x)}\),
+is at most \(M^{C_2}x^{-2m}\) on the admissible set.
+This estimate uses no separation. In bounding the part
+left over after our sharper comparisons, we use
+\(\delta=\delta_+=C_1 M^2 x l\), and constants \(C_i\)
+independent of \(B_0,B_1\).
+
+For \(p\ge4\), outside the central neighborhoods the
+largest diameter is at least \(c\tau\). Summing
+\eqref{sunsmall:annular} there gives at most
+\(M^{C_3(B_0)} x^{3m/2+\alpha_p}\) for some \(\alpha_p>0\).
+Indeed the power of \(\delta\) exceeds \(3m/2\) for
+every split and the remaining factors grow at most
+polynomially in \(M\) for fixed \(B_0\). The resulting
+contribution is \(o(h^{-m/4})\).
+
+For \(p=3\), outside the same central neighborhoods,
+the triples with an approximation of separation at
+least \(2\zeta\) are covered by the tube. By
+\eqref{sunasym:tubeupper} and Lemma~\ref{sunasym:integrable}
+their contribution is \(O_{B_1}(h^{-2}(1+\log M))\).
+The others have a commuting approximation with separation
+at most \(2\zeta\), so \eqref{sunasym:bad} bounds their
+Haar volume by \(C\delta^{12}\zeta/\tau\).
+Choose \(B_1>B_0\) sufficiently large. This part is at
+most \(h^{-2}M^{C_4}\zeta/\tau=o(h^{-2})\).
+Thus the central term alone gives the equivalent with
+the logarithm in \eqref{sunasym:one}.
+
+For \(p=2\), if the commuting approximation has
+separation at most \(2\zeta\), all three actual diameters
+are bounded by \(C\zeta\). By \eqref{sunsmall:local} this
+part has volume at most \(C\zeta\delta^4\), hence contributes
+at most \(h^{-1}M^{C_5}\zeta=o(h^{-1})\) by increasing
+\(B_1\). The tube upper bound \eqref{sunasym:tubeupper}
+and the corresponding lower bound at fixed \(\zeta_0\)
+therefore match on letting \(\zeta_0\) tend to zero by
+integrability. This proves \eqref{sunasym:one} in all cases.
+
+The two extensive terms in the numerator cancel the one
+in the denominator. All bounds are uniform in \(u\),
+so taking the Wilson limit at each \(h>0\) first gives
+\eqref{sunasym:result} by Proposition~\ref{sunbridge:all}.
+Corollary~\ref{sunheavy:pure} gives the other assertion.
+\end{proof}

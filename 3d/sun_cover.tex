@@ -1,0 +1,315 @@
+\section{Rotations on the infinite cover}
+\label{suncover:section}
+
+We now remove the order of limits in Theorem~\ref{sunflux:rot}.
+On simultaneous sequences a fixed pair of harmonics of the
+growing torus can probe lengths beyond the accuracy of a given
+microscopic lattice. We will take the local limit first, then use
+small physical frequencies on the cover. Only averages against
+smooth momentum tests are used.
+
+\begin{theorem}\label{suncover:rot}
+Every ordinary limiting hierarchy of Theorem~\ref{sunloc:theorem}
+on \(\R^3\) is covariant under all translations and orthogonal
+transformations, with the test action of
+Theorem~\ref{sunrot:rotations}. This holds also for simultaneous
+sequences \(n,T\to\infty\). No assumption about a residual
+mass gap is required.
+\end{theorem}
+
+Fix such a subsequence and take the further stress limits of
+Theorem~\ref{sununiform:ward}. We use the stress pair on the
+punctured space, the compactly supported variation identity
+and reflection positivity. The proof will first control all
+entries of the stress covariance at small nonzero momenta.
+It will then use that control in a mixed pairing with a
+bounded approximation to an ordinary word.
+
+\subsection{The equation for the stress covariance}
+
+Write \(T_{ij}=\mathcal T_{ij}\), using the traceless
+representative for diagonal entries, and \(X_{ij}=T_{ij}\)
+when \(i\ne j\). Use the forward Fourier transform with
+negative sign. Let \(C_{UV}(X)\) be the correlation of
+stress components \(U\) at \(X\), \(V\) at zero, given off
+zero by Lemma~\ref{sununiform:derivatives}. As a tempered
+distribution use the extension
+\begin{equation}\label{suncover:extend}
+ C_{UV}(\varphi)=
+   \int C_{UV}(X)
+   \left(\varphi(X)-\chi(X)
+        \sum_{|\beta|\le3}\frac{X^\beta}{\beta!}
+                         \partial^\beta\varphi(0)\right)\dd^3X ,
+\end{equation}
+where \(\chi\) is a compactly supported smooth radial cutoff
+equal to one near the origin. This converges by the bound
+\(C|X|^{-6-1/5}\) near zero and boundedness farther away.
+The extension has signed-axis covariance, with
+\(C_{UV}(X)=C_{VU}(X)=C_{UV}(-X)\) by inversion and common
+translations. No assertion of positive definiteness is made
+for this extension.
+
+For each \(i,j,V\), define
+\[
+ H_{ij,V}=\sum_k\left(\partial_i\partial_k C_{T_{jk},V}
+                       -\partial_j\partial_k C_{T_{ik},V}\right).
+\]
+This is supported at zero by \eqref{sunflux:div} and the
+compact variation identity. For a test vanishing near zero,
+first take the second stress smeared near zero and pass to
+the point limit, using Lemma~\ref{sununiform:derivatives}.
+The same reasoning gives \(H_{ij,V}(\varphi)=0\) for a
+test constant near zero, since its vector field is zero
+there and all the derivatives pairing with the stress are
+supported away from zero. Consequently \(-\widehat H_{ij,V}\)
+is an even polynomial without constant term.
+
+We identify its homogeneous quadratic part \(D_{ij,V}(p)\).
+The curl formula gives
+\(p_iD_{jl,V}+p_jD_{li,V}+p_lD_{ij,V}=0\).
+Differentiating in \(p_l\) and summing in \(l\) gives
+\[
+       D_{ij,V}=p_i w_{j,V}-p_j w_{i,V},\qquad
+       w_{j,V}=\tfrac13\sum_l\partial_{p_l}D_{lj,V}.
+\]
+Write \(w_{j,V}=\sum_k A_{jk,V}p_k\). This matrix is
+traceless by skew symmetry of \(D\). It is symmetric in
+\(j,k\), and defines a symmetric bilinear form \(A_{UV}\)
+on traceless stress components. Here for
+\(U=\sum_{j,k}B_{jk}T_{jk}\) we set
+\(A_{UV}=\sum_{j,k}B_{jk}A_{jk,V}\).
+In fact \(V\mapsto (A_{jk,V})\) is an equivariant linear map from real symmetric traceless matrices to
+traceless matrices for the signed axis group. An off-diagonal
+basis test \(V=X_{ab}\) can only give entries \(ab,ba\)
+by reflections. Interchange of \(a,b\) makes these equal
+and all such pairs have the same multiplier. Diagonal tests
+give diagonal matrices, with a scalar action on the traceless
+subspace since a matrix commuting with coordinate permutations
+has constant diagonal and constant off-diagonal entries.
+These facts give the two symmetries, with the usual factor
+\(1/2\) in each symmetric off-diagonal test.
+
+For \(s>0\) tending to zero set
+\[
+        M_{UV}(p)=\widehat C_{UV}(sp)-A_{UV}.
+\]
+Bounds on these distributions will be uniform on bounded
+families of smooth tests supported in compact subsets of the
+indicated open sets. In particular our dilation convention is
+\[
+ \big\langle\widehat C(s\,\cdot),\varphi\big\rangle
+ =\left\langle C(X),\int e^{-is p\cdot X}\varphi(p)\,\dd^3p
+                                                    \right\rangle .
+\]
+For a time direction \(i\) write
+\(p=(a,\mathbf b)\) in coordinates with \(i\) first,
+\(b=|\mathbf b|\), \(n=\mathbf b/b\) in its transverse plane. In this argument \(n\) is
+just the transverse unit vector. For \(a,b>0\) put
+\[
+ P_i=T_{in},\qquad Q_i=T_{ii}-T_{nn}.
+\]
+In each slot a momentum-dependent linear combination acts
+by multiplication of the Fourier distributions. These two
+combinations depend only on \(\mathbf b\). Taking the \(i,n\)
+curl component and subtracting the quadratic part just
+computed gives for every \(U\)
+\begin{equation}\label{suncover:curl}
+       (a^2-b^2)M_{P_i,U}-ab M_{Q_i,U}=O(s^2).
+\end{equation}
+Indeed the next possible polynomial degree is four and the
+two explicit momentum factors cost \(s^2\).
+
+\subsection{Reflection and a positive temporal difference}
+
+For time \(i\) denote the transverse displacement by \(x\)
+and the time displacement by \(t\). For a component \(U\)
+of fixed time reflection parity put \(\sigma_U=\pm1\)
+for this sign. There is a positive Hermitian matrix measure
+\(\mu_{UV}\) in \(E\ge0,\ k\in\R^2\), with the formula
+\begin{equation}\label{suncover:spectral}
+ \sigma_V C_{UV}(t,x)
+    =\int e^{-Et+i k\cdot x}\,\dd\mu_{UV}(E,k)
+                                         \qquad(t>0).
+\end{equation}
+To justify it, form the reflection space on single stress
+vectors at centers \((u,y)\), \(u>0\). Their Gram matrix
+is positive by taking small smooth profiles with the
+chosen reflection parities and then using
+Lemma~\ref{sununiform:derivatives}. Pairings use sums of
+center times and never meet the origin. Spatial translations
+act unitarily. Forward translations are symmetric contractions
+by the iteration in Section~\ref{phys:section}, since each
+translated pairing stays bounded as the time tends to
+infinity. Both actions are strongly continuous by continuity
+of the separated pairings. Write \(v_U(u)\) for the vector
+centered at \((u,0)\) and \(\mathcal E\) for the commuting
+spectral resolution, with spatial sign as in the display.
+The matrix
+\[
+    \dd\mu_{UV}= e^{2uE}
+          (v_V(u),\mathcal E(\dd E,\dd k)v_U(u))
+\]
+is positive, being the transpose of a positive matrix,
+and independent of \(u>0\) by the semigroup relation.
+This proves \eqref{suncover:spectral}, with
+exponential integrability after multiplication by
+\(e^{-tE}\) at each \(t>0\).
+
+\begin{lemma}\label{suncover:mono}
+Take \(0<a<a'\) and the same transverse frequencies \(\mathbf b\)
+at both ends. For any components of equal time parity
+\(\sigma\), including smooth real transverse combinations,
+\[
+    \sigma\big(M_{UV}(a,\mathbf b)-M_{UV}(a',\mathbf b)\big)
+\]
+is a positive matrix of distributions up to errors
+\(O(s^{7/4})\). More precisely it is the sum of such
+an error and a common positive matrix measure locally
+on this open set for all sufficiently small \(s\). Here
+the first term in an increment acts on a test of
+\(a,a',\mathbf b\) by first integrating out \(a'\), the second by
+first integrating out \(a\). Thus for
+a nonnegative smooth test one has the diagonal inequalities
+and the Cauchy--Schwarz bound for the increments, with
+this additive error on the entries.
+\end{lemma}
+
+\begin{proof}
+We give a frequency correction which both removes the
+coincident singularity and preserves a positive transfer
+multiplier. Let \(K=s^{-1/10}\) and use a smooth nonnegative
+density of integral one in \(1<v<2\), writing \(\langle
+\cdot\rangle_v\) for its average. Use the temporal test
+\begin{align*}
+ F(t)&=\cos(sat)-\cos(sa't)\\
+     &\quad-\left\langle
+       \frac{s^2(a'^2-a^2)}{3K^2v^2}
+                   \big(\cos(Kvt)-\cos(2Kvt)\big)
+                                             \right\rangle_v.
+\end{align*}
+All the products in the proof are integrated against smooth
+tests in \(a,a',\mathbf b\), with the transverse exponential
+\(e^{-is\mathbf b\cdot x}\). Equal parities permit the cosines
+since \(C_{UV}\) is even in \(t\). The constant \(A\)
+cancels. The test \(F\) vanishes through order three at
+\(t=0\), so \eqref{suncover:extend} acts by ordinary
+integration on the complete test. After the smooth averages
+this test is rapidly decreasing.
+
+For \(t>0\) use \eqref{suncover:spectral}. The corrected
+increment with sign \(\sigma\) is the matrix measure obtained
+by integration in \(E\) with multiplier
+\begin{align}
+ L_s(E;a,a')={}&2s^2(a'^2-a^2)E
+ \left(\frac1{(E^2+s^2a^2)(E^2+s^2a'^2)}
+       -\left\langle
+          \frac1{(E^2+K^2v^2)(E^2+4K^2v^2)}
+         \right\rangle_v\right),
+                                              \label{suncover:L}
+\end{align}
+using the transverse measure \((2\pi)^2 s^{-2}\dd\mu_{UV}\)
+at \(\mathbf b=k/s\) and Lebesgue measure in \(a,a'\).
+This follows by the elementary Laplace integral
+of each cosine on the half-line. The multiplier is
+nonnegative for all small enough \(s\) on each compact
+frequency range. The transverse combinations multiply
+the two slots at the same \(k/s\) and so preserve positivity.
+
+Here are details of the interchange. First insert
+\(e^{-\delta |t|}\), \(\delta>0\), giving the same expression
+with \(E+\delta\). For any nonnegative smooth transverse
+cutoff \(\Phi\) with compact support,
+\[
+      s^{-2}\int e^{-Et}\Phi(k/s)\,\dd\mu_{UU}(E,k)
+                 \le C_{\Phi,s}(1+t^{-4-1/5}).
+\]
+Indeed this is a spatially smeared correlation by
+\eqref{suncover:spectral}. Integrate \((t+|x|)^{-6-1/5}\)
+near zero in two dimensions and use the rapid decrease
+of the test at infinity. Thus \(F(t)=O_s(t^4)\) gives
+absolute integrability at zero and the regulator does so
+at infinity. More explicitly one integrates in the transverse
+coordinates against the inverse smooth test at each fixed
+\(t>0\) first. This is permitted by finiteness of the
+spectral measure damped at \(t\), and the displayed estimate
+then controls the joint time and spectral integral.
+The mixed measures are bounded by the diagonal
+ones by positivity. In particular \((1+E)^{-5}\) is
+integrable on compact transverse frequencies by the
+same bound integrated against \(t^4e^{-t}\). For fixed
+\(s\), \eqref{suncover:L} at \(E+\delta\) is bounded by
+\(C_s(1+E)^{-5}\) uniformly for \(0<\delta<1\) on the
+tested ranges. This follows by subtracting the two rational
+functions. Let \(\delta\downarrow0\), using the rapid
+decrease of the averaged tests on the displacement side.
+
+It remains to bound the large-frequency correction itself.
+Remove the factor \(s^2/K^2\). After averaging, the test
+and its derivatives through order four satisfy
+\[
+ |\partial^\beta \varphi(t,x)|
+ \le C_N K^{|\beta|}(1+K|t|)^{-N}(1+s|x|)^{-N}
+\]
+for each fixed \(N\). In \eqref{suncover:extend} the Taylor
+remainder on \(|X|\le K^{-1}\) is \(O(K^4|X|^4)\).
+From \(K^{-1}\) to a fixed radius it is bounded by
+\(C K^3|X|^3\), including the cutoff terms. The integral
+of both estimates costs \(C K^{3+1/5}\).
+On the exterior use a smooth cutoff vanishing on a
+neighborhood of zero, and integrate by parts \(N\)
+times in \(t\) on the high frequency exponential before
+the \(v\) average. All derivatives of the kernel on this
+region are uniformly bounded by
+Lemma~\ref{sununiform:derivatives}. The resulting \(v\)
+average still has rapid decrease in \(K|t|\), and the
+spatial test decreases in \(s|x|\). This bounds the
+exterior by \(C_N K^{-N-1}s^{-2}\). Equivalently one
+can insert compact cutoffs at infinity first and then
+remove them by the averaged bounds. Restoring the factor
+gives
+\[
+        C s^2 K^{1+1/5}+C_N K^{-N-3}=O(s^{7/4})
+\]
+for \(N\) sufficiently large. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{suncover:projected}
+For every time direction \(i\), on \(a>0,\ b>0\),
+\[
+                  M_{P_i,P_i},\quad M_{Q_i,Q_i}=O(s^{7/4}).
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(P=M_{P_i,P_i}\), \(Q=M_{Q_i,Q_i}\). Symmetry and
+\eqref{suncover:curl} imply
+\[
+                Q(a,\mathbf b)=\rho(a/b) P(a,\mathbf b)+O(s^2),
+                \qquad \rho(u)=(u-1/u)^2 .
+\]
+For \(a<a'\) we have \(P(a)\le P(a')\) and
+\(Q(a')\le Q(a)\) up to \(O(s^{7/4})\) on nonnegative
+tests, since \(P_i\) is odd in time and \(Q_i\) even.
+If \(b<a<a'\), combine the two inequalities to give
+\[
+          \big(\rho(a'/b)-\rho(a/b)\big)P(a)\le O(s^{7/4}).
+\]
+This gives an upper bound for \(P\) on \(a>b\) since
+the coefficient is strictly positive. Likewise for
+\(a<a'<b\) the same left multiplier times \(P(a')\)
+is bounded above by \(O(s^{7/4})\), now giving a lower
+bound for \(P\) on \(a'<b\). Indeed in both cases one
+uses \(\rho(a'/b)P(a')\le\rho(a/b)P(a)+O(s^{7/4})\),
+replacing \(P(a')\) on the left by \(P(a)\) in the
+first case and \(P(a)\) on the right by \(P(a')\) in
+the second. All these arguments are in
+distributions. Divide by positive smooth factors on compact
+subsets and average the extra frequency against a smooth
+probability density supported farther on the specified
+side. For any compact patch with \(a,b>0\), choose one
+averaging interval below both frequencies and one above
+both. Comparing \(P\) to these two averages gives both
+bounds everywhere, including across \(a=b\). A common
+nonnegative smooth dominating cutoff allows signed test
+families. The relation for \(Q\) finishes the proof.
+\end{proof}

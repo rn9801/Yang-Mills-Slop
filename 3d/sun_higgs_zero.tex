@@ -1,0 +1,440 @@
+\section{A joint matrix and scalar law on shrinking tori}
+\label{higgszero:section}
+
+We continue at the fixed parameters of
+Section~\ref{higgsheat:section} and shrink all three
+periods together. Here the one fundamental changes even
+the leading term of the flat holonomy integral. A holonomy
+separated from the identity suppresses at least one
+complex direction in the constant scalar mode. This
+concentrates the leading integral at the identity triple
+for every \(q\ge2\).
+
+For \(\mathbf c=(1,2,2)\) or \((2,2,2)\) let
+\(v=\prod_i c_i\). Write \(A_i\in\mathfrak{su}(q)\)
+and \(z\in\C^q\), in the real metrics of
+Section~\ref{sungas:section}, and define
+\begin{align}
+ \mathcal V_{\mathbf c}(A,z)
+  &=\frac v2\sum_{i<j}
+                \frac{|[A_i,A_j]|^2}{c_i^2 c_j^2}
+    +\frac v2\sum_i\frac{|A_i z|^2}{c_i^2}
+    +v\lambda |z|^4 ,                                      \label{higgszero:V}\\
+ \mathcal I_{\mathbf c}
+  &=\int e^{-\mathcal V_{\mathbf c}(A,z)}
+                     \,\dd A_1\,\dd A_2\,\dd A_3\,\dd z ,\notag\\
+ C_{\mathbf c}
+  &=\frac{j v^{d_h/2}}{(2\pi)^{d_A+d_h/2}}\,
+       e^{-(d_A+d_h)J_0/2}\mathcal I_{\mathbf c},
+ \qquad j=1/\operatorname{Vol}_q .                          \label{higgszero:C}
+\end{align}
+Here \(J_0\) is the untwisted determinant constant
+of Section~\ref{sunasym:det} for the indicated shape.
+
+\begin{theorem}\label{higgszero:theorem}
+The integrals \(\mathcal I_{\mathbf c}\) and coefficients
+\(C_{\mathbf c}\) in \eqref{higgszero:C} are finite and
+strictly positive. The continuum partition functions
+with the normalization of \eqref{higgsheat:shape} obey
+\begin{equation}\label{higgszero:ratio}
+ \exp\big(2Q_{\rm H}(s,2s,2s)-Q_{\rm H}(2s,2s,2s)\big)
+  \sim
+     \frac{C_{(1,2,2)}^2}{C_{(2,2,2)}}
+         (g_*^2 s)^{-(d_A+d_h)/4}
+                                    \qquad (s\downarrow0).
+\end{equation}
+
+There is also a joint limit of the block observations
+giving this coefficient. Set
+\[
+       x=g_m,\qquad l=1+\log(1/x),\qquad
+       M\asymp l^8,\qquad s=M a_m,\qquad
+       \kappa_s=g_*^2 s=M x^2 ,
+\]
+where \(M\) is an integer divisible by a sufficiently
+large fixed even integer. On the torus of physical periods
+\(s\mathbf c\) use the actual blocked variables at level
+\(m\), and denote the three circle products based at the
+origin by \(G_i\). Put \(\xi=h(0)\) on that lattice.
+As \(m\to\infty\), the joint law of
+\begin{equation}\label{higgszero:obs}
+       \left( \kappa_s^{-1/4}\log G_i\ (1\le i\le3),
+                        M\kappa_s^{-1/4}\xi\right)
+\end{equation}
+converges in total variation to the probability law with
+density \(\mathcal I_{\mathbf c}^{-1}
+e^{-\mathcal V_{\mathbf c}(A,z)}\).
+Use the local logarithm about the identity and set the
+observation to zero outside its chart. Convergence is
+uniform in \(n\ge m\) and also holds when the cutoff
+is first removed at fixed \(m,M\). The law is invariant
+under simultaneous conjugation of the matrices and
+fundamental rotation of the scalar.
+\end{theorem}
+
+The variables in \eqref{higgszero:obs} are measured at
+a mesh that decreases with the side of the torus.
+This is an interacting finite-dimensional limit.
+In particular its log density is a nonquadratic
+polynomial with a nonzero matrix-scalar mixed term.
+The result concerns short periods and does not test
+a gap at long distances.
+
+\subsection{Integrability and the regular event}
+\label{higgszero:bounds}
+
+First we prove integrability in \eqref{higgszero:C}.
+On \(R\le\max_i |A_i|\le2R\), \(R\ge1\), at least
+one of the matrices has an eigenvalue of modulus
+at least \(c R\). Integrating in the corresponding
+complex component of \(z\) with the quadratic term
+costs at most \(C R^{-2}\). The remaining components
+have a bounded integral by the quartic. This bound
+is pointwise in \(A\). On the same annulus the
+integral of the pure commutator factor is at most
+\[
+          C R^{3d_A-2\beta_q}
+             (1+\log R)^{\one_{\{q=3\}}}
+\]
+by Lemma~\ref{sunsmall:triple}. Indeed take \(A_i=R X_i\),
+embed the bounded \(X_i\) by
+\(\exp(\epsilon X_i)\) for fixed small \(\epsilon>0\),
+and use bounded chart densities in both directions.
+The group commutator differences are bounded by a
+constant times the algebra commutators by expanding
+the two exponentials. On the interval
+\([k/R^2,(k+1)/R^2]\) for the maximum algebra commutator
+of the \(X_i\), apply \eqref{sunsmall:triples} with
+\(C(k+1)/R^2\) and the weight \(e^{-c k^2}\), using
+the trivial volume bound when the argument exceeds
+one. Summing gives the stated estimate.
+Since \(3d_A-2\beta_q\le1\), the extra \(R^{-2}\)
+makes the dyadic sum finite. Positivity follows by
+integration on an open ball.
+
+Work at level \(m\) as in the theorem, on the native
+torus with periods \(a_i'=M c_i\) and \(V=v M^3\)
+sites. The exact marginal applies as in
+Section~\ref{higgsheat:periods}. The regular event
+\[
+            \mathcal R=\{\max_i s_i\le x l\},
+\]
+using all three types of lengths of
+Section~\ref{sungas:section}, has probability \(1-o(1)\)
+uniformly in \(n\ge m\).
+Indeed the argument of \eqref{sunheavy:rare} at this
+mesh requires the three native periods divisible by
+twice a fixed tile width covering the geometric sum
+of all predictor ranges. Use this fixed even integer
+in the theorem. At each reflected copy exceeding \(x l\),
+half its direct exponent costs at least \(c l^2\),
+including on the clipped branch. The other half
+of the site exponents gives integrable scalar tails
+as in Theorem~\ref{sunfixed:torus}. The normalization
+after the extracted factors is at least
+\(e^{-C V l}\) by restricting all links and scalars
+to balls of radius \(c x\) around the identity and zero,
+using \(r_m=O_{g_*}(x^2)\).
+Taking the reflection root and summing over lengths
+costs \(O(V e^{-c' l^2})=o(1)\).
+
+On \(\mathcal R\) the forced sum is one and the
+regular exponents apart from the base have total cost
+\(O(V(x^{4\delta}+x^{P_{\rm err}}))=o(1)\).
+Thus removal of the extracted factors leaves an integral
+equal to \(1+o(1)\) times
+\begin{equation}\label{higgszero:reg}
+ Z_{\rm reg}=\int_{\mathcal R}
+       e^{-\mathcal B_x/x^2}\prod_e\dd U_e\prod_y\dd h_y .
+\end{equation}
+The corresponding normalized laws are within \(o(1)\)
+in total variation.
+
+\subsection{Pinning the scalar at the root}
+\label{higgszero:root}
+
+Fix the same tree as in Section~\ref{sunsmall:slice}
+with the root gauge equal to the identity, and use
+\(h_y=\xi+\varphi_y\), \(\varphi_0=0\), after the tree
+rotations. Write \(Y\) for the remaining link variables
+at fixed \(G\), as in Section~\ref{sunsmall:finish}.
+On \(\mathcal R\), with \(\delta_+=C M^2 x l\), we have
+\begin{align}
+  \max_{i<j}|G_iG_j-G_jG_i|_{\rm F}
+             +\|Y\|_\infty&\le C'\delta_+,\notag\\
+  |\xi|&\le C\sqrt{x l},\notag\\
+  \|\varphi\|_\infty+\max_i |(G_i-I)\xi|
+                             &\le C M x l .                \label{higgszero:slides}
+\end{align}
+The first bound is \eqref{sunsmall:slide}. The potential
+at the origin gives the second, and telescoping the
+covariant gradients along the rooted paths and around
+each circle gives the third.
+
+For a commuting triple \(G'\), use the notation
+\(D_{G'}\) for the fundamental gradient with wraps \(G'_i\).
+The scalar comparison matrix \(Q_{h,G'}\) is its
+untruncated metric form on \(\varphi_0=0\).
+Uniformly in the triple and depth \(u=n-m\),
+\begin{align}
+ \log\det Q_{h,G'}
+      &= d_h V I_{h,u}+O(1+\log M),\notag\\
+ \log\det Q_{h,I}
+      &= d_h\big(V I_{h,u}+2\log M+J_0-\log V\big)+o(1).
+                                                    \label{higgszero:scalar}
+\end{align}
+Indeed the pinned spectrum has a polynomial lower
+bound by the internal tree as in
+Section~\ref{higgsheat:cylinder}. Restoring the root
+and replacing each principal mode by one changes
+bounded rank, so the shifted Fourier comparison of
+Lemma~\ref{sunsmall:det} gives the first estimate
+for the scalar symbol \(f_{h,u}\) of
+Section~\ref{higgsheat:cylinder}. At trivial twists
+the cofactor is exactly \(1/V\) times the nonzero
+eigenvalue product in each real color. Apply
+Lemma~\ref{sunasym:finite} to this symbol for the
+second equality. The proof there uses only the
+same estimates on \(f_{h,u}-\log\Delta\).
+The cutoff changes these log determinants by
+\(o(1)\) by relative ellipticity and the absolute
+row and column tails.
+
+\para{Suppressing nonidentity holonomies}
+For fixed \(G,\xi\) satisfying \eqref{higgszero:slides}
+the integral over \(Y,\varphi\) in \eqref{higgszero:reg}
+is bounded above by
+\begin{equation}\label{higgszero:fixed}
+          e^{V a_u^{\rm H}(x)}\, M^C x^{-2d_A-d_h}.
+\end{equation}
+To see this, ignore the potential and use
+\eqref{sunsmall:affine} with a commuting approximation
+\(\widehat G\) within \(C\sqrt{\delta_+}\) of \(G\).
+In the scalar gradient keep
+\[
+               D_{\widehat G}\varphi+\Omega_G\xi ,
+\qquad
+ (\Omega_G\xi)_{y,i}=
+ \begin{cases}
+     (G_i-I)\xi,&\text{on a wrap in direction }i,\\
+     0,&\text{otherwise}.
+ \end{cases}
+\]
+In its secondary rows use the flat transports for
+\(\widehat G\).
+The actual gradient differs by at most
+\[
+ C\left[
+     \delta_+\big(|\xi|+\|\varphi\|_\infty\big)
+                 +\sqrt{\delta_+}\|\varphi\|_\infty\right].
+\]
+In particular the possibly larger constant scalar is
+multiplied by the actual wrap difference in the retained
+term. On a reversed edge use the same inverse transport
+for the whole affine gradient as for the linear part.
+Transport changes cost at most \(C\sqrt{\delta_+}\)
+times \(C M x l\) in the row bounds, by the path moments
+and \eqref{higgszero:slides}. Thus the vector errors are
+at most \(M^C x^{3/2}\), giving \(o(1)\) in the exponent.
+The gauge Gaussian is bounded as in \eqref{sunsmall:center}.
+For the scalar Gaussian extend the affine integral to all
+pinned variables and bound by the centered one, using
+\eqref{higgszero:scalar} and its \(d_h(V-1)\)
+real integration coordinates. This proves
+\eqref{higgszero:fixed} with the site constant
+of \eqref{higgsheat:site}.
+
+Put \(\tau=x^{1/16}\). If \(\max_i|G_i-I|>\tau\),
+one of these unitary matrices has an eigenvalue at
+distance at least \(c\tau\) from one.
+In that complex eigendirection
+\eqref{higgszero:slides} bounds the corresponding
+component of \(\xi\) by \(C M x l/\tau\).
+Consequently the allowed Lebesgue volume of \(\xi\)
+is at most
+\[
+               C(x l)^{q-1}(M x l/\tau)^2 .
+\]
+Together with Lemma~\ref{sunsmall:triple} the resulting
+bound from \eqref{higgszero:fixed}, divided by
+\(e^{V a_u^{\rm H}(x)}\), is at most
+\[
+ M^C x^{-2d_A-d_h+\beta_q+q+1}\tau^{-2}
+                   =o\big(\kappa_s^{-(d_A+d_h)/4}\big).
+\]
+Indeed \(\beta_q-3d_A/2\ge-1/2\), and the remaining
+gain in powers of \(x\) is at least \(1-2/16-1/2>0\).
+
+\subsection{Integration around the identity triple}
+\label{higgszero:central}
+
+On the remaining set write \(G_i=e^{B_i}\) with
+\(\max_i|B_i|\le C\tau\).
+Let \(K_{ij}\) take value \([B_i,B_j]\) at intersections
+of the \(i,j\) wraps and zero elsewhere, as in
+Section~\ref{sunasym:central}. Let \(K_{h,i}\) take
+value \(B_i\xi\) on the \(i\)-wraps, zero elsewhere.
+By the commutator estimate in that section and the
+exponential series for \((e^{B_i}-I)\xi\), we have
+\[
+         \|K\|_\infty\le C\delta_+,\qquad
+         \|K_h\|_\infty\le C M x l
+                                      \quad\text{on }\mathcal R .
+\]
+Write \(D\) for the ordinary periodic gradient.
+Uniformly on this part of \(\mathcal R\),
+\begin{align}
+ \frac{\mathcal B_x}{x^2}
+   ={}&\frac1{2x^2}
+   \big(K+d_1 S Y,\widetilde H_A (K+d_1 S Y)\big)
+                                                    \notag\\
+   &+\frac1{2x^2}
+   \big(K_h+D\varphi,\widetilde H_h(K_h+D\varphi)\big)
+                 +\frac{V\lambda}{x^2}|\xi|^4 +o(1).
+                                                  \label{higgszero:quad}
+\end{align}
+The metrics here are the full flat ones in the two
+blocks. The same approximation for the regular formulas
+without predicates is valid on any fixed polynomial
+enlargement
+\[
+  \|Y\|_\infty+\|\varphi\|_\infty+
+                  \|K\|_\infty+\|K_h\|_\infty\le M^C x ,
+       \qquad |\xi|\le M^C\sqrt{x},\qquad
+                     \max_i|B_i|\le C'\tau .
+\]
+Indeed the gauge vector comparison is the one in
+Section~\ref{sunasym:central}, with a polynomial loss
+in \(M\) times \(\tau x+x^2\). For the scalar gradient
+the wrap errors cost \(C\tau(\|K_h\|_\infty+
+\|\varphi\|_\infty)\), and link displacement errors
+cost \(C\|Y\|_\infty(|\xi|+\|\varphi\|_\infty)\).
+The scalar transport error uses the actual small
+gradient as above. The potential vector differs from
+\(\sqrt{2\lambda}|\xi|^2\) by at most
+\(C_\lambda(2|\xi|\|\varphi\|_\infty+
+\|\varphi\|_\infty^2+r_m^2)\).
+These estimates, including the uncut metric tails, give
+an exponent error at most
+\(C M^{C'}(\tau+\sqrt x+e^{-c b_x})=o(1)\).
+
+Both \(K\) and \(K_h\) are closed. For the latter,
+each component depends only on its own coordinate.
+The averages are
+\[
+          \overline K_{ij}=[B_i,B_j]/(a_i'a_j'),
+         \qquad \overline K_{h,i}=B_i\xi/a_i' .
+\]
+In the first block translate the Gaussian center by
+the unique \(Y_0\) with \(d_1 S Y_0=\overline K-K\)
+as in Section~\ref{sunasym:central}.
+In the second block there is a unique pinned
+\(\varphi_0'\) with \(D\varphi_0'=\overline K_h-K_h\),
+since at nonzero frequencies closed one-forms are
+gradients. The constant modes are orthogonal to
+the differences in both metrics and the metrics
+are the identity at zero. Thus under
+\[
+                B_i=\kappa_s^{1/4} A_i,\qquad
+                \xi=\kappa_s^{1/4} z/M
+\]
+the entire contribution outside the centered Gaussians
+in \eqref{higgszero:quad} is exactly
+\(\mathcal V_{\mathbf c}(A,z)\) up to the \(o(1)\)
+error.
+
+We spell out the factors upon integrating. The
+gauge Gaussian, including the free link Haar densities
+and after removing its extensive site term, gives
+\[
+    (1+o(1))\,
+       j^{-2}(2\pi x^2)^{-d_A} M^{-d_A} e^{-d_A J_0/2}
+\]
+by \eqref{sunasym:trivial} and
+\eqref{sunasym:finitepart}. The pinned scalar Gaussian
+after removing its extensive site term gives by
+\eqref{higgszero:scalar}
+\[
+    (1+o(1))\,
+       (2\pi x^2)^{-d_h/2}
+                      M^{-d_h} V^{d_h/2} e^{-d_h J_0/2}.
+\]
+The product of the two extensive factors is
+\(e^{V a_u^{\rm H}(x)}\). The three Haar elements
+and the root scalar supply a Jacobian
+\[
+       (1+o(1))\,j^3\kappa_s^{(3d_A+d_h)/4} M^{-d_h}
+\]
+relative to \(\prod_i\dd A_i\,\dd z\).
+Using \(V=v M^3\) gives precisely the prefactor
+in \eqref{higgszero:C} times
+\(\kappa_s^{-(d_A+d_h)/4}\).
+
+Extending the shifted Gaussians to all linear coordinates
+bounds the resulting density after division by
+\(e^{V a_u^{\rm H}(x)}\kappa_s^{-(d_A+d_h)/4}\) by
+\[
+       (1+o(1))\frac{C_{\mathbf c}}{\mathcal I_{\mathbf c}}\,
+                                e^{-\mathcal V_{\mathbf c}(A,z)} .
+\]
+Use zero off the scaled identity chart.
+For the matching lower bound on any fixed bounded
+set of \(A,z\), retain the centered Gaussian event
+\[
+  \|d_1 S(Y-Y_0)\|_\infty\le x l/4,\qquad
+  \|D(\varphi-\varphi_0')\|_\infty\le x l/4 .
+\]
+Both linear covariances are bounded by \(C x^2 I\)
+by ellipticity, so this has probability \(1-o(1)\)
+by the union bound. On the fixed bounded set,
+\(\|K\|_\infty\le C x\sqrt M\),
+\(\|K_h\|_\infty\le C x/\sqrt M\),
+and both averages and \(|\xi|^2\) are bounded by
+\(C x M^{-3/2}\). The tree estimates on both centered
+fields and their shifts put \(Y,\varphi\) in the
+polynomially enlarged range above. All actual lengths
+are below \(x l\) by the vector errors in
+\eqref{higgszero:quad}. This proves the matching bound.
+Integrability of the majorant and the estimate outside
+the identity neighborhood give, uniformly in \(n\ge m\),
+\begin{equation}\label{higgszero:integrated}
+   Z_{\rm reg}
+    =(1+o(1)) e^{V a_u^{\rm H}(x)}
+                   \kappa_s^{-(d_A+d_h)/4} C_{\mathbf c}
+\end{equation}
+and convergence of the normalized joint law in total
+variation. The actual law differs by \(o(1)\) in total
+variation as shown after \eqref{higgszero:reg}. The
+fixed-\(m\) convergence of the actual marginal in
+Theorem~\ref{sunfixed:torus} allows the iterated limit
+as well.
+
+\subsection{The ratio at continuous sides}
+\label{higgszero:finish}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{higgszero:theorem}]
+The two extensive contributions cancel for matched
+\(M\). To extend the equivalent to every \(s\downarrow0\),
+choose the least \(m\) with \(s L^m\ge(1+\log(1/s))^8\)
+and bracket \(s L^m\) by adjacent multiples \(M_-,M_+\)
+of the required fixed even integer. Put \(s_\pm=a_m M_\pm\).
+Both native lengths are comparable to \(l^8\) and
+\(s_\pm/s=1+O(l^{-8})\).
+Use monotonicity of \(Q_{\rm H}\) divided by volume
+as in Section~\ref{higgsheat:periods}. With
+\(\mathbf c_1=(1,2,2)\), \(\mathbf c_2=(2,2,2)\),
+the desired log ratio is \(8s^3\) times the difference
+of those normalized pressures at
+\(s\mathbf c_1,s\mathbf c_2\).
+An upper bound uses \(s_-\) in the first and \(s_+\)
+in the second, and the reverse gives a lower bound.
+Apply \eqref{higgszero:integrated} to the respective
+boxes before taking \(n\to\infty\). The extensive terms,
+including the extracted constants, cancel exactly in
+the pressure difference using the common \(m,n\).
+The remaining logarithms before multiplying by
+\((s/s_\pm)^3\) are \(O(l)\), so replacing these
+multipliers by one costs \(o(1)\), as does replacing
+\(\log(g_*^2 s_\pm)\) by \(\log(g_*^2 s)\).
+This gives \eqref{higgszero:ratio}.
+\end{proof}

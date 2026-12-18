@@ -1,0 +1,649 @@
+\section{Low energies detected by a local shear stress}
+\label{shear:section}
+
+The curvature measurement in Section~\ref{sunlight:section}
+uses a fixed blocking prescription and transports to a
+common point. Here we give another test using the
+local operators \eqref{sunstress:T} of the original theory.
+It also gives a separated three-point function at distances
+large compared with the inverse Higgs mass. We work at
+intermediate lengths. We use neither a gap assumption nor a
+product of two stress tensors at the same point.
+
+Fix \(q>2\), and set \(m=q(q-2)\), the dimension of the
+residual Lie algebra. We use the representatives of
+Lemma~\ref{sunbridge:shell}, \(g=g_*\), \(r=g^\nu\), and
+\(0<\nu\le10^{-12}\), with all earlier smallness
+conditions. Put
+\[
+       \tau=10^{-5},\qquad g^{-\tau}\le D<2g^{-\tau},
+       \quad D\ \text{dyadic},\qquad R=\sqrt D .
+\]
+In terminal units \(rD\to\infty\) and \(g^2D\to0\). Take
+a real radial smooth function \(\chi\) supported in the open
+unit ball, of integral one. For \(i\ne j\) and integer center
+\(z\) use the normalized smear
+\begin{equation}\label{shear:test}
+     U_{ij}(z)=R^{-3}\mathcal T_{ij}
+                             \big(\chi((\,\cdot-z)/R)\big).
+\end{equation}
+Use the same notation with the microscopic prescription before
+taking limits. The stress has the sign of \eqref{sunstress:T}.
+Its mean is zero by reflection.
+
+\begin{theorem}\label{shear:result}
+In every joint separated stress limit of
+Theorem~\ref{sununiform:ward}, for fixed positive integers \(s\),
+\begin{align}
+ D^6\langle U_{12}(0)U_{12}(sD e_3)\rangle
+           &\longrightarrow \frac{m}{(4\pi)^2s^6},
+                                             \label{shear:pair}\\
+ D^9\langle U_{12}(0)U_{13}(sD e_3)U_{23}(2sD e_3)\rangle_c
+           &\longrightarrow \frac{m}{4(4\pi)^3s^9}
+                                             \label{shear:triple}
+\end{align}
+as \(g\downarrow0\). The limits are uniform over the
+subsequences. They hold also at each cutoff in the periodic
+thermodynamic limits.
+
+The normalized positive-time vector defined by
+\(U_{12}(2De_3)\) has the limiting law of
+\eqref{sunlight:window} for \(D\) times the energy, with
+density \(4^6 y^5 e^{-4y}/5!\) on \(y>0\). In particular the
+stress subspace sees positive energies \(o(r)\). This last
+assertion uses only the reflection space of separated single
+stress insertions and their time translates.
+\end{theorem}
+
+We compare the insertions with quadratic forms of a Gaussian
+field, to an absolute error smaller than \(D^{-9}\). We keep
+the full quadratic form in the broken directions. A relative
+error tending to zero in the energy form would be insufficient
+on its own, since the desired correlations tend to zero as well.
+
+\subsection{The stress at the last mesh}
+
+Let \(\mathcal P\) denote a fixed polynomial in
+\(1+\log(1/g)\), allowed to grow at finitely many steps.
+For one insertion let \(U^\sharp\) be the linear stress
+coefficient in the prescribed logarithm at level zero,
+with its masks, as in Proposition~\ref{sununiform:approx}.
+For \(n=0\) use the bare insertion, with its stencil
+restricted to regular fields as in the initialization.
+The marked supports, including stencils and selectors, are
+inside cubes of radius \(2R\) at the indicated centers.
+We choose signed coordinate symmetries throughout.
+The paths used to realize the formal short terms can be
+averaged over this finite group before the cut. We have
+\[
+                    \|U^\sharp\|_\infty\le g^{-3}.
+\]
+Indeed the summed regular bounds after removing \(g^{-2}\)
+are at most \(\mathcal P\) per site, and there are \(O(R^3)\)
+sites with normalized weights \(O(R^{-3})\).
+Define \(U^b\) to equal this coefficient when all direct
+lengths in the cube of radius \(3R\) are at most \(t/8\),
+and zero otherwise, with \(t=g^{1-\eps}\).
+
+\begin{lemma}\label{shear:replace}
+For the pairs and triples above, replacing the microscopic
+insertions by their \(U^b\)'s in the joint zero-source
+law costs \(O(g^{20})\) in expectation. The estimate holds
+uniformly in \(n\) and on sufficiently large dyadic tori.
+\end{lemma}
+
+\begin{proof}
+Use dyadic tiles of side \(D\) centered at the indicated
+sites. The centers are on one grid and the selected tiles
+are distinct. The stress profile has derivatives of order \(k\)
+bounded by \(C_k R^{-3-k}\). Thus \(a_l/R\le g_l^\nu\)
+at every step. Also \(a_l R_l\ll D\) uniformly, where \(R_l\)
+denotes the short range in native mesh units. These are
+the conditions on the stopping level in the marked
+argument of Section~\ref{sunstress:section}. For the packing
+bound \eqref{sunstress:packing} the quotient
+\(D/(a_l R_l)\) dominates any fixed multiple of
+\(1+\log(1/g_l)\) for small \(g\), uniformly in \(l\).
+
+Bound the reflected norm of the difference from the lift
+of \(U^\sharp\) by using one parameter per tile and cancelling
+the prescribed coefficient at the last mesh, exactly as in
+Proposition~\ref{sununiform:approx}. The change of weight
+from \(g^{20}\) to \(g^{-68}\) there leaves regular costs
+at most \(g^{P-88}\) per site and an admissible forced list.
+Here we need a better estimate on the final integral than
+\(\exp(C T^3)\). Apply the zero-tilt upper and lower estimates
+of Section~\ref{sunlight:pressure}, with
+\(g^{-1/20}\le H<2g^{-1/20}\) dyadic. They apply to the
+absolute majorant since the prescribed short exponent is
+unchanged and the remaining forced costs are summable with
+the same flag charge. Relative to the actual normalization
+the upper bound is
+\[
+       \exp\{C T^3(g^{P-88}+\mathcal P/H+g^{1/10})\}.
+\]
+Its \((D/T)^3\)-th power is bounded. Extracting the product
+coefficient gives a norm \(O(g^{68})\). This argument
+also covers initialization at the last mesh by keeping the
+failed-stencil insertions on the forced terms. The reflected
+norm of the lift of \(U^\sharp\) is at most \(g^{-3}\).
+Expand the product by writing each microscopic insertion
+as that lift plus the difference, and apply the product
+reflection inequality to the terms containing a difference.
+The lifts on these separated regions can be evaluated jointly,
+since their conditional random inputs are disjoint.
+
+For the last restriction use the single-length reflection
+argument of \eqref{sunheavy:rare}, with threshold \(t/8\)
+and cubes of a fixed sufficiently large dyadic side.
+It bounds the probability of any failure in the three
+small cubes by \(C R^3 e^{-c g^{-2\eps}}\), independently
+of the total period. This pays even three factors \(g^{-3}\).
+\end{proof}
+
+\subsection{Linear coordinates and the quadratic insertion}
+
+Use \(X=(A,\eta)\) in an open cube as in
+Section~\ref{sunlight:gaussian}. Thus the field is written
+as \(U_e=\exp A_e,\ h_x=r e+\eta_x\), with \(e\) the
+fixed color vector when used in a site expression.
+Let \(Y_d X\) be the linearized direct defects of
+\eqref{sunng:boxH}. We will use the following coordinates,
+all linear in \(X\).
+\begin{enumerate}
+\item For the residual component take the plaquette curl
+\(F=d_1 A_{\mathfrak h}\), with dual components
+\(b=(F_{23},F_{31},F_{12})\).
+\item Apply the infinitesimal gauge transformation in
+\(\mathfrak m\) which sends the site displacements into
+the real line through \(e\). Call the resulting real
+displacement \(u\) and the transformed \(\mathfrak m\)
+link \(a\). At a site the transformation is determined
+by \(r\Omega_x e=-(\eta_x-u_x e)\), since
+\(\mathfrak m\to T_e S^{2q-1}\) is invertible.
+\end{enumerate}
+Collect these coordinates as \(P X=(b,a,u)\). They satisfy
+\begin{equation}\label{shear:linear}
+ |P X|_j\le C r^{-1}\sum_{d\sim j}|Y_d X|,\qquad
+ \|P\|_{2\to2}\le C r^{-1}.
+\end{equation}
+In the first estimate each sum uses a bounded stencil
+of incident defects. The component \(u\) is read from
+the linearized well, and \(r a e\) is the part of the
+bond defect perpendicular to the real line. The second
+estimate also follows from the local formulas.
+
+\begin{lemma}\label{shear:quad}
+There is a real quadratic polynomial homogeneous of degree
+two, denoted by \(Q_{ij,z}(P X)\), supported in the cube
+of radius \(2R\), with coefficient absolute sum at most
+\(\mathcal P\). It can be chosen odd under each axis
+reflection in \(i,j\) about \(z\). It is the sum of a
+quadratic in \(a,u\) and a quadratic in \(b\). On
+\(\|X\|_\infty\le C g^{11/15}\) and with all direct lengths
+in the cube of radius \(3R\) at most \(t/8\), one has
+\begin{equation}\label{shear:quaderror}
+          U^b_{ij}(z)= Q_{ij,z}(P X/g)+O(g^{1/10}).
+\end{equation}
+In general \(|U^b_{ij}(z)|\le g^{-2\tau}\).
+On constant \(b\) the residual polynomial has the value
+\begin{equation}\label{shear:constant}
+       Q_{ij,z}(b,0,0)=
+          (b_i,b_j)_{\mathfrak h}+o(1)|b|^2 .
+\end{equation}
+Here \(o(1)|b|^2\) denotes an error in the quadratic form
+uniform in the depth.
+\end{lemma}
+
+\begin{proof}
+Write the unmasked prescribed coefficient as
+\(g^{-2}C(X)+J(X)\), with \(C\) the classical term
+including its sign. The positive loop terms in \(J\)
+include their coupling powers. At every needed fixed
+order the absolute derivative sums are bounded by
+\(\mathcal P\) on the specified ball. This follows from
+the exponential path bounds and the inverse polynomial
+charts of Proposition~\ref{sunjet:reps} applied to the
+stress coefficients of Section~\ref{sunstress:section}.
+The normalized profile weights and their derivatives have
+bounded absolute sums. Reflection at the center gives
+\(C(0)=J(0)=0\).
+
+The first derivative of \(C\) has absolute sum \(O(g^{30})\).
+We detail this point because division by \(g^2\) would
+magnify an uncancelled linear term. In the uncut formal
+calculation the derivative on the shell vanishes through
+the retained grades. At the bare level both factors in
+every product in \eqref{sunstress:T} vanish there.
+Under one stationary substitution the inserted classical
+term is the input insertion evaluated at the ordinary
+stationary solution. At a constant shell with identity
+links that solution is again the constant shell at the
+input scale, by the vacuum identity and the vanishing
+penalty. This argument works with an arbitrary external
+stress profile. Differentiate the substitution and then
+set \(\rho=r^2\), collecting terms of equal degree in \(r\)
+and the external derivatives. The identity thus holds
+in the translated Taylor coefficients at the remaining
+dynamical argument. To evaluate the coefficient of any one
+variation, Taylor translate the tests to that argument.
+The omitted terms after truncation are bounded in absolute
+sum by
+\[
+  \mathcal P\big((r+R^{-1})^{K-2}
+                       +e^{-c_L\lceil\log^2(1/g)\rceil}\big).
+\]
+Indeed the derivative loses at most one field grade,
+every remaining scalar on the shell costs \(r\), every
+\(\rho\) costs \(r^2\), and each derivative in the Taylor
+remainder costs \(R^{-1}\). The position moments and
+absolute path sums used here are those of the unmasked
+representatives. Terms of higher power coming from the
+analytic realization obey the same bound by Taylor's
+formula on its inverse polynomial chart, with an enlarged
+\(\mathcal P\). The grade choice and \(R^{-1}\le g^\nu\)
+give the asserted estimate.
+
+Make a local gauge change sending the scalar exactly to
+its positive radius times \(e\), using the local section
+in \(\exp\mathfrak m\) at \(e\). The linear variables are
+then \(A_{\mathfrak h},a,u\). The change of variables has
+quadratic errors bounded by \(C r^{-2}\|X\|_\infty^2\)
+and transformed logarithms and displacements of size
+\(O(r^{-1}\|X\|_\infty)\). The unmasked coefficient is
+invariant under this change. Use its homogeneous quadratic
+term in the transformed variables. The errors, including
+positive loops, are bounded by
+\[
+ \mathcal P\left(g^{28}
+      + r^{-1}\|X\|_\infty
+      +g^{-2} r^{-3}\|X\|_\infty^3\right)
+                                 \le C g^{1/10}.
+\]
+There is no mixed residual and broken entry by the
+stabilizer argument of Lemma~\ref{sunbridge:shell}.
+For each individual local term restricted to residual
+links, the derivative at identity is zero by constant
+residual gauge invariance. Thus the quadratic term can be
+evaluated on the linear axial representative of each
+stencil. Each axial link is a sum of its elementary curls
+with polynomial cost in the stencil diameter. This gives
+a form in \(b\) with total coefficient cost at most
+\(\mathcal P\), including any averaging over signed axis
+changes about the center. These arguments prove
+\eqref{shear:quaderror}.
+
+For the unconditional supremum on the event defining \(U^b\)
+use a tree in the cube of radius \(3R\), aligning the scalar
+at its root. The coordinate bound in the proof of
+\eqref{sunlight:form} gives
+\(\|X\|_\infty\le C R^2 t\), since \(R\ge r^{-1}\)
+and the plaquette and bond lengths are bounded by \(t\).
+Linear defects differ from their nonlinear versions
+in norm by \(O(\|X\|_\infty^2)=o(t)\). Thus
+\eqref{shear:linear} and the coefficient sum give the
+required bound, since \(\mathcal P r^{-2}g^{-2\eps}
+\le \tfrac12 g^{-2\tau}\) for small \(g\). Outside the
+event \(U^b\) is zero.
+
+Finally, on constant curls the factors in the residual
+quadratic term can be evaluated on linear link profiles
+on each stencil. The terms carrying any positive power
+of \(r\), or any derivative of the stress profile,
+cost \(O(\mathcal P(r+R^{-1}))|b|^2\). At \(r=0\) the
+undifferentiated stress and two curls give exactly the
+weight-four coefficient of the stationary test in
+Section~\ref{sunstress:section}, up to the exponential
+path tail. To see the identification, sample a smooth
+connection with prescribed constant linearized curvature
+on a neighborhood of a compact test, scaling the link by
+the smooth sampling parameter. In a local axial frame
+the two curls each start at weight two. Thus the only
+weight-four contribution is their constant-curvature
+evaluation times the integral of the test. The test
+there gives \(-\sum_l(F_{il},F_{jl})=(b_i,b_j)\) for
+\(i\ne j\). The present normalized lattice weights sum to
+\(1+O(R^{-1})\) by a Riemann sum. This proves
+\eqref{shear:constant}.
+\end{proof}
+
+\subsection{A quantitative local Gaussian comparison}
+
+Use the open \(H\)-cubes of Section~\ref{sunlight:pressure}.
+Write \(\mathcal G_H\) for the centered Gaussian in its
+tree and root coordinates with precision \(K_H\). Thus
+its variables correspond to \(X/g\).
+Let \(W\) denote the indicated product of two or three
+\(U^b\)'s, and \(Q\) the corresponding product of the
+polynomials of Lemma~\ref{shear:quad}. We shall compare
+\(\E W\) with \(\E_{\mathcal G_H} Q\) averaged over a grid
+of translated configurations at distance at least \(H/8\)
+from the boundary. The grid can be taken as in
+Section~\ref{sunlight:pressure}, using spacing
+\((2s+8)D\) to accommodate triples. There are
+\(M\asymp_s (H/D)^3\) placements per cube.
+Use a subscript \(z\) for each placement, and let
+\[
+      w_z=\E_{\mathcal G_H}Q_z,\qquad
+      \bar w=M^{-1}\sum_z w_z .
+\]
+
+\begin{lemma}\label{shear:gauss}
+For \(T\ge2H\) a dyadic period one has
+\[
+                          |\E W-\bar w|\le C_s g^{1/200}.
+\]
+\end{lemma}
+
+\begin{proof}
+We adapt \eqref{sunlight:tilt}, giving the quantitative
+changes. Use the same grid in every cube. Put
+\(N=M T^3/H^3\), and take \(u=\pm g^{1/100}\).
+We claim
+\begin{align}
+ \log\E\exp\left(u\sum_z(W_z-w_z)\right)
+ \le{}& C u^2 g^{-16\tau} N+C |u|g^{1/20}N \notag\\
+      &+(\mathcal P/H+C g^{1/10}) T^3 .
+                                                 \label{shear:tilt}
+\end{align}
+In this sum the \(w_z\)'s are repeated on all cubes.
+The size \(|W_z|\le g^{-6\tau}\) was proved above.
+Also \(|w_z|\le g^{-6\tau}\) by \eqref{shear:linear},
+\eqref{sunlight:delete} with no deletions and ordinary
+Gaussian moments. Thus even with this tilt a large-length
+cube costs at most the allowance used for
+\eqref{sunlight:tilt}, since \(|u|g^{-6\tau}\to0\).
+
+On the other cubes retain the suppression
+\(\exp(-c g^{-2\eps}|\mathfrak D|)\) of
+Section~\ref{sunlight:pressure}. Skip every placement
+having a deleted direct length in any of its three
+enclosing cubes of radius \(3R\), including a one-site
+margin. There are at most \(C|\mathfrak D|\) of these
+placements by disjointness. Their cost is absorbed in the
+suppression. On all retained placements replace the factors
+by their quadratic forms using \eqref{shear:quaderror}.
+The bound \(C g^{11/15}\) is precisely the coordinate
+bound there. Clip each real component of \(P X/g\) in the
+polynomials by a smooth function equal to the identity on
+\([-g^{-\tau},g^{-\tau}]\), of absolute value at most
+\(2g^{-\tau}\) and bounded first two derivatives. This
+changes nothing at the retained placements by
+\eqref{shear:linear} and the \(O(g^{22/15})=o(t)\) error
+in the linear defects. The replacement cost in each
+product is at most \(C g^{1/10-4\tau}\). Denote the clipped
+polynomial product by \(f_z\). Its absolute value,
+Euclidean gradient norm and Hessian operator norm are
+each at most \(g^{-7\tau}\) by the coefficient sum and
+the degree bound six.
+
+As in \eqref{sunlight:delete}, extend the integral with
+these real functions to the Gaussian of precision
+\(K_{H,\mathfrak D}+gI\) for \(X/g\). On the direct sum
+of the retained arrays \(P X/g\) the covariance has norm
+at most \(C r^{-2}\) by \eqref{shear:linear} and
+\eqref{sunlight:delete}. In particular the Gaussian
+exponential inequality after \eqref{sunlight:trace}
+bounds the centered log moment by
+\(C u^2 r^{-2}g^{-14\tau} M\) per cube, using the
+disjoint arrays. Removing the deletions changes the
+covariance on those same arrays by at most
+\(\mathcal P r^{-2}|\mathfrak D|\) in trace norm by
+the rank estimate there. Thus the sum of the clipped
+means changes by at most
+\(\mathcal P r^{-2}g^{-7\tau}|\mathfrak D|\).
+Indeed interpolate linearly in covariance and bound
+half the contraction of its derivative with the expected
+Hessian. This identity follows by differentiating the
+Gaussian Fourier transform, adding a small identity
+and taking a limit in the singular case. The Hessian
+is block diagonal across placements. The factor \(|u|\)
+again makes the cost per deletion smaller than the
+available suppression.
+
+To remove \(gI\) from the undeleted precision use
+\eqref{sunlight:form}. The change of covariance in
+operator norm on any array is at most \(C r^{-2}gH^5\),
+by the relative form estimate and the bound on the
+undeleted covariance. There are \(O_s(R^3)\) coordinates
+per placement, so the same interpolation costs at most
+\(C_s R^3 g^{-7\tau} r^{-2}gH^5\) per placement. Finally
+the probability that the clipping is active at any one
+placement under \(\mathcal G_H\) is bounded by
+\(C_s R^3\exp(-c r^2 g^{-2\tau})\). Gaussian moments
+and Cauchy--Schwarz remove the clipping to an error
+smaller than every power of \(g\). These costs, with
+the Taylor errors, are \(O_s(g^{1/20})\) per retained
+placement. Summing the deletion estimates and using
+the untilted lower bound \eqref{sunlight:lower} proves
+\eqref{shear:tilt}.
+
+Integer translation invariance makes all \(\E W_z\) the
+same on the full torus. Jensen's inequality and division
+by \(|u|N\) bound the required difference by
+\[
+ C_s\big(g^{1/100-16\tau}+g^{1/20}
+      +D^3 g^{-1/100}(\mathcal P/H+g^{1/10})\big)
+                          \le C_s' g^{1/200}.
+\]
+\end{proof}
+
+\subsection{The two parts of the open Gaussian}
+
+We compute correlations in the Gaussian of the last lemma.
+The quadratic form \(K_H\) descends under infinitesimal
+gauge changes, since each included classical term is invariant
+and stationary at the shell. The tree and root conditions
+are a linear slice for the changes of the vacuum. Indeed
+on the tree the link displacements determine successive
+gauge parameters from the root, where the perpendicular
+scalar displacement fixes the parameter modulo
+\(\mathfrak h\). A remaining constant \(\mathfrak h\)
+parameter has zero infinitesimal action on the vacuum.
+Equivalently take the \(a,u\) coordinates above and the
+residual links modulo gradients. On the open cube the
+latter are parametrized injectively by their curls,
+and every point of the curl range occurs. This is
+a linear change of coordinates on the slice with constant
+Jacobian. The stabilizer symmetry eliminates mixed Hessian
+entries. In particular the two parts are independent.
+
+In \(a,u\) the precision is at least \(c r^2 I\) by the
+direct defects in \eqref{sunlight:delete}. Its norm is
+at most \(\mathcal P\) by the row bounds in unitary
+coordinates. Both statements hold also for the full-lattice
+form, by the same local estimates. Its range is at most
+\(\mathcal P\), and the two matrices agree on every row
+farther than that range from the faces. Expanding the
+inverse in powers of \(I-K/\mathcal P\) with an appropriate
+upper bound \(\mathcal P\) proves that the full-lattice
+inverse has entries bounded by
+\[
+       C r^{-2} \exp(-c r^2 |x-y|/\mathcal P^2).
+\]
+At our interior entries the error from the open boundary
+is at most
+\(C r^{-2}\exp(-c r^2 H/\mathcal P^2)\), since powers of
+degree less than \(H/(10\mathcal P)\) agree for these
+entries. In particular both the latter error and all the
+cross covariances in this part between distinct smears are
+smaller than every power of \(g\).
+
+In the residual part the covariance is identical on each
+orthonormal color and independent across colors. The
+precision on the curl range is exactly \(M_H\) of
+Section~\ref{sunlight:gaussian}. Indeed by the choice in
+Lemma~\ref{sunbridge:shell} each individual classical
+correction has zero residual Hessian. We need a pointwise
+version of the open-to-full comparison, including its rate.
+Use the dual components \(b\) for two-forms, and the
+corresponding convention for \(M_H\).
+Let \(M\) be the full-lattice direct and secondary metric
+with the same path cutoff, and let \(K(x)\) denote the
+matrix kernel of its inverse on the curl range, extended
+by zero on the orthogonal complement. More precisely, if
+\(C=d_1\) in dual coordinates, its Fourier symbol at
+\(p\ne0\) is
+\[
+               K(p)=C(p)(C(p)^* M(p) C(p))^+C(p)^* ,
+\]
+where the superscript \(+\) denotes the Moore--Penrose
+inverse. We use the same letter for the kernel and symbol.
+
+\begin{lemma}\label{shear:green}
+For two plaquettes whose distance to the cube boundary
+is at least \(H/9\), their covariance per residual color
+differs from the full-lattice entry by \(O(H^{-3/2})\).
+Uniformly for \(x\ne0\),
+\[
+ K_{ij}(x)=\partial_i\partial_j\frac1{4\pi |x|}
+                   +O\big(|x|^{-4}+e^{-c_L\log^2(1/g)}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+The metrics are bounded above and below uniformly and
+have bounded moments of every fixed order. The uncut
+metric at frequency zero is \(I\), and restoring the
+removed tail changes the symbol in any fixed derivative
+norm by \(O(e^{-c_L\log^2(1/g)})\), by the bounds used
+in \eqref{sunlight:metric}. The same change in supremum
+norm holds for \(K\), by the resolvent identity on the curl
+range. For the uncut formula the symbol equals
+\(I-pp^t/|p|^2+O(|p|)\) near zero, with the derivative
+of order \(j\) of the remainder bounded by
+\(C_j |p|^{1-j}\). For either metric \(K(p)\) has
+derivatives bounded by \(C_j|p|^{-j}\). To see these
+bounds, on annuli \(|p|\asymp\epsilon\) use \(C/\epsilon\)
+and rescaled variables. The two nonzero singular values
+of \(C\) equal \((\sum_i|e^{ip_i}-1|^2)^{1/2}\).
+The rescaled inverse on the range is smooth with bounded
+derivatives, for instance by adding the projection onto
+the null line before inversion. The leading symbol comes
+from the ordinary continuum curl.
+
+For a periodic symbol of order \(j_0>-3\) in this sense,
+the kernel away from the diagonal is
+\(O((1+|x|)^{-3-j_0})\) if the symbol is smooth away
+from zero. On a smooth dyadic annulus of radius
+\(\epsilon\) integrate by parts \(k>3+j_0\) times for
+a bound \(C_k\epsilon^{3+j_0}(1+\epsilon |x|)^{-k}\),
+then sum. For the leading homogeneous symbol cut off near
+zero one can use its continuum inverse transform away
+from zero with a rapidly decreasing error. Indeed the
+complementary high-frequency symbol has integrable
+derivatives of all orders greater than three. Since
+\((-\Delta)^{-1}\) has kernel \(1/(4\pi|x|)\), this
+gives the stated sign and coefficient.
+
+For the boundary comparison use the actual cut metric.
+Let \(f\) be a unit point source in one plaquette component,
+and write \(Y=Kf\). Then
+\[
+                      Y=C a',\qquad
+                   MY-f=d_2^*\psi ,
+\]
+where \(d_2\) acts on the primal two-forms, with the
+corresponding dual convention. Both potentials are bounded
+by \(C(1+\operatorname{dist}(x,\supp f))^{-2}\). Indeed
+use the pseudoinverse of \(C\) and that of \(d_2^*\)
+on the indicated ranges. Away from frequency zero the
+curl range is the kernel of \(d_2\), by the exterior
+multiplication identity. The pseudoinverses have order
+\(-1\) by the same rescaling, so the annular bound applies.
+Cut both potentials with a smooth lattice cutoff about
+the source, one on radius \(H/40\) and zero outside
+\(H/20\), with first differences \(O(H^{-1})\).
+The resulting curls and adjoint differences approximate
+\(Y,MY-f\) in \(\ell^2\) to \(O(H^{-3/2})\). In fact
+the derivatives of the cutoff multiply potentials of
+size \(O(H^{-2})\), and the omitted tails have pointwise
+decay \(C(1+|x|)^{-3}\) relative to the source by the
+order-zero bound. The cut expressions have all metric
+stencils internal. The adjoint difference is orthogonal
+to the open curl range. Thus the cut curl solves the
+open projected equation with error \(O(H^{-3/2})\) in
+norm. Uniform coercivity gives the asserted estimate.
+\end{proof}
+
+\subsection{The separated contractions}
+
+\begin{proof}[Proof of Theorem~\ref{shear:result}]
+In the Gaussian expectation of Lemma~\ref{shear:gauss}
+replace the covariances at the indicated supports by
+the two full-lattice covariances just computed. By Wick's
+formula the cost is at most
+\[
+       \mathcal P r^{-6}
+           \left(H^{-3/2}+ e^{-c r^2H/\mathcal P^2}\right).
+\]
+Here one uses at most three covariance factors, the
+absolute coefficient sums of Lemma~\ref{shear:quad},
+and the uniform bounds \(C r^{-2}\) on the entries.
+This error, as well as the errors in
+Lemmas~\ref{shear:replace} and~\ref{shear:gauss},
+is \(o(D^{-9})\). In the full-lattice computation
+the mean of each polynomial vanishes by reflection.
+Thus the pair has only the two cross pairings, and for
+the triple every contributing pairing has the graph of
+a triangle. In the triple this also follows by observing
+that any internal pairing leaves an isolated vertex,
+whose summed contribution is zero.
+
+The broken variables have negligible cross covariances.
+For each edge between centers differing by \(s'D e_3\),
+\(s'\in\{\pm s,\pm 2s\}\), the residual component
+covariance, multiplied by \(D^3\), is
+\[
+         \frac{\diag(-1,-1,2)}{4\pi |s'|^3}
+                  + O_s\big(R/D+D^{-1}
+                         +D^3e^{-c_L\log^2(1/g)}\big)
+\]
+for like colors, and zero for unlike colors. This holds
+uniformly throughout both supports by
+Lemma~\ref{shear:green}. The error times every fixed
+power of \(\mathcal P\) tends to zero. Consequently
+in the rescaled cross contractions we may replace each
+quadratic form by its evaluation on constant \(b\),
+then use \eqref{shear:constant}. Written in an orthonormal
+color basis, the limiting form is
+\(\sum_{\alpha=1}^m b_i^\alpha b_j^\alpha\).
+
+In the pair only the pairing of component 1 with 1 and
+2 with 2 remains. Each color gives
+\((4\pi)^{-2}s^{-6}\). In the triple, component 1 joins
+the first and second vertices, component 2 the first and
+third, and component 3 the second and third. All three
+colors must coincide. The product of the three numerical
+factors is \((-1)(-1)2/8=1/4\), proving both limits.
+The means in the actual theory are zero, so the triple
+is connected.
+
+Finally \(U_{12}\) is even under time reflection. Its
+reflection norm squared at \(2D e_3\) is the pair at
+separation \(4D\), strictly positive for small \(g\).
+On the span of single positive-time insertions use the
+reflection form, including the vacuum. It is positive
+as a limit of the microscopic forms. Translated pairings
+are bounded for positive forward shifts by the separated
+estimates of Section~\ref{sununiform:section}, and continuous
+by test continuity. Thus the symmetric semigroup is
+contractive by the iterated Cauchy--Schwarz argument of
+Section~\ref{phys:section}. Alternatively use the measured
+space of Theorem~\ref{odd:measured}. For the unit vector
+the \(k\)-th moment of the time step \(D\) tends to
+\((4/(4+k))^6\) for each integer \(k\ge0\), by
+\eqref{shear:pair}. These are the moments on \([0,1]\)
+of \(e^{-Y}\) with the stated gamma law for \(Y\).
+Polynomial approximation gives weak convergence, hence
+the assertion on any closed interval of positive energies
+in the scaled variable, and the same proof uses lattice
+powers at each cutoff.
+\end{proof}
+
+This argument detects light states by a local stress
+without assuming it belongs to the closed span generated
+by \(O,J\) alone. The nonzero triple concerns a quadratic
+field of the residual fluctuations. The interaction test
+in Section~\ref{suncur:section} concerns a different scale
+and different observables.

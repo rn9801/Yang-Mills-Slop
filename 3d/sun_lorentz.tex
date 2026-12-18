@@ -1,0 +1,328 @@
+\section{Invariant spectral measures of the scalar and current}
+\label{sunlor:section}
+
+We use full orthogonal covariance of the ordinary hierarchy on
+\(\R^3\). The reflection space is the one in
+Section~\ref{sunsp:section}. It can contain further states besides
+those seen by a single scalar or current. We distinguish the joint
+spectral support of the space from the invariant mass distributions
+of the two fields.
+
+\begin{proposition}\label{sunlor:cone}
+In each charge conjugation sector the joint spectral support
+is invariant under boosts and spatial rotations and lies in
+\(E\ge|p|\). In particular for each \(i=O,J\) there exists
+\(m_i=r\alpha_i+O(r^2)>0\) such that this support contains
+\[
+             \big\{(\sqrt{m_i^2+|p|^2},p):p\in\R^2\big\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Use the argument of Section~\ref{phys:joint}, replacing its
+\(P\) by \(-\mathbf P\) and using \(\mathsf H\ge0\). Indeed
+the positive-time polynomials projected onto either sector
+are dense in that sector. Compact tests still allow the
+initial time shift making the common rotation interval
+available. The smoothness, reflection relation and rotation
+covariance of their pairings give exactly the same continued
+vectors and weak transport equation. Each step stays in the
+sector since conjugation commutes with rotations. The argument
+up to boost invariance uses no strict spectral lower bound.
+Energy nonnegativity along the boost orbit gives the cone.
+For the second claim use \eqref{sunsp:window} with \(k=0\).
+That point is timelike, with invariant mass of the stated
+size. Its orbit gives the assertion.
+\end{proof}
+
+Put \(G_m(X)=e^{-m|X|}/(4\pi|X|)\). Use terminal units and write
+\(C_O(X),C_{J,ab}(X)\) for the two connected pairs as distributions
+of displacement. We index time by \(0\) and space by \(1,2\).
+
+\begin{theorem}\label{sunlor:kl}
+There are positive locally finite measures \(\rho_O,\rho_J\)
+on \([0,\infty)\) and \(\kappa\ge0\) such that for \(X\ne0\)
+\begin{align}
+ C_O(X)&=\kappa+\int G_m(X)\,\dd\rho_O(m),\notag\\
+ C_{J,ab}(X)&=\int (m^2\delta_{ab}-\partial_a\partial_b)
+                         G_m(X)\,\dd\rho_J(m).
+                                           \label{sunlor:rep}
+\end{align}
+These K\"all\'en--Lehmann measures have the following large mass
+asymptotics for fixed couplings,
+\begin{equation}\label{sunlor:uv}
+   \rho_O([0,R])\sim \frac{q}{\pi}R,\qquad
+   \rho_J([0,R])\sim \frac{q}{8\pi}R
+                              \qquad (R\to\infty).
+\end{equation}
+For the small coupling estimate put
+\(\widetilde\rho_i(B)=g^2 r^{-2}\rho_i(rB)\),
+\(c_O=4,\ c_J=1\).
+For every fixed \(M>\alpha_i\), uniformly over the subsequences
+as \(g\downarrow0\),
+\begin{align}
+ \widetilde\rho_i([0,M])&=c_i+O_M(r^2),\notag\\
+ \int_{[0,M]}(m-\alpha_i)^j\,\dd\widetilde\rho_i(m)
+                      &=O_M(r^2)\qquad (j=1,2).
+                                           \label{sunlor:mass}
+\end{align}
+\end{theorem}
+
+The formulas on the punctured space are insensitive to local
+contacts. In particular \eqref{sunlor:rep} allows a scalar
+constant even after centering and a massless derivative term
+in the conserved current. The concentration in \eqref{sunlor:mass}
+allows spectral weight well below each main window.
+
+\subsection{Derivation of the pair representations}
+
+We include details for distributions since unsmeared pair
+norms at equal times are not assumed. Write
+\(X=(t,x)\), \(P=(E,p)\), \(x,p\in\R^2\), and
+\(D=\diag(i,1,1)\) for the current, \(D=1\) for the scalar.
+On \(t>0\) there is a polynomially bounded positive matrix
+measure \(\nu\), supported on \(E\ge |p|\), such that
+\begin{equation}\label{sunlor:transform}
+ C(t,x)=D\left(\int e^{-Et+i p\cdot x}\,\dd\nu(P)\right)D .
+\end{equation}
+Here \(C_{ab}\) has component \(a\) at the translated end.
+To see this, take centered single-field vectors with a common
+real even smooth approximate identity of radius \(\eta/2\)
+centered at time \(\eta\), spatial center zero. Use spectral
+coordinates for \((\mathsf H,-\mathbf P)\) to match the plus
+sign in the spatial exponential. The matrix
+\(\mu^\eta_{ab}=(v_b^\eta,\mathcal E(\cdot)v_a^\eta)\) of
+spectral measures is positive, being the transpose of a
+positive matrix. Its transform gives the smeared pair with
+a factor \(D^2\) at the reflected end, precisely the
+reflection sign. Thus \(\nu^\eta=D^*\mu^\eta D\) gives
+\eqref{sunlor:transform} for the smeared pair with the center
+separation \(t+2\eta\) in the left side.
+
+For \(R\ge1\) integrate the diagonal relations against a
+nonnegative smooth time density of integral one in
+\((1/R,2/R)\), dilated from a fixed profile, and the spatial
+test with transform \(e^{-|p|^2/R^2}\). The spectral weight
+is bounded below by an absolute positive constant on
+\(0\le E\le R,\ |p|\le R\). By temperedness the corresponding
+pairings cost at most a polynomial in \(R\), uniformly for
+\(\eta\le1\). Indeed the test seminorms after shifting and
+convolving with the two approximate identities have that
+bound with all derivatives on the test. The trace therefore
+satisfies a common polynomial bound on these boxes. Take
+a vague limit and pass to the transforms on \(t>0\), where
+the cone and exponential give integrable tails. This gives
+\eqref{sunlor:transform}. Uniqueness here also holds for
+polynomial multiples and derivatives of these measures.
+Test in the spatial directions and continue in \(t\) to
+\(\Rea t>0\). At \(t=1+i y\) the transforms give the full
+Fourier transform after multiplication by \(e^{-E}\).
+
+We record the covariance of \(\nu\) explicitly. Use the
+metric \(H=\diag(1,-1,-1)\). For a boost or spatial orthogonal
+transformation \(L\), one has
+\[
+       \nu(LB)=L\nu(B)L^t
+\]
+for the current and the scalar version with no matrix factors.
+For a verification let \(A\) generate the Euclidean rotation
+\((t,x_j)\mapsto(t\cos u-x_j\sin u,t\sin u+x_j\cos u)\).
+The derivative of the current pair is
+\[
+ (t\partial_{x_j}-x_j\partial_t)C=AC+CA^t .
+\]
+On the exponential the left operator acts as
+\(-i(p_j\partial_E+E\partial_{p_j})\). Also \(D^* A D=iB_j\),
+where \(B_j\) interchanges the two chosen unit vectors and
+annihilates the remaining one. Uniqueness gives
+\[
+  (p_j\partial_E+E\partial_{p_j})\nu
+                         = B_j\nu+\nu B_j^t .
+\]
+For the scalar the right side is zero. Integrating along this
+linear flow against compact tests proves the claim. Spatial
+orthogonal transformations follow directly. In the vector
+case \eqref{sunrot:contact} and
+Proposition~\ref{sunrot:simultaneous} give
+\(\sum_a\partial_a C_{ab}=0\) at positive time. Hence
+\(P^t H\,\dd\nu(P)=0\).
+
+For completeness split off the origin and disintegrate the
+remaining measure by \(m=\sqrt{E^2-|p|^2}\). On each nonempty
+orbit the reference invariant measure is
+\[
+            \dd\lambda_m=\frac{\dd^2 p}{(2\pi)^2\,2E},
+                       \qquad E=\sqrt{m^2+|p|^2}.
+\]
+Its invariance follows from the boost Jacobian \(E'/E\).
+For the disintegration use a finite trace measure obtained
+by multiplication by \(e^{-E}\), disintegrate with respect
+to its \(m\)-marginal and restore \(e^E\) on each orbit.
+Individual conditional matrix measures are positive and
+covariant almost everywhere in that marginal. Indeed apply
+uniqueness after restriction to compact sets to a countable
+dense subgroup and countably many determining tests. Continuity
+on compact tests extends the assertion to the group.
+
+Each such conditional measure has a smooth matrix density
+relative to \(\lambda_m\). To see this, average the covariance
+identity for the conditional measure \(\nu_m\),
+\[
+     \nu_m=\int \chi(L)\,L(L_*\nu_m)L^t\,\dd L
+\]
+with a smooth compactly supported probability density on the
+group. For the scalar omit the matrices. On a compact set of
+outputs the input point lies in a fixed compact set of this
+orbit. The map \(L\mapsto LP\) is a submersion since boosts
+span the two tangent directions at \(E>0\). Integrating a
+smooth compact kernel in \(L\) therefore gives a smooth
+density in the output varying smoothly with the input point,
+by local coordinates and a finite partition. Integration
+in the input against the locally finite measure proves the
+assertion. The density now obeys covariance pointwise.
+
+The scalar density on each orbit is constant. At a massive
+rest point the vector density has only a spatial block by
+conservation, which is a nonnegative multiple of the identity
+by orthogonal invariance. Transport yields a nonnegative
+multiple of \(P P^t-m^2 H\). At the null point
+\(P=(1,1,0)^t\) the range lies in the span of \(P,e_2\).
+The stabilizer contains shears fixing \(P\) and sending
+\(e_2\) to \(e_2+bP\). On \(N=(1,-1,0)^t/2\) take
+\(N\mapsto N+b e_2+b^2P/2\), which preserves the metric.
+Invariance under all these shears and positivity leave just
+a nonnegative multiple of \(P P^t\). At the origin the
+current has no atom, since a positive matrix invariant under
+spatial reflections, rotations and boosts is zero. The scalar
+can have an atom of size \(\kappa\).
+
+Absorb the orbit multipliers into the positive mass measures.
+For either measure its mass on \([0,R]\) is polynomially
+bounded, as follows by restricting the spectral measure to
+\(1<|p|<2\), \(m\le R\). In the vector case use the time-time
+entry of \(P P^t-m^2 H\), which equals \(|p|^2\). In both
+cases the orbital integral there is at least \(c/(1+R)\).
+Finally \(\lambda_m\) has transform \(G_m\) in
+\eqref{sunlor:transform} by the elementary time transform
+of \((|k|^2+m^2)^{-1}\) in three dimensions. The matrix
+\(D(P P^t-m^2H)D\) gives precisely the multiplier for
+\(m^2 I-\partial\partial^t\) at positive time. This proves
+\eqref{sunlor:rep} there and hence everywhere off zero
+by rotation covariance. In particular at large distances
+\[
+        C_O(X)=\kappa+O(|X|^{-1}),\qquad
+        C_{J,ab}(X)=O(|X|^{-3}).
+\]
+Indeed the derivatives give bounded polynomials in
+\(m|X|\) times \(e^{-m|X|}\) after these powers are removed.
+The estimates follow from local finiteness and polynomial
+growth of the measures.
+
+\subsection{Determining the ultraviolet tails}
+
+Both the scalar covariance and the trace of the vector
+covariance are nonincreasing functions of \(u=|X|>0\).
+Indeed the latter equals \(2\int m^2G_m(X)\,\dd\rho_J(m)\).
+We claim that
+\[
+      u^2 C_O(X)\longrightarrow\frac{q}{4\pi^2},
+       \qquad u^4\Tr C_J(X)\longrightarrow\frac{q}{8\pi^2}
+                                      \quad (u\downarrow0).
+\]
+These constants are the pointwise values in
+\eqref{sunscale:pair} and \eqref{suncurrent:pair} after
+removing the radial powers. For the second use
+\(\sum_i P_{ii}=|\nabla G|^2\) off zero. To justify passage
+from smooth tests fix nonnegative smooth densities of mass one
+near \(e_1,e_2\), supported so that all distances are between
+\(d-h\) and \(d+h\), \(d=\sqrt2\). The averages at dilation
+\(\eta\) are bracketed by the values at \(\eta(d\pm h)\).
+Use the two dilations \(\eta=u/(d\pm h)\) and let \(h\)
+decrease after taking the limit at fixed profiles. This
+proves both claims.
+
+Consequently
+\[
+ \int e^{-um}\,\dd\rho_O(m)\sim\frac{q}{\pi u},\qquad
+ \int m^2e^{-um}\,\dd\rho_J(m)\sim\frac{q}{4\pi u^3}.
+\]
+For a positive measure \(\xi\) with Laplace asymptotic
+\(c u^{-j}\), \(j=1,3\), the measures
+\(R^{-j}\xi(R\,\dd m)\) converge vaguely to
+\(c m^{j-1}\dd m/(j-1)!\). In fact the transforms give
+local boundedness and uniform exponential tail estimates
+for each Laplace integral by using half its parameter.
+Uniqueness identifies each vague limit. The first measure
+gives \eqref{sunlor:uv} directly. For the second one obtains
+\(\int_{[0,R]} m^2\,\dd\rho_J(m)\sim qR^3/(24\pi)\).
+Integrating by parts with \(m^{-2}\) above one proves
+\eqref{sunlor:uv}.
+
+\subsection{Concentration in invariant mass}
+
+Use the broad profiles of Section~\ref{sunsp:section} with
+\(k=e_1\), so that the momentum stays away from zero and
+the measured spatial component of the current sees even
+the massless shell there. Set
+\[
+ \begin{aligned}
+ \dd\pi_r(p)&=R_0^2|\widehat\chi(R_0(p-k))|^2
+                                    \frac{\dd^2p}{(2\pi)^2},\\
+ u_m(p)&=\sqrt{m^2+|p|^2},\qquad b_O(m,p)=1,\qquad
+ b_J(m,p)=m^2+p_1^2,\\
+ W_i(m,p)&=\frac{b_i(m,p)}{2u_m(p)}
+                 \left(\int\varphi(t)e^{-u_m(p)t}\,\dd t\right)^2 .
+ \end{aligned}
+\]
+By \eqref{sunlor:rep} the joint spectral measure of \(v_i\)
+in the coordinates of \(Q_i\), apart from the possible
+scalar constant at the origin, is the image of
+\[
+            W_i(m,p)\,\dd\pi_r(p)\,\dd\widetilde\rho_i(m)
+                   \quad\text{under}\quad(m,p)\mapsto(u_m(p),p).
+\]
+Indeed in the two profiles the volume factors give \(r^{-6}\),
+the pair kernels give \(r\) and \(r^3\) respectively and the
+squared vector normalizations give \(g^2 r^3\) and \(g^2 r\).
+This gives precisely \(g^2r^{-2}\) in either case. The
+spatial momentum convention is that of \eqref{sunsp:pair}.
+Relative to \eqref{sunlor:transform} this changes \(p\) to
+\(-p\), so the pairing with \(F_k\) supplies
+\(|\widehat\chi(R_0(p-k))|^2\). Only positive time separations
+enter.
+
+By the last argument in the proof of
+Theorem~\ref{sunsp:theorem} the integral of
+\[
+              \min(1,|u-\omega_i(k)|^2+|p-k|^2)
+\]
+against that joint measure is \(O(r^2)\), with the original
+vector normalization. Thus the part outside
+\(m\le M,\ |p-k|<1/4\), including any constant atom,
+has mass \(O_M(r^2)\). Indeed \(M>\alpha_i\), and \(m\)
+is continuous at the positive-energy timelike target.
+Within this region \(W_i\) is smooth, bounded and bounded
+below and \((m-\alpha_i)^2\) is bounded by \(C_M\) times
+the displayed function by the difference of squares.
+Since \(\pi_r\) is a probability measure concentrating at
+\(k\), this proves the second moment assertion and uniform
+boundedness of \(\widetilde\rho_i([0,M])\).
+
+Use \(Q_i(0,s)\) at \(s=0,1\). On the retained region
+integrating \(W_i(m,p)e^{-s u_m(p)}\) over the momentum
+ball gives its value at \(k\) up to \(O_M(r^2)\) uniformly
+in \(m\). This follows by symmetry about \(k\), the second
+moment of \(\pi_r\) and its rapidly decreasing tail. Since
+\(A_i(k)=c_i W_i(\alpha_i,k)\), equation
+\eqref{sunsp:pair} therefore gives
+\[
+ \int_{[0,M]} W_i(m,k)e^{-s u_m(k)}\,\dd\widetilde\rho_i(m)
+       = c_i W_i(\alpha_i,k)e^{-s\omega_i(k)}+O_M(r^2).
+\]
+Subtract \(e^{-\omega_i(k)}\) times the first relation from
+the second. The resulting integrand vanishes at \(\alpha_i\)
+and has nonzero first derivative there, since \(\alpha_i>0\).
+Taylor's formula and the second moment bound prove the
+first moment estimate in \eqref{sunlor:mass}. Applying the
+same formula in the \(s=0\) relation gives the total mass
+estimate. This finishes the proof of Theorem~\ref{sunlor:kl}.

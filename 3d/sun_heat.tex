@@ -1,0 +1,370 @@
+\section{High temperature and the count of transfer eigenvalues}
+\label{sunheat:section}
+
+Let \(H=SU(p)\), \(p\ge2\), \(m=p^2-1\).
+For the spatial section \((v,w)\) of
+Proposition~\ref{sunentropy:analytic} put
+\[
+ E_i=\log(\eta_0/\eta_i),\qquad
+ S(t\mid v,w)=\sum_i e^{-t E_i},\qquad
+ N(E\mid v,w)=\#\{i:E_i\le E\}.
+\]
+These count multiplicities and require no assumption on
+the multiplicity of the top power. We compute the leading
+thermal pressure. One short periodic direction produces
+a different determinant asymptotic from that for the three
+comparable short periods in Section~\ref{sunsmall:section}.
+
+\begin{theorem}\label{sunheat:theorem}
+With \(a_p=m\zeta(3)/(2\pi)\), where
+\(\zeta(3)=\sum_{k\ge1} k^{-3}\), one has
+\begin{equation}\label{sunheat:thermal}
+             \log S(t\mid v,w)
+           = (a_p+o(1))\,\frac{v w}{t^2}
+             \qquad (t\downarrow0),
+\end{equation}
+uniformly for \(v,w\ge t^{39/40}\). In particular the
+sequence in \eqref{sunentropy:spectrum} is infinite for
+every section. For fixed \(v,w>0\),
+\begin{equation}\label{sunheat:count}
+  \log N(E\mid v,w)
+       \sim 3\left(\frac{a_p v w}{4}\right)^{1/3} E^{2/3}
+                                \qquad (E\to\infty).
+\end{equation}
+The equivalent also holds uniformly for \(v,w\ge v_0>0\)
+when \(E/(v w)\to\infty\).
+\end{theorem}
+
+\subsection{A periodic direction in an open comparison box}
+\label{sunheat:box}
+
+For \(t>0\) small take the dyadic \(M\) of
+\eqref{sunsmall:scales} with \(t\) in place of \(h\), and put
+\[
+       x^2=t/M,\quad l=1+\log(1/x),\qquad
+         x^{-1/20}\le H_0<2x^{-1/20}
+\]
+with \(H_0\) dyadic. In particular \(M\asymp l^8\).
+Use last-grid periods \(S_1,S_2\) in the spatial directions,
+both positive multiples of \(H_0\). The temporal period \(P\)
+is either \(M\) or \(M^2\). Start with the pure Wilson
+integral at coupling \(y=x L^{-u/2}\), all three periods
+multiplied by \(L^u\). The pure calculation of
+Section~\ref{sunsmall:stop} applies with these periods.
+The shortest one still dominates the required support
+scales throughout the calculation. No upper bound on the
+volume is used in the recursion or the absolute remainder
+bounds. We will use no global small-field probability estimate.
+
+Write \(a_u(x)=2\log j+m\log(2\pi x^2)-m I_u/2\),
+where \(j=1/\operatorname{Vol}_p\),
+and \(I_u\) is the integral of the symbol \(f_u\) from
+Lemma~\ref{sunsmall:det}. We will prove that for a number
+\(c_{x,u}\) independent of all three periods,
+\begin{equation}\label{sunheat:last}
+ \frac{\log Z^H_y(P L^u,S_1 L^u,S_2 L^u)}{P S_1 S_2}
+  = c_{x,u}+a_u(x)+\frac{a_p}{P^3}+o(P^{-3}),
+\end{equation}
+uniformly in \(u,S_1,S_2\) and in the indicated choices of
+\(P\). Here \(c_{x,u}\) collects the extensive constants
+in the exact block steps, per site of the last grid.
+
+Partition the last lattice into spatial \(H_0\)-squares,
+each extended around the whole temporal circle. In one
+resulting box keep the spatial directions open and the
+time direction periodic. Write \(V=H_0^2 P\).
+After fixing the ordered coordinate tree of
+Section~\ref{sunsmall:slice} the temporal wrap link of
+the circle through zero has value \(G\in H\).
+There are \(2V-2H_0 P\) other free internal links.
+All free variables have probability Haar measure, as do
+the independent spatial crossing links when all the trees
+are fixed. The reference with every temporal wrap equal to
+\(G\) and other internal links equal to \(I\) is flat.
+Use the left displacements \(Y\) on the remaining internal
+links. The tree slides of \eqref{sunsmall:slide} give a
+maximum deviation from this reference of at most
+\(C H_0^2 s\), where \(s\) is the largest internal plaquette
+length. The exchanges use only the internal plaquettes.
+
+Retain all internal direct terms and those secondary rows
+of the base whose whole boxes, including selector reads,
+are internal in the two spatial directions. Time remains
+periodic in all these boxes. Write \(Q_G\) for the Hessian
+of this regular open base on \(Y\). Let
+\[
+ J_G=j^{2V-2H_0 P}
+       \frac{(2\pi x^2)^{m(V-H_0 P)}}{\sqrt{\det Q_G}} .
+\]
+By the linearized slides, the direct lower bound and
+boundedness of the free rows,
+\[
+          c H_0^{-7}I\le Q_G\le C I,\qquad
+ c\|d_{1,G}Y\|^2\le (Y,Q_G Y)\le C\|d_{1,G}Y\|^2 ,
+\]
+where the missing displacement entries are set to zero.
+In particular \(\log J_G\ge-C V l\).
+Write \(\mathcal P_l\) for a polynomial in \(l\)
+with coefficients uniform in \(u\), allowed to increase
+at each occurrence.
+
+\begin{lemma}\label{sunheat:gauss}
+The left side of \eqref{sunheat:last}, less \(c_{x,u}\),
+is between
+\begin{align*}
+   \inf_{|G-I|\le xH_0^{-30}}\frac{\log J_G}{V}
+               -C(\mathcal P_l/H_0+x^{1/10})
+   \quad\text{and}\quad
+   \sup_{G\in H}\frac{\log J_G}{V}
+               +C(\mathcal P_l/H_0+x^{1/10}).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We detail the changes to the open Gaussian comparison
+in Lemma~\ref{sundeep:pressure}. The short exponents and
+regular and forced errors cost at most \(C x^{3/4}\)
+per last site in the upper bound by absolute values. For
+the lower bound use positivity and restrict the last
+variables to all plaquettes regular. The forced sum there
+is one and the same per-site bound applies. These arguments
+include the bare depth with the bare convention.
+
+For the upper bound drop the nonnegative crossing costs and
+all secondary rows touching a spatial exterior.
+In a box with \(s>x^{5/6}\), the direct exponent is at
+least \(c x^{-1/6-\eps_0}\) on that plaquette. This dominates
+\(C V l\), so compact Haar bounds its integral at fixed
+\(G\) by \(J_G e^{-c' x^{-1/6-\eps_0}}\).
+Otherwise \(\|Y\|_\infty\le C H_0^2 x^{5/6}=O(x^{11/15})\).
+Use the deletion set \(\mathfrak D\) of internal plaquettes
+with actual lengths above \(t_x/8\), for the threshold \(t_x\)
+of Section~\ref{sunsmall:stop}. Keep the direct suppression
+\(c x^{-2\eps_0}|\mathfrak D|\), omitting these plaquettes
+and all secondary rows whose boxes meet them from
+the quadratic. The remaining rows are regular. Compared with
+\(Q_G\), the new quadratic has rank change at most
+\(\mathcal P_l|\mathfrak D|\). Add \(x I\) to the
+remaining quadratic. As in Lemma~\ref{sundeep:pressure},
+the Taylor, Haar and added quadratic errors cost at most
+\[
+    C\mathcal P_l\big(x^{-2}x^{33/15}+x^{11/15}
+                         +x^{-1}x^{22/15}\big)
+                               \le C x^{1/10}
+\]
+per site. The estimates are uniform in \(G\), since the
+reference is flat, parallel transport is orthogonal and
+the truncated paths have the uniform moment bounds.
+All remaining integration coordinates can now be extended
+to the entire algebra. The determinant cost relative to
+\(J_G\) is at most \(\mathcal P_l|\mathfrak D|\) in the
+logarithm, by comparing first to \(Q_G+x I\) and using
+the rank bound and the lower bound \(x I\). This is
+absorbed by direct suppression. Summing over the deletion
+sets costs at most
+\((1+\exp(-c' x^{-2\eps_0}))^{C V}\).
+Integration in \(G\) and multiplication of these bounds
+give the upper estimate.
+
+For the lower bound restrict \(G\) to the indicated ball
+in each box, and all remaining free coordinates within
+a strip of width \(C(1+b_x)\) of its spatial faces to
+balls of radius \(x H_0^{-30}\). The strip includes all
+internal reads of the omitted rows. The logarithmic cost
+is at most \(C\mathcal P_l H_0 P\), including the Haar
+restriction on \(G\). Indeed under the Gaussian in \(J_G\)
+the marginal covariance lies between \(c x^2 I\) and
+\(C x^2 H_0^7 I\), giving this cost from its density.
+The conditional mean of the other coordinates has norm
+at most \(C H_0^7(\mathcal P_l H_0 P)^{1/2} x H_0^{-30}
+=o(x)\), by the Gaussian conditional formula. The
+conditional covariance of each linear curl is at most
+\(C x^2 I\) by the direct lower bound. With probability
+at least \(1/2\), all internal linear curls therefore
+have length at most \(t_x/8\), since
+\(V\exp(-c x^{-2\eps_0})\to0\).
+The linearized slides imply \(\|Y\|_\infty\le C H_0^2 t_x\)
+there. The actual plaquettes are regular since
+\(H_0^4 t_x^2=o(t_x)\), and the Taylor and Haar bounds
+used above apply. Restrict the crossing links to identity
+balls of radius \(x\) with cost \(O(H_0 P l)\) per box.
+All omitted rows have size \(O(x)\) before squaring by
+the strip conditions and the bound on \(G\). Their total
+exponent is \(O(\mathcal P_l H_0 P)\) per box. All
+plaquettes are now regular. Multiplication and division
+by the number of last sites give the lower estimate.
+\end{proof}
+
+\subsection{The sum over temporal frequencies}
+\label{sunheat:sum}
+
+In the complexified adjoint action of \(G\) let
+\(\phi_\alpha\in[-\pi,\pi]\), \(1\le\alpha\le m\),
+be the phases. At a phase \(\phi\) use the momenta
+\[
+ \xi(n,\phi)=\left(\frac{2\pi n_1}{H_0},
+                    \frac{2\pi n_2}{H_0},
+                    \frac{2\pi n_3+\phi}{P}\right)
+                  \pmod{2\pi}.
+\]
+The comparison by rank in Lemma~\ref{sunsmall:det} gives
+\begin{equation}\label{sunheat:det}
+ \log\det Q_G
+    =\sum_{\alpha=1}^m\sum_{n\ne0} f_u(\xi(n,\phi_\alpha))
+                            +O(\mathcal P_l H_0 P).
+\end{equation}
+Here the double sum uses the full periodic spatial momenta,
+with the single index \(n=(0,0,0)\) removed in each color.
+
+To verify the error, close the two spatial directions,
+use their trivial holonomies, and pin all three circles
+through zero as in Lemma~\ref{sunsmall:det}.
+The change from the open form to the periodic one with
+its extra columns is supported on at most
+\(C\mathcal P_l H_0 P\) rows and columns, using the actual
+cutoff \(b_x\). Enlarge the open matrix by identity on
+the new free spatial wrap variables for this comparison.
+The rooted tree is unchanged. Both spectra lie between
+\(c H_0^{-7}\) and \(C\), by the slides. Thus the log
+determinants differ by at most \(C\mathcal P_l H_0 P\).
+On the closed box the uncut metric now costs
+\(O(V H_0^7 e^{-c b_x})=o(1)\) in the log determinant.
+In Lemma~\ref{sunsmall:det} the proof through the rank
+comparisons applies with largest period \(H_0\) and
+\(V\le H_0^3\). In particular the nonprincipal frequencies
+still have \(\Delta\ge c H_0^{-2}\). This gives
+\eqref{sunheat:det} without using the isotropic quadrature
+estimate at the end of that lemma.
+
+We evaluate the double sum divided by \(V\), one color at
+a time. First replace the two spatial sums by normalized
+integrals. The error is \(O(1/H_0)\), uniformly in the
+temporal phase, with the principal index omitted as stated.
+Indeed, at each temporal momentum the spatial derivatives
+cost \(C/|k|\) for spatial frequency \(k\ne0\).
+On cells at distance at least \(C/H_0\) from zero,
+summing the first derivative estimate times the mesh
+gives the bound. The remaining cells cost
+\(O((1+\log H_0)/H_0^2)\) in the integral.
+The sampled values there are bounded by \(C(1+\log H_0)\)
+apart from the omitted index, since nonprincipal spatial
+or temporal frequencies have magnitude at least \(c/H_0\).
+
+Write \(f_u=\log\Delta+R_u\).
+The derivatives of \(R_u\) through order four cost
+\(C_j|\xi|^{1-j}\) for \(0\le j\le4\) near zero.
+Indeed the matrix inside the logarithm defining \(f_u\)
+equals \(\Delta I+O(|\xi|^3)\) by the uniform moments
+and \(\widetilde H(0)=I\). Factor out \(\Delta\)
+and differentiate. After spatial integration the shifted
+average in time of \(R_u\) differs from its integral by
+\(O((1+\log P)/P^4)\). To see this, cut off \(R_u\)
+within \(1/P\) of zero. At most a bounded number of
+temporal samples meet that ball, and the cost in either
+the averaged sum or the integral is \(O(P^{-4})\).
+The integral of the absolute fourth time derivative
+after cutoff is \(O(1+\log P)\), which gives the claim
+on summing the Fourier coefficients at nonzero multiples
+of \(P\).
+
+For the remaining term put
+\[
+       \omega(k)=2\operatorname{arsinh}
+             \sqrt{\sin^2(k_1/2)+\sin^2(k_2/2)} .
+\]
+Then \(\Delta(k,z)=2(\cosh\omega(k)-\cos z)\).
+For \(k\ne0\) the time integral of \(\log\Delta(k,z)\)
+with normalized measure is \(\omega(k)\), by expanding
+\(\log(1-e^{-\omega(k)+i z})\). Taking the product over
+the shifted frequencies shows that the average at phase
+\(\phi\) minus this integral equals
+\[
+                \frac1P\log|1-e^{-P\omega(k)+i\phi}|^2 .
+\]
+It is smallest at \(\phi=0\). The spatial integral of
+this last expression at \(\phi=0\) is
+\begin{equation}\label{sunheat:bose}
+      -\frac{\zeta(3)}{\pi P^3}+o(P^{-3}).
+\end{equation}
+Indeed \(P\omega(k/P)\to|k|\), bounded below by \(c|k|\)
+on the scaled cube. After rescaling use the integrable
+majorant \(-2\log(1-e^{-c|k|})\), then
+\(\int_0^\infty s\log(1-e^{-s})\,\dd s=-\zeta(3)\)
+by termwise integration. The same majorant works at every
+phase by the logarithm series. Thus \eqref{sunheat:bose}
+also holds uniformly for all phases tending to zero.
+This includes those in the lower bound of
+Lemma~\ref{sunheat:gauss}.
+
+The missing \(2H_0 P\) links in the extensive Gaussian
+normalization cost \(O(l/H_0)\) per site. Equations
+\eqref{sunheat:det} and \eqref{sunheat:bose} now give
+\[
+  \frac{\log J_G}{V}
+     \le a_u(x)+\frac{m\zeta(3)}{2\pi P^3}+o(P^{-3}),
+\]
+with equality to this accuracy on the small ball used
+in the lower bound. All powers of \(l\) times \(H_0^{-1}\)
+or \(x^{1/10}\) are \(o(P^{-3})\), including at \(P=M^2\).
+This proves \eqref{sunheat:last}.
+
+\subsection{Arbitrary sections and the counting asymptotic}
+\label{sunheat:countproof}
+
+\begin{proof}[Proof of Theorem~\ref{sunheat:theorem}]
+Write \(\mathfrak q(t,v,w)=Q(t,v,w)/(t v w)\). This
+function is nonincreasing in each coordinate by the
+transfer representation. For spatial lengths \(v_1,w_1\)
+and \(v_2,w_2\) that are arbitrary positive multiples of
+\(x^2 H_0\), apply \eqref{sunheat:last} to both temporal
+periods, with the first and second pairs of spatial
+lengths respectively. The subtracted quantities \(c_{x,u}\)
+and \(a_u(x)\) are common. Normalizing by the physical
+volume multiplies the per-site quantities there by \(x^{-6}\).
+Taking \(u\to\infty\) at these fixed sides by
+Proposition~\ref{sunentropy:analytic} gives
+\[
+ \mathfrak q(t,v_1,w_1)-\mathfrak q(Mt,v_2,w_2)
+      =\frac{a_p(1-M^{-3})+o(1)}{t^3}.
+\]
+The common pressure subtraction in that proposition
+cancels as well. All errors here are uniform in the
+spatial lengths. Since \(x^2 H_0\le
+2(t/M)^{39/40}<t^{39/40}\), one can bracket an arbitrary
+\(v,w\ge t^{39/40}\) above and below by these grid values.
+For an upper bound take the lower pair in the first term
+and the upper pair in the second, and reverse for a lower
+bound. Consequently
+\[
+  Q(t,v,w)-M^{-1}Q(Mt,v,w)
+                 =(a_p+o(1))\,v w/t^2 .
+\]
+The left side is
+\(\log S(t\mid v,w)-M^{-1}\log S(Mt\mid v,w)\),
+between \((1-1/M)\log S(t\mid v,w)\) and
+\(\log S(t\mid v,w)\). This proves \eqref{sunheat:thermal}.
+
+For completeness set \(A=a_p v w\). The elementary upper
+bound \(N(E)\le e^{t E} S(t)\) at \(t=(2A/E)^{1/3}\)
+gives the upper equivalent in \eqref{sunheat:count}.
+For a lower bound let \(0<\epsilon<1/2\). Under the
+probabilities \(e^{-t E_i}/S(t)\) the interval
+\[
+         (1-\epsilon)2A/t^3\le E_i\le(1+\epsilon)2A/t^3
+\]
+has probability \(1-o(1)\) as \(t\downarrow0\),
+uniformly for \(v,w\ge v_0>0\). Indeed for \(0<d<1/2\)
+the upper tail is at most
+\[
+ \exp\left(\frac A{t^2}
+   \big((1-d)^{-2}-1-2d(1+\epsilon)+o(1)\big)\right)
+\]
+by using \(S((1-d)t)\). The lower tail has bracket
+\((1+d)^{-2}-1+2d(1-\epsilon)+o(1)\).
+Both are strictly negative at sufficiently small fixed
+\(d>0\). Now take \(t=(2(1+\epsilon)A/E)^{1/3}\).
+The number of states in the displayed interval is at
+least \(S(t)(1-o(1))\exp(2(1-\epsilon) A/t^2)\).
+Letting \(\epsilon\) decrease proves the matching
+equivalent, including its uniform version.
+\end{proof}

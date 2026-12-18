@@ -1,0 +1,250 @@
+\section{Infinite time at a fixed spatial torus with one fundamental}
+\label{pucyl:section}
+
+There is a direct application to the coupled theory. The
+intermediate restriction used in Section~\ref{puvol:section}
+can be imposed so far towards the ultraviolet that the
+zero scalar is strictly inside its allowed region. This
+avoids any assumption that the stabilizer of a nonzero
+scalar is trivial.
+
+Use the Wilson--Higgs trajectories of
+Sections~\ref{sunjet:section} and~\ref{sungas:section} with
+one fundamental, $q\ge2$. Use terminal length units and
+let $v,w$ be fixed sufficiently large integer spatial
+periods, as required for the local comparison boxes in
+Theorem~\ref{sunfixed:torus}. Time is the remaining
+coordinate. Write $T_n$ for the physical one-step lattice
+transfer at mesh $a_n=L^{-n}$ on this spatial torus, and
+$\lambda_{0,n}$ for its first eigenvalue.
+
+\begin{theorem}\label{pucyl:thm}
+There is a $\delta>0$ depending on the trajectory and on
+$v,w$ such that for all sufficiently large $n$
+\begin{equation}\label{pucyl:gap}
+   \big\| (T_n/\lambda_{0,n})(I-P_{0,n})\big\|
+                               \le e^{-\delta a_n},
+\end{equation}
+where $P_{0,n}$ is the projection onto the first
+eigenfunction. The subtracted compact-test hierarchy on
+$\R\times\mathbb T_v\times\mathbb T_w$ has a joint limit
+as the integer time period and the ultraviolet cutoff
+depth tend to infinity, including both iterated limits.
+In the corresponding reflection space the vacuum is
+simple and the time generator on its orthogonal
+complement is bounded below by $\delta$.
+\end{theorem}
+
+The theorem uses no periodic smallness inequality. It keeps
+both spatial periods fixed and allows the lower bound to
+depend on them.
+
+\subsection{The spectrum and the restricted chain}
+
+At each cutoff $T_n$ is positive semidefinite with a
+strictly positive kernel, as in
+Section~\ref{sunpr:section}. The quartic term makes the
+kernel Hilbert--Schmidt. Thus the leading eigenvalue
+is simple and its eigenfunction can be chosen positive.
+For an integer time $t$ sufficiently large the rectangle
+version of Theorem~\ref{sunfixed:torus} and extensivity
+of the removed scalars at zero tests give
+\begin{equation}\label{pucyl:trace}
+         \Tr \big(e^{-b_n} T_n^{1/a_n}\big)^t
+                        \longrightarrow Z_\infty(t,v,w)>0 .
+\end{equation}
+Here $b_n$ depends on the spatial volume and the
+trajectory, and is independent of $t$. The rectangular
+extension and the cancellation of all extensive
+constants are the same as at the start of the proof of
+Theorem~\ref{sunpr:theorem}.
+
+Choose an integer $t_0$ for which all times $t\ge t_0$
+are admitted. Denote the ordered eigenvalues of
+$e^{-b_n} T_n^{1/a_n}$ by $\gamma_{i,n}$, $i\ge0$.
+The bound at $t_0$ allows a diagonal subsequence with
+all entries converging. For any integer $t>t_0$ and $K\ge1$
+the tail is bounded by
+\[
+ \sum_{i\ge K}\gamma_{i,n}^t
+    \le \left(\frac{C}{K+1}\right)^{(t-t_0)/t_0} C ,
+       \qquad C=\sup_n\sum_i\gamma_{i,n}^{t_0}.
+\]
+Consequently the limiting positive entries, counted with
+multiplicities, give all traces at $t>t_0$. The largest
+entry is positive and extraction by large integer powers
+uniquely determines the list, so the full sequence
+converges entrywise. Write $\gamma_i$ for the limits
+in decreasing order, padding by zero as needed.
+
+We verify that the simplicity argument for
+Theorem~\ref{puvol:theorem} applies to $\gamma_0$.
+Let $m$ count its multiplicity, put
+$\xi=\gamma_m/\gamma_0$, and take $u$ a large multiple
+of four with $u/4>t_0$ and $\xi^{3u/4}<10^{-10}$.
+Use a fixed intermediate mesh $a_j$ with $j$ sufficiently
+large, and $n>j$ tending to infinity. The number of
+retained time steps per block is now $b=3u/a_j$.
+We check the hypotheses of the operator and joining
+arguments separately.
+
+\para{Local sampling and reset}
+At level $j$ delete the forced list only and continue
+through the remaining $j$ steps to mesh one. In the
+original variables this restriction requires all three
+types of lengths to pass at level $j$. The contraction
+of Proposition~\ref{sungas:step} and the uniform integral
+bounds in Theorem~\ref{sunfixed:torus} give
+\[
+     \Prb(\text{some flag at level }j)\le C4^{-j}
+\]
+on the single fixed torus of time $2(3u-u/4)$ and sides
+$v,w$. For the difference of the two final integrals
+use the same integrable large-scalar majorant as in that
+theorem and telescope one changed coefficient. The
+normalizing scalars are unchanged. The conditional
+sampling of the scalar adds an independent Gaussian
+noise around its finite-range predictor. All retained
+reads are therefore within $C_L a_j$ of their locations,
+as in Lemma~\ref{puvol:reset}.
+
+\para{Local action in time}
+On the restriction, \eqref{sungas:density} again has
+empty forced family and all regular masks equal to one.
+At the fixed level $j$ the retained scalar domain is
+bounded. The exponent is a real sum of the regular
+terms and the prescribed finite-range terms with bounded
+absolute sum per site, uniformly in $n$. The time record
+argument of Lemma~\ref{puvol:local} applies with
+$R=b_{g_j}^3$, where $b_{g_j}=\lceil\log^2(1/g_j)\rceil$.
+In this case the projected interval weight costs the
+factor $R_{\rm old}/(L R_{\rm new})\le C/L$ in its exponent.
+The spare cover weights, trace and seed weights and
+bounded-factor reserves are those in
+Proposition~\ref{sungas:step}. Constant tests are zero,
+so the scalar tuning coefficients and the extracted
+pure sums have no dependence on a time seam. The
+intervals include all scalar tests and arguments.
+Thus \eqref{puvol:ring} and \eqref{puvol:tail} hold with
+these section variables and $R$ in place of $R_y$.
+We still have $b/R\to\infty$ as $j\to\infty$.
+
+\para{Joining the enlarged sections}
+The open spatial section now consists of the gauge links
+and one vector at each site satisfying the strict spatial
+plaquette, covariant difference and site tests. Add the
+outgoing temporal links as before. For $j$ large we have
+\[
+   \sqrt{2\lambda}\,r_j^2<t_j,\qquad
+   (vw/a_j^2)t_j\longrightarrow\infty,\qquad
+        t_j=g_j^{1-\eps}.
+\]
+Indeed $r_j=a_j g_*^\nu$ and $g_j=g_*\sqrt{a_j}$.
+At fixed links multiplication of every scalar by a
+common number decreasing from one to zero preserves
+these strict inequalities on lengths. The covariant
+differences scale linearly and the signed site defect
+at multiplier $a$ is the convex combination with weights
+$a^2,1-a^2$ of the original signed defect and
+$-\sqrt{2\lambda}\,r_j^2$. The zero scalar is therefore
+accessible in this restriction. With the scalar zero,
+Lemma~\ref{puvol:connect} connects the spatial links.
+The support of the restricted section measure is compact
+and the additional temporal test is
+$|h_x\phi'_x-\phi_x|<t_j$, using $h_x$ for the outgoing
+temporal link and $\phi,\phi'$ for the consecutive scalar
+sections. These tests have room on sufficiently short
+increments along an interior path. First undo the given
+outgoing gauge on both the spatial links and the scalar.
+The compact covering proof of \eqref{puvol:join} now
+applies with the additional restricted Lebesgue factors.
+There is no loss from replacing weak inequalities by
+strict ones since the equality sets have product measure
+zero.
+
+These verifications prove the two conclusions of
+Lemma~\ref{puvol:splice} for the enlarged state space.
+The stationary buffer construction \eqref{puvol:A}
+uses the Markov normalization of $T_n$, with the extra
+real scalar variables in each path. Compactness of the
+unrestricted path space was not used. In particular the
+Hilbert--Schmidt estimate in Lemma~\ref{puvol:sandwich}
+uses only the fixed-time trace bound, here supplied by
+\eqref{pucyl:trace}. All powers in \eqref{puvol:near}
+are taken at integer times at least $u/4$, and the
+entrywise convergence above gives exactly those
+estimates. The proof from \eqref{puvol:small} through
+\eqref{puvol:comparison} therefore gives $m=1$.
+Taking any $\delta>0$ with $\gamma_1/\gamma_0<e^{-\delta}$
+proves \eqref{pucyl:gap} for all large $n$.
+
+
+\subsection{The limiting hierarchy on the cylinder}
+
+Write $\widehat T_n=T_n/\lambda_{0,n}$. For a fixed
+integer $t_1>t_0$ the normalized traces at $t_1$ are bounded.
+Consequently, for integers $t\ge t_1$,
+\[
+ R_{n,t}=\Tr\big(\widehat T_n^{t/a_n}-P_{0,n}\big)
+                  \le C e^{-\delta(t-t_1)}
+\]
+uniformly at all large cutoffs. Fix a compact time support
+strictly inside a slab of integer width $d\ge t_1$.
+The tests can use the whole spatial torus. Take the
+exponential observable $A$ with the subtractions of
+\eqref{sungas:W}. Write $B_{A,n}$ for its slab transfer
+divided by $\lambda_{0,n}^{d/a_n}$. Equation
+\eqref{sunpr:HS} gives
+\[
+ \|B_{A,n}\|_{\rm HS}^2
+       =(1+R_{n,2d})\langle A\Theta A\rangle_{n,2d,v,w}.
+\]
+The contact terms add on the reflected supports. The
+right hand side is bounded on a common ball of compact
+tests by the fixed-period bounds and convergence of
+Corollary~\ref{sungas:contacts}. Thus for integer $t$
+with $t-d\ge t_1$ the trace formula implies
+\[
+ \left|\langle A\rangle_{n,t,v,w}
+           -\Tr(B_{A,n}P_{0,n})\right|
+       \le \|B_{A,n}\|_{\rm HS}\,(R_{n,t-d}+R_{n,t})
+       \le C_d e^{-\delta t}.
+\]
+Here the positive excited power has trace norm $R_{n,t-d}$.
+All constants may depend on the spatial section.
+
+For a fixed finite collection of test directions this
+uniform bound and the fixed-period convergence near zero
+give convergence at each large $t$ throughout the interior
+of the common amplitude ball by normal families. Letting
+$t$ increase in the last estimate proves the joint limit,
+including either order. Cauchy estimates on smaller balls
+give convergence of every moment with bounds in the
+$C^{K+10}$ norms of the test directions. Joint smooth
+tests follow by the Fourier summation after
+\eqref{sungas:kinetic} on a fixed enclosing period, using
+a smooth time cutoff on the single-variable factors. The
+same bounds allow converging translated tests. Time
+translation invariance follows by approximation by lattice
+translations, and reflection positivity passes from tests
+on the open half of each long cylinder.
+
+Finally for a centered polynomial vector supported strictly
+in positive time use the corresponding subtracted lattice
+vector, centered in the infinite-time lattice vacuum.
+The transfer bound \eqref{pucyl:gap} gives the reflected
+pairing after a forward translation of $l$ steps bounded
+between zero and $e^{-\delta l a_n}$ times its squared
+reflection norm. This follows by inserting the normalized
+power in the vacuum pairing as in
+Section~\ref{sunpr:section}. At each cutoff the polynomial
+kernels are obtained by differentiating the slab
+exponential. The just-proved moment convergence passes
+the inequality to $l a_n\to s>0$. The translated
+pairings are continuous at $s=0$ by the smooth-test
+bounds, so the resulting positive self-adjoint
+contractions form a strongly continuous time semigroup
+on the reflection space. On the closure of the centered
+polynomial vectors their norm is at most $e^{-\delta s}$.
+This proves the spectral assertion of
+Theorem~\ref{pucyl:thm}.

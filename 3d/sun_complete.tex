@@ -1,0 +1,281 @@
+\section{Identification of the full thermal spectrum on a cylinder}
+\label{suncpl:section}
+
+A bound on periodic traces alone permits two different
+notions of limiting spectrum. Some eigenvectors of the
+regulated transfer might become invisible to every local
+observation as its mesh tends to zero. Here we rule this
+out for the enlarged system of fixed-resolution measurements.
+
+Keep the fixed spatial periods \(u,v\) of
+Theorem~\ref{suncyl:theorem}. Take the time period to infinity
+and remove the cutoff as in Corollary~\ref{suncyl:limit}.
+Write \(\mathcal H_{\rm cyl}\) and \(\mathsf H_{\rm cyl}\)
+for the measured space and generator of
+Theorem~\ref{odd:measured} on this cylinder. In particular
+all the mixed words there and their forward translates
+belong to this space. Bounded gauge-invariant observations
+on individual meshes, with the time margins of
+\eqref{odd:measuredform}, give a total set.
+
+\begin{theorem}[All thermal states at finite energy]
+\label{suncyl:complete}
+On \(\mathcal H_{\rm cyl}\) the semigroup of time translations
+is strongly continuous, with nonnegative generator
+\(\mathsf H_{\rm cyl}\), simple vacuum and
+\[
+       \mathsf H_{\rm cyl}|_{\Omega^\perp}
+                                    \ \ge\ e^{-Cuv}I .
+\]
+For every \(s>0\) the time translation is trace class and
+\begin{equation}\label{suncpl:trace}
+ \Tr_{\mathcal H_{\rm cyl}} e^{-s\mathsf H_{\rm cyl}}
+           =\lim_{n\to\infty}
+                 \Tr\big[(\mathsf T_n/\lambda_{0,n})^{s/a_n}\big].
+\end{equation}
+In particular its positive eigenvalues at time one, including
+multiplicities, are exactly the positive limits of the ordered
+eigenvalues of \(A_n\) from Corollary~\ref{suncyl:limit}.
+\end{theorem}
+
+In particular the asymptotic in \eqref{higgsheat:thermal}
+applies to the left side of \eqref{suncpl:trace} after taking
+its logarithm. Indeed the common volume subtraction in
+\eqref{higgsheat:shape} cancels on dividing by the largest
+transfer power. The ordered eigenvalues converge by the
+argument of Proposition~\ref{sunentropy:analytic}.
+
+This equality refers to the measured system with arbitrarily
+fine fixed resolutions. It does not assert that the ordinary
+scalar and current fields alone generate every state.
+
+\subsection{The limiting transfer space}
+
+At fixed \(n\) work in the stationary infinite-time law
+given by the leading plane eigenfunction \(\psi_{0,n}>0\)
+of norm one. It is the time limit of the periodic law,
+as follows by closing a fixed slab with an increasingly
+large power of the normalized transfer. Conditional on
+the plane variable \(x\) at zero, the two halves are
+independent and related by reflection. A positive-time
+observation \(Y_n\), with measured factors lifted, therefore
+has reflection vector
+\[
+             \mathcal V_n(Y)(x)=\psi_{0,n}(x)
+                             \E_{\rm vac,n}(Y_n\mid x_0=x).
+\]
+Its norm is the square root of the reflected pairing.
+Forward translation by \(s\ge0\) on the native grid acts
+by \(A_n^s\). These identities follow by the stationary
+transition kernel
+\[
+      \frac{\mathsf T_n(x,y)\psi_{0,n}(y)}
+                          {\lambda_{0,n}\psi_{0,n}(x)}\,\dd y
+\]
+and direct integration over the intervening temporal links.
+They hold also for plane observations at time zero.
+
+For each fixed bounded measured generator \(Y\)
+the Gram limits of these vectors are the pairings of
+\eqref{odd:measuredform}, by Corollary~\ref{suncyl:limit}
+and Theorem~\ref{odd:measured}. They include any forward
+shifts by elements of \(\mathbb Z_L\), and mixed pairings
+use the conditional averages on a common finer mesh.
+For each such generator choose \(s_0\in\mathbb Z_L\),
+\(s_0>0\), smaller than half its support margin. At
+large \(n\)
+\begin{equation}\label{suncpl:buffer}
+  \mathcal V_n(Y)=A_n^{s_0}\mathcal V_n(\tau_{-s_0}Y),
+    \qquad \|\mathcal V_n(\tau_{-s_0}Y)\|\le\|Y\|_\infty .
+\end{equation}
+
+List the positive eigenvalues of \(A_n\) in decreasing
+order with multiplicities, padding by zero if necessary.
+Write \(\mu_{i,n}\to\mu_i\) for the limits, starting at
+\(i=0\). Let \(\mathfrak H\) have orthonormal basis
+\(e_i\) for \(\mu_i>0\), and put
+\[
+                   A_\infty e_i=\mu_i e_i .
+\]
+Choose real orthonormal plane eigenfunctions \(\psi_{i,n}\)
+for the positive eigenvalues. For each fixed retained
+index they exist at all sufficiently large \(n\).
+
+There is a common subsequence on which the coordinates of
+all the fixed vectors in \eqref{suncpl:buffer} converge
+in this basis, in the following sense. First use countable
+dense families of generators and countably many shifts.
+For the measured tests one may use continuous functions
+on products of compactified scalar spaces and compact
+groups, followed by gauge averaging, since bounded Borel
+tests are approximable in limiting second norm and hence
+in reflection norm by such functions. Indeed local total
+variation passes the errors for fixed bounded tests, as
+in Theorem~\ref{suncond:reduction}. Take a diagonal subsequence on the retained coordinates.
+There is uniform control of their tails by
+\eqref{suncpl:buffer} and \eqref{suncyl:traceall}. More
+precisely after the first \(N\) coordinates the norm is
+at most
+\[
+             C_Y\mu_{N,n}^{s_0}
+                  \le C_Y(D/(N+1))^{s_0/h}
+\]
+by \eqref{suncyl:tracebound}. The kernel of \(A_n\) is
+absent by \eqref{suncpl:buffer}. Any fixed coordinate
+with limit eigenvalue zero also disappears. Thus all
+limiting Gram entries agree with the scalar products of
+the limiting coordinate vectors in \(\mathfrak H\).
+Extension by continuity gives an isometry of
+\(\mathcal H_{\rm cyl}\) onto a closed subspace
+\(\mathfrak V\subset\mathfrak H\). In particular the
+individual limiting coordinates along this subsequence
+hold for each fixed bounded Borel measured test by the
+same approximation.
+
+Time shifts \(s\in\mathbb Z_L,\ s\ge0\) act by
+\(A_\infty^s\). Since \(\mathfrak V\) is invariant under
+the self-adjoint \(A_\infty\), it reduces all its powers.
+These powers give a strongly continuous semigroup
+for real \(s\ge0\), by positivity of the retained
+eigenvalues and dominated convergence in the coordinate
+norm. The same norm and tail estimates give convergence
+under approximating forward microscopic shifts at each
+real \(s\). The constant vector maps to \(e_0\), simple
+by Theorem~\ref{suncyl:theorem}. This also proves the
+stated lower bound on the orthogonal complement. It
+remains to show \(\mathfrak V=\mathfrak H\).
+
+\subsection{Moment bounds for bounded-energy states}
+
+Use the stationary plane probability
+\(\dd\pi_n=\psi_{0,n}^2\dd x\). The following estimate
+prevents finite-energy states from concentrating on
+events with arbitrarily small stationary probability.
+
+\begin{proposition}\label{suncpl:band}
+Fix \(E\ge0\) and \(1\le p<\infty\). For any unit vector
+\(\varphi\) in \(\one_{[e^{-E},1]}(A_n)L^2(\dd x)\),
+\begin{equation}\label{suncpl:lp}
+          \|\varphi/\psi_{0,n}\|_{L^p(\pi_n)}
+                             \le C_{p,E,u,v}
+\end{equation}
+uniformly for all sufficiently large \(n\).
+\end{proposition}
+
+\begin{proof}
+For a gauge-invariant plane event \(X\), put \(z=\pi_n(X)\)
+and use the unnormalized periodic weights
+\[
+           W_s(X)=\int_X A_n^s(x,x)\,\dd x
+\]
+at sufficiently large integer times. Their total mass
+lies in \([1,D]\) by \eqref{suncyl:tracebound}.
+For a sufficiently large dyadic \(k\) take the periodic
+measure \(\mathbb P_{n,4k}\) and set
+\[
+ K(x,y)=A_n^{2k}(x,y),\qquad
+         G=\{y:K(y,y)\le 2D\psi_{0,n}^2(y)\}.
+\]
+The event \(G\) is gauge invariant by the Gauss
+projection. It has \(\pi_n(G)\ge1/2\), and hence
+\(\mathbb P_{n,4k}(G)\ge1/(2D)\) by the ground-state
+term of the periodic weights.
+
+Place \(X,G\) at times \(0,2k\). The kernel is
+nonnegative and \(K(x,y)\le\sqrt{K(x,x)K(y,y)}\)
+by the positive transfer. The exact joint density
+and the ground-state equation give
+\begin{align*}
+ \mathbb P_{n,4k}(X\cap G)
+   &\le \int_{X\times G} K(x,y)^2\,\dd x\dd y\\
+   &\le \sqrt{2D}\int_X\sqrt{K(x,x)}\,\psi_{0,n}(x)\,\dd x\\
+   &\le \sqrt{2D z W_{2k}(X)} .
+\end{align*}
+By \eqref{odd:seambound}, for large fixed \(m\) and
+\(n>m\) we obtain the recursion
+\begin{equation}\label{suncpl:rec}
+        W_{4k}(X)\le C_{m,u,v}
+               \big(\sqrt{z W_{2k}(X)}+e^{-\beta_m k}\big).
+\end{equation}
+
+Fix \(0<\alpha<1\). Choose an integer \(b\) with
+\(1-2^{-b}>\alpha\), then \(m\) so large that
+\[
+            8E\,2^{b-1}/\beta_m <1-2^{-b}-\alpha .
+\]
+For sufficiently small \(z>0\) choose \(k\) the least
+dyadic integer at least \(2^{b-1}\log(1/z)/\beta_m\).
+Use \eqref{suncpl:rec} at \(k,k/2,\dots,k/2^{b-1}\),
+all above its threshold. Every additive exponential
+is at most \(z\), so starting with the bound \(D\)
+and iterating gives
+\(W_{4k}(X)\le C_{m,u,v,b}z^{1-2^{-b}}\).
+The diagonal spectral expansion bounds \(W_{4k}(X)\)
+below by \(e^{-4Ek}\int_X|\varphi|^2\) for every vector
+as in the statement, by Cauchy--Schwarz on the spectral
+band. Consequently
+\[
+               \int_X|\varphi|^2\,\dd x\le C_{\alpha,E,u,v}
+                                                           z^\alpha .
+\]
+For larger \(z\) use the norm bound and for \(z=0\)
+use positivity of \(\psi_{0,n}\).
+The vector \(\varphi\) is gauge invariant, since the band
+excludes the kernel. Apply the estimate to
+\(X=\{|\varphi|>R\psi_{0,n}\}\) to get
+\(\pi_n(X)\le C R^{-2/(1-\alpha)}\).
+Choosing \(2/(1-\alpha)>p\) and integrating the tail
+proves \eqref{suncpl:lp}.
+\end{proof}
+
+\subsection{Excluding missing states}
+
+Suppose \(\mathfrak V^\perp\ne0\). The restriction of
+\(A_\infty\) to it is compact, positive and injective.
+Take a unit eigenvector \(\varphi=\sum_i c_i e_i\) there with
+eigenvalue \(e^{-E}>0\). Only finitely many coefficients
+are needed, since \eqref{suncyl:traceall} gives finite
+multiplicity. Use \(\varphi_n=\sum_i c_i\psi_{i,n}\) for the
+corresponding unit plane vector at large \(n\). Define
+a plane function
+\[
+         f_n(x)=\varphi_n(x)/|\varphi_n(x)|
+                 \quad\text{where }\varphi_n(x)\ne0,
+                \qquad f_n(x)=0\quad\text{otherwise}.
+\]
+This is gauge invariant by the Gauss projection, and
+\(|f_n|\le1\). We claim
+\begin{equation}\label{suncpl:singular}
+            \int |\varphi_n|\psi_{0,n}\,\dd x\longrightarrow0
+\end{equation}
+along the coordinate subsequence.
+
+Place \(f_n\) on the plane at time one. Its reflection
+vector is \(A_n(f_n\psi_{0,n})\). For any fixed
+\(\epsilon>0\), apply Corollary~\ref{odd:compact}
+with the whole spatial section at this time.
+By taking the time period to infinity at each fixed
+\(n\), the finite list \(w_i\) there gives
+\[
+        \min_i\|A_n(f_n\psi_{0,n})-\mathcal V_n(w_i)\|
+                                                    \le\epsilon
+\]
+for all sufficiently large \(n\). Indeed closing the
+slab gives convergence of each reflected pairing as
+above. For each \(i\) the limiting coordinates of
+\(\mathcal V_n(w_i)\) give a vector in \(\mathfrak V\).
+Their scalar products with \(\varphi_n\) tend to zero.
+Taking the limsup and then \(\epsilon\downarrow0\) gives
+\((\varphi_n,A_n(f_n\psi_{0,n}))\to0\).
+But \(\|A_n\varphi_n-e^{-E}\varphi_n\|\to0\),
+which proves \eqref{suncpl:singular}.
+
+This contradicts \eqref{suncpl:lp} with \(p=4\) and
+energy bound \(E+1\). Indeed
+\(\varphi_n/\psi_{0,n}\) has second norm one under
+\(\pi_n\), while its first norm tends to zero.
+Interpolation finishes the contradiction. Thus
+\(\mathfrak V=\mathfrak H\), and the trace equality
+\eqref{suncpl:trace} follows by
+Corollary~\ref{suncyl:limit}, completing the proof of
+Theorem~\ref{suncyl:complete}.

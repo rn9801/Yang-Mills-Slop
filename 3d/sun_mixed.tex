@@ -1,0 +1,438 @@
+\subsection{A mixed Fourier estimate}
+
+For the time coordinate \(i\) and the spectral measure
+of \eqref{suncover:spectral}, put
+\[
+  w_s(E)=
+    \begin{cases}
+       s^2 E/(E^2+s^2)^2,&0\le E\le1,\\
+       s^2(1+E)^{-5},&E>1 .
+    \end{cases}
+\]
+For any component \(U\) of fixed time reflection parity
+and any nonnegative smooth \(\Phi\) compactly supported
+in the open positive transverse quadrant,
+\begin{equation}\label{sunmix:w}
+      s^{-2}\int \Phi(k/s) w_s(E)\,\dd\mu_{UU}(E,k)
+                                  =O_\Phi(s^{3/2}).
+\end{equation}
+Indeed by Corollary~\ref{sunmatrix:octant} and the proof of
+Lemma~\ref{suncover:mono} the bound holds with \(w_s\)
+replaced by \eqref{suncover:L} averaged over two fixed
+separated compact intervals of strictly positive frequencies
+\(a<a'\) with smooth probability densities. On these
+intervals \(L_s\ge c w_s\) for all small \(s\). For
+\(E\le1\) the second rational term is negligible compared
+with the first. For \(E>1\) the difference is bounded
+below by
+\((E^2+1/2)^{-2}-(E^2+1)^{-2}\ge c(1+E)^{-6}\).
+This proves \eqref{sunmix:w}.
+
+Fix axes \(i,j\) and the remaining axis \(l\), with
+\[
+ X=X_{ij},\qquad Y=T_{jj}-T_{ii},\qquad
+ Z_i=X_{il},\qquad Z_j=X_{jl}.
+\]
+Use \(y\in\R^3\) for the displacement in this argument.
+Consider a fixed real bounded lift supported with its margin
+in a cube about zero, as in Theorem~\ref{sununiform:ward},
+odd under the \(i,j\) reflections and even under the \(l\)
+reflection. We may further average its translates against a
+fixed smooth compactly supported density of mass one even
+in each coordinate. Call the resulting observation \(D\).
+Here is the precise convention and its effect on the flux.
+
+On the microscopic translation grid of mesh \(2a_n\) use
+the weighted Riemann sum for this fixed averaging. The
+averages have uniform bounds and a fixed larger support.
+The difference of two translates on the grid is bounded in
+supremum by a constant times their distance by translating
+the smooth density. Thus, passing to a further subsequence
+if necessary, their ordinary autocorrelations converge
+uniformly on compact sets of grid displacements to a
+continuous function \(C_D\). This follows by the uniform
+modulus and a diagonal extraction. The separated mixed
+correlations with a stress are the corresponding convolutions
+of the limits in Theorem~\ref{sununiform:ward}, by moving
+each microscopic shift onto the smooth test. The local
+identities hold with a vector field zero on the enlarged
+support with a margin. Reflection positivity with \(D\) and
+the stress vectors follows by approximation with grid
+centers and smooth stress profiles as in
+\eqref{suncover:spectral}.
+
+For a smooth compact potential equal to
+\((y_i^2+y_j^2)/2\) on a cube containing the enlarged
+support with a margin, the flux
+\(\langle\mathcal T(e(v_f))D\rangle\) is exactly the same
+as for the original lift. Indeed moving the translations
+onto the potential replaces it by a convolution which
+differs from \(f\) by just a constant near the original
+support. The difference gives zero by the local identity.
+Take the potential to have a sufficiently distant fixed
+cutoff for this argument. We can therefore use \(D\)
+throughout the mixed estimate.
+
+Write \(C_{UD}(y)\) for the point stress pairing on
+\(|y|_\infty>R\) and set it to zero elsewhere, with \(R\)
+a sufficiently large fixed constant. We can take \(R\)
+as large as needed for the separated approximations below.
+The function is bounded by Lemma~\ref{sununiform:derivatives}.
+Set \(F_U(p)=\widehat C_{UD}(sp)\). We claim that in
+distributions on the open positive octant,
+\begin{equation}\label{sunmix:claim}
+       F_{Z_i},F_{Z_j}=o(1),\qquad
+       F_X=B_s(p_l)+o(1),\qquad
+       F_Y=p_i p_j D_s(p_l)+o(1)
+\end{equation}
+for some one-variable distributions \(B_s,D_s\).
+No boundedness of these two distributions will be needed.
+All the remainders in \eqref{sunmix:claim} will in fact
+be \(O(s^{1/4})\) uniformly on bounded test families
+with compact support in the octant.
+
+\subsubsection{Bounds for bounded functions}
+
+We record two estimates from positivity for bounded microscopic
+observations. Use a time direction among \(i,j\) and write the
+other two coordinates as \(x=(u,z)\). Use the translation
+grid of mesh \(2a_n\) and its volume weights, with periodic
+distance in each coordinate. Let \(B\) be a real local
+function of supremum at most \(H\), supported in a fixed
+cube. Write
+\[
+   C_B(t,x)=\langle B(t,x)B(0)\rangle,\qquad
+   I_B(t)=\int K_1(su)K_2(sz)C_B(t,u,z)\,\dd u\,\dd z .
+\]
+Here \(K_j(v)=\int e^{-iuv}\Phi_j(u)\,\dd u\), with
+\(\Phi_j\) even, smooth, nonnegative and compactly supported.
+On a torus use the periodizations of each \(K_j(s\,\cdot)\).
+For fixed \(0<s\le1\), as \(T\) grows and the mesh tends to
+zero these kernels have suprema \(O(1)\) and absolute grid
+integrals \(O(s^{-1})\). These bounds hold for \(sT\ge1\)
+by rapid decrease. The grid convolution matrices are positive,
+since the continuous periodic Fourier coefficients are
+nonnegative. These translations act on microscopic
+functions, even when such a function was obtained by
+averaging over block variables. No shifted blocking law
+is used for the positivity argument.
+
+If \(B\) is odd in \(h\) of the transverse directions,
+\(h=0,1,2\), then
+\begin{equation}\label{sunmix:trans}
+                0\le I_B(0)\le C H^2 s^{h-2}.
+\end{equation}
+For \(h=0\) this follows from positivity and the absolute
+integrals. If \(u\) is an odd direction set
+\[
+             J_B(u)=\int K_2(sz) C_B(0,u,z)\,\dd z .
+\]
+This function is positive definite in \(u\), by ordinary
+positivity of the autocorrelation and the nonnegative
+transverse weights in Fourier space. For \(|u|\) larger
+than a fixed support bound it is nonpositive by reflection
+in \(u\). Indeed at each transverse momentum use the
+reflected pairing of the translated averages on the two
+sides of the midpoint, with the minus sign from oddness.
+All midpoints are site planes. The total integral in
+\(u\) is nonnegative and \(|J_B(u)|\le J_B(0)\), hence
+\(\int |J_B(u)|\,\dd u\le C J_B(0)\).
+The latter value is at most \(C H^2/s\). If \(z\) is
+also an odd direction, apply the same sign and positive
+definiteness argument to \(C_B(0,0,z)\) to obtain
+\(J_B(0)\le C H^2\). Multiplying by the supremum of
+\(K_1\) proves \eqref{sunmix:trans}.
+
+For the observation \(D\) there is one odd transverse
+direction and time is odd as well. The same argument
+in time gives
+\begin{equation}\label{sunmix:time}
+              \int |I_D(t)|\,\dd t\le C I_D(0)\le C_D'/s .
+\end{equation}
+In particular the bound passes to the cover at fixed \(s\)
+by first integrating on compact time intervals, using
+convergence of the autocorrelations and rapid transverse
+decrease. The periodic images outside each fixed region
+are controlled by the same tails of the unperiodized
+kernels.
+
+We also use the mixed version of the transverse estimate.
+For any smooth transverse multiplier bounded in modulus
+by \(A\Phi_1(\mathbf b_1)\Phi_2(\mathbf b_2)\), the corresponding mixed
+average of \(B(t,x)D(0)\) has absolute value at most
+\begin{equation}\label{sunmix:grid}
+                  A\, I_B(0)^{1/2} I_D(0)^{1/2}.
+\end{equation}
+This is ordinary Cauchy--Schwarz at each transverse Fourier
+mode, followed by Cauchy--Schwarz over the modes. A time
+translation of \(B\) cancels in its diagonal norm. The
+periodized smooth kernel restricted to the grid has Fourier
+coefficients given by sums over aliases, so the domination
+remains true by nonnegativity of the majorizing coefficients.
+These facts use only ordinary expectations of bounded
+microscopic functions.
+
+\subsubsection{Temporal estimates outside a fixed interval}
+
+Include \(D\) vectors at times \(u\ge u_0\) in the reflection
+space of \eqref{suncover:spectral}, with \(u_0>R+2\).
+Use the preceding continuous autocorrelation and the separated
+mixed limits for these additional entries. The proof of
+the spectral representation goes through since all entries
+remain bounded on further forward translations. At times
+\(t>2u_0\) it gives the same formula for \(D,D\) and \(U,D\),
+using the common positive matrix measure
+\(\dd\mu_{UV}=e^{2u_0 E}(v_V(u_0),\mathcal E(\dd E,\dd k)
+v_U(u_0))\) with \(D\) allowed in either slot. The stress
+entries agree with \eqref{suncover:spectral} by uniqueness
+of the transforms. Indeed after a fixed positive time
+shift the measures are finite, and Fourier uniqueness in
+the transverse variables and Laplace uniqueness in time
+apply. Since the time parity of \(D\) is negative,
+\eqref{sunmix:time} and positive integration in \(t>2u_0\)
+give
+\begin{equation}\label{sunmix:E}
+      s^{-2}\int \Phi(k/s)e^{-2u_0 E}\frac{\dd\mu_{DD}(E,k)}{E}
+                                         \le C_{\Phi,D}/s
+\end{equation}
+for every nonnegative compact smooth transverse cutoff,
+by domination by the product weights above. Indeed on
+the cover the time tail of the average uses
+\[
+  -I_D(t)=(2\pi)^2s^{-2}
+     \int e^{-Et}\Phi_1(k_1/s)\Phi_2(k_2/s)\,
+                                      \dd\mu_{DD}(E,k).
+\]
+In particular the tested measure has no atom at \(E=0\).
+
+For use on the central interval we work first with a fixed
+smooth smearing \(\psi\) of the stress, supported in
+\((-1/4,1/4)^3\), even in each coordinate, of mass one
+and with moments one through seven zero as in
+Section~\ref{sunflux:section}. Denote the truncated mixed
+pair with this smearing by \(C_{UD}^\psi\), again set to
+zero on \(|y|_\infty\le R\). Its difference from
+\(\psi*C_{UD}\) is a bounded compactly supported function,
+since the pairs agree for \(|y|_\infty>R+1\).
+In particular
+\begin{equation}\label{sunmix:smooth}
+           \widehat C_{UD}^\psi(sp)=F_U(p)+c_U+O(s)
+\end{equation}
+on compact momentum sets, in distributions. Indeed
+\(F_U=O(s^{-3})\) from the bounded displacement function
+and \(\widehat\psi(sp)-1=O(s^8)\) in smooth norms there.
+The constant \(c_U\) from the compact difference is zero
+if the mixed kernel is odd in any coordinate.
+
+Take a time direction \(i\) or \(j\), longitudinal
+frequencies \(a,a'>0\) and transverse momentum \(\mathbf b\)
+in the open positive quadrant. Use smooth compactly
+supported tests in all these variables. On the positive
+time tail \(t>R_1=2u_0+2\) we estimate pairings of the
+smeared kernel against \(e^{-is \mathbf b\cdot x}\) and any of
+the three temporal factors
+\begin{equation}\label{sunmix:tests}
+ \cos(sat)-\cos(sa't),\qquad
+ \frac{\sin(sat)}a-\frac{\sin(sa't)}{a'},\qquad
+ \sin(sat).
+\end{equation}
+An unused frequency is omitted. Every such tail contributes
+\(O(s^{1/4})\). In fact the spectral smearing factor has
+absolute value at most \(C e^{E/4}\), since the original
+pair at all times used by the smearing is in the range
+of the spectral formula. The temporal integral against
+\(e^{-Et}\) of each factor in \eqref{sunmix:tests}
+from \(R_1\) to infinity is bounded by
+\[
+             C e^{-R_1 E}\frac{s(1+E)}{E^2+s^2}.
+\]
+For a sine this follows from the numerator
+\(E\sin(saR_1)+sa\cos(saR_1)\) over \(E^2+s^2a^2\).
+For the cosine difference use the numerator
+\(E\cos(saR_1)-sa\sin(saR_1)\), subtracting the two
+fractions. The denominator difference contributes at most
+\(C E s^2/(E^2+s^2)^2\) from their leading numerators,
+which suffices by \(sE\le(E^2+s^2)/2\). The formulas can
+first use a regulator
+\(e^{-\delta t}\) and then \(\delta\downarrow0\). At fixed
+\(s\) the transformed expressions are bounded by
+\(C_s e^{-2u_0 E}\) including the smearing, and the
+frequency-averaged tests decrease rapidly on the
+displacement side.
+
+After the smearing the bound is at most
+\[
+             C w_s(E)^{1/2} E^{-1/2}e^{-u_0 E},
+                           \qquad E>0.
+\]
+For \(E>1\) use the spare exponential to pay for the
+polynomial denominator in \(w_s\). At zero there is no
+mixed mass on the tested momenta by \eqref{sunmix:E}
+and positivity. Applying Cauchy--Schwarz to the positive
+spectral matrix, with a compact transverse cutoff dominating
+the tests and supported in the positive quadrant, now
+bounds the tail by
+\[
+  C\left(s^{-2}\int\Phi(k/s) w_s(E)\,\dd\mu_{UU}\right)^{1/2}
+   \left(s^{-2}\int\Phi(k/s)\frac{e^{-2u_0E}}E\,
+                                      \dd\mu_{DD}\right)^{1/2}
+                  \le C' s^{1/4}
+\]
+by \eqref{sunmix:w} and \eqref{sunmix:E}. This proves the
+assertion. The opposite time tail has the same bound by
+the reflection parities.
+
+\subsubsection{The central interval and the frequency identities}
+
+For \(X\) take time in either \(i\) or \(j\) and the
+cosine difference in \eqref{sunmix:tests}. For \(Y\)
+use either of these time directions and the sine difference
+there. For \(Z_i\) take time in \(j\) and the single sine,
+and for \(Z_j\) take time in \(i\) and the single sine.
+These choices match the time parities of the mixed kernels.
+On \(|t|\le R_1\) the respective tests have sizes
+\(O(s^2),O(s^3),O(s)\), also in all fixed frequency
+derivatives on the compact ranges. For \(Y\) boundedness
+of the smeared mixed kernel and the transverse area cost
+\(O(s^{-2})\) from the inverse smooth test suffice, giving
+\(O(s)\).
+
+For \(X,Z_i,Z_j\) use Proposition~\ref{sununiform:approx}
+with \(a_m\asymp s^{1/16}\) to replace the smeared stress
+by a bounded observation of supremum \(H_m\le C a_m^{-3-1/100}\)
+with the same axial parities. Make this comparison at the
+microscopic level for fixed \(s,m\), before taking limits.
+Here \(m\) is the stress approximation level. The original
+lift defining \(D\) stays at its own fixed observation level.
+Beyond the omitted cube the error against the bounded
+lift is at most \(C_D' a_m^{34}\), choosing \(R\) large
+enough for these estimates on the fixed support cubes.
+This costs \(C_D' s^{-2}a_m^{34}\) before the temporal
+small factor. The addition of the omitted cube for the
+bounded pair costs at most \(C_D' H_m\) before that same
+factor. For \(X\) the bounded replacement has one odd
+transverse direction. For each \(Z\) it has two. Thus
+\eqref{sunmix:trans} and \eqref{sunmix:grid} bound the
+full central contributions respectively by
+\begin{align*}
+ C_D' s^2\big(H_m s^{-1}+H_m+s^{-2}a_m^{34}\big),\\
+ C_D' s\big(H_m s^{-1/2}+H_m+s^{-2}a_m^{34}\big).
+\end{align*}
+Both are \(O(s^{1/4})\) with the indicated choice of \(m\).
+In the second line the two potentially largest costs have
+exponents \(1/2-(3+1/100)/16\) and \(34/16-1\), both
+strictly greater than \(1/4\). In particular on the
+omitted cube, including at zero time, all positivity and
+supremum estimates have been made only on bounded functions.
+
+For clarity, in these comparisons first integrate the
+smooth frequency test in \(a,a'\) including its temporal
+factor. The resulting transverse multiplier divided by
+the indicated power of \(s\) belongs to a bounded family
+of smooth functions on a common compact set. It is dominated
+in modulus by a fixed product as in \eqref{sunmix:grid}.
+Its periodized inverse test costs \(O(s^{-2})\) in the
+absolute spatial grid integral and \(O(1)\) on the fixed
+cube. At fixed \(s\) the grid integrals for the original
+smeared stress on the separated region converge on compact
+sets by Theorem~\ref{sununiform:ward}. Outside compact sets
+the smeared pairings are uniformly bounded by the product
+reflection bound with one bounded observation, as in
+\eqref{sunstress:many}. Thus the inverse test tails may
+be removed uniformly. The cutoff faces have volume zero.
+This passage uses no simultaneous convergence of translated
+blocking grids.
+
+Together with the tail bounds and \eqref{sunmix:smooth},
+these estimates show \(F_{Z_i},F_{Z_j}=o(1)\) since the
+mixed kernels are odd in the chosen time directions.
+For \(F_X\) the constant in \eqref{sunmix:smooth} cancels
+in each increment. The two increments, varying first
+\(p_i\) and then \(p_j\), are \(o(1)\). For \(F_Y\) the
+constant vanishes by oddness. The same increment statement
+holds for \(F_Y/(p_i p_j)\) by the divided sines.
+These distribution estimates hold with both longitudinal
+frequencies anywhere in the positive half-line. Average
+the second frequency at each comparison against a fixed
+compact smooth probability density there. This shows
+that each of the last two distributions equals its average
+in both coordinates up to \(o(1)\), proving
+\eqref{sunmix:claim}.
+
+\subsection{The flux and the ordinary rotations}
+
+With the original point stress and the smoothed lift put
+\[
+ H_D=(\partial_i^2-\partial_j^2)C_{XD}
+       +\partial_i\partial_j C_{YD}
+       -\partial_l\partial_j C_{Z_i D}
+       +\partial_l\partial_i C_{Z_j D}.
+\]
+For tests supported outside \(|y|_\infty\le R\) the
+mixed point pairing represents the original distribution
+by Lemma~\ref{sununiform:derivatives}. Thus the compact
+variation identity gives support in \(|y|_\infty\le R\). The distribution is even in every
+coordinate by the parities. Its constant and \(y_l^2\)
+moments vanish since these potentials, with a cutoff
+equal to one on a larger cube, give zero vector field
+there. Consequently, with \(c_i=H_D(y_i^2/2)\) and
+\(c_j=H_D(y_j^2/2)\), Taylor expansion of
+\(-s^{-2}\widehat H_D(sp)\) gives
+\[
+ (p_i^2-p_j^2)F_X+p_i p_j F_Y
+     -p_l p_j F_{Z_i}+p_l p_i F_{Z_j}
+                   = c_i p_i^2+c_j p_j^2+O(s^2).
+\]
+Inserting \eqref{sunmix:claim} on the positive octant yields
+\[
+       (p_i^2-p_j^2) B_s(p_l)+p_i^2p_j^2 D_s(p_l)
+                    = c_i p_i^2+c_j p_j^2+o(1).
+\]
+Choose smooth compact tests on the positive half-line
+\(\psi_0,\psi_1\) with zeroth and second moments respectively
+\((1,0)\) and \((0,1)\). Two bumps near distinct positive
+points and linear combinations give these tests. Pair
+against
+\(\psi_0(p_i)\psi_1(p_j)+\psi_1(p_i)\psi_0(p_j)\)
+and a smooth test of integral one in \(p_l\).
+The left side is exactly zero. Thus \(c_i+c_j=0\).
+For a smooth compact potential equal to
+\((y_i^2+y_j^2)/2\) on a sufficiently large cube the
+symmetric gradient of its vector field is supported on
+a distant shell. Therefore by \eqref{sunflux:div}
+\[
+                 \langle\mathcal T(e(v_f))D\rangle
+                         =H_D(f)=c_i+c_j=0 .
+\]
+This is the desired flux identity. As proved above it
+holds for the unsmoothed bounded lift as well.
+
+\begin{proof}[Proof of Theorem~\ref{suncover:rot}]
+Take any real ordinary word on a fixed compact set, and
+use its approximations in Lemma~\ref{sunstress:approx} at
+all sufficiently fine fixed observation levels. These can
+all be included in a further subsequence and their support
+cubes with margins can be chosen common. Use one rotation
+potential with a distant shell for this cube and an even
+cutoff in every coordinate. Its stress pairing only sees
+the projection of the bounded lift onto odd parities in
+\(i,j\) and even parity in \(l\), by signed coordinate
+symmetry. The flux just computed is zero for each such
+projection. Replacing the approximation at level \(m\)
+by the ordinary word costs at most \(C_f g_m^5\)
+uniformly in the original sequence, by that lemma.
+Let \(m\to\infty\). By Theorem~\ref{sununiform:ward}
+the resulting zero flux is the derivative of the
+ordinary moment under the chosen infinitesimal rotation.
+
+The derivative uses only the initial limiting ordinary
+hierarchy, so the further extractions impose no restriction
+on it. The conclusion extends by multilinearity to complex
+tests. Apply the derivative identity at all points of the
+smooth path of rotated tests and integrate it, using
+distributional continuity on their common compact set.
+This gives all rotations in each coordinate plane and
+hence all of \(SO(3)\). Existing reflections and translations
+give the stated covariance. The partition identities imply
+the same conclusion for the connected functions.
+\end{proof}

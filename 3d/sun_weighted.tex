@@ -1,0 +1,165 @@
+\subsection{A weighted estimate on the entire mass axis}
+\label{sunweight:section}
+
+The positive measures also admit a bound beyond the fixed
+windows of \eqref{sunlor:mass}. In the following proposition the
+small parameter is \(g=g_*\), with \(r=g^\nu\), as before.
+
+\begin{proposition}\label{sunweight:thm}
+For every \(M>\alpha_i\),
+\begin{equation}\label{sunweight:tail}
+     \int_{(M,\infty)}\frac{\dd\widetilde\rho_i(m)}{1+m^2}
+                    =O_M(r^2),\qquad
+     g^2r^{-3}\kappa=O(r^2),\qquad g^2r^{-2}\gamma=1+O(r^2).
+\end{equation}
+In particular the following momentum estimates hold for
+\(p\ne0\), with the constant independent of \(p\),
+\begin{align}
+ \left|g^2\widehat C_O(rp)-\frac4{|p|^2+\alpha_O^2}\right|
+                             &\le C r^2(1+|p|^{-2}),\notag\\
+ \left\|g^2r^{-2}\widehat C_J(rp)
+             -\frac{\alpha_J^2 I+p p^t}{|p|^2+\alpha_J^2}\right\|
+                             &\le C r^2(1+|p|^2).
+                                            \label{sunweight:mom}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+We first verify an overlapping version of the broad pair test.
+For fixed compact smooth real profiles take \(f=r^2 F(r\,\cdot)\)
+and \(\xi=r b(r\,\cdot)\) as in Theorem~\ref{suncur:theorem}.
+We claim
+\begin{align}
+   \frac{g^2}{r}C_O(f,f)
+      &=4\int F(-\Delta+\alpha_O^2)^{-1}F+O_F(r^2),
+                                                        \notag\\
+   \frac{g^2}{r}C_J(\xi,\xi)
+      &=\int b\cdot\mathcal H_q^{-1}b+O_b(r^2).
+                                               \label{sunweight:test}
+\end{align}
+The derivative argument of \eqref{sunng:target} needs a
+change in the numerical factor for coinciding probes.
+Use two independent square-zero parameters in each tile,
+both testing the same profile. Write \(R_{12}\) for the
+second derivative of \(R_{n,T}\) of \eqref{sunloc:pressure}
+at zero in the two directions, before multiplying the
+directions by \(g\). In \eqref{sunng:Q} use the polynomial
+\[
+  Y_1Y_2-c_{12}-g^2 R_{12}
+                     -2g^2d_{2,n}\int |\xi|^2
+\]
+with the last term omitted for the scalar. Here \(Y_i\)
+are the shifted microscopic measurements of those sections,
+and \(c_{12}=-\mathcal S''[V_1,V_2]\) includes any pure
+second probe derivative. These constants agree on reflected
+placements. On the generating function the last term is
+exactly the mixed derivative of the subtracted exponential
+in the current probes. Include the additional numerical
+factor \(\exp(-g^2s_1s_2 R_{12})\) on each tile. All source
+terms in \(R_{n,T}\) are local jets and quadratures. The
+two directions in different tiles have no mixed numerical
+term since the profiles are compactly supported inside
+their separate central boxes. Hence the pure factor after
+this change is exactly \eqref{sunng:pure}.
+
+The shift estimates now apply with no change in the
+error powers. In detail, within one central box the
+localization, first derivative cancellation and the estimate
+for \(L_{12}-c_{12}\) use the full second directional
+derivative, so they apply also to two equal directions.
+Use \eqref{suncur:shift} for the link directions. The
+joint Cauchy radius in a marked box can be halved to
+allow the sum of the two tests. The marking estimate and
+the charge for exceptional tiles use distances only between
+different boxes. This proves the same \(O(g^{4/5})\)
+estimate for the expectation of the displayed polynomial.
+Combining with the single-direction estimates gives
+\[
+         g^2 S^c_{n,T;2}=c_{12}+g^2 R_{12}+O(g^{4/5}).
+\]
+In particular the divergent \(d_{2,n}\) is never estimated
+on its own.
+
+For these profiles \(|R_{12}|\le C_{F,b} r^{-3}\) uniformly
+in \(n,T\) once the supports fit. Indeed apply the proof
+of Corollary~\ref{sungas:contacts}. The derivatives through
+each required order have bounded amplitudes and \(L^1\)
+bounds \(O(r^{-3})\) for the products. The unsubtracted
+terms have at least one summable power of \(a_l\), and
+the low terms after quadrature have at least five. All
+loop powers \(g^{2j-2}\) here are bounded and the coefficients
+are polynomially bounded in \(1+l\) by
+Theorem~\ref{sunjet:formal}.
+
+For the mixed field--source rows and the responses the
+improved errors \(O(r^{7/2})\) and \(O(r^{3/2})\) from
+Section~\ref{sunsp:section} apply to these fixed profiles.
+There remains the classical second derivative in two
+probe directions. It is \(O(r^3)\) even at coincident
+supports. To see this, the radial or link fields are at
+the constant vacuum. The coefficient independent of scalar
+and radius is zero since the classical value at vanishing
+prescribed scalar is source independent. Any other coefficient
+carries at least two powers of \(r\) by the scalar sign
+and \(\rho=r^2\). The two scalar sources supply another
+four powers. The two current sources supply two powers,
+but at order \(r^2\) in the coefficient their constant
+moment vanishes by \eqref{suncur:action}. Their first
+position moment also vanishes by inversion in midpoint
+coordinates. As in Section~\ref{sunsp:section}, a derivative
+already on a probe counts as a displacement order.
+Thus on the smooth profiles the result costs \(O(r^6)\)
+before summing over \(O(r^{-3})\) effective positions.
+Exponentially small path tails are absorbed. The uniform
+moments used here are those of \eqref{sunng:comp} and
+\eqref{suncur:comp}. It follows that \(c_{12}/r\)
+gives the two claimed leading integrals with errors
+\(O(r^2)\). Since \(g^2 r^{-4}+g^{4/5}/r=o(r^2)\), this
+proves \eqref{sunweight:test}.
+
+Take a nonzero gradient \(b\) in the second estimate.
+The left side equals \(g^2r^{-2}\gamma\int |b|^2\)
+by \eqref{sundisp:pair} and the inverse on gradients
+is the identity. This gives the last bound in
+\eqref{sunweight:tail}. Next take \(F\) with nonzero
+integral and \(b\) with nonzero curl. With momentum volume
+\(\dd\lambda(p)=\dd^3p/(2\pi)^3\), define
+\[
+ K_O(m)=\int\frac{|\widehat F(p)|^2}{|p|^2+m^2}\,\dd\lambda(p),
+ \qquad
+ K_J(m)=\int\frac{|p\times\widehat b(p)|^2}{|p|^2+m^2}
+                                                    \,\dd\lambda(p).
+\]
+By \eqref{sundisp:pair} the first estimate of
+\eqref{sunweight:test} reads
+\[
+    g^2 r^{-3}\kappa\left|\int F\right|^2+
+              \int K_O(m)\,\dd\widetilde\rho_O(m)
+                       =4 K_O(\alpha_O)+O_F(r^2).
+\]
+The second, using the bound just proved for \(\gamma\),
+gives \(\int K_J(m)\,\dd\widetilde\rho_J(m)=
+K_J(\alpha_J)+O_b(r^2)\). Both functions are bounded
+on \([0,M]\) and smooth near their respective positive
+masses. Taylor expansion at those masses, with the
+quadratic remainder bound extended over the compact
+interval by boundedness, and \eqref{sunlor:mass} show
+\[
+        \int_{[0,M]} K_i(m)\,\dd\widetilde\rho_i(m)
+                       =c_i K_i(\alpha_i)+O_M(r^2).
+\]
+Since \(K_i(m)\ge c/(1+m^2)\) by restriction to a fixed
+annulus of nonzero numerator integral, positivity proves
+the remaining assertions of \eqref{sunweight:tail}.
+
+Finally use \eqref{sunlor:mass} on the same compact interval
+for the multipliers \((|p|^2+m^2)^{-1}\) and
+\(|p|^2/(|p|^2+m^2)\). Their Taylor remainder constants
+there are bounded by \(C_M(1+|p|^{-2})\) and \(C_M\)
+respectively. This uses bounded derivatives near \(\alpha_i\)
+and the elementary supremum bounds away from it. On the
+complement apply \eqref{sunweight:tail} and the upper
+bounds \(C_M/(1+m^2)\) and \(C_M |p|^2/(1+m^2)\).
+Substitution in \eqref{sundisp:pair} proves
+\eqref{sunweight:mom}.
+\end{proof}

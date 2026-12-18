@@ -1,0 +1,360 @@
+\section{Many states at bounded energy in large spatial sections}
+\label{sunband:section}
+
+The thermal equivalent in Theorem~\ref{sunheat:theorem}
+concerns energies large compared with area. We next
+give a lower count in a fixed positive energy interval
+independently of the area. We work with the pure Wilson
+limiting powers in \eqref{sunentropy:spectrum} and use the
+notation \(E_i\) of Section~\ref{sunheat:section}.
+
+\begin{theorem}\label{sunband:theorem}
+For each \(0<a<b<\infty\) and \(h_0>0\), there are
+\(c>0\) and \(E_0<\infty\) such that on the spatial square
+\((2h,2h)\),
+\begin{equation}\label{sunband:number}
+     \#\{i:aE\le E_i\le bE\}
+           \ge c h^2 E^2,\qquad h\ge h_0,\quad E\ge E_0 .
+\end{equation}
+In particular \(X_H(h)>0\) for every \(h>0\) and, with
+positive constants depending on the group,
+\begin{equation}\label{sunband:ratio}
+                   X_H(h)\ge c h^2 e^{-C h}
+                                      \qquad(h\ge1).
+\end{equation}
+\end{theorem}
+
+We use separated translations of a curvature observation.
+The nontrivial point for counting states is to control how
+many of the resulting vectors can lie near the same
+low-dimensional subspace. We prove a bound for every
+orthogonal projection on the list of observation centers
+by a single quadratic tilt.
+
+\subsection{The pure Wilson observation}
+\label{sunband:observation}
+
+Use a small final coupling \(x\), an even integer \(d\)
+and a dyadic \(H_0\) as in \eqref{sundeep:scales} and
+\eqref{sundeep:H},
+\[
+    x^{-1/128}\le d\le x^{-1/64},\qquad
+                     x^{-1/20}\le H_0<2x^{-1/20}.
+\]
+Start with pure Wilson coupling \(y=x L^{-u/2}\).
+Put \(D=d L^u\), \(\rho=y^2 D=x^2 d\).
+Use a spatial square of side \(P L^u\) in microscopic
+units and a time period \(P_3 L^u\), where \(P,P_3\)
+are positive multiples of \(H_0\). Take \(u\) normalized
+pure steps of ratio \(L\), using a common grid centered
+at zero. On the last grid use \(Y_z\) of
+\eqref{sundeep:W}, with \(m=p^2-1\), and the bounded
+real function
+\[
+ W_z=\Lambda(1-e^{-|Y_z|^2/\Lambda}),\qquad
+ X_z=W_z-\mu_\Lambda,\qquad
+ \mu_\Lambda=\E\big[\Lambda(1-e^{-|Z|^2/\Lambda})\big],
+ \quad Z\sim\mathcal N(0,A_\chi I_m) .
+\]
+The parameter \(\Lambda\ge1\) will be fixed sufficiently
+large, independently of \(x\) and the periods.
+At each center write \(F_z\) for the conditional expectation
+of \(X_z\) given the microscopic links. Its support lies
+within \(D+C_L L^u<3D/2\) microscopic sites of the
+center, by the local kernel construction of
+Section~\ref{sundeep:observation}. There is no scalar
+chart in this calculation. The functions are real and
+intertwine time reflection and common translations of the
+center and the grids. Conditional expectations multiply
+for centers separated by at least \(4d\) in the time
+direction when both separations around the circle exceed
+the cone widths.
+
+The pure last-grid law has the uniform short and remainder
+bounds used in Lemma~\ref{sundeep:pressure}.
+Indeed the shortest period here dominates the cutoffs in
+Section~\ref{sunsmall:stop} at every level. For fixed
+integer \(s\ge4\) and \(x\) small one has
+\begin{equation}\label{sunband:pair}
+ \E X_0 X_{s d e_3} = C_\Lambda(s)+o(1)
+\end{equation}
+uniformly in the periods and \(u\), where \(C_\Lambda(s)\)
+is the covariance for the same functions of a Gaussian
+pair with marginal covariance \(A_\chi I_m\) and cross
+covariance \(B_\chi s^{-3} I_m\).
+To see this use Lemma~\ref{sundeep:pressure} directly
+on the pure law. Partition the rectangle into
+\(H_0\)-cubes, using grid placements in the middle third
+of each cube, spaced by \((s+8)d\). No reflections or
+entrance comparison are needed. The Gaussian comparison
+and deleted row estimates there apply to the product
+of two centered observations. The fixed bound and
+Lipschitz constants cost \(C_\Lambda'\) in place of the
+powers of \(l_x\), and the Gaussian means converge by
+the same sampled covariance limit. Dividing the log
+moment by the number of placements gives the upper
+bound, for a tilt \(\beta\), \(|\beta|\le1\),
+\[
+       C_\Lambda' \beta^2+|\beta|o(1)
+          +C_s d^3(\mathcal P_l/H_0+x^{1/10})
+\]
+after centering by \(C_\Lambda(s)\).
+Here \(l=1+\log(1/x)\) and \(\mathcal P_l\) is a
+polynomial in \(l\). The last term tends to zero since
+\(3/64<1/20\). Apply Jensen's inequality at both signs
+and translation invariance, then let \(\beta\to0\).
+This proves \eqref{sunband:pair}. Wick's formula and
+dominated convergence give
+\begin{equation}\label{sunband:wick}
+      \lim_{\Lambda\to\infty} C_\Lambda(s)
+                               =2m B_\chi^2 s^{-6}.
+\end{equation}
+
+\subsection{Quadratic tilts on a time slice}
+\label{sunband:tilt}
+
+In the middle third of each spatial \(H_0\)-square
+take a grid with spacing \(4d\), and let \(\mathcal I\)
+be the union of the spatial lists. Its cardinality
+\(n\asymp(P/d)^2\). For each time \(t'\) on the last
+grid write \(X(t')=(X_{(i,t')})_{i\in\mathcal I}\).
+
+\begin{lemma}\label{sunband:projection}
+For any real orthogonal projection \(\Pi\) on
+\(\R^{\mathcal I}\) of rank \(k\), the actual last-grid
+law satisfies
+\begin{equation}\label{sunband:projected}
+           \E\|\Pi X(0)\|^2\le C_\Lambda' k+o(1)n .
+\end{equation}
+The error tends to zero uniformly in the projection,
+the periods and the microscopic depth.
+\end{lemma}
+
+\begin{proof}
+In the middle third of each time interval of length
+\(H_0\) take times spaced by \(4d\), giving a list
+\(\mathcal J\) of size \(n_t\asymp P_3/d\). Stack the
+\(n n_t\) observations in a vector \(X\), and use
+\(\mathcal P=\bigoplus_{t'\in\mathcal J}\Pi\).
+We prove for small fixed \(\beta>0\) depending on
+\(\Lambda\),
+\begin{equation}\label{sunband:tilted}
+        \log\E\exp(\beta\|\mathcal P X\|^2)
+                          \le C_\Lambda' k n_t+o(1)n n_t .
+\end{equation}
+Jensen's inequality and translation invariance in time
+then give \eqref{sunband:projected}.
+
+Partition into the same open \(H_0\)-cubes as in
+Lemma~\ref{sundeep:pressure}. Use its lower normalization
+and its upper quadratic estimates before treating the
+tilt. To allow for the mixing of different cubes by
+\(\mathcal P\) we give the remaining argument.
+Call a cube exceptional if an internal length exceeds
+\(x^{5/6}\). In each other cube use the deleted set
+\(\mathfrak D\) of internal plaquettes exceeding
+\(t_x/8\) and the regularized open Gaussian of precision
+\((Q_{\mathfrak D}+x I)/x^2\) from that proof.
+For a fixed choice of exceptional cubes and deletion
+sets write \(b_1\) for the number of exceptional cubes
+and \(b_2\) for the total number of deletions. Omit
+observations in exceptional cubes or sampling a deleted
+plaquette. Use zero at those entries and at the others
+replace \(Y_z\) by its linear open version to obtain
+\(\widetilde X\), still centered by \(\mu_\Lambda\)
+on the retained entries. On this part of the original
+domain, before Gaussian extension,
+\[
+   \|\mathcal P X\|^2\le
+       2\|\mathcal P\widetilde X\|^2+
+       C_\Lambda'(H_0^3 b_1+b_2)+o(1)n n_t .
+\]
+This uses contraction of \(\mathcal P\), disjoint sampled
+plaquettes and the uniform replacement bound in
+Lemma~\ref{sundeep:pressure}. It permits extending all
+the other cube coordinates to their Gaussian domains
+at once. The exceptional coordinates have compact Haar
+measure and retain the same direct suppression.
+
+For the Gaussian expectation, denoted by \(\E_{\rm G}\),
+the stack of sampled linear vectors has covariance
+of operator norm at most \(C\) by disjointness and
+the retained direct terms, as in the proof of
+Lemma~\ref{sundeep:pressure}. Its change from the
+undeleted regularized Gaussian on the same retained
+observations has rank at most \(\mathcal P_l b_2\),
+hence trace norm at most \(C\mathcal P_l b_2\).
+No comparison with the exceptional cubes is needed.
+The sum of trace norms of the changes of the diagonal
+covariance blocks is bounded by the same quantity.
+The trace norm Lipschitz estimate for the exponential
+of a squared norm in that lemma, with \(\Lambda\) in
+place of \(l_x\), gives
+\[
+       \|\E_{\rm G}\widetilde X\|^2
+                 \le o(1)n n_t+C_\Lambda'\mathcal P_l b_2 .
+\]
+Indeed the undeleted Gaussian means tend uniformly to
+\(\mu_\Lambda\) before centering, and all the changes
+of means are bounded.
+
+For every real list \(a\), the function
+\(a\cdot\widetilde X\) of independent standard Gaussian
+variables is \(C_\Lambda'\|a\|\)-Lipschitz. This follows
+by using the square root of the covariance of the
+stack and the bounded derivative of the function
+applied separately to each entry. The Gaussian rotation
+estimate of \eqref{sunlight:tilt} therefore gives
+\[
+   \E_{\rm G} e^{a\cdot(\widetilde X-\E_{\rm G}\widetilde X)}
+                                    \le e^{C_\Lambda'\|a\|^2}.
+\]
+Average this inequality over \(a=\sqrt{8\beta}\,Z'\),
+where \(Z'\) is an independent standard Gaussian in the
+range of \(\mathcal P\). For sufficiently small fixed
+\(\beta>0\) the right side is at most
+\(\exp(C_\Lambda' k n_t)\) after averaging. The left
+side is the expectation of
+\(\exp(4\beta\|\mathcal P(\widetilde X-
+\E_{\rm G}\widetilde X)\|^2)\). Including the mean
+therefore bounds the log tilt at \(2\beta\) by
+\[
+             C_\Lambda' k n_t+o(1)n n_t+
+                              C_\Lambda'\mathcal P_l b_2 .
+\]
+
+The per-deletion costs, including the determinant
+bound, are absorbed by \(c x^{-2\eps_0} b_2\).
+For the exceptional cubes the cost of the tilt and
+the comparison with the open Gaussian normalization
+is at most \(C_\Lambda' H_0^3 l\, b_1\), absorbed by
+\(c x^{-1/6-\eps_0} b_1\). Summing over all choices
+costs at most \(C P^2P_3\exp(-c' x^{-2\eps_0})\)
+in the logarithm, decreasing the exponent constant
+if needed. The other errors after normalization
+are bounded by \(C P^2 P_3(\mathcal P_l/H_0+x^{1/10})\)
+as in Lemma~\ref{sundeep:pressure}. Division by
+\(n n_t\asymp P^2 P_3/d^3\) makes these errors \(o(1)\).
+This proves \eqref{sunband:tilted}.
+\end{proof}
+
+\subsection{Transfer projections}
+\label{sunband:transfer}
+
+\begin{proof}[Proof of Theorem~\ref{sunband:theorem}]
+At fixed \(P,x,d,u\) use the pure Wilson version of the
+transfer of Section~\ref{sunpr:section} on the microscopic
+spatial square. Normalize it by its largest eigenvalue
+and denote the result by \(\widehat T\), with positive
+unit eigenvector \(\psi\) at one. In a microscopic slab
+of width \(3D\) centered on the measurement time insert
+\(F_{(i,0)}\) and denote its transfer by \(K_i\), using
+the same normalization per step. The insertion is
+strictly inside the slab, and \(K_i\) is self-adjoint
+by time reflection. It is Hilbert--Schmidt by the bounded
+insertion and bounded original kernel. Put
+\[
+                      z_i=\widehat T^{D/2}K_i\psi .
+\]
+Taking \(P_3\to\infty\) through multiples of \(H_0\),
+for every integer \(j'\ge0\) we have
+\begin{equation}\label{sunband:moment}
+   (z_i,\widehat T^{j'D}z_k)
+       =\lim_{P_3\to\infty}
+          \E X_{(i,0)}X_{(k,(4+j')d)} .
+\end{equation}
+Indeed the two conditional expectations multiply on
+disjoint cones. The gap between their two slabs has
+\((1+j')D\) steps. The long complementary power
+converges in trace norm to the rank-one projection
+onto \(\psi\), using the simple top eigenvalue,
+compactness and square summability. The denominator
+trace tends to one.
+
+For each \(0<a'<b'<\infty\) let \(R\) be the spectral
+projection of \(\widehat T^D\) on
+\([e^{-b'},e^{-a'}]\). For sufficiently large fixed
+\(\Lambda\) and then sufficiently small \(x\),
+\begin{equation}\label{sunband:weight}
+                   (z_i,R z_i)\ge c_{a',b'}>0
+\end{equation}
+uniformly in \(P,d,u,i\).
+In fact \eqref{sunband:moment}, \eqref{sunband:pair}
+and \eqref{sunband:wick} give successive moment limits
+\(2m B_\chi^2(4+j')^{-6}\) as \(x\downarrow0\) and
+then \(\Lambda\to\infty\). They are the moments of
+the image under \(y'\mapsto e^{-y'}\) of
+\[
+            \frac{2m B_\chi^2}{5!}
+                   (y')^5 e^{-4y'}\,\dd y' ,
+                           \qquad y'>0 .
+\]
+This measure charges the interior of the interval.
+Approximate a nonnegative continuous bump bounded by one
+and supported in the interior by a polynomial. The
+zeroth moment bound controls the approximation error
+and only finitely many moments are needed. This proves
+\eqref{sunband:weight} in the indicated order of choices.
+
+Write \(G=((z_i,z_k))\) and \(G_R=((z_i,R z_k))\).
+These matrices are real, with \(0\le G_R\le G\).
+For any real orthogonal projection \(\Pi\),
+\eqref{sunband:moment} at \(j'=0\), Cauchy--Schwarz
+at the two times and \eqref{sunband:projected} give
+\[
+       \Tr(\Pi G)
+        =\lim_{P_3\to\infty}\E(\Pi X(0),\Pi X(4d))
+        \le C_\Lambda'\operatorname{rank}\Pi+o(1)n .
+\]
+Take \(\Pi\) to project onto the range of \(G_R\).
+Then \(\Tr G_R\ge c_{a',b'} n\) by
+\eqref{sunband:weight} and \(\Tr G_R\le\Tr(\Pi G)\).
+Consequently
+\begin{equation}\label{sunband:rank}
+     \operatorname{rank}R\ge\operatorname{rank}G_R
+                  \ge c'_{a',b'}(P/d)^2 .
+\end{equation}
+
+Pass to the continuum powers at fixed \(P,d,x\)
+by sending \(u\to\infty\) and using
+Proposition~\ref{sunentropy:analytic}. The spatial
+side in physical units is \(x^2 P\).
+The positive eigenvalues of \(\widehat T^D\) are
+the relative powers from that proof raised to \(\rho\).
+The decreasing lists converge entrywise with multiplicity.
+Indeed every extracted limit there has power sums fixed
+by \eqref{sunentropy:spectrum}. Those sums determine
+the positive entries successively, by taking large roots
+to find the largest entry, subtracting its power and
+repeating. The uniform bound on a fixed positive power
+sum and the positive limit of the leading entry bound
+the indices of all terms in the closed interval away
+from zero. Thus \eqref{sunband:rank} gives the same
+lower count for \(\rho E_i\in[a',b']\) on the
+corresponding square.
+
+Finally fix \(a<a'<b'<b\), and let \(h\ge h_0\).
+For large \(E\) put \(x_0=E^{-1/(2-3/256)}\).
+Choose the dyadic \(P\) with \(2h/x_0^2\le P<4h/x_0^2\)
+and \(x^2=2h/P\). This gives
+\(x_0/\sqrt2<x\le x_0\) and \(H_0\mid P\).
+Take \(d\) to be the nearest even integer to
+\(1/(x^2 E)\). Then \(d\asymp x^{-3/256}\) lies in
+the required range, and \(\rho E=1+o(1)\) uniformly
+in \(h\). Hence \([a'/\rho,b'/\rho]\subset[aE,bE]\)
+for large \(E\), and \(P/d=2h/\rho\asymp h E\).
+This proves \eqref{sunband:number}.
+
+By \eqref{sunentropy:spectrum},
+\(1+X_H(h)=S(h\mid2h,2h)^2/S(2h\mid2h,2h)
+\ge S(h\mid2h,2h)\).
+Use \eqref{sunband:number} at \(a=1,b=2,h_0=1\)
+and a fixed sufficiently large \(E\) to obtain
+\eqref{sunband:ratio}. Positivity at every other
+side follows as well from the infinite sequence of
+powers in Theorem~\ref{sunheat:theorem}.
+\end{proof}
+
+The lower bound in \eqref{sunband:ratio} is consistent
+with decay to zero at large side. It supplies no upper
+bound of the kind required for the gap criterion.

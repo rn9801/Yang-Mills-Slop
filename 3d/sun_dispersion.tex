@@ -1,0 +1,203 @@
+\subsection{The two-point contacts and their Fourier transforms}
+\label{sundisp:section}
+
+The separated representations determine the full scalar pair.
+For the current there is a finite constant fixed by the Ward
+identity. Write \(\bar O\) for the mean density in the chosen
+subsequence, so the one-point function of \(O(f)\) equals
+\(\bar O\int f\).
+
+\begin{corollary}\label{sundisp:formula}
+With the signs and subtractions of \eqref{sunloc:G}, and
+\(\gamma=\bar O+c_{\rm ph}\), the full Fourier transforms
+on \(\R^3\) are
+\begin{align}
+  \widehat C_O(k)&=(2\pi)^3\kappa\delta_0+
+                   \int\frac{\dd\rho_O(m)}{|k|^2+m^2},
+                                                \notag\\
+  \widehat C_{J,ab}(k)&=\gamma\delta_{ab}
+       -(|k|^2\delta_{ab}-k_a k_b)
+                    \int\frac{\dd\rho_J(m)}{|k|^2+m^2}.
+                                               \label{sundisp:pair}
+\end{align}
+In particular as \(|k|\to\infty\),
+\[
+ |k|\,\widehat C_O(k)\longrightarrow \frac q2,\qquad
+ \frac{\widehat C_J(k)}{|k|}
+                 +\frac{q}{16}\left(I-\frac{k k^t}{|k|^2}\right)
+                         \longrightarrow 0 .
+\]
+Thus the contacted current covariance is not a positive
+Euclidean quadratic form on all real tests.
+\end{corollary}
+
+\begin{proof}
+The two integrals are locally integrable in \(k\), by
+\eqref{sunlor:uv} and local finiteness. For instance they
+are bounded by \(C(|k|^{-2}+|k|^{-1})\) by splitting off
+\(m\le1\) and summing dyadic intervals. The high-momentum
+asymptotics of the displayed candidates follow from
+\eqref{sunlor:uv}. Indeed for either measure with asymptotic
+coefficient \(c\), \(R^{-1}\rho(R\,\dd u)\) tends vaguely
+to \(c\,\dd u\), with tails against \((1+u^2)^{-1}\) beyond
+\(A\ge1\) of size \(O(1/A)\) uniformly for \(R\ge1\).
+Use \(R=|k|\) and \(\int_0^\infty(1+u^2)^{-1}\dd u=\pi/2\).
+
+The inverse transforms agree with \eqref{sunlor:rep} off
+zero. For the current, truncating the mass integral first,
+use
+\[
+  -\frac{|k|^2 I-k k^t}{|k|^2+m^2}
+             =\frac{m^2 I+k k^t}{|k|^2+m^2}-I.
+\]
+Only a distribution at zero is removed at each finite
+truncation. Thus the possible differences from
+\eqref{sundisp:pair} are polynomials in Fourier space.
+We exclude them using the estimates at fine observation
+levels. In the notation \(F(X)=f(X/\eta)\), for fixed
+real smooth compact profiles, we claim
+\begin{equation}\label{sundisp:size}
+   |C_O(F,F)|\le C_f\eta^{39/10},\qquad
+   |C_J(F,F)|\le C_f\eta^{19/10}.
+\end{equation}
+Here \(C_i(F,F)\) pairs the connected two-point function
+with the two tests, scalar or vector as appropriate.
+For the scalar, \eqref{sunscale:fourth} and
+\eqref{sunscale:errorvariance} immediately give the bound,
+since the subtraction is linear. We detail the current
+bound since coincident microscopic current norms can diverge.
+
+Use the single-profile version of the current comparison
+in Section~\ref{suncurrent:section}, \(m\) the fine stopping
+level there, \(a=a_m\asymp\eta^{1+d}\), \(d=1/1000\).
+Let \(C_m(s),U_m(s)\) be the recorded scalar and the
+prescribed short change for the current test \(sF\),
+before the current subtraction. Write
+\[
+ \begin{gathered}
+ J=J_n(F),\qquad A=U_m'(0),\qquad E=J-A,\\
+ V(s)=sJ-C_m(s)-U_m(s).
+ \end{gathered}
+\]
+Conjugation gives \(C_m'(0)=0\) and zero means for \(J,A\).
+The bound for \(\E e^{V(s)}\) on a disk of fixed radius in
+the current comparison and the disk argument after
+\eqref{sunscale:schwarz} give
+\[
+           \E E^2=C_m''(0)+\E U_m''(0)+O_f(\eta^3).
+\]
+All terms here are at finite volume and cutoff. The
+possibly divergent parts will be combined before taking
+limits. By \eqref{suncurrent:rough} and the same two-scalar
+bound there applied with two source factors,
+\[
+   \E A^2\le C_f\eta^{2-8d},\qquad
+   \E |U_m''(0)|\le\mathcal P_m(\eta/a)^3 a^2 g_m^{-4\eps}.
+\]
+For the second inequality each native current contributes
+\(O_f(a)\) with derivative gains. Tree terms have two
+scalar slots to pay for \(g_m^{-2}\) on the high-probability
+event. On the complement the masks give a polynomial bound.
+For the first derivative a crude deterministic bound on
+every field is \(\|A\|_\infty\le \mathcal P_m(\eta/a)^3\),
+using just the factor \(a\), \(g_m^{-2}=O(a^{-1})\) and
+bounded masked arguments.
+
+For the recorded terms one has
+\[
+  \left|C_m''(0)-2d_{2,n}\int |F|^2\right|
+                        \le\mathcal P_m\eta^3 a^{-1}.
+\]
+Indeed the levels below \(m\) in the subtraction cost at
+most this much. At levels \(l\ge m\) the low terms cost
+at most \(\mathcal P_l\eta^3 a_l^{-1}(a_l/\eta)^6\)
+by the quadrature estimate of Corollary~\ref{sungas:contacts}.
+For a higher term with \(b\) test derivatives let
+\(h\ge1\) be its exponent of \(a_l\) in \eqref{sunrot:sum}.
+The two current slots and positive loop order imply
+\(h\ge b-1\). Its cost is at most
+\(\mathcal P_l\eta^{3-b}a_l^h\). Summing first over
+\(l\ge m\) and using \(a\le\eta\) gives the assertion.
+
+It remains to bound \(\E(E A)\). Using ordinary
+Cauchy--Schwarz with \(E\) would lose the current subtraction.
+Instead we claim
+\begin{equation}\label{sundisp:cross}
+                |\E(E A)|\le C_f g_m^5 \|A\|_\infty .
+\end{equation}
+Use \eqref{sunscale:reflect} on the single letter
+\(A V'(0)\) in a tile of side \(h_0=L^{-k}\asymp_L\eta\)
+with margins \(c\eta\) and all its cuts on the level-\(m\)
+grid. This is the placement of Lemma~\ref{sunscale:errors}.
+The fully reflected product is the coefficient using one
+power of each \(s_b\) in the joint expectation of
+\[
+                        \prod_b A_b e^{V_b(s_b)} .
+\]
+The variables on the tiles are independent parameters.
+The factors \(A_b\) are level-\(m\) observations. Integrate
+to \(m\) with all current sources active as in that lemma.
+All recorded changes and all prescribed short changes
+cancel, including their actual masks. At this stage the
+only dependence on the \(s_b\) is in the regular and forced
+remainders.
+
+To estimate the coefficient work with \(s_b^2=0\) and
+weight \(g_m^{-5}\) per distinct parameter in the absolute
+coefficient sum. On a label whose retained reads meet \(k'\)
+tested regions the change to this norm costs at most
+\((1+C_f g_m^{-5})^{k'}\) by Cauchy's formula on the common
+polydisc. For all levels down to \(m\) the native bounds in
+Section~\ref{suncurrent:section} hold uniformly on this
+polydisc, also for these reflected copies. One may use the
+same Cauchy contours for all labels and sum their absolute
+bounds under the common product integral. In particular
+one may use the unmarked support exponent two as in
+Lemma~\ref{sunstress:approx}. The tour estimate
+\eqref{sunstress:packing} with separation \(c\eta\) absorbs
+every factor after the first by one support exponent since
+\(\eta/(aR_m)\) grows faster than \(1+m\). Here \(R_m\)
+is the covering radius of Section~\ref{sungas:section}.
+The first factor leaves at most \(g_m^{P-10}\) per regular
+anchor and is absorbed by \eqref{sungas:charge} on forced
+terms. Take the supremum of each \(A_b\), use the absolute
+exponential bound on the regular terms and apply
+\eqref{sunscale:ratio} to the forced majorants on their
+original predicates. The norm of the integral divided by
+its original zero-source normalization is at most
+\(\|A\|_\infty^{N_b} e^{CT^3}\), with \(N_b=(T/h_0)^3\).
+Extract all parameters and take the \(N_b\)-th root to get
+\eqref{sundisp:cross}. This argument needs only the product
+of separate reflections of one letter. It estimates no
+absolute microscopic current moment by a cutoff-independent
+constant.
+
+Combining these bounds in
+\[
+ \E J^2-2d_{2,n}\int|F|^2
+  =\E E^2-2d_{2,n}\int|F|^2+2\E(E A)+\E A^2
+\]
+proves the second part of \eqref{sundisp:size} since
+powers of \(1+m\) are bounded by arbitrarily small negative
+powers of \(\eta\). The estimates hold uniformly in
+\(n>m\) and the admitted large periods and so pass to the
+subsequential limits.
+
+The candidate distributions in \eqref{sundisp:pair} obey
+\eqref{sundisp:size} directly by their Fourier bounds.
+A nonzero polynomial difference of degree \(j\) gives
+a leading term of order \(\eta^{3-j}\) on some such
+profile by homogeneity, polarization and symmetry of the
+pairing. Thus no scalar polynomial is possible. In the
+current case inversion excludes odd degrees, leaving only
+a constant multiple of the identity by orthogonal covariance.
+Applying \eqref{sunrot:contact} with one current test at
+zero sources fixes the longitudinal part to
+\(\gamma I\) on gradients, exactly as in
+\eqref{sundisp:pair}. This proves the formulas. The
+transverse eigenvalue of the current covariance tends
+to \(-\infty\) at high momentum. A real Schwartz vector
+test with Fourier transform transverse and supported there
+gives a negative value, also obtainable by compact smooth
+approximation.
+\end{proof}
