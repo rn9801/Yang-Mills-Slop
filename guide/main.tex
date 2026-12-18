@@ -1,0 +1,325 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs,tabularx}
+\definecolor{ink}{HTML}{152E48}
+\definecolor{teal}{HTML}{00675E}
+\definecolor{mist}{HTML}{E9F4F2}
+\definecolor{rust}{HTML}{8F361B}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={One fundamental Higgs field -- guide to the proposed continuum results}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Yang--Mills theory with one fundamental Higgs field}
+\fancyhead[R]{\small\sffamily\color{teal}Guide to the drafts}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft \quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\linespread{1.06}\setlength{\parindent}{0pt}\setlength{\parskip}{5.8pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\topic}[2]{\pdfbookmark[1]{#1}{#2}{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{6pt}}
+\newcommand{\subt}[1]{\par\vspace{6pt}{\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\block}[1]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par}
+\newcommand{\source}[2]{\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/#1}{#2}}
+\newcommand{\three}[2]{\source{3d/#1.tex}{#2}}
+\newcommand{\two}[2]{\source{2d/planar/#1.tex}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\gp}{g_{\rm ph}^2}
+\newcommand{\la}{\lambda_{\rm ph}}
+\newcommand{\mg}{m_{\rm gap}}
+\begin{document}
+\topic{Which mass gaps are covered?}{scope}
+
+There is one field \(h\in\C^N\) in the fundamental representation of
+\(SU(N)\). Both physical interaction strengths stay strictly positive
+through the continuum limit. The two interacting drafts use different
+choices of the renormalized mass. The bare potential alone does not fix it.
+
+\block{\textbf{Status.} These are proposed mathematical arguments.
+They have not received independent verification. The full
+infinite-volume gap for \(N>2\) in three dimensions is
+\textbf{\color{rust}open in this work}.}
+
+\vspace{7pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}X p{.35\linewidth}@{}}
+\toprule
+\textbf{Model}&\textbf{Regime and limit}&\textbf{Proposed spectral result}\\
+\midrule
+\two{front}{2D \(SU(N)\)} &
+Large subtraction mass. Volume first, then a dyadic mesh. &
+Positive gap for gauge-invariant local observations.\\
+\three{front}{3D \(SU(2)\)} &
+Deep Higgs regime. Volume first, then mesh \(\ell L^{-n}\). &
+Unique vacuum and a gap asymptotic to \(\min(1,\sqrt{8\lambda})M\).\\
+\three{sun_front}{3D \(SU(N)\)}, \(N>2\) &
+Same deep Higgs regime. Fixed-period limit and infinite-volume subsequences. &
+Some sectors have a gap of order \(M\). The ordinary scalar detects much lower energies of order \(\gp\).\\
+\bottomrule
+\end{tabularx}
+
+\subt{Why the three-dimensional cases differ}
+For a unit vector \(e\), the bond energy at \(h=re\) gives
+the vector mass form \(r^2|Ae|^2\). Its kernel is
+\(\mathfrak{su}(N-1)\), of dimension \(N(N-2)\). For the
+doublet the kernel vanishes. At higher rank, even after eliminating the
+massive variables, an entire gauge field remains. Local gauge invariance
+forces its analytic quadratic kernel to vanish at zero momentum.
+This does not decide the spectrum of gauge-invariant states.
+
+\subt{How to use this guide}
+Links lead to the source of each argument on GitHub. The next five pages
+cover the planar proof, the three-dimensional limits, the interaction test,
+the spectral bounds and the unresolved estimate. The full manuscripts are
+\source{docs/planar-higgs.pdf}{Planar Higgs} and
+\source{docs/three-dimensional-higgs.pdf}{Three-dimensional Higgs}.
+The separate \source{docs/weak-higgs.pdf}{weak-coupling note} treats
+a Gaussian scaling for \(SU(N)\) and \(U(N)\).
+\clearpage
+\topic{Two dimensions and large subtraction mass}{planar}
+Choose a physical reference length \(\ell\), and put
+\(g=\ell g_{\rm ph}\), \(\lambda=\ell^2\la\), \(m=\ell m_{\rm ph}\).
+The gauge weight in each plaquette is the heat kernel at time \(g^2a^2\),
+or its Wilson counterpart. With \(d=2N\), write \(c_a\) for the free scalar
+Green function on the diagonal and \(q_a\) for the gauge subtraction in
+\two{setting}{Section 1} with the Casimir from \two{su}{Section 14}.
+In the local scalar potential,
+\[
+ \tfrac12(m^2-q_a)|h|^2+\lambda\,{:}|h|^4{:}_{c_a}
+       =\lambda(|h|^2-v_a^2)^2+\text{constant},
+ \qquad v_a^2=(d+2)c_a+\frac{q_a-m^2}{4\lambda}.
+\]
+The logarithmic divergences make \(v_a^2>0\) at small mesh,
+even in the large positive subtraction-mass regime. The number \(m\)
+is an input to the renormalization prescription.
+
+\subt{From a cell bound to a gap}
+The \two{gauge}{unit-cell gauge construction} couples successive
+refinements and separates a transverse Gaussian part. The determinant
+comparison uses the \two{ward}{Ward cancellation} before absolute bounds
+on the divergent terms. The \two{determinant}{centered determinant} and
+\two{scalar}{mixed derivatives of the scalar integral} are the main
+estimates to check. They control local contributions with a small factor
+at large \(m\). Keeping the full interacting link density inside a higher
+moment would require stronger integrability.
+
+In \two{thermodynamic}{Theorem 10.1} the connected expansion remains
+summable with the extra weight \(e^{\tau\,\mathrm{diameter}}\).
+A cluster joining two marks must pay their distance. This gives a
+decay rate bounded below uniformly in the mesh, measured in
+reference-length units. \two{physical}{Section 11} passes to reflected
+pairs and the Hilbert space generated by the physical observations,
+including based holonomies, transported singlets and local squares.
+The spectral theorem then gives the proposed lower bound
+\(\mg\ge\tau/\ell>0\).
+
+\subt{An interaction test that uses the elementary field}
+At fixed gauge data in a cell let \(\nu\) be the conditional scalar law
+and \(T_{tf}\) translation by a smooth interior shift. The translation
+formula of \two{interaction}{Proposition 12.1} gives
+\[
+  \frac{\dd^4}{\dd t^4}
+       \log\frac{\dd(T_{tf})_*\nu}{\dd\nu}
+            =-24\lambda\int |f|^4 .
+\]
+The right side is strictly negative for \(f\ne0\). A quasi-invariant
+Gaussian law has a log ratio at most quadratic in \(t\).
+Antisymmetrizing a second variation in two real color components
+also detects the gauge connection. Both arguments need the construction
+of the random linear pairing in the limiting law.
+\clearpage
+\topic{Three dimensions and the cutoff limit}{three}
+Write \(q=N\) in the general-rank chapters. Fix \(\gp,\la>0\)
+and choose the normalization
+\[
+  \lambda=\la/\gp,\quad \ell=g_*^2/\gp,\quad r_*=g_*^\nu,\quad
+  M=r_*/\ell,\qquad M/\gp=g_*^{\nu-2}.
+\]
+Here \(\nu\) is a small fixed positive exponent and \(g_*\) is
+sufficiently small at fixed rank and coupling ratio. The deep Higgs
+regime is \(M/\gp\) large. The cutoff mesh is \(\ell a_n\) with
+\(a_n=L^{-n}\), \(L\) fixed, large and odd. During cutoff removal
+\(g_*,r_*,\ell\) all remain fixed.
+
+\subt{The measure}
+With \(g_n^2=a_n g_*^2\), \(r_n=a_n r_*\) and
+\(c(U)^2=N-\operatorname{Re}\Tr U\), the action at zero sources is
+\[
+ \frac{1}{g_n^2}\left\{\tfrac12\sum_p c(U_p)^2
+   +\tfrac12\sum_{xy}|U_{xy}h_y-h_x|^2
+   +\lambda\sum_x (|h_x|^2-r_n^2)^2\right\}
+  +(c_{1,n}+g_n^2 c_{2,n})\sum_x |h_x|^2 .
+\]
+The mass coefficients are prescribed in the
+\three{formal}{doublet} and \three{sun_formal}{general-rank} block
+calculations. The density \(O\) and phase current \(J\) come
+from \(|h_x|^2\) and \(\operatorname{Im}(h_x^*U_{xy}h_y)\) with
+the stated source normalizations. The current includes a subtraction
+at coincident insertions. In the doublet analysis the full custodial
+triplet is available.
+
+\subt{Where the cutoff estimates enter}
+The block construction adapts the method of
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115}{OpenAI's four-dimensional manuscript}.
+The \three{sun_energy}{block energy estimate} must accommodate
+both large plaquette and large Higgs defects. The
+\three{sun_formal}{stationary calculation} organizes local coefficients
+and mass tuning. The \three{sun_gas}{exact marginal argument}
+must then bound the difference between that finite calculation and
+integration of the original probability density at every step.
+The main claims to audit here are Theorems 9.1 and 27.1.
+
+\subt{What converges}
+For general rank \three{sun_gas}{Theorem 27.3} takes the cutoff limit
+at fixed sufficiently large period. On growing dyadic tori
+\three{sun_local}{Theorem 28.1} extracts joint Schwinger distributions
+on \(\R^3\). It allows simultaneous growth of the volume and resolution.
+Reflection positivity is inherited from the lattice, and
+\three{sun_cover}{Theorem 38.1} addresses rotations.
+For \(SU(2)\) a separate \three{limits}{clustering argument} gives
+the volume-first limit. Uniqueness across general-rank subsequences
+is unresolved.
+\clearpage
+\topic{How to test the interaction}{interaction}
+A square of a Gaussian field can have a nonzero third cumulant.
+The draft therefore asks which terms in the action and which terms
+in the observable produce a separated signal. Here is the main
+three-dimensional calculation, from \three{sun_current}{Theorem 31.1}.
+
+\subt{One density and two currents}
+Use terminal units and put \(g=g_*,\, r=r_*\). For profiles in
+coordinates \(y=rX\), set \(f(X)=r^2 F(rX)\), \(\xi_i(X)=r b_i(rX)\).
+The responses in these coordinates are
+\[
+ w=2(-\Delta+8\lambda)^{-1}F,\qquad
+ B_i=(I+\alpha_N\operatorname{curl}^*\operatorname{curl})^{-1} b_i,
+ \qquad \alpha_N=\frac{N}{2(N-1)} .
+\]
+The vector response uses the link direction
+\(i(Ne e^*-I)/(N-1)\). It acts nontrivially on the Higgs
+direction \(e\), so the inverse above is massive even for \(N>2\).
+On three mutually disjoint supports the proposed leading expression is
+\[
+ \frac{g^2}{r}\langle O(f)J(\xi_1)J(\xi_2)\rangle_c
+  =2\int_{\R^3} w\left(b_1\cdot B_2+b_2\cdot B_1-B_1\cdot B_2\right)
+       \dd^3 y+o(1).
+\]
+The leading two summands come from the nonlinear current
+measurement. The last comes from the cubic coupling in the action.
+
+\subt{Removing the two measurement terms}
+Take identical small radial bumps \(\chi_\pm\) about \(\pm d e_3\).
+Choose \(b_1=\operatorname{curl}(\chi_+e_2)\) and
+\(b_2=-\operatorname{curl}(\chi_-e_2)\). Their massive responses
+agree and are nonzero at the origin. Choose a nonnegative smooth
+nonzero \(\psi\) near the origin where \(B_1\cdot B_2>0\), outside
+both bumps. Put \(F=(-\Delta+8\lambda)\psi\). Now \(w=2\psi\),
+so the leading expression reduces to
+\[
+                  -4\int\psi B_1\cdot B_2\,\dd^3y<0 .
+\]
+The error tends to zero as \(M/\gp\) grows, uniformly in the chosen
+subsequence. A strict sign therefore holds at sufficiently large
+\emph{fixed} \(M/\gp\), with positive interactions.
+
+\subt{Additional checks}
+\three{sun_nongaussian}{Theorem 30.1} treats the scalar triple.
+\three{sun_wick}{Section 39} and \three{sun_free}{Section 40}
+test specific representations by Wick polynomials of free fields.
+Their exclusions have explicit hypotheses. These results do not
+supply a scattering construction.
+\clearpage
+\topic{Which side of the gap is bounded?}{spectra}
+For a centered positive-time reflection vector \(v\), the time
+pairing is \(\int e^{-tE}\,\dd\mu_v(E)\) with \(\mu_v\ge0\).
+Uniform exponential decay at rate \(m\) on a dense set rules out
+spectrum below \(m\) on the vacuum complement. Finding weight in
+a window instead shows that some excitation costs at most its
+upper endpoint. Both types of estimate occur here.
+
+\subt{The fully broken doublet}
+Write \(\alpha=\min(1,\sqrt{8\lambda})\) and
+\(\delta_g=g_*^2 r_*^{-10002}\). The proposed continuum bounds are
+\[
+       (1-g_*^{3/4})\alpha\le \mg/M\le\alpha+C\delta_g .
+\]
+At cutoff \(n\), replace \(\alpha\) on both sides by
+\(2\operatorname{arsinh}(\alpha r_n/2)/r_n\).
+See \three{mass}{Theorem 22.1},
+\three{sharp_transfer}{Proposition 22.2} and
+\three{sharp_upper}{Corollary 22.3}.
+The inverse estimate uses \(Q_1\nabla=\nabla' Q_0\) to move
+longitudinal gradients onto the coarse mesh. The \three{pins}{nonlinear
+expansion} must preserve the resulting decay in the presence of
+exceptional fields. Reflected pairs with broad spatial profiles
+give the upper bound.
+
+\subt{Charged sectors at higher rank}
+At charge \(kN\ne0\), \three{sun_conditional}{Corollary 47.3} and
+\three{sun_charge_band}{Theorem 64.1} give
+\(c M\le m_{kN}\le (|k|(N-1)+o(1))M\) for fixed \(k\)
+as \(M/\gp\) increases. This space includes determinant probes
+at fixed resolution. For \(N=3\), conjugation on the residual
+\(SU(2)\) is inner. This also gives the lower bound \(cM\)
+on the entire conjugation-odd sector including the phase current.
+
+\subt{A much lighter signal in the neutral scalar}
+For \(N>2\), put \(b=\gp/M\) and use the normalized scalar mass
+measure of \three{sun_lorentz}{Theorem 42.2}, with mass in units of
+\(M\). The proposed \three{sun_magnetic}{Theorem 63.1} gives
+\[
+ c b^8\le\widetilde\rho_O([c b,C b])
+       \le\widetilde\rho_O([0,C b])\le C' b^8 .
+\]
+The small weight comes from the response of the massive determinant
+to a residual magnetic curvature. The \three{mag_limit}{coefficient}
+is \(-11/(48\pi\lambda)\) in the scaled insertion.
+\three{mag_rescale}{Theorem 63.12} and
+\three{mag_triangle}{Theorem 63.13} follow the pair and separated
+triple as \(b\downarrow0\). This is an additional limit of selected
+correlations. The weight bound allows support down to zero.
+\clearpage
+\topic{The remaining infrared estimate}{open}
+\block{One sufficient condition concerns only the pure
+\(H=SU(N-1)\) Wilson limit. In units with squared physical
+gauge coupling one, find a single \(l>0\) for which
+\[
+        \frac{Z_H(l,2l,2l)^2}{Z_H(2l,2l,2l)}\le\frac75 .
+\]
+The extensive normalization cancels. This inequality remains
+unproved at every side in the draft.}
+
+\subt{Why this number would help}
+For fixed spatial periods let \(\lambda_i\) be the positive transfer
+eigenvalues, in a common normalization, and put
+\(p_i=\lambda_i^t/\sum_j\lambda_j^t\). The ratio for doubling time
+equals \(1/\sum_i p_i^2\). A value close to one means that a single
+state dominates the trace. For the ratio minus one, denoted by \(x\),
+doubling time gives the bound \(x^2/(2-x^2)\) when \(x<\sqrt2\).
+The difficulty is controlling the growth when the spatial directions
+are also doubled.
+
+The \three{sun_pressure}{transfer argument} starts with the doubling
+method of \href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/tree/main/YM3}{Alp\"oge and Sussman}.
+The \three{sun_skew}{half-period shifts} and
+\three{sun_tilt_test}{rotated tori} improve the sufficient threshold.
+The \three{sun_heavy}{massive-field comparison} transfers a sufficiently
+small ratio back to the coupled model at large \(M/\gp\). Together
+the arguments would give a lower bound \(c_l\gp\). The ratio diverges
+at small sides by \three{sun_small}{Theorem 65.1}.
+
+\subt{A second way to state the missing estimate}
+In the enlarged space \three{sun_conditional}{Theorem 47.4} puts all
+states below \(cM\) in the closure of residual loop observations.
+It suffices to show exponential decay for the centered reflected
+pair of \emph{each} single closed-path trace, allowing path-dependent
+prefactors and requiring one common positive rate. This refers to
+the actual residual marginal of the coupled theory.
+
+\subt{What the other estimates leave open}
+The \three{pure_graph}{fixed-section bounds} can deteriorate
+exponentially with area. A \three{sun_currentpole}{finite inverse-square
+mass moment} for the current permits a continuous tail down to zero.
+The \source{3d/checks/README.md}{finite checks} test algebra, weights
+and selected inequalities. They do not evaluate the continuum ratio
+or validate the uniform estimates used to remove the cutoff.
+\end{document}

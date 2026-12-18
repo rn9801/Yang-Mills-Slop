@@ -38,3 +38,5 @@ These calculations check specific finite identities and sign conventions. The gr
 | `magnetic`, `harper` | Charged spin from Wilson plaquettes, the scalar source derivative, and an open magnetic strip compared with a heat integral |
 | `charge_band` | Gauge covariance, global charge, the determinant energy measure and exact Gaussian moments at three ranks |
 | `sun_particles` | Rotated periods, a free Bose sum and Bernstein inversion in the conditional counting argument |
+| `sharp_transfer` | Massive gauge-frame cancellation, gradient transport and the exponential walk bound in the doublet argument |
+| `magnetic_spectrum` | Two and three curl contractions, the Laplace moment, and the heavy mass contact polynomial |
