@@ -1,0 +1,308 @@
+\section{A stronger test using half-period translations}
+\label{sunskew:section}
+
+A change of time direction gives additional information about
+the spatial translation eigenvalues of the transfer operator.
+We use it at the original lattice spacing. This avoids any
+assumption about rotational invariance of a partition function
+on a torus. The argument applies both to the pure Wilson model
+and to the Wilson model with the scalar.
+
+\begin{theorem}\label{sunskew:criterion}
+The conclusions of Theorem~\ref{sunpr:theorem} hold if
+\(x_*(l)\le 1/3\) at one sufficiently large integer physical
+side \(l\). In fact
+\[
+                 x_*(16l)\le 0.032256 .
+\]
+Use \(16l\) and \(x_0=0.033\) in \eqref{sunpr:gap}.
+Similarly, for the pure Wilson limit of
+Proposition~\ref{sunbridge:all},
+\begin{equation}\label{sunskew:check}
+              X_H(h)\le 1/3\quad\text{for some }h>0
+\end{equation}
+implies \(X_H(16h)\le 0.032256\).
+In particular it implies \(X_H(s)\to0\) as \(s\to\infty\)
+by Proposition~\ref{sunentropy:criterion}. With the rectangular
+entrance comparison it suffices for a lower spectral bound
+\(c_h g^2\) at all sufficiently small \(g\).
+\end{theorem}
+
+\subsection{Three spatial sections and their twisted traces}
+
+All lengths in the next calculation count microscopic lattice
+steps. Fix large positive integers \(T,T'\) with \(T'\) even
+and \(1<a=T'/T<2\). Set \(s=2T\) and \(R=2T'\).
+For the spatial sections
+\[
+                   (s,s),\qquad (s,R),\qquad (R,R)
+\]
+denote the positive eigenvalues of the respective \(T\)-step
+transfer operators by \(\alpha_i,\beta_i,\gamma_i\), in
+decreasing order starting at \(i=0\), including multiplicity.
+We can normalize \(\alpha_0=1\) by multiplying every partition
+function by the same positive constant to the power of its
+volume. This simply rescales each one-step transfer operator
+by that constant to the power of the area. Write
+\[
+ A_j=\sum_i\alpha_i^j,\qquad B_j=\sum_i\beta_i^j,\qquad
+ C_j=\sum_i\gamma_i^j .
+\]
+The powers used below have \(jT\) integral. The positivity,
+summability and simplicity of the largest eigenvalue were
+proved in Section~\ref{sunpr:section}. The top vector is
+invariant under translations since it is positive and unique
+up to normalization.
+
+Use \(A_j^{uv},B_j^{uv},C_j^{uv}\), \(u,v\in\{0,1\}\),
+for the traces with translations through \(u,v\) half-periods
+in the two spatial axes. Their absolute values are bounded by
+the corresponding ordinary traces by simultaneous diagonalization.
+Closing the slab with the prescribed translation gives a
+partition function with a shifted time period. Permuting the
+coordinate axes gives
+\begin{equation}\label{sunskew:trace}
+ B_2=A_{2a},\qquad C_2=B_{2a},\qquad
+ B_1^{01}=A_a^{10},\qquad
+ C_1^{10}=C_1^{01}=B_a^{10},\qquad C_1^{11}=B_a^{11}.
+\end{equation}
+For example the last two identities use periods
+\[
+      (T,R/2,vR/2),\quad (0,R,0),\quad (0,0,R)
+\]
+with \(v=0,1\). Twice the first period minus the second
+and \(v\) times the third gives \((s,0,0)\). Replacing
+the second period by this vector is an integral unimodular
+change of basis. Taking time in the second coordinate gives
+section \((s,R)\), time \(R/2=T'\) and shifts \(s/2,vR/2\).
+The same calculation for \((T,0,R/2),(0,s,0),(0,0,R)\)
+gives the identity for \(B_1^{01}\). The links, site variables
+and plaquettes on the quotient are unchanged, up to permutation
+and orientation, so no new normalization factor occurs.
+
+\para{Multiplicities}
+Within each transfer eigenspace use spatial translation
+characters over \(\C\). In a coordinate of period \(R\),
+the character with frequency \(k\in\Z/R\Z\) has sign
+\((-1)^k\) under a half-period translation. Since \(4\mid R\),
+an odd frequency differs from its negative. Reflection in
+that coordinate preserves the transfer spectrum and reverses
+this frequency. Thus the part of the \(B\) spectrum odd
+in the second coordinate has every eigenvalue with multiplicity
+at least two. In \(C\) each mixed parity class has multiplicity
+at least two, the two mixed classes have equal spectra by
+interchange of axes, and the odd-odd class has multiplicity
+at least four by the two independent reflections.
+These symmetries act on the transfer Hilbert space by the
+induced transformations of the plane variables, inverting
+oriented links when needed. They commute with the transfer
+operator by invariance of the microscopic weight.
+For a part of the spectrum with multiplicity at least \(k\)
+and total sum \(b\), its power sum at \(p>1\) is at most
+\(k^{1-p} b^p\), since no entry exceeds \(b/k\).
+
+\subsection{Bounds for a single change of side}
+
+Suppose \(A_1-1\le m\), and set
+\[
+       U=(1+m)^a,\quad V=(1+m)^{a^2},\quad
+       c=1+m^{2a},\quad K=(U+1+m^a)/2 .
+\]
+By pressure monotonicity in each direction,
+\(B_1\le A_1^a\le U\), \(C_1\le B_1^a\le V\).
+Also \(1\le B_2=A_{2a}\le c\). The even part of \(B_1\)
+in the longer spatial direction sums to at most \(K\)
+by \eqref{sunskew:trace} and \(A_a\le1+m^a\).
+
+\para{The leading entry in the middle section}
+Put \(b_0=\beta_0\). Since \(B_2\le b_0 B_1\), we have
+\(b_0\ge1/U\). If \(y\) is the excited even sum then
+\(0\le y\le K-b_0\), and the odd sum is at most
+\(U-b_0-y\). By multiplicity and convexity in \(y\),
+\[
+  1\le B_2\le b_0^2+
+      \max\{(U-b_0)^2/2,\ (K-b_0)^2+(U-K)^2/2\}.
+\]
+Use a number \(r\) satisfying
+\begin{equation}\label{sunskew:r}
+ \begin{gathered}
+ 1<K<U,\quad U^2<2,\quad c/U<r<1,\\
+ r^2+\max\{(U-r)^2/2,\ (K-r)^2+(U-K)^2/2\}<1 .
+ \end{gathered}
+\end{equation}
+Both upper bounds after adding the square of the leading
+entry increase above \(U/2\), and \(1/U>U/2\).
+It follows that \(b_0>r\).
+
+\para{Power interpolation}
+Define
+\begin{align*}
+ b&=r^a+(U-r)^{2-a}(c-r^2)^{a-1},\\
+ \ell&=r^{2a}+(1-r^2)^{2a-1}/(U-r)^{2a-2},\\
+ t&=(K+\sqrt{2c-K^2})/2,\qquad J=t^a+(K-t)^a .
+\end{align*}
+Here we use \(c<K^2<2c\). Then
+\begin{equation}\label{sunskew:power}
+        B_a\le b,\qquad B_{2a}\ge\ell,\qquad
+        \sum_{\rm even}\beta_i^a\le J .
+\end{equation}
+For details put
+\(F_p(x;u,d)=x^p+(u-x)^{2-p}(d-x^2)^{p-1}\).
+On \(d/u\le x\le\sqrt d<u\) this decreases for \(1<p<2\)
+and increases for \(p>2\). Indeed in the interior its derivative
+divided by \(x^{p-1}\) is
+\[
+ p-(2-p)y^{p-1}-2(p-1)y^{p-2},
+                 \qquad y=(d-x^2)/(x(u-x))\le1 .
+\]
+The expression is zero at \(y=1\) and its derivative in \(y\)
+has the sign of \(2-p\).
+H\"older interpolation of the excited sum between powers
+one and two gives \(B_a\le F_a(b_0;U,c)\le b\).
+Interpolation of the second power between one and \(2a\)
+gives \(B_{2a}\ge F_{2a}(b_0;U,1)\ge\ell\) when \(b_0<1\).
+For \(b_0\ge1\), \(B_{2a}\ge1\ge\ell\).
+For the even part, if \(b_0\le t\) use
+\(b_0^a+(K-b_0)^a\le J\), since \(b_0>K/2\).
+Otherwise use \(F_a(b_0;K,c)\le F_a(t;K,c)=J\),
+since \(c/K\le t\) and \(c=t^2+(K-t)^2\).
+
+
+\para{The final section}
+Write \(P=C_1^{10}\), \(Q=C_1^{11}\) and \(b_-=2r^a-b\).
+The identities \eqref{sunskew:trace} give
+\[
+       b_-\le P,Q\le b,\qquad (P+Q)/2\le J .
+\]
+Indeed a twist fixes the top \(B\) vector and changes signs
+on the remainder, so both twisted traces are at least
+\(2b_0^a-B_a\). The average of the two twists projects
+onto the even part in the long direction, with a sign
+in the other direction. Use \eqref{sunskew:power}.
+Under \(b_-<2J-b<b\), the possible pairs lie in the
+polygon with vertex set
+\[
+ \mathcal V=\{(b_-,b_-),(b_-,b),(b,b_-),(b,2J-b),(2J-b,b)\}.
+\]
+
+Inverting the four half-period characters, the sums in
+the even-even, each mixed, and odd-odd class of \(C_1\)
+are bounded above respectively by
+\[
+   X=(V+2P+Q)/4,\qquad Y=(V-Q)/4,\qquad W=(V-2P+Q)/4.
+\]
+The inversion gives equality with \(C_1\) in place of
+\(V\). Put \(c_0=\gamma_0\), and for \(p>1\) let
+\[
+    N_p(x)=\max_{(P,Q)\in\mathcal V}
+       \left[(X-x)_+^p+4(Y_+/2)^p+4(W_+/4)^p\right],
+           \qquad y_+=\max(0,y).
+\]
+Then \(\sum_{i>0}\gamma_i^p\le N_p(c_0)\).
+Indeed the leading eigenvalue is even-even, the multiplicity
+bounds apply to the other classes, and the expression is
+convex in \(P,Q\). The positive parts allow vertices outside
+the feasible range of a particular spectrum.
+
+Choose \(z\) satisfying
+\begin{equation}\label{sunskew:z}
+       \frac{V+3b}{8}<\frac{\ell}{V}<z,\qquad
+                  z^2+N_2(z)<\ell .
+\end{equation}
+By \(C_2=B_{2a}\ge\ell\), \(c_0\ge\ell/V\).
+Every \(X\) in the maximum is at most \((V+3b)/4\).
+Thus \(x^2+N_2(x)\) is increasing on \(x\ge\ell/V\),
+since each \(x^2+(X-x)_+^2\) is. From
+\(c_0^2+N_2(c_0)\ge C_2\) we get \(c_0>z\).
+Consequently the relative excited sum at the new side is
+\begin{equation}\label{sunskew:update}
+        \sum_{i>0}(\gamma_i/\gamma_0)^a
+                   \le N_a(z)/z^a .
+\end{equation}
+This is precisely the quantity \(A_1-1\) for the next
+step if its starting time is \(T'\), after the corresponding
+volume normalization.
+
+\subsection{Eight steps}
+
+\begin{lemma}\label{sunskew:table}
+The following bounds hold for \(|a-\sqrt2|\le10^{-9}\).
+In each row \eqref{sunskew:r}, \(c<K^2<2c\),
+\(b_-<2J-b<b<V\) and \eqref{sunskew:z} hold, and
+\(10^6N_a(z)/z^a\) is at most the final column.
+\[
+\begin{array}{r r r r}
+  10^3m&10^6 r&10^6 z&\text{upper bound}\\ \hline
+  172&980605&951259&169907\\
+  170&981159&952779&165673\\
+  166&982234&955705&157478\\
+  158&984256&961132&142097\\
+  143&987617&969940&116450\\
+  117&992111&981466& 80238\\
+   81&996389&991900& 42795\\
+   43&999027&997907& 15700
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+These are finite interval calculations. Here are reproducible
+details of the bounds. Use endpoints in multiples of
+\(10^{-26}\), rounding operations outwards and using integer
+square roots for radicals. Evaluate powers \(x^\lambda\)
+as \(\exp(\lambda\log x)\). For a logarithm scale by
+a power of two to \(1\le x\le2\), use \(v=(x-1)/(x+1)\)
+and sum \(2\sum_{i=0}^{39} v^{2i+1}/(2i+1)\), also for
+\(\log 2\). The omitted terms lie in \([0,10^{-26}]\)
+by the geometric bound \(2(1/3)^{81}/(81(1-1/9))\).
+For the exponential halve the argument until its modulus
+is at most one, use the Taylor polynomial through degree
+32 with error \(3/33!<10^{-26}\), then undo the halvings
+by squaring. Substitute each row in the displayed formulas
+above, checking the five vertices separately. For instance
+in the first row one obtains \(0.9536<\ell<0.9538\),
+\(1.1018<b<1.1020\) and \(1.0704<J<1.0705\).
+The complete integer calculation is given in
+\texttt{check\_sun\_skew.py}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sunskew:criterion}]
+For a positive transfer trace at time \(T\) and section
+\((2T,2T)\) put \(m_0=A_1-1\) in the above normalization.
+The ratio minus one, say \(x\), satisfies
+\[
+  1+x=A_1^2/A_2,\qquad m_0\le x,\qquad
+        \frac{2m_0}{1+m_0^2}\le x\le(1+m_0)^2-1.
+\]
+The middle bound uses that the largest normalized entry
+is at least the sum of the squares. The last pair follows
+from \(1\le A_2\le1+m_0^2\).
+Since \(2(0.172)/(1+0.172^2)>1/3\), a limiting ratio
+minus one at most \(1/3\) implies \(m_0<0.172\) for
+all sufficiently late members of the sequence.
+
+Starting with \(T_0=T\), let \(T_j\) be a nearest even
+integer to \(2^{j/2}T\) for \(1\le j\le8\).
+The last value is exactly \(16T\). All eight successive
+ratios satisfy the numerical condition of
+Lemma~\ref{sunskew:table} for sufficiently large \(T\).
+At each step use \(T_{j-1},T_j\) as the two times.
+The upper bound in every row of the table is strictly
+less than \(10^6\) times the next input \(m\), and
+the last one gives a relative excited sum below \(0.016\).
+At side \(16T\) the ratio minus one is therefore at most
+\((1+0.016)^2-1=0.032256\).
+
+For the model with the scalar take \(T=l/a_n\), which
+tends to infinity with the cutoff. For the pure model take
+integer \(T\) with \(x_{\rm W}^2 T\to h\) as the Wilson
+coupling \(x_{\rm W}\) tends to zero. Only the original and
+last sides require limits, so the intervening integer choices
+do not restrict the physical periods. The limits in
+Theorem~\ref{sunpr:theorem} and
+Proposition~\ref{sunbridge:all} give the asserted conclusions.
+\end{proof}
+
+The bound on the right side of \eqref{sunskew:check} is
+universal. The estimates of this section do not show that
+the pure gauge function satisfies it at a particular side.

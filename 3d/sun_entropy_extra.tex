@@ -1,0 +1,137 @@
+\subsection{Simultaneous control of two sections}
+\label{sunentropy:extra}
+
+One can retain some of the transverse entropy
+\(S_2(A)\) in \eqref{sunentropy:bound}. This gives a
+further increase in the threshold. The extra input is
+pressure monotonicity at a side from the preceding interval
+of scales.
+
+\begin{corollary}\label{sunentropy:strong}
+If \(X_H(h_0)\le 0.143\) at some \(h_0>0\), then
+\(X_H(h)\to0\) as \(h\to\infty\).
+\end{corollary}
+
+\begin{proof}
+Put \(p=11/6\), \(D(h)=D_p(h)\), \(w=w_p\),
+\(m=0.05732\), \(d=f_p(w)\), \(d_1=f_p(m)\), and
+\(h_1=2h_0/p\). We argue by contradiction. By
+Proposition~\ref{sunentropy:criterion} a failure of the
+conclusion implies \(D(h)\ge d\) for all \(h>0\).
+Its two-point bound, with
+\(b=0.143/(1+\sqrt{1-0.143^2})\), gives
+\[
+ D(h_1)\le f_p(b^{2/p})<0.095735,\qquad
+ d>0.095123,\qquad 0.09690<d_1<0.09691.
+\]
+We give numerical bounds with slack. For all checks below
+one can enclose positive rational powers to \(10^{-12}\)
+by integer powers and bisection. For logarithms first scale
+the argument into \([1,2]\) by powers of two and apply the
+series in the previous proof with \(K=30\), also to \(\log 2\).
+For \(0\le y\le1\) one can sum the exponential series
+through degree 18 with error at most \(3/19!\).
+
+\para{An upper bound on growth}
+Use \(M=M(h)\) from the proof of
+Proposition~\ref{sunentropy:criterion}. Whenever \(D(h)\le d_1\)
+we have \(M\le m\), and
+\begin{equation}\label{sunentropy:growth}
+ hD'(h)\le 1.72(D(h)-d)-2p S_2(A),\qquad A=(h,ph,ph).
+\end{equation}
+Indeed the earlier calculation bounds \(hD'(h)+2pS_2(A)\)
+by \(G(M)\), where
+\[
+ B(t)=\frac1{1+t}-\frac{3t^{p-1}}{1+t^p},\qquad
+ G(t)=p\left[2\log(1+t)-t\log(1/t)B(t)\right].
+\]
+This is nonpositive up to \(w\). On \([w,m]\), putting
+\(l=0.056182<w\), one has
+\[
+ \frac{G'(t)}{f_p'(t)}
+ \le
+ \frac{\frac2{1+l}-(\log(1/m)-1)B(m)+
+ m\log(1/m)\big((1+l)^{-2}+3(p-1)l^{p-2}\big)}
+      {(1+m)^{-1}-m^{p-1}}
+ <1.72 .
+\]
+Here the bound on \(-B'(t)\) follows by differentiating
+and dropping a nonpositive summand. Integrate using
+\(G(w)=0\) and \(f_p(M)\le D(h)\) to get
+\eqref{sunentropy:growth}. In particular \(D(h)<d_1\)
+for \(h_1\le h\le p h_1\). Otherwise integration to
+the first contact would give
+\[
+ d_1\le d+p^{1.72}(0.095735-d)<0.09690 .
+\]
+
+\para{A lower bound on transverse entropy}
+Suppose \(D(t)\le d_1\) for \(h/p\le t\le h\).
+Write \(R=ph\) and let \(q_i\) be the normalized transfer
+powers at time \(R\) with section \((h,R)\), in decreasing
+order. Put
+\[
+ J_a=Q(ah,h,R)-\frac ap Q(h,R,R)=\log\sum_i q_i^{a/p}.
+\]
+We claim
+\begin{equation}\label{sunentropy:two}
+                  J_{3/4}>0.0361,\qquad J_{1/p}<0.1092 .
+\end{equation}
+The normalized pressure \(Q(u,v,z)/(uvz)\) is nonincreasing
+in each argument by \eqref{sunentropy:spectrum}. Thus
+\(Q(ah,h,R)\ge Q(ah,R,R)/p\). For \(a=3/4\) this gives
+\[
+ J_a\ge\frac{\log(1+M^a)-a\log(1+M)}{p}
+              >0.0361 .
+\]
+Here \(M_a\ge M^a\), and the displayed function is increasing
+for \(0<M<1\). Use \(M\ge e^{d/p}-1>0.05325\).
+
+For the upper bound use
+\(Q(h/p,h,R)\le p Q(h/p,h,h)\) and put \(C(z)=Q(z,z,z)\).
+Then
+\[
+ J_{1/p}\le D(h/p)-p^{-3}D(h)+ C(h)-p^{-3}C(R).
+\]
+For \(h\le z\le R\),
+\[
+ -\frac{\dd}{\dd z}\frac{C(z)}{z^3}
+    =\frac{3 S_1(z,z,z)}{z^4},\qquad
+ S_1(z,z,z)\le \log(1+m^p)+p m^p\log(1/m)=:U .
+\]
+Indeed the spectrum at time \(z/p\) and section \((z,z)\)
+has relative sum \(M(z/p)\le m\). At time \(z\) use
+\(M_p\le m^p\) and
+\(E_p\le m^p\log(1/m)\), the latter by monotonicity of
+\(u^{p-1}\log(1/u)\) up to \(m\). Integration gives
+\(J_{1/p}\le d_1-p^{-3}d+(1-p^{-3})U<0.1092\).
+This proves \eqref{sunentropy:two}.
+
+Write \(\delta=1-q_0\) and
+\(\theta=(3/4-1/p)/(p-1/p)=27/170\).
+H\"older applied to the remaining entries gives
+\[
+ e^{0.0361}-1
+ <\sum_{i>0}q_i^{3/(4p)}
+ \le \delta^\theta
+      \left(e^{0.1092}-1+\delta\right)^{1-\theta}.
+\]
+We used \(q_0^{1/p^2}\ge q_0\). At
+\(\delta_0=0.000084\) the right side is less than
+\(0.03666\), whereas the left side exceeds \(0.03675\).
+Thus \(\delta>\delta_0\). If \(\delta\le1/2\), group all
+but the leading entry together to bound the Shannon entropy
+from below by the binary entropy at \(\delta_0\).
+If \(\delta>1/2\), use \(-\log q_0>\log 2\).
+In both cases
+\[
+ 2p S_2(A)\ge 2p[-\delta_0\log\delta_0
+           -(1-\delta_0)\log(1-\delta_0)]>0.00319 .
+\]
+
+For \(h\ge p h_1\) as long as \(D(t)\le d_1\) from \(h_1\)
+to \(h\), \eqref{sunentropy:growth} therefore gives
+\(hD'(h)\le1.72(d_1-d)-0.00319<-0.0001\).
+This precludes a first upward contact with \(d_1\) and
+contradicts \(D\ge d\) by integration in \(\log h\).
+\end{proof}

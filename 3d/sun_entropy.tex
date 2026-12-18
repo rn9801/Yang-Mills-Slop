@@ -1,0 +1,304 @@
+\section{A differential partition-function test}
+\label{sunentropy:section}
+
+We relax the sufficient pure gauge inequality in
+Section~\ref{sunbridge:arbitrary}. Varying a continuum side
+allows the use of transfer entropies in all three directions.
+This gives a family of criteria at different aspect ratios.
+
+\subsection{Analytic dependence on all three periods}
+
+At pure Wilson coupling \(x\), write \(s=x^2\),
+\(F_s(a,b,c)=\log Z_x^H(a,b,c)\) for integer periods, and
+\(N_s=\lceil1/s\rceil\). Define
+\[
+ Q_s(a,b,c)=F_s(a,b,c)-abc\,F_s(N_s,N_s,N_s)/N_s^3 .
+\]
+We use the same normalization for \(F_s=\log Z^0_g\) with
+\(s=g^2\), under the rectangular hypothesis of
+Proposition~\ref{sunbridge:all}.
+
+\begin{proposition}\label{sunentropy:analytic}
+If \(s(a,b,c)\to(u,v,w)\in(0,\infty)^3\) as \(s\downarrow0\),
+then \(Q_s(a,b,c)\to Q(u,v,w)\) for a common real analytic,
+permutation invariant function with \(Q(1,1,1)=0\).
+For every \(v,w>0\) there is a finite or countable sequence
+\(\eta_0\ge\eta_1\ge\cdots>0\) such that
+\begin{equation}\label{sunentropy:spectrum}
+                 e^{Q(u,v,w)}=\sum_i \eta_i^u
+                   \qquad(u>0).
+\end{equation}
+Repeated values are counted with multiplicity. The analogous
+representations hold in the other two directions.
+\end{proposition}
+
+\begin{proof}
+\para{Convergence on rectangles}
+Fix any compact cube \([a_0,b_0]^3\) in the positive octant,
+enlarging it to include \((1,1,1)\) in its interior.
+In the proof of Proposition~\ref{sunbridge:all} take the
+product side \(A\) with \(sA\to a_0/2\) and take
+\(B=2^k A\) with \(k\) fixed and \(2^k a_0/2>2 b_0\).
+The three ratio bounds there hold at every \(2^j A\) with
+\(0\le j<k\). Indeed the rectangles still have fixed final
+volumes, with the same lower bound on the shortest side.
+The same telescoping and secant estimates therefore give
+uniform boundedness and local equicontinuity on the scaled
+grid after subtraction of the pressure at \(B\). Replacing
+that subtraction by the one at \(N_s\) changes the bounded
+function by a bounded multiple of the scaled volume, by
+evaluation at \((N_s,N_s,N_s)\). Thus the multilinear
+interpolants of \(Q_s\) in scaled coordinates are locally
+uniformly bounded and locally uniformly Lipschitz.
+
+For a rational triple \((m_1/d,m_2/d,m_3/d)\) with positive
+integer numerators and denominator, choose a common product
+side \(A\) with \(sA\to1/d\). The limit of
+\[
+ F_s(m_1 A,m_2 A,m_3 A)
+       -\frac{m_1m_2m_3}{d^3} F_s(dA,dA,dA)
+\]
+exists and is common to the two calculations. In fact the
+reset argument of Theorem~\ref{sunbridge:theorem} applies
+directly. Both rectangles have periods divisible by the
+dilation product. The initial fixed target side for \(A\)
+can be taken arbitrarily large and a multiple of the required
+even integer. The extensive terms cancel exactly. In
+\eqref{sunbridge:reset} replace \(V_0\) by the larger final
+volume and allow the fixed multiplier \(m_1m_2m_3/d^3\)
+in the logarithm estimate. At fixed reset distance the same
+finite integrals occur in the two calculations on each
+rectangle. The \(O(4^{-j})\) estimate uniform in the reset
+distance \(j\) gives the common limit. By equicontinuity
+and \(sdA\to1\), this is precisely the limit at the rational
+triple in the chosen normalization. Density and the same
+equicontinuity prove the full assertion of convergence.
+
+\para{Transfer powers}
+To prove \eqref{sunentropy:spectrum} use the pure Wilson
+calculation. Choose \(sb\to v,\ sc\to w\). If \(\lambda_i\)
+are the positive transfer eigenvalues for section \((b,c)\),
+set
+\[
+ \eta_{i,s}
+   =\left[\lambda_i\exp\{-bc F_s(N_s,N_s,N_s)/N_s^3\}
+       \right]^{1/s}
+\]
+in decreasing order, padding by zeros if needed. Then
+\(\sum_i\eta_{i,s}^{sa}=e^{Q_s(a,b,c)}\).
+For each real \(u>0\) the sums \(\sum_i\eta_{i,s}^u\)
+are uniformly bounded for small \(s\) by interpolation between
+adjacent grid powers, uniformly for \(u\) on compact positive
+intervals. The bound at \(u=1\) allows a diagonal subsequence
+with all individual entries converging. For any \(K\ge1\)
+\[
+  \sum_{i\ge K}\eta_{i,s}^u
+       \le \frac1{K+1}\left(\sum_i\eta_{i,s}^{u/2}\right)^2 .
+\]
+Passing to the limit at powers \(sa\to u\) therefore gives
+\eqref{sunentropy:spectrum} after discarding zero entries.
+The sequence is nonempty since the limiting exponential
+is positive.
+
+\para{Joint analyticity}
+In one coordinate the series in \eqref{sunentropy:spectrum}
+extends holomorphically to the right half-plane, bounded
+in modulus by the value at the real part. This gives uniform
+bounds in a fixed complex neighborhood of each compact
+positive interval, with the other two coordinates real in
+compact positive intervals. For clarity, put each of three
+closed positive intervals in the form
+\(z_i=c_i+d_i\cos\theta_i\) with \(c_i>d_i>0\).
+The periodic function \(e^{Q(z_1,z_2,z_3)}\) has Fourier
+coefficients bounded by \(C e^{-\delta\max_i|k_i|}\)
+for some \(\delta>0\). Integrate first in a direction of
+largest frequency and shift that contour by \(\pm i\delta\)
+using the one-coordinate bound. The Fourier series thus
+converges holomorphically on a smaller product of strips,
+and agrees on real arguments by Fourier uniqueness and
+continuity. Local inversion at interior points and positivity
+give real analyticity of \(Q\).
+\end{proof}
+
+
+\subsection{Varying the aspect ratio}
+
+For real \(p>1,\ h>0\) set
+\begin{align*}
+ D_p(h)&=p Q(h,ph,ph)-Q(ph,ph,ph),\\
+ f_p(w)&=p\log(1+w)-\log(1+w^p).
+\end{align*}
+In particular \(D_2(h)=\log(1+X_H(h))\). Let \(w_p\)
+be the unique solution in \(0<w<\min(1,(p-1)^{1/p})\) of
+\begin{equation}\label{sunentropy:root}
+ \frac1{1+w}-\frac{3w^{p-1}}{1+w^p}
+          =\frac{2\log(1+w)}{w\log(1/w)} .
+\end{equation}
+Indeed the left side strictly decreases there from one to
+a negative value. For \(p<2\), writing \(z=p-1\) at the
+upper endpoint gives \(w^{p-1}=z^{z/(1+z)}
+\ge e^{-1/e}>2/3\). The right side increases strictly from
+zero, since \(2\log(1+w)/w\ge1\) has derivative of modulus
+at most one and \(1/w>\log(1/w)\).
+
+\begin{proposition}\label{sunentropy:criterion}
+If at some \(h_0>0\) and \(p>1\)
+\begin{equation}\label{sunentropy:pcheck}
+                      D_p(h_0)< f_p(w_p),
+\end{equation}
+then \(X_H(h)\to0\) as \(h\to\infty\). In particular it
+suffices that
+\begin{equation}\label{sunentropy:check}
+ X_H(h_0)<\sigma_1,\qquad
+ \sigma_1=\frac{2w_{11/6}^{11/12}}{1+w_{11/6}^{11/6}},
+ \qquad 0.14210<\sigma_1<0.14212 .
+\end{equation}
+Under the rectangular hypothesis of
+Proposition~\ref{sunbridge:all}, either test implies
+the hypothesis of Theorem~\ref{sunpr:theorem} for all
+sufficiently small \(g\) at a side of order \(g^{-2}\).
+\end{proposition}
+
+\begin{proof}
+\para{Three transfer entropies}
+At section \((ph,ph)\) use \eqref{sunentropy:spectrum}
+to write
+\[
+ \ell=\log\eta_0,\qquad r_i=(\eta_i/\eta_0)^h\ (i>0),
+ \qquad M_k=\sum_{i>0}r_i^k,\quad
+ E_k=\sum_{i>0} r_i^k\log(1/r_i),\qquad M=M_1.
+\]
+For \(k>0\), the series and its derivatives converge locally
+uniformly in \(k\), by the bounds at slightly smaller powers.
+In particular
+\[
+ Q(kh,ph,ph)=kh\ell+\log(1+M_k),\qquad
+ h Q_1(kh,ph,ph)=h\ell-\frac{E_k}{1+M_k}.
+\]
+Write \(A=(h,ph,ph),\, C=(ph,ph,ph)\).
+The entropy of the normalized transfer powers in direction
+\(i\) at a triple \(z\) is \(S_i(z)=Q(z)-z_i Q_i(z)\ge0\).
+By permutation symmetry \(S_2(A)=S_3(A)\) and the entropies
+at \(C\) coincide. The chain rule gives the identities
+\begin{align}
+ \frac hp\partial_h D_p
+   &=\frac3p(D_p+S_1(C))-S_1(A)-2S_2(A) \notag\\
+   &=2\log(1+M)-\frac{E_1}{1+M}
+                     +\frac{3E_p}{1+M_p}-2 S_2(A),
+                                        \label{sunentropy:bound}\\
+ \partial_p D_p
+   &=\frac3p(D_p+S_1(C))-2 S_2(A) \notag\\
+   &=3\log(1+M)+\frac{3E_p}{1+M_p}-2 S_2(A).
+                                        \label{sunentropy:aspect}
+\end{align}
+All extensive terms cancel. These derivatives require no
+differentiation of eigenvalues as the section changes.
+
+\para{Propagation in scale}
+One has \(D_p=p\log(1+M)-\log(1+M_p)\). If \(\pi_i\)
+are the normalized powers at \(A\) in the first direction,
+then \(e^{-D_p}=\sum_i\pi_i^p\le\pi_0^{p-1}\).
+Since \(M_p\le M^p\), this proves
+\[
+  (p-1)\log(1+M)\le D_p,\qquad
+           f_p(M)\le D_p\le p\log(1+M).
+\]
+On \([0,1]\), \(f_p\) is strictly increasing up to
+\(f_p(1)=(p-1)\log 2\). Consequently \(D_p<f_p(w_p)\)
+implies \(M<w_p\). For \(0<M<w_p\),
+\[
+ \frac{E_p}{1+M_p}\le\frac{M^{p-1}}{1+M^p}E_1,\qquad
+ E_1\ge M\log(1/M).
+\]
+Indeed \(r_i^{p-1}/(1+M_p)\le r_i^{p-1}/(1+r_i^p)\),
+and the last function of \(r_i\) increases up to
+\((p-1)^{1/p}\). Thus \eqref{sunentropy:bound} yields
+\[
+ \frac hp\partial_h D_p
+ \le 2\log(1+M)-
+ M\log(1/M)\left(\frac1{1+M}-\frac{3M^{p-1}}{1+M^p}\right)<0 .
+\]
+On each compact subinterval of \(0<D_p<f_p(w_p)\) in
+the value variable, \(M\) is bounded away from zero and
+\(w_p\). The upper bound is therefore uniformly strictly
+negative on such an interval. Once \eqref{sunentropy:pcheck}
+holds, \(D_p\) cannot increase through any positive level
+below \(f_p(w_p)\), and a positive limiting value would
+contradict the bound by integration in \(\log h\).
+This proves \(D_p(h)\to0\).
+
+\para{Return to the square test}
+For \(p\ge2\), use the same section \((ph,ph)\) and time
+\(ph/2\). The sum of excited relative powers there is
+\(M_{p/2}\le M^{p/2}\), which tends to zero. Hence
+\(D_2(ph/2)\to0\). If \(1<p<2\), vary the aspect
+\(a\) between \(p\) and \(2\) at fixed \(h\). In the
+notation for \(a\), \(E_a\le M/(p-1)\)
+by maximizing
+\(z^{p-1}\log(1/z)\) on \([0,1]\). As long as \(D_a\le1\)
+one has \(M\le\exp(D_a/(p-1))-1\le C_pD_a\).
+Equation~\eqref{sunentropy:aspect} therefore gives
+\(\partial_a D_a\le C'_p D_a\). For all sufficiently
+large \(h\), \(D_p(h)e^{C'_p(2-p)}<1\), so integration
+up to any possible first crossing of one shows there
+is no such crossing. This gives \(D_2(h)\to0\) also in
+this case.
+
+
+\para{Starting with the square test}
+Let \(z=X_H(h_0)<1\), and let \(\pi_i\) now be the
+normalized transfer powers at time \(h_0\) for section
+\((2h_0,2h_0)\). Put \(P=\sum_i\pi_i^2=1/(1+z)>1/2\).
+For \(1<p<2\) set \(a=2/p\in(1,2)\). With the same
+section one obtains
+\[
+ D_p(2h_0/p)=p\log\sum_i\pi_i^a-\log P .
+\]
+For fixed \(P\), the sum inside the logarithm is largest
+for a distribution supported on at most two points.
+Here is a proof. The case \(P=1\) is immediate. Otherwise
+put \(t=\pi_0\ge P\), \(s'=1-t\), \(y=P-t^2\).
+From \(y\le (s')^2\) one has
+\(t\ge t_*=(1+\sqrt{2P-1})/2\). By H\"older,
+\[
+ \sum_i\pi_i^a\le t^a+(s')^{2-a}y^{a-1}.
+\]
+The derivative of this bound in \(t\), at fixed \(P\),
+divided by \(t^{a-1}\), is
+\[
+              a-(2-a)u^{a-1}-2(a-1)u^{a-2},
+                  \qquad u=\frac{y}{s't}.
+\]
+This expression increases to zero as \(u\) increases to
+one, and \(u\le1\) throughout the interior of the interval
+\([t_*,\sqrt P]\). Thus the maximum occurs at \(t_*\),
+where the two-point distribution attains the bound.
+Writing \(b=(1-t_*)/t_*\), it follows that
+\[
+         z=\frac{2b}{1+b^2},\qquad
+             D_p(2h_0/p)\le f_p(b^{2/p}).
+\]
+For \(p=11/6\), inequality~\eqref{sunentropy:check}
+implies \(b^{2/p}<w_p\) and therefore
+\eqref{sunentropy:pcheck} at time \(2h_0/p\).
+
+For the numerical bracket, the difference of the two sides
+of \eqref{sunentropy:root} for \(p=11/6\) is positive at
+\(0.056182\) and negative at \(0.056184\). These checks and
+the bracket on \(\sigma_1\) can be made by bracketing
+twelfth roots to \(10^{-10}\) by raising rational endpoints
+to integer powers, and using
+\[
+ \log z=2\sum_{j=0}^{K-1}\frac{v^{2j+1}}{2j+1}+R_K,\quad
+ v=\frac{z-1}{z+1},\quad
+ |R_K|\le\frac{2|v|^{2K+1}}{(2K+1)(1-v^2)},\qquad K=100 .
+\]
+Finally \(X_H(h)\to0\) gives a fixed positive \(h\) with
+\(X_H(h)<\sigma\) in Theorem~\ref{sunpr:theorem}. Apply
+Proposition~\ref{sunbridge:all} to the corresponding
+periods as \(g\downarrow0\).
+\end{proof}
+
+This improves the sufficient test on the limiting Wilson
+function. It leaves open whether the inequality holds at
+any side.

@@ -1,0 +1,1285 @@
+\section{Conditional estimates for continuum words at all cutoffs}
+\label{suncond:section}
+
+We transfer the estimates of Section~\ref{odd:section} to
+derivatives of the physical sources, with both contact
+subtractions. This will keep the exponential rate on every
+subsequence. A bound on the absolute microscopic moment of a
+current word would lose uniformity at short distances. Instead,
+we replace such a word by a bounded local observation at an
+intermediate mesh chosen as a function of the separation.
+The key estimate is on the change of a \emph{whole} signed
+sum of forced activities when local sources are inserted.
+
+Use the hypotheses, physical units and joint probability law
+of Theorem~\ref{odd:thm}, with \(q\ge2\). In particular
+\(V\) denotes exactly the residual links of \eqref{odd:coset},
+including \eqref{odd:outside} off the chart. Write \(\E_V\) for
+expectation given these links. Use periodic maximum distance.
+
+A microscopic word \(F\) in a fixed bounded box is a Taylor
+derivative at zero of \(\exp A_{n,T}\) from \eqref{sunloc:G}
+in finitely many smooth tests supported there. Include the
+empty word. On separated boxes a product of such words is
+the corresponding joint derivative, since the two integral
+contacts add. We also allow
+\[
+                              X=P F
+\]
+and finite linear combinations, where \(P\) is a fixed
+gauge-invariant local observation of measured fields at
+finitely many fixed levels in the box, of at most polynomial
+growth in the scalar norms. Invariance is required separately
+at each level. Bounded terminal functions and the determinants
+of \eqref{sunbar:baryon} are examples. When taking a lift for
+a reflection pairing use the supports with the margins of
+Section~\ref{sunbar:section}.
+
+\begin{theorem}[Uniform conditional decay]\label{suncond:theorem}
+For two such words \(X,Y\) in boxes at distance \(d\ge1\),
+\begin{equation}\label{suncond:cov}
+ \E\left|\E_V(XY)-\E_V X\,\E_V Y\right|
+                    \le C e^{-c r_* d} .
+\end{equation}
+For the set \(B\) of positive terminal links anchored within
+distance \(d\) of the box of \(X\), one also has
+\begin{equation}\label{suncond:local}
+ \|\E_V X-\E(X\mid V_B)\|_2\le C e^{-c r_* d},
+ \qquad \|\E_V X\|_p\le C_p \quad(1\le p<\infty).
+\end{equation}
+Here and below \(r_*=g_*^\nu\). The rate constant \(c>0\)
+is independent of \(g_*\), the words and the cutoffs. The
+prefactors may depend on \(g_*\), orders, norms of the fixed
+tests, enclosing box sizes, fixed measured levels and growth
+bounds. They are uniform in placements, \(n\) above the
+largest fixed measured level, and sufficiently large dyadic
+periods \(T\).
+
+The unconditional pairing \(\E(XY)\) satisfies the same
+decay if \(X\) is of nonzero global charge or, at \(q=3\),
+odd under charge conjugation. In \emph{every} limiting
+hierarchy of Theorem~\ref{sunloc:theorem} at \(q=3\),
+\begin{equation}\label{suncond:odd}
+                  \mathsf H|_{\mathcal H_{\rm odd}}
+                              \ \ge\ c r_* I .
+\end{equation}
+\end{theorem}
+
+This odd subspace is nonzero by Theorem~\ref{sunsp:theorem}.
+At all ranks we give a version with nonzero charged vectors
+on a larger reflection space below. The correlations of
+conditional means in the neutral sector remain to be controlled.
+
+\subsection{Uniform estimates for the measured fields}
+
+In this part of the proof work at levels \(n>m\) with \(m\)
+sufficiently large at fixed \(g_*\). Set \(a=a_m,\ g=g_m\),
+\(r=r_m\), \(t=g^{1-\eps}\) in native coordinates, so in
+particular \(r^2=o(g)\). Write \(\mu_m\) for the zero-test marginal and
+\(\varrho_m\) for its normalized density relative to the product
+of the original Haar and Lebesgue measures. At any field put
+\[
+ S(\sigma)=\sum_{\mathcal I}\prod_{\alpha\in\mathcal I}K_\alpha(\sigma),
+ \qquad
+ \varrho_m=c_m\exp\left(-\mathcal B/g^2+
+                \sum \one_G\Phi+\sum\one_G E\right) S.
+\]
+Here \(\sigma\) denotes the field configuration, \(c_m\) is
+constant in \(\sigma\), and all predicates and coverage in
+\eqref{sungas:density} are kept. The last transition gives a
+strictly positive version of \(\varrho_m\). In particular \(S\)
+is nonzero almost everywhere.
+
+\para{Comparison of full densities}
+If two fields differ on a set of sites and positive links with
+anchor set \(Y\), then
+\begin{equation}\label{suncond:ratio}
+ \left|\log\frac{\varrho_m(\sigma')}{\varrho_m(\sigma)}\right|
+ \le \frac{C_L}{g^2}
+       \sum_{x\in Y}(1+|h_x|^2+|h'_x|^2).
+\end{equation}
+Indeed every predictor of the final transition to this mesh
+is uniformly bounded by compactness and the radial projection
+in \eqref{energy:scalar-predictor}. Compare the two noise
+densities at each fixed input and predictor choice, then integrate.
+Given the input and choices, all output site fields are independent
+Gaussians with means of norms at most \(L^{-2}\) and covariance
+\(g^2 I/\kappa\). Hence for each fixed \(\beta>0\), when \(g\)
+is sufficiently small,
+\begin{equation}\label{suncond:tail}
+ \E_{\mu_m}\exp\left(\beta\sum_{x\in Y}(|h_x|^2-1)_+\right)
+                      \le \exp(C_\beta e^{-c/g^2}|Y|)
+\end{equation}
+for deterministic \(Y\). These comparisons do not concern
+individual \(K\)'s.
+
+\para{Many exceptional cells}
+Put
+\[
+ u_0=g^{1-\eps/4},\qquad J\asymp g^{-1/2+15\eps/32}.
+\]
+Thus \(J^2 u_0=o(1)\) and \(J^{-2}=o(t)\). Divide each axis
+of the native lattice of side \(T L^m\) into intervals of
+integer lengths in \([J,2J]\), yielding rectangular large cells.
+Call a cell bad when it contains the anchor of an elementary
+length exceeding \(u_0\). For any specified \(d\) distinct cells,
+\begin{equation}\label{suncond:many}
+ \Prb\{\text{all }d\text{ are bad}\}
+                  \le \exp(-c_L g^{-\eps/2}d).
+\end{equation}
+
+To prove this, apply the reflection argument of
+\eqref{sunscale:reflect} to elementary lengths above \(u_0\),
+at this mesh. The probability of simultaneous exceedance on
+\(k\) specified distinct elementary cells in volume \(V_m\)
+is at most
+\[
+             \exp\{C_L V_m(1+|\log g|)-c_L k g^{-\eps/2}\}.
+\]
+Indeed the direct cost at a failed test is at least \(c u_0^2\),
+even on the linear branch above \(t\). Reserve half this cost,
+integrate the remaining scalar tails, and bound all the
+perturbations by their absolute norms. For the denominator take
+a radius \(c_L g\) product neighborhood of the constant vacuum,
+as in \eqref{sunscale:many}.
+
+Use reflection tiles of fixed side \(b_1=L^{k_1}\) in native
+units, with \(k_1\le m\) chosen large enough that the enlarged
+reads of any one length fit in their interiors after a grid
+translation. The numbers of
+tiles per axis are even. The simultaneous estimate for one
+reflected letter per tile, raised to the reciprocal tile count,
+is at most \(\exp(-c_L g^{-\eps/2})\). The maximization argument
+in \eqref{sunscale:reflect} bounds the probability for any subset
+of these letters by this bound to the power of the subset size.
+To apply it, take a fixed positive fraction of the specified
+large cells with disjoint \(J\)-neighborhoods by greedy deletion.
+Choose one witnessing length per retained cell. There are at
+most \((C J^3)^d\) such choices. By keeping a further fixed
+fraction with the same type and the same position modulo
+\(2b_1\), and shifting the reflection grid by an integer
+translation, we obtain a subset of one reflected assignment.
+The polynomial count of witnesses is absorbed in the exponent.
+This proves \eqref{suncond:many}.
+
+\subsection{Repairing entire components of exceptional cells}
+
+Join bad large cells when their cell indices have maximum
+distance at most 21, periodically. For a connected component
+\(i\) of bad cells let \(P_i\) be the union of large cells within
+index distance 10 of it. We call \(P_i\) an island. Distinct
+islands are disjoint and each is connected using cell adjacency
+in maximum norm. Indeed two consecutive index-distance 10
+neighborhoods in a component touch at distance at most one,
+whereas between different components there is at least one
+intervening cell. Write \(d_i\) for the number
+of bad cells in \(i\). The volume of \(P_i\) is at most \(C J^3 d_i\).
+
+All actual flags are within one layer of the bad cells.
+On every collar at index distance between two and nine
+from those cells, including their outer interfaces, all
+lengths are bounded by \(u_0\).
+
+\begin{lemma}[Repair and comparison]\label{suncond:repair}
+One may erase all flags on any collection
+of islands by changing fields only in those islands, without
+changing any other flags. The replacements can be chosen
+independently on the different islands. Denoting by \(\sigma^B\)
+the field with islands in \(B\) left intact and all others
+repaired, for almost every original field they can be chosen
+so that
+\begin{equation}\label{suncond:deletion}
+ \frac{|S(\sigma^B)|}{|S(\sigma)|}
+   \le \exp\left(g^{-5}\sum_{i\notin B}m_i\right),
+ \qquad
+ m_i=d_i+\sum_{x\in P_i}(|h_x|^2-1)_+ .
+\end{equation}
+The comparison holds simultaneously for all subsets \(B\).
+\end{lemma}
+
+\begin{proof}
+We explain the color frames used to fill an island. Suppose
+in a union of closed large cells all plaquette lengths of a
+connection in \(SU(k)\), \(k\ge2\), are at most \(C u_0\),
+including those needed on their boundaries. There is a frame
+on their vertices in which all links in these rectangles have
+length at most \(C_k/J\). View a closed cell as including its
+upper faces on the planes of the next cell origins. On each
+one separately, axial transport from a corner makes all links
+\(O(Ju_0)\) by sliding paths across plaquettes. We need a
+single consistent frame.
+
+Choose frames at coarse corners arbitrarily. Extend along
+each edge by parallel transport with the endpoint mismatch
+spread evenly by a shortest group geodesic. This gives the
+claim on coarse edges. On each coarse face compare the frames
+on its boundary to an axial frame on that face. The transition
+values on neighboring sites are within \(C/J\), by the two
+bounds on transformed links. Interpolate on its boundary and
+rescale to unit size. The map into \(SU(k)\) has bounded
+Lipschitz norm. It extends to the face with a uniform Lipschitz
+bound since \(\pi_1(SU(k))=0\). Restrict this extension to
+the face lattice and multiply by the axial frame. The same
+argument on each three-cell uses \(\pi_2(SU(k))=0\). For the
+boundary interpolation in this step use the ambient matrix
+linear interpolation on triangles followed by the smooth local
+projection \eqref{sunenergy:polar}. Neighboring values are
+within \(C/J\), so this is well defined with the required bound.
+The aspect ratios lie in a fixed compact interval.
+
+For clarity, the two homotopy assertions follow by induction
+from \(SU(2)=S^3\) using the bundle over the unit sphere of the
+last column with fiber \(SU(k-1)\). To see the uniform extension
+bound, the maps of the fixed boundary with Lipschitz constant
+at most a given number form a compact set in the uniform norm.
+Each has a continuous extension by the homotopy assertion.
+Approximate it uniformly by piecewise linear interpolation
+followed by local projection. In a collar join its boundary
+values to the prescribed ones by projected straight segments.
+This gives a Lipschitz extension, and the same interior and
+a new collar work with bounded constant for all sufficiently
+close boundary maps in that compact set. A finite subcover
+suffices. This construction uses no frame consistency around
+large loops other than the face and cell extensions just proved.
+
+Apply this to \(U\) on the collar. Choose a weight
+\(w\in[0,1]\) equal to zero on
+the inner region and one on the outer one, changing only
+within the good collar with Lipschitz constant \(C/J\).
+For instance use maximum-norm distance to the union of the
+bad cells, zero through \(6.25J\) and one from \(6.75J\), with linear
+interpolation in between. All cells needed for transitioning,
+including a one-cell margin, lie in the stated good layers.
+In the chosen frame replace each link there by
+\(\exp(w\log U)\), evaluating \(w\) at its midpoint. The new
+plaquette length is at most \(C(u_0+J^{-2})\). Expand to first
+order about the identity and use the same \(w\) on its four
+links at a cost \(O(J^{-2})\).
+
+Replace \(h\) in that frame by \(w h\). The old radius on
+the collar is \(O(\sqrt{u_0})\), by the potential and
+\(r^2=o(u_0)\). The new gradient is bounded by
+\(C(u_0+\sqrt{u_0}/J)\) and the potential length by \(C u_0\).
+All bounds are \(o(t)\). Use identity links and the zero
+scalar in the interior. Extend the frames
+to its vertices arbitrarily and undo the gauges. Leave the
+outer region unchanged. All altered cells and their incident
+tests have strict margin below \(t\), and no other flag is
+affected.
+
+One may perturb the changed interior variables in sufficiently
+small open neighborhoods while retaining these margins. Keep
+the untouched exterior fixed. This permits simultaneous use
+of the actual density formula on all repaired fields by
+Fubini. More precisely there are only finitely many choices
+of the replaced coordinate sets in finite volume. For almost
+every original field the complement coordinates of each choice
+admit the density identities for almost every assignment on
+that set. The product of the open neighborhoods therefore
+contains choices valid for all subsets at once.
+
+Use \eqref{suncond:ratio} and compare the remaining exponents
+in the formula for \(\varrho_m\). On affected cells the direct
+costs are bounded by \(C(1+\sum|h_x|^2)\) on the incident
+sites, with the same bound for repaired values. The neighboring
+unchanged radii can be taken at most one and the repaired
+radii uniformly bounded. The selected rows are bounded by
+\(Ct\). The short terms and \(E\) through these sites are
+bounded by their hit estimates, using a polynomial in \(R\)
+to pass from anchors to hits. Hence the cost per island in
+the logarithm of the ratio is at most
+\(C_L g^{-2}(J^3 d_i+\sum_{P_i}(|h_x|^2-1)_+)\), which gives
+\eqref{suncond:deletion}. Only the ratio of entire forced
+sums is used.
+\end{proof}
+
+\subsection{A deletion bound for the signed forced sum}
+\label{suncond:forced}
+
+Use also a small cell grid of scale \(Q=R=b^3\), the cover
+radius of the ultraviolet bounds at the current mesh.
+We have \(Q\ll J\). Refine each large interval into intervals
+of lengths between \(Q\) and \(2Q\), consistently across
+faces. A footprint is a union of small
+cells. Its size \(|Y|\) in this subsection counts small cells.
+In particular \(|P_i|\le C J^3 d_i\). We use the maximum-norm
+neighbor graph of the small cells.
+
+For each \(K_\alpha\) take a connected footprint \(Y_\alpha\)
+including the original support, the flag halos and the locations
+of all test reads. One can include a further fixed number of
+small cell layers throughout. The support convention includes
+reads of absent terms when comparing predicates. By
+\eqref{sungas:weights} there are numerical \(a_0,c>0\) such
+that, for \(v_\alpha\) the supremum bound on the whole probe
+ball with zero off the predicate,
+\begin{equation}\label{suncond:hit}
+      \sup_x\sum_{\alpha:\,x\in Y_\alpha}
+             v_\alpha e^{a_0 |Y_\alpha|}
+                  \le e^{-c g^{-\eps}} .
+\end{equation}
+Here and below \(x\) in a footprint sum denotes a small cell.
+Indeed choose the footprints by the connected covers as in
+\eqref{sunir:hit}. Their sizes are at most \(C d_R(X_\alpha)\).
+For original cover cost \(j\), the number of possible old anchors
+for a hit is \(O((Q+Rj+1)^3)\). Use a fraction of the exponential
+to sum over \(j\). The remaining polynomial in \(Q\) is harmless.
+Only the original supports are used for exclusions.
+
+Fix a field and its repairs. Write \(D_i\) for the actual flags
+of island \(i\), and \(I\) for the indices with \(D_i\ne\varnothing\).
+We can retain other islands unmodified in \(\sigma^B\) when
+\(B\subset I\). A possible label has a fixed nonempty recorded
+set of flags in \(\bigcup_{i\in I}D_i\). For a disjoint selection
+covering all flags of an active subset \(B\) of the islands,
+join two labels whenever they cover flags in the same island.
+A connected class \(C\) then covers \emph{all} the flags in
+some nonempty set \(T_C\subset B\) of islands. Call it a group.
+This uses incidence of recorded flags only. Take as the group
+list all internally allowed connected selections with this
+coverage, permitting zero coefficients. Put
+\[
+ Y_C=\bigcup_{\alpha\in C}Y_\alpha,\quad
+ y_C=\sum_{\alpha\in C}|Y_\alpha|,\quad
+ p_C=\sum_{i\in T_C}|P_i|,\quad
+ v_C=\prod_{\alpha\in C}v_\alpha .
+\]
+Its coefficient \(k_C^B\) at zero tests is the product of its
+actual coefficients at \(\sigma^B\). Two groups are compatible
+when their \(T_C\)'s are disjoint and their original labels
+satisfy the original exclusions. Thus for group weights \(w_C\)
+write
+\[
+ Z_B(w)=\sum_{\substack{\text{compatible groups}\\
+                           \bigsqcup_C T_C=B}}\prod_C w_C .
+\]
+In particular \(Z_B(k^B)=S(\sigma^B)\). A group may read an
+island outside \(T_C\). Its coefficient changes under another
+repair only if \(Y_C\) meets the repaired footprint.
+
+We give the absolute estimate used to process exclusions. For
+a finite footprint \(U\) assume \(|w_C|\le v_C\), with
+\(w_C=k_C^B\) whenever \(Y_C\cap U=\varnothing\). There is an
+expansion of \(Z_B(w)\) into terms of the form
+\begin{equation}\label{suncond:leaf}
+ c_{\mathcal L} S(\sigma^{B\setminus T_{\mathcal L}}),\qquad
+ T_{\mathcal L}=\bigsqcup_{C\in\mathcal L}T_C .
+\end{equation}
+Each successive group in \(\mathcal L\) meets \(U\) or a previously
+added footprint \(Y_C\cup\bigcup_{i\in T_C}P_i\).
+The union of these footprints for a single group is connected,
+by the incidence definition. There are constants \(a>0\) small
+and \(D_0>0\) large, independent of the field and both grids,
+such that for \(\eta=g^{10}\),
+\begin{equation}\label{suncond:queue}
+ \sum_{\mathcal L}|c_{\mathcal L}|
+       \exp\left(a\sum_{C\in\mathcal L} y_C
+                         -D_0\sum_{C\in\mathcal L}p_C\right)
+                   \le e^{\eta |U|}.
+\end{equation}
+The sum includes separate records and the term with no new
+group. For that term the coefficient is one.
+
+To prove this, first note
+\begin{equation}\label{suncond:group}
+ \sup_x\sum_{C:\,x\in Y_C}
+       2v_C e^{(a+\eta)y_C-(D_0-\eta)p_C}\le 1-e^{-\eta}.
+\end{equation}
+Bound a group by a connected set of elementary footprint
+vertices and its distinct island vertices, with weights
+\(v_\alpha e^{(a+\eta)|Y_\alpha|}\) and
+\(e^{-(D_0-\eta)|P_i|}\). Each island occurs at most once.
+At most one island hits any cell. Choose \(a<a_0/4\) and
+\(D_0\) sufficiently large. Even with another small fixed
+exponent on each vertex size the combined hit is then below
+the tree threshold in the proof of \eqref{sunir:kp}.
+Root at an elementary vertex hitting \(x\). Summing the
+descendants costs at most the spare exponential in its size.
+Thus the left side of \eqref{suncond:group} is
+\(O(e^{-c' g^{-\eps}})\), proving the assertion.
+
+Process a specified \(x\in U\). Replace by \(k_C^B\) all the
+weights for which \(x\in Y_C\), in a fixed order. The completely
+replaced term has the same property for \(U\setminus\{x\}\).
+Telescope the difference at one group \(C\). This contributes
+its weight difference, bounded by \(2v_C\), times a new
+partition polynomial for \(B\setminus T_C\). In it take
+the partially replaced weights, setting to zero the ones
+incompatible with \(C\). The new weights differ from
+\(k^{B\setminus T_C}\) only on groups meeting
+\[
+             U'=U\cup Y_C\cup\bigcup_{i\in T_C}P_i .
+\]
+Indeed an exclusion between remaining labels and \(C\) needs
+an actual support intersection. A change from the new repair
+needs a read in a repaired island. Thus the recursion terminates
+by decreasing first \(|B|\), or at the same \(|B|\) decreasing
+\(|U|\). The initial value for empty \(U\) is the full
+\(S(\sigma^B)\). By induction the left side of
+\eqref{suncond:queue} is at most
+\[
+ e^{\eta |U|}
+  \left(e^{-\eta}+\sum_{C:\,x\in Y_C}
+       2v_C e^{(a+\eta)y_C-(D_0-\eta)p_C}\right)
+             \le e^{\eta |U|}.
+\]
+This proves \eqref{suncond:leaf}--\eqref{suncond:queue}.
+Countable weight replacements are justified by absolute
+summability at fixed volume, directly by the elementary
+majorants, or by taking limits of the telescoping sum at one
+stage before proceeding to the next. It is essential here
+that the comparison at a leaf uses the full positive density
+as in \eqref{suncond:deletion}. There is no lower bound on a
+single forced activity or on a restricted sum.
+
+\para{A bound for the exceptional sets}
+For a deterministic nonempty
+set \(U\) of small cells, and a subset \(A\) of large cells,
+let \(\ell(U,A)\) be the length of a shortest tree joining
+a chosen small cell in each member of \(A\) to the set \(U\)
+contracted to one point. Use the full small cell neighbor graph
+and allow intermediate vertices. The chosen cell is fixed
+in advance for each large cell. Write
+\[
+ M(A)=|A|+\sum_{x\in P(A)}(|h_x|^2-1)_+ ,
+\]
+where \(|A|\) here counts large cells and \(P(A)\) is their
+index-distance 10 neighborhood in large cells, with \(x\)
+in this sum denoting a lattice site. If \(|U|\le C_* g^{-9}\) and
+\(b_2,b_3>0\) are fixed, define
+\begin{equation}\label{suncond:R}
+ \mathfrak R(U)=
+ \sum_{\varnothing\ne A\subset\{\text{bad large cells}\}}
+        \exp\{b_2 g^{-5}M(A)-b_3\ell(U,A)\}.
+\end{equation}
+For \(\theta=g^5\) one has
+\begin{equation}\label{suncond:fraction}
+             \E\mathfrak R(U)^{2\theta}
+                         \le e^{-c g^{-\eps/2}}
+\end{equation}
+for sufficiently small \(g\) at fixed \(C_*,b_2,b_3\). In
+particular the constants may be chosen independently of the
+separation of two parts of \(U\).
+
+Indeed use subadditivity at exponent \(2\theta<1\), then
+Cauchy--Schwarz, \eqref{suncond:many} and
+\eqref{suncond:tail}. The expected weight of a fixed set of
+\(d\) bad cells, before the tree exponential, is at most
+\(e^{-c' g^{-\eps/2}d}\). The volume factor
+\(C J^3 d\) is multiplied by \(O(e^{-c/g^2})\) in the scalar
+log moment. To sum the tree weight, a tour of a shortest tree
+in the contracted graph gives a tree on the \(d\) chosen points
+and the root with total metric length at most twice the original
+one. There are at most \((d+1)^{d-1}\) labeled trees by the
+tree code, and summing ordered distinct choices allows division
+by \(d!\). Each edge to a child costs at most
+\(C(1+|U|)\theta^{-3}\) in the sum over that child, since
+distances in the contracted metric either use the root or
+are the original distances. This leaves only a fixed power of
+\(g^{-1}\) per vertex, which proves \eqref{suncond:fraction}.
+
+\subsection{Uniform conditional moments of microscopic words}
+
+For a fixed microscopic word \(F\), without auxiliary readings,
+let \(F_m=\E(F\mid\sigma_m)\), with
+\(\sigma_m\) the measured field. The same notation covers
+products of words on disjoint boxes, counted as one derivative
+in the union of test directions. For every finite \(p\ge1\),
+one has
+\begin{equation}\label{suncond:moment}
+     \|F_m\|_p\le C_{F,p,g_*}g_m^{-A},
+                \qquad 0\le m\le n
+\end{equation}
+for a fixed \(A\) independent of \(p\).
+Here and in the proof the number, smooth norms and sizes of
+the fixed support boxes are bounded, while their centers and
+mutual separations may vary. We allow \(n,T\) sufficiently large
+for these boxes and the ultraviolet construction.
+
+To see the point of the estimate, the unconditioned absolute
+moment of a microscopic current word can contain a diverging
+current contact. Conditioning on the measured fields and
+estimating across levels avoids paying such a contact in
+\eqref{suncond:moment}.
+
+For \(m<n\), conditional expectation of the generating
+exponential \(\exp A_{n,T}(\tau)\) at the measured field equals
+\begin{equation}\label{suncond:conditional}
+ \exp\{R_{n,m}(\tau)+L_m(\sigma_m,\tau)-L_m(\sigma_m,0)\}
+                  \frac{S(\sigma_m,\tau)}{S(\sigma_m,0)}.
+\end{equation}
+Here \(L_m\) contains the masked \(\Phi,E\), and \(R_{n,m}\)
+is the difference of extracted pure terms down to level \(m\)
+including the subtractions in \eqref{sunloc:G}. This follows
+from equality of the actual blocked densities and the
+test-independent Markov kernels. For complex amplitudes the
+formula and its derivatives hold on a common set of full measure,
+by a countable dense set of amplitudes and analytic continuation
+on the finite family of tests. At fixed finite \(n,T\) the
+conditional microscopic exponentials have all the requisite
+local absolute moments almost everywhere by the quartic tail.
+
+On a sufficiently small fixed polydisc of the test amplitudes,
+independent of \(m,n,T\), the terms \(R_{n,m}\) are bounded by
+\(C_{g_*}g_m^{-C}\), and at \(m=0\) by a constant depending on
+\(g_*\) and the fixed tests. Indeed the subtracted series is
+bounded by the proof of Corollary~\ref{sungas:contacts}, using
+the fixed supports for the derivative integrals. The additionally
+subtracted leading contacts for levels below \(m\) cost at most
+\(C_{g_*}\sum_{j<m}(1+j)^C a_j^{-1}\), also polynomial in
+\(g_m^{-1}\). The same local polynomial bound holds for the
+change of \(L_m\). Sum the through-site estimates over the
+native sites in the supports with the bounded projection halo.
+There are at most \(C_{g_*}(1+a_m^{-3})\) such sites, and a
+polynomial in \(1+\log(1/g_m)\) suffices to pass from anchors
+to hits. Thus every fixed derivative at zero of the exponential
+factor of \eqref{suncond:conditional} costs at most a polynomial
+in \(g_m^{-1}\). In this argument we differentiate at zero
+where its exponent vanishes.
+
+Take \(m\ge m_0\) sufficiently large for
+Lemma~\ref{suncond:repair}. Let \(U\)
+consist of the small cells meeting the projected test supports
+with their bounded halo. Increase it if needed to be nonempty.
+Then \(|U|\le C_{g_*}g_m^{-9}\). In the group representation
+of \(S(\sigma_m,\tau)\), the weights differ from the unperturbed
+ones only for groups meeting \(U\).
+Applying \eqref{suncond:leaf} with \(B=I\) gives
+\begin{equation}\label{suncond:Smark}
+ \sup_\tau\left|\frac{S(\sigma_m,\tau)}{S(\sigma_m,0)}-1\right|
+                   \le e^{\eta|U|}\mathfrak R(U)
+\end{equation}
+with suitable fixed constants in \eqref{suncond:R}.
+Indeed the empty record gives exactly \(S(\sigma_m,0)\).
+In detail, for each nonempty record take \(A\) to be the bad
+cells of the deleted islands. The connectivity of each added
+group to the previous footprints implies
+\(\ell(U,A)\le C\sum_{C\in\mathcal L}(y_C+p_C)\), since
+each island footprint is connected. Reserve a fraction of the
+positive size exponent in \eqref{suncond:queue} for this length.
+The lost factors \(\exp(C\sum p_C)\) cost at most
+\(\exp(C J^3 |A|)\), since the deleted indices are disjoint.
+Use \eqref{suncond:deletion} on the remaining full partition
+sum and enlarge \(b_2\). Sum the absolute records by
+\eqref{suncond:queue}, first at each fixed \(A\). This proves
+\eqref{suncond:Smark}. All bounds are on the full polydisc,
+and one exceptional set suffices for them.
+
+By \eqref{suncond:fraction} and Markov's inequality with
+exponent \(2\theta=2 g_m^5\), except with probability
+\(e^{-c g_m^{-\eps/2}}\) one has
+\(\mathfrak R(U)\le e^{-c g_m^{-\eps/2}}\), decreasing \(c\)
+if necessary. Since \(\eta=g_m^{10}\), the right side of
+\eqref{suncond:Smark} is then at most \(e^{-c' g_m^{-\eps/2}}\).
+Cauchy's formula and the preceding estimates give
+\[
+ |F_m|\le C g_m^{-A_0}
+     \quad\text{off an event of probability at most }
+                            e^{-c g_m^{-\eps/2}}
+\]
+for a fixed power \(A_0\). To pass from this assertion to a
+moment bound use the actual Markov chain. With
+\(p_m=p+m-l\) for a starting level \(l\ge m_0\), and
+\(B_m=\|F_m\|_{p_m}\) for \(l\le m\le n\), we have
+\begin{equation}\label{suncond:bootstrap}
+ B_m\le C g_m^{-A_0}+
+       \exp\left(-\frac{c g_m^{-\eps/2}}{p_m(p_m+1)}\right) B_{m+1}.
+\end{equation}
+Indeed \(F_m=\E(F_{m+1}\mid\sigma_m)\). On the exceptional
+event use H\"older with the next moment followed by conditional
+Jensen. All constants before the exponential are independent
+of \(m,n,T\).
+
+At the bare level \(B_n\le C(1+p_n)^{A_1}g_n^{-A_1}\) for
+a fixed \(A_1\). For example, integration by parts in \(h_x\)
+against \(|h_x|^{j-2}h_x\), for \(j\ge2\), gives
+\[
+ 4\lambda\,\E |h_x|^{j+2}
+       \le C \E |h_x|^j+C (1+j)\E |h_x|^{j-2}.
+\]
+After multiplying by \(g_n^2\), the bounded mass and radius
+terms give the first summand. The kinetic term is nonnegative
+in expectation by H\"older and translation invariance, since
+\(\E |h_x|^{j-1}|h_y|\le\E |h_x|^j\).
+The radial integration by parts has no boundary contribution
+by the microscopic quartic. Hence
+\(\||h_x|\|_{j+2}\le C(1+j)^{1/4}\).
+Each summand of a word is polynomial in finitely many scalar
+fields with bounded links. Its test factors, number of sites
+and contact coefficients grow at most polynomially in \(g_n^{-1}\)
+for a fixed order. This proves the asserted bare bound.
+For \(m=l+j\), \(g_m=g_l L^{-j/2}\). In the iteration of
+\eqref{suncond:bootstrap} the coefficient at this level,
+for \(j>0\), is bounded above by its last factor
+\[
+         \exp\left(-\frac{c L^{(j-1)\eps/4}}
+                               {(p+j-1)(p+j)}\right).
+\]
+This beats every exponential in \(j\), uniformly in the
+starting level. With \(A=\max(A_0,A_1)\) the iteration gives
+\(B_l\le C_{F,p,g_*}g_l^{-A}\) independently of \(n,T,l\).
+Conditional Jensen from \(m_0\) to lower levels proves
+\eqref{suncond:moment} there too. The finitely many depths
+below \(m_0\) are covered by the bare estimate.
+
+\subsection{A local replacement before passing to the limit}
+
+For \(m_0\le m<n\) there is a bounded gauge-invariant
+function \(\widehat F_m\) of \(\sigma_m\) in the original
+box enlarged by one terminal unit such that
+\begin{align}
+   \|\widehat F_m\|_\infty &\le C g_m^{-A},
+                                                   \notag\\
+   \|F_m-\widehat F_m\|_p
+       &\le C_p e^{-c_p g_m^{-\eps/2}} .
+                                         \label{suncond:replace}
+\end{align}
+At two boxes of distance \(d\ge5\) there is also
+\begin{equation}\label{suncond:double}
+ \|(FG)_m-\widehat F_m\widehat G_m\|_p
+                  \le C_p e^{-c_p g_m^{-\eps/2}}
+\end{equation}
+with exactly the same replacements. These hold for all finite
+\(p\ge1\), with the same uniformity as in \eqref{suncond:moment}.
+
+To construct the replacement take the Taylor derivative defining
+\(F\), this time on just the exponential in
+\eqref{suncond:conditional}. Retain \(R_{n,m}\) in full.
+Of the changes to \(L_m\), keep only those for which the
+whole support, including external points and predicate halos,
+lies in the enlarged box. The bound on the derivatives of the
+exponential applies to this sublist as well. By
+Theorem~\ref{sungas:theorem} the result is gauge invariant.
+
+Here are details on the range of this rule. An external point
+retained by projection moves in the native support by at most
+a constant times \(a_m\) in physical distance from the point
+it records. Indeed the displacement is bounded by
+\(C_L\sum_{j\ge m}a_j\), using the physical points of
+all original reads and projecting their containing cells.
+A change needs at least one read in the test support.
+Every prescribed short term has physical radius
+\(O_L(a_m R)\), which tends to zero. An omitted change can
+therefore only be in \(E\) and has cover cost
+\(d_R\ge c/(a_m R)\). Sum over hits at the projected
+test supports, using a fraction of the cover exponential
+to pass from anchors to hits as in \eqref{suncond:hit}.
+This bounds all omitted changes in the exponent on the
+polydisc by
+\[
+                     C g_m^{-C} e^{-c/(a_m R)} .
+\]
+The cost of taking any fixed derivative of the change
+of the exponential at zero is again at most a polynomial
+times this bound. Indeed the derivatives there are fixed
+polynomials in the derivatives of the exponent and the
+exponent vanishes at zero, for both lists.
+
+For a pair use the same rule allowing a kept label to
+be in either one of the two enlarged boxes. The other
+changes have the same long cover estimate. The pure
+exponent \(R_{n,m}\) splits exactly since each quadrature
+uses single-point jets and the contacts are integrals
+at a point. Hence differentiation of the retained
+exponential gives the product of the individual replacements.
+On the high probability event of \eqref{suncond:Smark},
+Cauchy's formula for the forced ratio minus one, followed
+by the product rule, bounds the remaining error by
+\(C g_m^{-C}e^{-c g_m^{-\eps/2}}\) in either case. On its
+complement use H\"older with \eqref{suncond:moment} at
+\(2p\) and the sup bounds for the replacements. Since
+\(1/(a_m R)\gg g_m^{-\eps/2}\), this proves
+\eqref{suncond:replace} and \eqref{suncond:double}.
+
+\subsection{Transfer of conditional decay}
+
+\begin{proof}[Proof of Theorem~\ref{suncond:theorem}]
+Let \(X=P F\), \(Y=Q G\), and let \(j\) be the largest
+fixed measured level in \(P,Q\), taking zero when absent.
+All fixed moments of \(P,Q\) are uniformly bounded. For
+\(n>j\) use the bounded scalar predictors and the fixed
+Gaussian moments at each of these meshes, then H\"older.
+For \(j\le m\le n\), the Markov property gives
+\[
+ \E_V X=\E_V(P F_m),\qquad
+ \E_V(XY)=\E_V\big(PQ(FG)_m\big).
+\]
+Indeed the conditional expectation of the microscopic word
+given all fields from mesh \(m\) down through mesh zero
+is \(F_m\). These formulas also hold when conditioning just
+on \(V_B\). At \(m=j\) use \eqref{suncond:moment} and
+H\"older to obtain the uniform \(p\)-moment in
+\eqref{suncond:local}, also for the product on separated
+boxes. This deals with bounded distances in the theorem.
+
+Consider \(d\ge5\) and take \(m\) least above or equal to
+\(\max(j,m_0)\) such that
+\[
+                     g_m^{-\eps/2}\ge(1+d)^2 .
+\]
+In particular \(g_m^{-1}\le C(1+d)^{4/\eps}\). If \(n>m\)
+put \(X'=P\widehat F_m\), \(Y'=Q\widehat G_m\).
+These local observations have fourth norms bounded by
+\(C(1+d)^{C'}\). By \eqref{suncond:replace},
+\eqref{suncond:double}, H\"older and conditional Jensen,
+\begin{align*}
+ &\|\E_V(X-X')\|_2+\|\E_V(Y-Y')\|_2
+                +\|\E_V(XY-X'Y')\|_1 \\
+ &\hspace{4cm}{}\le C e^{-c'(1+d)^2}.
+\end{align*}
+The same estimate holds given \(V_B\). Here we use
+\((FG)_m\) for the joint moment. Replacing it directly by
+\(F_mG_m\) would require a separate estimate.
+The \(L^1\) error in the conditional covariance is therefore
+at most \(C e^{-d}\) by Cauchy--Schwarz, absorbing fixed
+polynomials and allowing the prefactor to depend on \(c'\).
+If \(n\le m\) use \(X'=X,Y'=Y\) instead. The bare moment
+bound at level \(n\) and H\"older give the same polynomial
+bound on the fourth norms, since \(g_n^{-1}\le g_m^{-1}\).
+
+Apply the fourth-norm version of \eqref{odd:conditionalcov}
+and the second-norm version of \eqref{odd:localized}
+to \(X',Y'\) on their boxes enlarged by one. The distance
+loss is at most two. For the local mean use radius \(d-1\)
+around the enlarged box. Passing from the resulting subset
+of \(B\) to \(B\) costs at most a factor two in first norm,
+by the tower identity and Jensen. Absorbing the polynomial
+factors in a fixed fraction of the rate gives
+\eqref{suncond:cov} and the first-norm version of
+\eqref{suncond:local}. Interpolation with the uniform fourth
+moment gives the asserted second-norm version.
+
+The centering from Section~\ref{odd:coordinates} applies
+also to these integrable words by symmetry. Hence the
+unconditional estimate follows. For \(q=3\) take an odd
+positive-time polynomial vector \(f\) in the ordinary scalar
+and current hierarchy, using compact tests. At each fixed
+large real shift \(s\), the pairing with its reflection is
+the limit of the corresponding pairings of microscopic
+words on disjoint halves. The translated profiles may use
+arbitrary real centers. All integral contacts split into the
+two words. The bound just proved yields
+\[
+              0\le(f,e^{-s\mathsf H} f)
+                      \le C_f e^{-c r_* s}.
+\]
+Here periodic distances agree with the cover distances
+once \(T\) is large enough at that shift, and the constant
+is independent of \(s\). This passes to joint subsequences
+and to either order of limits whenever the hierarchy is
+obtained in that way. The spectral measure of \(f\) therefore
+vanishes below \(c r_*\). Such vectors are dense in the
+odd subspace by applying the odd projection to the ordinary
+polynomial classes. Section~\ref{sunsp:section} supplies the
+semigroup and parity symmetry. This proves \eqref{suncond:odd}.
+\end{proof}
+
+\subsection{A continuous time generator for the charged observations}
+\label{suncond:charged}
+
+The nonzero charges in Corollary~\ref{sunbar:sector} have
+a spectral interpretation. The following statement keeps
+the fixed block resolutions. The additional vectors refer
+to observables averaged over a positive physical range.
+
+\begin{corollary}\label{suncond:baryon}
+After a further extraction one can isometrically include the
+reflection space of Proposition~\ref{sunbar:limits} in an
+enlarged space with a strongly continuous semigroup of forward
+time translations. The ordinary scalar and current sector
+retains its translations. For the generator \(\mathsf H_{\rm ext}\),
+\begin{equation}\label{suncond:chargedgap}
+    \mathsf H_{\rm ext}|_{\mathcal H_k}\ge c r_* I
+                      \qquad(0\ne k\in q\Z).
+\end{equation}
+Here \(\mathcal H_k\) denotes the space transforming by
+\(e^{ik\theta}\) under global phase. Each such space is nonzero.
+For \(q=3\) the same spectral bound holds on the entire odd
+subspace of this enlargement.
+\end{corollary}
+
+\begin{proof}
+We give the details of the change in the continuity argument
+of Section~\ref{sunlight:space}. In the microscopic reflection
+form use positive-time generators
+\[
+                Y_{n,T}=\mathcal L_n(P)\, F
+\]
+for the mixed words above with \(P\) a finite word in the
+determinants and their conjugates, including \(1\). Use
+the lift of the whole product in the sense of
+Section~\ref{sunbar:section}. Its support with margin and
+all the ordinary test supports are in the open positive
+half. We can also include the bounded terminal generators
+of \eqref{sunlight:word} when using that enlargement.
+For one such generator let
+\[
+          q_{n,T}(s)=\langle(\Theta Y_{n,T})\,\tau_sY_{n,T}
+                                      \rangle_{n,T}
+\]
+with microscopic shifts. For each integer \(k\ge0\),
+\(q_{n,T}(2k)\) equals the pairing with the positive word
+shifted by \(k\) and the opposite word its reflection.
+Both shifted lifts use the aligned grids. Their cones are
+disjoint, so the pairing uses just one joint Markov history.
+It is uniformly bounded independently of \(k,n,T\) once the
+period is large enough at that shift. Indeed use the uniform
+conditional moments of \eqref{suncond:moment} at the finest
+fixed measured level and H\"older on the measured factors.
+The same argument works for any strictly separated supports,
+including at \(k=0\). When the vector is of nonzero charge
+or odd at \(q=3\), Theorem~\ref{suncond:theorem} gives
+\[
+                    |q_{n,T}(2k)|\le C_Y e^{-2c r_* k}.
+\]
+For an odd projection use the finite linear combination of
+the original words and their charge conjugates.
+
+For continuity we also need one step \emph{backward} into
+the positive-time margin. Choose \(M\) larger than every
+level used by \(P\) and \(\eta=a_M\) less than half the
+margin. At shift \(-2\eta\) use the word translated by
+\(-\eta\) and its reflection. The two lifts can now use
+different grids below level \(M\). Through the transition
+to level \(M\) the grids agree, since both shifts are
+integer multiples of \(a_M\). The kernels down to that
+mesh respect these translations and reflection. In
+particular one may use one common chain to level \(M\).
+From there use separate shifted kernels for the two lifts.
+To check this identity, first condition on the microscopic
+fields. The two translated cones of auxiliary reads are
+disjoint. Their random choices through level \(M\) have
+independent marginals under the common sampling, and all
+remaining reads can be averaged separately on the two
+shifted grids. This gives exactly the product of the two
+lifts. Conditional on \(\sigma_M\) both lower-grid averages
+are bounded by fixed constants, by the predictor cap,
+fixed Gaussian moments and the strict inequality between
+\(M\) and the largest observed level. The ordinary words
+are conditioned at \(M\) as a joint derivative on disjoint
+supports. Applying \eqref{suncond:moment} here gives
+\[
+                         |q_{n,T}(-2\eta)|\le C_Y .
+\]
+All these bounds for a single word are uniform on fixed
+support boxes at unit smooth test norms. They thus carry
+the product of squared test norms by multilinearity. For
+the bounded terminal functions they also carry their squared
+supremum norm.
+
+On each fixed interval \([-2\eta,2k]\) with \(k\ge1\),
+site and link reflection positivity give nonnegativity and
+logarithmic convexity at every microscopic step, as in
+Section~\ref{sunlight:space}. The lift here is a function
+of the microscopic variables. A strict support margin
+ensures membership in the required half spaces for all
+sufficiently large \(n,T\). The polynomial growth causes
+no restriction at fixed volume by the quartic tails.
+Ordinary convexity and the two endpoint bounds give a
+uniform norm bound for every intermediate translate and
+a uniform slope bound on each compact interior interval.
+Thus \eqref{sunlight:continuity} holds for these generators
+as well. In particular no margin of one full step of the
+coarsest observed grid is required.
+
+Extract joint Gram entries of their forward translates at
+times in \(\Z[1/L]\), using countable dense sets of tests
+on fixed boxes with fixed positive margins, as in
+Section~\ref{sunlight:space}. Include the countable words
+of Proposition~\ref{sunbar:limits}. If the limits there
+are iterated, first take a diagonal sequence preserving
+the given Gram entries. Cauchy--Schwarz, multilinearity
+and the bounds above extend the Gram limit to all tests
+and to all real nonnegative shifts, preserving positivity
+and the original entries. This constructs the enlarged
+space by completion modulo zero norms. The simultaneous
+phase action and charge conjugation preserve the limiting
+form and commute with translations. In particular the
+circle acts strongly continuously. Each determinant word
+is a charge eigenvector. On the continuous functions of
+compactified terminal variables the phase action is continuous
+in supremum norm. Its Fej\'er sums converge in this norm,
+hence also in the Gram norm by the bounds above. Thus finite
+sums of charge eigenvectors are dense.
+
+For a finite sum \(f\) of translated generators the form
+\(q_f(s)=(f,\tau_s f)\) is nonnegative by the half-shift
+identity and bounded uniformly for \(s\ge0\) by the
+individual bounds and Cauchy--Schwarz. Reflection gives
+\(
+ |q_f(s)|^2\le q_f(0)q_f(2s).
+\)
+Iteration gives \(q_f(2s)\le q_f(0)\), so translations
+act on the quotient and extend as symmetric contractions.
+They are strongly continuous by \eqref{sunlight:continuity}
+and have a nonnegative self-adjoint generator. For the
+ordinary words the construction coincides with their
+original translations by convergence on moving smooth
+tests. All the nonzero charge vectors of
+Corollary~\ref{sunbar:sector} retain their norms.
+For the projection of any generator to a nonzero charge,
+or to odd parity at \(q=3\), the exponential bound at \(2k\)
+for all positive integers \(k\) rules out spectral weight
+below \(c r_*\). This exclusion is preserved under all
+translations, sums and closure. Apply the sector projections
+to the generating set to conclude \eqref{suncond:chargedgap}
+and the odd assertion.
+\end{proof}
+
+\subsection{The exact low-energy subspace}
+\label{suncond:residual}
+
+Take the enlargement just constructed, including all the
+bounded terminal generators specified in \eqref{sunlight:word}.
+For \(q=2\) one may use the same definition. Choose a fixed
+integer \(b_0'\) so large that any finite set of terminal
+links with both endpoints in times \(>b_0'\), together with
+their site variables, has its enlarged microscopic reads
+in times \(>2\). Call these link sets admissible. Use the
+residual variables of Section~\ref{odd:coordinates} and denote
+a limiting probability law of \(V\) by \(\nu_V\). We will use
+convergence in total variation on every fixed finite link set.
+We verify this mode of extraction below.
+
+For a closed path \(C\) of residual links in an admissible
+set let
+\[
+              W_C=\Tr\!\left(\prod_{e\in C} V_e\right)
+\]
+with inverses for negative orientations and trace in the
+defining representation of \(H_0=SU(q-1)\). For \(q=2\) use
+the constant one. Let \(\mathcal K\) be the closed span in
+the enlarged space of the vectors of finite products of
+these traces, including the empty product. Denote by
+\(\tau_j\) forward translation by \(j\) terminal units, and
+by \(\Theta\) complex conjugation and time reflection with
+the usual reversal of temporal orientations.
+
+\begin{theorem}[Reduction below the broken-sector scale]
+\label{suncond:reduction}
+The space \(\mathcal K\) reduces the time translations and
+\begin{equation}\label{suncond:complement}
+       \mathsf H_{\rm ext}|_{\mathcal K^\perp}
+                                      \ \ge\ c r_* I .
+\end{equation}
+On \(\mathcal K\) the inner product on trace products and
+the unit time step are determined by the residual law,
+\begin{equation}\label{suncond:residualpair}
+     ([f],e^{-\mathsf H_{\rm ext}}[h])
+                     =\nu_V\big((\Theta f)\tau_1 h\big),
+       \qquad ([f],[h])=\nu_V\big((\Theta f)h\big).
+\end{equation}
+In particular the spectral subspace below \(c r_*\),
+including all zero modes, lies in \(\mathcal K\).
+
+There is a strictly positive lower bound on the generator
+on the vacuum complement of this enlargement if and only if
+there is a number \(\gamma>0\) such that for every single
+closed path \(C\) as above, with \(f=W_C\),
+\begin{equation}\label{suncond:trace}
+  \limsup_{j\to\infty}
+   \left|\nu_V\big((\Theta f)\tau_{2j} f\big)
+                            -|\nu_V(f)|^2\right|^{1/(2j)}
+                                             \le e^{-\gamma}.
+\end{equation}
+The resulting lower bound is \(\min(\gamma,c r_*)\).
+No uniform prefactors in the paths are required. Individual
+paths may repeat edges.
+\end{theorem}
+
+This reduction concerns the actual residual marginal with
+the scalar and all broken directions integrated. No equality
+with a pure Wilson measure is assumed. The criterion is
+sufficient for the ordinary scalar and current space as well.
+We make no assertion of necessity on that smaller space.
+
+\begin{proof}
+\para{Finite-set densities}
+At a fixed \(g_*>0\) let the underlying sequence of depths
+and periods be indexed by \(i\). We may pass to a further
+subsequence without changing the Gram limits. On any fixed
+finite set of terminal sites and links the last transition
+gives a mixture of product densities with scalar means in
+a fixed compact ball and link centers in the compact group.
+The Gaussian variance and the normalized group noise law
+are fixed. This family of product densities is compact in
+\(L^1\) by continuity in the centers. So is its closed
+convex hull, by taking finite nets of the family and then
+of their finite-dimensional convex hulls. Thus we may take
+limits in total variation on every fixed finite set at once.
+
+The scalar gauge choice and the sections
+\eqref{odd:coset}, \eqref{odd:outside} give local measurable
+maps to \(V\) on each finite set of links with its endpoints
+included. The residual marginals inherit this convergence.
+Write \(\nu_i\) for their finite-volume laws and \(\nu_V\)
+for the resulting consistent limit on the cover. Every
+finite-dimensional law, including the limit, has a density
+against product Haar on \(H_0\). Indeed after the site gauges,
+the reference link Haar measures disintegrate over the first
+columns with residual probability Haar in each fiber.
+Absolute continuity is preserved by convergence in total
+variation. This applies to unions of a finite admissible
+set and its reflection as well.
+
+The residual laws are invariant under independent \(H_0\)
+site gauges and under the lattice symmetries. For the first
+assertion use the remaining gauges after the scalar directions
+have been removed, extending them constantly on the finer
+blocks as in Section~\ref{odd:coordinates}. This preserves
+the joint law and all separately gauge-invariant observations.
+For the second use the original kernels and the link reversal
+property of the two sections. In particular conditional
+expectation onto \(V\) commutes with reflection, as does
+expectation onto a finite link set provided one reflects
+that set as well.
+
+\para{Residual vectors}
+For an admissible \(B\) and a bounded Borel gauge-invariant
+function \(h(V_B)\), its lift is defined just as for bounded
+terminal functions. Disjointness of the enlarged reads
+on opposite sides gives the reflection seminorm bound
+\[
+       \|[h]\|_{\mathrm{refl},i}^2
+                =\nu_i\big((\Theta h) h\big)
+                \le \|h\|_{L^2(\nu_i)}^2 .
+\]
+This applies to differences as well. The composition with
+the terminal fields is invariant almost everywhere under
+their original gauges, by invariance under the induced
+residual gauges. Approximate this composition in the limiting
+terminal \(L^2\) space by continuous functions on the finite
+products of compactified site spaces and compact links, then
+average over the original site gauges. The approximation
+can be taken uniformly bounded and supported on the same
+variables. By local total variation convergence these
+fixed approximants have the same limiting errors along
+the sequence. Thus \([h]\) exists in the enlarged space,
+with the indicated reflection formula in the limit.
+The same argument works jointly with all fixed generators
+by Cauchy--Schwarz in the reflection form. Forward integer
+translation gives exactly the translated residual vector.
+
+In fact these vectors are in \(\mathcal K\). Continuous
+invariant functions of the residual links are dense among
+invariant \(L^2\) functions, by averaging. On a finite
+graph products of traces of closed paths, together with
+constants, span a self-adjoint algebra separating the gauge
+orbits. To see separation, choose a spanning tree in each
+component and make its links identity. The remaining link
+matrices are determined up to simultaneous conjugation by
+the traces of all words in them and their inverses. Indeed
+for two tuples take the compact closure of the subgroup
+generated by the corresponding pairs in the product of two
+unitary groups. The two coordinate representations have
+equal characters on a dense subgroup and thus everywhere.
+By character orthogonality they are unitarily equivalent,
+and the implementing unitary can be multiplied by a phase
+to have determinant one. Each word used is a closed path
+with the tree transports included. Stone--Weierstrass on
+the compact orbit space gives the claim. This proves
+\eqref{suncond:residualpair} and shows that \(\mathcal K\)
+is invariant under \(e^{-\mathsf H_{\rm ext}}\). This
+operator is self-adjoint, so \(\mathcal K\) reduces it.
+The spectral calculus then gives reduction for all time
+translations and their generator.
+
+\para{A translated vector and its conditional mean}
+Fix a generator \(X=P F\) of the enlarged space before
+translation, and a large integer \(j\). Use the same letter
+for the joint observation, whose measured factor is lifted
+when forming the microscopic reflection vector. Set
+\(X_j=\tau_j X\). Let \(B\) consist of the terminal links
+anchored within \(j-b_1'\) of its translated box, for a
+fixed \(b_1'\) large enough that \(B\) is admissible.
+For fixed \(j\) the box and \(B\) are independent of \(i\)
+once the periods are sufficiently large. Write
+\[
+             u_i=\E_V X_j,\qquad v_i=\E(X_j\mid V_B)
+\]
+at cutoff \(i\). Each \(v_i\) may be taken invariant under
+site gauges of \(B\) by averaging, since \(X_j\) is separately
+gauge invariant and the induced gauges preserve the joint
+law. Theorem~\ref{suncond:theorem} gives a uniform fourth
+moment for \(v_i\). The two cones in the reflection
+pairing are disjoint for large \(i\). All terms in
+the squared norm below can therefore all be calculated
+with a single joint history. Subtracting conditional means
+gives
+\begin{align*}
+ \|[X_j]-[v_i]\|_{\mathrm{refl},i}^2
+  &= \E\big(\E_V((\Theta X_j)X_j)
+                      -(\Theta u_i)u_i\big)\\
+  &\quad+\E\big((\Theta(u_i-v_i))(u_i-v_i)\big)
+   \ \le\ C_X e^{-2c r_* j}.
+\end{align*}
+Indeed use \eqref{suncond:cov} at distance at least
+\(2j-O_X(1)\) in the first term, and Cauchy--Schwarz
+and \eqref{suncond:local} in the second. The constant is
+independent of \(j\).
+
+The functions \(v_i\) can vary with the cutoff. We show
+that at this fixed \(j\) this causes no loss in distance
+to \(\mathcal K\). First truncate \(v_i\) radially at a
+fixed \(M\), with reflection norm error at most \(C_X/M\)
+by its fourth moment. Write \(w_i\) for the truncated
+function. On the finite graph \(B\) use product Haar
+\(\lambda_B\). Pass to a subsequence on which \(w_i\)
+converges weak-\(*\) in \(L^\infty(\lambda_B)\) to a
+function \(w\), possible by separability of \(L^1\).
+The limit is invariant by the gauge averaging projection.
+Hence \([w]\in\mathcal K\).
+
+The joint law on \(B\) and its reflected copy, writing
+the second in reflected coordinates, has a density \(p_i\)
+converging in \(L^1(\lambda_B\otimes\lambda_B)\) to \(p\)
+by the finite-set result above. Put \(d_i=w_i-w\).
+Then
+\[
+ \|[d_i]\|_{\mathrm{refl},i}^2
+   =\int d_i(x)\overline{d_i(y)}\, p_i(x,y)\,
+                       \dd\lambda_B(x)\dd\lambda_B(y)
+                         \longrightarrow0.
+\]
+Indeed one can replace \(p_i\) by \(p\) using the fixed
+bound \(2M\) on \(d_i\), and then approximate \(p\) in
+\(L^1\) by finite sums of integrable simple tensors. For
+each tensor the limit follows by weak-\(*\) convergence.
+As the Gram entries for the fixed \(w\) converge along
+this subsequence, the triangle inequality yields
+\[
+     \operatorname{dist}\big(e^{-j\mathsf H_{\rm ext}}[X],
+                                    \mathcal K\big)
+             \le C_X e^{-c r_* j}+C_X/M .
+\]
+The left side is fixed by the original Gram limit, so
+we may send \(M\) to infinity separately at each \(j\).
+
+Since \(\mathcal K\) reduces the semigroup, the distance
+is the norm of the time translate of the orthogonal
+projection onto \(\mathcal K^\perp\). The spectral theorem
+now excludes energies below \(c r_*\) on each such projected
+generator. This remains true on their forward translates
+and closed span. These generate all of \(\mathcal K^\perp\),
+proving \eqref{suncond:complement}.
+
+\para{The trace criterion}
+By \eqref{suncond:residualpair} the expression inside absolute
+values in \eqref{suncond:trace} is the Laplace transform at
+\(2j\) of the positive spectral measure of the vector
+\([f]-\nu_V(f)[1]\). The displayed root condition is equivalent
+to absence of spectral weight below \(\gamma\) for that vector.
+It suffices to show that the centered \emph{single} traces
+span a dense subspace of the vacuum complement in \(\mathcal K\).
+Then \eqref{suncond:complement} gives the equivalence and rate.
+
+Here is an averaging argument for this last point. Suppose
+\(l=q-1\ge2\). On a finite connected graph in the allowed
+positive half, transport all the paths to a common basepoint.
+Enlarge the graph by two auxiliary plaquettes each having an
+edge used once, and absent from the other and from both
+connecting paths. Write \(R,S\) for their holonomies based
+back at this point. The pair has a law absolutely continuous
+with respect to Haar product measure, by finite-set absolute
+continuity and integration in the two indicated edges.
+Thus \(R,S\) have scalar joint commutant almost surely.
+Indeed a Haar \(R\) has simple spectrum and for a fixed
+eigenbasis a Haar \(S\) has all entries nonzero. The
+exceptions are null by the nontrivial real analytic
+discriminant and matrix entry functions on \(SU(l)\).
+
+For any such pair the operator
+\[
+                  \mathcal A X=(X+R X R^*+S X S^*)/3
+\]
+has norm strictly below one on the traceless Hilbert--Schmidt
+space. Equality on a unit vector would force all three terms
+equal by strict convexity, and the sphere is compact.
+Consequently for any two based holonomies \(A,B\),
+\[
+       l\Tr(A\,\mathcal A^m B)\longrightarrow \Tr A\,\Tr B
+                              \qquad(m\to\infty)
+\]
+almost surely and in \(L^2(\nu_V)\) by the uniform bound
+\(l^2\). The left side is a linear combination of traces of
+single paths with repeated edges. No independence from \(A,B\)
+is needed. Induct over a finite product using the bound \(l\)
+on every remaining factor. The reflection norm is bounded by
+the \(L^2\) norm, so centering gives the required density.
+The case \(q=2\) is immediate since the residual space then
+consists of constants.
+\end{proof}
+
+For \(q>2\), the low positive spectral windows of
+Theorem~\ref{sunlight:theorem} obtained on this enlargement
+must therefore occur in \(\mathcal K\) once \(g_*\) is small
+enough, since their upper endpoints are \(O(r_*^2)\).
+The bound \eqref{suncond:complement} does not establish
+\eqref{suncond:trace} for a nontrivial residual group.
+
+\subsection{A single bounded residual observable}
+
+The whole trace test can be packaged into one sequence of
+nonnegative numbers. Let \(\Lambda^+\) be the terminal lattice
+half space of times \(>b_0'\), fix any \(o\in\Lambda^+\),
+and choose \(0<\alpha<1\), for instance \(\alpha=1/2\).
+For two residual connections \(X,Y\) on this half space,
+define on the square-summable fields with values in
+\(\C^{q-1}\otimes\C^{q-1}\)
+\[
+ (A(X,Y) h)_x=\frac16\sum_{\substack{y\in\Lambda^+\\ |y-x|=1}}
+                (X_{xy}\otimes\overline{Y_{xy}})\,h_y,\qquad
+ \mathcal G(X,Y)=\Tr\big[(I-\alpha A(X,Y))^{-1}_{oo}\big].
+\]
+The nearest-neighbor sum uses the six coordinate directions.
+It gives a self-adjoint operator of norm at most one by
+unitarity and the row and column bounds. In particular
+\(\mathcal G\) is bounded by \((q-1)^2/(1-\alpha)\).
+Let \(V,\widetilde V\) be independent with law \(\nu_V\).
+Use \(V^+\) on \(\Lambda^+\), \(V^-\) the time reflected
+connection there, and \(V^{(2j)}\) the connection read
+\(2j\) units forward. Reflection of the connection includes
+orientation reversal, without conjugation of entries. Put
+\[
+      \Gamma_j=\E\mathcal G(V^{(2j)},V^-)
+                      -\E\mathcal G(V^+,\widetilde V^+).
+\]
+
+\begin{corollary}\label{suncond:resolvent}
+For every \(j\ge0\), \(\Gamma_j\ge0\), and
+\begin{equation}\label{suncond:resolventrate}
+ \lim_{j\to\infty}\Gamma_j^{1/(2j)}
+        =\big\|e^{-\mathsf H_{\rm ext}}\big|_{\mathcal K\ominus
+                                                    \C[1]}\big\|.
+\end{equation}
+The norm is zero on the zero space. In particular any value
+strictly below one for this limit implies a positive lower
+bound on the vacuum complement in the full enlargement.
+\end{corollary}
+
+\begin{proof}
+By the norm-convergent series for the resolvent and the
+trace on the tensor product, we have
+\[
+ \Gamma_j=\sum_{C:o\to o}(\alpha/6)^{|C|}
+   \left\|e^{-j\mathsf H_{\rm ext}}
+                 \big([W_C]-\nu_V(W_C)[1]\big)\right\|^2 .
+\]
+The sum is over all walks in \(\Lambda^+\) from \(o\) to
+itself, with all repetitions retained. Indeed the second
+expectation gives the product of the means by independence
+and the lattice symmetries. The sum is absolutely convergent
+even with the bound \(4(q-1)^2\) in each squared norm.
+Thus the limsup of the roots is at most the indicated operator
+norm. Conversely each walk gives a lower bound on the liminf
+by the top of the spectral support of the time step on its
+centered vector. Every allowed trace can be based at \(o\)
+by adjoining a path and its reverse. The centered vectors
+therefore have dense span by Theorem~\ref{suncond:reduction}.
+Their spectral supports detect every nonzero spectral
+projection of the restriction. This proves equality.
+\end{proof}
+
+No bound strictly below one in \eqref{suncond:resolventrate}
+is used in the conditional estimates or in the spectral
+exclusion on \(\mathcal K^\perp\).

@@ -74,3 +74,15 @@ $\sigma\simeq0.0787827041354$. It also checks
 decomposition of the two tangent projections in
 Lemma~\ref{sunbridge:shell}. The bracket computation does
 not evaluate a Wilson partition function.
+The further inequalities used for the sufficient criterion
+in Corollary~\ref{sunentropy:strong} are checked with rational
+intervals in \texttt{check\_sun\_entropy.py}.
+
+For the half-period translations in Section~\ref{sunskew:section},
+the program \texttt{check\_sun\_skew.py} uses integer interval
+arithmetic to verify eight successive bounds conditional on
+the initial ratio.
+\texttt{check\_sun\_small.py} tests finite determinants and
+volume powers in the small-side calculation.
+\texttt{check\_sun\_deep.py} and \texttt{check\_plane.py} test
+changes of variables, gluing and plaquette insertions.

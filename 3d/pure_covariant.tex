@@ -1,0 +1,301 @@
+\section{An annealed adjoint Green function estimate in three dimensions}
+\label{pureg:section}
+
+Here we prove a bound on an auxiliary inverse in the pure
+lattice theory. Its charged, nondynamical field has no mass
+term in the bare quadratic form. The proof is based on two
+small loops at each site. Their adjoint actions typically
+have no common almost-invariant vector at the scale of the
+link fluctuations. A sparsity estimate and a weighted energy
+inequality give exponential decay of the mean kernel norm.
+We distinguish this inverse from a physical connected
+two-point function at the end of the section.
+
+Let $G=SU(k)$, $k\ge2$, with a fixed bi-invariant metric
+and real Lie algebra $\mathfrak g$. Take any Gibbs measure
+of the pure Wilson model on $\Z^3$ with weight
+$\exp(\beta\sum_p\Rea\Tr U_p)$, $\beta\ge0$. This means that
+finite conditional probabilities are given by this weight on
+the plaquettes meeting the chosen links, relative to product
+Haar. All constants below may depend on $k$ and the metric.
+On site fields with values in $\mathfrak g$ set
+\[
+ (D_U v)_{xy}=v_x-\Ad(U_{xy})v_y,\qquad
+             L_U=D_U^*D_U ,
+\]
+summing once over positive links. A Dirichlet restriction
+to a finite set extends the field by zero and uses the
+same bonds, including the crossing ones.
+
+\begin{theorem}\label{pureg:theorem}
+Let $K_\kappa^U(x,y)$ be the kernel of
+$(L_U+\kappa I)^{-1}$ with $\kappa\ge0$, using the
+zero-mass Green function when $\kappa=0$. In infinite
+volume and in every finite Dirichlet restriction,
+\begin{equation}\label{pureg:green}
+ \E\|K_\kappa^U(x,y)\|_{\rm op}
+   \ \le\ C\exp\left(-\frac{c|x-y|_1}{\sqrt{1+\beta}}\right).
+\end{equation}
+The expectation is over the original gauge field law and
+the constants are uniform over its infinite-volume states.
+\end{theorem}
+
+\subsection{Two nearly commuting directions}
+
+For $u=(u_1,u_2)\in G^2$ define
+\[
+ a(u)=\min_{\|X\|=1}
+   \sum_{i=1}^2\|X-\Ad(u_i^{-1})X\|^2 .
+\]
+Here and below $\|\cdot\|$ denotes the fixed invariant norm.
+We need a small-set bound uniform even around degenerate pairs.
+Write $\mathrm{vol}$ for Haar measure and $B_R(u)$ for the
+product of two geodesic balls of radius $R$.
+
+\begin{lemma}\label{pureg:small}
+For $R_0>0$ smaller than the injectivity radius,
+\[
+ \lim_{\delta\downarrow0}
+  \sup_{0<R\le R_0}\ \sup_{u\in G^2}
+ \frac{\mathrm{vol}\{v\in B_R(u):a(v)<\delta R^2\}}
+      {\mathrm{vol}(B_R(u))}=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+At a fixed positive lower bound on $R$ this follows from
+Haar nullity of the set with $a=0$. The Gram determinant
+is analytic and nonzero for some pair. For example take a
+diagonal matrix of distinct eigenvalues and a phase times
+the cyclic permutation matrix, with phases chosen for
+determinant one. Their common traceless skew-Hermitian
+centralizer is zero.
+
+It remains to rule out sequences $R_n\downarrow0$, $u_n$
+and $\delta_n\downarrow0$ violating the assertion. Write
+$v_i=u_{i,n}\exp(R_n A_i)$ with $A_i$ in the unit ball of
+$\mathfrak g$. The scaled coordinate densities are bounded.
+Introduce the linear maps
+\[
+ T_n X= R_n^{-1}(X-\Ad(u_{i,n}^{-1})X)_{i=1,2}
+              \ \in\mathfrak g\oplus\mathfrak g .
+\]
+Use the convention in which the tuple has $i$-th component
+$R_n^{-1}(X-\Ad(u_{i,n}^{-1})X)$.
+Choose singular value decompositions, passing to a subsequence
+on which both orthonormal frames and all singular values
+converge, the latter in $[0,\infty]$. Let $K\subset\mathfrak g$
+be the span of the limiting right singular vectors with
+bounded singular values. Let $\mathcal R\subset\mathfrak g^2$
+be the span of the limiting left singular vectors whose
+singular values diverge. If $X\in K$, choose $X_n$ with
+the same coefficients in the corresponding bounded right
+frame. Then $X_n\to X$ and $T_n X_n$ tends to a fixed linear
+function $T X$. Conversely any limit of vectors $X_n$ with
+$T_n X_n$ bounded belongs to $K$. For any such sequence
+\[
+        P T_n X_n\longrightarrow P T X ,
+ \qquad P=\text{orthogonal projection onto }\mathcal R^\perp,
+\]
+because the divergent components have bounded output
+coefficients in a converging frame.
+
+We record the structure of the two limiting spaces. The
+bracket identity, component by component, is
+\[
+ (T_n[X,Y])_i
+    =[X,(T_nY)_i]+[(T_nX)_i,\Ad(u_{i,n}^{-1})Y].
+\]
+It shows that $K$ is a Lie subalgebra, by using bounded-output
+lifts of $X,Y\in K$. Moreover $\mathcal R$ is invariant under
+the diagonal adjoint action of $K$ and, as a $K$-module,
+is isometric to $K^\perp\subset\mathfrak g$.
+To see this last assertion denote the converging right and
+left frames by $e_{j,n},f_{j,n}$ and the singular values by
+$s_{j,n}$. Complete the left frame by null directions of
+$T_n^*$ if necessary. For $X\in K$ use its bounded lift
+$X_n$. For a divergent index $j$ the bracket identity gives
+\[
+     T_n[X_n,e_{j,n}]
+       =s_{j,n}[X_n,f_{j,n}]+O(1),
+\]
+with diagonal brackets on the right. Projecting onto
+bounded left modes and the added null directions shows
+invariance of $\mathcal R$ in the limit. For two divergent
+indices $j,l$ project onto $f_{l,n}$, and then interchange
+$j,l$. By skew-adjointness, adding the two identities with
+the appropriate sign gives
+\[
+ (s_{j,n}+s_{l,n})
+ \left(\langle e_{l,n},[X_n,e_{j,n}]\rangle
+       -\langle f_{l,n},[X_n,f_{j,n}]\rangle\right)=O(1).
+\]
+Passing to the limit proves the assertion. Orthogonal
+representations of the compact-type algebra here split
+into irreducibles by taking invariant orthogonal complements.
+Canceling the common summand in the two decompositions of
+$\mathfrak g^2$ gives
+\begin{equation}\label{pureg:module}
+               \mathcal R^\perp\simeq\mathfrak g\oplus K
+                   \quad\text{as }K\text{-modules}.
+\end{equation}
+
+Suppose that for a fixed $A=(A_1,A_2)$ the bad inequality
+occurs infinitely often. A sequence of witnessing unit
+vectors has a convergent subsequence, say $Y_n\to Y$.
+Taylor expansion of $\Ad(\exp(-R_nA_i))$ implies that
+$T_nY_n$ is bounded and
+\[
+               P T Y+P[A,Y]=0,\qquad Y\in K,\quad\|Y\|=1 ,
+\]
+where $[A,Y]$ has components $[A_i,Y]$. This follows since
+$\Ad(u_{i,n}^{-1})Y_n\to Y$. For almost every $A$ the
+displayed linear map on $K$ has trivial kernel. If $K=0$
+this is immediate. Otherwise it suffices to exhibit a choice
+of $A$ for which $Y\mapsto P[A,Y]$ is injective. A maximal
+minor of the full affine map then has a nonzero highest
+homogeneous part, and its zero set has Lebesgue measure
+zero.
+
+Indeed equivariance gives $P[A,Y]=[P A,Y]$ componentwise,
+and $P A$ ranges freely over \eqref{pureg:module} before
+restricting to the unit balls. Pick a regular element of
+$K$ whose centralizer in $K$ is a maximal abelian subalgebra
+$\mathfrak t$. For clarity, simultaneously diagonalize a
+maximal abelian subalgebra of skew-Hermitian matrices and
+choose the element to avoid every eigenvalue coincidence
+not shared by the whole subalgebra. Its centralizer in $K$
+then commutes with all of $\mathfrak t$ and equals
+$\mathfrak t$ by maximality. In the other summand
+$\mathfrak g$ choose a traceless skew-Hermitian matrix all
+of whose off-diagonal entries in this basis are nonzero.
+A diagonal traceless element commuting with it must vanish.
+These two choices give the claimed injection. This proves
+almost-everywhere eventual exclusion of the bad inequality
+on the two unit balls. Dominated convergence contradicts
+the putative violation and proves the lemma.
+\end{proof}
+
+
+\subsection{Sparse sites with small local cost}
+
+At every site $x$ choose two elementary plaquette loops
+based there, for instance in the coordinate planes $12$
+and $13$ with both coordinates positive. Let $a_x$ be
+$a(u)$ for their two holonomies. Select one link of each
+loop absent from the other. Conditional on all other links
+the two chosen variables have a smooth density whose log
+has directional second derivatives bounded in absolute
+value by $C\beta$ on unit product geodesics. Only the
+incident plaquettes enter these derivatives. Changing from
+the two links to the two based holonomies is by fixed
+left and right translations and possibly inversion, hence
+isometric. No independence of the two conditional links
+is required.
+
+Write $R=R_0/\sqrt{1+\beta}$, with $R_0$ fixed small.
+If $p(u)$ is the conditional density on $G^2$, Taylor
+expansion on opposite radial geodesics gives
+\[
+ p(u)\le \frac{C}{\mathrm{vol}(B_R(u))}
+                    \int_{B_R(u)}p(v)\,\dd v.
+\]
+Indeed the geometric mean at opposite points is at least
+$e^{-C\beta R^2}p(u)$ and inversion in each identity-centered
+ball preserves Haar. Integrate over $\{a(u)<\delta R^2\}$
+and interchange $u,v$. Lemma~\ref{pureg:small} shows that
+for any prescribed $\epsilon>0$ one can take $\delta>0$
+so that the conditional probability of
+$a_x<\delta R^2$ is at most $\epsilon$, uniformly over all
+the exterior links. Call such a site bad.
+
+For any set $B$ of sites one can choose at least $|B|/125$
+of them with mutual maximum-norm distances greater than two.
+Their two-loop tests use disjoint link sets. Conditioning
+successively on the complements of their two chosen links
+gives
+\[
+       \Prb(B\text{ all bad})\le\epsilon^{|B|/125}.
+\]
+For a fixed starting point the number of self-avoiding
+nearest-neighbor paths of length $m$ is at most $6^m$.
+Summing over subsets of vertices of each path and taking
+$\epsilon$ sufficiently small proves that, with probability
+at least $1-Ce^{-c n}$, every such path of length $m\ge n$
+has at most $m/4$ bad sites. At least $m/2$ edges then have
+two good endpoints.
+
+\subsection{Weighted energy and the Green function}
+
+For a finitely supported vector field, telescope the
+transported differences along the two loops. Cauchy--Schwarz
+and bounded edge incidence give, at every configuration,
+\begin{equation}\label{pureg:coerc}
+             \sum_x a_x\|v_x\|^2\le C_1\|D_U v\|_2^2 .
+\end{equation}
+For the scalar field of norms $z_x=\|v_x\|$ one has
+$\|\nabla z\|_2\le\|D_U v\|_2$. In dimension three this
+implies
+\[
+              \|v\|_\infty^2\le C_2 \|D_U v\|_2^2 .
+\]
+For example use Fourier inversion and Cauchy--Schwarz with
+weight $4\sum_j\sin^2(p_j/2)$, whose reciprocal is integrable.
+The two energy bounds hold also for complexified fields by
+the same arguments.
+
+Give each edge $xy$ length
+$\min(\sqrt{a_x},\sqrt{a_y})$ and let $d_U(x,y)$ be the
+infimum of path lengths. For a fixed $y$ take
+$h(x)=b\,d_U(x,y)$ with a sufficiently small numerical $b$.
+An edge changes $h$ by at most $b\min(\sqrt{a_x},\sqrt{a_y})$.
+In particular, since $a_x\le8$, one has
+\begin{equation}\label{pureg:weighted}
+ \Rea\langle v,e^h(L_U+\kappa I)e^{-h}v\rangle
+                \ge \tfrac12\|D_U v\|_2^2 .
+\end{equation}
+Indeed the off-diagonal real part on an edge has its
+coefficient multiplied by $\cosh(h(x)-h(y))$. The change
+is bounded by $C b^2(a_x\|v_x\|^2+a_y\|v_y\|^2)$, absorbed
+by \eqref{pureg:coerc} after summation. This also holds
+on every Dirichlet restriction.
+
+
+Solve the weighted equation in a finite restriction with
+right side a unit point vector at $y$. The real part of
+its pairing with $v$ is bounded by $\|v\|_\infty$. Thus
+\eqref{pureg:weighted} and the scalar Fourier bound yield
+$\|v\|_\infty\le 2C_2$. Undoing the weight proves
+\[
+                   \|K_\kappa^U(x,y)\|_{\rm op}
+                        \le 2 C_2 e^{-b d_U(x,y)} .
+\]
+In the full lattice the kernels are the limits through
+Dirichlet restrictions, including at zero mass. The
+nearest-neighbor walk series with transports converges
+absolutely entrywise by domination by the scalar walk
+Green function in dimension three. The finite restrictions
+give the killed walk series. The limit thus preserves the
+same estimate.
+
+Finally every path can be shortened to a self-avoiding
+one by erasing loops without increasing its weighted
+length. Apply the preceding sparsity estimate starting at
+$y$ with $n=|x-y|_1$. Except on an event of probability
+at most $Ce^{-cn}$ all such paths to $x$ have weighted
+length at least $\sqrt\delta R n/2$. Taking expectations
+gives \eqref{pureg:green}.
+
+\para{Relation to a dynamical gap}
+The estimate exploits the absence of invariant vectors for
+a generic pair of adjoint actions. It would fail for a
+trivial Lie algebra summand. It is a result for a covariant
+scalar inverse in a fixed gauge field, averaged in norm.
+The second variation of the gauge action on one-forms
+contains a further curvature term, and the correlation of
+physical gauge-invariant functions is not represented here
+by $K_\kappa^U$. In particular \eqref{pureg:green} gives
+no bound on that curvature term at the sign and size
+required for a transfer gap. Its short length scale
+$\sqrt{1+\beta}$ in lattice units concerns the auxiliary
+field alone.

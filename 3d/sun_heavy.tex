@@ -54,7 +54,11 @@ The reflection proof of \eqref{sunscale:reflect} uses each axis
 separately and therefore holds with these rectangular periods.
 On the event that all $|\Lambda|/h^3$ reflected copies exceed
 the threshold, distinct direct costs give a penalty of at least
-$c_\eta g^{-2\eps_0}|\Lambda|/h^3$ in the exponent. The upper
+$c_\eta g^{-2\eps_0}|\Lambda|/h^3$ in the exponent.
+Below $t$ use the quadratic cost with coefficient at
+least $d_*/2$. Above $t$ use the clipped cost of at least
+$b_0 t^2/g^2=b_0 g^{-2\eps}$. Thus the drop at the
+threshold is allowed. The upper
 bound on the remaining integral and the lower bound on its
 normalization cost $C|\Lambda|(1+|\log g|)$ as in
 \eqref{sunscale:many}. The lower bound uses balls of radius
@@ -231,7 +235,7 @@ and put
 Use this polynomial for the actual $A(V)$. Take
 $D\le r^{-3}$ large enough to contain, with a fixed margin,
 the paths and reads of these matrix entries and of $M A M$.
-This is possible since $n_0 B_0=o(r^{-3})$. Equations
+One can take $D=\lceil C(n_0+1)B_0\rceil=o(r^{-3})$. Equations
 \eqref{ir:poly}--\eqref{ir:rows} give
 \begin{align}
  0<M,\quad \|M-A^{-1/2}\|+\|\Delta\|&\le C e^{-c b},

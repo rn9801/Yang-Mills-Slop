@@ -20,3 +20,7 @@ These calculations check specific finite identities and sign conventions. The gr
 | `triangle`, `heat_vertex`, `sun_nontriviality` | Geometry of the cubic, free vector polarizations, polynomial cancellation and the common-vertex heat integral |
 | `sun_light` | Residual plaquette projection, covariance on open cubes, and the proposed low-energy spectral density |
 | `sun_pressure` | Exact rational tests of the transfer purity recurrence, chart inversion, and residual tangent projections |
+| `sun_entropy` | Rational enclosures for the improved sufficient partition-function test |
+| `sun_skew` | Integer interval bounds for the eight half-period translation steps |
+| `sun_deep`, `plane` | Changes of variables, gluing, plaquette insertions and parallel transport |
+| `sun_small` | Tree determinants with prescribed holonomies and the powers of the small side |

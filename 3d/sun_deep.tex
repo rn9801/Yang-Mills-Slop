@@ -1,0 +1,819 @@
+\section{Positive spectral weight down to the gauge coupling scale}
+\label{sundeep:section}
+
+We extend the upper bound on low energies in
+Theorem~\ref{sunlight:theorem}. The measurements now use additional
+normalized block steps in the residual group. No numerical
+inequality for the periodic ratios is assumed. In particular
+the conclusion here is independent of the strict inequality in
+Corollary~\ref{sunheavy:pure}.
+
+Use the parameter choices of Theorem~\ref{sunheavy:entry}, with
+\(q>2\). In terminal length units put
+\begin{equation}\label{sundeep:scales}
+ B=L^j,\qquad x=g\sqrt B,\qquad
+ x^{-1/128}\le d\le x^{-1/64},\qquad D=Bd ,
+ \qquad j\ge0,\quad d\in\Z .
+\end{equation}
+We use \(x\) sufficiently small, independently of \(g,j\).
+In particular \(D\le g^{-2}\). Times are still measured on
+the original terminal scale, so that \(\mathcal T(D)\) has
+the meaning in Theorem~\ref{sunlight:theorem}.
+
+\begin{theorem}\label{sundeep:theorem}
+In each of the two spaces of Theorem~\ref{sunlight:theorem}
+there are centered unit vectors \(v_{B,d}\), even under
+charge conjugation, such that for every fixed
+\(0<a<b<\infty\)
+\begin{equation}\label{sundeep:window}
+ \lim_{x\downarrow0}
+ \big\|\one_{[e^{-b},e^{-a}]}(\mathcal T(D)) v_{B,d}\big\|^2
+       =\frac{4^6}{5!}\int_a^b y^5 e^{-4y}\,\dd y .
+\end{equation}
+The limit is uniform over \eqref{sundeep:scales}, all microscopic
+cutoffs and all the indicated subsequences. There exist fixed
+\(0<c<C<\infty\) such that the positive-energy interval
+\begin{equation}\label{sundeep:band}
+                         [c g^2,C g^2]
+\end{equation}
+has a nonzero projection for every sufficiently small \(g\)
+in each of these spaces.
+\end{theorem}
+
+The last assertion follows by stopping the residual integration
+in a sufficiently small \emph{fixed} range of couplings \(x\).
+It gives an upper bound \(C g_{\rm ph}^2\) in the physical
+units of Corollary~\ref{sunheavy:pure}. It leaves open the
+existence of a positive lower bound on the vacuum complement.
+The continuum statement is for the enlargement of
+Section~\ref{sunlight:space}.
+
+We will need a comparison uniform in the thermodynamic limit.
+The probability that a single large cube has an exceptional
+length will be extremely small. We condition a spatial average
+on having few such cubes. This avoids imposing an all-good
+condition throughout the infinite volume. The use of reflections
+to compare open and periodic integrals below is a gluing
+construction on actual variables. It does not require reflection
+positivity of the effective action.
+
+\subsection{The additional measurements}
+\label{sundeep:observation}
+
+Take \(H=SU(q-1)\), \(m=\dim H=q(q-2)\), and use \(e\)
+as in Lemma~\ref{sunbridge:shell}. Fix \(\eta>0\) small enough
+that on a box with all lengths at most
+\(2\eta t_0'\), \(t_0'=g^{1-\eps_0}\), the coordinates
+\eqref{sunheavy:chart} are available with \(r+u\ge r/2\),
+and \eqref{sunheavy:project} gives residual plaquette lengths
+at most \(t_g\) there. Use the residual links \(V\) in this
+chart. At each site the measurable choice rotating the scalar
+direction to \(e\) is immaterial for gauge-invariant observations
+of \(V\). Two choices are related by a local \(H\) gauge.
+Indeed if \(R_x\) is the chosen rotation and
+\(\widetilde R_x=\sigma_x R_x\) another one then \(\sigma_x\in H\).
+In the coordinates of \eqref{sunheavy:chart} this changes
+\((B_{xy},V_{xy})\) to
+\((\Ad_{\sigma_x}B_{xy},\sigma_x V_{xy}\sigma_y^{-1})\).
+The reversed link has residual coordinate \(V_{xy}^{-1}\)
+by the inversion rule following \eqref{sunheavy:jac}.
+For a full gauge change \(a_x\) one may take the rotations
+\(R_x a_x^{-1}\) at the changed scalars, and for charge
+conjugation one may take \(\overline{R_x}\), since \(e\)
+is real. Both arguments are pointwise, without any need
+for a globally continuous section.
+
+Starting with these links take \(j\) successive pure \(H\)
+steps with the predictors of Section~\ref{sunenergy:section},
+omitting all scalars, with ratio \(L\) and couplings
+\(x_i=g L^{i/2}\), \(0\le i\le j\). Use their actual
+normalized conditional laws. Write \(V^{(j)}\) for the last
+links. The grid at this mesh can be centered at any one
+terminal site. We will translate all the grids together.
+On that last lattice put \(l_x=1+\log(1/x)\) and
+\begin{align}
+  Y_z&=\frac{1}{x d^{3/2}}\sum_{z'}
+        \chi((z'-z)/d)\,
+        \Ad_{V^{(j)}(\gamma_{zz'})} k_H(V^{(j)}_{p_{z'}}),
+                                                     \notag\\
+  W_z&=l_x\left(1-\exp(-|Y_z|^2/l_x)\right).
+                                                   \label{sundeep:W}
+\end{align}
+Use the function \(\chi\), spatial plaquette \(p_{z'}\)
+and ordered paths of \eqref{sunlight:obs}. In particular
+\(0\le W_z\le l_x\), and time reflection just reflects
+its center.
+
+For each center take the conditional expectation of this
+observable given \(V\), multiplying by a regular cutoff on the
+original terminal fields. Denote this terminal function by
+\(F_z\), with \(z\) given in last-lattice coordinates.
+Here and below one may use the construction on a patch only.
+The reads for all the residual steps enlarge the support in
+terminal units by at most \(C_L B\), by the geometric sum of
+the predictor ranges. Enlarge once more by a fixed multiple of
+\(B\) to include the original variables of the chart, all
+plaquettes of the first-step predictor boxes, and the incident
+lengths. Use for the cutoff the product of continuous functions
+of these terminal lengths, one on \([0,\eta t_0']\),
+zero on \([2\eta t_0',\infty)\), with values in \([0,1]\).
+Include the site length at every site used. Use symmetric
+enclosing boxes, and extend by zero off the chart.
+The support, including the original microscopic cone of
+Section~\ref{sunlight:lattice}, lies within \(D+C_L B\)
+of its center. This is less than \(3D/2\) for small \(x\).
+
+These are continuous functions of the terminal fields on
+the compactified spaces of Section~\ref{sunlight:space}.
+Indeed local smooth sections suffice on the cutoff support
+by residual gauge invariance. When \(j\ge1\), every predictor
+required at the first step out of these fields is strictly
+on its analytic branch, by the fixed-size plaquette bound.
+The first conditional density on the finitely many needed
+output links is continuous in its input there, in total
+variation by compactness. All subsequent steps act on bounded
+measurable functions. For \(j=0\) continuity follows directly
+from \eqref{sundeep:W}. The cutoff removes both the zero
+scalar and large scalar regions. The functions are invariant
+under full terminal gauges and even under charge conjugation,
+using conjugate sections for the latter. They intertwine time
+reflection and simultaneous translations of the center and
+grids. For separated cones the conditional expectations
+factor as in \eqref{sunlight:cones}, since the additional
+choices are local and independent on disjoint cones.
+The words in the augmented space differentiate only their
+measured test exponentials. The multiplier \(\mathcal B_n F_z\)
+and its conditional kernels are independent of those tests.
+In particular no derivative of a chosen section or of a
+predictor guard occurs in these words.
+
+Write \(A_\chi,B_\chi\) as in \eqref{sunlight:constants}.
+We will prove for each fixed integer \(s\ge4\), in the
+terminal law at zero source, that
+\begin{align}
+  \langle F_0\rangle &= m A_\chi+o(1),\notag\\
+  \langle F_0 F_{s d e_3}\rangle
+       &=m^2 A_\chi^2 + 2m B_\chi^2 s^{-6}+o(1).
+                                                 \label{sundeep:pair}
+\end{align}
+Here the two terminal centers are separated by \(s D\).
+The errors have the uniformity of Theorem~\ref{sundeep:theorem}
+after passage to the indicated subsequential limits.
+We work first on a dyadic period \(T\) at a finite cutoff,
+taking an upper limit as \(T\to\infty\) at fixed \(g\)
+uniformly in that cutoff.
+
+\subsection{Large periodic boxes at finite depth}
+\label{sundeep:periodic}
+
+Choose a dyadic integer \(H_0\) with
+\begin{equation}\label{sundeep:H}
+                    x^{-1/20}\le H_0<2x^{-1/20}.
+\end{equation}
+Fix a large dyadic integer \(h\) as in the proof of
+\eqref{sunheavy:rare}. Choose an integer \(A\) such that
+\[
+         g^{-10}\le A\le 2g^{-10},\qquad h B H_0\mid A .
+\]
+This is possible since \(B=x^2/g^2\). Let \(\Lambda'\)
+be the periodic cube of side \(2A\) in terminal units.
+The terminal exponent \(D_0\) is that of
+Section~\ref{sunng:absolute}, at the actual cutoff depth \(n\)
+with the representatives of Lemma~\ref{sunbridge:shell}.
+In particular it omits \(E,K\). Write
+\begin{equation}\label{sundeep:J}
+ J=\int_{\{\max_i s_i\le t\}\cap\mathcal G_g}
+                       e^{D_0}\,\dd\lambda_0
+              \qquad\text{on }\Lambda' .
+\end{equation}
+Here \(\mathcal G_g\) is tested on \(V\) after the chart
+change, and \(\dd\lambda_0\) is the original terminal
+product measure. In any fixed polynomial volume the one-length
+bound of \eqref{sunheavy:rare} holds on these periods
+uniformly in \(n\). Indeed the reflected copies have distinct
+direct costs at least
+\(c_\eta g^{-2\eps_0}\) each, whether the length is below
+or above the original threshold, and the remaining pressure
+loss in taking the root is \(O_h(1+\log(1/g))\).
+Consequently at \(\Lambda'\) the event
+\(\max_i s_i\le\eta t_0'\) has actual probability at least
+\(1/2\) for small \(g\). It is contained in the domain of
+\eqref{sundeep:J}. The forced product equals one there and on
+the larger domain, and the regular errors cost at most
+\(g^P |\Lambda'|\) on both. Positivity of the full density gives
+\begin{align}
+ \int_{\{\max_i s_i\le\eta t_0'\}} e^{D_0}\,\dd\lambda_0
+      &\ge \tfrac12 e^{-2g^P|\Lambda'|} J ,\notag\\
+                         |\log J|&\le C(1+|\log g|)|\Lambda'|.
+                                              \label{sundeep:narrow}
+\end{align}
+For the last bound one can restrict the links and fields to
+balls of radius \(c g\) about the vacuum, and use the direct
+site tails for the upper bound.
+
+We record the precise use of Theorem~\ref{sunheavy:entry} and
+Proposition~\ref{sunbridge:step} at this volume. Under
+the probability with normalization \(J\), the law of \(V\)
+differs from the normalized entrance integral
+\eqref{sunbridge:entrance} with depth-\(n\) data by a
+density ratio in
+\begin{equation}\label{sundeep:logcost}
+       [\exp(-C g^{30}|\Lambda'|),\exp(C g^{30}|\Lambda'|)] .
+\end{equation}
+The same holds after applying the normalized pure gauge steps.
+Here are the details concerning the scope of these estimates.
+\begin{itemize}
+\item The proof of Theorem~\ref{sunheavy:entry} starting with
+\eqref{sunheavy:chart} integrates the other coordinates on
+the domain in \eqref{sundeep:J}, with predicates still present.
+The bound on deleting the no-flag indicators is conditional at
+each \(V\in\mathcal G_g\), by the Gaussian read-set estimate
+following \eqref{sunheavy:tilt}. Its union bound remains smaller
+than any power of \(g\) on \(\Lambda'\). All remaining errors
+are bounded per volume uniformly in \(V\). The local Hessian,
+polynomial inverse, determinant and finite cumulant estimates
+there use the uniform bounds of Theorem~\ref{sunjet:formal}
+and Proposition~\ref{sunjet:reps} at level zero, which hold for
+every \(n\). The identity of the restricted Hessian in
+Lemma~\ref{sunbridge:shell} also holds at finite depth.
+Thus the free metric in the entrance calculation is the actual
+depth-\(n\) metric, with the bare convention if \(n=0\).
+The same per-site constant is present in numerator and
+denominator. Integrating the scalar directions with the
+chart measure \eqref{sunheavy:jac} therefore proves
+\eqref{sundeep:logcost}. A positive common conditional
+kernel preserves both comparisons.
+\item Start the pure gauge steps at this entrance density,
+with \(E=K=0\) and the thresholds and cutoffs of
+\eqref{sunbridge:scales} at \(x_i\). The uniform bound,
+without the convergence assertion, of
+Lemma~\ref{sunbridge:stability} holds at every step up to \(j\).
+In its proof the free data here have depths \(n+i\) with
+ratio \(L\) throughout, and the initial norm
+\(C_L g^{-C\alpha}\) follows from the just verified entrance
+bounds. Equation~\eqref{sunbridge:delay} then gives the
+stated bound with \(v=g\). The period at each such step is
+\(2A g^2/x_i^2\), larger than all required fixed multiples
+of \(R_{x_i}\). The proof of Proposition~\ref{sunbridge:step}
+uses only these lower bounds on the periods, with the same
+constants at finite free depth. Thus the resulting law of
+\(V^{(j)}\) has a nonnegative density in the pure gauge form
+of \eqref{sungas:density}, up to normalization, with
+\eqref{sunbridge:bounds}. Its masked short exponents
+have sum of absolute suprema at most \(C x^{3/4}\) per
+anchor. This follows from their starting orders and
+\eqref{sunbridge:loss}, giving the bound
+\(C_L (1+b_x)^C x^{-C\alpha}(x^{-2}t_x^3+t_x^2)\).
+The same estimate holds directly at the entrance if \(j=0\).
+The free metric at the last scale has depth \(n+j\).
+\end{itemize}
+The pure gauge density thus obtained is the exact law of the last
+variables for the entrance integrand, with all blocking kernels
+normalized. The comparison with the law starting from \(J\)
+costs \eqref{sundeep:logcost}. Any nonnegative test of the last
+variables may now be inserted with the same comparison.
+
+\subsection{A tilted comparison at the last scale}
+\label{sundeep:tilt}
+
+Use the centered grid whose points in terminal units have
+coordinates \((B-1)/2+Bz_i\), with the analogous offsets at
+the intermediate scales. These are exactly the grids through the
+origin translated together by \((B-1)/2\) in each direction,
+since this offset is congruent to \((L^i-1)/2\) modulo \(L^i\)
+for \(0\le i\le j\). We number sites along a side starting at zero.
+In each \(H_0\)-cube of the last grid in the first
+\(A\)-cube choose \(M\asymp_s(H_0/d)^3\) placements of
+\[
+               U_z=W_z
+       \quad\text{or}\quad U_z=W_z W_{z+s d e_3},
+\]
+using only one of the two types in each calculation. The
+letter \(U_z\) here denotes an observation. Use a grid of
+spacing \((s+8)d\) in the middle third of each \(H_0\)-cube.
+For small \(x\) all the supports including their cones are
+disjoint and remain at distance at least \(H_0/8\) in final
+units from the faces. Put
+\[
+    N_A=M\left(\frac{A}{B H_0}\right)^3\asymp_s (A/D)^3 .
+\]
+Use the reflected copies in the other seven \(A\)-cubes of
+\(\Lambda'\). In each reflected coordinate the site map is
+\(t\mapsto 2A-1-t\), sending the last grid coordinate \(z_i\)
+to \(2A/B-1-z_i\). It also preserves each intermediate grid.
+Use the reflected paths and plaquettes, including changes of
+orientation. Thus the sample list in \(\Lambda'\) uses
+\(8N_A\) placements. Denote it by \(\mathcal Z\) and write
+\(w\) for the corresponding leading value in
+\eqref{sundeep:pair}. We use the notation \(\E_J\) for
+starting with \eqref{sundeep:J} normalized, then applying
+the pure gauge kernels.
+
+\begin{lemma}\label{sundeep:pressure}
+For real \(u\) with \(|u|\le1\) one has
+\begin{align}
+ \frac{1}{8N_A}\log \E_J
+       \exp\left(u\sum_{\mathcal Z}(U_z-w)\right)
+ &\le C u^2 l_x^3+|u|o(1)
+      + C_s d^3\left(\frac{\mathcal P_x}{H_0}+x^{1/10}\right)
+                 + C_s g^{30}D^3 ,
+                                           \label{sundeep:tilted}
+\end{align}
+where \(\mathcal P_x\) is a fixed polynomial in \(l_x\).
+The \(o(1)\) tends to zero uniformly at small \(x\).
+\end{lemma}
+
+\begin{proof}
+Equation~\eqref{sundeep:logcost} gives the final term, leaving
+the exact pure gauge calculation with the stated short and
+remainder bounds. We give the details of the Gaussian comparison
+because the coupling of this calculation differs from \(g\)
+and the measurement is bounded by a growing logarithm.
+Set \(V_f=(2A/B)^3\). For an upper bound, dropping the short
+terms, regular errors and forced products by absolute values
+costs \(O(x^{3/4} V_f)\) in the logarithm. For a lower bound
+on the untilted normalization we may restrict to fields
+with all plaquettes regular, by positivity, at the same
+cost there. In either bound it remains to estimate the
+pure gauge base \(\mathcal B^H_x\). Its numerical range,
+including the selectors, is polynomial in \(l_x\), even
+when the discarded short terms have much longer ranges.
+
+\para{The open Gaussian integrals}
+Partition into \(H_0\)-cubes. Fix an ordered coordinate
+tree in each, rotating the crossing links as well. As in
+Section~\ref{sunlight:gaussian}, retain direct terms on
+all internal plaquettes, and secondary rows whose entire
+boxes are internal. On one cube let \(A_1\) be the remaining
+link logarithms, extended by zero on tree links. Use \(Q\)
+for the Hessian of the retained regular base. Thus
+\[
+     (A_1,Q A_1)=(d_1 A_1,M_{H_0}d_1 A_1),
+  \qquad c H_0^{-5}I\le Q\le C I,\qquad
+         c I\le M_{H_0}\le C I .
+\]
+The direct coefficient is bounded below uniformly and the
+ordered tree bounds each coordinate by \(C H_0\) times the
+largest curl. These facts give the estimates by the absolute
+row and column bounds of the free factors. The quadratic
+acts identically on the \(m\) real colors of \(H\).
+Use \(J_f\) for the Gaussian integral with density
+\(\exp(-(A_1,Q A_1)/(2x^2))\) and the Haar density at zero
+on its real coordinates. Then
+\(\log J_f\ge-C H_0^3 l_x\), since \(Q\le C I\).
+Trees in reflected cubes can be taken to be the corresponding
+reflections. This leaves \(J_f\) unchanged.
+
+Under this Gaussian, the linear version \(Z_z\) of \(Y_z\)
+uses the sampled \(12\) curl divided by \(x\) in place of
+the transported plaquette divided by \(x\). In each color
+its variance tends to \(A_\chi\) and its covariance with
+the second center tends to \(B_\chi s^{-3}\).
+This is precisely the open-cube comparison of
+Section~\ref{sunlight:gaussian} on the residual link block,
+with \(H_0,d,x\) in place of \(H,D,g\). Indeed
+\(d\to\infty\), \(H_0/d\to\infty\), and all secondary rows
+touching a fixed compact profile in \(d\)-units are internal
+for sufficiently small \(x\). Their Gram matrix satisfies
+\eqref{sunlight:metric} uniformly over the free depths.
+The decomposition into sampled curls and orthogonal
+codifferentials, and the harmonic averaging in that section,
+apply without scalar coordinates. This also covers the
+reflected copies by reflecting the whole open cube.
+The same conclusion holds for \(Q+x I\), by relative
+form error \(C x H_0^5=o(1)\).
+
+The linear versions of \(U_z\) now have expectations
+\(w+o(1)\). In fact for \(a\ge0\)
+\[
+    0\le a-l_x(1-e^{-a/l_x})\le a^2/(2l_x).
+\]
+The Gaussian moments of every fixed order are bounded
+uniformly by the covariance bound. Wick's formula gives
+\(m A_\chi\) for the limiting one-point value and
+\(m^2 A_\chi^2+2m B_\chi^2 s^{-6}\) for the pair.
+
+\para{Normalization}
+Here and in the upper bound the elementary changes of
+variables at the cube faces are as in the proof of
+\eqref{sunlight:lower}. For clarity, restrict the non-tree
+coordinates within a strip of width \(C(1+b_x)\) at each
+face to balls of radius \(x H_0^{-30}\). Under the open
+Gaussian the logarithmic cost is at most
+\(\mathcal P_x H_0^2\). The marginal covariance on these
+coordinates lies between \(c x^2 I\) and
+\(C H_0^5 x^2 I\), which proves the estimate by the normal
+density and the number of coordinates. The conditional
+mean of the remaining coordinates is bounded in Euclidean
+norm by \(C H_0^5(\mathcal P_x H_0^2)^{1/2}x H_0^{-30}
+=o(x)\). The covariance of every linear curl after
+conditioning is bounded by \(C x^2 I\), using the direct
+row. Consequently all linear curls have length at most
+\(t_x/8\) with conditional probability at least \(1/2\),
+since \(H_0^3\exp(-c x^{-2\eps_0})\to0\). By the tree
+bound the nonlinear errors are \(O(H_0^2 t_x^2)=o(t_x)\).
+Restrict crossing links to \(c_H\le x\), at logarithmic
+cost \(O(H_0^2 l_x)\) per cube. All crossing and omitted
+base rows have size \(O(x)\) before squaring by the strip
+conditions. All plaquettes are regular, and the Taylor
+and Haar errors on the retained rows are bounded as in the
+next paragraph. The untilted normalization after the
+field-independent factors are removed is therefore at least
+\[
+ J_f^{V_f/H_0^3}
+     \exp\left[-C V_f(\mathcal P_x/H_0+x^{1/10})\right].
+\]
+
+\para{The upper bound}
+Drop crossing rows, all nonnegative in the base action.
+If an internal length exceeds \(x^{5/6}\), its direct
+cost is at least \(c x^{-1/6-\eps_0}\) in the exponent.
+This dominates \(C H_0^3 l_x^2\), so the contribution
+of such a cube, using compact Haar and the bound on the
+tilt, is at most \(J_f e^{-c' x^{-1/6-\eps_0}}\).
+In the other cubes the tree gauge gives
+\(\|A_1\|_\infty\le d_x=C H_0^2 x^{5/6}=O(x^{11/15})\).
+Let \(\mathfrak D\) consist of the internal plaquettes
+with length above \(t_x/8\). Keep their direct suppression
+\(c x^{-2\eps_0}|\mathfrak D|\) in the exponent. Delete
+them from the quadratic, as well as every secondary row
+whose box including selector reads meets a deleted cell.
+The remaining quadratic \(Q_{\mathfrak D}\) bounds
+\(c\sum_{p\notin\mathfrak D}|(d_1 A_1)_p|^2\) from below
+and differs from \(Q\) by rank at most
+\(\mathcal P_x|\mathfrak D|\). Compare with the Gaussian
+for \(Q_{\mathfrak D}+x I\). The Haar, Taylor and added
+quadratic errors cost per site
+\[
+    \mathcal P_x(x^{-2}d_x^3+d_x+x^{-1}d_x^2)
+                                    \le C x^{1/10}.
+\]
+All rows kept here are on their regular expression.
+The ratio of Gaussian integrals to \(J_f\) is bounded
+above by \(\exp(\mathcal P_x|\mathfrak D|)\), by first
+replacing \(Q\) by \(Q+x I\) in the numerator of the
+determinant ratio and using the rank bound.
+
+Skip any observation using a deleted sampled plaquette,
+at cost \(C l_x^2 |\mathfrak D|\) in the log tilt by
+disjointness. At every remaining center the replacement
+of \(Y_z\) by \(Z_z\) costs
+\[
+         C d^{3/2}x^{-1}(1+d)d_x^2
+                  \le C x^{7/15-5/128}.
+\]
+This uses the plaquette Taylor estimate and
+\eqref{sunenergy:transport} along the path. The Lipschitz
+constant of the function defining \(W_z\) on the real color
+space is \(O(\sqrt{l_x})\), and for a pair it is
+\(O(l_x^{3/2})\). Thus the cost in the tilt is
+\(|u|o(1)\) per observation.
+
+Stack the remaining sampled linear vectors. Their covariance
+in the regularized deleted Gaussian has operator norm
+bounded by \(C\), by disjointness, the bounded sum of squares
+of the coefficients in each sample, and the direct
+quadratic lower bound on the retained curls. The same holds
+in the regularized undeleted Gaussian. Their difference has
+rank at most \(\mathcal P_x|\mathfrak D|\) by the inverse
+difference identity and hence trace norm at most
+\(\mathcal P_x|\mathfrak D|\). The sum of trace norms of
+its compressions to the individual sample blocks is no
+larger, by taking block diagonal test matrices of operator
+norm one. For a centered Gaussian vector of covariance
+\(\Sigma\), the function
+\[
+            \E e^{-|Z|^2/l_x}
+               =\det(I+2\Sigma/l_x)^{-1/2}
+\]
+has Lipschitz constant at most \(1/l_x\) in trace norm
+on positive semidefinite covariances, by differentiation.
+Expand a product of two factors in \eqref{sundeep:W}
+into four terms. The total change in the Gaussian means
+over all remaining observations is therefore at most
+\(\mathcal P_x|\mathfrak D|\), allowing an additional
+power of \(l_x\).
+
+The sum of the linear versions of the observations,
+as a function of independent standard Gaussians realizing
+the stack, is \(C l_x^{3/2}\sqrt M\)-Lipschitz.
+The Gaussian rotation estimate in the proof of
+\eqref{sunlight:tilt} bounds its centered log moment by
+\(C u^2 l_x^3 M\). Combining with the preceding bounds
+gives \(C u^2 l_x^3 M+|u|o(1)M+\mathcal P_x|\mathfrak D|\)
+for the tilt. The direct reserve absorbs the last term and
+the determinant cost. Summing over all deletion sets
+costs at most
+\((1+\exp(-c x^{-2\eps_0}))^{C H_0^3}\).
+Multiplying over the open cubes and using the lower bound
+on the normalization proves \eqref{sundeep:tilted}, since
+\(V_f/(8N_A)\le C_s d^3\).
+\end{proof}
+
+\subsection{From periodic boxes to local measurements}
+\label{sundeep:glue}
+
+Write \(G_z=F_z\) or \(F_z F_{z+s d e_3}\) for the terminal
+observation corresponding to \(U_z\). Denote
+\[
+          P(u)=\E_J\exp\left(u\sum_{\mathcal Z}(U_z-w)\right).
+\]
+We will transfer the bound on \(\log P(u)\) to a spatial
+average of \(G_z\) in an arbitrarily large dyadic torus.
+Only in this subsection write \(\mathcal P_g\) for a fixed
+polynomial in \(1+|\log g|\).
+
+\para{An open cube and its reflection}
+Use an open \(A\)-cube consisting of sites
+\(\{0,\ldots,A-1\}^3\) and every link with both endpoints in
+that cube. Include the direct costs of all internal cells.
+Retain other summands of \(D_0\) only when their whole
+specified boxes are internal. Include the paths, selectors
+and incident cells of masks in these boxes. Write \(D_{\rm int}\)
+for this internal log density and \(S_A\) for the sum of
+\(G_z-w\) over the \(N_A\) chosen placements. Let
+\[
+     I(u)=\int_{\{\text{internal lengths }\le\eta t_0'\}}
+             e^{D_{\rm int}+u S_A}\,\dd\lambda_{\rm int},
+\]
+with the corresponding product measure. We claim
+\begin{equation}\label{sundeep:mirror}
+             I(u)^8\le \exp(C g^{-3} A^2)\, J\, P(u).
+\end{equation}
+
+Use a collar at the faces of width \(b_0'\), an integer
+bounded by \(\mathcal P_g\) and larger than twice the range
+of the terms of \(D_0\), including all their predicates.
+On the integration domain all scalar norms are bounded by
+two. Divide the collar variables into Borel cells of diameter
+at most \(g^3\) per coordinate block. The total number of
+choices is at most \(\exp(\mathcal P_g A^2)\), by bounded
+dimension per site and compactness of the group, or by
+a Euclidean grid in the matrix entries. Choose the cell
+of largest contribution to \(I(u)\). Take eight independent
+copies in that cell and reflect their positions into the
+eight \(A\)-cubes of \(\Lambda'\), reversing a matrix on a
+reversed link. On links crossing cube faces take \(c(U)\le g^3\),
+at a total log cost at most \(C A^2(1+|\log g|)\) by the Haar
+chart at the identity.
+
+A facing pair of boundary scalars, or of parallel tangential
+links oriented in the same direction, now agrees within
+\(C g^3\). Each crossing bond length and each crossing
+plaquette length is \(O(g^3)\). For a plaquette crossing
+two faces all four factors are within \(g^3\) of the
+identity. This applies also at the periodic wrap. Every
+internal length is unchanged by reflection up to relabeling.
+Thus all original lengths on \(\Lambda'\) are at most
+\(\eta t_0'\), which in particular gives the domain in
+\eqref{sundeep:J}. Only \(O(\mathcal P_g A^2)\) sites
+adjacent to faces can contribute additional action terms.
+On the regular branch each base summand is bounded in
+absolute exponent by \(C g^{-2}\), and the sums of absolute
+short exponents through a site are bounded. The resulting
+log cost is at most \(C g^{-3}A^2\), including the collar
+cells and crossing-link volumes. Here internal formulas
+can be chosen in whole signed-coordinate orbits, with
+their boxes transformed along with them, by the orientation
+average of the base and the invariant representatives of
+Lemma~\ref{sunbridge:shell}. Equivalently symmetrize the
+unmasked regular lists before making the internal cuts.
+Only terms within the same collar can be lost at a cut.
+
+All cutoffs of \(F_z\) in these observations are one.
+At each placement \(G_z\) is the conditional expectation
+of \(U_z\) given the initial residual links, by disjointness
+for the pair. The reflected grid rule and covariance of
+the block kernels give exactly the reflected placements
+of \(\mathcal Z\). The conditional exponential of the sum
+of the centered observations dominates the exponential
+of the conditional sum by Jensen's inequality for either
+sign of \(u\). Integrate over the glued fields, and then
+enlarge their domain to all of \eqref{sundeep:J}, using
+the conditional exponential of the pure gauge measurements
+on the enlarged domain. This proves \eqref{sundeep:mirror}.
+
+\para{A lower bound on the large torus}
+Put \(Z_T=Z^{[0]}_{n,T}(0)\) and \(k'=\lfloor T/(2A)\rfloor\).
+For \(T\ge 4A\),
+\begin{equation}\label{sundeep:largeZ}
+ \log Z_T\ge
+ (k')^3\log J-C g^7 T^3-C g^{-3} A T^2 .
+\end{equation}
+Here is a construction that also permits \(2A\nmid T\).
+In the narrower periodic integral on the first line of
+\eqref{sundeep:narrow}, record the same collar cells as
+above on a \(2A\)-cube, including all wrap links stored at
+their initial sites. Take the cell of largest integral
+and fix one reference configuration in it. Independently
+in each of \((k')^3\) cubes use this restricted periodic
+integral, placing each positive link by its initial site.
+Across a face the variables of the neighboring cube then
+agree within \(C g^3\) with the missing periodic ones.
+Within every face region the reference and the independent
+copies also agree to this accuracy.
+
+For the remainder of the torus there are \(O(A T^2)\) sites.
+Map each coordinate in the covered intervals to its residue
+modulo \(2A\), and map every coordinate in the remaining
+interval to zero. This gives a map onto the reference torus
+which takes each positive step to a positive step or a
+collapsed step, also at the periodic wrap. On every remaining
+site and its outgoing links use the pulled-back reference
+values within \(g^3\), with the identity for collapsed steps.
+A plaquette of the exact pullback is a reference plaquette
+or is flat, and a bond defect is a reference defect or zero.
+On cells meeting a changed face the independent copies differ
+from these reference values by at most \(C g^3\).
+Consequently every length is at most \(\eta t_0'+C g^3<t\).
+The scalar and group balls required on the remaining sites
+cost \(O(1+|\log g|)\) per site in log volume.
+
+There are no original flags anywhere, and the \(E\) terms
+cost at most \(g^P T^3\). By positivity we may restrict the
+actual density to this event. Apart from the remaining sites
+and collars the terms in \(D_0\) agree with the periodic
+ones in the independent integrals. As before the possible
+loss in log weight, including the choice of cells, is at
+most \(C g^{-3}\big((k')^3 A^2+A T^2\big)\).
+Using \eqref{sundeep:narrow}, \(g^{-3}/A\le g^7\)
+and \(P\ge100\) proves \eqref{sundeep:largeZ}.
+
+\para{Few exceptional cubes}
+On the same \(T\)-torus now place \(k^3\) open \(A\)-cubes,
+\(k=\lfloor T/A\rfloor\), with the chosen placements
+translated in each cube. Denote the resulting sum of
+the \(G_z-w\) by \(S_T\), with \(N_T=k^3N_A\) summands.
+Each is a translate by integer terminal units, including
+all grids, and is supported strictly inside its cube. The
+law is invariant under these translations. Call a cube
+exceptional when some internal length exceeds
+\(\eta t_0'\). Let \(\Omega\) denote the event that at most
+a fraction \(g^{12}\) of the cubes are exceptional. Since
+\(T\) is dyadic and \(h\) is fixed dyadic, the one-length
+reflection estimate and Markov's inequality give
+\begin{equation}\label{sundeep:few}
+       \Prb(\Omega^c)
+        \le C g^{-12} A^3 \exp(-c_\eta g^{-2\eps_0}).
+\end{equation}
+This is uniform in \(n,T\) and smaller than every fixed
+power of \(g\).
+
+For \(|u|\le1\) we claim
+\begin{equation}\label{sundeep:thermo}
+  \frac{1}{N_T}\log\left\langle\one_\Omega e^{u S_T}\right\rangle
+   \le \frac{\log P(u)}{8N_A}
+       + C_s D^3\big(g^7+g^{-3} A/T\big).
+\end{equation}
+To bound the unnormalized integral from above, take absolute
+values of the \(E\) terms and all forced products. Dropping
+the exclusions in their absolute majorant costs at most
+\(\exp((g^P+w_g)T^3)\), as in the proof of
+\eqref{sunlight:tilt}. Discard crossing base costs and omit
+crossing short corrections using the actual supremum bound
+on their domains. All potential costs on remaining sites
+can be kept. The remaining sites and crossing terms cost
+at most \(C g^{-3}(k^3 A^2+A T^2)\) in logarithm, using
+the direct site tails and compact link measures.
+
+Each nonexceptional cube now contributes \(I(u)\). In
+each exceptional cube the integral is at most
+\(\exp(C (1+l_x^2) A^3)\), by the direct tails, the
+absolute short bounds and the bounded tilt. For a common
+upper bound use
+\(\exp(C g^{-3} A^2)(J P(u))^{1/8}\) for each cube,
+with the additional factor \(\exp(C g^{-3} A^3)\)
+per exception. This follows from \eqref{sundeep:mirror}
+and \eqref{sundeep:narrow}, since
+\(|\log P(u)|\le C(1+l_x^2)8N_A\).
+There are at most \(2^{k^3}\) choices of the exceptional set,
+and its additional log cost is bounded by
+\(C g^9 T^3\). Divide by \eqref{sundeep:largeZ}.
+The discrepancy between \(k^3/8\) and \((k')^3\)
+is \(O((T/A)^2)\), so its contribution multiplying
+\(\log J\) is absorbed in \(C g^{-3} A T^2\).
+Since \(N_T\asymp_s T^3/D^3\), this proves
+\eqref{sundeep:thermo}.
+
+\para{The two local limits}
+Jensen's inequality conditional on \(\Omega\) gives
+\[
+  u\,\E[S_T/N_T\mid\Omega]
+     \le \frac{1}{N_T}
+       \left(\log\left\langle\one_\Omega e^{u S_T}\right\rangle
+                            -\log\Prb(\Omega)\right).
+\]
+The conditional mean on the left before multiplication by
+\(u\) differs from \(\langle G_0\rangle-w\) by at most
+\(C(1+l_x^2)\Prb(\Omega^c)\), by the uniform bound on
+each summand and translation invariance. Take the upper
+limit in \(T\) at fixed \(g\) and use both signs of
+\(u=l_x^{-4}\) in \eqref{sundeep:thermo} and
+\eqref{sundeep:tilted}. After division by \(|u|\) the
+quadratic contribution is \(O(l_x^{-1})\), and the other
+errors tend uniformly to zero since
+\[
+    d^3/H_0\le x^{1/320},\qquad
+    d^3 x^{1/10}\le x^{1/10-3/64},\qquad
+    g^7 D^3\le g\le x .
+\]
+This proves \eqref{sundeep:pair}. The cutoff \(n\) can
+vary in this limit. In particular the argument needs
+neither positivity of separate forced terms nor an upper
+bound on the total number of exceptional cells independent
+of volume.
+
+\subsection{The spectral windows}
+\label{sundeep:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{sundeep:theorem}]
+Use the terminal function \(F_{2d e_3}\) on the residual
+grid through the origin. Take the class of
+\(\mathcal B_n F_{2d e_3}\) in either reflection space
+and subtract its expectation times the unit, giving \(u_{B,d}\).
+Its whole cone has times greater than two for small \(x\).
+In particular this is one of the allowed additional words
+in Section~\ref{sunlight:space}. For each integer \(k\ge0\)
+the two measurements in the reflected pairing with a translate
+by \(kD\) have disjoint cones and centers separated by
+\((4+k)D\). Equation~\eqref{sunlight:cones} applies, and
+the product passes to the corresponding limits by
+Sections~\ref{sunlight:lattice} and~\ref{sunlight:space}.
+Consequently \eqref{sundeep:pair} yields
+\[
+     (u_{B,d},\mathcal T(D)^k u_{B,d})
+         =2m B_\chi^2 (4+k)^{-6}+o(1).
+\]
+The leading norm squared is positive. Normalizing gives
+\(v_{B,d}\) whose limiting moments are
+\((4/(4+k))^6\). The compact moment argument of
+\eqref{sunlight:density} proves \eqref{sundeep:window}.
+
+Take \(a=1,b=2\), and choose \(x_0\) sufficiently small
+that the projection has strictly positive weight for every
+\(x\le x_0\) in \eqref{sundeep:scales}. For \(g<x_0\)
+take the largest integer \(j\) with \(g L^{j/2}\le x_0\).
+Then \(x_0/\sqrt L<x\le x_0\), and we can take
+\(d=\lfloor x^{-1/64}\rfloor\). The identity
+\[
+          g^2 D=x^2 d
+\]
+bounds \(g^2D\) above and below by positive constants
+depending only on \(L,x_0\). Thus a fixed interval of the
+form \eqref{sundeep:band} contains \([1/D,2/D]\).
+This uses an estimate at a small fixed final coupling.
+It does not take a Gaussian limit at \(D g^2\) fixed.
+\end{proof}
+
+One can also fill the intermediate windows. For each
+\(0<a<b<\infty\) choose \(a<a'<b'<b\), and take the
+threshold \(x_0\) for the inner interval using
+\eqref{sundeep:window}. For each \(j\) as above the real
+length interval
+\[
+       [2 B x^{-1/128},\ \tfrac12 B x^{-1/64}]
+\]
+has every length approximable by a permitted \(D=Bd\)
+to relative error at most \(x^{1/128}\), by integer
+rounding. Consecutive intervals overlap for sufficiently
+small \(x_0\), because their widths in multiplicative
+units grow like \(x^{-1/128}\), whereas the dilation
+between consecutive left endpoints is fixed. The last
+upper endpoint is bounded below by \(c_0 g^{-2}\)
+for a fixed \(c_0>0\) depending on \(L,x_0\).
+Reduce \(x_0\) so the rounding error puts
+\([a'/D,b'/D]\) inside \([a/t,b/t]\) for the approximated
+length \(t\). Combining with Theorem~\ref{sunlight:theorem}
+and its integer rounding gives positive spectral weight in
+\([a/t,b/t]\) for every
+\[
+                  2r^{-2}\le t\le c_0 g^{-2}
+\]
+at all sufficiently small \(g\), with a measurement that
+can depend on \(t\). Indeed \(2\nu<1/128<1/64\), so the
+two length ranges overlap.
+
+\para{Spatial momenta}
+The same measurements also give the joint convergence of
+Corollary~\ref{sunlight:dispersion} on the final grid. In
+its notation let \(\mathbf P_B\) be the two principal
+momenta of the unitaries \(\mathcal U(B\mathbf e_i)\)
+for unit spatial vectors \(\mathbf e_i\). Then the law of
+\[
+                   (\mathcal T(D),d\mathbf P_B)
+\]
+in \(v_{B,d}\) has the limit of that corollary as
+\(x\downarrow0\). Indeed replace the second center in
+\eqref{sundeep:pair} by \(s d e_3+z'\) with
+\(z'\in\Z^2\), \(z'/d\to y\). Increasing the placement
+spacing by a fixed factor depending on \(s,y\) preserves
+all estimates. The Gaussian covariance then uses
+\(b_\chi(y,s)\) of that corollary in place of
+\(B_\chi s^{-3}\). This supplies exactly its joint
+characteristic functions at the integer time moments.
+The unit spatial shifts on the last grid give
+\(\E|\mathbf P_B|^2\to0\) by the same cosine bound,
+so the approximation of \(d y\) by integer \(z'\)
+and the uniqueness argument there apply. These momenta
+are defined modulo the reciprocal lattice of the
+additional sampling grid.

@@ -1,0 +1,378 @@
+\section{An estimate on a spatial rectangle}
+\label{plane:section}
+
+This section isolates an estimate for a two-dimensional
+\emph{pure} gauge measure. A curvature derivative on one
+plaquette can be transmitted to the free boundary along
+many different paths. Averaging two routes around a square
+uses the randomness of its adjoint holonomy. The resulting
+bound is uniform in both the rectangle and the inverse
+coupling for $SU(2)$ and $SU(3)$ with Wilson weight. The section measure
+in the three-dimensional transfer problem has an additional
+vacuum weight. We specify below the extra estimate needed
+to apply the argument to that problem.
+
+Take a rectangular subgraph of $\Z^2$ with all its boundary
+links free and gauge group $G=SU(k)$, $k\ge2$. A bi-invariant
+metric and its Lie algebra inner product are fixed throughout.
+Use probability Haar on each positive link and the density
+proportional to
+\[
+             \prod_p w(U_p),
+\]
+where $w$ is a positive smooth class density of integral one
+on $G$. Write $\mu$ for this law. For an edge $e$ the norm of
+$\nabla_e$ is taken in the group metric, so either endpoint
+can be used to express a tangent vector.
+
+\begin{theorem}\label{plane:thm}
+Suppose $\beta\ge1$, and that for some constants $C_0,c_0>0$
+the one-plaquette law $\rho=w\,\dd U$ satisfies
+\begin{equation}\label{plane:one}
+ \Var_\rho a\le \frac{C_0}{\beta}
+                          \int |\nabla a|^2\,\dd\rho,\qquad
+ \left\|\int\Ad(U)\,\dd\rho(U)\right\|\le e^{-c_0/\beta}.
+\end{equation}
+Then every smooth gauge-invariant $F$ satisfies
+\begin{equation}\label{plane:bound}
+              \Var_\mu F\le C
+                    \sum_e\int |\nabla_e F|^2\,\dd\mu,
+\end{equation}
+where $C$ depends only on $G$, its metric and the constants
+of \eqref{plane:one}. The hypotheses hold for the $SU(2)$
+and $SU(3)$ Wilson densities proportional to $e^{\beta\Rea\Tr U/2}$,
+and for heat-kernel densities at time $1/\beta$ for all
+the indicated groups.
+\end{theorem}
+
+\subsection{Plaquette coordinates and variations}
+
+Write the vertices as $(x,y)$ with $0\le x\le M$, $0\le y\le N$.
+Let $H_{x,y}$ go from $(x-1,y)$ to $(x,y)$ and $V_{x,y}$
+from $(x,y-1)$ to $(x,y)$. Use the tree of all horizontal
+links and the leftmost column. Its site frames $a_{x,y}$ are
+the transports from $(0,0)$ along the tree. Transform the
+links by $U_{ij}\mapsto a_iU_{ij}a_j^{-1}$. In this frame
+the tree becomes the identity and
+\[
+            P_{x,y}=V_{x,y} V_{x-1,y}^{-1},
+         \quad 1\le x\le M,\quad 1\le y\le N,
+\]
+where the right hand side is in the tree frame. These
+plaquette coordinates are independent with law $\rho$.
+Indeed condition first on all original tree links. In
+product Haar the other transformed links are again
+independent Haar. Taking consecutive increments in each
+row gives product Haar on the $P$'s, and the densities
+then factor. A gauge-invariant $F$ is a function of these
+coordinates alone.
+
+Order the plaquettes by increasing $x$, and within a column
+by increasing $y$. For $i=(x,y)$ let $\mathcal F_i$ be
+the sigma field of the $P$'s through $i$, including $i$.
+Put $F_i=\E_\mu[F\mid\mathcal F_i]$. Orthogonality of
+martingale differences and \eqref{plane:one} give
+\begin{equation}\label{plane:mart}
+             \Var_\mu F\le \frac{C_0}{\beta}
+                  \sum_i \E_\mu |\nabla_{P_i} F_i|^2 .
+\end{equation}
+
+We explain a variation for computing a single derivative
+of $F_i$. Start with an infinitesimal change of $V_{x,y}$
+by left multiplication at its bottom endpoint in the tree
+frame, with generator $A\in\mathfrak{su}(k)$ of norm one.
+This varies $P_i$ by left multiplication with generator
+$A$. In the original coordinates this first generator is
+$\Ad(a_{x,y-1}^{-1})A$, which is independent of the link
+being changed. Continue across a simple path of plaquettes
+strictly to the right of column $x$, leaving the rectangle
+through a boundary edge. The first crossed edge is the one
+just changed. Change each subsequent crossed edge so that
+the plaquette between the two crossings changes at most by
+conjugacy. If the first edge is on the boundary stop
+immediately.
+
+Here is the precise rule for that continuation. View a
+variation of an oriented edge as inserting $A'$ at one
+endpoint of its matrix in the oriented product about the
+current plaquette, with a sign change for an inverse.
+Choose either arc of the plaquette boundary joining this
+insertion point to the next crossed edge, stopping at the
+first endpoint of that next edge. Carry the insertion
+there by conjugating through the intervening product, and
+insert its negative. Sliding an insertion through $U$ uses
+$XU=U\Ad(U^{-1})X$. Consequently the two insertions
+cancel in the cyclic product up to a change of base point,
+and the class density of the intervening plaquette has
+zero derivative. This rule preserves the norm of each
+inserted generator. It is applied with the actual original
+links, so its expression at the new endpoint is independent
+of the new edge itself. In the simple paths below previously
+used plaquettes do not have a later crossed edge on their
+boundary. Indeed an interior crossed edge separates its
+two consecutive path plaquettes, and the final edge meets
+only the last plaquette. Thus none of the already determined
+generators can depend on that new edge. Expressing a
+variation at the opposite endpoint of its own edge is
+allowed after this independence is noted.
+
+For such a path let $X$ denote the sum of its physical
+link derivatives, with these generators. It is divergence
+free in product Haar by the endpoint independence. In
+particular the argument does not drop the derivatives of
+a gauge-transformed coefficient in a fixed axial frame.
+The earlier $P$'s are unchanged because all later crossed
+edges and changed horizontal tree links have column
+strictly greater than $x$. The only class factor with
+a possibly nonzero derivative is the starting plaquette.
+Consequently, for the corresponding one-coordinate
+derivative $\partial_i$,
+\begin{equation}\label{plane:ibp}
+            \partial_i F_i=\E_\mu[XF\mid\mathcal F_i].
+\end{equation}
+To verify it, integrate against an arbitrary smooth function
+$\varphi$ of the revealed coordinates. Integration by parts
+in product Haar gives
+\[
+ \E_\mu[\varphi XF]
+     =-\E_\mu[F(\partial_i\varphi+\varphi\,\partial_i\log w(P_i))].
+\]
+Independence and the one-variable integration by parts
+identify the right side with $\E_\mu[\varphi\partial_i F_i]$.
+
+We shall also use a short path directly to the top boundary.
+Start by varying $H_{x,y}$ at its left endpoint so that
+$P_i$ receives right multiplication by the generator $A$.
+In original variables
+\[
+ P_i=a_{x-1,y-1}H_{x,y-1}V_{x,y}H_{x,y}^{-1}
+                    V_{x-1,y}^{-1}a_{x-1,y-1}^{-1},
+\]
+so the first left generator is
+$-\Ad(V_{x-1,y}^{-1}a_{x-1,y-1}^{-1})A$.
+Continue straight up across the horizontal edges
+$H_{x,y+1},\ldots,H_{x,N}$. No earlier plaquette or
+earlier tree frame is changed. Formula \eqref{plane:ibp}
+holds for this right derivative as well.
+
+
+\subsection{Averaging through square detours}
+
+Take $m=\max(2,\lceil\sqrt\beta\rceil)$. If $y+m-1>N$
+use the top path of length at most $m$. Otherwise start
+with $V_{x,y}$ and proceed to the right through consecutive
+strips of $m$ columns. Use a direct path through any last
+partial strip. In a full strip with columns $a+1,\ldots,a+m$
+route through the square consisting of these columns and
+rows $y,\ldots,y+m-1$. Both routes start with the incoming
+edge $V_{a,y}$ and end with $V_{a+m,y}$. The first follows
+the bottom row of plaquettes. The second follows the left
+column upwards, the top row to the right and the right
+column downwards. Consecutive squares have just a common
+crossing, whose derivative is counted once.
+
+Use the outer boundary arc in each successive plaquette
+of either route. In the tree frame this gives at the bottom
+of the outgoing vertical edge respectively the two generators
+\[
+                      A',\qquad\Ad(W_a)A',
+ \qquad
+ W_a=V_{a+m,y}\cdots V_{a+m,y+m-1}
+             V_{a,y+m-1}^{-1}\cdots V_{a,y}^{-1},
+\]
+if $A'$ was at the bottom of the incoming edge. Indeed the
+straight route transports on the bottom horizontal links,
+all equal to one. The detour transports up the outer left
+side, across the top and down the outer right side. For
+the last turn one first uses the top endpoint of the
+outgoing edge and then expresses that derivative at its
+bottom. The relative sign of the two routes is positive.
+At each crossing the edge is read in opposite orientations
+by its two incident plaquettes, canceling the minus from
+the insertion rule. Equivalently, with every transport
+the identity, the incoming and outgoing vertical changes
+on both routes have the same sign.
+
+Let $\mathcal G_a$ denote the information of all plaquette
+columns through $a$. Since
+\[
+ V_{a+m,b}=P_{a+m,b}\cdots P_{a+1,b} V_{a,b},
+\]
+the $m$ row products on the right use disjoint unrevealed
+coordinates. Thus \eqref{plane:one} implies
+\[
+ \left\|\E_\mu[\Ad(W_a)\mid\mathcal G_a]\right\|
+                   \le e^{-c_0m^2/\beta}\le e^{-c_0}.
+\]
+For $D_a=(I+\Ad(W_a))/2$ and any $\mathcal G_a$-measurable
+vector $v$ this gives
+\begin{equation}\label{plane:contract}
+ \E_\mu[|D_a v|^2\mid\mathcal G_a]
+       \le \vartheta^2 |v|^2,\qquad
+          \vartheta^2=\tfrac12(1+e^{-c_0})<1.
+\end{equation}
+This contraction is where the adjoint representation enters.
+
+Average \eqref{plane:ibp} over independent fair choices of
+the route at each full strip, keeping the physical field
+fixed in that average. At the entrance to strip $j$, with
+$j=0$ for the first strip, the averaged generator in tree
+coordinates is $D_{x+(j-1)m}\cdots D_x A$.
+Its squared norm has conditional expectation given
+$\mathcal F_i$ at most $\vartheta^{2j}$ by
+\eqref{plane:contract}. For an edge inside this strip the
+averaged tangent vector is obtained from the entrance
+vector by a linear operator of norm at most one at every
+field. Indeed each choice in the current strip transports
+isometrically or gives zero at this edge. The possible
+endpoint reexpressions are also isometric. The same bound
+applies on a final partial strip. This argument uses only
+the norms of the coefficients in the tree frame. All
+derivatives of $F$ still act on the physical links.
+
+Let $K_{ie}$ equal $\vartheta^j$ for the possible edges
+in strip $j$, counting its outgoing edge there, and one
+for the initial edge. For a short top path give every
+edge weight one. Set it to zero off the indicated edges.
+Conditional Cauchy--Schwarz in \eqref{plane:ibp} now gives
+\[
+ \|\partial_i F_i\|_{L^2(\mu)}
+      \le \sum_e K_{ie}\|\nabla_e F\|_{L^2(\mu)}.
+\]
+For each $j$ the possible edges are a translated pattern
+of at most $C m$ edges, truncated for a last strip. Hence
+\[
+ \sup_i\sum_e K_{ie}\le C m/(1-\vartheta),\qquad
+ \sup_e\sum_i K_{ie}\le C m/(1-\vartheta).
+\]
+For the second inequality each relative displacement in
+the pattern determines at most one starting plaquette for
+a given edge, and at most $m$ top paths can use that edge.
+Applying the elementary row and column sum bound for the
+$\ell^2$ operator norm, then summing over an orthonormal
+generator basis, gives
+\[
+ \sum_i \E_\mu|\nabla_{P_i} F_i|^2
+     \le C m^2(1-\vartheta)^{-2}
+             \sum_e \E_\mu|\nabla_e F|^2 .
+\]
+Since $m^2\le4\beta$, \eqref{plane:mart} proves
+\eqref{plane:bound}.
+
+\subsection{Verification of the one-plaquette estimates}
+
+For the heat kernel of $\Delta_G$ at $t=1/\beta$, let $P_t$
+be the heat semigroup. Its convolution commutes with the
+invariant derivatives, so that
+$|\nabla P_t f|^2\le P_t|\nabla f|^2$. Differentiating
+$P_s((P_{t-s}f)^2)$ and integrating gives variance at most
+$2t P_t|\nabla f|^2$ at the identity. Each matrix entry of
+the adjoint representation is an eigenfunction of
+$-\Delta_G$ of strictly positive eigenvalue given by its
+Casimir. This proves \eqref{plane:one}.
+
+For the $SU(2)$ Wilson density use the metric of the unit
+three-sphere and distance $r$ from its identity. The
+radial law is proportional to $e^{\beta\cos r}\sin^2r\,\dd r$.
+By centrality its adjoint expectation is scalar, equal to
+$1-\tfrac43\E_\rho\sin^2r$. There are positive constants
+$c,C$ for which
+\[
+ c/\beta\le\E_\rho\sin^2 r\le C/\beta
+\]
+for large $\beta$. Use $c' r^2\le1-\cos r\le r^2/2$ on
+$[0,\pi]$ and restrict the lower integral to
+$[\beta^{-1/2},2\beta^{-1/2}]$. This proves the second
+bound of \eqref{plane:one} for large $\beta$. On each
+remaining compact interval of $\beta$ it follows from
+full support and continuity.
+
+To prove the variance estimate let
+$\mathcal L=\Delta_G+\beta\nabla\cos r\cdot\nabla$ and
+$W=\exp(-\beta\cos r/2)$. Integration by parts or completion
+of a square gives
+\[
+ \int (-\mathcal L W/W) f^2\,\dd\rho\le
+            \int|\nabla f|^2\,\dd\rho,\qquad
+ -\mathcal L W/W=\tfrac14\beta^2\sin^2 r
+                                  -\tfrac32\beta\cos r .
+\]
+For large $\beta$ this last function is at least $c\beta$
+outside $r\le A/\sqrt\beta$ for a large fixed $A$.
+Use $\sin r\ge 2r/\pi$ up to $\pi/2$, then split the
+remaining half at $2\pi/3$. On the inner ball it is at
+least $-3\beta/2$. Subtract the conditional mean on this
+ball from $f$. The contribution of its square on the ball
+is bounded by $C_A/\beta$ times the Dirichlet integral there,
+by normal coordinates and the Euclidean ball Poincar\'e
+inequality, since the density relative to Euclidean measure
+has bounded ratio on the ball. The display then controls
+the integral off the ball with the same order. For the
+remaining compact interval of $\beta$ compare to Haar.
+
+For $SU(3)$ put $V(U)=\Rea\Tr U/2$. The same argument works
+with $W=e^{-\beta V/2}$ and
+$\mathcal L=\Delta_G+\beta\nabla V\cdot\nabla$.
+Indeed $\Delta_G V=-c_F V$ with $c_F>0$, and every critical
+point of $V$ outside the identity has $V<0$. To check the
+last claim, stationarity requires the skew-Hermitian part
+to be scalar. Thus all eigenvalues are $e^{i\theta}$ or
+$-e^{-i\theta}$. If all are equal use the center of $SU(3)$.
+If there are two of one kind and one of the other, the
+determinant condition gives the multiset $\{-1,-1,1\}$.
+It follows by compactness away from a small identity ball,
+and the nondegenerate maximum within it, that
+\[
+ -\mathcal L W/W=\tfrac14\beta^2|\nabla V|^2
+                         -\tfrac12\beta c_F V
+\]
+has the same lower bounds outside and inside a ball of
+radius $A/\sqrt\beta$ as above. The same local proof gives
+the variance estimate. The scalar adjoint expectation equals
+the expectation of the normalized adjoint character. That
+character has a nondegenerate maximum at the identity since
+the quadratic term of $\Tr e^{\operatorname{ad} X}$ is
+$-\|\operatorname{ad}X\|_{\rm HS}^2/2$. Integrating the
+character deficit over a small annulus of radii comparable
+to $\beta^{-1/2}$ gives the required lower bound of order
+$\beta^{-1}$. Here the annular probability is bounded below
+by normal coordinate Gaussian comparison near the unique
+maximum of $V$, with an exponentially small tail outside any
+fixed small ball. The expectation tends to one, and the norm
+on any remaining compact interval is strictly below one by
+full support. This finishes the proof of Theorem~\ref{plane:thm}.
+
+\subsection{Limits of the argument}
+
+For $SU(k)$ Wilson plaquettes and $k\ge5$, the one-plaquette
+gradient estimate in \eqref{plane:one} fails. In fact
+$zI$, $z=e^{2\pi i/k}$, is a strict local maximum of
+$\Rea\Tr U$ with value below the global maximum. The
+linear coefficient in $\Rea\Tr(z e^A)$ vanishes for
+traceless $A$ and the quadratic term is
+$-\Rea(z)\Tr(A^*A)/2$. A smooth class function equal to
+one near $zI$ and zero outside a small fixed ball has
+variance at least the mass of a smaller ball times a
+factor tending to one. Its gradient is supported where
+the density is uniformly exponentially smaller than in
+that smaller ball. This rules out a coupling-independent
+constant even in \eqref{plane:bound} on one plaquette.
+
+For the three-dimensional problem the actual spatial
+distribution is different already at $k=2$. For example
+on a finite section it is the square of the ground
+eigenfunction of the transfer operator relative to product
+Haar, in the infinite-time limit. Relative to the product
+plaquette law an additional smooth density $q$ would in
+general change \eqref{plane:ibp} to
+\[
+ \partial_i F_i
+   =\E[X F\mid\mathcal F_i]
+     +\Cov(F,X\log q\mid\mathcal F_i)
+\]
+with the new conditional expectations. This identity follows
+by differentiating the conditional numerator and denominator
+under the original product law. One also needs new bounds
+for the martingale variances and for the conditional adjoint
+transports. In particular the two-dimensional estimate does
+not establish a gap in the three-dimensional transfer problem.

@@ -1,0 +1,355 @@
+\section{Static charges in the pure Wilson transfer operator}
+\label{puretr:section}
+
+In the three-dimensional pure gauge theory one can bound
+the energy cost of color carried by an external line without
+a hypothesis on the neutral spectrum. We prove a bound with
+a logarithmic increase for separated charges. It applies to
+the transfer operator before the Gauss projection and also
+to straight temporal line observables in the periodic Gibbs
+measure. The energy includes the self-energy of the bare
+line.
+
+Let $G=SU(k)$, $k\ge2$, and use the matrix metric
+$\langle A,B\rangle=\Rea\Tr(A^*B)$.
+Write $C_\pi$ for the eigenvalue of $-\Delta_G$ on matrix
+coefficients of an irreducible unitary representation $\pi$.
+We take probability Haar and the plaquette weight
+\[
+ w_\beta(U)=e^{\beta(\Rea\Tr U-k)}
+           =e^{-\beta\|U-I\|_{\rm HS}^2/2},\qquad \beta\ge0 .
+\]
+The spatial graph $\Lambda$ is a rectangular torus with
+even sides $L_1,L_2\ge4$. Write $U,V$ for spatial link
+configurations, $W(U)=\prod_{p\subset\Lambda}w_\beta(U_p)$,
+and $h\cdot V=(h_x V_{xy} h_y^{-1})_{xy}$. With respect to
+product Haar on a spatial section the unprojected transfer is
+\begin{equation}\label{puretr:transfer}
+ T(U,V)= W(U)^{1/2}\prod_{e\subset\Lambda}w_\beta(U_e^* V_e)
+                                             W(V)^{1/2}.
+\end{equation}
+It is positive semidefinite by the exponential series in
+the real matrix inner product, compact and strictly positive
+as a kernel. It commutes with the local gauge group
+$G^\Lambda$. Its largest eigenvalue $\lambda_0$ is simple
+and has a positive normalized eigenfunction $\psi$ invariant
+under $G^\Lambda$. Indeed taking the absolute value in a
+maximizing Rayleigh quotient forces constant phase, and
+orthogonality then rules out multiplicity. With $\mathcal P$
+the averaging projection onto invariant functions, the
+physical transfer is $T\mathcal P$. Its kernel
+\[
+               K(U,V)=\int T(U,h\cdot V)\,\dd h
+\]
+integrates the temporal links in one step.
+
+Choose irreducibles $\rho_x$ and set $\rho=\bigotimes_x\rho_x$.
+Take $T$ componentwise on vector functions with
+$F(h\cdot U)=\rho(h)F(U)$, writing $\lambda_\rho$ for its
+norm there, zero on the zero space. This includes every
+local gauge type up to taking the dual. In fact each
+nonzero eigenvalue of $T$ has finite-dimensional eigenspace,
+and a basis of an irreducible summand, arranged as a column
+of functions, has this covariance for the dual representation.
+Let $A$ be the set of nontrivial $\rho_x$. Use periodic
+maximum-norm distance and put
+\[
+ d_x=\min\big\{L_1,L_2,\dist_\infty(x,A\setminus\{x\})\big\},
+ \qquad
+ \mathcal E_\beta(\rho)=\sum_{x\in A}
+ \log\left(1+\frac{C_{\rho_x}\log(2+\min(d_x,\beta))}
+                                      {1+\beta}\right),
+\]
+with distance to the empty set infinite.
+
+\begin{theorem}\label{puretr:thm}
+There is a $c>0$ depending only on $k$ such that
+\begin{equation}\label{puretr:spectral}
+              \lambda_\rho/\lambda_0
+                       \le e^{-c\mathcal E_\beta(\rho)}.
+\end{equation}
+In a periodic time cylinder of circumference $n\ge4$,
+let $h_j$ be the array of temporal links from section $j$
+to section $j+1$, and $H_m=h_0\cdots h_{m-1}$ with
+$1\le m\le n$. For bounded covariant endpoint functions
+$B,C$ of type $\rho$ one has
+\begin{equation}\label{puretr:lines}
+ \left|\E\langle B(U_0),\rho(H_m) C(U_m)\rangle\right|
+ \le \|B\|_\infty\|C\|_\infty\,e^{-cm\mathcal E_\beta(\rho)} .
+\end{equation}
+The normalized character $\Tr \rho(H_n)/\dim\rho$ has
+expectation bounded in absolute value by the same exponential
+with $m=n$. In the infinite-time vacuum at fixed $\Lambda$
+one can replace the two norms in \eqref{puretr:lines} by
+$L^2(\psi^2\,\dd U)$ norms.
+\end{theorem}
+
+For example take two distinct endpoints and a spatial
+parallel transport between them as both $B$ and $C$, divided
+by $\sqrt{k}$ in the Hilbert--Schmidt norm. This gives the
+normalized rectangular Wilson loop for a straight spatial
+path. For fixed representations and separated charges at
+fixed positive physical distances the lower bound on the
+bare energy per charge in physical units grows at least
+as $c' g_*^2\log(1/a)$ along
+$\beta=(2a g_*^2)^{-1}$ with $g_*$ fixed and $a\downarrow0$,
+provided the physical spatial sides stay bounded below.
+Here we use positivity of the first nonzero Laplace
+eigenvalue on $G$.
+This concerns bare external charges. Taking $A=\varnothing$
+leaves the vacuum complement of $T\mathcal P$ uncontrolled.
+
+\subsection{A representation estimate from rotations}
+
+Suppose a smooth probability density $p$ on a product of
+copies of $G$ is strictly positive. At one distinguished
+site $x$ consider the average $M=\E_p\pi(h_x)$ for a
+nontrivial irreducible $\pi$. For each member $E_j$ of an
+orthonormal Lie algebra basis let $D_j$ be an infinitesimal
+left multiplication on all the variables, by fixed generators
+which at $x$ equal $E_j$. Define
+\[
+ I_p=\sum_j\E_p (D_j\log p)^2=-\sum_j\E_p D_j^2\log p .
+\]
+The equality follows by Haar integration by parts. Then
+\begin{equation}\label{puretr:fisher}
+                  \|M\|^2\le\frac{I_p}{I_p+C_\pi}.
+\end{equation}
+Choose unit vectors $v,w$ with $Mv=bw$, $b=\|M\|$,
+and write $Y=\pi(h_x)v$, $A_j=\dd\pi(E_j)$. Since
+$\sum_j A_j^2=-C_\pi I$, integration by parts gives
+\[
+ C_\pi b
+   =\sum_j\E_p (D_j\log p)\,\Rea\langle w,A_j(Y-bw)\rangle .
+\]
+The subtraction uses skew-adjointness. The sum of the
+expected squares of the second factors is at most
+$C_\pi\E_p\|Y-bw\|^2=C_\pi(1-b^2)$, proving the bound.
+
+At fixed $U,V$ let
+\[
+                 p_{U,V}(h)=T(U,h\cdot V)/K(U,V).
+\]
+For rotations at a single site, even conditionally on all
+other sites, the second derivatives of $\log p_{U,V}$ are
+bounded by $C\beta$ since just four bonds are incident.
+Take any independent set of sites from $A$. Their variables
+are conditionally independent given the others. Integrating
+there first and using \eqref{puretr:fisher} bounds the norm
+of $\E_{p_{U,V}}\rho(h)$ by the product of
+$(1+c C_{\rho_x}/(1+\beta))^{-1/2}$ over those sites.
+Five colors suffice by the degree bound. Choosing the color
+with the largest total logarithm gives
+\begin{equation}\label{puretr:crude}
+ \|\E_{p_{U,V}}\rho(h)\|
+ \le \exp\left(-c\sum_{x\in A}
+                    \log(1+C_{\rho_x}/(1+\beta))\right).
+\end{equation}
+
+\subsection{Rough spatial plaquettes}
+
+We give a joint bound on rare plaquettes, including stacks
+with a prescribed location at each time. For $\beta$
+sufficiently large set $\delta=D\sqrt{\log\beta/\beta}$
+and call a spatial plaquette rough if
+$\|U_p-I\|_{\rm HS}>\delta$. For any fixed $M>0$ we may
+choose $D$ such that, for every set $J$ of distinct spatial
+plaquettes at prescribed times in the periodic cylinder,
+\begin{equation}\label{puretr:chess}
+               \Prb(J\text{ all rough})\le\beta^{-M|J|}.
+\end{equation}
+The constants are independent of the sides.
+
+Here is the chessboard estimate in detail. For each column
+between consecutive planes normal to direction 1 let $B_i$
+be the transfer across that column with the rough indicators
+specified for that column. The indicators are on crossing
+plaquettes in the $12$ plane. Reversing the transfer inverts
+their holonomies up to conjugation, and preserves roughness.
+The operators are self-adjoint with square integrable kernels.
+Thus Schatten H\"older bounds the constrained partition
+function by
+\[
+ \left|\Tr(B_1\cdots B_{L_1})\right|
+       \le\prod_{i=1}^{L_1}(\Tr B_i^{L_1})^{1/L_1}.
+\]
+Evenness of $L_1$ allows ordinary powers on the right.
+After division by the unconstrained partition function,
+each factor uses the pattern of one column repeated along
+direction 1. Apply the same bound in direction 2. Each
+resulting pattern imposes roughness at all spatial locations
+on a set of prescribed times. In the time direction write
+the constrained trace as a product of
+$K^{1/2}Q_j K^{1/2}$, where $Q_j$ multiplies by the indicator
+of roughness everywhere on that spatial section or by one.
+These factors are positive and Schatten H\"older now applies
+for every $n\ge4$. Cyclically writing the trace in this
+form is legitimate since $K$ is positive trace class.
+This follows, for example, by the square-integrable
+Gaussian factorization in Section~\ref{purebr:section},
+or directly by the positive power series in the link
+inner products with summable diagonal integrals.
+
+The three bounds give the probability of roughness on
+\emph{all} spatial plaquettes at \emph{all} times to the
+power $|J|/(L_1L_2 n)$ as an upper bound. Indeed each initial
+location and time contributes with weight $1/(L_1L_2 n)$.
+For the completely constrained integral retain just the
+cost $e^{-\beta\delta^2/2}$ per spatial plaquette. For the
+unrestricted integral require every link to be within
+$\beta^{-1/2}$ of the identity. Its lower bound is
+$\exp(-C L_1L_2 n\log\beta)$ by Haar volume and the triangle
+inequality. Increasing $D$ gives \eqref{puretr:chess}.
+
+We will also use the following operator consequence. For a
+set $J_0$ of spatial plaquettes let $Q$ multiply by the
+indicator that all of them are rough on one section. Then
+\begin{equation}\label{puretr:cut}
+            \|QK\|\le\lambda_0\beta^{-M|J_0|/2}.
+\end{equation}
+Indeed $\Tr((QKQ)^n)/\Tr(K^n)$ is the probability of the
+same restrictions at every time. Taking $n$-th roots and
+letting $n\to\infty$ in \eqref{puretr:chess} bounds
+$\|QKQ\|/\lambda_0$. Now factor $QK=QK^{1/2}K^{1/2}$.
+
+\subsection{A logarithmic profile on a good patch}
+
+Suppose $x\in A$ has $d_x\ge16$ and $\beta$ is sufficiently
+large. Set
+\[
+ R_x=\left\lfloor\min(d_x/4,\beta^{1/8})\right\rfloor ,
+ \qquad
+ B_x=\{z\in\Lambda:\dist_\infty(x,z)\le R_x\}.
+\]
+These squares have at least one intervening row or column
+between each pair. They contain no other charges. Call
+$B_x$ good for $U$ if all its internal spatial plaquettes
+are nonrough. We claim that on such a square, uniformly
+in $V$ and the values of $h$ off its interior,
+\begin{equation}\label{puretr:patch}
+ \left\|\E_{p_{U,V}}\big[\rho_x(h_x)
+                       \mid h\text{ off the interior}\big]\right\|
+ \le q_x,\qquad
+ q_x=\left(1+c_0 C_{\rho_x}
+           \frac{\log(2+\min(d_x,\beta))}{1+\beta}\right)^{-1/2}
+\end{equation}
+for a fixed $c_0>0$.
+
+Write $R=R_x$. In the square choose site frames $a_z$ by
+tree transport from $x$ along its column and then along
+rows. This puts all horizontal links and the central column
+of $U$ equal to the identity. On every internal edge
+\[
+               \|\widetilde U_{zw}-I\|_{\rm HS}
+             =\|a_z U_{zw} a_w^{-1}-I\|_{\rm HS}
+                 \le R\delta .
+\]
+Indeed each step across a column changes the transformed
+vertical link by one plaquette, with the Hilbert--Schmidt
+norm invariant under translations and conjugation. Take
+the function
+\[
+ \eta_z=\frac{\log(R/\max(1,\dist_\infty(x,z)))}{\log R}
+\]
+on the square, zero outside. It is one at $x$, vanishes
+on the boundary, and satisfies
+$\sum_{zw}(\eta_z-\eta_w)^2\le C/\log R$. To see this,
+sum $C(j\log R)^{-2}$ over $O(j)$ edges from radius $j$
+to radius $j+1$, for $1\le j<R$.
+
+In \eqref{puretr:fisher} vary the interior temporal links
+by left generators $\eta_z\Ad(a_z^{-1})E_j$, keeping
+everything else fixed. At $x$ this is $E_j$. On an
+affected edge, cyclically placing the two multiplications
+around $\widetilde U_{zw}$ leaves the remaining factor
+unitary and fixed. The varying part is
+\[
+       e^{-s\eta_z E_j}\widetilde U_{zw}e^{s\eta_w E_j}.
+\]
+Its second derivative at zero has norm at most
+$C((\eta_z-\eta_w)^2+R\delta)$ by expanding
+$\widetilde U_{zw}=I+(\widetilde U_{zw}-I)$.
+Thus the conditional Fisher quantity in \eqref{puretr:fisher}
+is at most
+\[
+           C\beta\big((\log R)^{-1}+R^3\delta\big)
+                         \le C'\beta/\log R .
+\]
+The last step uses $R\le\beta^{1/8}$ with $D$ fixed.
+Since $\log R\ge c\log(2+\min(d_x,\beta))$, this proves
+\eqref{puretr:patch}. Using a nonconstant frame here
+requires only a bound on the spatial plaquettes in $U$.
+The second derivative estimate holds pointwise for all
+the temporal links.
+
+\subsection{Combining the estimates}
+
+For a subset $S$ of charges with $d_x\ge16$ write $b_x(U)$
+for the indicator that $B_x$ is not good. Conditional on
+the exterior the interior temporal variables of their
+squares are independent. Integrating them first gives
+\begin{equation}\label{puretr:weight}
+             \|\E_{p_{U,V}}\rho(h)\|
+              \le w_S(U)=\prod_{x\in S}
+                           (q_x+(1-q_x)b_x(U)).
+\end{equation}
+Choose, for example, $M=12$ in \eqref{puretr:chess}.
+For any subset $J\subseteq S$ the norm of
+$(\prod_{x\in J} b_x)K$ is at most
+$\lambda_0\beta^{-3|J|}$. To verify this, take the union
+over one rough plaquette in each square. The squares are
+disjoint and each has at most $4\beta^{1/4}$ plaquettes.
+Use \eqref{puretr:cut}, the triangle inequality and
+pointwise domination of the positive kernel. Expanding
+\eqref{puretr:weight} thus gives
+\begin{equation}\label{puretr:weightnorm}
+                \|w_S K\|
+        \le\lambda_0\prod_{x\in S}
+                       (q_x+(1-q_x)\beta^{-3}).
+\end{equation}
+For any $m\le n$ the expectation of
+$\prod_{j=0}^{m-1}w_S(U_j)$ has the same upper bound
+with $\lambda_0$ omitted and the product raised to the
+$m$-th power. This follows by the same expansion, taking
+the union over distinct plaquettes in space and time
+and applying \eqref{puretr:chess} directly.
+
+Gauge covariance gives
+\[
+ TF(U)=\int K(U,V)(\E_{p_{U,V}}\rho(h))F(V)\,\dd V.
+\]
+Thus \eqref{puretr:weightnorm} bounds $\lambda_\rho$.
+For the line observable, conditioning on all spatial links
+makes the temporal arrays independent between steps,
+each with law $p_{U_j,U_{j+1}}$. Multiplying the conditional
+averages in their temporal order gives the same bound per
+step by \eqref{puretr:weight} and the periodic expectation
+estimate. The normalized trace of a product is also bounded
+by the product of its operator norms. In both applications
+\eqref{puretr:crude} is an alternative bound per step with
+no spatial restriction.
+
+For clarity, put
+$t_x=C_{\rho_x}\log(2+\min(d_x,\beta))/(1+\beta)$.
+For large $\beta$ take
+$S=\{x\in A:d_x\ge16,\ t_x\le\beta^2\}$.
+On this set $q_x\ge c/\beta$, so
+$q_x+(1-q_x)\beta^{-3}\le\sqrt{q_x}$ by
+$\beta^{-3}\le\sqrt{q_x}/(1+\sqrt{q_x})$.
+This pays at least $c\log(1+t_x)$ in the negative
+logarithm for each $x\in S$. On the complement
+$\log(1+t_x)\le C\log(1+C_{\rho_x}/(1+\beta))$,
+either by bounded $d_x$ or by $t_x>\beta^2$.
+Taking the geometric mean of the two bounds suffices.
+For bounded $\beta$ use \eqref{puretr:crude} alone.
+
+Finally in infinite time the line expectation is
+\[
+               \lambda_0^{-m}\langle\psi B,T^m\psi C\rangle .
+\]
+Indeed the unmarked steps project onto $\psi$ in the long
+cylinder limit, and each marked step acts by the covariant
+kernel just displayed. Applying \eqref{puretr:spectral}
+and Cauchy--Schwarz gives the last assertion, first for
+bounded functions, then by density. This proves
+Theorem~\ref{puretr:thm}.

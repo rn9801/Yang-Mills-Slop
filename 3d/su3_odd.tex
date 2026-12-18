@@ -1,0 +1,2075 @@
+\section{Conditional correlations and the odd sector of the three-color theory}
+\label{odd:section}
+
+There is one way to use the partial breaking even without an
+estimate on the residual pure-gauge correlations. A global phase
+can be followed by a gauge transformation that fixes the scalar
+vacuum and every residual link. For \(SU(3)\), charge conjugation
+also has this property because complex conjugation of \(SU(2)\)
+is inner. In that case the measured phase current is odd under
+a symmetry fixing every residual link. The scalar density is
+even under it.
+
+We prove exponential decay for the conditional covariance
+remaining after fixing the residual links. This gives
+a gap in sectors transforming nontrivially under these
+symmetries. We keep the positive joint law of the fields
+at \emph{all} the levels of the integration. On certain regions
+of this joint law we leave every field unintegrated. This
+lets us use positivity even where unrestricted large-field
+expansions involve signed coefficients.
+
+\subsection{Statement and method}
+
+Use the hypotheses of Theorem~\ref{sungas:theorem}, with
+\(g=g_*\), \(r=r_*=g^\nu\). All constants can depend on
+the fixed group and scale parameters. Use dyadic physical
+periods \(T\) as in Theorem~\ref{sunloc:theorem}. We can
+increase the fixed lower bounds on \(L\) and the period and
+decrease the upper bound on \(g\). Write \(D\) for a dyadic
+integer in \([C_D r^{-1}\log(1/g),2C_D r^{-1}\log(1/g))\),
+with the fixed \(C_D\) sufficiently large. Use physical
+lengths in terminal units. Retain the positive joint law
+of all the levels, as described below. A local observable
+depends on a bounded physical region of sites and links
+of any of the measured meshes \(0\le m\le n\) and is
+gauge invariant separately at each mesh. We consider
+the following symmetries acting at all these levels.
+\begin{enumerate}
+\item For every \(q\ge2\), use the global phase
+\(h\mapsto e^{i\theta}h\). An observable of charge \(k\)
+transforms by \(e^{ik\theta}\).
+\item For \(q=3\), use charge conjugation
+\((U,h)\mapsto(\overline U,\overline h)\). Here oddness
+means a sign change under this transformation of the
+arguments, without conjugation of the coefficients of the
+observable.
+\end{enumerate}
+
+\begin{theorem}\label{odd:thm}
+Write \(\E_V\) for conditional expectation in the
+zero-test joint law given the residual links \(V\)
+defined by \eqref{odd:coset} with the convention below.
+For any two bounded Borel local observables \(F_1,F_2\)
+and periodic distance \(d\) between their supports,
+\begin{equation}\label{odd:conditionalcov}
+ \E\left|\E_V(F_1 F_2)-\E_V F_1\,\E_V F_2\right|
+ \le C_g \|F_1\|_\infty\|F_2\|_\infty e^{-c r d}.
+\end{equation}
+The prefactor can depend on the sizes of their enclosing
+physical boxes. It is independent of the measured meshes,
+the depth \(n\), the sufficiently large period \(T\) and
+the placements of the boxes. The inequality holds
+also for local observations with finite fourth moments,
+replacing the two supremum norms by the corresponding
+\(L^4\) norms under the joint law, and reducing \(c\)
+if necessary.
+Both integrable nonzero-charge observables and, at \(q=3\),
+integrable conjugation odd observables have zero conditional
+expectation.
+
+In particular, let \(F_1,F_2\) be microscopic local bounded
+observables or local polynomials in the real fields and link entries, of opposite
+nonzero charges, or both odd for \(q=3\).
+At fixed microscopic depth \(n\) the zero-test measure of
+\eqref{sungas:bare} satisfies
+\begin{equation}\label{odd:pair}
+ |\langle F_1 F_2\rangle_{n,T}|
+        \le C_{n,F_1,F_2,g}\exp(-c r d),
+\end{equation}
+where \(d\) is the periodic distance between the supports.
+The constant in front can be chosen uniformly under lattice
+translations of the two observations and in sufficiently
+large periods. The rate constant \(c>0\) is independent of
+\(g,n,T\). In any fixed-\(n\) thermodynamic limit the
+reflection form of a positive-time polynomial \(F\) in
+one such sector satisfies
+\begin{equation}\label{odd:rp}
+ |S_n((\Theta F)\tau_s F)|
+       \le e^{-c r s}S_n((\Theta F)F),
+                       \qquad s\in a_n\Z,\quad s\ge0 .
+\end{equation}
+Here \(\tau_s\) translates supports forward in time.
+
+In particular for \(q=3\) take the subsequences of
+Theorem~\ref{sunloc:theorem} by first taking thermodynamic
+subsequences at each \(n\) and then taking \(n\to\infty\).
+In the resulting reflection Hilbert space the charge
+conjugation odd subspace is nonzero and satisfies
+\begin{equation}\label{odd:gap}
+             \mathsf H|_{\rm odd}\ \ge\ c' r I .
+\end{equation}
+For charged observations at any rank, \eqref{odd:rp}
+passes to any analogous limits of the reflected norms
+and translated pairings, whenever such charged fields
+are constructed.
+\end{theorem}
+
+For \(q=2\) the residual group is trivial and
+\eqref{odd:conditionalcov} is a bound on the full
+connected correlation. For higher rank the phase current
+itself is neutral under the global phase.
+The argument giving \eqref{odd:gap} for this current is
+specific to the conjugation symmetry. The estimates allow
+lower energies in the even neutral sector.
+
+We outline the construction. Take two replicas independently
+given \(V\). Freeze all arguments of both observations
+in both replicas. Also freeze regions selected by large
+defects in either replica at any level. Surround them with
+a layer where the data are regular to a stricter tolerance
+than imposed on the variables still to integrate. The selection
+procedure will leave the unfrozen integration domains specified
+only by local upper bounds. At the terminal mesh keep all
+the residual \(SU(q-1)\) links fixed as well.
+
+In the remaining fine integrations use the conditional
+precision of Lemma~\ref{energy:gram} with fixed boundary
+values. At the terminal mesh use the positive quadratic
+form on the scalar radius and the broken link directions.
+The mean in this last integration may be sensitive to
+the geometry of the frozen set. We include a test of that
+mean in the selection of the frozen region and prove its
+rarity in the actual probability law. After the integrations,
+all terms that need no smallness estimate involve only one
+frozen component and the fixed residual data. We turn the
+small interactions between components into positive random
+links. A swap of the two replicas on one connected
+component then requires a connection between the two
+probes for a conditional covariance to survive. We need
+the rarity estimates in the original law averaged over
+\(V\). We do not assume uniform control for every residual
+background.
+
+\subsection{Coordinates in the positive joint law}
+\label{odd:coordinates}
+
+Take the joint law from the zero-source microscopic theory
+and the successive normalized kernels of
+Section~\ref{sunenergy:section}, retaining the frame and bond
+tags with their likelihoods. At every level \(m\ge1\)
+fix the rooted trees of the \(L\)-blocks, starting with
+\(m=n\) and proceeding downwards. Use root-preserving
+gauges on the level in question and extend them constantly
+on each corresponding finer block, recursively on all finer
+meshes. This preserves the finer tree slices. It also
+preserves all kernel weights, since the transformation
+of a coarser field at its site is precisely the finer
+gauge at the root. Conditional on the tree links the
+changes on remaining links and scalars preserve the
+reference measures. The eliminated integrations give one.
+All of this applies to functions of the resulting tree
+coordinates as well, if they are invariant under the
+remaining root transformations. We use the same trees at
+every translate, with the choices of
+Section~\ref{energy:predictor}.
+
+At the terminal mesh put the scalar in the form
+\((r+u_x)e\), \(e=(1,0,\ldots,0)^t\), \(r+u_x\ge0\), by
+a fixed measurable choice of site gauges, depending only
+on the scalar directions and extended to all the finer
+blocks in the same way. The direction measures integrate to one with the
+sphere area factor in the radial measure. These choices
+are measurable as in Lemma~\ref{sunng:pressure}, with
+zero radii negligible. Put \(H_0=SU(q-1)\), acting on
+the last \(q-1\) coordinates, and
+\(\mathfrak m=\mathfrak{su}(q-1)^\perp\) in the metric of
+Section~\ref{sunenergy:section}. On a fixed neighborhood of
+\(H_0\) write each positive terminal link as
+\begin{equation}\label{odd:coset}
+                 U_e=\exp B_e\, V_e,\qquad
+                B_e\in\mathfrak m,\qquad V_e\in H_0 .
+\end{equation}
+Here the subscript \(e\) on a link denotes a bond.
+The first column map \(B\mapsto\exp(B)e\) is a
+diffeomorphism from a neighborhood of zero to a sphere
+patch by \eqref{sunenergy:orbit}. Use the image of a small
+invariant ball for this patch. The chart is invariant under
+left and right \(H_0\), entrywise conjugation and
+conjugation by the constant diagonal matrices used below. Under a remaining
+site gauge \(s_x\in H_0\) the transformation of \(B_{xy}\)
+is \(\Ad_{s_x}\), and \(V_{xy}\) is an ordinary residual
+link. Reversal sends \((B,V)\) to
+\((-\Ad_{V^{-1}}B,V^{-1})\).
+
+The Haar measure on this neighborhood is \(j(B)\,\dd B\,\dd V\)
+with probability Haar on \(H_0\) and smooth \(j>0\), by
+right invariance and the local change of coordinates.
+Off the patch use the following other section of the
+first column \(v=Ue=(a,w)^t\), \(w\in\C^{q-1}\). For
+\(s=|w|>0\) put \(w_0=w/s\) and set
+\begin{equation}\label{odd:outside}
+   \Sigma(v)=
+     \begin{pmatrix}
+          a&-s w_0^*\\
+          s w_0&I+(\overline a-1)w_0w_0^*
+     \end{pmatrix},
+       \qquad V=\Sigma(v)^{-1}U.
+\end{equation}
+On \(\operatorname{span}\{e,(0,w_0)^t\}\) the matrix
+is in \(SU(2)\), and it is the identity on the orthogonal
+complement. Its first column is \(v\). At \(w=0\) off the
+patch one may use \(\diag(a,\overline a,1,\ldots,1)\).
+This exception has Haar measure zero. All covariance
+assertions for this section are up to that null set.
+Indeed \(\Sigma((a,Rw)^t)\) is obtained by conjugating
+\(\Sigma(v)\) by \(1\oplus R\) for \(R\in U(q-1)\),
+the formula commutes with complex conjugation, and
+\(\Sigma((\overline a,-w)^t)=\Sigma(v)^{-1}\).
+Thus \(V\) transforms as a residual link, including
+under reversal. More explicitly, if \(U=\Sigma(v)V\), the first
+column of \(U^{-1}\) is \((\overline a,-V^{-1}w)^t\)
+with the lower block action of \(V^{-1}\) understood.
+Its section is \(V^{-1}\Sigma(v)^{-1}V\), giving residual
+link \(V^{-1}\). The patch of \eqref{odd:coset} itself is
+stable under reversal, so its complementary branch is
+stable too.
+
+Consequently the residual link reference measure
+throughout is probability Haar on \(H_0\), a single
+point for \(q=2\). On the second branch keep the
+column \(v\) with uniform sphere probability measure
+restricted to the complement of the patch. These formulas
+are the disintegration of Haar over the first column,
+since the conditional measure on a fiber is invariant
+under all right translations by \(H_0\). We call a link
+on this second branch outside the chart. Whenever a
+linear variable needs the chart, we require the chart
+on the whole stencil. An outside link is always among
+the frozen variables. The branch and column information
+belong to the frozen data there.
+
+The following transformations of every level preserve the
+chosen gauges. For the phase action follow the global phase
+by the constant gauge
+\[
+        S_\theta=\diag(e^{-i\theta},e^{i\theta/(q-1)}I_{q-1}).
+\]
+For \(q=3\) follow charge conjugation by the constant gauge
+\[
+        S_C=\diag(1,J_0),\qquad
+                 J_0=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Both fix the terminal radius and every \(V_e\), in the
+second case because \(J_0\overline V J_0^{-1}=V\) on
+\(SU(2)\). Their induced maps on the \(B_e\) are orthogonal.
+On the other fields use the same gauge and phase or
+conjugation as on the terminal fields. All the true local
+factors of the positive joint density are invariant. The
+action on each gauge-invariant observable is its original
+phase or conjugation action. In particular the second
+transformation can be used for odd observations even though
+its square on the coordinates can be a gauge transformation.
+The suppressed scalar directions have independent uniform
+measure in these coordinates. In particular conditioning on
+\(V\) after these gauge choices gives a law invariant under
+the indicated combined symmetries. This proves the
+conditional centering in Theorem~\ref{odd:thm}.
+
+We use two copies of this law, independent given \(V\).
+In their product the exchange of the copies is another
+symmetry, for all \(q\). In what follows all geometry and
+all integrations use the same stencils for the two copies.
+When describing local calculations we suppress the replica
+index. In particular each linear operator depending only on
+\(V\) and a given geometry acts separately and identically
+on the two copies.
+
+\subsection{A massive conditional quadratic form}
+\label{odd:quadratic}
+
+At fixed terminal links \(V\) put \(x=(B,u)\). In linear
+formulas set \(B_e=0\) on links outside the chart if a
+placeholder is needed. Such entries will never be needed
+on a regular stencil. For a link array \(V\) in \(H_0\)
+define the linearized defects
+\begin{equation}\label{odd:Y}
+  Y(V)x=\left(
+    \left.\frac{\dd}{\dd t} k\big((\exp(tB)V)_p\big)\right|_{t=0},
+    \quad (d u)e+r B e,\quad 2\sqrt{2\lambda}\,r u
+         \right).
+\end{equation}
+The entries use the appropriate incidence, orientations
+and averaging channels of the base. The two terms in the
+middle entry are orthogonal in the real metric, and
+\(|B e|\ge c_q|B|\) by \eqref{sunenergy:orbit}. Thus the
+sum of their squares and the potential squares controls
+\(r^2\|x\|_2^2\).
+
+We will use, at each level, the two tolerances
+\begin{equation}\label{odd:tolerances}
+       S_m=g_m^{1-\eps/2},\qquad W_m=g_m^{1-\eps/4}.
+\end{equation}
+Here \(W_m\) denotes a tolerance, distinct from the site
+defect \(W_x\). Write \(S=S_0\), \(W=W_0\) for the
+terminal values. Thus \(W_m/S_m\to0\) and \(S_m/t_m\to0\)
+uniformly as \(g\) decreases. We use \(\mathcal P\)
+for a fixed polynomial in \(1+\log(1/g)\) at the terminal
+level. Its power can increase in the estimates below.
+
+\begin{lemma}\label{odd:massive}
+There is a real symmetric matrix \(K(V)\) of range
+\(B_0=\mathcal P\) such that, uniformly in all \(V\),
+\begin{equation}\label{odd:bounds}
+ c r^2\|x\|_2^2\le c_1\|Y(V)x\|_2^2
+                 \le (x,K(V)x)\le C\|x\|_2^2 .
+\end{equation}
+It is covariant under residual site gauges and invariant
+as a quadratic form under our combined symmetries. On
+a stencil with residual plaquette chords at most \(S/10\),
+the regular classical terminal action at zero probes in
+the coordinates \eqref{odd:coset} has the expansion
+\[
+      \mathcal S(x;V)=\mathcal S(0;V)+\tfrac12(x,K(V)x)
+                                     +\text{remainder}
+\]
+with the following local interpretation. The sums of
+absolute remainders through a site, for terms with this
+regularity on their complete enlarged boxes, are at most
+\begin{equation}\label{odd:remainder}
+            \mathcal P (S^2 h+ S h^2 + h^3)
+\end{equation}
+when \(|x|\le h\le r^2\) on those boxes. The same local
+formulas for the matrix without their curvature indicators
+have first derivatives on a neighborhood of the trivial
+links bounded by \(\mathcal P\) in absolute sums through
+a site.
+\end{lemma}
+
+\begin{proof}
+For the regular base take the squares of \eqref{odd:Y}
+with the positive direct coefficients, and add the
+secondary squares obtained by applying the transported
+\(\ell\) at \(V\) to the first two types of entries. Use
+the Hessian convention, so the quadratic action has the
+factor \(1/2\). These forms dominate \(c\|Y(V)x\|_2^2\)
+and are bounded by \(C\|x\|_2^2\) by the row and column
+bounds. At \(V=I\) they are exactly the Hessian of the
+base.
+
+For each classical short correction use its Hessian at
+\(V=I,\ x=0\). Before applying that form rotate the
+link variables \(B_{xy}\) by the residual transports
+from \(x\) to a common anchor along coordinate tree
+paths inside its box. The scalar \(u\) is unchanged.
+Retain this quadratic term only when all residual
+plaquette chords in an enlarged box are at most \(S\).
+Include all paths and the defects in \eqref{sunjet:localH}
+in this box. The construction is covariant because the
+flat color tensor is invariant under the constant action
+of \(H_0\). The same paths commute with both combined
+symmetries in the relevant cases. On the retained boxes
+these transports are the change to an axial gauge in
+which \(V-I\) has supremum at most \(\mathcal P S\).
+In that gauge the difference of the flat curvature
+differential and the first entry of \eqref{odd:Y} costs
+at most \(\mathcal P S\) times the local \(B\) variables.
+Its square is absorbed using \(S\ll r\) and the middle
+entry of \eqref{odd:Y}. The bound \eqref{sunjet:localH}
+therefore charges the total corrections at most
+\(r\mathcal P\|Y(V)x\|_2^2\). This proves
+\eqref{odd:bounds} also where some corrections are dropped.
+
+On the smaller regular boxes put \(V\) in the same
+axial gauge. The matrix coefficients without indicators
+and the derivatives of the actual regular actions through
+any needed fixed order have bounds \(\mathcal P\)
+by the path and chart estimates of
+Proposition~\ref{sunjet:reps}. The first derivative in
+\(x\) at the trivial background vanishes for each
+classical summand. Its derivative in the residual link
+variables there also vanishes. Indeed a single off-diagonal
+coset leg is excluded by \(S_\theta\) with the phase
+action. A radial leg or diagonal coset leg is invariant
+under constant \(H_0\), and its pairing with one residual
+Lie algebra variable is zero since that algebra has no
+invariant linear form. When \(H_0\) is trivial there
+is no such variable. Thus the first derivative costs
+\(\mathcal P S^2\) and the actual Hessian differs from
+the chosen quadratic form by at most \(\mathcal P S\)
+in these sums. Taylor's formula proves
+\eqref{odd:remainder}. This proof includes the derivatives
+of the transports in a base row and the use of the
+chord in the direct cost.
+\end{proof}
+
+
+\begin{lemma}\label{odd:resolvent}
+For a set \(F\) of frozen terminal coordinates, with
+complement \(A\), put \(K_A=K(V)_{AA}\) on the active
+coordinates. There are symmetric matrices \(G_A,D_A\)
+with
+\begin{equation}\label{odd:inverse}
+ \|G_A-K_A^{-1}\|_\diamond+
+ \|D_A-K_A^{-1/2}\|_\diamond\le g^{100}.
+\end{equation}
+Here \(\|\cdot\|_\diamond\) is the larger of the absolute
+block row and column sums. Their ranges and dependence
+radii in \(V,F\) are at most \(D/1000\). They have the
+same covariance and symmetry as the precision.
+\end{lemma}
+
+\begin{proof}
+First, for any fixed \(b'>0\) and sufficiently small \(g\),
+with \(d(i,j)\) the periodic distance between the anchors,
+\begin{equation}\label{odd:second}
+ \sup_i\sum_j |K(V)_{ij}|
+                  (1+d(i,j))^2 e^{b' r d(i,j)}\le C .
+\end{equation}
+Indeed the base uses the exponentially summable
+\(\ell\) and its transpose and bounded nearest-neighbor
+differentials. The remaining correction matrix has norm
+at most \(r\mathcal P\) from Lemma~\ref{odd:massive}
+and its proof. Its finite range \(B_0\) costs a polynomial
+in \(B_0\) and a bounded \(e^{b'rB_0}\) in this sum.
+
+For any principal submatrix \(K_J\), take a real weight
+\(w_i\) with \(|w_i-w_j|\le b r d(i,j)\), constant on each
+coordinate block. In the symmetric part of
+\(e^w K_J e^{-w}\) the difference from \(K_J\) multiplies
+the entries by \(\cosh(w_i-w_j)-1\). By \eqref{odd:second}
+its operator norm is at most \(C b^2 r^2\) for \(b\le1\).
+Choose \(b>0\) so small that the symmetric part is bounded
+below by \(c r^2 I\). Applying the conjugated inverse with
+\(w_i=b r d(i,j)\) gives
+\[
+           |(K_J+sI)^{-1}_{ij}|
+                  \le C(r^2+s)^{-1}e^{-b r d(i,j)}
+                       \qquad(s\ge0).
+\]
+This holds for arbitrary geometry on the torus. The same
+bound with \(C/r\) in place of \(C/(r^2+s)\) applies
+to \(K_J^{-1/2}\) by integrating with measure
+\(\pi^{-1}s^{-1/2}\dd s\).
+
+For each row \(i\) take \(J_i\) to be the active
+coordinates in the ball of radius \(l=\lfloor D/10^4\rfloor\)
+at \(i\). Use that row of \(K_{J_i}^{-1}\) and
+\(K_{J_i}^{-1/2}\), extended by zero. Average each resulting
+matrix with its transpose to obtain \(G_A,D_A\).
+For a resolvent row the entry error at \(j\in J_i\) is
+bounded by the absolute sum of
+\[
+ (K_{J_i}+sI)^{-1}_{iu}\, K_{uv}\,
+                   (K_A+sI)^{-1}_{vj},
+       \qquad u\in J_i,\quad v\in A\setminus J_i ,
+\]
+by the resolvent equation on \(J_i\). Here \(d(i,u)\ge
+l-B_0\). Thus each inside error costs at most
+\(C(1+l)^3(r^2+s)^{-2}e^{-b r(l-B_0)}\).
+Outside \(J_i\) use the entry decay directly. Summing
+these estimates over either index costs only polynomial
+factors in \(1+l\) and \(1/r\), with decay at least
+\(e^{-b r l/2}\). The estimate applies at \(s=0\) and
+after the above integration. Taking \(C_D\) sufficiently
+large proves \eqref{odd:inverse}. The radii are at most
+\(2l+O(B_0)\), and the matrix operations respect the stated
+symmetries.
+\end{proof}
+
+Set
+\begin{equation}\label{odd:mean}
+       m_F=x_F,\qquad m_A=-G_A K(V)_{AF}x_F .
+\end{equation}
+Only the values of \(x_F\) within \(B_0\) of \(A\)
+enter the formula for \(m_A\). The dependence of each
+entry of \(m_A\), including the matrix and coordinate
+choices, has radius less than \(D/500\).
+Use the terms of \eqref{odd:Y} touching at least one
+active position to form the following boundary test,
+\begin{equation}\label{odd:meantest}
+                      |(Y(V)m)_i|\le W.
+\end{equation}
+This is a test on \(V,x_F\) and the set \(F\) only. It
+holds automatically away from the frozen boundary. In
+particular it does not put a further constraint on any
+of the unknown \(x_A\).
+
+\subsection{Selection of regions}
+\label{odd:selection}
+
+Partition the physical torus into half-open cubes of
+side \(D\), called tiles. A site belongs to the tile
+of its physical position, with a positive bond anchored
+at its initial site. For the following construction we
+use neighborhoods and tile distances in maximum norm.
+
+\para{Nested sets}
+For a current union \(U\) of tiles, freeze the terminal
+coordinates with site in its \(\sigma_0\)-neighborhood.
+On mesh \(m\ge1\) freeze the non-tree coordinates of an
+entire rooted \(L\)-block if its physical root is within
+\(\sigma_m\) of \(U\). A non-tree link is assigned to
+the block of its initial site. Use closed neighborhoods
+of the closures of the tiles, and
+\[
+       \sigma_m=C_{\rm lay}\sum_{j=m+1}^{n} a_{j-1}R_{j-1},
+            \qquad R_l=\mathfrak b_l^3,\quad
+            \mathfrak b_l=\lceil\log^2(1/g_l)\rceil.
+\]
+Here \(C_{\rm lay}\) is fixed sufficiently large depending
+on the fixed step parameters. All these widths are
+\(O(\mathcal P)=o(D)\) by geometric summation. A frozen
+variable of mesh \(m\) thus has, at mesh \(m-1\), only
+frozen variables within
+\(C_{\rm lay}R_{m-1}/2\) coarse steps of its projection.
+We choose this last radius larger than all the following
+fixed ranges used in a step. They are the numerical and
+comparison boxes for the energy and affine substitution,
+the unions in \eqref{sungas:bulk} through the fixed
+order \(N_0\), and the additional boxes of the finite
+translation matching following \eqref{sungas:difference}.
+Their radii are at most \(C_{L,K,N_0} R_{m-1}\).
+This choice concerns the short terms. All longer error
+terms retain their full dependence sets.
+
+\para{Strong tests}
+In both replicas at every mesh require every physical length to be at
+most \(S_m\), and every noise of \(m\to m-1\) to be
+at most \(C_{\rm noise} S_m\). These are the actual
+noise lengths with their actual predictor choices.
+Take \(C_{\rm noise}\) large at fixed \(L\) as in the
+prediction estimate following \eqref{sungas:mean}.
+Require every terminal link to be in the chart and
+every residual plaquette chord to be at most \(S/10\)
+on chart plaquettes. A plaquette touching an outside
+link can be declared failed. Assign each test to the
+tile of its anchor, using the physical position at its
+own mesh. A strong test failed by at least one replica
+is called a seed. Retain this union answer for each
+test, without recording which replica failed. Enclose
+the two observations by connected physical boxes and
+take the tiles meeting either box. The initial union
+\(U\) is obtained by taking all such prescribed tiles
+and all tiles with seeds, and adjoining every tile
+within eight tile steps of these tiles.
+
+\para{Boundary tests}
+Reveal the frozen variables of both replicas for
+this union, along with the fixed \(V\)'s. The expressions
+needed in \eqref{odd:meantest} use the current terminal
+frozen set, common to both replicas. Inspect the following
+additional conditions in both, again retaining only
+the union of the failures for each queried condition.
+\begin{enumerate}
+\item Within physical distance \(D/3\) of the boundary
+of \(U\), at each mesh, check the physical lengths with
+fully frozen stencil at tolerance \(W_m\) and the noise
+lengths with fully frozen stencil at
+\(C_{\rm noise} W_m\). Include the fields and choices
+used in each prediction. Check also that individual
+frozen non-tree link and scalar displacements relative
+to the copies \(\bar V,\bar H\) of that step are in the
+injective chart and at most \(C_L W_m\). These reads
+of the next mesh are frozen by nesting.
+\item In the same strip check the individual frozen
+terminal coordinates for the chart and
+\(|u|+|B|\le C W/r\) at their respective sites and
+links. Check the residual plaquette chords there at
+tolerance \(W\), using the actual residual links.
+In a chart test reading a frozen link outside the
+chart record failure.
+\item Check \eqref{odd:meantest} for all entries
+touching active coordinates, using their actual
+\(V\)'s. The entries potentially affected by the
+boundary lie in the preceding strip. If a required
+frozen input is outside the chart, record failure.
+\end{enumerate}
+A stencil is fully frozen here when every ordinary
+field variable potentially used belongs to the frozen
+sets. Use maximal stencils, regardless of branch, so
+eligibility for a test depends only on geometry. Keep
+tags with their physical anchors, assigning a frame
+tag to its coarse site and a bond tag to its coarse
+initial site. Near every final interface the predictor
+is on its analytic branch, so unused tags have unit
+likelihood. Equivalently, for deciding whether an
+intermediate test is fully frozen include the whole
+potential stencil of tag positions as well.
+
+Adjoin the tiles within eight steps of each tile with
+a failed boundary test and repeat. This is a deterministic
+simultaneous rule. It stops on a finite torus since a
+failure near the boundary adds tiles, and when all tiles
+are frozen no boundary test remains. All large fixed
+strip multiples of the step comparison radii that are
+used next to the boundary fit inside \(D/3\), since
+\(\mathcal P=o(D)\) and the higher-level physical
+radii decrease up to a fixed uniform factor. We use
+\(g\) small enough throughout. Retain the tile history,
+including the union answers just described, at each round.
+Join any two tiles of the final union at tile distance
+at most ten and take the resulting components. We
+call them frozen components. The assigned variables
+of each component include all its small enlargements
+at all meshes. The prescribed observables are entirely
+frozen, with their original field arguments on the
+chosen gauges.
+
+Here are three properties of these decisions.
+\begin{enumerate}
+\item At fixed history the only constraints left on
+ordinary active variables are the strong upper bounds
+on physical lengths and noises touching them, and the
+terminal chart requirement. A strong test touching
+an active variable must have passed, since otherwise
+its whole stencil was frozen initially. Every boundary
+test in the history reads only variables finally frozen
+and the fixed \(V\)'s. A noise test meeting an active
+coordinate is on the analytic prediction branch on
+the admissible domain. Indeed all physical lengths
+on its neighborhood either meet active variables and
+obey the strong bounds, or are entirely frozen in
+the boundary strip with the weak bounds. The same
+is true for any of its tag stencils. These observations
+apply also when the fine variable is active and its
+coarse output is frozen. A noise with an active output
+has no frozen fine arguments by nesting. Thus tests
+or likelihoods reading nontrivial sampled predictors
+in the interior of a frozen component can be included
+entirely with that component.
+\item Every other predicate in the fixed history,
+given \(V\), is a product of predicates on the individual
+frozen components. In fact each failure answer retained
+in the history tests a union event on a stencil fully
+frozen by the final round. A required success of a
+test is the product of both successes. The geometry of
+each round is determined by the earlier answers. Each
+local answer uses a set of diameter at most \(D/50\). In particular
+no two distinct final components occur in the same
+read. All answers are invariant under replica exchange
+on the single component involved and under either
+available combined symmetry applied to both replicas
+on that component.
+This holds for \eqref{odd:meantest} since \(V\) is
+fixed, the matrices are covariant and the local inverses
+have the stated support. Answers involving no
+frozen field are constants for this purpose.
+\item Every tile of the final union is within a fixed
+number of tile steps of a prescribed argument or of
+a failure of a strong or boundary test. In particular
+one failure can account this way for at most a fixed
+number of tiles. We will estimate these failures in
+the original probability law, before conditioning on
+any history.
+\end{enumerate}
+
+
+\subsection{Simultaneous probability estimates}
+\label{odd:rarity}
+
+We will use the following estimate uniformly before any
+active integration. For a set \(\mathcal C\) of distinct
+tiles, the probability that each has some failed strong
+or queried boundary test is at most
+\begin{equation}\label{odd:rare}
+                   \exp(-c g^{-\eps/2}|\mathcal C|).
+\end{equation}
+Counting also a uniformly bounded halo about each tile
+changes only \(c\). We first work in the marginal of
+one replica, allowing every local mask in the boundary
+test regardless of whether it was actually queried.
+This marginal is exactly the original joint law, since
+\(V\) is sampled with its true distribution.
+
+\para{Lifting to the microscopic mesh}
+A function of fields in a region at level \(m\), with values
+in \([0,1]\), has a conditional expectation given the
+microscopic fields which reads only a \(C_L a_m\)
+physical enlargement. This follows by tracing the local
+prediction stencils upwards and summing their physical
+radii. The independent samplings can be realized by
+independent uniform random numbers with the indicated
+conditional laws. Thus lifts of products in regions with
+disjoint enlargements are products of lifts. For gauge
+invariant observations the argument applies before
+fixing any trees. By
+Section~\ref{sunenergy:section} the lifts are covariant
+in law under all reflections about level-\(m\) site
+planes. We use \(m=0\) for functions of the terminal
+fields. For noninvariant choices of orientation or
+tie in a test include the reflected versions of the
+test in the estimates.
+
+Consequently we have the following version of the tiled
+bound of Lemma~\ref{sunloc:tile}. If each tile carries
+a nonnegative test on such a region in its interior,
+with room for the enlargement, its use in a mixed
+assignment costs at most the \(1/M_{\rm t}\) power
+of the expectation for its repeated reflected copies.
+Here \(M_{\rm t}\) is the total number of tiles.
+Indeed use these powers with arbitrary positive lower
+floors as per-letter weights in the proof there, and
+then decrease the floors to zero. A factor one for
+an empty tile is permitted. An even number of tiles
+per axis suffices. When an identical segment has grown
+to length at least half the number of tiles on that axis,
+retain an identical half and reflect to finish the row.
+All previous doublings used shorter segments. The
+same proof applies to indicators with several choices
+of shape. These inequalities apply to the conditional
+expectations on the microscopic mesh by
+\eqref{sunloc:CS}. The separation of enlarged supports
+then identifies the repeated product expectation in
+the joint law.
+
+\para{Ordinary large lengths}
+At mesh \(m\) we bound the probability that \(j\)
+prescribed physical lengths, with mutually well
+separated anchors, exceed \(c_L W_m\) for a fixed
+positive \(c_L\). Use tiles of side \(h_0 a_m\), with
+\(h_0\) a sufficiently large fixed power of two.
+The number per side is even for the indicated physical
+periods. A single type of length placed at the same
+relative position and repeated by reflection has
+probability at most
+\begin{equation}\label{odd:ordinary}
+ \exp\{ C_L(1+|\log g_m|)\,V_m
+               -c_L g_m^{-\eps/2} M_{\rm t}\},
+         \qquad V_m=(T/a_m)^3,\quad M_{\rm t}=V_m/h_0^3 .
+\end{equation}
+In fact use the actual level-\(m\) density of
+Theorem~\ref{sungas:theorem}. Drop the forced exclusions
+and take absolute bounds on all perturbations.
+The direct terms on these distinct cells give the
+negative term in \eqref{odd:ordinary}, since
+\(W_m^2/g_m^2=g_m^{-\eps/2}\) and \(W_m<t_m\).
+Keep a fraction of each site cost for integrability.
+The numerator after this charge is bounded by
+\(e^{C_L V_m}\) by the clipped tails. For the denominator
+use product balls of radii \(c_L g_m\) about the vacuum.
+All lengths are \(O_L(g_m)\), there are no flags,
+and the absolute row bounds give a lower bound
+\(\exp(-C_L V_m(1+|\log g_m|))\) including the product
+volume. The full represented density is positive almost
+everywhere. This proves \eqref{odd:ordinary}.
+
+For the \(j\) prescribed anchors separated by more
+than \(4h_0 a_m\), one can retain a fixed fraction
+with margins for the lift on a common grid, by choosing
+one of a fixed number of offsets. For instance in
+each axis use offsets zero and half a tile, first
+making \(h_0\) large enough for a quarter-tile margin.
+The tiled bound gives \(\exp(-c g_m^{-\eps/2} j)\)
+with a reduced \(c\). Noise lengths have this bound
+directly. Given their inputs and choices the noise
+variables are independent with the fixed Gaussian
+or compact chord density in \eqref{sunenergy:normal}.
+Their tails at \(c_L W_m\) obey this estimate by
+retaining half the quadratic cost and using the
+integrals in that formula.
+
+An individual relative-coordinate failure in the
+tree slice implies such an ordinary length or noise
+failure in a fixed surrounding stencil. This is
+\eqref{energy:small-box} at a smaller constant times
+\(W_m\), including the copied scalar. For the terminal
+variables, potential and gradient bounds \(c W\)
+give \(|u|\le C c W/r\) and
+\(|U_{xy}e-e|\le C c W/r\) in the unitary gauges.
+The first estimate uses the potential directly and
+the second uses
+\[
+  |(r+u_y)U_{xy}e-(r+u_x)e|^2
+      =(u_y-u_x)^2+(r+u_x)(r+u_y)|U_{xy}e-e|^2 .
+\]
+Thus each such link is in its chart with
+\(|B_{xy}|\le C c W/r\). A residual plaquette chord
+is at most \(C(c W+(c W/r)^2)\). To see this, expand
+the product of the four \(\exp(B)\) factors in the
+common frame obtained by transporting with the \(V\)'s,
+using the reversed-link convention above. Its linear
+part belongs to \(\mathfrak m\). The plaquette product
+times \(V_p^{-1}\) has this linear part and a remainder
+\(O((c W/r)^2)\). First the ordinary chord bound gives
+\(c(V_p)\le C c W/r\). Projecting the identity for
+the product to \(\mathfrak{su}(q-1)\) then controls
+the residual logarithm by the sharper bound, using
+the vanishing projection of the linear part. For small
+\(c>0\) these estimates imply all the terminal individual
+and residual tests. They also justify replacing a failure
+of one of these tests by a nearby ordinary failure
+for the probability estimates.
+
+\subsubsection{The test of the boundary mean}
+\label{odd:projection}
+
+The remaining issue is \eqref{odd:meantest}. For a
+prescribed position, all the frozen masks that can
+enter this test have at most a fixed number of choices,
+independent of \(g,n,T\). Indeed a mask is specified by
+the tiles of \(U\) in a fixed neighborhood and the
+deterministic enlargement \(\sigma_0\). The read radius
+of \eqref{odd:mean} is below \(D/500\). In a box of radius
+\(D/4\) at this position, first separate the event
+that some ordinary terminal length exceeds \(cW\)
+as just discussed. On the complementary event the
+entire test has a gauge-invariant local meaning in
+the terminal fields. Unitary frames can be chosen from
+the scalar directions on the box, since changing them
+amounts to residual site gauges and the norms in
+\eqref{odd:meantest} are invariant. All the relevant
+coset charts and retained quadratic coefficients of
+Lemma~\ref{odd:massive} are available, since residual
+curvatures are at most \(C(cW+(cW/r)^2)<S/10\).
+
+We will prove a reflected repetition bound
+\begin{equation}\label{odd:projectionrate}
+               \exp(-c' g^{-\eps/2} M_{\rm t})
+\end{equation}
+for this failure with the ordinary length bounds in
+the box. Take a tiling of side \(8D\) with the tested
+position in its middle half in all three directions.
+Use the \(M_{\rm t}\) tiles of this tiling, with the
+reflected placements of the test. The larger cubes
+of side \(H\) in \eqref{sunng:lengths} can be chosen
+as unions of these tiles. In particular all the
+individual test boxes are internal to their comparison
+cubes. We take \(g\) small enough that all these
+dyadic divisibilities hold. The lifted tests fit in
+their respective tiles. We follow the upper comparison
+in Lemma~\ref{sunng:pressure}, keeping the same lower
+bound there.
+
+\para{Linear functionals in a comparison cube}
+Use the tree and the rotation at the root as in that
+lemma, with logarithms and displacements \(X=(A,\eta)\).
+In a cube on the chart \eqref{sunng:boxchart},
+\(\|X\|_\infty\le C H^2 g^{1-\beta}\),
+\(\beta=10^{-3}\).
+To compute the test, choose the residual frames locally
+by a smooth unitary gauge taking \(r e+\eta_x\) to
+\(|r e+\eta_x|e\), with differential \(\sigma_x\)
+in \(\mathfrak m\) determined by
+\[
+       \sigma_x e=-\big(\eta_x-(e,\eta_x)_E e\big)/r .
+\]
+Such a choice is the inverse of the first-column
+section in \eqref{odd:coset}. Write
+\begin{equation}\label{odd:linear}
+ x^{\rm lin}=
+ \left(\Pi_{\mathfrak m}(A_{xy}+\sigma_x-\sigma_y),\
+                              (e,\eta_x)_E\right).
+\end{equation}
+On the box we have
+\[
+ |x-x^{\rm lin}|\le C\|X\|_\infty^2/r^2,
+       \qquad |V-I|\le C\|X\|_\infty/r .
+\]
+The entries of \(Y(I)x^{\rm lin}\) are bounded by the
+corresponding full linearized defects \(Y_d X\) of
+Lemma~\ref{sunng:pressure}, up to fixed norm constants.
+Indeed the gradient part of the link transformation
+cancels on a curl. In the scalar gradient the two
+terms recover \(d\eta+r A e\), since the discarded
+residual Lie algebra annihilates \(e\).
+
+In \eqref{odd:meantest} replace the data by \(V=I\)
+and \(x^{\rm lin}\) on the frozen sites. The resulting
+entry is a fixed linear map \(L_j X\), where \(j\)
+indexes the tested position and mask. Its difference
+from the actual tested entry is \(o(W)\), uniformly on
+the event under consideration. Here are bounds for
+this replacement. Only the box of radius \(D/4\) is
+needed. On its smaller numerical stencil the retained
+quadratic terms have the same curvature indicators at
+both endpoints. Use their uncut formulas for a norm
+difference estimate of the entries. The two restricted
+matrices differ by at most
+\(\mathcal P\|X\|_\infty/r\) in the operator norm
+on the stencil, by the local derivatives. For each
+of the principal inverses used for \eqref{odd:mean},
+the resolvent identity costs at most \(C r^{-4}\)
+times this difference. Passing to row restrictions
+and their transposes costs at most another \(C D^3\)
+in operator norm, by bounding the absolute row and
+column sums. The Euclidean norms of the
+input arrays cost at most \(C D^{3/2}\) times their
+suprema. Together the errors are bounded by
+\[
+          \mathcal P D^{9/2}r^{-6}\|X\|_\infty^2
+                        =o(W).
+\]
+The same estimates hold for the reflected masks and
+link orientations. In particular the failure implies
+\(|L_j X|\ge W/2\).
+
+
+There is an important bound with no inverse power of
+\(r\) on the right,
+\begin{equation}\label{odd:linearenergy}
+             |L_j X|^2\le
+           C \sum_{d\ {\rm in\ the\ test\ box}} |Y_d X|^2 .
+\end{equation}
+Take a cutoff of \(x^{\rm lin}\) equal to one within
+\(D/10\) of the tested position, zero beyond \(D/6\),
+with adjacent differences at most \(C/D\). Extend the
+cutoff array \(s\) by zero to the whole torus. At
+\(V=I\) the quadratic form of \(K(I)\) is also bounded
+above by \(C\|Y(I)s\|_2^2\), by its construction.
+The derivative of the cutoff costs at most \(C/D\)
+times the coordinate values. Since \(D^{-1}\le r\)
+this term is controlled by the mass terms of \(Y(I)\).
+It follows that \((s,K(I)s)\) is bounded by the
+right side of \eqref{odd:linearenergy}. Impose
+\(s_F\) on the frozen set in the flat formula. The
+exact minimizing extension costs no more than this
+energy. Replacing the inverse in that extension by
+\(G_A\) changes the active part by a vector of norm
+at most \(C g^{100}\|s\|_2\) by \eqref{odd:inverse}.
+Its squared energy cost is at most
+\(C g^{200}r^{-2}(s,K(I)s)\), by
+\eqref{odd:bounds}. This proves \eqref{odd:linearenergy}
+since the local value at the tested entry agrees
+with the uncut calculation. This comparison uses no
+geometric estimates on the Dirichlet boundary.
+
+\para{Paying for every repeated test}
+We detail the modifications of the upper Gaussian
+comparison in Lemma~\ref{sunng:pressure}. First drop
+the forced restrictions in the upper bound on the
+true terminal density and use its majorant
+\[
+                    \exp\{D_0+(g^P+w_g)T^3\}.
+\]
+Use the same open cubes and the same \(J_H\) as in
+\eqref{sunng:reference}. A cube in the large branch
+with an internal length above \(g^{1-\beta}\) costs
+at least \(c g^{-\beta-\eps}\) in the negative
+exponent after the comparison with \(J_H\). This
+pays \(c' g^{-\eps/2}\) for every test in the
+cube, since \(H^3 g^{-\eps/2}=o(g^{-\beta-\eps})\).
+
+Otherwise let \(D_{\rm bad}\) be the set called \(D\)
+in that proof, the internal lengths above \(t/8\).
+Omit a test if its box touches this set. The number
+omitted is at most \(C |D_{\rm bad}|\) by disjointness
+and the support margins. Their cost
+\(c' g^{-\eps/2}\) each is paid by a small fraction
+of \(c g^{-2\eps}|D_{\rm bad}|\). For the remaining
+tests \eqref{odd:linearenergy} uses only retained direct
+defects in the estimate of \(K_{H,D_{\rm bad}}\).
+That proof gives
+\[
+       \sum_{j\ {\rm remaining}} |L_jX|^2
+                        \le C X^t K_{H,D_{\rm bad}} X
+\]
+since the test boxes are disjoint. In the Gaussian
+upper integral with precision
+\((K_{H,D_{\rm bad}}+g^{1/4}I)/g^2\), the covariance
+of the combined vector \((L_jX/g)_j\) is therefore
+bounded in operator norm by \(C\). If there are
+\(k\) remaining tests, each has a bounded number
+of components. The Gaussian exponential moment of
+\(c_0\sum_j |L_jX/g|^2\) is at most \(\exp(C'k)\)
+for a small fixed \(c_0>0\), by diagonalization.
+Thus their simultaneous failure costs
+\(\exp(C'k-c_1 k W^2/g^2)\). This argument applies
+when the domain is extended to the full linear space
+for the upper integration, retaining the linear
+inequalities just proved.
+
+All the other terms in the numerator and denominator
+comparison are unchanged, including the rank cost and
+the summation over \(D_{\rm bad}\). The extra logarithm
+per repeated tile is bounded by
+\[
+        C(8D)^3\big(\mathcal P/H+C g^{1/10}
+                              +g^P+w_g\big)=o(1).
+\]
+This proves \eqref{odd:projectionrate}. It is essential
+here that many disjoint tests were estimated together.
+
+\subsubsection{All choices of scales}
+
+We finish the proof of \eqref{odd:rare}. First retain
+a fixed fraction of the indicated tiles separated by,
+say, 100 tile steps. This uses a bounded-degree packing
+even at the periodic seam. For any subset of \(j\) of
+these tiles and prescribed level \(m\), the probability
+of an ordinary failure in each at this level, allowing
+a fixed enlargement by neighboring tiles, is at most
+\[
+                        e^{-c g_m^{-\eps/2} j}.
+\]
+For a larger fixed enlargement first increase the
+packing distance. Indeed there are at most
+\(C_L (D/a_m)^3\) positions and types per tile and
+the fixed-position estimate follows from
+\eqref{odd:ordinary} and the noise calculation.
+For a mixture of the two types one may retain the
+more numerous type. The logarithm of the position
+count is absorbed in the exponent uniformly in \(m\).
+For the projection failures the same bound at
+\(m=0\) follows from \eqref{odd:projectionrate} and
+the tiled bound for the microscopic lifts. As before
+one can retain a fixed fraction of positions with
+a common grid and the required interior margin.
+The masks have only the fixed number of choices per
+position discussed above. Any ordinary failure in
+the test box was counted in the ordinary estimates.
+
+For simultaneous choices of levels assign a level
+to each indicated tile and use H\"older's inequality
+with weights proportional to \(L^{-\eps m/8}\),
+normalized to sum to one over \(m\ge0\). For level
+zero include the projection case by retaining the
+more numerous of the two types. Since
+\(g_m^{-\eps/2}=g^{-\eps/2} L^{\eps m/4}\), the cost
+per tile assigned level \(m\) is bounded by
+\[
+                 e^{-c_L g^{-\eps/2}L^{\eps m/8}}.
+\]
+Summing over all choices gives \eqref{odd:rare}, as
+the series of these bounds is at most
+\(e^{-c'_L g^{-\eps/2}}\). This proof estimates
+the original events even when the mask being tested
+was chosen adaptively. In the upper bound each
+possible local mask was permitted, and no conditional
+probability estimate given a selected geometry was used.
+Finally, with two replicas, at least half the indicated
+tiles must have a failure in one replica. Summing over
+the choices of a subset of that size and of the replica
+costs at most \(2^{1+|\mathcal C|}\). The marginal
+estimate thus gives \eqref{odd:rare} after another
+decrease of the constant.
+
+\subsection{Integrating the active fine variables}
+\label{odd:active}
+
+We next give the conditional integration argument.
+Throughout this part the history, all frozen variables,
+and all the terminal \(V\)'s are held fixed. Ignore
+zero-weight choices of the frozen-only predicates.
+With this conditioning, every predicate coupling the
+replicas is already a predicate on the frozen data.
+On the active variables the constraints are separate
+requirements of success in each replica. The two
+conditional integrals use the same geometry and the
+same formulas, and the original conditional normalizing
+factors depend only on \(V\). We give the following
+calculation for one replica. All ordinary probes are zero.
+
+\begin{proposition}\label{odd:uv}
+After integrating the active fields strictly finer
+than mesh \(m\), the dependence on active fields at
+that mesh, apart from the still pending coarser
+kernels and their constraints, has logarithm
+\begin{equation}\label{odd:conditional}
+      -g_m^{-2}\mathcal B_m^{\rm reg}
+                      +\sum_i\Phi_{m,i}^{\rm reg}
+                      +\sum_\alpha E_{m,\alpha}^{\rm a}.
+\end{equation}
+Here the superscript \({\rm reg}\) uses the regular
+analytic base and short exponents of
+Proposition~\ref{sunjet:reps}. Short terms involving
+only frozen arguments may be omitted, with their
+values included in factors of the frozen data.
+In addition to \eqref{odd:conditional} we have
+a product of nonnegative factors, each depending
+on a single frozen component, and scalars depending
+only on the history and fixed \(V\)'s.
+All these factors and each label of
+\eqref{odd:conditional} are invariant under the
+simultaneous combined symmetry on their arguments.
+The real Borel errors, which may involve several
+components, satisfy
+\begin{equation}\label{odd:errors}
+                        \|E_m^{\rm a}\|_{\rm a}\le g_m^P
+\end{equation}
+with the anchor norm of \eqref{sungas:weights},
+uniformly in the history. In this bound include in
+the supports the projections of all the finer frozen
+coordinates read. The history itself can be used as
+a fixed parameter.
+\end{proposition}
+
+
+\begin{proof}
+At \(m=n\) this is the unmodified microscopic action
+with its two counterterms and \(E_n^{\rm a}=0\).
+The strong conditions on the unknown coordinates are
+retained as indicators. The prescribed formulas at
+the bare depth are the original ones there.
+In a step \(m\to m-1\) abbreviate
+\[
+ g_f=g_m,\quad t_f=t_m,\quad S_f=S_m,\quad W_f=W_m,
+ \qquad t'=t_{m-1},\quad S'=S_{m-1},\quad W'=W_{m-1}.
+\]
+Use \(b=\mathfrak b_m,\ R=b^3,\ R'=\mathfrak b_{m-1}^3\). All neighborhoods
+in the step proof use the coarse mesh for the positions
+of projected anchors. The active integration is conditional
+on coarser fields satisfying their own strong conditions.
+The more restrictive conditions in the frozen boundary
+strip are already part of the fixed data. In particular
+every local quantity near a fine interface on mesh
+\(m-1\) that is needed in a short calculation is frozen
+there and satisfies the weak bounds.
+
+\para{The exact local subtraction}
+Use the normalized step kernel with its actual likelihoods.
+In the portion depending on active variables the analytic
+predictors and unprojected scalar average apply, including
+the stencils meeting a boundary. This follows from the
+physical strong and weak bounds and the axial comparison
+in Proposition~\ref{sunenergy:prop}. Unused tags integrate
+to one or have their fixed reference law. Any frozen
+prediction on which the analytic branch need not hold,
+with its likelihood, belongs entirely to one frozen
+component. On the intact domain \eqref{energy:small-box}
+at \(C_L S_f\) gives \(|a_i|\le C_L S_f\) in the
+relative coordinates of \eqref{energy:affine-formula}
+for every active coordinate \(a_i\). All frozen inputs
+in stencils meeting the active region have the same
+bound with \(W_f\), by the choice of the strip.
+
+Subtract the regular coarse base at temperature
+\(L g_f^2\). Use the six rows \eqref{energy:rows}
+with the regular branches. The equality is valid up
+to terms supported on single frozen components when
+one retains all rows whose numerical stencils can
+involve active variables. Indeed one can first insert
+the fully unmasked fine and coarse base sums, compensating
+any added summands on frozen coordinates. In the interior
+of a frozen component the regular formulas for the
+algebraic completion may use arbitrary fixed continuations
+on unavailable predictor charts, with an equal compensation
+to the actual kernel. One can take the identity link and
+zero scalar as defaults, preserving the combined symmetry.
+All these compensations are real exponentials or original
+nonnegative local factors. The adjoint and norm
+cancellations of \eqref{energy:rows} are algebraic.
+Any row omitted at this point has entirely frozen
+arguments by nesting. If a frozen-only row is needed
+in a grouped comparison at the interface, keep it through
+that calculation.
+
+Select all the affine squares \eqref{energy:affine-formula}
+whose enlarged stencils touch the active fine variables.
+The stencils for selecting the fine and noise rows may
+be increased by a fixed multiple of \(1+b\) to include
+any grouped entry of \eqref{energy:rows} involving
+the active coordinates. Use every affine row required
+by such a group, even a row with only a frozen argument.
+This ensures the absolute remainder bound of
+Lemma~\ref{energy:remainder} for each retained group.
+The additional rows at the boundary are in its weak
+strip, with only frozen data at the next mesh. The
+frozen coordinates in the affine rows are now actual
+constants. No extension of them in these rows is needed.
+Place them in \(f\) of \eqref{energy:affine-action}.
+On the active space define
+\[
+           A=\mathscr L^*\mathscr L,\qquad
+           j=\mathscr L^*f .
+\]
+The proof of Lemma~\ref{energy:gram}, in particular
+the extension of an active vector by zero on the
+other columns, gives a uniform positive lower bound
+\(c_L I\) and the same upper, row and column bounds.
+All stencils required there are regular, and every
+row incident to a retained column is present. This
+argument works on any active subset. Also
+\(\|f\|_\infty+\|j\|_\infty\le C_L S_f\).
+
+\para{The Gaussian change of coordinates}
+Use \(G_b,D_b,\mathcal T\) and \(u=-G_b j\) in the
+affine substitution of Section~\ref{sungas:section},
+putting the identity on omitted columns for calculating
+the polynomials. Thus \(a=u+g_f D_b Z\).
+The same weighted powers bound holds on the restricted
+space by conjugation, and all numerical ranges of
+these polynomials are \(C_L b^2\). The inverse row bound
+on \(D_b\) lets us restrict to the same independent
+standard Gaussian blocks conditioned on
+\(|Z_i|\le C_Z t_f/g_f\), with a fixed sufficiently
+large \(C_Z\). The intact domain lies strictly within
+these cutoffs. On the entire product of cutoff balls
+the relative coordinates have size at most \(C_L t_f\).
+Thus we can use the enlarged real tube in all the
+analytic estimates. Keep the indicators of the actual
+strong constraints.
+
+We check the cost of a failed indicator in this
+product law. Away from the fine boundary, by more than
+the polynomial dependence radius and a comparison box,
+the prediction is precisely that in \eqref{sungas:mean}.
+Use that calculation with \(S_f,S'\) in place of
+\(t_f,t'\). It used the estimates on the coarse
+defects, the copied gradients, the free transfer rows
+and the analytic Taylor errors
+\(C_L(1+R)^C S_f(r_m+\sqrt{S_f}+e^{-c_L b})\).
+All of these estimates apply with the tighter bounds.
+The mean gives fine lengths at most \(C L^{-2}S'+o_L(S_f)\)
+and noises at most \(C S'+o_L(S_f)\), where
+\(S'/S_f\le\sqrt L\). Choose \(L\) large enough for
+the length bound to be less than \(S_f/4\) and then
+\(C_{\rm noise}\) large enough for the noise bound
+to be less than \(C_{\rm noise} S_f/4\).
+At a boundary all the data within the polynomial
+range in the computation of the mean have instead
+the bounds \(C_L W_f\) on the frozen fine displacements
+and \(W'\le\sqrt L W_f\) on the coarse defects.
+The local estimate on \(f\) and the absolute sums of
+the polynomials therefore give \(C_L W_f\) bounds
+for the mean and the affected lengths and noises.
+This includes the true crosses from frozen to active
+arguments. Since \(W_f/S_f\to0\), the same strict
+margins are available there.
+
+Consequently each failed strong indicator needs
+\(|Z_i|\ge c_L S_f/g_f\) on at least one of its
+read coordinates. The residual chart indicators, if
+included, have the same property. Among \(k\) distinct
+failed predicates a subset of at least
+\(k/[C_L(1+R)^3]\) uses disjoint Gaussian stencils
+by successive deletion of overlaps. There are a bounded
+number of types per site. As in the rare-factor estimate
+preceding \eqref{sungas:projection}, their simultaneous
+probability is bounded by
+\[
+          \exp\{-c_L k g_f^{-\eps}/(1+R)^3\}.
+\]
+Thus each indicator minus one can be used as an optional
+rare factor with a weight smaller than every fixed
+power of \(g_f\), even in the presence of the absolute
+bounds on the other factors.
+
+\para{Separation of short terms}
+The substituted affine expression relative to the
+independent Gaussians is
+\[
+ -\frac{\|\mathscr L u+f\|^2}{2g_f^2}
+ -g_f^{-1}Z^*D_b(Au+j)+\tfrac12 Z^*\mathcal T Z.
+\]
+The last two terms are sums of tiny local quantities
+of order \(C_L(t_f/g_f)^2 e^{-c_L b}\). The scalar
+Jacobians of the active chart are the same local
+ones as in the unrestricted step. For the determinant
+use the diagonal traces of \(P_b(A)\) and the two
+tail sums following \eqref{sungas:scalar}. This
+calculation on the active space gives the same tail
+bound \(O_L(e^{-c_L b})\) in the hit norm with any
+fixed required exponent. Indeed the proof used only
+the exponential estimates on powers and their local
+dependence radii. A trace involving distant frozen
+components remains in the tail list, with every
+read coordinate included. Flat normalizations and
+factors per active coordinate are constants at the
+fixed geometry.
+
+Within \(C_L R'\) of the fine boundary, with the
+constant increased for the comparison boxes, the
+individual deterministic terms
+\(-|(\mathscr L u+f)_i|^2/(2g_f^2)\) and the diagonal
+traces of \(P_b(A)\) need no small bound. By nesting
+all their field arguments are frozen. Include each
+one with its single frozen component. Elsewhere the
+mean and trace differences from flat normalization
+obey exactly the estimates for \eqref{sungas:short}.
+In particular the non-small boundary mean costs
+have not been exponentiated in the Gaussian expansion.
+
+The remaining short logarithms are bounded as in
+\eqref{sungas:short}, including in the boundary layer.
+Indeed after removal of the affine squares the regular
+analytic remainder there satisfies the absolute bound
+of Lemma~\ref{energy:remainder} on the enlarged tube.
+The Haar logarithm is \(O_L(t_f^2)\) per active
+coordinate, and the actual prescribed short exponents
+have the tube estimate of Proposition~\ref{sunjet:reps}.
+For these remainder estimates on the Gaussian product
+use the unmasked formulas, before imposing the strong
+indicators. The resulting list has hit bound
+\(g_f^{3\delta}\) with the integration supports of
+\eqref{sungas:short}. Away from the boundary the
+formulas agree with that list, including the same
+conditioning of the Gaussian balls.
+
+\para{Errors and the logarithm}
+Include the inherited real terms \(E_m^{\rm a}\) on
+the active domain. Each has a deterministic absolute
+bound \(p_i\) in its family estimate. For the product
+expansion it can be continued outside the admissible
+domain by keeping its local formula clipped to
+\([-p_i,p_i]\), using zero if a local expression is
+undefined. All expressions at a step are Borel on
+their recorded arguments by construction, with the
+geometry fixed. A chart or local validity test can
+be made part of the local expression. This gives a
+bounded extension using the same arguments and the
+same combined symmetry. Only the original admissible
+values enter when the intact strong indicators are
+restored. This convention also permits carrying a
+label involving frozen finer variables through several
+more steps without ever enlarging its bound.
+
+For clarity we verify the norm bookkeeping for the
+conditional logarithm. Project the dependence sets,
+including frozen reads, under the central block
+projection. Enlarge the projected sets for the
+Gaussian and geometry stencils as in
+\eqref{sungas:projection}. Frozen arguments are
+mere parameters. We may retain them in the sets
+even when they are no longer integration variables.
+Independence holds for disjoint integration supports,
+which is the only factorization required. The same
+cover estimate holds,
+\[
+           d_{R'}(\widehat X)\le C_{\rm p}
+                                          (1+d_R(X)/L).
+\]
+This follows from the connected covering tour in
+the proof of \eqref{sungas:projection}, unaffected
+by which of the sites are fixed. In particular the
+projected hit estimates from the anchor norm have
+loss at most \(C_L(1+R)^C\) at any required fixed
+exponent. Projections of the actual physical reads
+are retained through the successive steps and move
+by at most a bounded physical distance in total.
+
+Expand the rare indicators as one plus their changes
+and the short and error exponentials in powers, and
+use the disjoint-component sum and its connected
+logarithm preceding \eqref{sungas:bulk}. There are
+no required components or forced labels. With
+extra weights \(g_f^{-\delta}\) on a short occurrence,
+\(g_f^{-P+\delta/4}\) on an inherited error and
+\(g_f^{-P-20}\) on the tiny and rare terms, the
+hit bounds at the required exponents are at most
+\(C_L(1+R)^C g_f^{\delta/4}\).
+The rare estimate is joint in the distinct predicates
+of a product. Thus the two tree estimates used there
+apply, first on the Gaussian integral and then on its
+logarithm. Exponentiating the convergent series gives
+the conditional integral after the explicitly extracted
+positive factors. In particular the real logarithm
+on the admissible coarser data is justified, even when
+the original cutoffs imposed many constraints. One can
+also see nonemptiness of the active domain by using
+the strict margins at small \(Z\).
+
+The terms without inherited errors or rare and tiny
+factors, through order \(N_0\), are the cumulants
+\eqref{sungas:bulk} of the conditional short list.
+Their tail has hit bound \(g_f^{\delta(N_0+1)}\).
+Terms containing a rare or tiny factor and no
+inherited term are bounded by \(g_f^{P+10}\) in the
+anchor norm for sufficiently small \(g\). The terms
+with an inherited occurrence accompanied by another
+occurrence cost at most \(C g_f^{P+3\delta/4}\),
+by restoring the two weights just used. A single
+inherited term has just its independent Gaussian
+expectation. It has the original supremum bound,
+with anchor \(\pi o_i\). In the exponent-one anchor
+norm its cost is at most \(C_0 L^3 g_f^P\) by the
+cover estimate, with \(C_0\) independent of \(L\).
+These estimates are absolute sums over labels.
+They hold for the infinite lists by truncation.
+
+
+\para{Restoring the prescribed short action}
+The finite cumulants and comparison formulas through
+order \(N_0\) use boxes of radius \(C_{L,K,N_0}R'\).
+On every such calculation that can involve an active
+coarse variable, all the needed fine variables are
+active, by the choice of \(C_{\rm lay}\). Thus it is
+literally the regular computation of
+\eqref{sungas:bulk}--\eqref{sungas:difference}, with
+the same unmasked analytic functions and translated
+stencils. All coarse fields in those stencils satisfy
+the regular bounds. Indeed they are either active
+with their strong bounds, or in the weak boundary strip.
+Terms of these finite lists different from the full
+regular formulas near a fine interface have only frozen
+arguments and belong to one component.
+
+Here is the localization of the last translation step.
+Use the finite-order matching following
+\eqref{sungas:difference} on all translates whose
+complete comparison neighborhood lies on the regular
+part, retaining all such translates needed around
+an active coarse coordinate. For example one may
+keep centers within one quarter of the nested buffer
+\(C_{\rm lay}R'\) from the active coarse set, using
+\(C_{\rm lay}\) larger than ten times the required
+range. The estimates on the small lifts and Taylor
+remainders are the same as there. In the interior
+every unit translated difference cancels by reindexing,
+including the exceptional paired primitive there.
+Any unmatched translate is within a fixed comparison
+radius of the boundary of the retained centers, so
+its entire field dependency is coarse frozen.
+It can be included in a single component factor.
+This last sum is a finite local expression, and all
+densities are real. The same argument absorbs the
+prescribed regular base or short terms omitted at
+entirely frozen locations. There are no probe contacts
+in this computation. Any pure scalar normalization
+is independent of the active coordinates.
+
+This yields the prescribed terms on the coarse mesh
+and additional errors of anchor norm at most
+\(g_f^{P+5}\). Combining the estimates gives
+\eqref{odd:errors} there, since
+\(g_{m-1}^P=L^{P/2}g_f^P\) and the contraction choice
+of \(L\) in Proposition~\ref{sungas:step} applies.
+All local changes and contractions preserve the
+combined symmetry, including the orthogonal change
+of each integrated Gaussian block. Subtracted local
+primitives can be chosen invariant by the same
+averages as in Proposition~\ref{sunjet:reps}. The
+factorization of the remaining nonnegative terms
+uses the support margins of the history. This closes
+the induction and proves the proposition.
+\end{proof}
+
+\subsection{Integrating the active terminal coordinates}
+\label{odd:terminal}
+
+Write \(\mathcal D_{\rm t}\) for the lattice of the
+\(D\)-tiles. A connected set of tiles below uses
+nearest or diagonal neighbors. We can add tiles to
+make a support connected, with the added tiles still
+counted in its size.
+
+\begin{proposition}\label{odd:components}
+At fixed history and \(V\), after integrating all
+active terminal coordinates, the conditional law of
+the frozen variables is proportional to
+\begin{equation}\label{odd:componentlaw}
+       \prod_{\mathcal B}\dd\nu_{\mathcal B}(\zeta_{\mathcal B})
+             \ \exp\left\{\sum_i
+                      \Psi_i((\zeta_{\mathcal B})_{\mathcal B\in I_i})
+                       \right\}.
+\end{equation}
+The product is over the frozen components and uses
+positive measures invariant under replica exchange on
+each component. Here \(\zeta_{\mathcal B}\) includes both
+replicas. A label \(i\) reads
+parts of the components \(I_i\), and is invariant
+under a simultaneous exchange on these components. Its connected
+tile set \(Y_i\) contains the positions of all the
+reads, with a fixed enlargement to meet the corresponding
+tiles of the frozen components. With
+\(a=\alpha\log(1/g)\), for a sufficiently small fixed
+\(\alpha>0\) and \(g\) sufficiently small,
+\begin{equation}\label{odd:hit}
+ \sup_{\gamma\in\mathcal D_{\rm t}}
+    \sum_{i:\gamma\in Y_i} e^{a |Y_i|}
+                            \|\Psi_i\|_\infty\le g^{1/4}.
+\end{equation}
+All assertions are for almost every conditioning with
+positive weight. The bound is uniform in that conditioning.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{odd:uv} at zero mesh index.
+Work in each replica separately. On an active link
+the branch in \eqref{odd:coset} is required and
+it has the same chart density at every \(V\).
+On the active domain all terminal coordinates and the
+frozen ones in their comparison stencils are in the
+chart with \(|x|\le C S/r\), by the individual
+estimates preceding Section~\ref{odd:projection}.
+The residual plaquettes on every required enlarged
+box obey \(c(V_p)\le S/10\), from the strong tests
+or the weak strip. We may take the same base and
+short forms on all these stencils, including those
+crossing a frozen interface. The scalar measure on
+an active site is proportional to
+\((r+u)^{2q-1}\dd u\), and the link chart measure
+is that of \eqref{odd:coset} at fixed \(V\).
+
+\para{Gaussian substitution}
+Use \(F,A\) for the terminal frozen and active sets.
+Expand the regular classical action as in
+Lemma~\ref{odd:massive}. Terms at \(x=0\) depend
+on \(V\) only. Quadratic terms with no active column
+are local to a frozen component. This leaves in
+the active variables the quadratic with precision
+\(K_A/g^2\) and linear forcing \(j/g^2\), with
+\(j=K(V)_{AF}x_F\), both with action sign. In
+this formula only the weakly bounded frozen strip
+is needed. If a frozen-frozen entry of a selected
+row is included in writing the whole quadratic,
+keep its value with the same component.
+
+Set \(x_A=m_A+gD_A Z\), using \eqref{odd:mean}
+and Lemma~\ref{odd:resolvent}. This is an invertible
+real linear change followed by translation. Indeed
+the absolute row sums of \(D_A,G_A\) are at most
+\(r^{-10}\) for small \(g\), by Cauchy--Schwarz,
+counting \(O(D^3)\) entries and using
+\eqref{odd:bounds} and \eqref{odd:inverse}.
+By \eqref{odd:inverse} and \eqref{odd:second},
+\[
+             \|I-D_A K_A D_A\|_\diamond
+               +\|I-K_A G_A\|_\diamond\le g^{90}.
+\]
+The inverse of \(D_A\) has row sum at most \(r^{-10}\)
+as well, by writing it as \(K_A D_A(D_A K_A D_A)^{-1}\)
+and using the small error and
+\(\|D_A\|_\diamond\le C D^{3/2}r^{-1}\).
+The mean \(m_A\) is at most \(C W/r\) in each coordinate
+by \eqref{odd:meantest}, since the tested gradients
+and potential control the link and scalar mass terms.
+
+Consequently we may restrict the standard independent
+Gaussian blocks to the product
+\[
+                         |Z_i|\le g^{-\eps}r^{-20}.
+\]
+Indeed the inverse bound includes the entire admissible
+domain in this product. Throughout the resulting
+product \(|x|\le g^{1-\eps}r^{-40}\) on the active
+and incident frozen stencils. This is \(o(r^2)\),
+so the chart formulas and the radial measures are
+regular. The determinant of \(D_A\) is independent
+of the frozen \(x\)'s at fixed \(V\) and history.
+The mean terms \((m_A,K_A m_A)\) and \((m_A,j)\)
+are sums in which each nonzero term uses frozen
+values within radius \(D/100\). They
+go into the corresponding single-component weights.
+The remaining quadratic and linear terms relative
+to the independent Gaussians are
+\[
+ \tfrac12 Z^t(I-D_A K_A D_A)Z
+                  -g^{-1} Z^t D_A(K_A m_A+j).
+\]
+Here \(K_A m_A+j=(I-K_A G_A)j\). On this product
+both expressions have absolute sums below \(g^{80}\)
+per anchor by the stated row bounds and
+\(\|j\|_\infty\le C W/r\).
+
+The bound \eqref{odd:remainder} divided by \(g^2\)
+is at most \(g^{1/2}\) in absolute sums through a
+site, increasing \(g^{1/2}\) by a fixed factor if
+needed. For the largest term use
+\[
+          g^{-2}\mathcal P
+             (g^{1-\eps}r^{-40})^3
+             =\mathcal P g^{1-3\eps-120\nu}.
+\]
+The signed positive-loop exponents in
+\eqref{odd:conditional} can be evaluated at \(x=0\)
+and their constants retained with \(V\). Their
+variations have the same small bound by the local
+derivative estimates of Proposition~\ref{sunjet:reps}
+in the \(V\)-axial gauges, since the loop powers
+are nonnegative in the exponent. The logarithmic
+variations of the link and radial Jacobians are at
+most \(C |x|/r\) per coordinate. In particular all
+these are small logarithms on the full Gaussian
+product. The earlier real Borel errors are continued
+by the same bounded local convention used in
+Proposition~\ref{odd:uv}.
+
+\para{The strong indicators}
+The actual physical upper bounds \(S\) on lengths
+touching active coordinates are still imposed.
+At the mean the residual plaquette size is at most
+\(S/10\). Its linear variation in the group product
+differs from the projected variation in \eqref{odd:Y}
+by at most \(C S\) times the local \(B\)'s, by smoothness
+at a plaquette close to the identity. More explicitly
+the derivative of the group product at the background
+is a tangent vector at \(V_p\), and projecting this
+vector to the Lie algebra at the identity loses
+at most \(C c(V_p)\) times its norm. The scalar
+domain has exactly the middle and last differentials
+in \eqref{odd:Y}. The nonlinear errors on the full
+product are at most
+\(C(S g^{1-\eps}r^{-40}+g^{2-2\eps}r^{-80})=o(S)\).
+By \eqref{odd:meantest} each failed physical constraint
+therefore requires a corresponding entry with
+\[
+                         |(Y_A D_A Z)_i|\ge c S/g ,
+\]
+where \(Y_A\) denotes \(Y(V)\) on arrays zero off
+\(A\). All branch and chart restrictions on active
+variables are automatic on the product. Predicates
+involving only \(V\) have already been imposed.
+
+Under unconditioned independent Gaussians the covariance
+of the entire vector \(Y_A D_A Z\) has operator
+norm at most \(C\), by \eqref{odd:bounds} and
+\(D_A K_A D_A\le C I\). Hence \(k\) distinct
+specified failed lengths have joint probability
+at most \(\exp(Ck-c k S^2/g^2)\), by the same
+Gaussian exponential-moment argument used for
+\eqref{odd:projectionrate}. Counting the bounded
+multiplicity of orientations changes only the constants.
+For the product of conditioned Gaussians divide by
+the probability of the conditioning on the at most
+\(C k D^3\) blocks read. This costs at most
+\(e^{o(1) k}\) since the block tail is bounded by
+\(C\exp(-c g^{-2\eps} r^{-40})\). Thus we can use
+weight \(e^{-c g^{-\eps}}\) per rare indicator even
+for many overlapping tests. This joint estimate
+avoids a factor proportional to the large physical
+volume of the mean stencil.
+
+\para{The terminal logarithm}
+Retain the active Gaussian dependencies in each
+support, then cover in \(D\)-tiles. The short
+quantities above and the rare terms have supports
+in a bounded number of tiles after the substitution,
+and their sums through a tile cost at most
+\(C e^{C(a+2)} D^3(g^{1/2}+e^{-c g^{-\eps}})\)
+at exponent \(a+2\). For an inherited error with
+terminal support \(X_i\) a connected tiled cover,
+including the numerical enlargements and a bounded
+margin in tiles, can be taken of size at most
+\[
+                      C\big(1+(R_0/D)d_{R_0}(X_i)\big),
+                  \qquad R_0=\mathfrak b_0^3 .
+\]
+Here \(\mathfrak b_0=\lceil\log^2(1/g)\rceil\) in the mesh-index
+notation. This follows by walking through a connected
+cover as in \eqref{sunng:marks} and subdividing the
+walk into segments of length \(D\). Each segment,
+including the radius \(D/100\) of the new
+substitutions, meets a bounded number of tiles.
+A read of an older frozen variable still has its
+physical position within a bounded distance of the
+projected support. We can add neighboring tiles to
+meet the actual component of each read. For
+\(d=d_{R_0}(X_i)\), a hit at a given tile permits
+at most \(C(D+R_0 d)^3\) choices of terminal anchor.
+Thus \eqref{odd:errors} gives a total hit bound
+\(C e^{C(a+2)}D^3 g^P\) at exponent \(a+2\),
+summing the polynomial against \(e^{-d/2}\) since
+\((a+2)R_0/D\to0\). Tile supports can be fixed from
+the geometry and label indices before evaluating
+the active integral.
+
+Apply the two connected estimates used in
+Proposition~\ref{odd:uv}, now with supports on
+tiles, charging a unit of support cost for each
+tile. The expansion starts with the changes of
+the hard indicators and with the powers of all
+the small logarithms. Gaussian sets are independent
+on disjoint tile supports. Products of distinct
+changed indicators have the joint bound just
+proved. The elementary hit sums at exponent \(a+2\)
+are \(O(e^{Ca}D^3g^{1/2})\), which is at most
+\(g^{1/3}\) by choosing \(\alpha\) sufficiently small,
+since \(D^3=O(r^{-3}\log^3(1/g))\). The two connected
+estimates lose a unit each in the support exponent,
+with numerical constants independent of its starting
+value. Hence the hit bound at exponent \(a\) is at most
+\(g^{1/3}\) per replica. Pair each term with its copy
+on the other replica, using the same geometric indices
+and continuing a missing term by zero as necessary.
+The resulting \(\Psi_i\) are real, satisfy
+\eqref{odd:hit} and are invariant under simultaneous
+exchange on their read components. All other
+factors assigned to a single component occur in
+identical pairs, except for the predicates on the
+frozen data which themselves respect exchange by
+construction. This proves the
+claimed form \eqref{odd:componentlaw}. The component
+measures include their original reference measures,
+all factors assigned to them and their predicates.
+For almost every positive-weight conditioning they
+can be normalized separately if desired. Indeed the
+residual exponential is bounded above and below
+by positive constants at fixed volume, so finiteness
+and positivity of the integral imply this assertion
+by the product structure.
+\end{proof}
+
+
+\subsection{Connectivity and the spectral estimate}
+\label{odd:connectivity}
+
+Fix the conditioning in Proposition~\ref{odd:components}
+and take deterministic uniform bounds \(p_i\) for
+the absolute values of the real \(\Psi_i\) from
+\eqref{odd:hit}. Expand each factor by
+\[
+    e^{\Psi_i}=e^{-p_i}(1+L_i),\qquad
+                        L_i=e^{p_i+\Psi_i}-1\ge0 .
+\]
+Introduce an indicator \(\omega_i\) for choosing \(L_i\).
+This gives a positive extension of
+\eqref{odd:componentlaw}. Conditional on the frozen
+fields as well, the indicators are independent with
+\[
+          \Prb\{\omega_i=1\mid\text{all these data}\}
+                          =1-e^{-p_i-\Psi_i}\le2p_i .
+\]
+Only finitely many are present almost surely at each
+volume, since the sum of \(p_i\)'s is finite. One may
+derive all formulas first for finite products and
+pass by absolute summability.
+
+In the tile graph keep all frozen tiles and every
+tile of \(Y_i\) when \(\omega_i=1\). Join retained
+tiles within ten tile steps. Each frozen component
+is connected, and each selected label connects all
+the components whose variables it reads. The fixed
+\(V\)'s need no edges. For a fixed selection there
+is a separate replica exchange on each connected
+component of this graph. Indeed apply it to the
+frozen variables there in the integral of the product
+of the selected \(L_i\)'s. The component reference
+factors are invariant and every selected factor is
+unchanged, because all its arguments lie in a single
+component or are fixed. This is an assertion about
+a positive density with a fixed selection. It makes
+no use of positivity of a forced coefficient in
+\eqref{sungas:density}.
+
+Denote the two values of an observable \(F\) by
+\(F^{(1)},F^{(2)}\), and put \(\Delta F=F^{(1)}-F^{(2)}\).
+Independence before selecting the geometry, given
+the residual links, gives
+\[
+ \E_V(F_1 F_2)-\E_V F_1\,\E_V F_2
+      =\tfrac12\E_V^{\otimes2}(\Delta F_1\,\Delta F_2).
+\]
+In this expression the expectation on the right can
+equivalently be taken with the additional history and
+Bernoulli variables. At fixed selection, each observation
+belongs to a single connected component, since its
+enclosing box was included in the initial freeze.
+If the two components differ, exchange on the first
+one changes the sign of the integrand and fixes the
+measure. Thus the right side is unchanged upon insertion
+of the indicator of a path between the two regions.
+In particular
+\begin{equation}\label{odd:swap}
+ \E\left|\E_V(F_1 F_2)-\E_V F_1\,\E_V F_2\right|
+ \le \tfrac12 \E\big(|\Delta F_1\,\Delta F_2|\,
+                             \one_{\rm connection}\big).
+\end{equation}
+
+We bound this connection probability without any
+conditioning on the shape. For a set \(\mathcal C\)
+of \(j\) tiles at distance more than a fixed tile
+margin from the two prescribed regions, the probability
+that all are frozen is at most
+\[
+                           e^{-c g^{-\eps/2}j}.
+\]
+Indeed each needs a witness in a fixed tile
+neighborhood by the selection rule. Retain a fixed
+fraction with disjoint witness neighborhoods and
+apply \eqref{odd:rare}, or sum first over the
+boundedly many witness tiles per retained tile.
+On the other hand for \(a=\alpha\log(1/g)\) as in
+\eqref{odd:hit},
+\[
+ \E\left[\exp\left(
+    a\sum_{i:\,Y_i\cap\mathcal C\ne\varnothing}
+                          \omega_i |Y_i|\right)
+                        \,\middle|\,\text{history},V,\zeta\right]
+                \le \exp(2 g^{1/4}j).
+\]
+This follows by multiplying the conditional Bernoulli
+bounds and summing \eqref{odd:hit} at the \(j\) tiles.
+It holds uniformly in the conditioning. For every
+tile in \(\mathcal C\) to be retained, either at
+least half are frozen or at least half are covered
+by selected labels. Hence the probability is at most
+\[
+            2^j e^{-c g^{-\eps/2}j/2}
+                      +e^{-a j/2+2 g^{1/4}j}.
+\]
+For small enough \(g\) this is at most \(C e^{-a j/3}\)
+and \(a/6>\log(21^3)+1\).
+
+A connecting path can be shortened to a simple
+path. The number of paths of \(j\) vertices from
+a given tile is bounded by \((21^3)^j\), and only
+a bounded number of their distinct vertices can
+be within the excluded margins of the prescribed
+regions. Their length must be at least
+\(d/(C D)-C_g\), with the same bound
+for periodic distances. Summing over paths proves
+\begin{equation}\label{odd:path}
+              \Prb\{\text{connection}\}
+                  \le C_g e^{-c a d/D}\le C'_g e^{-c' r d}.
+\end{equation}
+These prefactors depend on the observations only through
+their enclosing box sizes. The rate is independent of
+the number of meshes, the boxes and \(g\), apart from
+the displayed factor \(r\).
+
+\begin{proof}[Proof of Theorem~\ref{odd:thm}]
+For bounded observations \eqref{odd:conditionalcov}
+follows from \eqref{odd:swap} and \eqref{odd:path}.
+For \(L^4\) observations the same cancellation holds by
+integrability, or by applying the calculation first
+with radial truncations. Cauchy--Schwarz with the
+connection indicator in \eqref{odd:swap} bounds the
+left side by
+\[
+       2\|F_1\|_4\|F_2\|_4
+                                \Prb\{\text{connection}\}^{1/2},
+\]
+since each replica has the original marginal.
+This gives the second bound by \eqref{odd:path}.
+The conditional centering then gives \eqref{odd:pair}
+in the stated sectors. For polynomial observations
+we use the uniform
+fourth moments at fixed \(n\). To see their finiteness
+uniformly in \(T\), at fixed \(n\) take a positive
+constant \(b_n\) sufficiently small compared with
+the site quartic in \eqref{sungas:bare}. For the
+microscopic test \(\exp(b_n|h_x|^4)\), the moment
+with repeated copies in tiles of fixed size in
+microscopic units is bounded by \(e^{C_n V_n}\).
+For the numerator keep half the quartic for the
+large scalar tails, bounding all site quadratic
+terms by the remaining quartic and a constant.
+The denominator has an exponential lower bound by
+product balls at fixed \(n\). The tiled bound
+at this mesh gives a uniform one-site exponential
+moment, and H\"older gives all fixed polynomial
+moments. In particular the fourth-moment estimate
+just proved applies uniformly in the period.
+
+At fixed \(n\) thermodynamic subsequences exist on
+all polynomial moments by these estimates and
+diagonal extraction on the countable set of lattice
+monomials. They obey translation invariance on the
+mesh and site reflection positivity, directly by
+the conditioning proof of \eqref{sunloc:CS}. For
+a positive-time \(F\) of the indicated type put
+\(q_n(s)=S_n((\Theta F)\tau_s F)\). At any positive
+mesh shift \(s\) reflection Cauchy--Schwarz yields
+\[
+ |q_n(s)|^2\le q_n(0)q_n(2s),\qquad
+ |q_n(s)|\le q_n(0)^{1-2^{-j}}
+                                     |q_n(2^j s)|^{2^{-j}} .
+\]
+The second inequality follows by iteration, and a
+zero norm is immediate from the first inequality.
+For the iterated pairing the two supports are
+separated by at least \(2^j s\) in time on the
+cover. The conjugate reflected observable has the
+opposite charge, or is also odd. Apply
+\eqref{odd:pair} and take \(j\to\infty\). This
+gives \eqref{odd:rp} with no depth-dependent
+prefactor.
+
+Now take the subsequences in the statement. The
+estimates of Theorem~\ref{sunloc:theorem} are
+uniform in the period, so the same diagonal
+extraction of the subtracted distributions is
+available after these thermodynamic limits. For
+a positive-time polynomial in the measured fields
+of odd conjugation parity at \(q=3\), the microscopic
+representative is obtained by differentiating
+\(\exp A_{n,T}\) in its positive-time directions.
+The subtractions within the half are exactly this
+polynomial change of variables. In particular every
+monomial of odd parity still has an odd number
+of currents since the current contact is quadratic.
+The reflected and shifted supports are disjoint
+and the contacts split, so its pairing is a pairing
+of microscopic odd polynomials. This applies for
+all sufficiently fine meshes, since the test supports
+lie strictly in the open half. Approximate any
+physical \(s\ge0\) by forward mesh shifts. The
+convergence of these pairings with moving test
+arguments follows from \eqref{sunloc:product}
+on fixed compact boxes. Passing \eqref{odd:rp}
+to the limit gives
+\[
+            (v,e^{-s\mathsf H}v)\le e^{-c r s}\|v\|^2
+\]
+for the dense set of centered odd classes \(v\) in
+the reflection space of Section~\ref{sunsp:section}.
+Indeed projection of an arbitrary polynomial to
+the odd part is a polynomial of this type. The
+same inequality therefore holds on that subspace,
+and the spectral theorem gives \eqref{odd:gap}. The subspace is nonzero by
+the reflected current pair in Theorem~\ref{suncur:theorem}.
+For the assertion about charged limits only passage
+of \eqref{odd:rp} to the indicated pairings is needed.
+\end{proof}
+
+For \(q>2\), even for a scalar-density pair or a pair of even polynomials
+in the current, \eqref{odd:conditionalcov} still leaves
+the covariance of the two conditional means. Controlling
+that contribution requires information on the residual
+connection.
+
+
+\subsection{Dependence on the nearby residual links}
+
+\begin{corollary}\label{odd:localmean}
+Let \(F\) be a bounded Borel local observable as in
+Theorem~\ref{odd:thm}. For \(d\ge0\) let \(B\) be the
+positive terminal links anchored at periodic distance
+at most \(d\) from its enclosing box. Then
+\begin{equation}\label{odd:localized}
+       \|\E_V F-\E_{V_B} F\|_1
+                  \le C_g \|F\|_\infty e^{-c r d}
+\end{equation}
+with the same conventions on constants. For local \(F\)
+with finite second moment, the estimate holds with
+\(\|F\|_2\) in place of \(\|F\|_\infty\) after a
+possible reduction of \(c\).
+\end{corollary}
+
+\begin{proof}
+Write \(H=\E_V F-\E_{V_B}F\) and let
+\(\Xi(V)=\overline H/|H|\) where \(H\ne0\), zero
+elsewhere. Then
+\[
+ \E|H|=\E(F\Xi)-\E\big((\E_{V_B}F)(\E_{V_B}\Xi)\big)
+       =\tfrac12\E\big(\Delta F\,\Delta\Xi\big),
+\]
+where the replicas in the last expression are now
+independent given only \(V_B\). The case \(B^c=\varnothing\)
+is immediate. We may assume \(d\) exceeds a fixed large
+multiple of \(D\), by adjusting the constant.
+
+In the initial freeze use the box of \(F\) and all
+tiles containing the anchors in \(B^c\), with the same
+eight-step margin as before. Declare all the latter
+tiles a single exterior component even if disconnected.
+Include their nonshared residual links in their frozen
+variables, with their full conditional reference
+measures. To see the product structure, start in the
+unitary-gauge coordinates and disintegrate only the link
+measures indexed by \(B\) over their residual links.
+All other terminal links retain the chart and outside
+branches with the original measures. The two overall
+conditional normalizing factors depend only on \(V_B\).
+
+All active terminal coordinates and their enlarged
+comparison stencils are well inside \(B\). The same
+holds for each active set during the history. In
+particular the coefficients defining \(K_A\), the
+matrices of Lemma~\ref{odd:resolvent}, the boundary
+tests on \(m_A\) and the active determinant read only
+shared residual links. Terms depending solely on
+residual links in a short calculation are either
+constants or can be included with the exterior
+component. A longer label involving an exterior link
+retains it as a frozen read, as in \eqref{odd:errors}.
+The fine integration uses unchanged constraints and
+identical geometry on the two replicas. Every other
+history predicate involving a nonshared residual link
+acts on that exterior component alone or is a union
+answer there. Thus Propositions~\ref{odd:uv}
+and~\ref{odd:components} give the same factorization
+and hit estimate, with the nonshared residual data
+part of the exterior component throughout. The
+probability estimate \eqref{odd:rare} still holds
+because the two marginals are unchanged.
+
+The factor \(\Delta\Xi\) changes sign under exchange
+on the exterior, since its other arguments are shared.
+Hence the swap argument requires a path from the box
+of \(F\) to the exterior component. For counting paths,
+stop at the first visit to the fixed margin of the
+prescribed exterior tiles, before using any of the
+extra identifications. Such a path has at least
+\(d/(C D)-C_g\) vertices. The bound on paths starting
+at the first box in \eqref{odd:path} is unaffected by
+the number of possible destination tiles, since it
+already counted every possible next vertex. This gives
+\eqref{odd:localized} using \(\|\Xi\|_\infty\le1\).
+For \(F\in L^2\) use Cauchy--Schwarz with the
+connection indicator as above.
+\end{proof}
+
+
+\subsection{Finite spatial sections and the transfer trace}
+
+\begin{corollary}\label{odd:thermal}
+Fix sufficiently large dyadic physical spatial periods \(u,v\).
+At microscopic depth \(n\) let \(\mathsf T\) be the positive
+one-step transfer operator on this spatial torus, with
+largest eigenvalue \(\lambda_0>0\), as in
+Section~\ref{sunpr:section}. Let \(\Pi\) project onto the
+closed sum of the nonzero phase-charge sectors. At \(q=3\)
+include also the odd part of the neutral sector. Then
+\begin{equation}\label{odd:thermalnorm}
+      \|\mathsf T\Pi\|\le \lambda_0 e^{-c r a_n}.
+\end{equation}
+The rate constant \(c>0\) is independent of \(n,u,v,g\).
+For the sides of \eqref{sunpr:ratio} put \(m=t/a_n\)
+and assume \(m\ge2\). Then
+\begin{equation}\label{odd:thermaltrace}
+   \frac{\Tr(\Pi\mathsf T^{2m})}{\Tr(\mathsf T^{2m})}
+              \le e^{-c r t}\sqrt{1+d_n(t,u,v)} .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+We first check the finite-volume estimate used here.
+In \eqref{odd:pair} one may take three different sufficiently
+large dyadic periods. For the local ultraviolet integration
+the shortest period suffices, as in
+Section~\ref{sunpr:section}. In the proof of
+\eqref{odd:rare} all the grids used for reflection still have
+an even number of tiles on each axis. The mixed assignment
+proof proceeds one axis at a time. The comparison by open
+\(H\)-cubes divides the rectangular region exactly, with
+the same face error per unit volume. The conditional
+integrations, the bounds on connected sets and the counting
+of paths use the periodic distances and the local degree
+bounds only. In particular the observation boxes may now
+be whole spatial planes of fixed \(u,v\). They are connected
+on the torus and their fixed tile margins contain a bounded
+number of tiles independent of the time period. The constants
+in front may depend on \(u,v\).
+
+Write \(\psi_0\) for the normalized positive eigenfunction
+of \(\mathsf T\) at \(\lambda_0\). The kernel is strictly
+positive, Hilbert--Schmidt and invariant under the phase
+and charge conjugation. Its top eigenvalue is simple, so
+\(\psi_0\) is fixed by both symmetries. They commute with
+\(\mathsf T\), and hence so does \(\Pi\). We can restrict
+to the gauge-invariant plane space, as the transfer
+annihilates its orthogonal complement.
+
+For a bounded gauge-invariant function \(F\) of one plane,
+of nonzero charge or odd at \(q=3\), represent the pairing
+of \(\overline F\) and \(F\) on planes \(j\) microscopic
+steps apart in time by
+\[
+ \frac{\Tr(M_{\overline F}\mathsf T^j
+                    M_F\mathsf T^{N-j})}{\Tr(\mathsf T^N)} .
+\]
+Here \(N\) is the number of temporal steps and \(M_F\)
+is multiplication by \(F\). Let the dyadic time period
+tend to infinity at fixed \(j\). The powers
+\((\mathsf T/\lambda_0)^{N-j}\) converge in trace norm to
+the top projection, by summability of the squared normalized
+eigenvalues and simplicity. Thus \eqref{odd:pair} gives
+\[
+ 0\le (F\psi_0,(\mathsf T/\lambda_0)^j F\psi_0)
+                      \le C_{n,u,v,F,g}e^{-c r a_n j}.
+\]
+The prefactor is independent of \(j\). The spectral measure
+of each such vector vanishes above \(e^{-c r a_n}\) for
+the normalized transfer. These vectors span a dense
+subspace of the range of \(\Pi\) in the gauge-invariant
+plane space. Indeed \(\psi_0>0\) almost everywhere, so
+one may divide a vector in a stated sector by \(\psi_0\)
+and truncate the quotient radially. The truncation
+preserves its transformation law, and multiplying back
+by \(\psi_0\) gives convergence in the plane norm.
+This proves \eqref{odd:thermalnorm}.
+
+Finally, taking traces in the common decomposition,
+\[
+ \Tr(\Pi\mathsf T^{2m})
+    \le e^{-c r t}\lambda_0^m\Tr(\mathsf T^m),
+       \qquad
+ \lambda_0^m\le\sqrt{\Tr(\mathsf T^{2m})}.
+\]
+Use the second upper bound in the first and divide by
+\(\Tr(\mathsf T^{2m})\). The ratio of the remaining
+traces is \(\sqrt{1+d_n(t,u,v)}\), which proves
+\eqref{odd:thermaltrace}.
+\end{proof}

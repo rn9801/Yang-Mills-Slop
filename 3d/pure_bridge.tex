@@ -1,0 +1,260 @@
+\section{A two-section criterion for the neutral transfer}
+\label{purebr:section}
+
+We give an exact gradient formula for the gap problem left
+by Theorem~\ref{puretr:thm}. We also reduce a sufficient
+Poincar\'e estimate to fields with small plaquettes, with a
+controlled exception count in arbitrarily large boxes. This
+removes a difficulty with rare plaquette wells for the
+Wilson weight at large rank. The Poincar\'e estimate for
+the resulting two-section law remains a hypothesis.
+
+Use the notation of Section~\ref{puretr:section} with
+$\beta\ge1$. Write $\mu(\dd U)=\psi(U)^2\,\dd U$ and
+introduce the reversible Markov operator and its stationary
+pair law
+\begin{equation}\label{purebr:pair}
+ Pf=\frac{T(\psi f)}{\lambda_0\psi},\qquad
+ \pi(\dd U\,\dd V)=\lambda_0^{-1}\psi(U)T(U,V)\psi(V)
+                                                    \,\dd U\,\dd V .
+\end{equation}
+The temporal links here are in temporal gauge.
+The invariant subspace consists of the functions invariant
+under $G^\Lambda$ on one section. On pairs we use
+simultaneous gauge transformations $(U,V)\mapsto
+(h\cdot U,h\cdot V)$. Denote by $\rho$ the norm of $P$
+on the mean-zero part of the invariant subspace. The
+notation $\rho$ in this section is a number.
+
+\subsection{An exact interpolation}
+
+Let $E$ be the real Euclidean space of arrays of complex
+$k\times k$ matrices on the spatial links, with the sum of
+squared Hilbert--Schmidt norms. Write $b=\dim_\R E$,
+$\tau=(2\beta)^{-1}$, and
+\[
+ k_s(X,Y)=(4\pi s)^{-b/2}\exp(-\|X-Y\|^2/(4s)).
+\]
+Then the temporal product in \eqref{puretr:transfer} is
+$(4\pi\tau)^{b/2} k_\tau(U,V)$, exactly. In particular
+$T$ factors as the square of a map and its adjoint via
+$k_{\tau/2}$, with that map Hilbert--Schmidt. Put
+\[
+ \begin{split}
+ \sigma(U)&= W(U)^{1/2}\psi(U),\\
+ \chi_s(X)&=\int k_s(X,U)\sigma(U)\,\dd U,\qquad
+ F_s(X)=\frac{\int k_s(X,U)\sigma(U) f(U)\,\dd U}{\chi_s(X)},\\
+ \nu_s(\dd X)&=\lambda_0^{-1}(4\pi\tau)^{b/2}
+               \chi_s(X)\chi_{\tau-s}(X)\,\dd X ,
+                     \qquad 0<s<\tau .
+ \end{split}
+\]
+Equivalently take $(U,V)$ with law $\pi$, an independent
+standard real Gaussian $Z$ in $E$, and set
+\begin{equation}\label{purebr:latent}
+ X=(1-s/\tau)U+(s/\tau)V+
+                         \sqrt{2s(\tau-s)/\tau}\,Z .
+\end{equation}
+The law of $X$ is $\nu_s$ and $F_s(X)=\E[f(U)\mid X]$,
+as follows by completing the square. For invariant $f$,
+$F_s$ is invariant under the linear action of $G^\Lambda$
+on $E$.
+
+\begin{proposition}\label{purebr:formula}
+For every smooth mean-zero $f$ one has
+\begin{equation}\label{purebr:debruijn}
+ \|f\|_{L^2(\mu)}^2-\|Pf\|_{L^2(\mu)}^2
+          =2\int_0^\tau \int_E |\nabla F_s|^2\,\dd\nu_s\,\dd s .
+\end{equation}
+The infimum of the right hand side on the invariant unit
+sphere with mean zero equals $1-\rho^2$. Consequently a
+positive lower bound on the time-averaged Dirichlet integral
+on this sphere, independent of $\Lambda$ and large $\beta$,
+is equivalent to a uniform lower bound of order $1/\beta$
+on $1-\rho$.
+\end{proposition}
+
+\begin{proof}
+For real $f$ use that $\chi_s$ and $\chi_s F_s$ solve
+the forward heat equation. Direct differentiation gives
+\[
+       (\partial_s-\Delta)(\chi_s F_s^2)
+                         =-2\chi_s|\nabla F_s|^2 .
+\]
+The other factor $\chi_{\tau-s}$ solves the backward heat
+equation. Integration by parts therefore gives
+\[
+       \frac{\dd}{\dd s}\int F_s^2\,\dd\nu_s
+                         =-2\int|\nabla F_s|^2\,\dd\nu_s .
+\]
+The derivatives are integrable on compact subintervals of
+$(0,\tau)$. The link variables range in a compact set, the
+densities have Gaussian tails and derivatives of the ratio
+$F_s$ have at most polynomial growth there. At $s\downarrow0$
+the conditional mean converges to $f(U)$ in $L^2$ in
+\eqref{purebr:latent}. Indeed the conditional mean has
+error no larger than that of any bounded continuous
+extension of $f$ evaluated at $X$. At $s\uparrow\tau$
+the same representation and continuity of the displayed
+ratio give $F_s(X)\to F_\tau(V)=Pf(V)$ in $L^2$ by
+boundedness. Integration proves the formula, with complex
+functions handled by their real and imaginary parts. The
+variational assertion follows by density and positivity
+of $P$.
+\end{proof}
+
+For example a uniform Poincar\'e inequality on invariant
+functions for $\nu_s$ at $\tau/3\le s\le2\tau/3$ suffices.
+Indeed if its constant is $C$, the last differential
+identity gives $\rho\le e^{-\tau/(3C)}$ by integrating
+on this interval and using monotonicity outside it. The
+next result uses only a law on two compact sections.
+
+\subsection{Restricting the Poincar\'e test to small plaquettes}
+
+Fix $M>0$. Use $\delta=D\sqrt{\log\beta/\beta}$ with a
+sufficiently large $D=D(M,k)$. On a pair $(U,V)$ count
+violations of the tests
+\[
+ \|U_p-I\|_{\rm HS}\le\delta,\qquad
+ \|V_p-I\|_{\rm HS}\le\delta,\qquad
+ \|U_e-V_e\|_{\rm HS}\le\delta ,
+\]
+for all spatial plaquettes $p$ and links $e$. Write
+$A$ for the event that the count is at most
+$\lfloor|\Lambda|\beta^{-M}\rfloor$. If the spatial sides
+are fixed in physical units along
+$\beta=(2a g_*^2)^{-1}$, taking $M>2$ requires every test
+to hold at sufficiently small $a$.
+
+\begin{theorem}[Conditional neutral bound]\label{purebr:thm}
+For every sufficiently large $\beta$ one has
+$\pi(A)\ge1-\beta^{-M}$. Suppose
+$\pi_A=\pi(\cdot\mid A)$ satisfies
+\begin{equation}\label{purebr:condition}
+ \Var_{\pi_A} H
+         \le C_A\int\big(|\nabla_U H|^2+|\nabla_V H|^2\big)
+                                                       \,\dd\pi_A
+\end{equation}
+for smooth functions invariant under the simultaneous
+gauge group. Gradients are in the product group metric.
+Then
+\begin{equation}\label{purebr:gap}
+              1-\rho\ge
+                    \frac{1-4\beta^{-M}}{15+2\beta C_A}.
+\end{equation}
+In particular a bounded $C_A$ would give a positive
+lower bound in physical units along the indicated scaling.
+\end{theorem}
+
+\begin{proof}
+We need a probability estimate that also controls the
+contribution of an eigenfunction on the exceptional set.
+Form $S$ by multiplying the kernel $T(U,V)$ by
+$\one_{A^c}(U,V)$ and composing with $\mathcal P$.
+This kernel multiplier is symmetric and invariant under
+simultaneous gauge transformations, so $S$ is self-adjoint.
+We claim
+\begin{equation}\label{purebr:bad}
+                    \|S\|\le\lambda_0\beta^{-M}.
+\end{equation}
+For even $n\ge4$, the ratio $\Tr S^n/\Tr K^n$ is the
+probability of a failure of $A$ at every step around the
+periodic cylinder. Indeed integration over the temporal
+links replaces $(U,V)$ by $(U,h\cdot V)$ in the tests.
+The third test then concerns the norm of a temporal
+plaquette minus the identity. Put
+$j=\lfloor|\Lambda|\beta^{-M}\rfloor+1$.
+Select $j$ violations at each step. There are at most
+\[
+              \binom{4|\Lambda|}{j}^{n}
+                        \le (4e\beta^M)^{jn}
+\]
+choices. Each plaquette can be selected at most twice
+because two adjacent pairs share their spatial section.
+Hence at least $jn/6$ distinct selected plaquettes have
+the same orientation. All periods are even here. We may
+rotate the coordinates to apply \eqref{puretr:chess} to
+that orientation with exponent $N>12M+6$, increasing $D$
+as needed. The resulting upper bound on the trace ratio
+is $(4e\beta^{M-N/6})^{jn}$. Taking $n$-th roots and
+passing to infinity proves \eqref{purebr:bad}. In
+particular $\pi(A^c)=\langle\psi,S\psi\rangle/\lambda_0
+\le\beta^{-M}$.
+
+Write $\epsilon=\beta^{-M}$, assumed below $1/4$. If
+$\rho=0$ there is nothing to prove. Otherwise take a real
+normalized mean-zero invariant eigenfunction $Pf=\rho f$.
+This is smooth by the smooth kernel and $\psi>0$. In
+\eqref{purebr:latent} we have
+\[
+ \E[f(U)^2\one_{A^c}]
+  =\tfrac12\E[(f(U)-f(V))^2\one_{A^c}]
+                 +\E[f(U)f(V)\one_{A^c}]
+  \le 1-\rho+\epsilon .
+\]
+The second term is controlled by \eqref{purebr:bad}
+applied to $\psi f$. Further,
+$\E|F_s|^2\ge\rho^2$ by monotonicity and
+$\E|F_s-f(U)|^2=1-\E|F_s|^2$. Consequently
+\[
+ \E[|F_s|^2\one_{A^c}]
+                   \le 6(1-\rho)+2\epsilon .
+\]
+The unconditioned mean of $F_s$ vanishes. Subtracting the
+conditional mean on $A$ thus costs at most
+$\pi(A^c)\E[|F_s|^2\one_{A^c}]/\pi(A)$ in the unnormalized
+variance there. We obtain
+\begin{equation}\label{purebr:lower}
+ \pi(A)\Var(F_s(X)\mid A)\ge 1-14(1-\rho)-4\epsilon .
+\end{equation}
+
+For an upper bound condition first on $U,V$ in
+\eqref{purebr:latent}. The Gaussian Poincar\'e inequality
+gives a cost at most $\tau/2$ times the conditional
+Dirichlet integral in $X$. The remaining mean
+$H(U,V)=\E_Z F_s(X)$ is invariant under simultaneous gauge
+transformations by invariance of the Gaussian and $F_s$.
+Writing $a=s/\tau$, differentiation and orthogonal
+projection onto the group tangents give
+\[
+ |\nabla_U H|^2+|\nabla_V H|^2
+             \le ((1-a)^2+a^2)\E_Z|\nabla F_s(X)|^2 .
+\]
+Thus \eqref{purebr:condition} bounds the left hand side of
+\eqref{purebr:lower} by
+$(C_A+\tau/2)\int|\nabla F_s|^2\,\dd\nu_s$.
+Average in $s$ and apply \eqref{purebr:debruijn}. It follows
+that
+\[
+       1-14(1-\rho)-4\epsilon
+          \le (C_A+\tau/2)\frac{1-\rho^2}{2\tau}
+          \le (C_A/\tau+1/2)(1-\rho).
+\]
+This gives \eqref{purebr:gap}.
+\end{proof}
+
+\para{How the section law enters}
+At fixed cutoffs and volume the law \eqref{purebr:pair}
+can be approximated using only finite integrals by replacing
+$\psi$ on both ends by $T^m\one$ and normalizing. Indeed
+$\lambda_0^{-m}T^m\one$ converges uniformly to a positive
+multiple of $\psi$ by the simple leading eigenvalue and
+boundedness of $T$ from $L^2$ to continuous functions.
+The ratio of the normalized restricted densities then
+tends uniformly to one on $A$. By the variance formula
+as an infimum over additive constants, the Poincar\'e
+constants are comparable with factors tending to one.
+No bound on the rate of this approximation is implied
+uniformly in volume.
+
+Theorem~\ref{plane:thm} supplies a spatial estimate for
+a product of plaquette weights with free boundary. In
+\eqref{purebr:condition} one has the vacuum weights on
+both ends, a temporal coupling, a plaquette restriction
+and periodic spatial boundaries. Theorem~\ref{puretr:thm}
+controls a nontrivial gauge type, while the functions in
+\eqref{purebr:condition} are invariant under the remaining
+simultaneous symmetry. The uniform estimate required in
+\eqref{purebr:condition} has not been derived from either
+of these results.

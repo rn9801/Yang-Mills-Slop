@@ -1,0 +1,652 @@
+\section{The periodic ratio at small physical side}
+\label{sunsmall:section}
+
+We can determine the leading logarithm of the pure gauge ratio
+at the small end of the interval of sides. This also locates a
+regime where the strict smallness test cannot hold. Write
+\(H=SU(p)\), \(p\ge2\), and \(m=p^2-1\). Use the metric
+and the function \(X_H(h)\) of
+Proposition~\ref{sunbridge:all}.
+
+\begin{theorem}\label{sunsmall:theorem}
+As \(h\downarrow0\),
+\begin{equation}\label{sunsmall:asym}
+ \log(1+X_H(h))=
+      \max\!\left(p-1,\frac{p^2-1}{4}\right)\log(1/h)
+                          +O_p(1+\log\log(1/h)).
+\end{equation}
+In particular \(X_H(h)\to\infty\). Under the choices of
+Theorem~\ref{sunheavy:entry} the same asymptotic holds for
+the logarithm of one plus the limiting ratio of the theory
+with one fundamental and \(q=p+1\), taking the limit of
+Corollary~\ref{sunheavy:pure} at each fixed \(h>0\) first.
+\end{theorem}
+
+We first estimate the Haar measure of nearly commuting triples.
+The three group elements will be the holonomies of the three
+coordinate circles through the origin. At fixed holonomies
+we use the Gaussian integral on the remaining links, with a
+bound uniform even when the holonomies have a larger than
+usual centralizer.
+
+\subsection{Three group elements}
+
+In this subsection take the ordinary Frobenius norm for matrix
+differences and write \(\rho(U)\) for the largest distance
+between two eigenvalues of \(U\). Put \(m_k=k^2-1\) and
+\[
+        \beta_k=\min\{2(k^2-k),3m_k/2\}.
+\]
+Thus \(\beta_1=0\), \(\beta_2=4\), and \(\beta_k=3m_k/2\)
+for \(k\ge3\). For three independent Haar elements \(U_i\)
+of \(SU(k)\) let \(P_k(R,\delta)\) be the probability of
+\[
+ \max_i\rho(U_i)\le R,\qquad
+ \max_{i<j}|U_iU_j-U_jU_i|_{\rm F}\le\delta .
+\]
+For \(k=1\) the group is trivial. Constants in the estimates
+below may depend on the matrix size.
+
+\begin{lemma}\label{sunsmall:triple}
+For \(0<\delta<1\),
+\begin{equation}\label{sunsmall:triples}
+ c\,\delta^{\beta_p}\le P_p(2,\delta)
+       \le C\,\delta^{\beta_p}
+             (1+\log(1/\delta))^{\one_{\{p=3\}}}.
+\end{equation}
+Every triple satisfying the commutator bound is within
+\(C\sqrt\delta\) in each matrix of a commuting triple
+in \(SU(p)\).
+\end{lemma}
+
+\begin{proof}
+For the volume lower bound with \(p\ge3\), take all three
+matrices within \(c\sqrt\delta\) of the identity. Their
+commutators of differences are quadratic. For \(p=2\),
+diagonalize the first matrix and place the other two within
+\(c\delta\) of the same diagonal torus. Each condition has
+Haar measure at least \(c'\delta^2\) by local product
+coordinates normal to the circle, and all three commutator
+bounds hold for small fixed \(c\).
+
+For the upper bound we prove inductively, for \(0<R\le2\),
+\begin{align}
+ P_k(R,\delta)
+  &\le C_k R^{3m_k}
+    \min\big(1,(\delta/R^2)^{\beta_k}\big)
+    \big(1+\log^+(R^2/\delta)\big)^{\one_{\{k=3\}}}.
+                                                \label{sunsmall:local}
+\end{align}
+Here \(\log^+ a=\max(0,\log a)\). A constant factor
+increase in either argument costs at most a fixed factor
+in this estimate. For \(R>2\) bounded by a fixed constant
+the same bound follows from the one at 2 by changing that
+factor. If \(\rho(U)\le R\), then \(U\) lies within \(C_k R\)
+of a central scalar matrix. Indeed all its eigenvalues are
+close to one of them and their product is one. The local
+group chart therefore gives probability at most \(C_k R^{m_k}\)
+for one matrix. This proves \eqref{sunsmall:local} when
+\(R\le\sqrt\delta\), and \(k=1\) is immediate.
+
+For larger \(R\) separate the triples with all diameters
+at most \(\sqrt\delta\), at cost \(C\delta^{3m_k/2}\).
+In the remaining dyadic ranges
+\[
+       t/2<\max_i\rho(U_i)\le t,\qquad
+                  t=2^{-j}R>\sqrt\delta ,
+\]
+take \(U_1\) to have the largest diameter, at a factor at
+most three. Its spectrum splits into two nonempty groups of
+sizes \(a,b\) with \(a+b=k\) and separation at least
+\(t/(2k)\). Otherwise the graph joining eigenvalues within
+this distance is connected and has diameter less than \(t/2\).
+Sum over the finitely many possible sizes, and put
+\(K=S(U(a)\times U(b))\), \(c_0=ab\).
+Use a common conjugation making \(U_1\) block diagonal.
+
+In integrating \(U_1\) the cost of choosing the block
+subspace and using its block diagonal coordinates is
+bounded above by \(C t^{2c_0}\) times Haar measure on \(K\)
+and the invariant probability on \(SU(k)/K\). Indeed on a
+finite family of compact coordinate patches with smooth
+sections \(S\) the map is
+\[
+                   (z,V)\longmapsto S(z)V S(z)^{-1}.
+\]
+Each of the \(2c_0\) derivatives in \(z\) costs \(O(t)\),
+since it uses a commutator with \(V\) and \(V\) is within
+\(C t\) of a scalar. The other derivatives are bounded.
+This proves the Jacobian upper bound by multiplication.
+On the indicated separated blocks its differential is
+invertible, since the off-diagonal commutator between the
+two blocks has no kernel. Applying change of variables on
+local inverse patches, counting multiplicities for an upper
+bound, suffices because the images cover the stated range.
+The other two Haar elements are rotated by this same
+conjugation with no cost.
+
+The off-diagonal blocks of \(U_2,U_3\) have norm
+\(O(\delta/t)\). This follows entrywise in a diagonal
+basis of \(U_1\) from the eigenvalue separation. For either
+matrix use coordinates
+\[
+       U=\exp\begin{pmatrix}0&Z\\-Z^*&0\end{pmatrix}V ,
+       \qquad V\in K,\qquad |Z|_{\rm F}\le C\delta/t .
+\]
+These coordinates and a bounded Haar density relative to
+Lebesgue times Haar on \(K\) follow from the inverse
+function theorem at the subgroup and compactness. Explicitly,
+the derivative normal to \(K\) maps isometrically up to a
+fixed normalization onto the off-diagonal tangent space.
+Vanishing off-diagonal blocks characterize \(K\), so all
+matrices with sufficiently small off-diagonal blocks are
+in these charts, with the stated linear bound. Here
+\(\delta/t\le\sqrt\delta\) can be assumed small, since for
+\(\delta\) bounded away from zero the elementary volume
+bound suffices. These two integrations give a factor
+\(C(\delta/t)^{4c_0}\). The block diagonal matrices \(V_i\),
+with \(V_1=U_1\) in this frame, have diameters at most
+\(C t\). Their pairwise commutators have norm at most
+\(C\delta\). Indeed in the diagonal blocks of a product
+the terms linear in the off-diagonal variables vanish,
+and \((\delta/t)^2\le\delta\).
+
+Use product Haar measure in the finite covering of \(K\)
+by
+\[
+ (A,B,e^{i\theta})\longmapsto
+       \diag(e^{i b\theta} A,e^{-i a\theta} B),
+  \qquad A\in SU(a),\quad B\in SU(b).
+\]
+It pushes forward to normalized Haar. For fixed \(A,B\)
+the admissible phase length is \(O(t)\), by comparing
+one eigenvalue in each block and using
+\(|e^{i k\theta}\lambda_A-\lambda_B|\le C t\).
+The block commutator and spectral diameter bounds are
+unchanged by the phases. Thus the contribution of this
+split in the range at \(t\) is bounded above by
+\[
+ C t^{2c_0}(\delta/t)^{4c_0}\,t^3
+             P_a(C t,C\delta)P_b(C t,C\delta).
+\]
+Since \(m_k=m_a+m_b+2c_0+1\), induction bounds this by
+\begin{equation}\label{sunsmall:annular}
+ C t^{3m_k}(\delta/t^2)^{4c_0+\beta_a+\beta_b}
+      (1+\log(t^2/\delta))^{\one_{\{a=3\}}+\one_{\{b=3\}}}.
+\end{equation}
+For \(k=2\) the power of \(t\) outside logarithms is one,
+and for \(k=3\) it is zero, with no logarithmic multiplier
+in either case. For \(k\ge4\),
+\[
+       4c_0+\beta_a+\beta_b-3m_k/2
+        =ab-\tfrac32-\tfrac12(\one_{\{a=2\}}+\one_{\{b=2\}})
+         >0 .
+\]
+The sum is then at most \(C\delta^{3m_k/2}\), by summing a
+geometric sequence times a polynomial from \(t\asymp\sqrt\delta\)
+up. This proves \eqref{sunsmall:local} and the desired
+global upper bound.
+
+For the commuting approximation, diagonalize \(U_1\)
+and group its eigenvalues into connected components using
+distances at most \(\sqrt\delta\). Each group has diameter
+\(O_p(\sqrt\delta)\). Replace \(U_1\) on each group by one
+of its eigenvalues. The off-block entries of the other
+matrices are \(O_p(\sqrt\delta)\). Dropping them and taking
+unitary polar parts of the diagonal blocks changes those
+diagonal blocks by \(O_p(\delta)\), since the defect of
+unitarity of such a block is quadratic in the discarded
+entries. Thus the remaining pair commutes up to \(O_p(\delta)\)
+in each block. Repeat this construction there, grouping
+the eigenvalues of the second unitary at the same threshold.
+The second is made scalar on each new block and the third
+block diagonal. The resulting unitaries commute exactly,
+and differ by \(O_p(\sqrt\delta)\) from the originals.
+Their determinants are within this error of one, so a
+scalar phase adjustment of the same size in each matrix
+places them in \(SU(p)\) without changing commutation.
+\end{proof}
+
+\subsection{A tree and three fixed circle products}
+\label{sunsmall:slice}
+
+Use periods \(a_i\in[M,2M]\), \(M\ge3\), and let
+\(V=\prod_i a_i\) denote the number of sites. Sites on the
+cut-open box have coordinates \(0,\ldots,a_i-1\). Choose the
+tree of paths from the origin traversing coordinates in the
+order \(1,2,3\), and gauge its links to the identity. This
+leaves product probability Haar on the other links, as follows
+by successively using the vertices' tree variables as gauges.
+For \(i=1,2,3\) the link going from \((a_i-1)e_i\) to zero
+has value \(G_i\), the holonomy of that coordinate circle.
+These three links keep independent probability Haar measures
+in the reference measure. There remain \(2V-2\) other
+positive links.
+
+Let \(\overline U(G)\) have link \(G_i\) on every positive
+wrap in direction \(i\) and identity elsewhere. With
+\(s=\max_p c_H(U_p)\) on a tree-fixed field one has
+\begin{align}
+ \max_e |U_e-\overline U_e(G)| &\le C M^2 s,\notag\\
+ \max_{i<j} |G_iG_j-G_jG_i|_{\rm F}&\le C M^2 s .
+                                              \label{sunsmall:slide}
+\end{align}
+Indeed the tree path to the initial point of an edge followed
+by that edge can be compared to the ordered path by commuting
+steps at a cost at most \(s\) per plaquette in the trace
+metric. At a wrap, move the entire run of \(a_i\) steps to
+the start, leaving the ordered path to the endpoint. This costs
+at most \(C M^2\) exchanges. Comparing two complete circle
+runs in the two orders gives the second bound. The argument
+uses paths on the cover and the periodic links themselves.
+
+For commuting \(G_i\), the reference \(\overline U(G)\) is
+flat. In left exponential displacements, its linearized
+curvature is the twisted curl \(d_{1,G}\), with forward
+differences
+\[
+    \nabla_{i,G} F(z)
+     =\Ad_{\overline U_{z,i}(G)} F(z+e_i)-F(z).
+\]
+These differences commute pairwise. Let \(S\) denote the
+inclusion of the \(2V-2\) remaining link variables per color
+with zeros on the tree and at the three specified wrap
+links. Differentiating \eqref{sunsmall:slide} along
+\(U_e=\exp(t(SY)_e)\overline U_e(G)\) gives
+\begin{equation}\label{sunsmall:coerc}
+        \|Y\|_\infty \le C M^2
+                            \|d_{1,G} S Y\|_\infty .
+\end{equation}
+The three holonomies are fixed in this derivative. In
+particular the lower bound remains uniform as distinct
+eigenvalues of a holonomy merge.
+
+\subsection{The twisted determinant}
+\label{sunsmall:determinant}
+
+Use the untruncated gauge metric \(\widetilde H\) of
+Proposition~\ref{flat:prop} at any depth \(u\). On a flat
+reference, transport the entries along the paths and periodize,
+calling this metric \(\widetilde H_G\). Equivalently lift to
+the cover in a parallel frame and impose the corresponding
+twisted periodicity. Define
+\[
+ Q_G=d_{1,G}^*\widetilde H_G d_{1,G},\qquad
+                 Q_G^{\rm sl}=S^*Q_G S .
+\]
+The second matrix is the Hessian of the untruncated regular
+base at zero displacements with fixed circles. Indeed any
+variation of a transport multiplies a vanishing plaquette,
+and the direct chord and the tangent plaquette have the
+same quadratic norm. In particular the signed orientation
+average gives the same flat metric. We use real orthonormal
+link coordinates.
+
+\begin{lemma}\label{sunsmall:det}
+There is a finite number \(I_u\), independent of the periods
+and \(G\), such that uniformly in depth and commuting triples
+\begin{equation}\label{sunsmall:detest}
+       \log\det Q_G^{\rm sl}
+                      =m V I_u +O(1+\log M).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Simultaneously diagonalize the three commuting orthogonal
+adjoint actions in the complexified Lie algebra. A color has
+wrap multipliers \(\exp(i\phi_i)\), \(-\pi\le\phi_i\le\pi\).
+In that color the Fourier momenta are
+\[
+         \xi_i=(2\pi n_i+\phi_i)/a_i\pmod{2\pi},
+           \qquad 0\le n_i<a_i .
+\]
+The sign here follows directly by applying the forward
+difference at the wrap to the sampled wave \(e^{i\xi z}\).
+All lifted paths at the flat reference acquire their
+respective wrap multipliers, so the metric has precisely
+symbol \(\widetilde H(\xi)\). This decomposition is of
+the complexification of a real matrix and the product of
+the \(m\) color determinants is its real determinant.
+
+Fix one color. In this proof write \(Q\) for the full
+matrix \(Q_G\) in this color, \(D\) for its twisted gradient
+from sites to links, and \(P\) for \(D\) restricted to
+site potentials vanishing at the origin. Thus \(Q P=0\).
+Let \(W\) inject three entries at the specified wrap links
+and let \(N\) take the three sums of link entries along the
+coordinate circles through zero, in the positive directions.
+Then
+\[
+                N W=I,\qquad N S=0,\qquad N P=0 .
+\]
+For the last equality, the telescoped sum is
+\((e^{i\phi_i}-1)f(0)=0\). The square change of variables
+\(\mathscr L=[P,W,S]\) has determinant of modulus one.
+Indeed the tree part of \(P\) is the ordinary rooted
+incidence matrix with determinant of modulus one, and
+the other columns give all remaining coordinate vectors.
+
+The matrices \(P^*P\) and \(S^*Q S\) have upper bounds \(C I\)
+and lower bounds \(cM^{-4}I\), \(cM^{-7}I\), respectively.
+For the first, sum the gradient along the tree path of
+length at most \(6M\) to each site and use Cauchy--Schwarz.
+For the second, use \eqref{sunsmall:coerc} and ellipticity.
+The corresponding Euclidean estimate holds after
+complexification and restriction to the one color.
+
+Consider the positive matrix
+\[
+                       \mathcal A=Q+P P^*+N^*N .
+\]
+In \(\mathscr L\) coordinates first take the Schur
+complement of the block \((P^*P)^2\). It cancels the
+contribution of \(P P^*\) in all remaining entries.
+Taking next the complement of \(S^*Q S\) gives
+\begin{align}
+   \det\mathcal A
+      &=\det(P^*P)^2\,\det(S^*Q S)\,\det(I_3+R),\notag\\
+   R&=W^*QW-W^*QS(S^*Q S)^{-1}S^*QW,\qquad 0\le R\le C I .
+                                               \label{sunsmall:schur}
+\end{align}
+The bounds on \(R\) follow by minimization over the
+\(S\) variables. The spectrum of \(\mathcal A\) is between
+\(c M^{-C}\) and \(C M^C\). For the lower bound write
+\(a=P f+W c_1+S y\). Its form controls \(|c_1|^2=|Na|^2\).
+It then controls \(\|Q^{1/2}S y\|^2\) up to a constant by
+\(QP=0\). The preceding estimate on \(S^*Q S\) controls
+\(\|y\|^2\) up to a polynomial. Finally subtract
+\(P^*(W c_1+S y)\) from \(P^*a\) and use the lower
+bound on \(P^*P\) to control \(f\). The upper estimate
+follows at once from the bounds on the operators.
+
+Let \(\Delta(\xi)=4\sum_i\sin^2(\xi_i/2)\).
+Compare \(\mathcal A\) to \(Q+D D^*\) with the principal
+mode \(n=0\) replaced by the identity on its three
+components. This changes rank by at most seven, including
+the omitted root column, \(N^*N\), and the principal mode.
+Similarly compare \(P^*P\), enlarged by a unit entry at the
+root, to \(D^*D\) with the same mode replaced by one. This
+changes rank by at most three. At every other mode
+\(\Delta(\xi)\ge c M^{-2}\) and \(Q+D D^*\) lies between
+\(c\Delta(\xi) I\) and \(C\Delta(\xi) I\), by the exterior
+algebra identity and ellipticity. Thus each comparison
+changes a log determinant by \(O(1+\log M)\). Indeed in
+the relative positive matrix all but the rank bound many
+eigenvalues are one, and the rest are between inverse
+polynomial and polynomial bounds. Equation~\eqref{sunsmall:schur}
+now gives
+\[
+     \log\det(S^*Q S)=
+     \sum_{n\ne0} f_u(\xi)+O(1+\log M),\qquad
+ f_u(\xi)=\log\det\!\left(
+          d_1^*\widetilde H d_1+d_0 d_0^*\right)(\xi)
+                 -2\log\Delta(\xi) .
+\]
+
+Take \(I_u=\int f_u(\xi)\,\dd^3\xi/(2\pi)^3\) on the
+momentum torus. Uniformly in \(u\),
+\(f_u=\log\Delta+O(1)\), and for \(1\le k\le4\)
+its derivatives of order \(k\) cost at most
+\(C_k |\xi|^{-k}\), using distance to zero on the torus.
+Indeed the matrix in the determinant has inverse
+\(O(|\xi|^{-2})\), its first derivative is \(O(|\xi|)\),
+and higher derivatives are bounded by the uniform free
+moments. Differentiation of the log determinant proves
+the assertion. Cut off \(f_u\) smoothly inside
+\(|\xi|\le1/(2M)\), making it zero for
+\(|\xi|\le1/(4M)\). This does not affect the nonprincipal
+terms. The integral times \(V\) changes by \(O(1+\log M)\),
+and including the principal term of the cutoff function costs
+at most the same. Its fourth derivatives have integral of
+absolute value at most \(C M(1+\log M)\), by the product
+rule on the cutoff annulus and radial integration outside.
+The Fourier coefficients at nonzero integer frequency \(k\)
+thus cost at most \(C M(1+\log M)|k|^{-4}\).
+The sum on the shifted grid differs from \(V\) times the
+integral only through frequencies
+\((a_1 z_1,a_2 z_2,a_3 z_3)\) for nonzero \(z\in\Z^3\).
+The difference is at most
+\[
+      C V M^{-3}(1+\log M)\sum_{z\ne0}|z|^{-4}
+                                       \le C'(1+\log M).
+\]
+This proves \eqref{sunsmall:detest} after summing colors.
+\end{proof}
+
+\subsection{Stopping on slowly growing tori}
+\label{sunsmall:stop}
+
+Let \(h\) be small, and choose the dyadic integer \(M\)
+and the coupling \(x\) by
+\begin{equation}\label{sunsmall:scales}
+    (1+\log(1/h))^8\le M<2(1+\log(1/h))^8,\qquad
+                         x=\sqrt{h/M}.
+\end{equation}
+Write \(l=1+\log(1/x)\), so \(M\asymp l^8\).
+For the Wilson ratio start at coupling \(y=x L^{-u/2}\)
+with short side \(M L^u\). Apply the normalized pure gauge
+kernels of ratio \(L\) for \(u\) steps. We will use both
+final rectangles of the ratio, with periods
+\((M,2M,2M)\) and \((2M,2M,2M)\).
+
+We describe the minor specialization of
+Proposition~\ref{sunbridge:step} needed here. In the
+pure Wilson calculation alone use at each intermediate
+coupling \(v\)
+\[
+      t_v=\theta v^{1-\eps_0},\quad b_v=\lceil\log^2(1/v)\rceil,
+      \qquad D_v=b_v^2,\qquad R_v=b_v^3 ,
+\]
+with the same fixed \(\theta,\eps_0>0\) as before.
+The coefficient width can be kept fixed. In fact the
+Wilson initial coefficients have bounded norm at fixed
+positive width and the triangular proof of
+Lemma~\ref{sunbridge:stability} gives uniform bounds at
+fixed width by induction. In the proof of
+Proposition~\ref{sunbridge:step}, the lift at a fixed width
+therefore has uniformly bounded exponential moments after
+the fixed width reductions, so cutting at \(D_v\) has error
+\(O_L(e^{-c_L b_v})\). There is no long entrance interaction.
+The short formulas have inverse polynomial chart radii in
+\(1+b_v\), the support projection uses \(R_v/R_{v'}\le2\)
+for the next coupling \(v'=\sqrt L\,v\), and
+\(D_v/L+C_L b_v^2=o(R_{v'})\). All factors
+\(v^{-C\alpha}\) in \eqref{sunbridge:loss} can accordingly
+be replaced by one in the analytic, counting and translation
+bounds. The small radii used for the energy and seed
+calculation are unchanged. This proves the same remainder
+bounds and matching by the proof of that proposition, with
+short exponents bounded in sum per anchor by \(v^{3/4}\).
+The shortest period with \(i\) steps remaining is \(M L^i\)
+while \(R_v\le C_L(l+i)^6\). Thus all the required fixed
+multiples of \(R_v\) fit uniformly for small \(h\).
+The extracted logarithmic scalars are proportional to
+volume with the same coefficient on both rectangles.
+
+In the final positive law the event
+\[
+              \mathcal R=\{\max_P c_H(U_P)\le x l\}
+\]
+has probability at least \(1/2\), uniformly in \(u\) for
+small \(h\). To see this use the Wilson version of the
+reflection proof of \eqref{sunheavy:rare}. The original
+gauge density is reflection positive in site planes by
+conditioning on the boundary links. The normalized block
+laws are local with a geometric sum of ranges in last-grid
+units, and intertwine signed coordinate symmetries. Thus
+one plaquette event and all its auxiliary reads fit strictly
+inside a tile of fixed dyadic side in these units.
+Every period is divisible by twice that side. The argument
+of \eqref{sunscale:reflect} applies in the three directions
+to these tiles. If every reflected copy exceeds \(x l\),
+the direct cost is at least \(c l^2\) per distinct copy in
+the exponent. This follows on the quadratic branch, and
+on the clipped branch the cost is at least
+\(b_H(t_x/x)^2\gg l^2\). The other terms in absolute value
+cost \(O(V)\) by the short and remainder bounds, and
+restricting all links to identity balls of radius \(c x\)
+gives a lower bound \(\exp(-C V l)\) on the normalization
+after the scalar extraction. Taking the root gives
+\(\exp(-c' l^2)\) per plaquette for large \(l\).
+Now \(V=O(l^{24})\), so the union bound proves the claim.
+
+The event \(\mathcal R\) implies absence of every flag.
+The forced sum is one there, and the short exponents and
+regular errors have total cost \(O(V x^{3/4})=o(1)\).
+Thus on either rectangle the logarithm of the remaining
+partition function differs by \(O(1)\) from the logarithm
+of
+\begin{equation}\label{sunsmall:integral}
+      Z_{\rm reg}=\int_{\mathcal R}
+          e^{-\mathcal B^H_x/x^2}\prod_e\dd U_e .
+\end{equation}
+Here the regular base is at depth \(u\), with its actual
+path cutoff \(b_x\). All errors are uniform in \(u\).
+
+\subsection{Integration at fixed holonomies}
+\label{sunsmall:finish}
+
+Gauge \eqref{sunsmall:integral} to the tree in
+Section~\ref{sunsmall:slice}. Put \(\delta_+=C_1 M^2 x l\),
+where \(C_1\) is sufficiently large in
+\eqref{sunsmall:slide}. The domain requires
+\[
+       \max_{i<j}|G_iG_j-G_jG_i|_{\rm F}\le\delta_+ .
+\]
+For fixed \(G\) in this range, choose a commuting triple
+\(\widehat G\) within \(C\sqrt{\delta_+}\) by
+Lemma~\ref{sunsmall:triple}. The estimates below are
+pointwise in \(G\) and require no measurable choice of
+\(\widehat G\). On \(\mathcal R\) the other links have
+single-valued displacement coordinates
+\[
+       U_e=\exp((S Y)_e)\overline U_e(G),
+                 \qquad \|Y\|_\infty\le C\delta_+ ,
+\]
+by \eqref{sunsmall:slide}. The product Haar density in these
+coordinates is \(j_H(0)^{2V-2}\exp(o(1))\) with
+\(j_H(0)\) the density at zero in \eqref{sunenergy:haar}
+for \(H\), since \(V\delta_+^2\to0\). The coordinates of the
+three remaining group elements \(G_i\) still use Haar measure.
+
+Write \(\mathcal F(G,Y)\) for the vectors of the regular
+base in these coordinates so that their half squared norm
+is \(\mathcal B^H_x\) on \(\mathcal R\). Use the actual
+direct vectors \(\sqrt{c_d}(U_P-I)\) in the ambient matrix
+space, and the transported secondary vectors in the Lie
+space, with their orientation weights. Put
+\[
+   c_G=\mathcal F(G,0),\qquad
+                L_{\widehat G}=\partial_Y\mathcal F(\widehat G,0).
+\]
+The reference plaquette is flat except possibly where
+both of its directions wrap, when it is a group commutator.
+Thus \(\|c_G\|_\infty\le C\delta_+\). Uniformly in the
+stated coordinate range, using the regular formulas without
+predicates for the expansion, one has
+\begin{align}
+ \mathcal F(G,Y)&=c_G+L_{\widehat G}Y+
+                              O_\infty(\delta_+^{3/2}),\notag\\
+ x^{-2}\|\mathcal F(G,Y)\|^2
+   &= x^{-2}\|c_G+L_{\widehat G}Y\|^2+o(1).
+                                               \label{sunsmall:affine}
+\end{align}
+Indeed transportation along a path of length \(a\) has
+first and second derivatives bounded in the supremum-input
+norm by \(C(1+a)^2\), from differentiating a product of
+unitary factors, including repeated appearances of any
+\(G_i\). The free rows have summable path moments.
+The error per row is consequently bounded by
+\(C(\|Y\|_\infty^2+\sqrt{\delta_+}\|Y\|_\infty)\).
+The squared-norm error after scaling is at most
+\(C V x^{-2}\delta_+^{5/2}=o(1)\) by \eqref{sunsmall:scales}.
+In this comparison the constant vector \(c_G\) is kept
+at the actual triple.
+
+The matrix \(L_{\widehat G}^*L_{\widehat G}\) is the
+fixed-circle Hessian for the truncated metric. Its log
+determinant satisfies \eqref{sunsmall:detest} with an
+additional \(o(1)\) error. Indeed the difference from
+\(Q_{\widehat G}^{\rm sl}\) in operator norm is at most
+\(C e^{-c b_x}\) by the absolute row and column tails,
+since all transports at the flat reference are orthogonal.
+By \eqref{sunsmall:coerc} both matrices have lower bound
+\(c M^{-7}I\), with the direct coefficient included, so
+the log determinant change is at most
+\(C V M^7 e^{-c b_x}=o(1)\).
+
+Define the per-site number
+\[
+          f_u(x)=2\log j_H(0)
+                  +m\log(2\pi x^2)-\tfrac m2 I_u .
+\]
+The centered Gaussian comparison integral at fixed \(G\)
+therefore has logarithm
+\begin{align}
+ &\log\left[
+ j_H(0)^{2V-2}
+ \frac{(2\pi x^2)^{m(V-1)}}
+       {\sqrt{\det(L_{\widehat G}^* L_{\widehat G})}}
+                                      \right] \notag\\
+ &\hspace{22mm}=V f_u(x)+2m\log(1/x)+O(1+\log M).
+                                              \label{sunsmall:center}
+\end{align}
+For an upper bound in \eqref{sunsmall:integral}, extend the
+affine Gaussian from \eqref{sunsmall:affine} to all \(Y\).
+Its integral is bounded by the centered one, by completing
+the square and keeping the nonnegative squared component
+of \(c_G\) orthogonal to the range of \(L_{\widehat G}\).
+
+For a lower bound restrict the three circle products to
+\[
+       \max_{i<j}|G_iG_j-G_jG_i|_{\rm F}\le
+                                   \delta_-=x M^{-3}.
+\]
+Then \(x^{-2}\|c_G\|^2\le C V M^{-6}=o(1)\).
+In the centered Gaussian of \eqref{sunsmall:center} the
+symmetric set
+\[
+        \|d_{1,\widehat G}S Y\|_\infty\le x l/4
+\]
+has probability at least \(1/2\) for small \(x\).
+Indeed each curl has covariance at most \(C x^2 I\)
+by the direct term, and \(V\) is only polynomial in \(l\).
+By \eqref{sunsmall:coerc} this set has
+\(\|Y\|_\infty\le C\delta_+\). On it the actual
+plaquette lengths are at most
+\(x l/4+C(\delta_-+\delta_+^{3/2})<x l\), by the
+direct vector estimate of \eqref{sunsmall:affine}.
+Thus it is an allowed set in \eqref{sunsmall:integral}.
+Averaging over \(Y\) and \(-Y\) in the affine Gaussian
+gives a factor \(\cosh((c_G,L_{\widehat G}Y)/x^2)\ge1\),
+leaving the centered lower bound times
+\(\exp(-\|c_G\|^2/(2x^2))\).
+
+\begin{proof}[Completion of the proof of Theorem~\ref{sunsmall:theorem}]
+The upper and lower Haar volumes in the last comparison
+are \(P_p(2,\delta_+)\) and \(P_p(2,\delta_-)\).
+For both of them Lemma~\ref{sunsmall:triple} gives logarithm
+\(-\beta_p\log(1/x)+O(1+\log M)\). Combining with
+\eqref{sunsmall:center} yields on either rectangle
+\[
+          \log Z_{\rm reg}
+           =V f_u(x)+(2m-\beta_p)\log(1/x)
+                                  +O(1+\log M).
+\]
+The extensive term cancels in the logarithm of the
+Wilson ratio, as do the extracted block scalars.
+The remaining coefficient in that logarithm is
+\(2m-\beta_p\) times \(\log(1/x)\), with the same
+error order, uniformly in \(u\). Take \(u\to\infty\)
+at this fixed \(h\) using Proposition~\ref{sunbridge:all},
+since \(y^2 M L^u=h\). Now
+\(2\log(1/x)=\log(1/h)+\log M\) and
+\(m-\beta_p/2=\max(p-1,m/4)\).
+Equation~\eqref{sunsmall:scales} gives the error in
+\eqref{sunsmall:asym}. The assertion for the theory with
+the scalar follows from Corollary~\ref{sunheavy:pure}.
+\end{proof}
+
+This estimate concerns \(h\downarrow0\). The strict
+smallness criterion requires information at a larger
+physical side.

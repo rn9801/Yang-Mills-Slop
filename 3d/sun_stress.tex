@@ -1,0 +1,866 @@
+\section{Local stress insertions at separated supports}
+\label{sunstress:section}
+
+We give a route to rotations for the limits taken first on fixed
+continuum tori and then on increasing tori. We will need only the
+symmetric traceless stress at mutually separated arguments. No
+prescription for its coincident product is used. In this section
+all periods are sufficiently large powers of two. As in the other
+ultraviolet arguments take \(L\) sufficiently large and then \(g_*\)
+sufficiently small. All constants below may depend on the fixed
+physical parameters. We use expectation, without taking a logarithm,
+and include the subtractions of \eqref{sunloc:G} in ordinary words.
+
+At the bare level let \(d_i^c h\) be the centered covariant difference
+in \eqref{rot:h}, without \(w_i\). Define at a site
+\[
+ {\cal F}_{ij}(x)=\tfrac14\sum_{\sigma,\tau=\pm1}
+             \sigma\tau\, k(U_{\sigma i,\tau j}(x)),\qquad
+ {\cal F}_{ii}=0 ,
+\]
+where the oriented plaquette starts in direction \(\sigma e_i\),
+then goes in direction \(\tau e_j\), and \(k\) is the projection in
+Section~\ref{sunrot:section}. For symmetric traceless real \(B\)
+define
+\begin{equation}\label{sunstress:T}
+ {\cal T}_a(B)=-g_n^{-2}\sum_{x,i,j} B_{ij}(a_n x)
+       \Big((d_i^c h_x,d_j^c h_x)_E+
+                     \sum_l({\cal F}_{il}(x),{\cal F}_{jl}(x))_{\mathfrak g}
+       \Big).
+\end{equation}
+Set \({\cal T}_{ij}\) equal to the off-diagonal component in this
+pairing when \(i\ne j\), with both \(B_{ij}\) and \(B_{ji}\)
+equal to half the test. Use only differences of the diagonal
+components. The normalization includes the sign. Formula
+\eqref{sunstress:T} is tensorial under the signed axis group
+at every mesh. Its mean is zero by these symmetries and lattice
+translations. For a vector field \(v\) put
+\[
+       e(v)_{ij}=\tfrac12(\partial_i v_j+\partial_j v_i).
+\]
+We use the divergence-free vector fields
+\begin{equation}\label{sunstress:curl}
+ v_j=\partial_i f,\qquad v_i=-\partial_j f,\qquad
+ v_l=0\quad(l\ne i,j),
+\end{equation}
+and constant translations. All profiles are smooth and periodic.
+For example a field equal to a coordinate vector on a cube and
+zero outside a larger cube is obtained by cutting off a linear
+\(f\) in this formula.
+
+\begin{proposition}[Separated local identities]\label{sunstress:ward}
+Products of the insertions \eqref{sunstress:T} on disjoint closed
+supports have limits at each fixed \(T\) jointly with ordinary
+words on compact regions disjoint from these supports. Ordinary
+arguments can overlap one another. These limits are continuous
+on smooth tests with the indicated separations. They are invariant
+under common translations and covariant under signed axis changes.
+
+If \(D\) is an ordinary word, \(v\) is as in \eqref{sunstress:curl}
+and \(v\) agrees with one translation or infinitesimal rotation
+on a neighborhood of all arguments of \(D\), then
+\begin{equation}\label{sunstress:rot}
+                  \langle {\cal T}(e(v))D\rangle
+                               =\partial_v\langle D\rangle .
+\end{equation}
+The action on the tests is \eqref{rot:tests}. In particular the
+pairing vanishes if \(v=0\) near those arguments. For a product
+of stresses on separated supports, the same formula applies
+when \(v\) is constant on a neighborhood of one of them and
+zero near the rest, with derivative \(v\cdot\nabla B\) at
+the chosen argument. One can include in this last identity a
+bounded microscopic observation supported where \(v=0\) with
+a positive margin, provided it is a conditional lift of a
+bounded function at a fixed observation level, converging in
+supremum there as \(n\to\infty\).
+\end{proposition}
+
+A lift in this statement is taken as in
+Section~\ref{sunbar:section}, with support including the margin.
+The identity holds with \(v=0\) near all the other observations
+also when the differentiated stress is absent. We first prove
+the statement on fixed periods. Uniform estimates for the
+insertions and an approximation of ordinary words will follow.
+
+\subsection{The coefficient calculation}
+
+We detail the finite extensions of the marked recursion used here.
+All insertions use the unchanged blocking laws. A stress has a
+parameter \(s\) with \(s^2=0\) and a source \(B\) of weight zero.
+For disjoint insertions use distinct parameters with their products
+retained. In the coefficient calculation with one varying vector
+field use another parameter \(t\), \(t^2=0\), and continue to
+retain \(ts\). At a single short stencil we will use at most one
+stress and one vector variation. With ordinary sources present
+we use the stress only away from their supports. The argument
+stops at a sufficiently fine, fixed positive mesh as explained
+below.
+
+Let \({\cal L}\) be the logarithm of the bare density including
+the ordinary linear couplings, before the numerical subtractions.
+To take formal tests also when a current and a nonrigid
+variation overlap, extend the test action off the rigid
+region by
+\[
+       \dot\xi_i=v\cdot\nabla\xi_i-\sum_j(\partial_j v_i)\xi_j ,
+                  \qquad \dot z=v\cdot\nabla z .
+\]
+This is the dual action to the one-form variation, preserving
+the transport formula for their contraction. It agrees with
+\eqref{rot:tests} for every actual variation at the ordinary
+sources in this proof. For the variation \({\cal X}\) of
+Section~\ref{sunrot:section} put
+\begin{align}
+ {\cal E}_a(v)&=\operatorname{div}{\cal X}
+          +({\cal X}+\partial_v){\cal L}
+                        -{\cal T}_a(e(v)), \label{sunstress:error}\\
+ {\cal E}_a(v,B)&=({\cal X}+\partial_v){\cal T}_a(B)
+                            \qquad (v=u\text{ near }\supp B).
+                                                        \notag
+\end{align}
+The extra terms in the logarithm are
+\(s{\cal T}_a(B)+t{\cal E}_a(v)+ts{\cal E}_a(v,B)\).
+For a purpose confined to this proof we will also add a scalar
+counterterm proportional to \(ts\). This counterterm will be shown
+to tend to zero in physical units.
+
+Use \(w(y)=a_m^{-1}v(a_m y)\) as in Section~\ref{sunrot:section}, now
+with all its derivatives, and give \(\partial^\beta w\) weight
+\(-1+|\beta|\). For \eqref{sunstress:curl} one can equivalently
+use the corresponding derivatives of \(a_m^{-2}f(a_m\,\cdot\,)\),
+always of derivative order at least one. This is an ordinary
+external Taylor variable with the indicated derivative minimum.
+It keeps the divergence constraint exact, including upon changes
+of anchor. In applying symmetries keep the full vector action
+before substituting the plane potential. More precisely the
+unrestricted finite-depth coefficients are linear in the
+jets of a vector, with the ordinary signed-axis covariance.
+Reanchoring and all contractions preserve this form. Restrict
+these linear forms by the plane potentials, retaining all
+coordinate pairs at once. Only the restricted coefficients
+are used for estimates. A derivative of the potential can
+never become an undifferentiated potential in a dynamical
+kernel, since its external momentum is independent in the
+barycentric convention. The prescribed representatives may
+be averaged over the signed-axis group on this list.
+If \(v\) is constant near \(B\), the mixed coefficients
+there are computed using constant \(w\) and the full jet of \(B\).
+This also follows by restriction from locally constant profiles.
+For the stress use grades through \(K\), and in the \(t\) and
+\(ts\) parts through \(K-1\).
+
+\para{The stationary tests}
+At classical order the stress has through weight four exactly the
+test obtained from \eqref{sunstress:T} by replacing the centered
+differences and clovers by \(D_i H,F_{ij}\) on smooth samples,
+with the same sign. At this weight the variation of the kinetic
+and curvature squares for general \(v\) gives \(v\cdot\nabla\)
+of their density plus
+\[
+  \sum_{i,j}\partial_i v_j
+  \Big((D_iH,D_jH)_E+\sum_l(F_{il},F_{jl})_{\mathfrak g}\Big).
+\]
+This follows from the two derivative identities in the proof
+of Lemma~\ref{sunrot:tests}. Potential and tested terms give only transport
+by the just specified dual variation. Thus the integrated tests of
+\({\cal E}_a(v)\) vanish through weight four since
+\(\operatorname{div}v=0\). The divergence and mass counterterms
+have positive loop indices. For \(v=u\) near \(B\) the same
+vanishing holds for \({\cal E}_a(v,B)\), since its leading
+variation with the test is the full translation derivative.
+
+All these tests persist at the classical level. In fact a stress
+insertion is evaluated at the ordinary stationary field. Its
+first variation on a smooth profile is \(O_L(\theta^3)\)
+by the just stated test, with \(\theta\) the small profile
+parameter of Section~\ref{formal:tests}. Consequently including
+\(s{\cal T}\) in the stationary problem preserves the
+\(O_L(\theta^3)\) agreement of Lemma~\ref{formal:profiles},
+coefficientwise. Indeed the additional linear response of the
+saddle is the conditional inverse applied to a force of that
+order. Replacing a smooth sample by the stationary field in
+the stress changes its value only above weight four. In the
+\(t\) coefficient, including its \(s\) part, the first variation
+of the error on samples is \(O_L(\theta^4)\) by the vanishing
+integrated tests and the second variation costs at worst
+\(O_L(\theta^{-1})\). The estimate of
+Proposition~\ref{formal:tag} now gives an error of order at
+least five. All estimates are for each fixed derivative of
+the sampled profiles, with exponentially summable position
+moments at the given step. No pure classical insertion is
+produced since the stationary point at zero prescribed fields
+is zero for the unvaried and \(s\)-varied actions.
+
+\para{Positive loops}
+A stress alone, without ordinary tests at its location, has
+no dynamical test of \(d+j\le4\) for \(j\ge1\).
+Inversion requires even \(d\), and at \(d=2\) the scalar
+term is killed by tracelessness and the connection term by
+the linear gauge identity. A pure term linear in \(B\) is
+zero in the translation quotient, since every derivative
+integrates to zero and the invariant linear form is the trace.
+
+For the \(t\) term without \(B\), the proof of
+Lemma~\ref{sunrot:tests} first applies to constant \(v\).
+The integrations by parts in that proof can now leave first
+derivatives of \(v\). At the indicated positive-loop weights
+the only possible new scalar bilinear is proportional to
+\((\operatorname{div}v)|H|^2\), which is zero. Terms in two
+connections with a first derivative of \(v\) have no
+derivative on the connections. The linearized gauge identity
+kills their symmetric bilinear form by varying one connection
+at a time, since the gauge gradient can be arbitrary at a point
+and the remaining connection profile is free. A second
+derivative of \(v\) leaves at most one vector, excluded by
+tracelessness or charge conjugation. Thus the dynamical tests
+still vanish. Pure terms independent of the ordinary tests
+integrate to zero, and near those tests the skew-gradient
+classification gives only \eqref{sunrot:affinecontact}.
+In particular the additional allowed \(\partial_i v_j\)
+paired with two currents vanishes there.
+
+For the mixed \(ts\) term we need no ordinary sources at its
+location. Put \(v=u\) constant. Modulo integrated zero terms
+the possible dynamical tests with \(d+j\le4,\ j\ge1\) are
+\begin{equation}\label{sunstress:mix}
+   \int u_i(\partial_j B_{ij}) |H|^2,\qquad
+   \int\sum_i u_i(\partial_i B_{ii}) |H|^2 ,
+                  \qquad d=2,\quad j_{\rm loop}=1,2 .
+\end{equation}
+Here the first expression sums both spatial indices. To check
+this, inversion permits weight one or three besides the
+undifferentiated \(w\), counting derivatives of \(B\) but
+giving \(B\) itself weight zero. The scalar pair with one
+derivative gives the real derivative of its squared length
+or the conjugation-odd imaginary part. Moving the real
+derivative to \(B\) yields just \eqref{sunstress:mix} by the
+four-index classification of Lemma~\ref{sunrot:tests}.
+The mixed connection and scalar pair is excluded by the
+same diagonalization and conjugation as in that lemma.
+For two connections and one derivative in total, take the
+two connection momenta independent since \(B\) is a test.
+A linearized gauge-invariant bilinear has at least one
+momentum in each slot. Indeed its term independent of one
+momentum must vanish by contraction with that arbitrary
+momentum at first order. This excludes a polynomial of
+total degree one. With the bilinear gone, the derivative-free
+cubic in connections has to vanish by the same infinitesimal
+gauge identity at the next order in the fields. Linear
+adjoint terms are absent. Pure terms with constant \(u\)
+and one \(B\) either have a derivative of \(B\) or are
+impossible by inversion.
+
+\para{The triangular estimates}
+All these assertions use the gauge and color invariances of
+the actual insertions. Their propagation as identities of
+integrated polynomials follows by applying smooth gauge changes
+before the Taylor test. Zeros through weight \(4-j\) give
+the moments needed by Lemma~\ref{formal:diagonal}. In
+\eqref{sunstress:curl} use the independent momentum of \(f\)
+and the relative momenta of the dynamical factors as in
+Lemma~\ref{formal:moments}. In particular each coefficient of
+a monomial in that momentum is taken after combining equal
+derivatives of \(f\). The order of derivative can only increase
+under reanchoring. The gradient minimum means \(d\ge1\) for
+a dynamical term in \(t\) or \(ts\), hence at most four
+moment zeros are required. With constant \(u\) the same
+argument simply omits that external momentum.
+
+For \(s\) at tree order subtract the specified microscopic
+stress at each level for purposes of applying the diagonal
+bound. This gives zero tests for the difference. The diagonal
+is the ordinary centered substitution and the forcing at
+each position uses earlier stress positions and the ordinary
+kernels. At \(j=0,d=2\) the stress insertion varies a quadratic
+form. At a single insertion the substitution on this form is
+exactly the quadratic form on the ordinary linear stationary
+column. Thus there is no change to the diagonal estimate
+even at that position. This proves boundedness and fixed-level
+convergence of the \(s\) coefficients by the proof of
+Theorem~\ref{sunjet:formal}, allowing \(C_L(1+m)^{C_L}\)
+at level \(m\).
+
+For \(t\) alone the same argument as in
+Proposition~\ref{sunjet:mark} gives the bound
+\begin{equation}\label{sunstress:decay}
+                C_L(1+m)^{C_L}\vartheta^{n-m},
+                         \qquad 0<\vartheta<1 .
+\end{equation}
+This includes the divergence and mass variations at the
+microscopic level. They have the same finite-stencil bounds,
+with at most polynomial growth in \(n\). In the \(ts\) part
+a term with an extra stress and a \(t\) term at the same
+position in the order may occur, but the \(t\) recursion is
+already known. More explicitly grades minus two add. Each
+ordinary interaction contributes at least one, a stress at
+least zero, and a \(t\) or \(ts\) term at least minus one.
+A term containing \(ts\) at the input can have no further
+stress or \(t\) factor. The diagonal is unchanged. Every
+other term has either an earlier \(ts\) coefficient or
+one \(t\) coefficient and one stress. The ordinary and
+\(s\) cutoff \(K\) and the \(t,ts\) cutoff \(K-1\) therefore
+suffice. Each forcing inherits \eqref{sunstress:decay}
+once the earlier mixed positions have it.
+
+At each of the two positions in \eqref{sunstress:mix} impose
+zero terminal coefficients of these scalar tests by adding
+the corresponding bare scalar tests in the mixed part. To
+see the estimate, the vector \(c^{\mathrm{mix}}_{j,m}\) of these moments
+obeys
+\[
+       c^{\mathrm{mix}}_{j,m-1}=L^{2-j}c^{\mathrm{mix}}_{j,m}+F_{j,m}.
+\]
+The derivative on \(B\) and the \(w\) scaling cancel. On
+the scalar slots the centered column preserves constants
+with the ordinary \(L^{-1}\) rescaling. Thus the zero
+constant-moment complement does not feed this diagonal,
+and \(F_{j,m}\) uses just the previous data described above.
+In the dynamical degree with an undifferentiated \(B\) and
+no derivative counted on it the first relative momentum
+of the scalar bilinear is zero by interchange of its two
+real scalar slots. A derivative moved onto \(B\) is included
+in \(F_{j,m}\). Starting from \(c^{\mathrm{mix}}_{j,0}=0\), the inverse
+recursion sums the earlier bounds for \(1\le l\le m\)
+against \(L^{-(2-j)(m-l+1)}\). This gives
+\eqref{sunstress:decay} again. First solve at \(j=1\), bound
+the remaining positions there, then solve at \(j=2\).
+After removal of these moments all the contracting positions
+give the same bound by summing their geometric inequalities.
+One may increase \(\vartheta\) strictly below one a finite
+number of times. In physical units the added mixed term is
+therefore of the form
+\begin{equation}\label{sunstress:gamma}
+               ts\,\gamma_n O_a(\partial_l b)
+\end{equation}
+for a single stress component \(B\) of profile \(b\)
+and a coordinate translation. In fact for an off-diagonal
+component the derivative is in the other direction of its
+index pair, and for a diagonal difference it is in the
+direction of translation. For directions outside that pair
+the coefficient is zero. The numbers \(\gamma_n\) may depend
+on the component and direction, with signs included. They
+are independent of the period. At this stage
+\eqref{sunstress:decay} bounds their \emph{native} loop
+coefficients, before the conversion to physical units.
+
+In \eqref{sunstress:gamma} the two native forms are
+\(ts\,c^{\mathrm{mix}}_{j,n}g_n^{2j-2}\sum (\partial B)w|h|^2\)
+with the corresponding index contractions and native
+derivative on \(B\). Each conversion to physical units
+therefore contributes \(c^{\mathrm{mix}}_{j,n}g_*^{2j}a_n^{j-2}\) to the
+coefficient, using \(h_x=a_ng_*\phi_x\). Only the prescribed
+low scalar directions have been added.
+
+The local representative construction of
+Lemma~\ref{sunjet:lift} and Proposition~\ref{sunjet:reps}
+uses the extra tensor and derivative indices as finite
+external indices. The gauge identity, single adjoint
+exclusion and translation quotient are unchanged. For
+the vector field one can keep a derivative on \(f\) in
+the pure terms whenever another source is present, by
+removing total momentum using that other source. A pure
+term with only positive derivatives of a single test is
+zero in the quotient. Thus the representatives and
+single-step contacts satisfy the same bounds up to powers
+of \(1+m\), including \eqref{sunstress:decay} if they
+contain \(t\).
+
+\subsection{Fixed periods and the local formulas}
+
+For any of the fixed separated configurations choose \(m_0\)
+large enough that all short steps down to \(m_0\) keep the
+marked supports separate, except for the intended overlap
+with the varying vector field. More precisely the numerical
+and indicator boxes and Taylor segments of a short list have
+physical radii at most \(C_{L,K,N_0}a_m R_m\), where
+\(R_m=b_m^3\) in the notation of Section~\ref{sungas:section}.
+Their supremum over \(m\ge m_0\) tends to zero. Enlarge
+\(m_0\) also so that the vector is constant near every
+stress it meets, and rigid near the ordinary sources, over
+these radii. A constant vector on a mixed stencil uses the
+mixed prescription above. A product of marks assigned to
+disjoint regions cannot occur in a retained short list or
+in a prescribed position. Long terms coupling regions are
+kept in the actual remainders. When a lift is used take
+\(m_0\) at least as fine as its observation level.
+
+Here are details that justify the marked estimates of the
+exact integration. Give each parameter the coefficient
+weight \(g_m^{20}\) and a distinct product the product of
+the weights, with the absolute sum norm on coefficients.
+Take the physical tests bounded in a fixed smooth norm,
+rescaling by linearity if necessary. For the vector slot
+\(a_m^{-1}\le g_m^{-2}\), and its derivatives have the
+corresponding native powers \(a_m^{|\beta|-1}\).
+For the stress, derivatives of order \(k\) gain at least
+\(g_m^{\nu k}\) after increasing \(m_0\). The undifferentiated
+source of weight zero costs only a constant. These are the
+gains used in the external Taylor remainder of
+Proposition~\ref{sungas:step}. The bare stress, the divergence
+and the varied stress and action cost at most
+\[
+           C_L(1+n)^C g_n^{-4}
+                       \Big(1+\sum_{x\ {\rm in\ stencil}}|h_x|^4\Big).
+\]
+This includes the tuned term in its native forms. At a
+failed stencil use the same spare quartic as in the
+initialization of Theorem~\ref{sungas:theorem}. At most
+two parameters can meet any given site, with a bounded
+number of incident stencils. On regular charts the extra
+power \(g_m^{20}\) per insertion more than pays the
+prefactor, the vector weight and the finite representative
+bounds. In particular the vacuum and indicator estimates
+required without this weight are needed only in the
+unmarked terms.
+
+For clarity, the one-step proof works also for arbitrarily
+many stress parameters in separated regions. On products
+the coefficient norm just given is submultiplicative.
+The support \(X\) of a coefficient involving \(k\) different
+stress parameters retains a point of every corresponding
+physical test support. Use the sum of coefficient supremums
+on each label, including in the presence of zero entries on
+some fields. The estimates of the label expansions apply in
+this norm by the triangle inequality before any cancellations
+between placements. If the separation is \(h_0\), the tour
+estimate of \eqref{sungas:projection} gives at the output
+level \(l\)
+\begin{equation}\label{sunstress:packing}
+  d_{R_l}(X)\ \ge\ c_L(k-1)h_0/(a_l R_l)\qquad(k\ge2)
+\end{equation}
+once \(a_l R_l\ll h_0\). Indeed the projected test points
+are within \(O_L(a_l R_l)\) of vertices in the support, and
+a tour visiting the selected vertices travels at least a
+fixed fraction of \((k-1)h_0\) in physical units.
+One vector parameter is allowed in addition. In the
+one-step estimate first retain the old weights. One can
+use output support exponent three in place of one. To
+verify this, the projection estimate in
+\eqref{sungas:projection} still leaves at least half the
+input exponent for counting anchors by increasing \(L\).
+Short terms have bounded cover cost and the connected
+estimates there allow any of these fixed reserves. The
+inherited singleton on its own has cost at most
+\(e^{3C_{\rm p}}\) times the old support weight. Now change
+each parameter weight once to \(g_l^{20}\). The cost
+\(L^{10(k-1)}\) for surplus stresses is at most
+\(e^{d_{R_l}(X)}\) by \eqref{sunstress:packing}. The
+remaining cost is at most \(L^{20}\) including the vector.
+Thus the difference coefficient in \eqref{sungas:contract}
+is at most \(C L^{3-(P-40)/2}+o(1)\), and output exponent
+two is available. The zero-input errors with the additional
+weights have the same spare powers and exponential flag
+charge as in that proposition. Equivalently the change
+of weights for a short differentiated formula can be made
+before the estimates of its Taylor errors, since there are
+at most two marks in it. At initialization one sums products
+on a flag component by assigning each local occurrence to
+a meeting flag. At each flag the bounded number of choices
+and the fixed powers of scalar norms at its incident
+stencils are absorbed by the spare flag charge and quartic.
+The estimates are independent of the number of regions.
+
+The comparison of translation kernels in
+Proposition~\ref{sungas:step} now uses the ordinary and
+marked grades just proved sufficient. In particular a
+paired list of length \(k\) has grade minus two at least
+\(k-3\), so \(N_0\) suffices. The omitted high grades
+have all the same gains in dynamical variables and
+derivative powers. A stress of weight zero adds no
+order to be paid for, and the single negative power of
+\(a_m\) is paid by the weight of the vector parameter.
+The linear-insertion construction of the regular
+representatives applies in the \(ts\) coefficient by
+first retaining the \(s\) variation of the unmarked
+calculation. All analytic formulas, Gaussian pairings and
+product estimates are polynomial in these coefficients
+through the finite grades. This gives the matching with
+the stated remainders and proves convergence of the
+separated stressed coefficients at fixed \(m_0,T\) by
+the same contraction and continuity as in
+Theorem~\ref{sungas:theorem}. In every coefficient involving
+\(t\) the remainders tend to zero at this fixed level.
+Indeed the contraction estimate applies to the difference
+from the families with no \(t\) component. The remaining
+forcing is bounded and tends to zero at fixed level
+by \eqref{sunstress:decay}, just as in
+\eqref{sungas:mark}.
+
+At level \(m_0\) integrate the remaining density. Its
+absolute bounds are finite at these fixed \(T,m_0\) by
+the proof of Theorem~\ref{sunfixed:torus}, including the
+bounded conditional multiplier from any lift. No derivative
+of a remainder and no division by a forced label is involved.
+The contacts above \(m_0\) are treated as in
+\eqref{sunrot:sum}. For stresses there is no pure contact.
+For \(t\) and \(ts\) the terms of \(d+j>4\) tend to zero
+in total by summability and \eqref{sunstress:decay}.
+For the others the six-derivative quadrature errors also
+tend to zero in total. The only nonzero integral left
+is a numerical multiple \(b_n{\cal B}_v(\xi)\) from
+the \(t\) term. One can use the same coefficient \(b_n\)
+for all fixed \(m_0\), by including the finitely many
+missing levels in its definition using the formal
+prescription. These levels contribute \(o(1)\).
+Taking ordinary derivatives uses the usual subtracted
+exponent at and below \(m_0\). The arguments give convergence
+with uniform bounds in the fixed smooth test norms on the
+specified supports. This proves the first part of
+Proposition~\ref{sunstress:ward} by common microscopic
+translations approaching arbitrary translations, and
+by the signed axis symmetries. For the test translations
+one uses ordinary derivatives in compact smooth families.
+We do not assert continuous translation covariance of a
+fixed block grid.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{sunstress:ward}]
+Apply the finite-dimensional integration by parts of
+Section~\ref{sunrot:section}. With no stress tested near
+the varying region, the error from replacing the derivative
+by \({\cal T}_a(e(v))\) is precisely the insertion
+\eqref{sunstress:error}. The ordinary subtractions have zero
+derivative since the variation is rigid on the ordinary tests.
+If \(v\) is a constant on the whole torus then \(e(v)=0\),
+and the ordinary continuum derivative is zero by translation
+invariance. Taking \(v=e_1,\ \xi=(h,\partial_2 h,0)\) with
+\(\partial_2h\ne0\) gives \({\cal B}_v(\xi)=-\int|\partial_2 h|^2\).
+Using the quadratic coefficient shows \(b_n\to0\). This proves
+\eqref{sunstress:rot}.
+
+For a stress in the constant region the derivative hits that
+stress as well. The additional term is exactly the mixed
+variation in \eqref{sunstress:error}. Thus the derivative
+minus the desired stress pairing equals the vanishing error
+from the adjusted insertion, less the response of
+\eqref{sunstress:gamma}. To determine the latter coefficient
+take \(v\) constant on the torus and use that stress and a
+single ordinary scalar test \(z\) with disjoint support.
+The translation derivative of this joint expectation
+converges to zero. The adjusted identity therefore gives
+\[
+           \gamma_n
+              \langle O_a(\partial_l b)O_a(z)\rangle_c=o(1).
+\]
+Here the first scalar has zero integral as a test. Its
+one-point function after subtraction tends to zero by
+translation invariance. More precisely one can center
+the second variable exactly before the identity, by
+subtracting its expectation times the identity without
+that variable. The translation derivative of its mean
+tends to zero, and the stress has mean zero. This gives
+the displayed connected form before passing to the limit.
+There exist fixed compact separated \(b,z\) for which this
+pair has a nonzero limit. Indeed use \eqref{sunscale:pair}
+with one profile a derivative of a bump, and put the two
+bumps in small disjoint balls separated in direction \(l\).
+The derivative of \(G^2\) in that direction has strict
+sign on the difference set. Take the common scale small
+and then fixed. It follows that \(\gamma_n\to0\).
+
+In the identities with more separated stresses the scalar
+replacement has bounded response at fixed period by the
+same construction with one ordinary scalar argument.
+This also holds with a bounded lift away from the variation.
+Such a lift depends only on microscopic fields where the
+vector field vanishes. The change of variables is the
+identity there, requiring no regularity of the lift.
+In this case the disjoint microscopic support also ensures
+that the lift may be inserted at the stopping level as
+the conditional expectation of its fixed block function.
+All adjusted errors thus tend to zero as claimed.
+\end{proof}
+
+\subsection{A bound uniform in the period}
+
+Fix a smooth stress profile \(B\) supported in a cube, and
+write \(B_h(X)=B((X-X_0)/h)\), \(0<h\le1\). We will use
+\(\rho_0=1/100\). A tile for this observation has side
+comparable to \(h\) with a margin comparable to \(h\).
+Constants are uniform over fixed bounded smooth profile
+families and fixed comparability factors. For a single
+letter let its reflected norm on a tiling mean the
+absolute value of the expectation of the fully reflected
+product, raised to the reciprocal number of tiles. The
+period divided by the side is to be an even integer,
+and the cutting planes at the bare level are site planes.
+
+\begin{lemma}\label{sunstress:one}
+The reflected norm of \({\cal T}_a(B_h)\) is at most
+\(C h^{-\rho_0}\) for all sufficiently fine meshes depending
+on \(h\), uniformly in the period. The same estimate applies
+in the fixed-period limit.
+\end{lemma}
+
+\begin{proof}
+Put \(d=1/1000\). For small \(h\) stop at \(m\) with
+\(a_m\asymp h^{1+d}\). For \(h\) bounded below a fixed
+sufficiently fine stopping level suffices. In either case
+\(n>m\) is enough. The hypotheses on the separated
+parameters hold since \(a_l R_l/h\to0\) uniformly for
+\(l\ge m\) as \(h\downarrow0\). The derivative gains hold
+as well since \(a_m^{1-\nu/2}/h\to0\). Use one independent
+stress parameter per tile.
+
+We first record the bound on the prescribed stress terms
+at the stopping level, with the parameter weight removed.
+Their summed supremum through a site is at most
+\begin{equation}\label{sunstress:short}
+             C_L(1+m)^C g_m^{-2\eps}.
+\end{equation}
+Indeed at this level \(r_m=O(a_m)\), and the actual good
+condition gives \(|h_x|^2\le C_L t_m\), where \(h_x\)
+here denotes the scalar. The source-free classical
+coefficient linear in the stress at \(\rho=0\) and quadratic
+in scalar fields annihilates a constant in either scalar
+slot for every stress test. This is exact in the retained
+external jets. At the bare level it follows from the
+centered differences. In the stationary substitution the
+quadratic part is evaluated on the linear scalar column,
+which takes a constant to a constant. There are no lower
+dynamical degrees. This proves the assertion inductively.
+
+Here is how to preserve this cancellation in a short
+representative. At identity links the quadratic terms use
+\((h_x,h_y)_E\) by phase and conjugation symmetry. Anchor
+the external jets at one site by Taylor translation.
+Replace this scalar product by
+\(-|h_x-h_y|^2/2\). The two removed single-site terms
+have zero sum in the translation quotient through the
+retained orders, by the two constant-slot identities.
+This replacement can be made before truncation of the
+exponential tails, and the bounded path reanchoring gives
+the usual exponential accuracy. Realize the difference
+with parallel transport and continue the ordinary lift
+at higher degrees. A transported difference now costs
+\(C_L(1+b_m)^C t_m\) on the good stencil. The quadratic
+connection term uses two faces in the curl lift. All other
+classical monomials cost at least two powers of \(t_m\)
+before the prefactor \(g_m^{-2}\). Indeed a face costs
+\(C t_m\), two scalar arguments cost \(C t_m\), the
+scalar sign excludes an odd number, and a single face
+alone is excluded by color. An additional factor of
+\(\rho_m\) also supplies the required power. Positive
+loop terms have no negative power of \(g_m\). These
+observations prove \eqref{sunstress:short}. Changing the
+chosen short representatives here leaves the comparison
+of translation kernels and the marked estimates unchanged.
+
+For the remainders, remove all parameter weights at the
+stopping level. By \eqref{sunstress:packing},
+\(g_m^{-20(k-1)}\le e^{d_{R_m}(X)}\) for \(k\ge2\) at
+small \(h\). This holds also at fixed lower cutoff on \(h\)
+by taking that stopping level sufficiently fine. The
+remaining cost \(g_m^{-20}\) on a forced coefficient is
+absorbed by the stronger flag estimate \eqref{sungas:charge}.
+Thus the sum of absolute coefficient bounds of the forced
+labels satisfies the original norm \eqref{sungas:weights}
+at exponent one. The corresponding regular sum costs
+\(g_m^{P-20}\) per anchor. Dropping its good conditions
+in the upper estimate adds at most \(C T^3\) to the log
+bound.
+
+Assign the parameter weight \(h^{\rho_0}\) to each
+prescribed stress insertion at level \(m\). By
+\eqref{sunstress:short} their total cost in the exponent
+is bounded by
+\[
+       C T^3 a_m^{-3} h^{\rho_0}(1+m)^C g_m^{-2\eps}
+                                      \le C' T^3 h^{-3}.
+\]
+Indeed \(3d+(1+d)\eps<\rho_0\). After these estimates
+the remaining majorant is the positive zero-source short
+integral with \(E=0\) and \(K\) replaced by its coefficient
+majorants on the recorded flag predicates. Apply
+\eqref{sunscale:ratio}. No extracted contacts involve the
+stress parameters here. The absolute coefficient of the
+product of all parameters, multiplied by \(h^{\rho_0}\)
+per tile, is bounded by \(\exp(C T^3 h^{-3})\).
+Taking the indicated root proves the claim.
+\end{proof}
+
+\para{Reflections at several scales}
+We will use the following consequence of the chessboard
+argument of Section~\ref{sunloc:section}. For letters interior
+to distinct tiles one can bound the absolute expectation of
+their product by the product of their individual reflected
+norms. In fact divide each nonempty letter by a positive
+number strictly greater than its reflected norm. Maximize over
+the finite alphabet of the resulting reflected letters and an
+empty letter at each tile. The reflection proof of
+\eqref{sunscale:reflect} gives a maximizer with one nonempty
+letter reflected throughout if a maximizing configuration
+contains that letter. This is impossible by the normalization.
+Taking infima proves the assertion.
+
+The same product bound works for disjoint tiles in a nested
+family of grids. Apply the preceding inequality at the largest
+side, with all the contents of each large tile taken together.
+In each resulting fully reflected product, if the tile was
+subdivided, apply the inequality on the next grid. The
+normalizing root cancels the multiplicity of identical
+reflected copies. Iteration gives the assertion down to
+the occupied tiles. All cutting planes at every step can
+be site planes. Use integer dyadic sides at least one
+and sides \(L^{-k}\) below one, with a common grid origin.
+The finer grid is preserved by reflections in the coarser
+planes. For fixed finitely many desired scales and
+sufficiently fine \(n\) all are available.
+
+In particular a fixed finite number of profiles on mutually
+separated cubes, with the distance between any two at least
+a fixed positive multiple of the larger scale, can use tiles
+of their own scales. Here are details of the placement when
+needed. Subdivide a support by a smooth partition into
+finitely many subcubes of a sufficiently small fixed
+fraction of its scale, and expand by multilinearity, using
+one subcube from each support at a time. Choose grid sides
+small compared to the distances but still comparable to the
+prescribed scales, and take the subcubes much smaller than
+those grid sides. A common random grid offset then avoids
+the subcubes with a prescribed margin in each coordinate
+with positive probability by a union bound. Indeed the
+fraction of forbidden offsets per direction is at most
+the ratio of the enlarged projected length to the tile
+side, plus \(O(a_n)\) divided by that side on the microscopic
+grid. The chosen tiles are disjoint since even the larger
+side is small compared to the separation. All factors in
+these subdivisions depend only on the fixed ratios and
+number of observations. We also use a single bounded
+observation of arbitrary fixed spatial extent with the
+other supports sufficiently far away. It can be put in
+one larger tile, with reflected norm at most its supremum.
+For a lift it suffices to include the margin in this tile.
+
+Thus for a product of a fixed number of stresses on such
+cubes, with scaled profiles bounded in a fixed smooth norm
+and scales \(h_j\le1\), the absolute expectation is at most
+\begin{equation}\label{sunstress:many}
+                     C\prod_j h_j^{-\rho_0}.
+\end{equation}
+One may include the bounded observation just described,
+multiplying by its supremum. All bounds pass to separated
+fixed-period limits. The different scales in
+\eqref{sunstress:many} are important, since a bound using
+the finest mesh for every factor would be much larger.
+
+\subsection{Approximating ordinary words by bounded block functions}
+
+For any ordinary word \(D\) generated by derivatives of
+\(e^{A_{n,T}(\tau)}\) on a fixed compact region we construct
+bounded microscopic functions \(D_{m,n}\), \(n>m\), with
+support in a fixed enlargement, uniformly bounded in \(n,T\)
+for each fixed \(m\). They are conditional lifts of
+level-\(m\) functions, and can be chosen real and with any
+of the coordinate reflection parities of the word. The
+following approximation is only needed in a pairing across
+a fixed positive distance.
+
+\begin{lemma}\label{sunstress:approx}
+Let \(B\) be a fixed stress test supported sufficiently far
+from a cube containing \(D\), with bounded support. Then
+\[
+  \left|\langle {\cal T}_a(B)(D-D_{m,n})\rangle\right|
+                            \le C_B g_m^{\,5}
+\]
+uniformly in \(n>m\) and sufficiently large \(T,m\).
+The assertion holds for stress tests on a fixed compact shell
+sufficiently far from that cube.
+\end{lemma}
+
+\begin{proof}
+Write \(C_{m,n}(\tau)\) for the sum of the differences of
+all recorded ordinary pure coefficients down to level \(m\)
+inclusive, less both ordinary subtractions in
+\eqref{sunloc:G}. Put \(U_{m,n}(\tau)\) equal to the change
+of the prescribed short exponent at \(m\), with its actual
+good indicators. These are the two-source versions of the
+quantities in Section~\ref{sunscale:source}, with the
+subtractions now included. At fixed \(m\) the first is bounded
+and converges by the contact calculation, including the finite
+missing levels. The second is a bounded local function on
+the full block configuration space and converges in supremum
+by the short bounds and coefficient convergence. Take the
+same ordinary derivatives of
+\[
+                     \exp\{C_{m,n}(\tau)+U_{m,n}(\tau)\}
+\]
+and lift the resulting block function. This is \(D_{m,n}\).
+The retained supports have no growth outside a fixed
+enlargement, including the auxiliary margin. The formulas
+on the cover are used on the torus by translation whenever
+the local boxes fit. The numerical contact sums for a
+compact test use only its supported samples and integrals,
+so their bounds and convergence are independent of the
+large period. The short representatives can be chosen
+covariant under the signed axis group by averaging as in
+Section~\ref{sunscale:source}. Alternatively take the desired
+finite reflection projection at the end.
+
+Use a fixed large tile containing all these reads with a
+margin. We claim that the reflected norm of the difference
+\begin{equation}\label{sunstress:letter}
+       e^{A_{n,T}(\tau)}
+                -\exp\{C_{m,n}(\tau)+U_{m,n}(\tau)\}
+\end{equation}
+is bounded by \(C g_m^5\) on a small complex ball of ordinary
+amplitudes. The second term here is on the joint block space.
+Averaging over the block randomness factors between distinct
+tiles, so this computes exactly the reflected norm of the
+difference with its lift. To prove the claim let \(N\) be the
+number of tiles and expand the product by subsets \(S\) of
+tiles on which the first exponential is chosen. In that
+term integrate to \(m\) using the ordinary source
+\(\tau^S\), equal to the prescribed translated or reflected
+tests on \(S\) and zero elsewhere. All short stencils and
+extracted terms down to \(m\) that meet these supports
+meet only one. Thus at level \(m\) the full prescribed
+short exponent and extracted scalars, including the
+contributions from the second exponential on the
+complement, are exactly those for the source on \emph{all}
+tiles. The only dependence on \(S\) left is in the actual
+remainders \(E(\tau^S),K(\tau^S)\).
+
+Interpolate this dependence in commuting variables \(u_b\)
+with \(u_b^2=u_b\), one per tile, by the multilinear
+polynomial agreeing on all zero-one inputs. Its coefficient
+on the full set of variables gives the required alternating
+sum. Use the norm
+\[
+             \sum_I |c_I|\,g_m^{-5|I|}
+        \quad\text{on}\quad \sum_I c_I\prod_{b\in I}u_b .
+\]
+It is submultiplicative. A label meeting \(k\) tested regions
+costs at most \((1+2g_m^{-5})^k\) times its uniform bound,
+by the subset formula for the coefficients. All reads of
+these tests are retained. The exponent-two bounds proved
+above also hold without marks. Hence
+\eqref{sunstress:packing}, now with fixed separation, pays
+the cost after the first region by one support exponent.
+The first factor costs at most \(3g_m^{-5}\). It is absorbed
+in the stronger flag bound for \(K\), and the regular norm
+at exponent one is at most \(g_m^{P-10}\) for large \(m\).
+
+Continue from level \(m\) to zero with the ordinary source
+on all the tiles, using the error exponent \(P-10\).
+This reduced exponent is admissible in the same estimates.
+Indeed the high-grade and rare inequalities only gain spare
+powers, and the unmarked inherited coefficient is
+\(C L^{3-(P-10)/2}+o(1)<1/4\). The algebra-valued part
+occurs only in the remainders, so the triangle inequality
+and product bound in this fixed norm suffice throughout.
+All subsequent numerical extractions and ordinary contacts
+are common to all terms. The absolute terminal bound and
+unperturbed lower bound in \eqref{sunloc:pressure} now give
+a norm bound \(e^{C T^3}\). The coefficient on all variables
+costs at most \(g_m^{5N}e^{C T^3}\), proving the claim by
+taking the \(N\)-th root. This argument bounds the complex
+letter itself and does not require a positive Euclidean
+covariance after the current subtraction.
+
+Apply the separate reflected norm inequalities to
+\eqref{sunstress:letter} and the stress on a disjoint distant
+tile, followed by Cauchy's formula in the ordinary tests.
+A fixed compact shell can be partitioned into finitely
+many stress profiles fitting such tiles. This gives the
+stated approximation.
+\end{proof}

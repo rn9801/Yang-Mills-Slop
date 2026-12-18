@@ -1,0 +1,406 @@
+\section{Volume-uniform local stress identities}
+\label{sununiform:section}
+
+We give a compact-test version of the local identities for
+simultaneous sequences \(n,T\to\infty\) with the periods of
+Theorem~\ref{sunloc:theorem}. Here and below a stress insertion
+means \eqref{sunstress:T}. All occurrences of a stress are
+separated from the other observations in the same word. The
+ordinary observations retain their prescribed contacts.
+
+\begin{theorem}\label{sununiform:ward}
+Every ordinary subsequence of Theorem~\ref{sunloc:theorem}
+admits a further subsequence carrying all the separated stress
+correlations and the identities of
+Proposition~\ref{sunstress:ward} on \(\R^3\) with compact vector
+fields. It can include one bounded conditional lift in each
+word for any specified countable collection of such observations
+with fixed compact supports including their margins and uniform
+bounds. This includes the bounded approximations of
+Lemma~\ref{sunstress:approx} for a countable collection of words.
+For a lift, use only the identities with the vector field zero
+in its neighborhood. The limiting stresses have the estimates
+\eqref{sunstress:many} and those of Lemma~\ref{sunflux:point}.
+Signed axis symmetries, common translations and reflection
+positivity on separated products hold for the stress and
+ordinary arguments. Common translations involving a microscopic
+lift can be interpreted by taking the opposite translation on
+the remaining tests relative to the lift.
+\end{theorem}
+
+\begin{proof}
+Consider first the generating expression of an ordinary
+compact test, compact stress profiles \(B_\alpha\), and a
+single compact vector variation \(v\). Use a separation pattern
+of Proposition~\ref{sunstress:ward}, so the vector is constant
+on each tested stress it meets and rigid near the ordinary
+region if present. For the ordinary identity it is enough
+to take no additional stresses. At the microscopic level
+use
+\begin{align}
+ \exp\Big\{A_{n,T}(\tau)+\sum_\alpha s_\alpha {\cal T}_a(B_\alpha)
+       &+t\big({\cal E}_a(v)-b_n{\cal B}_v(\xi)\big) \notag\\
+       &+t\sum_\alpha s_\alpha
+            \big({\cal E}_a(v,B_\alpha)
+                          +\gamma_{n,\alpha} O_a(f_\alpha)\big)
+               \Big\}.                                     \label{sununiform:letter}
+\end{align}
+Use the notation of Section~\ref{sunstress:section}, in
+particular \(f_\alpha\) is the scalar derivative test in
+\eqref{sunstress:gamma}, with zero coefficient when absent.
+A profile can be split into single components and a translation
+into single directions by linearity. The term with \(t\) is
+omitted for estimates without a variation. If a bounded lift
+is present multiply the whole expression by that lift.
+The parameters \(s_\alpha,t\) square to zero separately.
+A coefficient of this expression is an ordinary microscopic
+function. The parameter algebra is only bookkeeping for
+products and their sums.
+
+Enclose all reads in a fixed dyadic tile with a margin,
+including the cone of the lift. Reflect this entire letter
+onto all the tiles, with complex conjugation and axis changes
+as appropriate, giving the different copies independent sets
+of parameters. The product of lifts can be inserted as a
+product of block observations because the tiles have disjoint
+enlarged supports. Choose a fixed fine stopping level \(m_0\)
+as in Section~\ref{sunstress:section} for the within-tile
+separations and the inter-tile margins. If a block observation
+is present take \(m_0\) at least as fine as its observation
+level. The choices are independent of \(T\).
+
+Use the norm of the separated marked calculation, with
+weights at level \(l\)
+\[
+                 g_l^{20}\quad (s_\alpha),\qquad
+           g_l^{20}\omega^{-(n-l)}\quad (t).
+\]
+Take \(\max(\vartheta,L^{-1},1/2)<\omega<1\), where
+\(\vartheta\) is a common decay factor in
+\eqref{sunstress:decay} after the polynomial losses.
+Each short coefficient with \(t\) still satisfies its previous
+power estimates since its prescribed decay multiplied by
+\(\omega^{-(n-l)}\) costs at most one. The same holds for
+mixed coefficients and for the individual short formulas
+before their sums, using linearity in the varied data.
+At initialization the additional weight is one. At each
+change of level it costs only \(\omega^{-1}\) per varied
+parameter. Here is the precise packing argument when there
+are many copies. Two different stress supports are separated
+by a fixed distance and so are the vector supports from
+different tiles. A point of a vector support can be close
+to a point of at most one stress among a selected set of
+one point from each stress. Take the closeness radius less
+than one third of both separations and of the inter-tile
+margin. Thus from \(k\) marked positions retained on a label
+one can select at least \(\lceil k/2\rceil\) separated points.
+Use the tour in \eqref{sunstress:packing}, increasing \(m_0\)
+if needed. After one unpaired or paired group, the factors
+\((L^{10}/\omega)^{k-2}\) for \(k>2\) are paid by one
+output support exponent. This leaves the inherited coefficient
+bounded by \(C\omega^{-2}L^{3-(P-40)/2}+o(1)\), still
+contracting. The short lists contain at most one varied
+parameter and one stress as before. The absolute bounds of
+the marked calculation therefore hold down to \(m_0\) in
+this norm, independently of the number of tiles.
+
+We detail also the numerical subtractions in this weighted
+estimate. The ordinary extracted terms less the two
+ordinary subtractions have a bound \(C_{m_0}T^3\) for
+their logarithmic contribution, using the finite missing
+levels as in Lemma~\ref{sunstress:approx}. For terms
+involving \(t\), the subtracted expression in
+\eqref{sununiform:letter} uses the same coefficient \(b_n\)
+on every tile, since the vector is rigid on each ordinary
+support. At \(d+j\le4\) the only numerical term to bound
+after that subtraction is a quadrature error or a finite
+missing level. At the other grades the prefactors are
+summable. More explicitly a term from \(l\ge m_0\) with
+its coefficient \(\vartheta^{n-l}\) is multiplied in
+the final norm by at most \(C_{m_0}\omega^{-(n-m_0)}\).
+The further factor \(a_l\) from \eqref{sunrot:sum} or
+from the low quadrature error gives the bound
+\[
+         C_{m_0}(1+l)^C(\vartheta/\omega)^{n-l}
+                                      (L\omega)^{-(l-m_0)}
+\]
+per tile. A shift of one level changes only the constant.
+The omitted finitely many lower levels have the same
+boundedness. Thus the norm bound of all numerical terms in
+the logarithm is \(C_{m_0}T^3\). Pure terms produced by
+different tiles cannot mix in the short calculation.
+
+At \(m_0\) the absolute density majorant and the all-good
+lower bound for the unperturbed denominator give
+\(e^{C_{m_0}T^3}\) for the normalized integral in the stated
+norm. A bounded block factor costs at most its supremum per
+tile after conditional integration. This estimate uses
+only the norm of the regular and forced families, without
+any positivity requirement on their coefficients. Extract
+in each tile the same stress parameters and, when wanted,
+its one \(t\) parameter. Reflection of the microscopic
+coefficient agrees with this extraction in the reflected
+letter. The chessboard inequality and the root in the number
+of tiles now give a bound \(C\) for the original coefficient
+without \(t\) and \(C\omega^{n-m_0}\) for the coefficient
+including \(t\). Both hold on a common complex ball in the
+ordinary amplitudes. The estimates are uniform on bounded
+smooth families at fixed supports and separations, after
+a fixed rescaling of the profiles. They also hold for their
+ordinary Taylor coefficients by Cauchy's formula.
+
+Consequently the error with the adjusted mixed coefficient
+vanishes on simultaneous sequences. The unadjusted discrepancy
+has the same limit, since \(b_n,\gamma_{n,\alpha}\to0\) by
+the fixed-period identification. For the scalar term
+\(O_a(f_\alpha)\) one uses \(\int f_\alpha=0\) and the
+ordinary estimate with this additional separated argument,
+so no divergent scalar subtraction enters that step.
+The original integration by parts proves the stated compact
+identities. No affine field on the entire torus is needed
+in taking these limits.
+
+For existence, the estimates without \(t\) give uniform
+multilinear bounds in fixed smooth test norms on separated
+compact regions. Use a countable family of such regions
+with rational boxes and positive gaps, smooth dense families
+and diagonal extraction as in Theorem~\ref{sunloc:theorem}.
+A finite partition of unity permits arbitrary separated
+compact supports. The bounds and the same argument for the
+test derivatives give convergence on compact families of
+translations preserving the gaps. Microscopic translations
+of any lift in a mixed pairing can first be moved onto the
+other arguments. The symmetry and reflection inequalities
+then follow from the microscopic ones on the indicated
+regions, with the contact factors on the two halves kept
+separate. If repeated stress supports would occur within a
+single half we assert positivity only for the Gram pairing
+of words with separated stress factors within each word.
+The two reflected halves are themselves separated. The
+uniform estimates \eqref{sunstress:many} pass to the limits.
+The proof of Lemma~\ref{sunflux:point} now applies on the
+cover, including the independent third-coordinate stress
+components.
+\end{proof}
+
+\subsection{Bounded approximations to a smeared stress}
+
+The following estimate uses positivity only for bounded
+microscopic functions. It is useful even for stress components
+whose contact prescription is unspecified. Take fixed smooth
+compact profiles and fixed enclosing cubes. Write \(U_n\)
+for such a stress at mesh \(a_n\).
+
+\begin{proposition}\label{sununiform:approx}
+There are real local lifts \(U_{m,n}\), for sufficiently
+large \(m\), \(n>m\), supported in a fixed enlargement,
+with
+\begin{equation}\label{sununiform:size}
+                 \|U_{m,n}\|_\infty\le C a_m^{-3-1/100}.
+\end{equation}
+One can preserve any reflection parities of the profile
+and component together. In a pairing of two fixed smeared
+stresses with sufficiently distant cubes, replacing either
+or both by these approximations costs at most \(C a_m^{30}\).
+This holds uniformly in their displacement on the microscopic
+translation grid, in \(n>m\) and in sufficiently large periods.
+In a pairing across the same distance with one uniformly
+bounded microscopic function the cost is at most \(C a_m^{34}\)
+times its supremum.
+\end{proposition}
+
+\begin{proof}
+Use the prescribed short coefficient linear in the stress
+at level \(m\), with its actual masks, lifted to the bare
+fields. Denote the coefficient before lifting by \(U_m^\sharp\).
+It has the fixed enlarged support and the bound
+\eqref{sununiform:size} by \eqref{sunstress:short}, since its
+supports have \(O(a_m^{-3})\) possible anchors and
+\((1+m)^C g_m^{-2\eps}\le C' a_m^{-1/100}\). Reflection
+covariant choices or a final projection give the stated
+parities. As for the ordinary approximations it converges
+in supremum on the fixed block space at fixed \(m\).
+
+Choose an enclosing dyadic tile of fixed integer side
+sufficiently large for all reads. Its origin may first
+be taken on the level-\(m\) grid. The reflected norm
+of \(U_n-U_{m,n}\) on this tile is at most \(C a_m^{34}\).
+Indeed on the joint space use one distinct parameter
+\(s_b^2=0\) on each tile in the product of
+\[
+                   (1+s_b U_n)(1-s_b U_m^\sharp)
+\]
+and its reflected copies. Lifting gives the required
+coefficients by conditional independence. Integrate to
+\(m\), retaining all parameter products. The prescribed
+linear short terms at \(m\) cancel exactly, since no
+short stencil has met two tiles' test regions and there
+are no pure stress terms. Only the remainders carry
+the parameters. Change each weight \(g_m^{20}\) to
+\(g_m^{-68}\). By \eqref{sunstress:packing} the factor
+\(g_m^{-88(k-1)}\) for surplus parameters is paid by
+one spare support exponent. The remaining \(g_m^{-88}\)
+is absorbed on a forced term by \eqref{sungas:charge},
+and on a regular term leaves a cost at most \(g_m^{P-88}\)
+per anchor. Since \(P\ge100\), the sum of the regular
+bounds is at most \(C T^3\) even at this fine mesh.
+Take their absolute exponential bound and apply
+\eqref{sunscale:ratio} to the positive majorant with
+\(E=0\) and the forced coefficient norms on their
+predicates. Thus the integral in the new norm is at most
+\(e^{C T^3}\). Extract the coefficient involving every
+tile and take the root. This gives the asserted bound
+since \(g_m^{68}=g_*^{68}a_m^{34}\).
+
+By the product reflection inequality this difference may
+be paired with a distant bounded observation at cost
+\(C a_m^{34}\) times its supremum. It may also be paired
+with a distant bare stress at cost \(C a_m^{34}\) by
+Lemma~\ref{sunstress:one}. That lemma permits the fixed
+larger tile and arbitrary translation of the smooth
+profile, since the separation between its reflected
+copies stays bounded below. When the difference itself
+is translated by a microscopic grid displacement, translate
+the whole configuration back first. In each application
+one can therefore align the tiles with the blocking grid
+of the difference. For clarity, choose a fixed integer
+dyadic side large compared to both cubes, and an integer
+grid offset to place their centers away from all cutting
+planes with the necessary margins. The forbidden fraction
+of offsets is bounded by the sum of the projected enlarged
+lengths plus two divided by the tile side in each direction.
+The cubes are in different tiles once their separation
+exceeds the side. For the second replacement bound any
+already lifted observation just by \eqref{sununiform:size}.
+This proves the result, including when the two lifts have
+different translated grids.
+\end{proof}
+
+\begin{corollary}\label{sununiform:odd}
+Let \(U\) be a real compactly smeared stress odd under
+reflection in the first chosen coordinate, denoted here
+by \(t\). In a simultaneous limit the absolute autocorrelation
+at displacement \((t,\mathbf x)\) is bounded by
+\(C_U(1+|t|)^{-4/5}\) when \(|t|\) is sufficiently large,
+uniformly in the transverse coordinates \(\mathbf x\).
+A mixed pairing with any other fixed compact stress or fixed
+bounded lift is then \(O((1+|t|)^{-2/5})\) in the same region.
+\end{corollary}
+
+\begin{proof}
+For the bounded approximant of the proposition use on the
+grid \(2a_n\) its ordinary autocorrelation \(K_m(t)\) at
+zero transverse offset. At \(|t|>R_1\) for a sufficiently
+large fixed \(R_1\) it is nonpositive by reflection, and
+its full time integral with the grid weights is
+nonnegative by ordinary positivity. Hence
+\[
+           \int_{|t|>R_1}|K_m(t)|\,\dd t
+                              \le C_U a_m^{-6-2/100}.
+\]
+On the continuum cover let \(q(t)\) be minus the
+autocorrelation of \(U\) at zero transverse offset.
+It is nonnegative and nonincreasing on \(t>R_1\) by the
+reflected two-time inequality used above, or by passing
+to the limit of that inequality on finite tori. For a
+direct justification on the cover, the inequality implies
+convexity, and the separated bound \eqref{sunstress:many}
+gives boundedness as \(t\to\infty\). A bounded convex
+function on a half-line is nonincreasing. On each fixed
+interval \([R,2R]\), \(R>R_1\), apply
+Proposition~\ref{sununiform:approx} on the grid and pass
+to the limit for the bare smeared pair, using uniform
+convergence in its separated translations. This gives
+\[
+     q(2R)\le R^{-1}\int_R^{2R}q(t)\,\dd t
+            \le C_U\big(R^{-1}a_m^{-6-2/100}+a_m^{30}\big).
+\]
+Take \(a_m\asymp R^{-1/37}\). Both terms are
+\(O(R^{-4/5})\). Reflection Cauchy--Schwarz across the
+midpoint removes the restriction on the transverse offset
+and gives the mixed assertion. The second reflected
+factor is uniformly bounded by \eqref{sunstress:many}
+or by the supremum of the bounded observation. With a
+lift these inequalities can first be applied on the
+microscopic grids and then passed to the limit.
+\end{proof}
+
+\subsection{Derivatives away from coincidence}
+
+The local identities also give arbitrarily many derivatives in
+the displacement variables. The derivative bounds below are
+independent of the smearing radius at separated points. Write
+\(C_{UV}^{\eta}\) and \(C_{UD}^{\eta}\) for the functions defined
+in Section~\ref{sunflux:section} before omitting the superscript
+\(\eta\), now on the cover. Use the same mollifier and the same
+convention for the bounded lift \(D\). A finite number of
+coordinate components and their linear combinations are
+understood. Only the exterior regions are used in this statement.
+
+\begin{lemma}\label{sununiform:derivatives}
+For every multi-index \(\beta\), \(r=|\beta|\), one has
+\begin{align}
+ |\partial^\beta C_{UV}^{\eta}(p)|
+   &\le C_\beta R^{-6-\zeta-r(1+\rho_0)},\qquad
+    R=\min(1,|p|_\infty),\quad |p|_\infty>4\eta,\notag\\
+ |\partial^\beta C_{UD}^{\eta}(p)|
+   &\le C_{\beta,D},\qquad |p|_\infty>R_0 ,
+                                              \label{sununiform:d}
+\end{align}
+with \(\rho_0=1/100,\ \zeta=1/5\) as before. For a family
+of bounded lifts the second constant can use a common support
+cube with margin and a common supremum. Both functions have
+limits as \(\eta\downarrow0\) in every smooth norm on compact
+subsets of their respective exterior regions. The same
+derivative bounds hold in those limits. On a fixed continuum
+torus the statements use the periodic distance, with the
+same uniform bounds in large periods.
+\end{lemma}
+
+\begin{proof}
+At fixed \(\eta\) differentiate the translated test in its
+smooth norm. In a stress pair all displacement derivatives
+can alternatively be applied at the other end with the
+opposite sign by common translation invariance. If \(\eta\)
+is comparable to \(R\), \eqref{sunstress:many} with the
+differentiated profiles costs at most
+\(C_\beta R^{-6-r-2\rho_0}\). For smaller scales take any
+\(1\le c\le2\) and change the smearing from \(\eta\) to
+\(c\eta\), one end at a time. Use all the derivatives on
+the argument being changed. The eighth-primitive decomposition
+of Lemma~\ref{sunflux:point} has uniformly bounded profiles
+for \(1\le c\le2\), by its integral construction. With the
+additional \(r\) derivatives on that argument use \(8+r\)
+successively nested coordinate translations, each equal to
+the needed translation on the changing profile. For any
+fixed \(r\) their cutoff shells can be chosen disjoint at
+fixed fractions of \(R\) provided \(\eta<c_r R\) with a
+small fixed \(c_r>0\). Each profile of a symmetric gradient
+then costs \(C_r R^{-1-\rho_0}\) in
+\eqref{sunstress:many}. The derivatives on that argument
+have all been transferred. The difference is bounded by
+\[
+        C_\beta \eta^{8-6-2\rho_0}
+                              R^{-(8+r)(1+\rho_0)} .
+\]
+In the mixed case the same argument uses \(R=1\) and only
+one small normalized stress, giving
+\(C_{\beta,D}\eta^{8-3-\rho_0}\). No spatial derivative of
+a lifted function is taken. Summing over doublings and
+using the last comparison at a factor in \([1,2]\)
+proves \eqref{sununiform:d} and the locally uniform Cauchy
+criterion for every derivative. This proof uses only
+finitely many shells for each derivative order. The input
+smooth test norm for the ultraviolet estimates does not
+have to be increased.
+\end{proof}
+
+On the complement of the omitted region the smooth limits
+represent the original pair distributions. Indeed against
+a compact displacement test in this region convolution by
+the smearing kernels converges in the smooth topology to
+the identity. For two stress arguments one can first use
+products of smooth tests on separated boxes, then a smooth
+partition and the corresponding Fourier expansions.
+The local identities therefore remain valid there also
+in the usual distributional sense.

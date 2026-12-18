@@ -1,0 +1,426 @@
+\section{Rotations by a finite-volume stress estimate}
+\label{sunflux:section}
+
+The local identities of Proposition~\ref{sunstress:ward} suffice
+to remove the flux of an infinitesimal rotation in the limit
+of increasing continuum tori. The estimate uses frequency zero
+and the first two Fourier harmonics in each of two coordinate
+directions. It uses no decay assumption on the residual group.
+
+\begin{theorem}\label{sunflux:rot}
+Take the continuum limits of Theorem~\ref{sunfixed:torus}
+at fixed periods first. Every subsequential limit of their
+ordinary scalar and current hierarchies on increasing dyadic
+tori is covariant under all translations and orthogonal
+transformations of \(\R^3\), with the test action in
+Theorem~\ref{sunrot:rotations}.
+\end{theorem}
+
+Fix two different axes \(i,j\), and write the remaining axis
+as \(l\). Denote their coordinates by \(x,y,z\) respectively
+when displaying Fourier integrals. Use
+\[
+             X={\cal T}_{ij},\qquad
+             Y={\cal T}_{jj}-{\cal T}_{ii},\qquad
+             Z_i={\cal T}_{il},\quad Z_j={\cal T}_{jl}.
+\]
+For \(v\) in \eqref{sunstress:curl} we have
+\begin{equation}\label{sunflux:div}
+ \begin{aligned}
+       {\cal T}(e(v))={}& X((\partial_i^2-\partial_j^2) f)
+                           +Y(\partial_i\partial_j f)\\
+                        &-Z_i(\partial_l\partial_j f)
+                           +Z_j(\partial_l\partial_i f).
+ \end{aligned}
+\end{equation}
+Thus a symmetric traceless stress suffices. The stress \(X\)
+is odd under either of the two axial reflections, and \(Y\)
+is even under both.
+
+\subsection{Bounds off the diagonal}
+
+Choose an even real smooth function \(\omega\) supported in
+\((-1,1)\) of integral one with moments of orders one through
+seven zero. For instance take a linear combination of four
+distinct positive dilations of an even positive bump, using
+the Vandermonde matrix in their squared scales.
+Put \(\varphi=\omega^{\otimes3}\),
+\(\varphi_\eta(p)=\eta^{-3}\varphi(p/\eta)\), and
+\(U_\eta(p)=U(\varphi_\eta(\cdot-p))\) for \(U=X,Y\).
+On a torus use maximum-norm distance to zero, denoted by
+\(|p|_\infty\). For \(U,V\in\{X,Y,Z_i,Z_j\}\) define
+\[
+ C_{UV}(p)=
+   \begin{cases}
+      \langle U_\eta(p)V_\eta(0)\rangle,
+                        & |p|_\infty>4\eta,\\
+      0,                & |p|_\infty\le4\eta .
+   \end{cases}
+\]
+This is just a bounded extension at each fixed \(\eta,T\).
+In particular it need not be a positive definite kernel.
+When \(D\) is a bounded lift of the type in
+Proposition~\ref{sunstress:ward}, supported in a fixed
+cube about zero with its margin, define \(C_{UD}\) in
+the same way on \(|p|_\infty>R_0\), with \(D\) in place
+of \(V_\eta(0)\), and put zero on the rest. Take \(R_0\)
+sufficiently large compared to the cube and at least ten.
+For this definition and below a correlation with \(D\)
+means its fixed-period limit including the approximating
+bounded microscopic functions. Supremum bounds on these
+functions are uniform in the mesh and period.
+
+\begin{lemma}\label{sunflux:point}
+Uniformly in large periods and \(0<\eta\le 1/10\),
+\[
+ |C_{UV}(p)|\le C\min(1,|p|_\infty)^{-6-\zeta},
+       \qquad |C_{UD}(p)|\le C_D,\qquad \zeta=1/5 .
+\]
+The first estimate is needed only at \(p\ne0\).
+\end{lemma}
+
+\begin{proof}
+Set \(R=\min(1,|p|_\infty)\). When \(\eta\) is comparable
+to \(R\), apply \eqref{sunstress:many} to the two profiles
+including their normalizations. This costs
+\(C R^{-6-2\rho_0}\). For smaller \(\eta\) compare the pair
+at \(\eta\) to that at \(2\eta\), changing one factor at
+a time. The difference \(\varphi_\eta-\varphi_{2\eta}\)
+is the sum over the three coordinates of functions
+\(\eta^8\partial_k^8\psi_{k,\eta}\), where the
+\(\psi_{k,\eta}\) are normalized dilations of fixed smooth
+profiles supported in the cube of radius two. Indeed telescope
+the three one-dimensional factors. The one-dimensional
+difference has a compactly supported eighth primitive
+since its first eight moments starting at order zero vanish.
+
+Apply the translation identity of
+Proposition~\ref{sunstress:ward} eight times to this
+derivative at the chosen center. Take nested translation
+regions there, each equal to that coordinate translation
+on both possible profiles at the center and zero on the
+other argument. Choose the first variation supported in
+the largest region, the next supported strictly inside
+its constant region, and continue inward. Their symmetric
+gradients occupy eight separated shells of scale \(R\)
+and size \(C/R\). This is achieved by cutting off the
+linear potentials in \eqref{sunstress:curl} at eight
+different fixed fractions of \(R\), provided
+\(\eta<cR\) for a sufficiently small fixed \(c\).
+Each subsequent derivative therefore acts on just the
+original center. With smooth subdivisions of the shells
+the bound \eqref{sunstress:many} shows that the difference
+of pairings costs at most
+\[
+                   C\eta^{8-6-2\rho_0}R^{-8-8\rho_0}.
+\]
+Sum over successive doublings up to the comparison scale.
+Since \(8-6-2\rho_0>0\) this costs
+\(C R^{-6-10\rho_0}\), which suffices. For \(D\) instead
+of the second stress take \(R=1\), use the translation
+identity in its presence and \eqref{sunstress:many}
+with the fixed bounded observation. There is just one
+normalized stress at scale \(\eta\). The same geometric
+series yields a uniform bound.
+\end{proof}
+
+Write \(\widehat C_{UV}(p_1,p_2)\) for the unnormalized
+Fourier integral at momenta \(p_1,p_2\) in directions
+\(i,j\) and zero in the third. The forward transform
+uses the negative sign. Put
+\[
+   X_2=\widehat C_{XX},\qquad
+   Y_2=\widehat C_{YY},\qquad Z_2=\widehat C_{XY}=\widehat C_{YX}.
+\]
+The last equality uses inversion and translation invariance.
+The notation suppresses \(\eta,T\). The two diagonal kernels
+are even in each coordinate and unchanged by exchanging
+\(i,j\). The mixed kernel is odd in both \(i,j\), even in
+\(l\), and changes sign under the exchange. These are
+exact signed axis symmetries.
+
+\subsection{Two harmonics of the stress pair}
+
+Set \(s=2\pi/T\). Define a distribution
+\[
+    H_V=(\partial_i^2-\partial_j^2)C_{XV}
+                 +\partial_i\partial_j C_{YV}
+                 -\partial_l\partial_j C_{Z_iV}
+                 +\partial_l\partial_i C_{Z_jV}.
+\]
+It is supported in \(|p|_\infty\le4\eta\). Indeed for a test
+outside this cube use \eqref{sunflux:div} with the potential
+convolved with \(\varphi_\eta\). Its vector field is
+zero near the other stress, so the pairing vanishes by
+Proposition~\ref{sunstress:ward}. This support argument
+allows all extensions inside the cube, including the
+one used above.
+
+There are numbers \(A,B\) depending on \(\eta,T\) such
+that at momenta \(p_1,p_2\) each equal to \(0,s\) or \(2s\),
+\begin{align}
+ (p_1^2-p_2^2)(X_2-A)+p_1p_2 Z_2
+                   &= O(s^4\eta^{-1-\zeta}),\notag\\
+ (p_1^2-p_2^2) Z_2+p_1p_2(Y_2-B)
+                   &= O(s^4\eta^{-1-\zeta}).
+                                           \label{sunflux:Fourier}
+\end{align}
+To prove these relations expand the Fourier test on the
+support of each distribution through degree three, using
+a smooth cutoff equal to one on a neighborhood of the
+cube and supported in twice the cube. By the symmetries
+the only surviving polynomials of the momenta are a
+multiple of \(p_1^2-p_2^2\) for \(H_X\) and a multiple
+of \(p_1p_2\) for \(H_Y\). After two derivatives on the
+cutoff remainder the bound is \(C s^4\eta^2\). The
+bound of Lemma~\ref{sunflux:point} on the annulus and
+its volume give the stated error. The last two
+terms defining \(H_V\) contribute zero to the full Fourier
+transforms at third momentum zero. All four terms were needed
+in the support argument. We will not need bounds on the two
+coefficients separately. In particular
+\begin{align}
+ X_2(s,0)&=X_2(0,s)=A+O(s^2\eta^{-1-\zeta}),\notag\\
+ Y_2(s,s)&=B+O(s^2\eta^{-1-\zeta}),\notag\\
+ X_2(2s,s)-A&=\tfrac49(Y_2(2s,s)-B)
+                              +O(s^2\eta^{-1-\zeta}).
+                                                   \label{sunflux:three}
+\end{align}
+
+For a chosen time direction among \(i,j\), use \(t\)
+for that coordinate and \(u\) for the other. Put
+\[
+  I_{UV}(t)=\int_{\mathbb T_T^2}\cos(su)\,C_{UV}(t,u,z)
+                                                \,\dd u\,\dd z ,
+\]
+writing arguments in the chosen order. Set
+\(q_X(t)=-I_{XX}(t)\), \(q_Y(t)=I_{YY}(t)\). On
+\(4\eta<t<T-4\eta\) both functions are nonnegative,
+symmetric about \(T/2\), and nonincreasing up to \(T/2\).
+In fact the reflected pairing of transverse Fourier
+averages at times \(t/2\) gives \(q_U(t)\), using the sign
+of the reflected stress and normalizing the average by
+\(1/T\). Positivity at two times implies
+\[
+      q_U((t+t')/2)^2\le q_U(t)q_U(t').
+\]
+This holds for continuum translations by approximating
+the separated tests at fixed period. For instance the
+transverse integrations can first use finite sums and
+then continuity. The arithmetic-geometric mean inequality
+and continuity give convexity, which together with symmetry
+gives the claimed monotonicity.
+
+Define
+\[
+      E_T=s^2(\eta^{-1-\zeta}+T^2\eta^3).
+\]
+On the discarded time strip \(|t|\le4\eta\), either
+\(\cos(st)-1\) or \(\cos(st)-\cos(2st)\) has size
+\(O(s^2t^2)\). Its integral in absolute value against
+\(|I_{UU}(t)|\) is \(O(E_T)\). Indeed within unit
+distance integrate the bound
+\(C |p|_\infty^{-6-\zeta}\) outside the omitted cube
+against \(s^2|p|_\infty^2\), and farther out use the
+uniform bound and the transverse area \(T^2\).
+
+On the retained interval the integral of
+\(\cos(st)-\cos(2st)\) against either \(q_U(t)\)
+is at least \(-C E_T\). To see this, on \([0,T/2]\)
+the cosine difference is nonnegative up to \(T/3\)
+and nonpositive thereafter, with integral zero.
+Subtract \(q_U(T/3)\) from the integrand's second
+factor. The product of the differences is nonnegative
+on the retained interval. The omitted integral of the
+constant part costs at most \(C T^2 s^2\eta^3\) since
+\(q_U(T/3)\le C T^2\).
+It follows, taking time in direction \(i\), that
+\[
+    X_2(s,s)\le X_2(2s,s)+C E_T,\qquad
+    Y_2(2s,s)\le Y_2(s,s)+C E_T.
+\]
+Combining these two opposite inequalities with
+\eqref{sunflux:three} gives \(X_2(s,s)\le A+C E_T\).
+By the axis relations in the same display and the strip
+estimate, with either choice of time we obtain the key bound
+\begin{equation}\label{sunflux:key}
+       0\le\int_{4\eta<|t|\le T/2}
+                  (1-\cos(st))q_X(t)\,\dd t \le C E_T .
+\end{equation}
+The expression before removing the strip is exactly
+\(X_2(s,s)-X_2(0,s)\) or \(X_2(s,s)-X_2(s,0)\).
+We now choose \(\eta=T^{-1/2}\), giving \(E_T=O(T^{-7/5})\).
+
+\subsection{The mixed pair with a bounded observation}
+
+We will prove that for each bounded lift \(D\) as above,
+odd under both of the selected reflections and even under
+the remaining one,
+\begin{equation}\label{sunflux:mixed}
+           \widehat C_{XD}(s,0)-\widehat C_{XD}(0,s)=o(1).
+\end{equation}
+This is the one place we use ordinary positivity of a
+Euclidean autocorrelation in addition to reflection positivity.
+We use it only for the bounded microscopic observation.
+
+At fixed \(T,\eta\) work on the microscopic translation grid
+of mesh \(2a_n\), so that every midpoint in the following
+reflection inequalities is a site plane. Write integrals on
+this grid with their volume weights. Use \(D\) here for its
+real bounded microscopic lift and write
+\[
+  \begin{aligned}
+       C_D(t,u,z)&=\langle D(t,u,z)D(0)\rangle,\qquad
+       J_D(u)=\int C_D(0,u,z)\,\dd z,\\
+       I_D(t)&=\int \cos(su) C_D(t,u,z)\,\dd u\,\dd z .
+  \end{aligned}
+\]
+All translations of \(D\) in these formulas are translations
+of the microscopic function. No common shifted blocking law
+is needed. The integrals of \(J_D\) and \(I_D\) are
+nonnegative by ordinary positive definiteness of this real
+autocorrelation, or by expanding squares of translated
+averages. Reflection in the \(u\) direction shows
+\(J_D(u)\le0\) for \(|u|>R_0\), using an average in \(z\).
+The sign in the time direction gives \(I_D(t)\le0\)
+for \(|t|>R_0\). Since \(|J_D|\le C_D' T\) by boundedness,
+\[
+ \int |J_D(u)|\,\dd u\le C_D' T,\qquad
+ |I_D(t)|\le I_D(0)\le C_D' T,\qquad
+ \int |I_D(t)|\,\dd t\le C_D' T .                   \tag{*}
+\]
+For the first inequality bound the negative tail by the
+integral on the fixed central strip. For the second use
+Cauchy--Schwarz on the ordinary translated transverse
+averages and then the first bound. For the third repeat
+the negative-tail argument. These constants are uniform
+in \(n,T\) for the given bounded observations.
+
+Apply reflection Cauchy--Schwarz to the mixed pairing at
+\(|t|>R_0\), with the same transverse Fourier averages.
+It bounds the absolute value of \(I_{XD}(t)\) by
+\((q_X(t)(-I_D(t)))^{1/2}\). Here and in this grid argument
+the stress pairings outside the omitted cubes use the
+microscopic stresses with the indicated smooth profiles.
+Consequently the absolute contribution of this interval
+to the integral of \(I_{XD}(t)(1-\cos(st))\), after
+\(n\to\infty\) at fixed \(T\), is at most
+\[
+                        C_D'\sqrt{T E_T}.
+\]
+This follows by Cauchy--Schwarz in \(t\), \((*)\) and
+\eqref{sunflux:key}. The mixed and stress Riemann sums
+on separated regions converge to their continuum integrals.
+Indeed at fixed \(T,\eta\) the convergence of the smeared
+correlations is uniform in the centers on compact separated
+sets by the fixed-mesh stopping estimates of
+Proposition~\ref{sunstress:ward} and continuity in the
+test norms. The artificial cutoff faces have measure zero.
+There is no need for a continuum autocorrelation of \(D\).
+
+Here is a bound for the central interval \(|t|\le R_0\).
+The part \(|u|\le R_0\) costs at most \(C_D' T\) before
+the cosine difference by Lemma~\ref{sunflux:point}.
+For \(|u|>R_0\) use reflection in the \(u\) direction
+and average only in \(z\). The offset \(t\) is now a
+transverse translation at just one end. It cancels out
+of both diagonal pairings. This bounds
+\[
+ \left|\int C_{XD}(t,u,z)\,\dd z\right|
+     \le \left(
+       \left| \int C_{XX}(0,u,z)\,\dd z\right|
+                                         |J_D(u)|\right)^{1/2}.
+\]
+Apply this inequality on the same microscopic grid.
+Cauchy--Schwarz in \(u\) and \((*)\) give, on taking the
+limit, a bound \(C_D' T^{3/2}\) for the integral of the
+left side on \(|u|>R_0\). Indeed the integral of the
+first absolute value in parentheses over this region
+is at most \(C T^2\) by Lemma~\ref{sunflux:point}.
+This estimate is uniform on the displayed interval of
+\(t\). Its contribution after the cosine difference is
+therefore at most \(C_D' s^2(T+T^{3/2})\). We have proved
+\[
+ \left|\int I_{XD}(t)(1-\cos(st))\,\dd t\right|
+           \le C_D'\big(\sqrt{T E_T}+T^{-1/2}\big)=o(1).
+\]
+Using time \(i\) and then \(j\) compares each of the two
+Fourier values in \eqref{sunflux:mixed} to
+\(\widehat C_{XD}(s,s)\). The mixed kernel is even in all
+three coordinates by the parities, so no sine or imaginary
+part is omitted. This proves \eqref{sunflux:mixed}.
+
+\subsection{Eliminating the rotational flux}
+
+Take a smooth compact potential \(f\) equal to
+\((x^2+y^2)/2\) on a cube much larger than
+\(\{|p|_\infty\le 2R_0\}\), with a cutoff even in every
+coordinate. Its field \(v_f\) in \eqref{sunstress:curl}
+is the desired infinitesimal rotation near the origin.
+The stress \(e(v_f)\) is supported on a fixed distant
+shell. Define
+\[
+       H_D=(\partial_i^2-\partial_j^2)C_{XD}
+                 +\partial_i\partial_j C_{YD}
+                 -\partial_l\partial_j C_{Z_iD}
+                 +\partial_l\partial_i C_{Z_jD}.
+\]
+As above the local identity shows that \(H_D\) is supported
+in \(|p|_\infty\le R_0\). Moreover
+\[
+            H_D(f)=\langle{\cal T}(e(v_f))D\rangle .
+\]
+In fact \eqref{sunflux:div} first gives the right side
+with \(f\) replaced by \(f*\varphi_\eta\). The two vector
+fields agree near \(D\), since the even mollifier has
+integral one and the vector field is linear there.
+Their difference has zero pairing by
+Proposition~\ref{sunstress:ward}.
+
+On a fixed neighborhood of the support of \(H_D\) replace
+\(f\) by the periodic function
+\(f_s=(2-\cos(sx)-\cos(sy))/s^2\). This changes the
+pairing by \(O_D(s^2)\). Indeed multiply the difference
+by a fixed cutoff equal to one near that support, on
+whose support the difference is \(O_D(s^2)\) through
+two derivatives, and apply Lemma~\ref{sunflux:point}.
+The potential \(f_s\) is independent of the third
+coordinate and has zero mixed derivative in \(i,j\).
+By \eqref{sunflux:mixed},
+\[
+       H_D(f_s)=\widehat C_{XD}(s,0)-\widehat C_{XD}(0,s)=o(1).
+\]
+The flux \(\langle{\cal T}(e(v_f))D\rangle\) therefore
+tends to zero. This holds for all bounded lifts of the
+specified type. Indeed the shell stress transforms with
+sign minus under the \(i\) and \(j\) reflections and plus
+under the remaining one. Projection of \(D\) onto those
+parities leaves the pairing unchanged.
+
+\begin{proof}[Proof of Theorem~\ref{sunflux:rot}]
+Fix a real ordinary word \(D\) and choose \(R_0\) and the
+shell large enough for its approximations in
+Lemma~\ref{sunstress:approx}. The enlarged supports for
+all sufficiently large \(m\) fit a single fixed cube.
+The preceding argument applies for each fixed \(m\) to
+the bounded lift \(D_{m,n}\), taking the continuum limit
+first. The resulting flux vanishes as \(T\to\infty\).
+The difference from the ordinary flux is bounded by
+\(C_f g_m^5\) uniformly in \(T\), by that lemma. Letting
+\(m\to\infty\) proves that the ordinary flux tends to
+zero as well. By \eqref{sunstress:rot} this is precisely
+the derivative of the ordinary moments under the specified
+infinitesimal rotation. The same conclusion holds for
+complex words by multilinearity.
+
+Pass to the distributional subsequence of continuum tori.
+The derivative involves only fixed compact tests and their
+derivatives, so it vanishes in the limit. Integrate this
+identity along the rotated tests for each coordinate-plane
+rotation, using distributional continuity on their common
+compact support. These rotations generate \(SO(3)\), and
+the existing signed coordinate reflections and translations
+complete the proof. Connected moments inherit the same
+invariance. This argument uses the freedom to make the
+ultraviolet mesh arbitrarily fine at each fixed period.
+\end{proof}
