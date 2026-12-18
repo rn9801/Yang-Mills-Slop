@@ -43,6 +43,8 @@ $$
 
 holds at one positive scale, the [transfer argument](3d/sun_pressure.tex), [massive-field comparison](3d/sun_heavy.tex) and [rotated-period calculation](3d/sun_tilt_test.tex) would give a lower bound of order g_ph² for sufficiently large M/g_ph². The inequality has not been established at any scale. The [small-torus calculation](3d/sun_small.tex) gives divergence at small sides. The deductions about [large-section masses](3d/sun_massrate.tex), [level counts](3d/sun_particles.tex) and [exponential accuracy](3d/sun_precise.tex) are conditional.
 
+Under that same smallness hypothesis, the [periodic transfer comparison](3d/sun_thermal_match.tex) matches the coupled spectrum to the pure SU(N−1) limit as M/g_ph² tends to infinity and both spatial sides grow in gauge units. Each fixed excited index approaches the pure mass in those units. Counts below successive multiples of the mass have the same leading coefficients as in the pure theory. The [comparison with one spatial side held fixed](3d/sun_long_sections.tex) removes the aspect ratio restriction. These statements concern periodic traces. Proving equality of a local vacuum gap with the periodic mass also requires control of the local spectral weight.
+
 The [fixed-spacing supplement](3d/residual-lattice.md) treats the fluctuating radius, a strong-coupling criterion and the large bare radius limit.
 
 ## Rebuilding and checking

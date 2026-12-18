@@ -1,0 +1,200 @@
+\subsection{Matching the periodic mass and the leading counts}
+\label{thmatch:section}
+
+In fact the upper constant in \eqref{higgsrate:two} can be
+replaced by the pure mass. The issue is uniformity in the
+size of the section. Fixed-section convergence alone would
+allow the scale at which the thermodynamic regime begins
+to escape to infinity as the massive fields decouple.
+
+\begin{theorem}\label{thmatch:theorem}
+Under the pure hypothesis of Theorem~\ref{higgsrate:theorem},
+put \(a=g^2,\ m=\mathfrak m_H\) and \(A=a^2UV\).
+For \(g\downarrow0\) and sections as in \eqref{higgsrate:sides},
+at arbitrary depths, including infinity, one has
+\begin{align}
+    \frac{\mathfrak m_{i,n}(U,V;g)}{g^2}&\longrightarrow m
+         \qquad (i\ge1\ \text{fixed}),                 \label{thmatch:mass}\\
+    \frac{\#\{i:\mathfrak m_{i,n}(U,V;g)\le aR\}}{A^k}
+       &\longrightarrow
+        \frac1{k!}\int_{\sum E_j\le R}\prod_{j=1}^k\mu(\dd E_j)
+                 \qquad (0<R<(k+1)m),                 \label{thmatch:count}
+\end{align}
+where \(k\ge1\) is an integer and \(\mu\) is the pure
+measure of \eqref{particles:measure}. In particular
+\[
+                  \lim_{g\downarrow0}\frac{\mathfrak m(g)}{g^2}=m .
+\]
+These are periodic transfer statements. The vacuum lower
+bound of Theorem~\ref{higgsrate:theorem} still requires
+the pure hypothesis. Equality of the vacuum gap with
+the periodic rate would require further information
+on the overlap with local observables.
+\end{theorem}
+
+\begin{proof}
+We adapt the pressure comparison and positive tests in
+Section~\ref{particles:section}. Write \(X=(aU,aV)\),
+\(A_X=a^2UV\), \(e_i(X)=\mathfrak m_{i,n}(U,V;g)/a\) and
+\[
+   S_X(t)=\sum_i e^{-t e_i(X)},\qquad
+   \nu_X=A_X^{-1}\sum_{i>0}\delta_{e_i(X)}.
+\]
+The two sections in any comparison have the same \(g,n\).
+For fixed \(0<c<m\), uniformly for sufficiently small
+\(g\) and each finite depth, \eqref{higgsrate:rect} gives
+\begin{equation}\label{thmatch:uniform}
+ 0\le\log S_X(t)\le\Delta_X(t)\le C A_X t^{-2}e^{-ct}
+ \quad(t\in a\mathbb N,\ t_0\le t\le\min X),
+\end{equation}
+with fixed \(t_0\) and \(\Delta_X(t)=\Delta_n(t/a,U,V)\).
+The estimate for \(S_X\) holds also at infinite depth.
+Here and below \(\min X\) denotes the shorter side.
+
+First take two sections \(X,Y\) suitable at degree \(D\)
+as in \eqref{particles:suitable}, in the scaled lengths.
+For \(t\in a\mathbb N\cap[\eta D,2D]\) with fixed \(\eta>0\),
+\[
+   \log S_X(t)= b\log S_Y(t)+O(e^{-LD}),\qquad
+            b=A_X/A_Y ,
+\]
+for any prescribed \(L>0\). Indeed, the linear term
+\(\Delta_X(t)-\log S_X(t)\) is between zero and
+\(\Delta_X(Kt)/K\) for every fixed positive integer \(K\).
+Take \(Kc\eta>L+2\). When doubling a spatial side \(v\)
+with other side \(w\), the absolute difference between
+twice the old excess and the new excess is at most
+\[
+   2(S_{(t,w)}(v)-1)
+      \le 2(S_{(t,w)}(t)-1)^{v/t}\le 2e^{-cv/2}.
+\]
+The first bound uses the rotated trace and the second
+uses positivity of its relative powers. For the last
+bound use \eqref{thmatch:uniform}. As in
+Lemma~\ref{particles:scale}, bracket the excess per
+volume between its values on the shortest square and
+on a doubled descendant dominating both sections.
+All intermediate lengths belong to \(a\mathbb N\).
+Volume factors in scaled lengths and the number of steps
+are \(\exp(o(D))\). Thus the stated error follows with
+constants independent of depth. Passing to fixed-box
+limits gives the same relation at infinite depth.
+
+To respect the time mesh put
+\(\theta=a\lceil 1/a\rceil\in[1,2]\) and set
+\[
+  B_{D,R}(E)=
+      \big(P_D\one_{[0,\theta R]}\big)(\theta E)
+\]
+with the operator from \eqref{particles:test}.
+The estimates in \eqref{particles:step} hold with the
+original thresholds \(R\) and uniform constants on bounded
+ranges of \(R\). The times are \(\theta j\), with
+\(e^{-2R_0}D\le j\le D\) when \(R\le R_0\).
+For any \(R_0<(k+1)m\) we obtain, uniformly for \(0<R\le R_0\),
+\begin{equation}\label{thmatch:tests}
+ A_X\int B_{D,R}\,\dd\nu_X
+    =\sum_{h=1}^k\binom bh A_Y^h
+           \int B_{D,R}\,\dd\nu_Y^{*h}+O(e^{-c_1D})
+\end{equation}
+with some \(c_1>0\). To check uniformity, the power
+comparison replaces \(S_X(\theta j)\) by \(S_Y(\theta j)^b\)
+to error \(O(e^{-4D})\) by taking \(L>5\).
+Expand the latter as in \eqref{particles:binomial}.
+Since \(S_Y(\theta j)-1\le e^{-c\eta D/2}\) and
+\(1+b=\exp(o(D))\), a fixed truncation order suffices
+before paying the coefficient norm \(3^D\).
+For \(h>k\) every sum of \(h\) excited energies is
+bounded away from \(R_0\) on the high side. Indeed
+\eqref{thmatch:uniform} at the shorter side gives
+\(e_1(Y)\ge c-o(1)\), and one can fix \(c<m\)
+with \((k+1)c>R_0\) before choosing the small coupling
+interval. Thus the remaining finitely many terms
+above \(k\) are exponentially small by \eqref{particles:step}.
+In bounding the tails, \(S_Y(u)\le 1+o(1)\) for
+\(u\) any fixed positive multiple of \(D\), by rounding
+down to \(a\mathbb N\) in \eqref{thmatch:uniform}.
+This proves \eqref{thmatch:tests}. In particular the argument
+works at fixed sufficiently small \(g\) as the sections grow.
+
+We next determine the measure below \(2m\).
+Write \(F_X(R)=\nu_X([0,R])\). On successive squares
+of sides \(s,2s\) take \(D=\lfloor\sqrt{s}\rfloor\)
+and \(\delta=s^{-1/8}\). For \(R+2\delta\le R_0<2m\)
+apply \eqref{thmatch:tests} at \(R+\delta\) with \(k=1\).
+It gives in either order of these squares
+\[
+ F_X(R)\le F_Y(R+2\delta)+C e^{-c_2 s^{1/4}}.
+\]
+Indeed \eqref{thmatch:uniform} at a fixed large multiple
+of \(\log s\), rounded down, bounds counts at \(R_0\)
+by a fixed power of \(s\). The tail test at a positive
+multiple of \(D\delta^2\) costs a bounded trace by the
+same estimate. This gives the error as in
+\eqref{particles:bracket} with constants uniform in
+\(g,n\) for all sufficiently large \(s\).
+
+Fix a large \(B\) and start at the square of side
+\(s_0=a\lceil B/a\rceil\). The sum of the shifts on all
+its doublings is \(O(B^{-1/8})\) and the sum of errors
+tends to zero as \(B\to\infty\). Hence the distribution
+functions on all the descendants are bracketed by the
+initial one with these shifts and errors, on each compact
+subinterval of \((0,2m)\). As \(g\to0\) the initial
+counts converge to the pure counts at side \(B\) at
+every continuity point by \eqref{puwin:levels}.
+For an endpoint on a pure level, enlarge each shift
+outwards by at most \(B^{-1/8}\) to avoid it. The
+initial area tends to \(B^2\). Sending \(B\) to infinity
+and using \eqref{particles:law} with \(k=1\) and the
+continuity of the pure limiting distribution determines
+both bounds as \(\mu([0,R])\).
+
+This conclusion holds for arbitrary growing squares.
+For each fixed \(B\) compare a target side \(s\to\infty\)
+to the last descendant \(s'\le s<2s'\) by one more
+application of the same two inequalities. Their proof
+uses only comparability of the sides. This extra shift
+and error vanish before \(B\to\infty\), so the target
+itself is independent of \(B\). There is no loss of
+mass at zero, by the first bound in \eqref{higgsrate:two}.
+
+Finally take the desired rectangle \(X\), put \(l=\min X\),
+\(A=A_X\), and choose a reference square \(Y\) with side
+the upward rounding to \(a\mathbb N\) of
+\[
+       b_0=\min\big((\log A)^2,\sqrt{l\log A}\big),\qquad
+       D=\lfloor\sqrt{b_0\log A}\rfloor .
+\]
+Here \(\log A=o(l)\), so both sections are suitable and
+\(A_Y=A^{o(1)}\). Divide \eqref{thmatch:tests} by \(A^k\).
+Terms with \(h<k\) vanish because \eqref{higgsrate:count}
+bounds the reference counts in bounded intervals by
+\(A^{o(1)}\), and the tails admit the same exponential
+estimate as before. The coefficient at \(h=k\) tends to
+\(1/k!\). At a fixed threshold \(0<R<R_0<(k+1)m\),
+restrict this term to sums at most \(R_0\) up to an
+exponentially small error. Each individual energy then
+lies in a compact subset of \((0,2m)\), since all the
+others are at least \(m-o(1)\). The square convergence
+just proved gives product convergence there, and the
+limiting product gives zero mass to every specified
+total energy by \eqref{particles:measure}.
+The tail bounds with arbitrarily small fixed separation
+thus give the asserted integral. Bracketing the original
+count by the tests at \(R\pm\delta\) with fixed small
+\(\delta>0\) and then sending \(\delta\) to zero gives
+\eqref{thmatch:count}. The ground entry costs \(A^{-k}\).
+
+For \(m<R<2m\) the limit with \(k=1\) is strictly
+positive. There are therefore arbitrarily many levels
+below such \(R\) in scaled units. Together with the
+lower bound in \eqref{higgsrate:two} this proves
+\eqref{thmatch:mass}. For any sequence \(g\downarrow0\),
+choose at each \(g\) a continuum square large enough
+that its scaled side exceeds \(1/g\) and its unscaled
+first gap differs from \(\mathfrak m(g)\) by at most
+\(g^3\), using Theorem~\ref{higgsrate:theorem}.
+Equation~\eqref{thmatch:mass} on these squares proves
+the last assertion.
+\end{proof}

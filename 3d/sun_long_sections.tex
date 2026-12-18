@@ -1,0 +1,193 @@
+\subsection{Removing the restriction on the aspect ratio}
+\label{longsec:section}
+
+The restriction on the two spatial lengths came from
+using the bulk pressure in all three directions at once.
+For a very long section, one should first subtract the
+pressure with the shorter side held fixed.
+
+\begin{theorem}\label{longsec:theorem}
+Suppose \(X_H(h)\to0\). The conclusions
+\eqref{thmatch:mass} and \eqref{thmatch:count} hold
+with just \(g\downarrow0\) and \(g^2\min(U,V)\to\infty\).
+At depth infinity the sides \(U,V\) can be arbitrary
+positive real numbers. Likewise the pure gap limit
+\eqref{sunrate:gap} and the pure counting law
+\eqref{particles:law} hold whenever both sides tend
+to infinity. For each sufficiently small fixed \(g\),
+the coupled continuum first relative gap tends to
+\(\mathfrak m(g)\) as both sides tend to infinity,
+again without a condition on their ratio.
+\end{theorem}
+
+\begin{proof}
+Use scaled sides and energies as in
+Theorem~\ref{thmatch:theorem}, and the original pure
+units for the pure theory. For the fixed-\(g\)
+continuum statement use unscaled lengths and energies.
+Let \(m_0=m\) in the first two cases and
+\(m_0=\mathfrak m(g)\) in the last. In each case the
+excess over the three-dimensional pressure on cubes
+has the bound
+\begin{equation}\label{longsec:cube}
+     0\le\Delta(t,t,t)\le C_c e^{-ct}\qquad
+                  (0<c<m_0,\ t\ge t_c).
+\end{equation}
+For the pure case use \eqref{sunrate:excess}, and
+for fixed \(g\) its proof with \eqref{higgsrate:rate}.
+For the varying coupled case use \eqref{higgsrate:excess},
+taking \(g\) sufficiently small depending on \(c\).
+For clarity, to inherit this estimate at infinite depth,
+first compare the pressure per volume at a scaled grid
+cube with that at any larger grid cube. Their difference
+is at most the right hand side divided by \(t^3\).
+Pass to the limit using \eqref{higgsheat:shape}, which
+cancels the extensive subtraction in this difference.
+Then let the larger cube tend to infinity. This proves
+existence of a finite limiting pressure and the bound
+on the grid. For other real sides round the cube down
+to the grid and use monotonicity, losing only a fixed
+factor. Throughout, grid multiples refer to the scaled
+mesh \(g^2\) at finite depth. The proof also allows
+any finer available bare time and period mesh by
+this same rounding argument.
+
+Write \(Q\) for the log partition function with any
+common volume subtraction in the units in use. Fix a
+large shorter side \(s\) and put
+\[
+    p_s=\inf_{u,v}\frac{Q(u,v,s)}{uv},\qquad
+    D_s(t,w)=Q(t,w,s)-tw p_s .
+\]
+The infimum is finite by the bulk lower bound.
+By monotonicity it is attained in the limit along
+increasing squares. With \(S_{(s,w)}(t)\) denoting
+the relative trace, we have
+\begin{align}
+ 0\le\log S_{(s,w)}(t)&\le D_s(t,w)\le\Delta(t,w,s),
+       \notag\\
+ 0\le D_s(t,w)-\log S_{(s,w)}(t)
+       &\le K^{-1}D_s(Kt,w)\qquad (K\in\mathbb N).
+                                                \label{longsec:ground}
+\end{align}
+Indeed the difference on the second line is linear
+in \(t\) with nonnegative slope by the limit at
+infinite time.
+
+We claim that for every \(0<c<m_0\) one has
+\begin{equation}\label{longsec:square}
+           D_s(u,u)\le C e^{-cu}\qquad (u\ge s).
+\end{equation}
+Choose \(c<c'<c''<m_0\). With \(d\) the doubling
+ratio minus one, put \(y(u)=d(u,2u,s)\). For
+\(s/2\le u\le s\) the cube estimate with exponent
+\(c''\), monotonicity and
+\(\log(1+y(u))\le2\Delta(u,2u,s)\)
+give \(y(u)\le C e^{-c''u}\).
+By \eqref{sunpr:time} and \eqref{sunpr:space},
+\[
+   d(2u,2u,s)\le f(y(u)),\qquad
+   d(u,4u,s)\le(1+y(u))^2(1+f(y(u)))-1 .
+\]
+Applying the time bound to the latter gives
+\(y(2u)\le B y(u)^2\) for small \(y(u)\)
+with an absolute \(B\ge1\). Thus
+\(B y(2^j u)\le e^{-c'2^j u}\) on these rays,
+since \(s\) is sufficiently large. The identity
+\[
+   4D_s(v,v)-D_s(2v,2v)
+    =2\log(1+d(v,v,s))+\log(1+y(v))
+\]
+and telescoping now give \eqref{longsec:square}
+on the rays for \(j\ge1\). Here the diagonal ratio
+is controlled by the preceding step. For mesh lengths
+between these rays, take the largest \(j\ge1\) with
+\(v/2^j\ge s/2\) and round \(v/2^j\) down to the mesh.
+If rounding falls below \(s/2\), use \(j-1\) instead
+when \(j>1\), or the direct cube estimate when \(j=1\).
+In the former case the rounded value is at most \(s\)
+since \(s\) is a mesh multiple and the downward error
+at the first rounding was at most half a mesh step.
+The relative loss is \(O(1/s)\), absorbed by \(c'-c\)
+using monotonicity of \(D_s(v,v)/v^2\).
+For real lengths use the rays directly.
+
+Combining \eqref{longsec:square} by monotonicity
+with the direct three-dimensional comparison for
+\(t\le s\) gives, whenever \(w\ge s\) and \(t_c\le t\le w\),
+\begin{equation}\label{longsec:strip}
+      \log S_{(s,w)}(t)\le D_s(t,w)
+        \le C\frac wt\max(1,s/t)e^{-ct}.
+\end{equation}
+Taking \(t=w\) gives the lower gap limit \(m_0\)
+in all cases, and taking \(t\) just above
+\(c^{-1}\log(sw)\) gives polynomial upper bounds
+on counts in every bounded energy interval.
+
+\para{Comparison along the long side}
+Take \(X=(s,w)\), \(Y=(s,w')\), where \(w,w'\ge s\),
+\(D=o(\min(w,w'))\) and \(\log(ww')=o(D)\).
+Then the comparison of log traces and
+\eqref{thmatch:tests} hold with \(b=w/w'\)
+and \(m_0\) in place of \(m\), even if \(D>s\).
+To verify the first comparison use \eqref{longsec:ground}
+and \eqref{longsec:strip} at \(Kt\) for
+\(\eta D\le t\le 2D\), with \(K\) fixed sufficiently
+large. When doubling a long side \(v\ge\min(w,w')\),
+\[
+ 0\le 2D_s(t,v)-D_s(t,2v)
+       \le 2(S_{(s,t)}(t)-1)^{v/t}\le 2e^{-cv/2}.
+\]
+For the last step use \eqref{longsec:square} if
+\(t\ge s\), and \eqref{longsec:cube} with the volume
+factor \(s/t\) if \(t<s\). Thus we may bracket between
+the shorter long side and its successive doublings
+by monotonicity of \(D_s(t,v)/v\). The errors are
+\(O(e^{-LD})\) for any prescribed \(L\). The argument
+for the polynomial tests then uses only the lower gap
+limit and \eqref{longsec:strip} at times of order \(D\).
+One may take \(\theta=1\) for real periods.
+
+For \(k=1\) the two distribution function inequalities
+of the preceding proof apply at each step
+\(w\le w'\le2w\), with \(D=\lfloor\sqrt w\rfloor\)
+and \(\delta=w^{-1/8}\). Starting at the square of
+side \(s\) and ending at any \(w\ge s\) costs in total
+a shift \(O(s^{-1/8})\) and an error \(O(e^{-c_3s^{1/4}})\)
+for some \(c_3>0\). All constants are uniform since
+\(sw\le w^2\). In the fixed-\(g\) case it suffices to
+use a threshold \(m_0<R<2m_0\). At a slightly smaller
+threshold still above \(m_0\) the square has at least
+one excited level by Theorem~\ref{higgsrate:theorem}.
+Its normalized count is at least \(s^{-2}\), larger
+than the summed error. Thus the long rectangle has an
+excited level below \(R\), proving the fixed-\(g\) result.
+
+In the other cases the square distributions converge
+below \(2m\) by \eqref{particles:law} and
+\eqref{thmatch:count}. For coupled continuum squares
+of non-grid side \(s\), compare first to the nearest
+grid square by the three-direction comparison in
+the proof of \eqref{thmatch:tests} with
+\(D=\lfloor\sqrt{s}\rfloor\), using
+\eqref{longsec:cube} on real lengths.
+The distribution inequalities with the same vanishing
+shifts apply. Consequently the limit \(\mu\) below
+\(2m\) holds on all the rectangles. This proves the
+fixed-index limits as before.
+
+For general \(k\), along a sequence with
+\(\log w=o(s)\) the last comparison to a small
+reference square in the preceding proof works verbatim,
+including real periods by \eqref{longsec:cube}.
+Along any sequence with \(\log w\ge\epsilon s\)
+for fixed \(\epsilon>0\), take a reference rectangle
+\(Y=(s,w')\) with \(w'\) the upward rounding of
+\((\log w)^2\), and \(D=\lfloor(\log w)^{3/2}\rfloor\).
+Now \(A_Y=(sw)^{o(1)}\) and the comparison along
+the long side applies. The same division by \((sw)^k\)
+in \eqref{thmatch:tests} leaves just the \(k\)-fold
+integral, using the already proved first interval
+convergence on \(Y\). Every sequence has a subsequence
+of one of these two kinds, which proves the assertions.
+\end{proof}

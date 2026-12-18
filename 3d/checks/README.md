@@ -40,3 +40,4 @@ These calculations check specific finite identities and sign conventions. The gr
 | `sun_particles` | Rotated periods, a free Bose sum and Bernstein inversion in the conditional counting argument |
 | `sharp_transfer` | Massive gauge-frame cancellation, gradient transport and the exponential walk bound in the doublet argument |
 | `magnetic_spectrum` | Two and three curl contractions, the Laplace moment, and the heavy mass contact polynomial |
+| `long_sections` | Pressure subtraction with a fixed side in a Gaussian determinant, dyadic rounding and Bernstein coefficients for the time grid |
