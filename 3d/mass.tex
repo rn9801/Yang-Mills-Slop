@@ -1,0 +1,166 @@
+\section{Locating spectral weight in the two channels}\label{mass:section}
+
+The decay estimate gives a lower bound on the gap. To see
+that it has the correct order at large $M/g_{\rm ph}^2$, we
+use separated reflected pairs with very broad spatial support.
+This also gives information about the two distinct color sectors.
+In this section put
+\[
+ \alpha_O=\sqrt{8\lambda},\qquad \alpha_J=1,\qquad
+ \alpha_{\min}=\min(\alpha_O,\alpha_J),\qquad
+ \delta_g=g_*^2 r_*^{-10002}.
+\]
+Thus $\delta_g\to0$ with $g_*\downarrow0$. All statements about
+the approach to zero compare theories after their continuum
+limits have been taken.
+
+Define physical gaps by
+\[
+ m_{\rm gap}=\frac1\ell\inf\operatorname{spec}
+                  (\mathsf H|_{\Omega^\perp}),\qquad
+ m_n=-\frac1{\ell a_n}\log\|T_n|_{\Omega_n^\perp}\|.
+\]
+The convention is $-\log 0=+\infty$. We may also use the
+ordered-time physical subspace for $m_{\rm gap}$.
+
+\begin{theorem}\label{mass:thm}
+For all sufficiently small $g_*>0$, with constants independent
+of $g_*$, one has
+\begin{equation}\label{mass:bounds}
+ \begin{aligned}
+ (1-2\sqrt{r_*})\alpha_{\min}
+   &\le \frac{m_{\rm gap}}M\le \alpha_{\min}+C\delta_g,\\
+ (1-2\sqrt{r_*})\alpha_{\min}
+   &\le\inf_{n\ge0}\frac{m_n}M
+ \le\limsup_{n\to\infty}\frac{m_n}M\le \alpha_{\min}+C\delta_g .
+ \end{aligned}
+\end{equation}
+In particular $m_{\rm gap}/M\to\alpha_{\min}$ as
+$M/g_{\rm ph}^2\to\infty$ with $\lambda$ fixed. More specifically,
+with $\mathsf H,P$ in terminal units, the
+joint excited spectral support in the custodial singlet for
+$i=O$ and in the custodial triplet for $i=J$ contains a point
+$(E_i,0)$ with
+\begin{equation}\label{mass:rest}
+                 |E_i/r_*-\alpha_i|\le C\sqrt{\delta_g}.
+\end{equation}
+These support statements do not require the points to be
+isolated on a mass spectrum or to carry atoms in a mass measure.
+\end{theorem}
+
+\begin{proof}
+Write $r=r_*$. The lower bounds follow from
+Theorems~\ref{latticegap:theorem} and~\ref{phys:gap}. For the
+upper bounds use dimensionless coordinates
+$y=(\mathbf y,t)=rX$ with time in the third direction.
+Choose a fixed nonnegative nonzero $\chi\in C_c^\infty((1,2))$
+and a real $w\in C_c^\infty(\R^2)$ of $L^2$ norm one.
+For $b\ge1$ use the profile
+\[
+        h_b(\mathbf y,t)=w(\mathbf y/b)\chi(t).
+\]
+Let $v_{O,b}$ be the centered class of $O(h_b(r\,\cdot\,))$.
+For $v_{J,b}$ use the spatial component $J_1$ with a fixed
+real unit color and the same profile, again centered. These
+vectors lie in both positive-time spaces. The right $SU(2)$
+acts unitarily on the Gram space, since the hierarchy is
+invariant under its action, and commutes with translations.
+The first type of vector is invariant. As the color varies, the
+second is the image of the adjoint representation under an
+intertwiner. Thus any nonzero image belongs to the triplet
+isotypic subspace. The mean of this vector field is zero by
+that same symmetry.
+
+For $s=0,1,2$ let
+\[
+ Q_{i,b}(s)=
+ \frac{(v_{i,b}, e^{-s\mathsf H/r} v_{i,b})}{D_i b^2},
+ \qquad D_O=4g_*^{-2}r^{-3},\qquad D_J=g_*^{-2}r^{-1}.
+\]
+Both reflected profiles have the positive reflection sign in
+their components. The source supports in each pairing are
+separated and have combined size at most $C b^2r^{-3}$.
+Their test norms are bounded uniformly in $b,r$. Hence
+\eqref{int:response}, Lemma~\ref{int:direct} and
+\eqref{int:scalar}--\eqref{int:vector} give
+\begin{equation}\label{mass:pair}
+ Q_{i,b}(s)=
+ \int_{\R^2}\frac{\dd^2 k}{(2\pi)^2}|\widehat w(k)|^2
+   B_i(k/b)\,
+   \frac{e^{-s\omega_i(k/b)}}{2\omega_i(k/b)}
+    \left(\int \chi(t)e^{-t\omega_i(k/b)}\,\dd t\right)^2
+          +O(\delta_g) ,
+\end{equation}
+where
+\[
+  \omega_i(p)=\sqrt{\alpha_i^2+|p|^2},\qquad
+  B_O(p)=1,\qquad B_J(p)=1+p_1^2.
+\]
+To verify the formula, the scalar propagator in $y$ has
+Fourier multiplier $(p_t^2+|p|^2+8\lambda)^{-1}$. The vector
+response on the first component has multiplier
+$(1+p_1^2)/(p_t^2+|p|^2+1)$ by the full longitudinal and
+transverse inverse in \eqref{int:linear}. Fourier inversion in
+time gives the kernel $e^{-\omega |t|}/(2\omega)$. The time
+difference here is a sum of two positive times and $s$. The
+spatial Fourier transform of the dilated profile contributes
+$b^2\widehat w(bp)$ on either side, giving \eqref{mass:pair}
+after setting $k=bp$. The response error divided by $D_i b^2$
+is bounded by $C\delta_g$ even in the smaller current channel.
+
+By dominated convergence and Plancherel, the integral in
+\eqref{mass:pair} tends as $b\to\infty$ to
+\[
+ A_i e^{-\alpha_i s},\qquad
+ A_i=\frac1{2\alpha_i}\left(\int\chi(t)e^{-\alpha_i t}\dd t\right)^2
+            >0 .
+\]
+Here $g_*$ is held fixed. We need no limit of the error term
+with $b$. For small $g_*$ and all sufficiently large $b$,
+$Q_{i,b}(0)$ is bounded away from zero. The spectral measure
+of the normalized vector is a probability measure, and
+\[
+ e^{-m_{\rm gap}/M}
+       \ \ge\ \frac{Q_{i,b}(1)}{Q_{i,b}(0)}
+       \ \ge\ e^{-\alpha_i}-C\delta_g-o_{b\to\infty}(1).
+\]
+The first inequality uses $r=\ell M$ and centering. Letting
+$b$ grow and taking logarithms gives the desired upper bound
+in each channel. For fixed $b$ the analogous lattice numerator
+and denominator converge to these two pairings by the lattice
+comparison following Theorem~\ref{phys:gap}, using
+$k_n a_n\to 1/r$ for the numerator. Their ratio is bounded
+above by $\exp(-m_n\ell k_n a_n)$. Take first the limit
+superior of the resulting upper bound for $m_n$ and then let
+$b\to\infty$. No interchange with an infinite spatial smearing
+is involved.
+
+For the last assertion let $\sigma_{i,b}$ be the joint
+spectral probability measure of the normalized vector.
+Using all three values of $s$,
+\[
+ \int (e^{-E/r}-e^{-\alpha_i})^2\,\dd\sigma_{i,b}(E,p)
+                        \le C\delta_g+o_{b\to\infty}(1).
+\]
+There is a simultaneous spatial estimate
+\[
+              \int |p/r|^2\,\dd\sigma_{i,b}(E,p)\le C b^{-2}.
+\]
+Indeed differentiating a spatial translate in the Hilbert norm
+is justified by the smooth tests and \eqref{lim:product}
+after subdividing each fixed compact support into finitely
+many cubes.
+Each derivative replaces $w$ by a derivative of $w$ and
+introduces $r/b$. The same upper bound \eqref{mass:pair}
+at $s=0$ holds for the changed profile, with an adjusted constant.
+Divide by the lower bound for the original squared norm.
+
+For fixed $g_*$ and large $b$, Markov's inequality leaves
+positive spectral probability where
+$|e^{-E/r}-e^{-\alpha_i}|\le C'\sqrt{\delta_g}$ and
+$|p|/r\le C'/b$ simultaneously. The first condition implies
+\eqref{mass:rest} for small $g_*$ since $e^{-\alpha_i}>0$.
+Take a convergent subsequence of points of the appropriate
+closed spectral support in these compact windows as $b$ tends
+to infinity. Its limit has $p=0$, as claimed.
+\end{proof}

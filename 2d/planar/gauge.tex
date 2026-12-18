@@ -1,0 +1,339 @@
+\section{Fixing the gauge inside a unit square}\label{sec:gauge}
+The gauge fixing in this section is for the pure gauge reference
+measure, before the scalar is weighted. All probabilistic estimates
+here are conditional on \emph{arbitrary} unit-edge transports.
+
+\subsection{Exact disintegration}
+Let $Q$ denote the oriented transports on unit edges, with the reverse
+convention as for $U$. Under the pure gauge measure they have density
+proportional to $\prod_i p_{g^2}(Q_{\partial i})$ relative to independent
+Haar measures. Conditional on them, make all subedges of each unit edge
+equal to $\exp(a\log Q)$, using a shortest logarithm in the positive
+orientation. Unit vertices are untouched. Square interiors can now be
+sampled independently modulo transformations that are the identity on
+the boundary.
+
+To see this, splitting a link with a prescribed product gives Haar
+variables at the new vertices, which can be gauged away. Integration
+over an internal edge joining two faces combines the two heat kernels
+by convolution. Equivalently one can check each four-child subdivision
+as follows. Orient the parent boundary counterclockwise. Start at a
+midpoint and take the other three midpoints in order. Denote by $R_i$
+the parent boundary transports from the starting midpoint to these
+points, $R_0=I$, $R_4=P$ the full boundary product. Let $J_i$ be the
+link from midpoint $i$ to the center, $J_4=J_0$. Put $B_i=R_i J_i$.
+The four child holonomies transported to the start are
+$H_i=B_iB_{i-1}^{-1}$, $1\le i\le4$, with $H_4 H_3 H_2 H_1=P$.
+The change of variables from the four $J$'s to $J_0,H_1,H_2,H_3$
+preserves product Haar measure. For side $h$ the conditional density
+of the three $H$'s is
+\begin{equation}\label{eq:bridge}
+ \frac{\prod_{i=1}^4 p_{g^2h^2/4}(H_i)}{p_{g^2h^2}(P)} .
+\end{equation}
+The free $J_0$ is a center gauge. This proves the disintegration by
+induction. Field-dependent choices of representative below are made
+on this gauge quotient. The Higgs variables are rotated at the same
+vertices, preserving their Lebesgue measures. Thus a gauge-invariant
+integral in \eqref{eq:model} is unchanged.
+
+\para{Small-loop estimate}
+For an axis rectangle of area $s\le1/2$ in a unit cell,
+\begin{equation}\label{eq:loop}
+ \Prb\left(\dist(U_{\partial R},I)>r\mid Q\right)
+ \le C \exp(-c r^2/s).
+\end{equation}
+One way to justify the bound, also for rectangles touching the boundary,
+is to fix an axial tree in the square (bottom row and verticals).
+With the exterior boundary free, the horizontal transports in each
+column start at $I$ and have independent heat-kernel increments,
+independently in the different columns. The full boundary product is
+an ordered product of the top-row links or their inverses. Conditioning
+it to equal the prescribed boundary product gives the quotient law
+with fixed boundary, up to conjugation for the loop. For a rectangle
+of width at most $3/4$, an unused column strip of width at least
+$1/4$ bounds the conditional density ratio by a constant by convolution.
+For greater width its height is at most $2/3$. The conjugacy class of
+the loop is determined by the increments within its height interval
+and the values at its bottom. If the unused strip is below, reverse
+the axial construction, starting at the top, so that an unused terminal
+strip has height at least $1/6$. These terminal increments convolve
+to a bounded density, even with fixed factors between them, by centrality.
+For the free square the loop class has the heat law at time $g^2s$
+by convolution. The denominator $p_{g^2}(Q_{\partial i})$ is bounded
+away from zero. This proves \eqref{eq:loop} using the Gaussian upper
+bound for the heat kernel on $S^3$.
+
+For clarity, the heat-kernel facts used here follow from the radial
+sum, at angle $r\in[0,\pi]$,
+\[
+ p_t(r)=c_* t^{-3/2}e^{t/2}
+ \sum_{k\in\Z}\frac{r+2\pi k}{\sin r}
+       e^{-(r+2\pi k)^2/(2t)} .
+\]
+The constant converts Riemannian volume to Haar probability. Multiplying
+the radial heat equation by $\sin r$ gives the one-dimensional formula
+by odd reflection and periodization. Pairing terms at the endpoints
+bounds $p_t(r)$ by $C t^{-3/2}e^{-c r^2/t}$ for bounded positive $t$.
+For $r$ near zero, keeping the $k=0$ term gives relative error
+$O(e^{-c/t})$. We also use $\sup|p_{g^2}-1|\to0$ as $g\to\infty$,
+which follows by the spectral expansion or iteration of the strictly
+positive kernel at time one.
+
+\subsection{Linear reference field}
+On the unit square take three independent real white noises in
+orthonormal color coordinates. At spacing $h$ let $\xi_h$ be $g$ times
+their plaquette averages. They have variance $g^2/h^2$ per coordinate.
+Write $d_h$ for circulation divided by $h$ on \emph{link field values}
+(the usual signed first difference). Let $d_{h,0}$ use only internal
+links with the boundary tangents set to zero. Put
+\begin{equation}\label{eq:T}
+ T_h=d_{h,0}^*(d_{h,0}d_{h,0}^*)^{-1}
+               (\xi_h-\bar\xi),\qquad \bar\xi=\int_{[0,1]^2}\xi_h .
+\end{equation}
+The inverse is on mean-zero functions. The plaquette Laplacian is
+Neumann, with the cosine eigenvalues in \eqref{eq:q} at mesh $h$.
+In particular the variance of a component of any link is at most
+$C(1+|\log h|)$. The field is orthogonal to gradients of vertex
+functions zero on the boundary. In a refinement the four Gaussian
+logarithmic flux increments
+\[
+ \delta_i=(h/2)^2\big(\xi_{h/2,i}-\xi_{h,\text{parent}}\big)
+\]
+are independent of coarser scales, and independent between parents.
+Within a parent they are four independent normals of variance
+$g^2h^2/4$ with their mean removed.
+
+Let $I_h$ leave boundary half-link values equal to the old value on
+the parent link and give each internal half-link the average of its
+two parallel parent sides. This is interpolation by a vector field
+constant along a component's own coordinate and linear in the other
+coordinate on each square. Define the cross-link correction $S_h$
+by setting the log increments on the four inward spokes to
+$s_i$, with $s_0=0$, $s_i-s_{i-1}=\delta_i$, $s_4=s_0$.
+Thus $S_h$ is $2s_i/h$ with the sign of the orientation, and zero on
+the old sides. The field $I_h T_h+S_h$ has the same fine curl and
+boundary tangents as $T_{h/2}$. There is a unique vertex function
+$f_h$ zero on the outer boundary with
+\begin{equation}\label{eq:fgauge}
+ \nabla_{h/2} f_h= I_h T_h+S_h-T_{h/2}.
+\end{equation}
+This uses exactness of curl-free cochains on a square.
+
+\begin{lemma}\label{lem:smallgauge}
+Each scalar component of $f_h$ at a vertex has standard deviation at
+most $C h(1+|\log h|)^{1/2}$.
+\end{lemma}
+\begin{proof}
+Regard $\xi_{h/2}$ as a deterministic input $b$ with physical $L^2$
+norm. Then $\|S_h\|_2\le Ch\|b\|_2$. For a fine test $w$ zero on the
+boundary, let $w_0$ be its coarse vertex values and $Jw_0$ their bilinear
+interpolation. On each square, comparison of the finitely many differences
+on a $3$ by $3$ vertex array gives
+\[
+ \|\nabla_h w_0\|_2+\|\nabla_{h/2}Jw_0\|_2
+       +h^{-1}\|w-Jw_0\|_2\le C\|\nabla_{h/2}w\|_2.
+\]
+The discrete transverse differences of the components of $T_h$ have
+$L^2$ norm at most $C\|b\|_2$ by the cosine formula. The same bound holds
+for their along-component differences in the interior (use the first
+difference of a cosine). Hence the divergence of $I_h T_h$ on interior
+fine vertices has norm at most $C\|b\|_2$, by taking the differences
+of the two neighboring interpolants. This estimates the pairing with
+$\nabla(w-Jw_0)$. For $\nabla Jw_0=I_h\nabla_h w_0$ compare the fine
+and coarse inner products, assigning each parallel side half weight
+in its square. Their difference on a square is bounded by $C h^2$
+times the product of the two parallel-side differences of $T_h$ and
+$\nabla_h w_0$. The coarse pairing vanishes, and summation bounds the
+difference by $C h\|b\|_2\|\nabla_h w_0\|_2$. Consequently
+$\|\nabla f_h\|_2\le C h\|b\|_2$ by orthogonal projection. Point evaluation
+in the Dirichlet gradient norm costs at most $C\sqrt{1+|\log h|}$
+by the diagonal of the sine-series Green function. The operator norm
+of the resulting scalar functional, multiplied by $g$, is its standard
+deviation for the Gaussian input.
+\end{proof}
+
+\subsection{Coupling the heat bridge and controlling rare large links}
+We describe the coupling with independent auxiliary randomness in different
+unit cells, conditional on $Q$. All logarithms of group elements are
+shortest ones, with harmless measurable choices on the cut locus.
+
+\begin{lemma}\label{lem:bridge}
+Fix $\alpha=1/64$. If $|\log P|\le h^{1-\alpha}$, one can sample
+\eqref{eq:bridge} jointly with the Gaussian increments above so that,
+except on an event of conditional probability $C e^{-c h^{-2\alpha}}$,
+\[
+ \max_i|\log H_i-\tfrac14\log P-\delta_i|\le C h^{3/2}.
+\]
+\end{lemma}
+\begin{proof}
+Use the first three logarithms minus $\log P/4$, divided by $h$,
+in a fixed linear whitening of their Gaussian law. In a cube of
+radius $h^{-\alpha}$ in the resulting nine coordinates the logarithm
+of the fourth element is $\log P$ minus the sum of the first three
+logs, up to $O(h^{2-2\alpha})$, by smooth group multiplication.
+By the local heat formula and the exponential-coordinate Jacobian,
+the density on this cube is a constant times the standard normal
+density with relative error $O(h^{1-3\alpha})$. The tail outside
+the cube is $O(e^{-c h^{-2\alpha}})$. Indeed outside a sufficiently
+large fixed multiple of that cube use the global heat bound and the
+lower bound for $p_{g^2h^2}(P)$, absorbing its exponential cost by
+the larger radius. In the intervening annulus the same local expansion
+applies. For an invertible coupling take a Gaussian cube of radius
+$r=h^{-\alpha}$ and a bridge cube of the same probability. Its radius
+is between $r/2$ and $2r$ for sufficiently small $h$, by the same
+local density estimate on larger cubes and the Gaussian tails.
+Inside use successive conditional quantiles. Each one-dimensional
+density relative to the normal truncated at the bridge radius has
+ratio $1+O(h^{1-3\alpha})$, uniformly in the preceding coordinates.
+On $[-r/4,r/4]$ changing the Gaussian truncation from $r$ to the
+bridge radius changes each tail by a relative $O(e^{-c r^2})$.
+Thus the input quantiles there move by at most $C h^{1-3\alpha}$.
+Indeed at a given point the distribution functions differ by at most
+the relative error times the smaller tail probability, and the
+normal density dominates a fixed multiple of that smaller tail also
+after truncation, so inversion in log odds has bounded derivative.
+The complement of the smaller input cube has probability
+$O(e^{-c r^2})$. Rescaling and using the fourth log identity proves
+the bound. Match the two outer complements by conditional quantiles
+as well, which gives an almost everywhere invertible coupling since
+the laws have densities. All rules use measurable functions of the
+parent. The same unrestricted triangular quantile map, without a
+closeness estimate, can be used at the finitely many coarse levels
+or when the small-parent hypothesis fails.
+\end{proof}
+
+At each refinement use \eqref{eq:bridge} with this coupling when
+its hypothesis holds, and the unrestricted quantile map from the same fresh increments
+otherwise. For an old field $A_h=h^{-1}\log U_h$, choose $J_0$ to be
+the exponential of the interpolated inward log on its spoke, then
+solve successively for $J_i$ from the $H_i$. Finally make the vertex
+transformation $U_{xy}\mapsto e^{f_h(x)} U_{xy}e^{-f_h(y)}$.
+If this candidate field exceeds $(h/2)^{-3/4}$ in supremum norm after
+taking logs divided by $h/2$, make the additional gauge change below.
+This rule is applied only to internal vertices and does not change
+a boundary subedge.
+
+\para{An available replacement gauge}
+At mesh $h$ first trivialize the verticals and the bottom row by tree
+transport $k_x$ from the lower left corner. Each other horizontal
+link is conjugate to a strip holonomy of area at most $h$.
+The values of $k_x$ on the bottom and sides are controlled by the
+prescribed boundary geodesics. For two points on the top the distance
+between their $k$'s is at most a constant times their separation plus
+the angle of a strip loop of that width. Thus with $\beta=2/5$,
+the boundary $\beta$-Hölder constant of $k$, and the maximum angle
+of the other horizontal links divided by $h^\beta$, are bounded by a
+random $K$ with stretched exponential tail, uniformly over all meshes.
+For the boundary assertion use first the neighboring dyadic intervals
+on the top, with \eqref{eq:loop} and summation of
+$C2^j\exp(-c r^2 2^{j(1-2\beta)})$, then dyadic chaining.
+Top comparisons on coarser intervals persist at every finer mesh
+because the loop products are preserved up to conjugation.
+For the horizontal links use $C h^{-2}$ strips at each mesh and the
+same summability. On the boundary the metric between adjacent sides
+is comparable to the path metric locally.
+
+Extend these boundary values to the interior with Hölder constant
+at most $CK^C$. For a direct construction, the boundary image can
+be covered by $C(K/r)^{1/\beta}+4$ balls of radius $2r$ by partitioning
+the sides. Since $1/\beta<3$, some point of $S^3$ is at distance $r$
+from it for $r=cK^{-C}$ with large enough exponent and small prefactor
+(here and below a distance lower bound suffices).
+Stereographically project from that point, extend the three coordinates
+by the real Lipschitz extension formula for the metric $|x-y|^\beta$,
+and project back. Both required Lipschitz constants are polynomial
+in $1/r$. If the extension is $\widetilde k$, use
+$\widetilde k_x^{-1} k_x$ as the vertex transformation, relative to the
+input of this replacement. It preserves the boundary, and gives
+$\|A_h\|_\infty\le CK^C h^{\beta-1}$. All choices may be made measurably,
+for example by a countable search for the projection pole.
+
+\begin{proposition}\label{prop:gauge}
+In this sampling the link field in the cell is
+\[
+ A_a=a^{-1}\log U_a=T_a+R_a .
+\]
+There is a bound $K$ with stretched exponential tail, uniformly conditional
+on the unit edges, such that $\sup_a\|R_a\|_\infty\le K$ and
+\begin{equation}\label{eq:Rscale}
+ \|R_{h/2}-I_h R_h\|_\infty\le K h^{1/2}.
+\end{equation}
+In particular the step functions of $R_a$, extended by zero outside
+the cell, converge in $H^s(\R^2)$ for every $0\le s<1/2$.
+The analogous discrete norms are uniformly bounded by $C_s K$.
+\end{proposition}
+\begin{proof}
+Beyond a random mesh $h_0$ with $1/h_0$ of stretched exponential tail,
+the following hold at every finer level including $h_0$. All parent
+angles are bounded by $h^{1-\alpha}$, the bridge coupling succeeds,
+and
+\[
+ \|T_h\|_\infty+h^{-1}\|f_h\|_\infty+
+ h^{-1}\max|\delta_i|\le C h^{-\alpha}.
+\]
+These follow by \eqref{eq:loop}, the two lemmas and the union bound over
+$O(h^{-2})$ locations at each level. Also the replacement gauge, if
+used, meets the threshold $h^{-3/4}$, after decreasing $h_0$ by a
+random dyadic factor with the same tail property. Begin at a level
+where the threshold therefore holds.
+
+For a candidate refinement while $\|A_h\|_\infty\le h^{-3/4}$, expansion
+of the finite products of exponentials gives
+\[
+ \|A_{h/2}^{\rm cand}-I_h A_h-S_h+\nabla f_h\|_\infty
+ \le C h^{1/2}+C h(\|A_h\|_\infty+h^{-\alpha})^2 .
+\]
+Indeed the linearized parent log is the signed sum of its side logs,
+each child receives one quarter of that sum from interpolation, and its
+remaining linearized circulation is $s_i-s_{i-1}$. The choice on the first
+spoke fixes the additive freedom. The Taylor errors of the products,
+including the last vertex change, are quadratic in the small link logs
+and $f_h$. The bridge error is divided by $h/2$.
+Since $I_h$ is a supremum contraction, the right side plus the sizes
+of $S_h,\nabla f_h$ are $o(h^{-3/4})$ at the threshold. The next threshold
+is strictly larger by a fixed factor. After a deterministic decrease of
+$h_0$ there are no further replacements. By \eqref{eq:fgauge} the same
+estimate, with left side $\|R_{h/2}-I_h R_h\|_\infty$, now holds.
+Starting with $\|R_{h_0}\|_\infty\le 2h_0^{-3/4}$, the total increments
+while $\|R_h\|_\infty\le4 h_0^{-3/4}$ are at most
+$C(h_0^{1/2}+h_0^{-1/2}+h_0^{1-2\alpha})$. This closes the induction
+for sufficiently small $h_0$, proves the two claimed bounds thereafter,
+and earlier levels are absorbed using the compact angle bound and the
+Gaussian bounds on $T_h$.
+
+For the last assertion, repeated interpolation agrees with sampling
+the indicated piecewise linear vector components, using their values
+from the half-open cells at seams. The extension of an increment at
+mesh $h$ of supremum $b$ has $H^s$ norm at most $C_s b h^{-s}$,
+also for all finer step samplings. For example, the squared $L^2$
+translation difference at distance $r\le h$ is bounded by
+$C b^2 r/h$ by counting jump strips and using the slopes inside each
+square. The finer step sampling adds jumps of size at most $C b a/h$
+at spacing $a$ and obeys the same bound. Integrating the translation
+estimate proves the assertion for $s<1/2$. Fixed increments converge
+in $L^2$ and hence in any smaller such Sobolev exponent by interpolation.
+Summing \eqref{eq:Rscale} proves convergence. For the discrete norm use
+the Fourier transform of a step function on the first Brillouin zone,
+whose sinc factors are bounded below there.
+\end{proof}
+
+\para{Line transports}
+A transport along a fixed dyadic horizontal or vertical segment, once
+its endpoints are vertices, changes only by the two endpoint gauge
+changes at later levels. After the last replacement the sum of their
+angles is finite by the estimate on $f_h$. On dyadic subsegments of
+length $h$ lying on grid lines of that mesh, the limiting angle is
+bounded by $K h^{1-\alpha}$ from the link bound and this same sum.
+For segments on finer parallel lines, compare to the nearest such
+line by a strip and the two connecting segments. Equivalently,
+compare transports on successive grid approximations of any axis path
+of bounded length. Changing an endpoint or moving a parallel segment by
+one mesh step costs the angles of finitely many links and of strips of
+width at most $h$ with grid endpoints. There are polynomially many
+such strips at each mesh on a fixed compact set. By \eqref{eq:loop}
+their angles are bounded by $K h^\beta$ with stretched exponential
+tails. Split paths at unit lines when needed. Summing over finer
+levels gives uniform convergence of axis transports, with continuous
+limits in the endpoints of a fixed path pattern (finitely many horizontal
+and vertical legs). This applies also when the paths approach unit
+lines from either side because the prescribed boundary transports agree.

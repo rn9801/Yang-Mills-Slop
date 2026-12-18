@@ -1,0 +1,288 @@
+\section{A rate proportional to the Higgs scale}\label{rate:section}
+
+The localization in Section~\ref{ir:affine} was chosen to make the
+finite Taylor comparison simple. We can obtain a better lower
+bound on the decay rate by a different localization in
+\eqref{ir:two}. There are two improvements. Restricting a resolvent
+to a ball gives a length proportional to $r^{-1}\log(1/g)$.
+The smallness of the nonlinear terms allows a weight proportional
+to $\log(1/g)$ per tile in the connected expansion. The second
+improvement removes the logarithm from the correlation length.
+
+\begin{theorem}\label{rate:thm}
+For the terminal data of this construction one has
+\begin{equation}\label{rate:mixed}
+ |F_\Lambda(f+h)-F_\Lambda(f)-F_\Lambda(h)|
+ \le C\min\{|S(f)|,|S(h)|\}
+       e^{-c r\,\dist(S(f),S(h))}
+\end{equation}
+in the regime of Theorem~\ref{ir:theorem}. Both $c>0$ and $C$
+can be chosen independently of sufficiently small $g=g_*$, the
+volume and the microscopic cutoff. The conclusion also applies
+to the dependence on tests entering only through the regular
+error and forced families with the stated bounds.
+\end{theorem}
+
+\subsection{A local resolvent on an arbitrary active set}
+
+Use the sites and the ten coordinates per site of
+Section~\ref{ir:coordinates}. Write $d(x,y)$ for the periodic
+maximum norm distance of the sites of two coordinate indices.
+The unmasked Hessian $\mathcal H$ has the following bounds,
+\begin{equation}\label{rate:moment}
+  c_0 r^2\one\le\mathcal H\le C_0\one,\qquad
+  \sup_x\sum_y(1+d(x,y))^2|\mathcal H_{xy}|\le C_1 .
+\end{equation}
+The first part is \eqref{ir:coerc}. For the second part, the
+direct defect derivatives have bounded coefficients on fixed
+stencils. The additional positive rows at the vacuum apply
+the truncated flat kernels to the linearized defects, since
+the defects vanish there. Those kernels and their transposes
+have bounded exponential row sums by the estimates of
+Section~\ref{flat:section}. The weighted absolute sums multiply
+under matrix products, by the triangle inequality. For the
+other terms, polarize \eqref{ir:localH} on coordinate unit
+vectors $e_x,e_y$ using $e_x\pm e_y$. The absolute sum over
+corrections at this pair is bounded by
+\[
+ \frac r2\sum_{i,d}c_{id}(|Y_d(e_x)|^2+|Y_d(e_y)|^2)
+ \le C r\mathcal P .
+\]
+There are at most $C(1+B)^3$ choices of $y$ for a fixed $x$.
+Their contribution to the second moment is $O(r(1+B)^5\mathcal P)=o(1)$.
+This proves \eqref{rate:moment} with fixed constants. In particular
+the second moment does not cost a growing power of $\log(1/g)$.
+
+For any subset $J$ of sites write $H_J=\mathcal H_{JJ}$,
+$A_{J,s}=H_J+s\one$, $s\ge0$. All estimates in
+\eqref{rate:moment} are preserved under compression. Let $\phi$
+be real diagonal with $|\phi_x-\phi_y|\le\alpha r d(x,y)$.
+The Hermitian part of $e^\phi A_{J,s}e^{-\phi}$ differs from
+$A_{J,s}$ by the matrix with entries
+\[
+       (\cosh(\phi_x-\phi_y)-1)(H_J)_{xy}.
+\]
+The row and column sums of its absolute values are at most
+$C\alpha^2 r^2$ since $rB=o(1)$. Choose $\alpha>0$ small
+and fixed. The real part of the quadratic form is bounded below
+by $(s+c_0 r^2/2)\|v\|^2$ on a vector $v$, giving the same
+lower bound $s+c_0 r^2/2$ on the smallest singular value.
+Setting $\phi_z=\alpha r d(z,y)$ gives
+\begin{equation}\label{rate:res}
+       |(A_{J,s}^{-1})_{xy}|
+            \le \frac C{r^2+s}\,e^{-\alpha r d(x,y)} .
+\end{equation}
+The use of the Hermitian part is important. The entire perturbation
+of the conjugated matrix need only be of first order in $r$.
+
+Set
+\[
+  l_1=\lceil A r^{-1}\log(1/g)\rceil,\qquad
+  D_1=20(l_1+B)
+\]
+with $A$ fixed sufficiently large. Thus $D_1\le r^{-2}$ for
+small $g$ and $D_1\le C_A r^{-1}\log(1/g)$. Keep the same
+frozen sites $Y$ and active set $I$ as in
+Section~\ref{ir:holes}. In what follows $H=H_I$,
+$A_s=H+s\one$. For $x\in I$ take $J_x=I\cap B_{l_1}(x)$
+including every component at each site. Set
+\[
+ (Q_s)_{xy}=
+ \begin{cases}
+  (A_{J_x,s}^{-1})_{xy},&y\in J_x,\\
+  0,&y\notin J_x,
+ \end{cases}
+ \qquad R_s=\one-Q_s A_s .
+\]
+Here and below the identity acts on the active space. In
+formulas using the entire index set, extend every matrix by
+zero on the deleted coordinates. We allow the empty active
+space using the empty determinant one.
+
+For $y\in J_x$ the residual entry vanishes. Otherwise its
+only possible terms are
+$-(A_{J_x,s}^{-1})_{xz}H_{zy}$ with $d(x,z)>l_1-B$ and
+$d(x,y)\le l_1+B$. By \eqref{rate:res} and the column bound
+in \eqref{rate:moment}, their sum is bounded in absolute
+value by $C e^{-\alpha r(l_1-B)}/(s+r^2)$. There are at
+most $C D_1^3$ entries in each row and column. Increasing $A$
+once, we get
+\begin{equation}\label{rate:small}
+ \max\{\|R_s\|_\infty,\|R_s^t\|_\infty,\|R_s\|_{2\to2}\}
+                   \le g^{420}/(1+s).
+\end{equation}
+The row of $Q_s$ queries the deletion set only in $B_{l_1}(x)$.
+That of $R_s$ needs only $B_{l_1+B}(x)$. The entries of
+$\mathcal H$ before compression are independent of the deletions.
+
+Let $Q_s^+=(Q_s+Q_s^t)/2$. Replace the matrices of
+Section~\ref{ir:affine} by
+\[
+        G=Q_0^+,\qquad
+        M=\frac1\pi\int_0^\infty s^{-1/2}Q_s^+\,\dd s .
+\]
+The unsymmetrized error equals $-R_s A_s^{-1}$. The norm of
+the symmetrized error is no larger. Using
+$\int_0^\infty s^{-1/2}(x+s)^{-1}\dd s=\pi/\sqrt{x}$
+for $x>0$, we obtain, in Euclidean operator norm,
+\begin{align}
+ \|G-H^{-1}\|+\|M-H^{-1/2}\| &\le g^{418},\qquad
+                   c\one\le M\le C r^{-1}\one,\notag\\
+ \|\Delta\|+\|\one-HG\|&\le g^{415},\qquad
+                    \Delta=MHM-\one .\label{rate:approx}
+\end{align}
+Both $M,G$ have range $l_1$ and a row uses deletions within
+$2l_1$ of its site. This includes the transpose in $Q_s^+$.
+
+The row bounds \eqref{ir:rows} hold again. For $M,G$ use
+Cauchy--Schwarz with the range $D_1$. For $H^{-1}$ use
+\eqref{rate:res}, giving $C r^{-5}$. For $M^{-1}$ use the
+same geometric series as in Section~\ref{ir:affine}, each
+$j$th power having range $jD_1$ and norm at most $e^{-crj}$.
+The change \eqref{ir:change} thus gives the product restriction
+on $Z$ and the broad chart \eqref{ir:broad} without changing
+any powers of $r$. The equality \eqref{ir:qidentity} only
+requires symmetry of $M$. Its linear term is at most
+$g^{400}|Y|$ in absolute value, using the range bound, the
+$B$-collar support of $f$, $\|f\|_\infty\le\mathcal P t/r$
+and $\|Z\|_\infty\le r^{-20}$. The quadratic error with
+$\Delta$ has absolute sum at most $g^{400}$ through a site
+before extension to tile neighborhoods. The shift and its
+boundary energy split over deleted sets separated by more
+than $10D_1$ by the stated ranges. Lemma~\ref{ir:boundary}
+applies to this shift as to any real one.
+
+\subsection{The determinant cost and the logarithmic tile weight}
+
+The cost of a deletion must still be proportional to $|Y|$.
+For $k\ge1$ define
+\[
+ \mathcal L_0(I)=\int_0^\infty\Tr\big((1+s)^{-1}\one-Q_s\big)\,\dd s,
+ \qquad P_k(I)=\int_0^\infty \Tr(R_s^k Q_s)\,\dd s .
+\]
+Each diagonal contribution to $\mathcal L_0(I)$ is the corresponding
+diagonal entry of $\log H_{J_x}$. The scalar resolvent identity
+for the logarithm, $A_s^{-1}=(\one-R_s)^{-1}Q_s$, and
+$\det(\one+\Delta)=(\det M)^2\det H$ give
+\begin{equation}\label{rate:det}
+ \log\det M=-\tfrac12\mathcal L_0(I)
+       +\tfrac12\sum_{k\ge1}P_k(I)
+       +\tfrac12\Tr\log(\one+\Delta).
+\end{equation}
+
+Expand each trace of $R_s^k Q_s$ into closed paths of $k+1$
+matrix indices and integrate $s$ within each path coefficient.
+By \eqref{rate:small} and \eqref{rate:res} its magnitude is at most
+\[
+ C g^{420k}\int_0^\infty
+    \frac{\dd s}{(1+s)^k(r^2+s)}
+       \le C(1+|\log r|)g^{420k}.
+\]
+The logarithm involving $\Delta$ has a power series with the
+corresponding path bound $g^{415k}$ at order $k$. Each path
+uses a chain of $O(k+1)$ balls of radius $C D_1$ and its steps
+move by at most $D_1$. As in Section~\ref{ir:rank}, at most
+$C(k+1)(C D_1^3)^{k+2}$ such labels at order $k$ can meet a
+given $D_1$-ball, even after extension of the supports by
+$100D_1$. These bounds justify the expansions and give total
+absolute weight at most $g^{400}$ through a ball, even with
+a factor $g^{-(k+1)}$ on the terms of order $k$.
+
+To bound the first term of \eqref{rate:det}, interlace the
+eigenvalues of $H$ with those of $\mathcal H$. The full
+logarithmic trace minus the compressed one lies between the
+sums of the least and greatest $10|Y|$ eigenvalue logarithms
+of the full matrix. Hence
+\[
+ |\Tr\log H-\Tr\log\mathcal H|
+ \le 10|Y|\max\{|\log(c_0 r^2)|,|\log C_0|\}.
+\]
+A path in the difference of the two $P_k$ sums can change only
+if its deletion queries encounter $Y$. Its total contribution
+summed over all paths and $k$ is bounded by $2g^{400}|Y|$.
+Since $\Tr\log H=\mathcal L_0(I)-\sum_{k\ge1} P_k(I)$,
+\begin{equation}\label{rate:rank}
+ |\mathcal L_0(I)-\mathcal L_0(\Lambda)|
+                         \le C(1+|\log r|)|Y|.
+\end{equation}
+This difference splits additively between groups of deletions
+separated by more than $2D_1$, by the individual diagonal
+formulas. Apply the bound for each group on its own. This
+is the only mandatory determinant cost after extracting
+$-\tfrac12\mathcal L_0(\Lambda)$. The paths from the remaining
+two terms of \eqref{rate:det} are optional labels.
+
+We prove Theorem~\ref{rate:thm} using the same exact expansion
+as in Section~\ref{ir:cluster}, with tiles of side between
+$D_1$ and $2D_1$. The short terms satisfy \eqref{ir:vsize}
+since the broad chart is unchanged. The far-tile variance
+estimate uses
+$\|H^{1/2}M\|^2=\|MHM\|\le1+g^{415}$,
+so \eqref{ir:rare}--\eqref{ir:prob} hold with $D_1$.
+The entire frozen region still has size at most
+$C B^3|\mathcal D|$. The cost \eqref{rate:rank}, the linear
+error of \eqref{ir:qidentity} and the same quadratic boundary
+bound give \eqref{ir:frozen}. No volume factor $D_1^3$ is
+charged to the deletion of a single site in that estimate.
+The finite dependencies of all the new formulas lie in the
+indicated tile extensions, so the same component factorization
+gives \eqref{ir:abstract}.
+
+Let $s_i$ be the connected tile size of a label, with these
+new supports. There is a constant $C_2$ such that
+\[
+ s_i\le C_2\begin{cases}
+      1,&\text{short term, quadratic error or rare tile},\\
+      k+1,&\text{determinant path at order } k,\\
+      1+(R/D_1)d_R(X_i),&\text{regular error or forced label}.
+          \end{cases}
+\]
+For the last assertion take a connected cover by $m=d_R(X_i)$
+balls of radius $R$. Join their centers by a spanning tree
+with steps of length at most $2R+1$. Traverse this tree
+in both directions and subdivide the resulting walk of length
+at most $C R m$ into at most $1+C R m/D_1$ parts of length
+at most $D_1$. The whole extended support is covered by balls
+of radius $C D_1$ centered at the starts of these parts,
+including the single center for a trivial tree. The tiles
+meeting these balls form a connected cover. This argument
+also works in periodic distance.
+
+Take $\theta=\theta_0\log(1/g)$ with $0<C_2\theta_0<1/40$.
+For the inherited labels,
+\[
+ e^{\theta s_i}\le g^{-1/40}e^{a d_R(X_i)/2},
+\]
+since $R\log(1/g)/D_1=O_A(rR)=o(1)$, where $a$ is the
+input width of Section~\ref{ir:assumptions}. For a tile
+hit and given $m$ there are at most $C D_1^3(1+m)^3$ possible
+anchors, paid for by the remaining width. The short and rare
+labels cost $g^{-1/40}$ in this weight and the paths cost
+$g^{-(k+1)/40}$. Consequently a bound on the left hand side
+of \eqref{ir:hits} is
+\[
+ C D_1^3 g^{-1/40}
+       \big(g^{9/10}+g^P+e^{-c g^{-\eps}}+
+                         e^{-c g^{-2\eps}}\big)+g^{390}=o(1).
+\]
+Here $D_1^3\le r^{-6}$ and the constants absorb the convergent
+sum over $m$. The calculation allows complex probes on the
+same norm ball and bounded probe factors carried in $E,K$.
+
+The two rooted-tree recursions need only $\eta_g<\theta/4$.
+Thus \eqref{ir:span} holds at this growing $\theta$. In each
+mixed list, the union of connected tile covers of the polymers
+is connected and meets both source sets. Its diameter, including
+the unit cubes of the sources, is at most
+$C D_1\sum_\gamma s(\gamma)$, since the sum is at least one.
+It follows that
+\[
+  \frac\theta4\sum_\gamma s(\gamma)
+       \ge c\,\frac{\log(1/g)}{D_1}\dist(S(f),S(h))
+       \ge c' r\,\dist(S(f),S(h)).
+\]
+Summing through the smaller source set proves \eqref{rate:mixed}.
+We have used the new representation solely to bound an exact
+finite-volume difference. The local limits and the stationary
+comparison may still be taken using Theorem~\ref{ir:theorem}.
+\hfill$\square$

@@ -1,0 +1,399 @@
+\section{Matching the two block calculations}\label{match:section}
+
+The analytic part of the exact integration must be replaced by
+the prescribed short action. This requires an error estimate
+on good sets, a calculation after summation over translations
+and a local identity with the indicators present.
+
+Choose the order $N$ in Theorem~\ref{gas:theorem} greater than
+both $K+4$ and $(P+30)/\delta$, before choosing $L$. Write
+$\mathcal U$ for the signed exponents \eqref{gas:bulk},
+$\Phi'$ for the new signed correction exponents of
+Proposition~\ref{rep:prop}, and $\mathcal C$ for the signed
+pure coefficients recorded by the formal step. Define
+$\mathcal C$ from the remaining signed logarithm \emph{after}
+the removal of the entire scalar \eqref{gas:scalar}, so the
+flat determinant at $j=1,d=0$ is excluded. Include the other
+field-independent coefficients through the retained grades.
+A normalization can depend on $\rho$.
+Classical constants which complete a square at the vacuum
+are always kept inside their polynomials.
+
+\begin{proposition}[Short-action replacement]\label{match:prop}
+The exponent $\mathcal U$ with its good indicators can be
+replaced in the exact density by the following contributions,
+with a change of forced family as in Section~\ref{gas:attachment}.
+\begin{enumerate}
+\item The prescribed $\Phi'$ with their own good indicators.
+\item The scalar $\mathcal C$, summed over the output lattice
+without indicators.
+\item An additional regular family of anchored norm at most
+$g^{P+5}$.
+\end{enumerate}
+The new regular terms and the exponents used to change the
+forced family are independent of the incoming $E,K$. The change
+preserves the suppressed bound and the suppressed difference
+estimate for the forced family. All terms have the stated
+source supports, with the estimates valid also in the one-mark
+norm of Theorem~\ref{gas:theorem}. The local changes are
+continuous at fixed scale as in Section~\ref{gas:continuity}.
+For a nonconstant affine mark these are local estimates on
+lifted stencils. The equality after translation summation
+is for the subtracted response on the cover, as justified
+in Proposition~\ref{rot:transfer}.
+\end{proposition}
+
+\subsection{Local Taylor error on regular sets}\label{match:error}
+
+Each connected term of \eqref{gas:bulk} has a numerical box of
+radius $C_{L,N}b^2$ and an indicator support within radius $C_N R'$.
+Enlarge them by fixed factors, using the first rule of
+Section~\ref{gas:attachment}. Apply that rule first to the original
+terms of $\mathcal U$ and $\Phi'$. Their hit sums are small by
+\eqref{gas:psi} and Proposition~\ref{rep:prop}. Thus we may use
+one good box containing the numerical arguments of a connected
+term and all paths to its anchor. Include the old tested sites in
+each enlargement. We call a bound $C_L(1+b)^C$ a polynomial cost,
+with all finite orders fixed. Hit sums incur such costs by
+absolute summability of the analytic arrays. A box of radius a
+fixed multiple of $R'$ has bounded cover cost at this scale.
+
+Use one path gauge from the anchor for an entire connected
+list, rotating a shared fluctuation block in exactly the same
+way on every occurrence. Each contracted coefficient retains
+the full color contractions. The coarse link logarithms are
+bounded by $C_L(1+b)^C t'$ and scalar components by
+$O_L((g')^\nu)$. Write $Y=gZ$ for the independent fluctuation.
+Then $|Y_i|\le C_L t$ under the bounded law. After removing
+the explicit coupling powers, the formulas are analytic in
+these variables and $\rho$ on polydiscs with inverse radii and
+bounds of polynomial cost, by Sections~\ref{gas:guards}
+and~\ref{alg:paths}. External factors are polynomials in source
+evaluations or derivatives. Leave them at their actual arguments
+at first.
+
+The number of vertices can be larger than the number of derivatives
+available on a source. Expand \emph{only} the dynamic variables,
+$\rho$ and $Y$, assigning $\rho$ weight two, through a fixed
+order $D_0$ satisfying
+\[
+ \nu D_0>2N+P+K+100.
+\]
+A Cauchy estimate on a common dilation bounds the remainder by
+$C_L(1+b)^C g^{\nu(D_0+1)}$ before multiplying by explicit coupling
+powers. The worst such power costs $g^{-2N}$. The mark norm
+absorbs the additional $g^{-2}$ in the marked position factor.
+This gives $O(g^{P+20})$ in local sums, also for the output
+representatives. At a fixed order the number of variables and
+hence the coefficient sums cost only a polynomial.
+
+Before taking moments discard the unmarked source-free classical residual
+jets of degree below three. They are exponentially small by
+Section~\ref{energy:jets} and Lemma~\ref{gas:jets}, including the
+row square of the shifted affine mean. Use the whole homogeneous
+polynomial of each such vertex in its common patch coordinates,
+including $Y$. It vanishes with its first variation at constant
+vacua, separately at each degree, since the original vertex does
+so for all scaled vacua. Thus this deletion preserves that property.
+It changes the result by at most a polynomial times
+$g^{-2N} e^{-c_L b}$, which goes into the regular error.
+
+
+Replace the bounded law by the full Gaussian for the polynomials,
+with error $O(g^{P+20})$ by Lemma~\ref{gas:jets}.
+In a connected contraction of $k$ vertices with $e$ pairs let the
+input powers be $g^{2j_i-2}$. The factors $Y=gZ$ supply $g^{2e}$.
+The remaining power is $g^{2j-2}$ with
+\begin{equation}\label{match:loops}
+ j=\sum_i j_i+e-k+1\ \ge\ 0 .
+\end{equation}
+The connected pairings formula is an identity of finite moments.
+The worst negative power remaining when we expand the external
+positions is just $g^{-2}$.
+
+Now Taylor translate all source arguments to a designated output
+anchor, using \eqref{formal:taylor}. The native bounds are
+\begin{equation}\label{match:tests}
+ \|\partial^\alpha z\|_\infty\le g^4 (g^\nu)^{|\alpha|},
+ \qquad
+ \|\partial^\alpha \xi\|_\infty\le g^2 (g^\nu)^{|\alpha|}.
+\end{equation}
+The same inequalities at output use $g'$.
+In translating a product, stop as soon as its grade would exceed
+the cutoff. Use the integral Taylor remainder by expanding all
+displacements with one parameter or successively one factor at
+a time with the remaining derivative budget. No source derivative
+of order greater than $K+2$ is required in the ordinary calculation.
+In the marked calculation there is also room for the derivative of
+a rotated source. If a product already has excessive grade, use
+\eqref{match:tests} at its given positions. A term of grade $d+2j$
+after \eqref{match:loops} costs at most
+\[
+ C_L(1+b)^C g^{\nu(d+2j)-2}
+\]
+on a good box, including the action multiplier. The norm of a
+mark compensates its possible negative weight, by its native
+scaling as in \eqref{rot:barebound}. The bound with the first
+omitted grade applies to each Taylor remainder, including later
+reanchoring. Replacing $g$ by $g'$ incurs fixed constants.
+All these omitted terms cost $O(g^{P+20})$. The support includes
+the full segments of the Taylor remainders.
+
+At this point all kept lists have polynomial coefficient sums per
+anchor after removal of the powers $g^{2j-2}$. There is an extra
+local property at $j=0$ with no sources or mark. Use each tree
+contraction as a single term and group its entire homogeneous
+coefficient, including the powers of $\rho$. It vanishes with its
+first variation on all flat constant vacua. For $k=1$ this follows
+from the row formulas and the input representatives. For $k>1$
+it follows from the two leaf derivatives in the argument following
+Lemma~\ref{gas:jets}. At degree four the value is zero even at
+an arbitrary constant field off the shell. For two cubic vertices
+each leaf derivative is zero there. With more vertices the
+lowest remaining degree is $k+2>4$. Every homogeneous tree term
+starts at degree at least three. Passage to independent face
+coordinates preserves these tests. First site derivatives can
+be checked at $U=1$, and the independent face derivatives vanish
+by color. Hence Lemma~\ref{rep:two} applies to each grouped
+term. This uses the actual short paths and the polynomial mean,
+with the negligible quadratic jets already deleted.
+
+
+\subsection{Identification after summing over translations}
+\label{match:jets}
+
+Remove good indicators only for this calculation. Through all
+retained grades each translation kernel of
+\begin{equation}\label{match:difference}
+      \mathcal U-\sum\Phi'-\mathcal C
+\end{equation}
+in the quotient of Section~\ref{alg:section} has norm at most
+$C_L e^{-c_L b}$ before multiplying by its power of $g'$. This
+refers to the preceding Taylor polynomials expressed back in
+ordinary potential variables. Fixed position moments are allowed
+at a reduced rate.
+
+To prove the assertion use the full paths and matrix functions,
+full Gaussian and untruncated input jets. The replacements have
+the stated accuracy by Lemma~\ref{gas:jets} and
+Proposition~\ref{rep:prop}. Fix a period first. The empty-sector
+formulas are used for germs at zero. There the rooted conditional
+Hessian is positive, and the linear part of the affine mean is the
+stationary column in relative coordinates by \eqref{gas:flat-rows}.
+The change of variables
+\[
+ a=-A^{-1} j_{\rm aff}+g A^{-1/2} Z,\qquad
+ j_{\rm aff}=\mathscr L^* f
+\]
+uses $A$ for the affine precision. It gives the Gaussian
+normalization and a log Jacobian $-\tfrac12\log\det A$.
+The flat part is already counted in the scalar. The last two
+terms of \eqref{gas:affine-difference} vanish for the full matrix
+functions. The remaining affine square, differences of rows,
+Haar logarithm and incoming exponents give exactly the list of
+Section~\ref{gas:guards}.
+
+
+This is an equality of integrals in the flat chart with a smooth
+interior localization as in Section~\ref{formal:map}. The
+finite-order derivative argument there proves equality of its
+coefficients with those from the stationary prescription.
+Equivalently, work first with finite Taylor polynomials of the
+input kernels and full matrix functions at the chosen period.
+The coefficients to any fixed order are unchanged by sufficiently
+high Taylor truncations. No common complex domain for arbitrary
+path lengths is required.
+
+There are enough connected moments in \eqref{gas:bulk}. With
+the full linear identities, each ordinary vertex after the
+Gaussian extraction has grade minus two at least one. This
+includes the logarithmic Jacobian after its flat value is removed.
+An inserted vertex with a factor of weight $-1$ has grade minus
+two at least $-1$, since a dynamical invariant starts with at
+least two fields. Pure inserted constants are taken separately.
+With at most one such vertex, \eqref{formal:grade} shows that
+$N$ suffices. Ordinary input grade $K$ suffices to compute the
+marked output through $K-1$. Omitted input terms cannot descend
+to a retained grade.
+
+Converting $g$ to $g'$ costs $L^{1-j}$ at loop index $j$.
+The regular branch of the base was already extracted. The
+remaining answer is $\sum\Phi'$ with the recorded contacts
+and constants, up to the output path truncation. This includes
+all powers of the independent parameter $\rho$ before completing
+the classical vacuum polynomials. Pure contacts use the translation
+quotient with $s=0$. The external Taylor operations are compatible
+with substitution by \eqref{formal:taylor} and the group law on
+jets. This can be checked on independent polynomial jets and
+extended by the product rule.
+
+
+To pass to translation kernels on the cover take the period to
+infinity at fixed scale, lifting the connected products as in
+Lemma~\ref{gas:jets}. All winding discrepancies in that comparison
+cost the exponential of minus a fixed multiple of the period.
+The actual short polynomials already evaluate on injective lifts.
+This proves the claim on every admitted period for the ordinary
+calculation. For a marked coefficient use independent periodic
+source arguments first. On the cover specialize the lifted local
+jet arrays to the affine rule. A numerical affine field with
+nonzero slope cannot be identified across a periodic seam.
+
+\subsection{The local identity with switches present}\label{match:local}
+
+We give the last step of the proof of Proposition~\ref{match:prop}.
+It is important here to change a good-set switch only on a quantity
+that has already been bounded on the old good domain.
+
+First put the pure terms of $\mathcal C$ under good indicators,
+recording the corrections at flags. All these pure terms are small.
+The field-free Gaussian normalization of zero grade minus two
+is accounted for separately. A non-constant contribution to the
+remaining ordinary list has positive grade minus two. At tree
+order and zero sources the local scalar constants that complete a
+square are already included with their own polynomial. All other
+pure terms are of positive loop order with an external small
+factor, a positive power of $\rho$, or a positive power of $g$.
+For the marked terms use the marked norm.
+
+Consider the local difference \eqref{match:difference} through
+the retained grades at a fixed loop index. Its finite lists are
+translated over the lattice. Use a common box about each lattice
+translate containing all stencils in that list and all their
+indicator supports. The extension costs the flag corrections of
+Section~\ref{gas:attachment}. For the ordinary source-free tree
+terms this uses the grouped bound of Lemma~\ref{rep:two}. Every
+other term has a small hit sum by \eqref{match:tests} or its
+positive loop order and a dynamical argument. Keep each Taylor
+remainder already estimated in its own good domain.
+
+
+In the common box expand in independent transported faces and
+sites as in Section~\ref{alg:paths}. Work by increasing dynamic
+degree, keeping the full allowed external derivative order at
+each step. For unmarked source-free tree terms use increasing
+homogeneous degree with $\rho$ of weight two. The inductive
+operation is as follows.
+\begin{enumerate}[label=(\alph*)]
+\item At the first remaining degree let $f$ be the aggregate
+polynomial at one lattice translate before the common indicator.
+For each choice of slots its coefficient $T$ after summing
+translates and evaluating on $F=d_1 A$ is exponentially small
+by Section~\ref{match:jets}. It belongs to the image of $I$
+since $f$ provides a preimage. Use the bounded lift of
+Lemma~\ref{alg:lift} and realize the answer on paths. In the
+unmarked source-free tree case choose the lift with vacuum cancellation and the
+degree-four condition by Lemma~\ref{rep:local}. Indeed at this
+degree the translated scalar value and the first variation at
+constant fields are unchanged by the linear lift. Include any
+constant-only term at this degree with the other powers of
+$\rho$ in that test. The realized small lift costs a polynomial
+times $e^{-c_L b}$ even after the factor $(g')^{-2}$. Retain it
+in the regular error with its good indicator and subtract it.
+For pure external terms use the bounded complement to the total
+derivatives.
+
+
+\item The remaining $f$ at this degree has zero translation
+coefficient on curls. Write it as a sum of unit differences
+and cube terms by Lemma~\ref{alg:lift}(ii) and translation
+telescoping. For unmarked tree terms without sources use
+Lemma~\ref{rep:divergence}. These are identities on the
+independent face arrays before substitution of actual transports.
+Realize a unit difference by translated paths on the two copies
+of its primitive. At the current order they give exactly its
+two leading polynomials. The cube terms use the paths in
+Section~\ref{alg:paths}.
+
+To apply the difference identity on actual external functions,
+use exact translated evaluations for the second term. Taylor
+replacement by the formal translation contributes only the
+previously estimated remainder. To apply it with indicators,
+choose a box for each primitive which contains both old
+indicator boxes when these are viewed from that primitive's
+anchor. Change each occurrence to this box in its own translate.
+The resulting differences sum to zero, including their
+indicators. The change to the larger boxes gives only forced
+attachments on the old domains. To check the smallness of a
+primitive, at positive loop order note that the operations
+preserve the number of fields in its leading term. An ordinary
+pure scalar with no small factor cannot occur in a translation
+difference except as an irrelevant constant primitive, which
+can be set to zero. At tree order with sources, \eqref{match:tests}
+and the remaining dynamical factor suffice. At marked order
+the extra factor $g^{20}$ suffices. In the unmarked source-free
+classical action Lemma~\ref{rep:two} applies to the modified
+primitives of Lemma~\ref{rep:divergence}, with the following
+single exception.
+
+
+For $(\mathcal T_i-1)w_o^2$ at degree four, the two terms
+still have a common indicator. Replace the difference by that
+of \eqref{rep:clip} and use the unmasked identity summing to
+zero. On the failure of the common indicator, if the edge has
+$|D H|\le t'$ the necessary correction is bounded by
+$C_L(1+b)^C (g')^{\nu-2\eps}$ by \eqref{rep:lip}. Otherwise the
+edge itself is flagged. Assign the correction to its initial
+vertex. Its absolute value, summed at that vertex, is at most
+\[
+ C_L(1+b)^C (g')^\nu \frac{t'}{(g')^2}|D H|
+\]
+per outgoing large edge. This is an arbitrarily small fraction
+of the reserve in \eqref{gas:localcharge}. The support neighbors
+used to make this assignment are included. Thus no large
+classical scalar constant was moved across an indicator alone.
+
+\item The remainder is again a sum of invariant analytic
+expressions. The difference between the original paths and
+the realized paths increases the degree by at least one.
+The realized cube relations gain a degree by the product
+identity on the cube. Hence in the common path coordinates
+the lowest remaining degree has strictly increased. The next
+translation coefficients remain exponentially small. Exact
+unit differences give zero in the quotient at every order,
+and the subtracted lift has exponentially small jets at every
+required order. Cube and path remainders are kept together
+with all their higher coefficients. In the unmarked source-free tree case the
+new local functions still have vacuum cancellation since
+every subtracted primitive, including $w_o^2$, has it. The
+degree-four off-shell condition is unchanged, as differences
+of the exceptional primitives vanish on constant fields.
+The rest of the primitives obey it individually. The
+small lift has the same condition. No lower term containing
+a transport change or a cube sum can create a constant-field
+value at a higher degree.
+\end{enumerate}
+
+
+At every operation first enlarge the box on the still grouped
+old expression if further paths are needed. Its bound follows
+by applying the same estimates on the old domain, before
+introducing the further paths. After a subtraction any remaining
+local Taylor series on the enlarged box has polynomial coefficient
+bounds through each fixed order and an inverse-polynomial radius
+of analyticity. This follows inductively from the path argument
+and the finite-range bounds on all algebraic operations. A
+unit difference whose primitives were put under separate
+translated indicators was removed as a whole. Its analytic
+subtraction in the remaining expression is calculated with the
+old common indicator. The mismatch has already gone to the
+forced family. Thus the inductive local argument does not
+assume equality of flags on two translates.
+
+The operation stops after a fixed finite number of degrees.
+All remaining terms through the cutoff have been removed
+locally. Evaluate the analytic remainders in the path gauge.
+Section~\ref{match:error} bounds the higher degrees, with
+the same estimates for the actual remainders of the external
+Taylor formulas. The errors with small coefficients, including
+the corrections in passing between analytic and polynomial
+charts, have total anchored norm at most $g^{P+5}$ after
+absorbing the fixed polynomial losses. The numerical radii
+are bounded by $C_{L,K,N} b^2$ and the indicated good boxes
+by a fixed multiple of $R'$. All the changes to the forced gas
+are now made by Section~\ref{gas:attachment}, using the charge
+rule for the exceptional differences. The operations on local
+coefficients are continuous linear maps, finite products,
+integrals with the indicated bounds, and combinations of
+fixed field tests. They require no differentiation of a flag.
+This proves Proposition~\ref{match:prop}. \hfill$\square$

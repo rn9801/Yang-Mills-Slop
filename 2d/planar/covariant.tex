@@ -1,0 +1,293 @@
+\section{Comparison of the continuum densities in two frames}\label{app:cov}
+In this appendix all lengths and couplings are physical in the
+units of Appendix~\ref{app:grid}. The torus is fixed. We compare
+the limiting densities relative to its common pure gauge law.
+Suppress the dependence of constants on its size. This comparison
+uses \emph{unnormalized} densities with deterministic vacuum
+constants tracked up to a multiplicative constant independent of
+the fields.
+
+\subsection{Regularity of the change of frame}
+We need slightly better Sobolev control than the direct Hölder
+bound in \eqref{eq:gchange}. The piecewise transverse field has
+$\operatorname{div}T\in H^{-3/4}$ on the torus, almost surely.
+Within each square it is divergence free. The normal trace at,
+say, the left side is a sine series in the tangential coordinate,
+whose coefficient at $k\ge1$ has variance bounded by
+\[
+ C\sum_{l\ge0}\frac{k^2}{(k^2+l^2)^2}\le C/k .
+\]
+This follows directly from the continuum cosine stream.
+Thus it belongs in mean square to the negative sine norm of
+order $-1/8$. The restriction of an $H^{3/4}$ test to the side
+has the positive sine norm of order $1/8$ bounded by its
+$H^{3/4}$ norm. Indeed the trace has order $1/4$ on the side
+and odd reflection is bounded on fractional orders below $1/2$.
+For the latter weaker estimate the endpoint integrals
+$\int_0^1 |f(x)|^2(x^{-1/4}+(1-x)^{-1/4})\,\dd x$ are bounded
+by the one-dimensional $H^{1/4}$ to $L^4$ inequality.
+Integrate by parts on finite stream sums and pass to the limit.
+Since the remainder is in $H^{1/4}$, this proves
+$\operatorname{div}A\in H^{-3/4}$; the same holds for $A'$.
+
+Here and below a dyadic decomposition of a distribution on the
+torus uses smooth annular Fourier cutoffs $\Delta_j$ at $2^j$ and
+their low sums $S_j$. They can be obtained by differencing two
+rescalings of a smooth ball cutoff. Their kernels have uniformly
+bounded $L^1$ norms, with first derivatives of $L^1$ size $O(2^j)$,
+by periodization of Schwartz functions. Sobolev norms are equivalent
+to the weighted squared sums of the pieces by Plancherel.
+For $H\in C^{.9}$, $A\in H^{-1/16}$ and the preceding divergence
+estimate, one has $\operatorname{div}(HA)\in H^{-3/4}$.
+In $\sum_j (S_{j-4}H)\Delta_j A$ the divergence on $A$ uses the
+annular support and the given bound. A derivative falling on the
+low factor costs $C2^{.1j}$ in supremum norm and
+$\|\Delta_j A\|_2\le C2^{j/16}$. The other products, with $H$
+at frequency at least a fixed multiple of the frequency of $A$,
+sum in $H^{1/4}$ even before taking divergence: the bound per
+high $H$ shell is $C2^{(.25-.9+1/16)j}$. The argument applies
+also to $A'H$. Thus from
+$\dd H=HA-A'H$ and the torus Laplacian,
+\begin{equation}\label{eq:hreg}
+ H\in H^{5/4},\qquad \dd H\in H^{1/4}.
+\end{equation}
+
+We record two other estimates. Almost surely
+$\|\Delta_j A\|_\infty\le C(\omega)2^{j/50}$.
+For the stream sum this follows by bounding the pieces with
+$b\le 2^j$ by \eqref{eq:streams} and integrating the higher pieces
+by parts against the cutoff kernel. Its first derivative in $L^1$
+and its integral over any side are $O(2^j)$, hence the high
+sum costs at most $C2^j\sum_{b>2^j}b^{-1+\eps}$. The remainder
+is bounded. The estimates for continuum shells follow from
+the same trigonometric Gaussian bounds as for the lattice.
+Consequently multiplication by $A$ or its smooth convolutions
+maps $H^{.22}$ to $H^{-1/16}$ continuously with a common random
+bound. In fact for the high $A$ times lower frequencies use the
+annular support and $2^{j/50}$; terms with comparable or higher
+input frequencies sum even in $L^2$ by the gain $2^{-.22j}$.
+These arguments apply to all matrix entries.
+
+If $w\in H^{-1/16}$ is a multiplication potential on this
+two-dimensional torus, then
+\begin{equation}\label{eq:torS}
+ \|D_m^{-1}w D_m^{-1}\|_{\scrS_{3/2}}\le C\|w\|_{H^{-1/16}} .
+\end{equation}
+Here $D_m$ denotes the continuum square root. Between frequency
+bands $2^j\le 2^k$ the Hilbert--Schmidt norm is bounded by
+$C 2^{-j-k}2^j 2^{k/16}\|w\|_{H^{-1/16}}$: for each lower mode
+sum the squared Fourier coefficients up to a constant times $2^k$.
+The rank bound $C2^{2j}$ costs $C2^{j/3}$ to pass to $\scrS_{3/2}$.
+The double sum converges. The same argument or the multiplication
+estimate of Section~\ref{sec:free} gives continuity of the corresponding
+form.
+
+\subsection{An isotropic regularization}
+Let $P_\epsilon$ denote convolution on the torus by a smooth, radial,
+nonnegative unit-integral kernel $\varrho$ supported in the unit disk,
+rescaled to radius $\epsilon$. Write $\widehat\varrho$ for its
+radial transform. In the grid of cell length $s$ set
+\begin{equation}\label{eq:iso-q}
+ q_s^\epsilon=c_Ng^2
+ \sum_{k\in\Z_{\ge0}^2\setminus\{0\}}
+ \frac{|\widehat\varrho(\pi\epsilon |k|/s)|^2}{\pi^2|k|^2}.
+\end{equation}
+Then $q_s^\epsilon-q_1^\epsilon\to d_s$.
+For instance the difference is a convergent Riemann sum after
+rescaling $k$ by $\epsilon$. The radial integral of
+$(|\widehat\varrho(r/s)|^2-|\widehat\varrho(r)|^2)/r$
+equals $\log s$ by subtraction at a small lower cutoff.
+The quadrant factor gives $1/(2\pi)$.
+
+Let $A^\epsilon=P_\epsilon A$, and use a common constant $\rho$
+large enough for coercivity in the comparison under consideration.
+The limiting auxiliary scalar operator obtained on a grid of
+cell length $s$ with temporary shift $\rho+d_s$ in physical units
+is the limit of the forms
+\begin{equation}\label{eq:isok}
+ K^\epsilon=(\partial+A^\epsilon)^*(\partial+A^\epsilon)
+                    +m^2-q_1^\epsilon+\rho .
+\end{equation}
+More precisely the sandwiched linear and remaining perturbations
+converge in $\scrS_{5/2}$ and $\scrS_{3/2}$ in probability. For
+the scalar constant in \eqref{eq:isok}, using
+$-q_s^\epsilon+\rho+d_s$ would give the same limit.
+
+To prove this, first convolve the transverse part in each square
+using its sine and cosine reflections, and convolve the bounded
+remainder on the torus. The reflected convolution multiplies the
+continuum stream modes by $\widehat\varrho(\pi\epsilon|k|/s)$,
+so the mean integrated squared connection per unit area in the
+matrix convention is exactly \eqref{eq:iso-q} for this transverse
+part. The Fourier shell proof of Sections~\ref{sec:coef} and
+\ref{sec:local} applies without change: the weights on the
+modes have modulus at most one, and tend to one on fixed modes.
+In particular the same diagonal mean subtraction and the same
+nonconstant image terms are obtained in the limit. One may take
+the summable shell tails in probability, uniformly at each $\epsilon$.
+The smoothed remainder converges in $H^{1/4}$, stays bounded in
+$L^\infty$, and the products with the transverse part have the
+same tail estimates of \eqref{eq:Wrough}. Equivalently for the
+latter use the multiplication estimate preceding \eqref{eq:torS}.
+This proves the claim first for reflected convolution.
+
+The actual convolution differs only in strips of width $\epsilon$
+about the cell boundaries, in its transverse part. At a point the
+variance of either convolution of $T$ is $O(1+|\log\epsilon|)$.
+For the global convolution sum the pointwise variance bounds per
+shell up to $\epsilon^{-1}$. At higher frequencies use the covariance
+operator bound $C b^{-2}$ against the kernel of squared $L^2$ norm
+$O(\epsilon^{-2})$. For the reflected field use its rapidly decreasing
+spectral weights. Thus on the strips all fixed finite $L^p$ norms
+of the transverse terms and their quadratic products go to zero
+in probability, by Gaussian moments and the strip area. For the
+symmetric multiplication perturbations this gives the required
+Schatten convergence by \eqref{eq:torS}. For a linear derivative
+term with coefficient $B$ use
+\[
+ \|D_m^{-1} L(B) D_m^{-1}\|_{\scrS_{5/2}}
+                       \le C\|B\|_{L^{5/2}},
+\]
+by the continuum version of \eqref{eq:kss} and the derivative
+bound. This proves \eqref{eq:isok}.
+
+For the vacuum quadratic form, on the fixed torus set
+\[
+ \gamma_s^\epsilon=\E_{\rm ref}\cQ(P_\epsilon T).
+\]
+The field $T$ here is all the cells' transverse fields in their
+chosen representatives. The centered quantity
+$\cQ(A^\epsilon)-\gamma_s^\epsilon$ converges in probability to
+the centered term of \eqref{eq:det-decomp} for the full grid.
+Indeed convolution is a contraction in Sobolev norms on this torus.
+The variance bound per pair of shells in Lemma~\ref{lem:wardrandom}
+holds with it inserted, since it commutes with the translation-invariant
+multiplier. The remainder terms converge by the Sobolev estimates
+there, and each fixed set of shells converges without any subtraction
+ambiguity. There are only finitely many cells here.
+
+\subsection{Gauge invariance of the renormalized determinant}
+For a smooth connection $B$ and constant scalar shift $u$ with
+$(\partial+B)^*(\partial+B)+m^2+u$ positive, denote its two
+sandwiched perturbations by $B_1,B_2$, as in \eqref{eq:logdet}.
+The expression
+\begin{equation}\label{eq:Dstar}
+ \mathcal D_*(B,u)=\cR(B_1+B_2)+\tfrac14\Tr(2B_1 B_2+B_2^2)-\cQ(B)
+\end{equation}
+is invariant under smooth changes of frame. In fact put link
+transports $\exp(b B_\nu(x))$ on a refining lattice. The uncentered
+lattice log determinant plus $\tfrac d2 u c_*\Vol(\text{torus})$
+has precisely \eqref{eq:Dstar} as limit by
+\eqref{eq:det-decomp} without the Gaussian $\cQ$ subtraction.
+In this argument $u$ is fixed, and positivity for sufficiently
+small lattice spacings follows by form convergence. A smooth
+lattice frame transformation gives the same determinant exactly,
+and the transformed link logarithms divided by $b$ are samples
+of the transformed smooth connection up to $O(b)$ in every fixed
+difference norm. This proves the invariance. It holds also for a
+frame as in \eqref{eq:hreg} by smooth approximation. Indeed smooth
+the matrix entries and project back onto the group in a tubular
+neighborhood. This converges in $H^{5/4}$ by the Sobolev composition
+theorem (or a product estimate on the derivatives), and uniformly.
+The transformed connections for fixed smooth $B$ then converge in
+$H^{1/4}\subset L^{8/3}$. Their squares converge in $L^{4/3}$, so
+the sandwiched potentials converge in $\scrS_{3/2}$ by factoring
+through $|w|^{1/2}D_m^{-1}$ in $\scrS_{8/3}$ using \eqref{eq:kss}.
+The linear and Ward terms converge by the preceding bounds.
+The form change by $H$ preserves the form domain by the same
+Sobolev estimates.
+
+We next check the effect of smoothing before changing frames. From
+\eqref{eq:Atransform} one has
+\begin{equation}\label{eq:commute}
+ P_\epsilon A'-
+ \big(H A^\epsilon H^{-1}-(\dd H)H^{-1}\big)
+        \longrightarrow0\qquad\text{in }H^{.22}.
+\end{equation}
+The derivative term uses \eqref{eq:hreg}. For the commutator of
+convolution with multiplication by a $C^{.9}$ function the kernel
+is $\varrho_\epsilon(x-y)(H(y)-H(x))$. Its operator norm on $L^2$
+is $O(\epsilon^{.9})$ by the two absolute integral bounds. Taking
+a translation difference in either variable gains a further
+$C\min(1,(|z|/\epsilon)^{.9})$ by the same bounds. Thus both the
+operator and its adjoint map $L^2$ to $H^r$ at cost
+$C_r\epsilon^{.9-r}$ for $0<r<.9$. Interpolation with the dual
+estimate at $r=.22+1/16$ proves convergence from $H^{-1/16}$
+to $H^{.22}$. Apply the argument on both sides of the matrix
+product, using Hölder multiplication, to obtain \eqref{eq:commute}.
+
+Replacing the transformed $A^\epsilon$ by $P_\epsilon A'$ in
+\eqref{eq:Dstar} at $u=-q_1^\epsilon+\rho$ costs $o(1)$ in
+probability on events with bounded inverse and coefficient estimates.
+For the linear term use $H^{.22}\subset L^{5/2}$. For the quadratic
+multiplication term, cross the error of \eqref{eq:commute} with
+$P_\epsilon A'$ by the multiplier estimate preceding
+\eqref{eq:torS}. The square of the error tends to zero in
+$L^{5/4}$ and can use the same square-root factorization of the
+potential in Schatten norms. For $\cQ$ use its multiplier of
+order $1/16$ between $H^{.22}$ and $H^{-1/16}$. The other trace
+terms are continuous under the sandwiching convergences when
+the form is bounded below relative to $D_m^2$.
+In particular \eqref{eq:isok} gives covariant limiting auxiliary
+forms, and the two uncentered expressions \eqref{eq:Dstar} differ
+by $o(1)$ in probability on these same events.
+
+Here is a precise way to use the auxiliary shifts and normalizations.
+At fixed torus size the limiting form perturbations are relatively
+compact after sandwiching. Adding a sufficiently large scalar
+constant makes the form coercive relative to $D_m^2$: approximate
+the sandwiched compact operator by a finite momentum truncation
+and absorb that part by a multiple of the $L^2$ norm.
+Thus events of coercivity for both gauges with a common positive
+integer $\rho$ and lower bound $1/2$ exhaust probability as
+$\rho$ increases. Restrict first to such an event and bound the
+other finite random norms by increasing deterministic constants.
+The finite-mesh and mollified inverse bounds then hold with
+probability tending to one there. The Gaussian density formula
+can use any such shift, since at finite cutoff the compensating
+scalar term cancels it identically. On these events the determinant
+and scalar convergence for a fixed shift follow as in
+Section~\ref{sec:fixedlimits}: coercivity supplies a bound on
+$D_m\Sigma D_m$, the local form bounds and two-term inverse formula
+give a continuous covariance difference, and the smoothing proof
+of \eqref{eq:nelson} applies with bounded constants. The earlier
+global integrability estimates already justify convergence of
+the full unnormalized measures. This identifies their conditional
+representations on the exhaustion.
+
+For grid $s$ choose auxiliary shift $\rho+d_s$ in original units.
+The scalar residual is then the same Wick polynomial with quadratic
+coefficient $-\rho/2$ for both grids, by the finite matching in
+Appendix~\ref{app:grid}. The Gaussian log factors are limits of
+\[
+ \mathcal D_*(P_\epsilon A,-q_1^\epsilon+\rho)+\gamma_s^\epsilon .
+\]
+In fact replacing $-q_1^\epsilon+\rho$ by
+$-q_s^\epsilon+\rho+d_s$ changes the sandwiched constant term by
+$o(1)$ and does not enter $\cQ$. The convergence follows from
+\eqref{eq:det-decomp} and the centered convergence just proved.
+Any difference of the two resulting gauge log factors is deterministic:
+on an event of positive probability in the exhaustion it is a limit
+in probability of the differences of $\gamma_s^\epsilon$, which
+are constants. Such a limit must be a constant and the same on
+every event of the exhaustion, independently of $\rho$.
+This constant cancels on normalization.
+
+The scalar covariance is carried into the other one by multiplication
+by $H$. Wick subtractions commute with this change in the limit.
+For instance the difference between $P_\epsilon(H\phi)$ and
+$H P_\epsilon\phi$ at a point has conditional rms at most
+$C\epsilon^{.9}\sqrt{1+|\log\epsilon|}$ by the logarithmic kernel
+bound. Multiplication by any fixed number of smoothed factors or
+free subtraction constants costs only powers of this logarithm
+in Gaussian moments. This proves equality of the Wick integrals,
+including on segments, by smoothing. The continuum scalar Wick
+reference is the isotropic free plane kernel for the quartic and
+the intrinsic free torus kernel for the auxiliary square.
+This follows by first keeping the smoothing fixed in the lattice
+proof of \eqref{eq:wickdiff}. Changing the smooth averaging kernel
+does not change the limits by the same proof using the two
+different averages. Transported scalar tests agree by \eqref{eq:gchange}.
+We have thus compared both the law on the gauge data and the
+conditional scalar law, up to the stated frame change. This
+argument concerns a fixed finite torus before passing to the plane.

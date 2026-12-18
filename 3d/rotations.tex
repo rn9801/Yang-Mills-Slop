@@ -1,0 +1,856 @@
+\section{Rotations from a lattice variation}\label{rot:section}
+
+The microscopic symmetries give signed permutations of the axes.
+The additional rotations
+will follow from an integrated infinitesimal identity. The stress
+tensor and flux approach of \cite[Parts II and III]{OAI} concerns a much
+larger family of fields. For the two sources used here the
+three-dimensional power count allows a direct argument. There is
+one possible current contact term in the identity. Its coefficient is
+determined by translations.
+
+Write $W_n(z_*,\xi_*)$ for the infinite-volume limit of
+\eqref{setup:connected} at the microscopic mesh $a_n$, with its
+pure source subtractions in physical integral form.
+Write $W$ for its limit. The argument can also be read coefficientwise
+at zero sources. We use convergence and local boundedness for smooth
+compact tests and the translation invariance of this limit. As throughout,
+the three components of the vector test $\xi_*$ take values in the
+custodial color space.
+
+\begin{theorem}[Euclidean symmetry of the two-source hierarchy]\label{rot:thm}
+For $B\in O(3)$ and $u\in\R^3$, put
+\[
+ z_*^{B,u}(X)=z_*(BX+u),\qquad
+ \xi_*^{B,u}(X)=B^t\xi_*(BX+u).
+\]
+The transpose acts on the spatial index. All the joint connected
+Schwinger distributions defined by $W$ are invariant under this
+simultaneous change of tests. The conclusion includes the contact
+terms in the stated subtraction convention.
+\end{theorem}
+
+We first give the lattice identity, then control its insertion at all
+scales. All source statements below apply on a sufficiently small
+common domain for the finitely many smooth tests being used.
+
+\subsection{The infinitesimal field and an integration by parts}
+
+Let $v(X)=u+\Omega X$, where $\Omega^t=-\Omega$. Temporarily allow
+smooth compactly supported $v$ as well. Its action on the tests is
+\begin{equation}\label{rot:tests}
+ \dot z_*=v\cdot\partial z_*,\qquad
+ \dot\xi_{*,i}=v\cdot\partial \xi_{*,i}
+                 +\sum_\nu(\partial_i v_\nu)\xi_{*,\nu}.
+\end{equation}
+For $a=a_n$, put $w(y)=a^{-1}v(ay)$ on the native lattice and its bond
+midpoints. Apply the prescribed samplings to the right sides of
+\eqref{rot:tests}, with the second expression evaluated at the midpoint
+of the $i$-bond for \emph{every} component in that expression. In native
+coordinates it is the same formula with $w$, $z$ and $\xi$, using
+the smooth native extensions of $z,\xi$.
+
+For a signed unit direction $\sigma$, let $U_{x,\sigma}$ be the
+corresponding transporter with initial point $x$.
+For $\nu\ne i$ and $\sigma=\pm e_\nu$, define
+\[
+ P_{\sigma,i}(x)=U_{x,\sigma}U_{x+\sigma,i}
+                  U_{x+e_i,\sigma}^{-1}U_{x,i}^{-1},\qquad
+ F^{c}_{\nu i}(x)=\tfrac12
+           \big(k(P_{e_\nu,i}(x))-k(P_{-e_\nu,i}(x))\big).
+\]
+Put $F^c_{ii}=0$ and use $k(U)=\operatorname{Im} U$. Define the following
+vector field $\mathcal X$ on the microscopic integration variables.
+\begin{align}
+ \mathcal X h_x &=
+ \tfrac12\sum_\nu w_\nu(x)
+       (U_{x,\nu} h_{x+e_\nu}-U_{x,-e_\nu} h_{x-e_\nu}),\label{rot:h}\\
+ \mathcal X U_{x,i}&=
+       \left(\sum_\nu w_\nu(x+e_i/2) F^c_{\nu i}(x)\right) U_{x,i}.
+                                                        \label{rot:U}
+\end{align}
+Here $U_{x,\nu}=U_{x,e_\nu}$. This vector field is gauge equivariant
+and covariant for custodial rotations. It also respects the whole signed
+axis group acting on all data simultaneously. For example, on reversing
+the $i$-bond each detoured plaquette becomes the conjugate of its inverse
+by $U_{x,i}^{-1}$, exactly the transformation of the left increment
+under bond reversal. Reversal of the transverse axis exchanges the
+two plaquettes.
+
+Write $\mathcal S$ for the full microscopic action in the exponent
+$-\mathcal S$, including both mass counterterms and the tested
+couplings. Let $\partial_v$ differentiate \emph{only} the tests by
+\eqref{rot:tests}. Our extra insertion is
+\begin{equation}\label{rot:defect}
+ I_a(v)=\operatorname{div}\mathcal X
+          -\mathcal X\mathcal S-\partial_v\mathcal S .
+\end{equation}
+Divergence uses the product Haar and Lebesgue volume. For compact $v$
+inside a torus of sufficient size, integration by parts gives
+\[
+ \langle I_a(v)\rangle_{z,\xi}
+       =-\langle\partial_v\mathcal S\rangle_{z,\xi}.
+\]
+Indeed Haar volume has zero divergence for constant left increments.
+The scalar vector field grows at most linearly with its neighboring
+field norms. At fixed mesh and volume the positive quartic dominates
+the density and all boundary integrals with polynomial factors. This
+proves the identity also on the small complex source domains where the
+normalized expectation is defined.
+
+For affine $v$ there are two useful exact cancellations. First, the
+scalar part has zero divergence, since \eqref{rot:h} has no diagonal
+coefficient. In an orthonormal quaternion basis $E_\alpha$ of imaginary
+quaternions, differentiating
+$k(P\exp(-s E_\alpha))$ at $s=0$ and pairing with $E_\alpha$ gives
+$-\Rea P$. Thus the gauge divergence is
+\[
+ -\frac32\sum_{x,i,\nu\ne i} w_\nu(x+e_i/2)
+               \big(\Rea P_{e_\nu,i}(x)-\Rea P_{-e_\nu,i}(x)\big).
+\]
+The second real part equals $\Rea P_{e_\nu,i}(x-e_\nu)$.
+Second, $\mathcal X\sum_x|h_x|^2$ is a sum of the differences of
+$\Rea(\overline h_x U_{x,\nu}h_{x+e_\nu})$ and its translate by
+$-e_\nu$, with weight $w_\nu(x)$. In both cases the weight is
+constant along $e_\nu$, since $\Omega_{\nu\nu}=0$. Both sums therefore
+vanish after reindexing. In particular the insertion has no contribution
+from either bare mass counterterm. We justify this use of infinite
+sums next.
+
+\subsection{Taking the affine field on the whole lattice}\label{rot:whole}
+
+At a \emph{fixed} mesh we will need the response to one insertion,
+both at the microscopic level and at an intermediate level.
+Fix $n$ and a compact physical set $S$ containing
+all ordinary test supports. Use the coefficient of $\theta$,
+$\theta^2=0$, in the connected log with its zero-source value
+subtracted. Call this the subtracted response.
+
+\begin{lemma}[Local response at fixed cutoff]\label{rot:response}
+At any level $m\le n$, a single extra bounded logarithmic insertion
+on a good-set support $X$, or one bounded coefficient in a forced
+factor with the same predicates, denoted in either case by $F_X$,
+has subtracted response bounded by
+\begin{equation}\label{rot:response-bound}
+ C_{n,S} e^{d_R(X)}\|F_X\|_\infty M_X^{-1}\,
+             \exp\big(-c_n\dist(a_m o_X,S)\big).
+\end{equation}
+Here $o_X\in X$ is any designated point, $R$ is the cover radius at
+that level, and $M_X=1+\sup_{x\in D_X}|x|$ with $D_X$ the
+recorded physical support including $a_m X$. Every further
+point counted in $D_X$ projects into $X$ up to a bounded
+physical displacement, by the support convention in
+Section~\ref{gas:norms} and the summable projection distances.
+Take the coefficient norm over both source values, the
+chosen tests and zero. On a torus use
+distances to the origin on that torus. The constants are uniform
+in large periods at fixed $n,S$.
+The bound assumes that the insertion has the usual test locality,
+including agreement with its zero-source value when its retained
+physical support misses $S$. At the microscopic level a fixed
+polynomial in neighboring scalar variables and bounded functions of
+links on a fixed stencil can also be used, with the supremum of
+its coefficients in place of the indicated norm.
+\end{lemma}
+
+\begin{proof}
+We may first average the inserted coefficient over the left gauge
+transformations at the vertices of its support. This preserves the
+response and its locality and does not increase the supremum bound.
+One can use the full orbit of the resulting coefficient under
+the right action, transforming the orbit parameter together with
+the fields and tests. This gives a covariant family with the
+same bounds after a fixed reduction of the source ball if needed.
+For a bounded insertion, first scale its norm times
+$e^{d_R(X)}/M_X$ to one, use the position weight of
+Theorem~\ref{gas:theorem}, and give $\theta$ a sufficiently small size depending
+on $n$. Treat a good-set insertion as a regular error, retaining
+its support and predicates. In particular no variation of any
+prescribed coefficient is needed in this argument. A forced
+insertion enters its coefficient directly. The finitely many
+integrations, using Theorem~\ref{gas:theorem}, preserve bounds by a
+constant depending on $n$ for the resulting single-insertion norms.
+This follows also by linearity in the inserted coefficient and
+the difference bound \eqref{gas:stability}. Keep on each such
+term the projection of $o_X$ as well as its original position.
+The final projection is within bounded physical distance of $a_m o_X$,
+since the successive projection errors are bounded by a constant
+times $\sum_{l=0}^{m-1} a_l$. The regular and forced terms with
+an insertion can be propagated this way all the way to level zero,
+since the prescribed bulk coefficients are independent of these
+two remainders. The regular norm by anchors also gives a hit norm
+at a smaller exponent, using \eqref{gas:cover}.
+
+Every terminal connected list surviving the subtraction contains
+the mark and reaches $S$. Write $h=\sum_\gamma s(\gamma)$ for
+the size in \eqref{ir:span}. The terminal position weight is
+at most $1+\sup_{x\in S}|x|+C(1+D h)$ and the distance from
+$a_m o_X$ to $S$ is at most $C(1+D h)$. Spend a fraction of
+the exponential on each and keep the rest for the absolute
+summation in Corollary~\ref{ir:tag}. Undo the initial scaling.
+This proves \eqref{rot:response-bound} even on the sum of the
+absolute estimates for the lists with this mark,
+including on a torus with minimum torus distance. A purely numerical
+coefficient depending only on tests is even simpler, since its
+subtracted value is zero unless its own support reaches $S$.
+
+A local polynomial in scalar variables times bounded
+functions of finitely many links can be inserted at a given cell as
+the coefficient of the same formal parameter at level $n$.
+At fixed $n$ take the size of this parameter as small as necessary.
+On the good set this gives an arbitrarily small perturbation of the
+regular remainder. On its complement put the insertion on the
+forced component meeting a failed flag in its stencil, retaining the
+entire stencil and merging all components it meets. Equivalently,
+multiply the initial gas by the local factor and expand to first
+order in $\theta$. Each scalar argument with norm above a fixed
+radius causes a failed potential test at its site. The unused positive quartic
+at that site absorbs all fixed polynomial powers. The initial
+sum over such placements is finite in the support norm, uniformly
+in volume. The finitely many block steps at this $n$ and the terminal
+cluster estimate then apply, by decreasing the norm of $\theta$ if
+needed. A bound uniform as $n$ increases is unnecessary in this
+part of the argument.
+The same retained-point argument now proves the last assertion.
+\end{proof}
+
+In particular, one can sum insertions over all placements at
+fixed $n$, with at most polynomial growth in the position of a
+bounded stencil. For more general support families a polynomial
+in their diameter can be absorbed by a fixed spare fraction of
+their cover weights, or carried once to the terminal list as in
+Corollary~\ref{ir:tag}.
+
+Use $v_R(X)=\chi(X/R)v(X)$, where $\chi$ is smooth, compactly supported
+and one near zero. Take the thermodynamic limit at fixed $n,R$
+and then $R\to\infty$. Each term in the subtracted identity is
+bounded by the last estimate times $C_n(1+|X|)$, summably in the
+stencil position. Reindexing the two differences above is now
+legitimate. The tested terms of \eqref{rot:tests} already agree for
+all sufficiently large $R$. The physical integral subtractions
+$\int z_*$ and $\int\sum_i \xi_{*,i}\cdot\xi_{*,i}$ have zero
+variation for affine $v$, by $\operatorname{div}v=0$ and skewness.
+Consequently
+\begin{equation}\label{rot:exact}
+ \partial_v W_n=
+   \langle I_a(v)\rangle_{z,\xi}
+                   -\langle I_a(v)\rangle_{0,0},
+ \qquad I_a(v)= -g_n^{-2}(\mathcal X+\partial_v)S_0 .
+\end{equation}
+The right side means the sum of differences of local expectations.
+Here $S_0$ includes the classical source couplings. We use the formula
+on the infinite lattice. No affine weight has been periodized across
+a seam.
+
+\para{Exact check at quadratic order}
+With zero ordinary sources the quadratic kinetic variation in
+\eqref{rot:exact} vanishes at finite mesh after summation.
+To verify this identity use compactly supported lattice potentials
+and scalars. Write $T_i f(x)=f(x+e_i)$,
+$D_i=T_i-1$, $\nabla_i^c=(T_i-T_i^{-1})/2$ and
+$M_i^\pm=(1+T_i^{\pm1})/2$. On site fields the linearized action
+of \eqref{rot:h} is $J_0=w\cdot\nabla^c$. It is skew adjoint by
+the constancy of $w_i$ in direction $i$. Moreover, for the
+positive Laplacian $\Delta_+=\sum_i D_i^*D_i$ one has
+$[\Delta_+,w_\nu]=-2\sum_i \Omega_{\nu i}\nabla_i^c$.
+Thus $[\Delta_+,J_0]=0$. On link potentials the linear part of
+\eqref{rot:U} is
+\[
+ (J_1 A)_i-D_i\left(\sum_\nu w_\nu M_\nu^- A_\nu\right),
+ \qquad
+ (J_1 A)_i=w(x+e_i/2)\cdot\nabla^c A_i
+                   +\sum_\nu\Omega_{\nu i}M_i^+M_\nu^- A_\nu .
+\]
+This follows from $M_\nu^-D_\nu=\nabla_\nu^c$ and the centered
+product rule for $D_i$. The operator $J_1$ is skew adjoint and
+commutes with the componentwise $\Delta_+$. On $A=Df$ the
+linearized plaquettes vanish, giving $J_1D=DJ_0$. By adjoints
+$D^*J_1=J_0D^*$. Hence $J_1$ commutes with the Maxwell operator
+$\Delta_+\one-DD^*$, which kills the gradient in the displayed
+formula. This proves both kinetic cancellations. The nonlinear
+and tested terms still require the low-degree argument below.
+
+
+\subsection{Tests for the low-degree coefficients}\label{rot:power}
+
+Keep one power of the insertion in the blocking calculation. The
+block kernel is unchanged. At level $m$ the extra affine source is
+$w(x)=u/a_m+\Omega x$, of weight $-1$, with first derivative
+$\Omega$ of weight zero. This prescription is exact between levels,
+since
+\[
+ w_{\rm fine}(x)=L w_{\rm coarse}(y)+\Omega(x-Ly).
+\]
+In particular, displacement factors from reanchoring the affine
+source enter as ordinary first moments. Let $d$ be the weight with
+this convention, counting every ordinary external derivative as
+one, and let $j$ be the loop index for the power $g_m^{2j-2}$.
+The low tests in Proposition~\ref{formal:tag} use the integrated
+Taylor expansion on smooth profiles, through total weight $4-j$
+including the spatial derivatives of the dynamical fields. We
+verify the required vanishing statements.
+
+\begin{lemma}[Classical test]\label{rot:class}
+The microscopic insertion in \eqref{rot:exact}, with the factor
+$g_n^{-2}$ removed, has zero integrated tests through weight four.
+At every depth the classical insertion has zero pure source part.
+\end{lemma}
+
+\begin{proof}
+Let $\eta$ be the profile parameter. Use links given by the
+parallel transports of a smooth connection $A$ on steps of length
+$\eta$, $h_x=\eta H(\eta x)$, $\rho=\eta^2\rho_0$,
+$z_x=\eta^2 Z(\eta x)$, $\xi_i=\eta\Xi_i$ at the physical bond
+midpoints, and $w(x)=v(\eta x)/\eta$. Use compact smooth profiles,
+apart from the constant $\rho_0$ and the affine field $v$. The
+ordered transport convention gives
+\[
+ \begin{split}
+ F^c_{\nu i}(x)&=\eta^2 F_{\nu i}(\eta x)+O(\eta^3),\\
+ \mathcal X U_{x,i}\,U_{x,i}^{-1}
+         &=\eta\sum_\nu v_\nu F_{\nu i}(\eta x)+O(\eta^2),\\
+ \mathcal X h_x&=\eta\sum_\nu v_\nu D_\nu H(\eta x)+O(\eta^2).
+ \end{split}
+\]
+Here $D_i=\partial_i+A_i$ and $F_{\nu i}=[D_\nu,D_i]$.
+In the last two lines the factors $v_\nu$ are evaluated at $\eta x$.
+The expansions follow by multiplying the link expansions through
+quadratic order. They hold also for derivatives in the translated
+physical basepoint, so a native first difference of each remainder
+gains one power of $\eta$. This property matters when varying
+the kinetic terms.
+
+Thus the weight-four variation is the continuum one with
+\[
+ \delta A_i=v_\nu F_{\nu i},\qquad \delta H=v_\nu D_\nu H ,
+\]
+where repeated spatial indices in the following calculation are
+summed. There are no lower weights. For example, each plaquette
+increment and each scalar difference, together with its variation,
+is $O(\eta^2)$. In the current term use
+$\operatorname{Im}(\bar h_x U_{x,i}h_{x+e_i})
+  =\operatorname{Im}(\bar h_x D_{(x,i)}h)$
+before counting powers. The continuum variations satisfy
+\[
+ \begin{split}
+ \delta(D_i H)&=v_\nu D_\nu D_i H+(\partial_i v_\nu)D_\nu H,\\
+ \delta F_{ij}&=v_\nu D_\nu F_{ij}
+             +(\partial_i v_\nu)F_{\nu j}
+             +(\partial_j v_\nu)F_{i\nu}.
+ \end{split}
+\]
+These follow from the commutator definition and Jacobi's identity.
+The current $\operatorname{Im}(\bar H D_i H)$ has the corresponding
+one-form law. The connection terms cancel in invariant inner
+products. In the squared norms the two derivative-of-$v$ contributions
+cancel by skewness, and the same holds for the tested current
+after adding \eqref{rot:tests}. The result for the whole density
+$\mathcal L$ is $v\cdot\partial\mathcal L$, whose integral vanishes.
+One may first subtract $\lambda\rho_0^2$ to make the density
+compactly supported. This verifies the integrated profile test.
+It is unaffected by replacing smooth transports by their centered
+log-coordinate expansions, since the leading profiles agree and
+there are no lower weights.
+
+For the second assertion, at zero coarse dynamical variables the
+unmarked formal tree saddle has zero fine dynamical variables.
+Indeed the vanishing of the first variation there follows from
+constant left gauge invariance, and the stationary branch is unique
+as a germ. Evaluating the microscopic insertion there gives zero
+for all ordinary sources. At first order in the extra insertion
+the variation of the stationary value is its evaluation on the
+unmarked saddle. This proves the assertion recursively.
+\end{proof}
+
+\begin{lemma}[Loop tests]\label{rot:loops}
+For $j\ge1$ every low integrated test containing a dynamical field
+vanishes. The source-dependent pure tests of weight at most $4-j$
+are, up to terms integrating to zero, multiples of
+\begin{equation}\label{rot:only}
+ \mathcal B_v(\xi_*)=
+ \int_{\R^3}\sum_{i,k}v_i\,\xi_{*,i}\cdot\partial_k\xi_{*,k}\,\dd X .
+\end{equation}
+The only possible indices for this expression are $j=1,2$ and $d=2$.
+\end{lemma}
+
+\begin{proof}
+The total integrated jets are covariant for signed permutations
+and invariant for left gauge transformations and constant right
+rotations. These are identities of the unmasked, formally summed
+kernels. In particular color tensors at zero connection are
+invariant under the two independent constant groups. For the
+infinitesimal gauge identity one can sample a smooth gauge
+transformation on the smooth profiles, use the lattice identity
+and compare coefficients. Equivalently one can use its infinitesimal
+version on the formal series. We include both $u$ and $\Omega$ in
+the tests. The coefficients of terms with $v$ are common to the
+constant and linear parts of $v$.
+
+Count the weight of everything other than the single $v$ or
+$\Omega$ as $p$, now including all spatial derivatives. Each
+monomial has an even number of Higgs factors by the central
+symmetry. Thus its parity under inversion of all axes is
+$(-1)^p$ before adjoining the affine tag. For $v$ the necessary
+conditions are $p\le5-j$ and odd $p$, so $p=1,3$ are the only
+possibilities. For $\Omega$ they are $p\le4-j$ and even $p$,
+leaving $0,2$. This count applies to the integrated differential
+polynomial. It includes the shifts from bond midpoints and the
+Taylor expansion of displaced fields.
+
+An $\Omega$ term of weight zero or two vanishes. A scalar cannot
+contract with the skew tensor, and the possible two-index color
+inner products $A_i\cdot A_k$ and $\Xi_i\cdot\Xi_k$ are symmetric.
+A single field with a derivative has no invariant color component.
+Here $A,H,Z,\Xi$ again denote smooth profiles. For $v$ there is
+no invariant of weight one. At weight three the full list can be
+read off by counting the fields.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item The scalar-source term is a multiple of $v\cdot\partial Z$.
+The Higgs pair gives a multiple of $v\cdot\partial |H|^2$. Both
+integrate to zero. The only invariant real bilinear form on
+quaternions under both left and right multiplication is a
+multiple of the real inner product. Indeed a commuting real
+endomorphism must be right multiplication by a quaternion and
+that quaternion must commute with all right actions.
+\item A pair of undifferentiated copies of $H$ has no equivariant
+quadratic component in either adjoint representation that is a
+singlet under the other group. One group alone acts transitively
+on each sphere of nonzero $H$. Hence neither $A H H$ nor
+$\Xi H H$ is allowed. The two color groups exclude mixed
+$A,\Xi$ pairs and mixed cubic terms without $H$. For three
+copies of $A$ or three of $\Xi$, the only invariant color
+three-tensor is alternating. This follows from the rotations
+through $\pi$ and $\pi/2$ about the three color axes. The three
+spatial indices must therefore be distinct. A signed-axis
+invariant contraction with the one additional $v$ index
+would require each spatial index to occur an even number of
+times, which is impossible.
+\item It remains to consider a pair of $A$'s or a pair of $\Xi$'s
+with one derivative. Linear terms in a color field, including
+those multiplied by $\rho_0$ or $Z$, cannot be invariant.
+\end{itemize}
+For either remaining vector field $Y$, the tensors in
+$v_i Y_j\cdot\partial_k Y_l$ are spanned by the three delta
+pairings and the indicator $i=j=k=l$. This follows from coordinate
+reflections and permutations. Two of the four contractions integrate
+to zero by $\operatorname{div}v=0$ and by $\partial_i v_i=0$ for
+each fixed $i$. The other two are negatives upon integration by
+parts, since the term with $\partial_k v_i$ contracted with
+$Y_i\cdot Y_k$ vanishes. The result is \eqref{rot:only} with $Y$
+in place of $\xi_*$.
+
+For $Y=A$ this last bilinear is forbidden by left gauge invariance.
+Use $v=e_1$ and the infinitesimal gauge variation at order linear
+in $A$, namely $\delta A_i=\partial_i f$ up to a common sign.
+Take only $A_2=F$ nonzero, with $F$ a smooth compact function in
+one color direction. The variation is
+$\int \partial_1 f\cdot\partial_2 F$, which is nonzero for
+$f=\partial_1\partial_2 F$ with nonzero mixed derivative.
+No other term can contribute at this order.
+Thus the common coefficient is zero. For $Y=\Xi$ this argument
+is unavailable for a global right action. The count
+$p-1=2$ gives exactly the two possible loop indices stated.
+\end{proof}
+
+
+\subsection{Transport of the insertion through the exact densities}
+
+The preceding tests concern finite lists of Taylor coefficients.
+It remains essential to follow the insertion in the exact densities,
+including their forced terms. Write $[\theta]$ for the linear
+coefficient with $\theta^2=0$. The microscopic variation of the
+density is multiplication by $1+\theta I_a(v)$. In particular
+neither the predictions nor the block noises are differentiated.
+A marked coefficient will mean a $\theta$ coefficient.
+
+\begin{proposition}[Reduction to pure terms]\label{rot:transfer}
+In \eqref{rot:exact} one may replace the right side by the sum of
+the formally extracted marked pure source terms at steps $n$
+through $1$, with an error tending to zero as $n\to\infty$.
+The terms are evaluated on their actual grids. At fixed $m$ their
+unscaled coefficients converge to zero. Uniformly for $n\ge m$
+these coefficients are bounded by $C_L(1+m)^{C_L}$.
+\end{proposition}
+
+\begin{proof}
+\para{Formal data}
+Use the single marked source of Proposition~\ref{formal:tag}
+through grade $K-1$ while the unmarked list is retained through $K$.
+The loss of one order permits the factor of weight $-1$.
+Lemma~\ref{rot:class} gives the initial classical tests. Their
+propagation in Proposition~\ref{formal:tag} uses the smooth
+stationary interpolation of Lemma~\ref{formal:profiles}. In
+particular the order-three error of that interpolation is
+sufficient even for a marked quadratic term. Its second-order
+error is $O(\eta^{-1}\eta^6)$ on a smooth profile. The first
+variation is controlled by the vanishing integrated low tests.
+Lemma~\ref{rot:loops} verifies the dynamical tests at every
+positive loop order. It applies at each step because the formal
+kernel is computed before clipping, and the conditional integral
+is independent of the chosen tree slice. The construction preserves
+the two color actions and the signed-axis covariance including the
+extra tag.
+
+It follows that the marked dynamical coefficients and the pure
+terms produced in one step have polynomial bounds in $1+m$ and
+tend to zero at each fixed level. To recall why the limiting
+dynamical coefficients are zero, order the recursion first by loop
+index and then by weight. The diagonal map on the zero-test
+space has norm $q_0<1$. Each remaining forcing is linear in
+earlier marked entries, with polynomial bounds in $1+m$ from
+the unmarked data. At position $m$ its contributions from
+positions $m+s$ are bounded by
+$C_L q_0^{s-1}(1+m+s)^{C_L}$. These are summable in $s$, and
+for each fixed $s$ the earlier entries vanish in the limit by
+induction. The initial term is suppressed by $q_0^{n-m}$.
+A pure term is taken out at the step at which it is produced.
+It never enters a later forcing.
+
+\para{Norms and initialization}
+It suffices to take $|u|+\|\Omega\|\le1$. For a support $D$ including
+all its original physical dependencies put
+\[
+ M(D)=1+\sup_{X\in D}|X|,\qquad
+ |F+\theta\dot F|_{m,D}
+     = |F|+\frac{g_m^{20}}{M(D)}|\dot F|.
+\]
+When a physical point is used in reanchoring a source it is included
+in the support. One can retain the containing cube. When several
+labels are combined, all their supports are retained. The norm is
+submultiplicative on such unions, since only one factor in a product
+can be marked. In particular the position weight is paid once. When
+a marked coefficient is passed from $m$ to $m-1$, the relative
+scaling of the norm costs at most $L^{10}$. These are precisely
+the single-insertion conventions in Theorem~\ref{gas:theorem}.
+
+On a microscopic stencil $D$, \eqref{rot:h}--\eqref{rot:defect}
+give the bound
+\begin{equation}\label{rot:barebound}
+ |I_{a,D}|\ \le\ C g_n^{-4} M(D)
+             \left(1+\sum_{x\in D}|h_x|^4\right).
+\end{equation}
+Indeed $|w(y)|\le a^{-1} M(D)\le g_n^{-2} M(D)$ and links are
+unitary. The varied scalar potential gives at most a quartic
+polynomial, with neighboring products bounded by sums of fourth
+powers. The other terms are at most quadratic in the scalar.
+Native derivatives of the ordinary tests are bounded by
+\eqref{setup:sourceball}. On good stencils \eqref{rot:barebound}
+has norm $O(g_n^{16})$ after adjoining $\theta$.
+Use the actual compact-link and polynomial formula there and
+retain its prescribed Taylor orders as in the unmarked
+initialization.
+
+For a deleted good-set indicator on such a term the extra factor
+is supported where its stencil hits a flag. The initial residual
+energy at a failed potential test contains, for some $c>0$,
+\[
+ c g_n^{-2} (|h_x|^2-\rho)^2 .
+\]
+This follows by comparing the direct quadratic cost with the
+smaller linear cost above $t$ in \eqref{energy:clip}. The estimate
+following \eqref{init:penalty} retains a fixed fraction after the
+initial mass and ordinary test estimates. For $|h_x|>2$ absorbing half this reserve bounds
+$|h_x|^4$ times the remaining exponential by a constant.
+For the remaining $h_x$ the polynomial is bounded already. Thus
+the one additional stencil costs at most a fixed constant times
+$g_n^{16}$ in marked norm, before using the flag suppression.
+It is attached to the failed set as in the initialization of
+\eqref{gas:density}. A union meeting the extra stencil has
+only a bounded extra cover cost and boundedly many ways to place
+the stencil at a given incident cell. This proves the initial
+estimate in the marked norm, with the same suppressed forced
+bound. Truncating the regular Taylor series has the usual small
+error with the extra factor of weight $-1$ accounted for by
+the choice of grade.
+
+\para{Uniform accuracy}
+We detail the use of Proposition~\ref{match:prop} for this tag.
+In a level-$m$ short formula, $g=g_m$,
+the loss on the extra slot is at most $g^{-2}M(D)$ for $w$
+and $M(D)$ for $\Omega$. With the prefactor $g^{2j-2}$ and
+the marked norm the worst net bound for these factors is
+$g^{16}$, apart from polynomial losses in $1+b$.
+This applies also to complex chart bounds with the indicated
+external slots separated before taking their values. All unmarked
+external derivatives of order $k$ have a factor $r_m^k$
+in addition to their native sizes. In a product with the extra
+slot, displacements of that slot are accounted for by the
+exact affine translation rule. Its second Taylor remainder is
+zero. Unmarked jets multiplied by the tag, including the source
+variation in \eqref{rot:tests}, use only the prescribed smooth
+derivative bounds. One may use smooth original tests small in
+one additional derivative when taking a directional derivative
+of the limiting functional.
+
+In particular the marked terms are small even before using the
+vanishing of the classical first variation on the flat vacuum.
+They are treated as short perturbations of the unmarked base.
+The algebraic matching identities hold coefficientwise. Every
+Taylor or covariance expansion containing the mark uses only
+one such factor. The finitely many extra positions of this
+factor at a fixed expansion order and the displacements in the
+affine rule cost at most $C_L\operatorname{poly}(b)$.
+For the high-order remainder, a power of $h$ on a regular box
+costs $O(g^\nu)$, a link logarithm in a local axial chart costs
+$O(\operatorname{poly}(b)t)$, and an ordinary external derivative
+gives the gain just noted. A power of $g$ gained by a fluctuation
+or by the loop count also suffices for a gain of $g^\delta$ per
+grade. Thus reducing the grade by one and allowing the two inverse
+powers for $w$ leaves the matching accuracy of the unmarked
+argument, by the slack in \eqref{setup:thresholds} and the choice
+of $K$. Indicator alignment of a marked short term involves at
+most $\operatorname{poly}(b)g^{16}$ on its old good domain
+before the forced suppression. The same estimate suffices for
+a marked pure term factored out after alignment. No marked
+increment is put into the positive base or the seed energy.
+In particular the proof requires no derivative of a hard test.
+
+\para{Contraction of the marked remainder}
+Use the regular and forced norms of \eqref{gas:weights}, dividing
+the marked terms at their own supports by $M(D)$ and multiplying by
+$g_m^{20}$ as above. Let $d_{m,n}$ be the maximum of these two
+marked norms relative to $g_m^P$ and $\exp(-g_m^{-\eps})$,
+respectively, as in \eqref{gas:input}.
+The initial and one-step estimates give a uniform bound for
+$d_{m,n}$. In the estimate for the dependence on previously
+marked remainders, the factor from \eqref{gas:stability} is
+$C_0L^{3-(P-20)/2}+o(1)$. The corresponding matching of the
+short terms is independent of these remainders. The small
+indicator attachments obey the same strict contraction after
+the fixed large-$L$ and small-$g_*$ choices. Splitting the
+linear coefficient according to whether the mark comes from a
+remainder or from a prescribed term therefore gives
+\[
+ d_{m-1,n}\le q\,d_{m,n}+\eta_{m,n},
+ \qquad q<1,\qquad
+ \sup_{n\ge m}\eta_{m,n}\le C,\qquad
+ \lim_{n\to\infty}\eta_{m,n}=0\quad(m\ \text{fixed}).
+\]
+For the last limit note that, at fixed $m$, the short marked
+coefficients converge to zero in the weighted kernel norms,
+including their finite-order Taylor evaluations and the
+representative lifts. Every forcing term counted by $\eta_{m,n}$
+is linear in one of these coefficients or a recorded one-step
+marked jet. The absolute integration and support majorants
+bound the other factors uniformly at this fixed level. The
+same bounds apply to indicator corrections and unexpanded
+Taylor remainders because their formulas, with the unmarked
+density held fixed, are linear in the mark. Iterating over a
+fixed number $M$ of last steps and then taking $M\to\infty$
+gives $d_{0,n}\to0$.
+
+These operations on the infinite lattice implement
+\eqref{rot:exact}. In more detail, at any finite $n$ one may first
+follow a single microscopic mark as a regular or forced insertion,
+as in Lemma~\ref{rot:response}. Summing its placements in the
+source-subtracted connected expression commutes with the local
+steps by the absolute bounds and the one position weight.
+Equivalently one may first collect the affine marks in each
+local step and carry out the short-coefficient matching there.
+To justify the latter operation, first use finitely many marked
+coefficients. At any step the new marked bulk may provisionally be
+treated as a sum of regular insertions, each carrying its good
+predicate. The unmarked changes of forced labels act on a marked
+factor by the product rule even when the unmarked factor is zero.
+Pass to the cover for bounded sets of marks. Now
+\eqref{rot:response-bound}, summed over their old anchors or
+hits, is absolutely summable for a family bounded with the
+position weight. It permits both the sum over placements and its
+interchange with this integration. After the marked matching
+the translated primitives give, writing $\mathscr R$ for the
+subtracted response,
+\[
+       \sum_x\{\mathscr R(F_{x+e_i})-\mathscr R(F_x)\}=0 .
+\]
+Each $F_x$ in the two sums uses precisely the same aligned
+predicate, the same paths and the actual affine and ordinary
+test evaluations at that translate. The Taylor errors and
+changes of indicators have already been retained. Absolute
+summability applies to the two \emph{subtracted} sums, which
+suffices for this reindexing. Pure scalar terms cancel outside
+the tests after subtraction. Repeating these operations finitely
+many times proves the identity without a boundary term at infinity.
+
+The remaining terminal short marked terms tend to zero at fixed
+$g_*$, as do the two terminal marked remainders. By
+Corollary~\ref{ir:tag} their contribution to the source-subtracted
+connected log vanishes. In that estimate the polynomial position
+weight is integrable against the terminal connected decay away
+from the fixed compact test support. Only the extracted pure
+source terms remain, proving the proposition.
+\end{proof}
+
+
+\subsection{The remaining contact and the rotation identity}
+
+\begin{proof}[Proof of Theorem~\ref{rot:thm}]
+Consider a marked pure term from a step, expressed at its output
+level $l$ and evaluated at the ordinary sources. Use $d$ for its
+full external weight including the affine slot. With the sign
+included in its coefficient, its contribution has the form
+\begin{equation}\label{rot:quadrature}
+ C_{l,n}\,g_*^{2j-2} a_l^{d+j-4}
+     \left(a_l^3\sum_{x\in\Z^3}
+          P_v(z_*,\xi_*)(a_l x)\right).
+\end{equation}
+Here $P_v$ is a fixed differential monomial, including possible
+powers of $r_*^2$. Fixed shifts of the sampling lattice give the
+same estimates. Indeed the native monomial has a factor $a_l^d$,
+the loop prefactor gives $a_l^{j-1}$ and the number of sites per
+unit volume gives $a_l^{-3}$. Source-free constants cancel.
+There are finitely many monomial types. The coefficients
+$C_{l,n}$ have the bounds and fixed-level limit of
+Proposition~\ref{rot:transfer}. For $d+j>4$ this proves
+vanishing of the entire contribution by summation against a
+geometric sequence with a polynomial weight.
+
+For $d+j\le4$ replace the parenthesis by the integral of $P_v$.
+The error is $O_{P_v}(a_l^6)$, for example by bounding its Fourier
+transform at nonzero reciprocal lattice vectors with six
+integrations by parts. All functions to which this is applied
+are smooth and compactly supported. Since $j\ge1$ and $d\ge-1$,
+the errors in \eqref{rot:quadrature} are summable with the same
+polynomial bound and tend to zero in total by the fixed-level limit.
+Thus we can use integration by parts on the low pure terms even
+if a coefficient before the replacement diverges with the cutoff.
+
+Lemma~\ref{rot:loops} and \eqref{rot:exact} now give
+\begin{equation}\label{rot:reduced}
+ \partial_v W_n(z_*,\xi_*)
+     = B_n \mathcal B_v(\xi_*) + o(1).
+\end{equation}
+The single number $B_n$ is independent of $u,\Omega$ and of
+the test profiles. In particular the same coefficient occurs
+for translations and rotations. This equality uses a single
+affine tag throughout the calculation. The terms with a first
+derivative of that tag have already been tested against the
+skew tensor.
+
+Take $v=e_1$, $z_*=0$, and along one fixed unit color direction
+use $\xi_{*,1}=f$, $\xi_{*,2}=\partial_2 f$, $\xi_{*,3}=0$,
+where $f$ is smooth, compactly supported and scaled small.
+Then
+\[
+ \mathcal B_{e_1}(\xi_*)=-\int |\partial_2 f|^2\,\dd^3X .
+\]
+Choose $f$ such that $\partial_2 f$ is nonzero. The left side
+of \eqref{rot:reduced} tends to zero by translation invariance.
+Indeed convergence for the directional derivative follows by
+Cauchy's formula on the fixed test family containing
+\eqref{rot:tests}. Equivalently one can apply the argument to
+the coefficient quadratic in the test amplitude. Continuity of
+each limiting multilinear distribution gives the chain rule
+along smooth paths of tests with support in a fixed compact set.
+Consequently $B_n\to0$.
+
+Returning to \eqref{rot:reduced} yields the infinitesimal rotation
+identity for all the limiting connected distributions. Apply it
+at each point of the path of tests given by
+$B(s)=\exp(s\Omega)$ and $u=0$ in the theorem. Differentiation
+along the path gives exactly \eqref{rot:tests} on the transformed
+tests. The derivative of each joint connected distribution along
+this path vanishes, after polarization in the ordinary tests.
+This proves proper rotation covariance. The original coordinate
+reflections and translations give the full assertion.
+\end{proof}
+
+
+\subsection{A custodial Ward identity and higher connected moments}
+
+There is a second identity which uses the internal symmetry of the
+single doublet. It provides a test of non-Gaussianity involving only
+the current. Denote the continuum connected distributions by
+$\langle\,\cdot\,\rangle_{\!c}$, writing $J(f)$ for a current paired
+with a smooth compact vector test with imaginary quaternion values.
+Use $[p,q]=pq-qp$ for the color bracket, also componentwise on
+spatial vectors.
+
+\begin{corollary}[Separated current identity]\label{rot:ward}
+Let $\alpha$ be a smooth compactly supported imaginary quaternion
+function, constant on a neighborhood of each of the current test
+supports. Then
+\begin{align}
+ &\langle J(\partial\alpha)J(f_1)\cdots J(f_s)\rangle_{\!c}
+ \notag\\
+ &\qquad=\sum_{\ell=1}^{s}
+  \langle J(f_1)\cdots J([\alpha,f_\ell])\cdots J(f_s)\rangle_{\!c}.
+ \label{rot:current}
+\end{align}
+Here $(\partial\alpha)_i=\partial_i\alpha$. Extra insertions of the
+scalar observable may be included on both sides without further
+terms. If the connected current two-point function is nonzero on
+some pair of disjoint compact supports, then there are nonzero
+connected current distributions of \emph{every} order at least two
+on mutually separated supports.
+\end{corollary}
+
+\begin{proof}
+Use the microscopic change of variables
+$h_x\mapsto h_x\exp(-t\alpha(ax))$ with $t$ real, leaving the
+links fixed. It preserves the scalar volume and each scalar norm.
+On $q_{xy}=\overline h_x U_{xy}h_y$ the derivative at zero is
+$\alpha(ax)q_{xy}-q_{xy}\alpha(ay)$.
+The kinetic contribution to the logarithmic variation of the
+density is therefore
+\[
+ g_n^{-2}\sum_{xy}
+       \big(\alpha(ay)-\alpha(ax)\big)\cdot\operatorname{Im}q_{xy}
+   =J_a(\partial^a\alpha),\qquad
+ (\partial_i^a\alpha)(X)=
+  \frac{\alpha(X+ae_i/2)-\alpha(X-ae_i/2)}{a}.
+\]
+The equality uses the physical volume factor $a^3$ in the
+pairing and the normalization \eqref{setup:operators}. In fact
+$\operatorname{Im}q_{xy}=a^3g_*^2 J_{a,i}(x+e_i/2)$ for
+$y=x+e_i$. At every tested bond, for all sufficiently small $a$,
+the endpoint values of $\alpha$ coincide with its value at the
+midpoint. Hence the variation of the tested current coupling in
+the exponent is $-J_a([\alpha,\xi_*])$ by invariance of the color
+inner product. This calculation applies to any $\xi_*$ in the
+span of the indicated tests.
+
+The first variation of the finite-volume integral is zero. The
+contact subtractions in \eqref{setup:connected} have zero derivative
+in the same direction, since $\partial^a\alpha$ is zero on the test
+supports and $\xi_{*,i}\cdot[\alpha,\xi_{*,i}]=0$ pointwise.
+Thus the derivative of the connected log in the current direction
+$\partial^a\alpha-[\alpha,\xi_*]$ is zero. Take first the
+thermodynamic limit and then the continuum limit. The midpoint
+difference converges in every fixed smooth test norm to
+$\partial\alpha$, with support in a fixed compact set. The uniform
+test bounds consequently permit this substitution at each
+derivative order. Polarizing in the ordinary tests gives
+\eqref{rot:current}. The scalar sources did not enter the variation.
+
+Finally let $f$ and $h$ denote two \emph{real} spatial vector
+tests with disjoint compact supports. For fixed colors $B,C$ the
+two-point function has the form
+\[
+       \langle J(B f)J(C h)\rangle_{\!c}
+           =(B\cdot C)\,Q(f,h)
+\]
+by constant custodial rotations. Decomposition into color components
+shows that the hypothesis yields such $f,h$ with $Q(f,h)\ne0$.
+Choose a unit imaginary quaternion $A$, and a nonzero $B$
+perpendicular to $A$. For any positive integer $p$, choose smooth
+compact cutoffs $\chi_1,\ldots,\chi_p$ equal to one on a neighborhood
+of $\supp f$ and zero on a neighborhood of $\supp h$, with
+$\chi_{i+1}=1$ on a neighborhood of $\supp\chi_i$. These exist by
+taking successive open neighborhoods of $\supp f$ with strictly
+nested compact closures disjoint from $\supp h$.
+The supports of $\partial\chi_i$ are mutually separated and
+separated from both of the original supports. Successive applications
+of \eqref{rot:current}, starting with $\alpha=A\chi_1$, give
+\[
+ \left\langle
+    \left(\prod_{i=1}^p J(A\,\partial\chi_i)\right)J(B f)J(C h)
+ \right\rangle_{\!c}
+   = \big((\operatorname{ad}_A^p B)\cdot C\big)\,Q(f,h),
+ \qquad \operatorname{ad}_A B=[A,B].
+\]
+At each step the chosen cutoff is zero near all the outer derivative
+supports. As $\operatorname{ad}_A^2 B=-4 B$, the right side is
+nonzero on taking $C=\operatorname{ad}_A^p B$. All the identities
+used for this conclusion are independent of contact subtractions
+between the displayed separated supports.
+\end{proof}

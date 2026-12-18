@@ -1,0 +1,239 @@
+\section{A three-point test that distinguishes a bulk vertex}
+\label{tri:section}
+
+Nonlinear functions of Gaussian fields can have nonzero
+connected moments at every order. We give a more discriminating
+test for the two measured fields. It uses three mutually
+separated regions. In the leading cubic interaction all three
+propagators meet near an interior point. A Wick contraction
+of three local polynomials can use lines only between the three
+regions themselves. We will compare their rates, allowing even
+for elementary Gaussian fields that might be lighter than the
+gap seen by the observations.
+
+Write $g=g_*$, $r=r_*$, $\alpha=\min(1,\sqrt{8\lambda})$ and
+use dimensionless coordinates $y=rX$ as in Section~\ref{mass:section}.
+For a real smooth compact test $f$ put
+\[
+   \mathsf O(f)=g r^{3/2} O(f(r\,\cdot\,)),\qquad
+   \mathsf J(f)=g r^{1/2} J(f(r\,\cdot\,)).
+\]
+Here and in the following calculations $O,J$ mean the measured
+fields, with the contact convention of \eqref{setup:connected}.
+Only connected functions on separated supports enter. Directions
+for $\mathsf J$ carry both a vector and a color.
+
+Let $n_1,n_2,n_3$ be the three unit vectors
+\[
+ n_1=(\sqrt3/2,0,-1/2),\quad
+ n_2=(-\sqrt3/2,0,-1/2),\quad n_3=(0,0,1).
+\]
+Take $\chi$ a real nonnegative nonzero smooth radial bump
+supported in the unit ball. Use $\chi_i(y)=\chi(y-Rn_i)$ and
+the three observations
+\begin{equation}\label{tri:probes}
+ F_i=\begin{cases}
+       \mathsf O(\chi_i),& 8\lambda\le1,\\
+       \mathsf J(e^{(i)}T_i\chi_i),& 8\lambda>1 .
+     \end{cases}
+\end{equation}
+Here $e^{(1)}=e^{(2)}=(0,1,0)$, $e^{(3)}=(1,0,0)$, and
+the three imaginary quaternion units satisfy
+$[T_i,T_j]=2T_k$ in cyclic order. In particular only spatial
+components of the current are used. Define
+\[
+ C_\chi(m)=\int_{\R^3} e^{m n\cdot y}\chi(y)\,\dd^3 y,\qquad
+ L_\chi(m)=
+ \left(\frac{C_\chi(m)}{4\pi}\right)^3
+ \int_{\R^3}\exp\left(-\frac m2 v^t
+       \left(3I-\sum_i n_i n_i^t\right)v\right)\dd^3 v .
+\]
+The first definition is independent of the unit vector $n$.
+Both constants are strictly positive for $m>0$.
+
+\begin{theorem}\label{tri:thm}
+Set $R=3\log(1/g)/\alpha$. In the corresponding continuum
+theories as $g\downarrow0$,
+\begin{equation}\label{tri:limit}
+ S_3^c(F_1,F_2,F_3)=
+  (c_\lambda+o(1))\, L_\chi(\alpha)\,
+        \frac g{\sqrt r}\,R^{-3/2}e^{-3\alpha R},
+ \qquad
+ c_\lambda=
+ \begin{cases}
+    -192\lambda,&8\lambda\le1,\\
+    2\sqrt3,&8\lambda>1.
+ \end{cases}
+\end{equation}
+In the current case the entire leading coefficient is due to
+the commutator in the Yang--Mills action.
+\end{theorem}
+
+\subsection{An error bound at growing separation}
+\label{tri:error}
+
+The following refinement of \eqref{int:response} is needed.
+For three unnormalized directions $f_i(rX)$, each given by
+a translate of a fixed smooth profile with support in the
+unit ball about $Rn_i$ in $y$ coordinates, the error in the
+comparison with $-g^{-2}\partial_{123} V_{\rm c}$ is at most
+\begin{equation}\label{tri:bound}
+ C r^{-3}\left(
+   r^{-10000}e^{-3(1-2\sqrt r)\alpha R}+g^{25}\right)
+\end{equation}
+when the supports are separated. The derivatives in this
+formula use the actual scalar or vector directions.
+
+Indeed keep the discarded terms of the finite comparison
+in Section~\ref{ir:comparison} separate. The cost there before
+removing the three $g^5$ source factors is $C |S|g^{40}$ for
+terms omitted by the truncations and replacements through
+\eqref{ir:cumul}. The moment and covariance replacements can
+use any fixed power of $g$. The successive stationary
+comparisons in \eqref{int:telescope} cost $C_L |S| g^{40}$
+after removing those factors. The total support count is
+$O(r^{-3})$, independent of $R$. This proves the second
+term of \eqref{tri:bound}. There are no mixed contacts.
+
+For the finite remaining nonclassical terms of \eqref{ir:cumul}
+use the weighted absolute row sum \eqref{sharp:row} on each
+covariance in the connected placement argument following
+\eqref{ir:powers}. Its factor $C_Lr^{-7}$ works with the
+same exponent $10000$ there. In detail the cost for $v$ vertices
+and $e$ edges, after the three source normalizations have been
+removed, is at most
+\[
+ C_L |S|\,g^{2e-2v_c} r^{-11e-6-v}.
+\]
+For $e\le v\le80$ the power of $g$ is nonnegative and
+$11e+6+v\le966$. For $e>v$ the extra powers are absorbed by
+$(g^2r^{-11})^{e-v}$. All constants arising per edge are fixed,
+since the diagram sizes are bounded. The weight still available
+on a specific term is the exponential of
+$(1-2\sqrt r)\alpha r$ times the sum of its edge lengths
+in the Euclidean metric. We can take the period to infinity
+first at fixed $R$. Equivalently, on sufficiently large periods
+a connected network meeting the three supports with total
+length of order $R/r$ lifts without changing these relative
+placements. A longer network already gives the required bound.
+
+A connected network between the three centers $Rn_i$ has
+Euclidean length at least $3R$. To see this, take a tree
+connecting them and follow the three paths from their common
+branch point $y$. Its length is at least $\sum_i |y-Rn_i|$,
+which is bounded below by $3R$ by projection on the $n_i$
+and $\sum_i n_i=0$. In a connected pairing join the lines
+within each short vertex and extend to the centers of the
+source balls. This adds at most $C B+C/r$ in terminal units,
+since the number of edges and vertices is bounded. Thus the
+exponential weight supplies the first term of \eqref{tri:bound}
+up to a uniform constant. This argument only uses weighted
+decay on the full inverse after the finite replacements.
+
+\subsection{The two cubic responses}
+\begin{proof}[Proof of Theorem~\ref{tri:thm}]
+Write $G_m(y)=e^{-m|y|}/(4\pi|y|)$ and $U_i=G_\alpha*\chi_i$.
+First take $8\lambda\le1$. For the unnormalized scalar probes
+the first responses are $u_i(X)=2r^{-1}U_i(rX)$. The only
+relevant cubic terms of \eqref{int:action} are
+$4\lambda r u^3-z u^2$. Using stationarity to eliminate
+second variations gives the following contribution to the
+normalized third cumulant,
+\begin{equation}\label{tri:scalar}
+ \frac g{\sqrt r}\left(
+      -192\lambda\int U_1U_2U_3\,\dd^3y
+           +8\sum_{\rm cyc}\int\chi_i U_j U_k\,\dd^3y\right).
+\end{equation}
+The last three integrals arise from the definition of the
+observable. Each is $O(e^{-2\sqrt3\alpha R})$, by separation
+of the balls and the pointwise bound on $G_\alpha$ there.
+
+Next take $8\lambda>1$. For a spatial vector $b$ let
+$\operatorname{curl}_2 b$ denote the two-form with components
+$\partial_a b_b-\partial_b b_a$ for $a<b$, where the subscript
+on $\operatorname{curl}_2$ indicates the degree of its output.
+In this case $\alpha=1$. Omitting the color unit, the first
+vector variations in the $y$ variables are
+\[
+        B_i=(I-\nabla\nabla^t)(e^{(i)}U_i)
+\]
+by the longitudinal and transverse inverse of
+\eqref{int:linear}. There is no first radial variation. In
+particular neither the nonlinear current nor the scalar term
+in the action contributes to the third derivative. The
+cross term between the curl and the commutator gives
+\begin{equation}\label{tri:vector}
+ -\frac{2g}{\sqrt r}\sum_{\rm cyc}
+       \int (\operatorname{curl}_2 B_i)\cdot(B_j\wedge B_k)\,\dd^3y .
+\end{equation}
+Indeed the two differentiated orders in the bracket give
+the two entries in the wedge, with color product
+$(T_i,[T_j,T_k])=2$. The spatial derivative costs $r$ in
+$X$ coordinates and the volume costs $r^{-3}$. Here
+$(b\wedge c)_{ab}=b_a c_b-b_b c_a$ and the inner product
+sums over $a<b$ once.
+
+We evaluate the integrals at large $R$. For $d_i=|y-Rn_i|>1$,
+radial symmetry gives
+\[
+             U_i(y)=C_\chi(\alpha)\frac{e^{-\alpha d_i}}{4\pi d_i}.
+\]
+For example, outside its source the radial solution decaying
+at infinity is a constant times $G_\alpha$. Taking the ratio
+to that kernel at infinity in the convolution gives the
+displayed constant by dominated convergence. Through any
+fixed number of derivatives the global bound is
+$C e^{-\alpha d_i}/(1+d_i)$, using smoothness and translation
+in the source ball. At $y=\sqrt R\,v$ with bounded $v$,
+the derivative of $U_i$ divided by $U_i$ tends to $\alpha n_i$,
+and higher derivatives divided by $U_i$ tend to the
+corresponding tensor powers. In particular in the vector
+case $n_i\cdot e^{(i)}=0$ implies
+\[
+        B_i/U_i\to e^{(i)},\qquad
+        (\operatorname{curl}_2 B_i)/U_i\to n_i\wedge e^{(i)} .
+\]
+The sum of the three limiting wedge products in
+\eqref{tri:vector} is
+\[
+   \sum_{\rm cyc}(n_i\wedge e^{(i)})\cdot(e^{(j)}\wedge e^{(k)})
+        =(n_2-n_1)\cdot e^{(3)}=-\sqrt3 .
+\]
+
+For clarity, the common asymptotic is
+\[
+ \int U_1 U_2 U_3\,\dd^3y
+   =\big(L_\chi(\alpha)+o(1)\big) R^{-3/2}e^{-3\alpha R}.
+\]
+In fact $\sum_i|w-n_i|$ has a unique minimum $3$ at $w=0$.
+Equality in the three projection inequalities would require
+parallelism to all three axes $n_i$ at once. Its Hessian at
+zero is $3I-\sum_i n_i n_i^t$ with eigenvalues $3/2,3/2,3$.
+For $|y|\le c R$ with $c>0$ small, $d_i\ge R/2$ and
+$\sum_i d_i-3R\ge c'|y|^2/R$. For $cR\le |y|\le 4R$
+the excess is at least $c''R$ by compactness, and for
+$|y|>4R$ it is bounded below by a positive multiple of
+$|y|$. Thus the substitution $y=\sqrt R\,v$ and dominated
+convergence give the formula with the indicated Hessian.
+The same proof applies to the differentiated products in
+\eqref{tri:vector}, with their limits just computed.
+
+Finally multiply \eqref{tri:bound} by the three normalizations
+in \eqref{tri:probes}. Relative to
+$g r^{-1/2} R^{-3/2} e^{-3\alpha R}$ the result is at most
+\[
+ C R^{3/2}\big(g^2 r^{-10001}e^{6\alpha\sqrt r R}
+                  +g^{27}r^{-1} e^{3\alpha R}\big)=o(1).
+\]
+Here $R=3\log(1/g)/\alpha$, $r=g^\nu$ and
+$0<\nu\le10^{-6}$. This proves \eqref{tri:limit}.
+\end{proof}
+
+The same separated asymptotic calculation works for either
+observation whenever its own mass is the smaller one. At
+$8\lambda=1$ both tests work. With the other mass ordering
+one may still place the three balls at a sufficiently large
+\emph{fixed} $R$, then use \eqref{int:response} for small
+$g$ to obtain both nonzero signals. This last observation
+in particular gives a three-current measurement of the
+commutator for every fixed $\lambda>0$.

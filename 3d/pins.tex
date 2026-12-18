@@ -1,0 +1,557 @@
+\section{Propagation of the Gaussian rate through the nonlinear integral}
+\label{pins:section}
+
+We give a second expansion for the terminal logarithm. Its purpose
+is a lower bound on the mass with the correct leading constant
+in the deep Higgs regime. We shall differentiate a Gaussian density,
+keeping all the threshold conditions as measurable factors.
+Variables near a large field will be integrated directly. They
+determine the values of certain coordinates of the reference
+Gaussian at which its density is evaluated. We refer to these
+specified coordinates as pins.
+
+Use $g=g_*$, $r=r_*$ and the hypotheses of Section~\ref{ir:assumptions}.
+Write $\mathscr C=\mathcal H^{-1}$ for the full unmasked
+covariance in the unitary chart on the torus. For two coordinate
+indices $x,y$ write $d(x,y)$ for the periodic maximum norm distance
+of their sites. Use the same metric for supports and their
+diameters. Put $\alpha=\min(1,\sqrt{8\lambda})$.
+
+\begin{theorem}\label{pins:thm}
+With
+\begin{equation}\label{pins:rate}
+                 \mu=(1-2\sqrt r)\alpha r
+\end{equation}
+and $g$ sufficiently small, the normalized terminal logarithm
+satisfies
+\begin{equation}\label{pins:mixed}
+ |F_\Lambda(f+h)-F_\Lambda(f)-F_\Lambda(h)|
+ \le C\min\{|S(f)|,|S(h)|\}\, e^{-\mu\dist(S(f),S(h))}
+\end{equation}
+on the ball of Theorem~\ref{ir:theorem}. This holds also for
+probe dependence carried by the regular error and forced
+families alone, subject to the same input norm estimates and
+support recording. The constants are uniform for small $g$,
+large periods and all cutoffs.
+\end{theorem}
+
+\subsection{Rewriting the exact density with fixed coordinates}
+\label{pins:change}
+
+Set
+\[
+ d_0=\left\lceil \frac{1000}{\alpha r}\log(1/g)\right\rceil,
+ \qquad h_0=r^{10}.
+\]
+For sufficiently small $g$, $B\ll d_0\le r^{-2}$. By
+\eqref{ir:coerc} and \eqref{sharp:row}, $c\one\le\mathscr C
+\le C r^{-2}\one$ and
+\begin{equation}\label{pins:rows}
+ \sup_x\sum_{y:\,d(x,y)>d_0/2}|\mathscr C_{xy}|\le g^{180},
+ \qquad \sup_x\sum_y|\mathscr C_{xy}|e^{\mu d(x,y)}
+                   \le r^{-8}.
+\end{equation}
+Indeed the Euclidean distance dominates the maximum norm and
+$e^{-\mu d_0/2}\le g^{400}$ for small $g$.
+
+Fix a selection of forced labels on disjoint original supports
+and set $\mathcal D=\bigsqcup D_\beta$ as before. The empty
+selection is allowed. The frozen set $Y$ remains the $10B$
+neighborhood of $\mathcal D$ and $I=\Lambda\setminus Y$.
+Keep the original radial and Haar measures $\dd\nu_Y$ on $Y$.
+Use the same assignment of frozen and active short terms as
+in Section~\ref{ir:holes}. Write $\mathcal H^f=\mathcal H-\mathcal H^a$
+for the sum of the omitted, entirely frozen Hessians.
+
+Let $u_Y$ denote the vector of pin values. At each frozen site
+use the actual chart coordinate $X_x/g$ when the chart is defined
+and $|X_x|\le C_* t/r$, and zero otherwise. Take $C_*$ large
+enough for every good collar site. This definition is only used
+for the quadratic change of measure. The actual frozen fields
+are retained in all original observables and tests. In particular
+\[
+ \|u_Y\|^2\le C r^{-2}t^2g^{-2}|Y| .
+\]
+For the active variables use $X_I=gZ_I$. The vector $Z$ here
+has covariance $\mathscr C$ before any coordinates are fixed.
+It is distinct from the independent variables of
+Section~\ref{ir:affine}. Denote the normalized centered Gaussian
+density with covariance $U$ by $p_U$. Put
+\[
+ \beta_Y=\tfrac12 u_Y^t\mathcal H^f_{YY}u_Y,\qquad
+ Z_{\rm ref}=(J_0g^{10})^{|\Lambda|}(2\pi)^{5|\Lambda|}
+                   (\det\mathcal H)^{-1/2}e^{-\mathcal L(0,0)} .
+\]
+The chart factor $J_0$ is from \eqref{ir:jac}. After dividing
+by $Z_{\rm ref}$, the active quadratic measure with the constant
+Jacobian, the frozen measure and the extracted loop constant
+take the form
+\begin{equation}\label{pins:measure}
+ (J_0g^{10})^{-|Y|}\dd\nu_Y\,e^{\beta_Y}
+      p_{\mathscr C}(Z_I,u_Y)\,\dd Z_I .
+\end{equation}
+In this expression the active loops use their differences from
+their values at the vacuum. Include the corresponding frozen
+vacuum loop constants with a plus sign in the frozen factor, even
+if a mask fails there. Formula \eqref{pins:measure} follows by
+expanding the quadratic form of $\mathcal H$ on $(Z_I,u_Y)$.
+On the actual near conditions the active Hessian sees only true
+collar coordinates and
+\[
+ \tfrac12\langle (Z_I,u_Y),\mathcal H(Z_I,u_Y)\rangle
+           -\beta_Y = g^{-2} q_I(gZ_I).
+\]
+
+We will use the following estimate before bounding any powers
+from Gaussian differentiation,
+\begin{equation}\label{pins:cancel}
+ \beta_Y-\tfrac12 u_Y^t(\mathscr C_{YY})^{-1}u_Y
+       =-\min_{z_I}g^{-2}q_I(gz_I)
+       \le \mathcal P r\,t^2g^{-2}|Y|.
+\end{equation}
+The equality is the Schur complement identity, or the minimum
+of the preceding full square at fixed coordinates. The inequality
+is Lemma~\ref{ir:boundary}. It holds on the necessary frozen
+collar conditions. If these fail the near indicators below make
+the entire term zero. In particular we need no small bound on
+$\beta_Y$ separately.
+
+\para{Extensions and indicators}
+For active fields impose the restriction $|Z_x|\le r^{-27}$
+per site. This is redundant on the original domain by the
+good-field bounds of Section~\ref{ir:coordinates}. For evaluation
+of the local functions on the whole Gaussian space put an active
+coordinate vector equal to zero outside this restriction at its
+site. This gives points in the principal charts. Retain the
+restriction itself as an additional test at the site. The quadratic
+Gaussian density always uses the unrestricted $Z_I$.
+
+Call a site near if its distance from $\mathcal D$ is at most
+$d_0$. At near sites impose the exact flag condition for membership
+in $\mathcal D$ and the additional restriction if active.
+At every other site expand the indicator as
+\begin{equation}\label{pins:rare}
+        1-\one\{\text{the site fails the good or additional test}\}.
+\end{equation}
+Every near test is retained unexpanded. In particular the
+conditions needed for \eqref{pins:cancel} and \eqref{ir:frozbase}
+are enforced. The active short logarithms are \eqref{ir:v} on
+the extended chart. Use the same collar convention as for the pins
+in those formulas. Their sum of supremum bounds through an
+original short support site is at most $g^{9/10}$ by
+\eqref{ir:vsize}. The frozen factor contains its actual short
+formulas and masks. Use the regular errors with their masks and
+the forced terms with their predicates, evaluating them on the
+extended physical fields. This represents the original integral
+exactly after summing \eqref{pins:rare}. No test was varied by a
+small displacement in making this extension.
+
+\para{Labels and supports}
+Use the following label list, fixed before the Gaussian
+integral or the choice of any configuration.
+\begin{itemize}
+\item A forced label $\beta$ uses its original support with
+a fixed halo for predicates, together with the balls of radius
+$2d_0$ about every site of $D_\beta$. This enlargement is only
+for the present expansion. The exclusion rule still uses the
+original supports. Attach the near conditions, the frozen measure
+and all mandatory factors of \eqref{pins:measure} other than
+the Gaussian density to the groups of forced labels that determine
+them. Take each mandatory factor exactly once using the union
+of the associated flag sets.
+\item For each possible short active term and each regular error
+take the optional label $e^v-1$ with its actual restrictions.
+A short term on a frozen assignment has $v=0$ as an active term.
+A regular error uses its good-set mask, even when supported
+entirely on frozen sites. Use its original support with the test
+halo, or the short box including the assignment data for a
+short term.
+\item Each negative indicator of \eqref{pins:rare} is optional
+with a fixed incident neighborhood. Its value as an optional
+label is zero when its site is near.
+\end{itemize}
+Write $S_i$ for a label support in this list, including all
+source evaluations. The large enlargement by $2d_0$ is applied
+\emph{only} to forced labels. Every choice of labels partitions
+uniquely into groups by intersections of the $S_i$. A group
+uses the union of its supports. Distinct groups use disjoint
+coordinates, with all ten components at each of their sites.
+
+To check locality, any selected forced label that can affect a
+short active assignment, an extended field value, or the near
+status of a selected negative indicator has enlarged support
+meeting that label. Every near condition and every frozen term
+uses data within $d_0+O(B)$ of its recorded flags. The pin
+location, value and local contribution to $\beta_Y$ have this
+property as well. Forced labels in different groups therefore
+have disjoint mandatory data, and the formula on one group is
+unchanged on removing the other groups. Overlapping enlargements
+can group compatible labels. They do not remove any term of the
+selection. Conversely disjoint groups can be combined with
+all their original choices and restrictions. Thus the only
+coupling between disjoint groups, for a fixed selection, is in
+the Gaussian density. Unused Gaussian coordinates can be
+integrated out, leaving the marginal covariance on the union of
+these groups, with the same prescribed pin values.
+
+\subsection{Interpolating only the Gaussian density}
+\label{pins:forest}
+
+Let $\Gamma_1,\dots,\Gamma_k$ be the groups of a selection,
+and $S$ the union of their sites. Between distinct groups
+$i,j$ multiply the corresponding off-diagonal blocks of
+$\mathscr C_{SS}$ by $s_{ij}=s_{ji}$. Keep the diagonal blocks
+unchanged. Call this new matrix $U(s)$. Let $F(s)$ be the
+integral of the given selection with this replacement in its
+Gaussian density. No other factor is varied. In particular
+the locations and values of all pins are unchanged as functions
+of the frozen variables. For a forest $\mathcal F$ on the groups,
+put a number $v_e\in[0,1]$ on each edge and take
+$s^{\mathcal F}_{ij}$ equal to the minimum of these numbers
+on the unique tree path from $i$ to $j$, or zero if the two
+groups are disconnected. At these parameters $U$ is a convex
+mixture of block diagonal compressions of $\mathscr C_{SS}$.
+Indeed integrate from zero to one the operation of retaining
+only blocks between groups connected by edges with $v_e$ at
+least the integration variable. Consequently
+\begin{equation}\label{pins:positive}
+                   c\one\le U\le C r^{-2}\one .
+\end{equation}
+
+The forest interpolation identity is
+\begin{equation}\label{pins:forestid}
+ F(\mathbf 1)=
+   \sum_{\mathcal F}\int_{[0,1]^{\mathcal F}}
+       \left(\prod_{e\in\mathcal F}\partial_{s_e}\right)
+       F(s^{\mathcal F})\,\prod_{e\in\mathcal F}\dd v_e .
+\end{equation}
+The derivatives on the right act before evaluation.
+For a proof, start with all intergroup coefficients equal
+to one. Lower them together to zero by the fundamental theorem
+of calculus. The endpoint gives the empty forest. In each
+derivative term choose its pair as the first edge and record
+the integration value. Keeping all coefficients internal to
+each present component fixed, lower all coefficients between
+distinct components together from the last value to zero and
+repeat. Every new derivative joins two distinct components.
+The values on previously connected pairs remain the minima
+on their paths. At an intermediate stage the same convex
+mixture description holds, with all components joined below
+the current common level. The regions where the edge numbers
+are in their selected order partition the unit cube of each
+forest up to null sets. This proves \eqref{pins:forestid}.
+For a fixed finite selection all the differentiations are
+legitimate in neighborhoods of these positive matrices.
+Gaussian derivatives are polynomials times decaying Gaussians,
+the pin values are bounded, and the frozen tails are integrable
+by \eqref{ir:frozbase}. At this point the dominating constants
+can depend on the finite volume.
+
+Differentiating a density in one such pair gives
+\[
+ \partial_{s_{ij}}p_U
+   =\sum_{x\in\Gamma_i,\ y\in\Gamma_j}
+                    \mathscr C_{xy}\partial_x\partial_y p_U .
+\]
+Here the indices are scalar coordinates, including those
+subsequently fixed. The identity follows by Fourier transformation
+since both off-diagonal blocks vary together. It iterates with
+the same factors $\mathscr C_{xy}$. No differentiation of
+an observable, mask, condition or pin value is involved.
+
+At the evaluation of a forest the covariance is block diagonal
+between different trees, and the derivatives are internal to
+the trees. The integral factors accordingly. Thus we obtain an
+exact gas of polymers with disjoint site supports as in
+\eqref{ir:abstract}. A polymer consists here of groups with
+pairwise disjoint supports joined by one tree in
+\eqref{pins:forestid}, carrying its integration and derivative
+indices. The support of this polymer is just the union of
+the group supports. A joining edge is a numerical entry of
+the full covariance and reads no intervening data. The singleton
+tree is included. Conversely any disjoint collection of these
+polymers determines a unique selection with its forest. The
+empty selection has weight one after division by $Z_{\rm ref}$.
+
+\subsection{A bound for the interpolated densities}\label{pins:bounds}
+
+We give uniform bounds for any tree of groups and any of its
+integration parameters. Use $Y$ for all its pins and $S$ for
+its combined support. In this estimate \eqref{pins:cancel}
+is applied with just these groups present. Let $n_x$ be the
+number of edge ends at coordinate $x$, $|n|=\sum_x n_x$,
+and $n!=\prod_x n_x!$.
+
+\para{Derivatives in the presence of pins}
+For $Z$ of covariance $U$ from \eqref{pins:positive}, put
+$P_n(Z)=(-1)^{|n|}\partial^n p_U(Z)/p_U(Z)$.
+For a vector $v$ of complex indeterminates the generating
+function is
+\[
+   \sum_n P_n(Z)\frac{v^n}{n!}
+     =\frac{p_U(Z-v)}{p_U(Z)}
+     =\exp\big(v^t U^{-1}Z-\tfrac12 v^t U^{-1}v\big).
+\]
+Condition on $Z_Y=u_Y$. The conditional mean of $U^{-1}Z$
+is the extension by zero of $(U_{YY})^{-1}u_Y$ and its
+conditional covariance is at most $U^{-1}$. This follows
+from $\Cov(U^{-1}Z,Z_Y)$ being the coordinate inclusion.
+Hence the conditional $L^2$ norm of the right side is at most
+\[
+ \exp(C\|v\|^2+C\|v\|\|u_Y\|)
+       \le\exp(C' r^{-4}\|v\|^2+r^4\|u_Y\|^2).
+\]
+Take $v_x=0$ at unused indices and apply Cauchy's formula
+at radii $r^2\sqrt{n_x}$ for the others. Since
+$j!/j^{j/2}\le\sqrt{j!}$ for $j\ge1$, this gives
+\begin{equation}\label{pins:derivatives}
+ \left(\E_U[|P_n|^2\mid Z_Y=u_Y]\right)^{1/2}
+       \le (C r^{-2})^{|n|}\sqrt{n!}\, e^{r^4\|u_Y\|^2}.
+\end{equation}
+There is no factor depending on the number of unused coordinates.
+
+\para{The pin density}
+The coordinates of $Y$ in different groups are separated by
+more than $d_0/2$, by the enlarged supports of their flags.
+Only between groups has the covariance been changed. Thus
+\eqref{pins:rows} gives
+\[
+ \|U_{YY}-\mathscr C_{YY}\|\le g^{180},\qquad
+ \|(U_{YY})^{-1}-(\mathscr C_{YY})^{-1}\|\le C g^{180}.
+\]
+Both inverses have bounded operator norm. The pin density
+normalization is at most $C^{|Y|}$. On the required collar
+conditions, \eqref{pins:cancel} gives
+\begin{equation}\label{pins:pin}
+ e^{\beta_Y}p_{U_{YY}}(u_Y)
+ \le C^{|Y|}\exp\big(\mathcal P r\,t^2 g^{-2}|Y|
+                             +C g^{180}\|u_Y\|^2\big).
+\end{equation}
+The convention for an empty set of pins is a density factor
+one. In particular this argument never charges a large
+determinant ratio to the entire neighborhood of a flag.
+
+\para{Simultaneous failures away from the pins}
+Suppose there are $p$ distinct selected negative indicators
+from \eqref{pins:rare}, all far, since otherwise the term is
+zero. Form a real linear map $D_{\rm test}$ containing the
+linearized defects $Y_d$ of \eqref{ir:defects} for every
+incident test at these sites, and $r$ times every coordinate
+used to perform them or their additional restrictions. Include
+the site coordinates themselves. Repetitions have bounded
+multiplicity and the output dimension is at most $C p$.
+If all these indicators occur then
+\begin{equation}\label{pins:event}
+             \|D_{\rm test} Z\|^2\ge c p\,t^2/g^2 .
+\end{equation}
+Indeed if any site in the relevant stencil exceeds the broad
+restriction then $r |Z_x|>r^{-26}\gg t/g$. Otherwise the
+nonlinear defect lengths differ from their linearized norms
+by at most $C g^2 r^{-54}=o(t)$ in physical chart variables.
+This proves the estimate for each failed site. One can keep
+copies of the rows for the different sites in making the sum.
+
+At the full covariance the operator
+$D_{\rm test}\mathscr C D_{\rm test}^t$ is uniformly bounded
+by \eqref{ir:coerc}, extending the rows by zero if necessary.
+Each row is supported in one of the groups, because the incident
+stencil is included. Thus the covariance with $U$ in place of
+$\mathscr C$ has the same bound by the block diagonal mixture.
+Conditioning on the pins can only decrease it. All the tested
+coordinates are at distance greater than $d_0/2$ from the pins.
+The squared conditional mean is bounded by
+\[
+ \|D_{\rm test} U_{S Y}(U_{YY})^{-1}u_Y\|^2
+                         \le C g^{360}\|u_Y\|^2
+\]
+using \eqref{pins:rows} on those rows and columns and the
+bounded operator norm of $D_{\rm test}$. In particular no
+pointwise bound growing with the number of holes is needed.
+The exponential moment of a sufficiently small fixed multiple
+of the squared norm of a centered Gaussian of dimension
+$\le C p$ and bounded covariance is at most $e^{C' p}$, by
+diagonalization. Applying this estimate with the bounded
+mean contribution to \eqref{pins:event} yields
+\begin{equation}\label{pins:prob}
+ \Prb_U(\text{all }p\text{ failures}\mid Z_Y=u_Y)
+         \le\exp(-c p\, t^2/g^2+C g^{360}\|u_Y\|^2).
+\end{equation}
+The cost $e^{C'p}$ was absorbed using $t^2/g^2=g^{-2\eps}\to\infty$.
+
+\para{Combined bound}
+Use conditional Cauchy--Schwarz on the Gaussian derivative
+and the $p$ indicators. Use the uniform bounds on the other
+optional functions. The remaining mandatory near conditions
+may be bounded by one after restricting the frozen integral
+to necessary collar and flag conditions. On this domain
+\eqref{pins:derivatives}, \eqref{pins:pin} and \eqref{pins:prob}
+cost, in addition to the factorial and rare penalties,
+at most
+\[
+ \exp\{C|Y|+\mathcal P r\, t^2g^{-2}|Y|
+                         + C r^4\|u_Y\|^2\}.
+\]
+Indeed $g^{180}\ll r^4$. The last summand in the exponent is
+at most $C r^2 t^2g^{-2}|Y|$. Combining with the actual
+frozen terms, \eqref{ir:frozbase}, the normalization in
+\eqref{pins:measure} and the frozen integrations as in
+\eqref{ir:frozen} gives a remaining factor at most
+$\exp(-c t^2 g^{-2}|\mathcal D|)$. Here
+$|Y|\le C B^3|\mathcal D|$ and all the loop and normalization
+costs of order $\mathcal P |Y|$ are absorbed. The large radius
+tail of \eqref{ir:frozbase} remains available for the frozen
+scalar integrals. On impossible near conditions the original
+integrand is zero for every covariance in the interpolation.
+
+Consequently the absolute tree integrand for any assigned edge
+ends is at most
+\begin{equation}\label{pins:treebound}
+ \prod_i a_i\,\prod_x\sqrt{n_x!}\,
+                  \prod_{xy\ {\rm edge}}C r^{-4}|\mathscr C_{xy}|,
+\end{equation}
+where $i$ runs over its elementary labels and we may take
+\[
+ a_i=
+ \begin{cases}
+ \|v\|_\infty e^{\|v\|_\infty},
+             &\text{short term or regular error},\\
+ \|K_\beta\|_\infty e^{-c g^{-2\eps}|D_\beta|},
+             &\text{forced label }\beta,\\
+ e^{-c g^{-2\eps}}, &\text{negative indicator}.
+ \end{cases}
+\]
+The bounds include integration of the frozen and active
+fields and are uniform in all the forest parameters. A fixed
+smaller $c>0$ accommodates the square root in conditional
+Cauchy--Schwarz. The two endpoints per edge account for the
+factor $r^{-4}$ from \eqref{pins:derivatives}.
+
+\subsection{Summing trees without reducing the rate}
+\label{pins:sum}
+
+For a set $S$ let $l(S)=\operatorname{diam}(S)$. On intersecting
+sets this is subadditive. If a tree joins disjoint sets by
+edges with one endpoint in each of the joined sets, the
+diameter of the union is bounded by the sum of the diameters
+plus the sum of the edge lengths. This follows by following
+a tree path between any two points. Hence to retain a weight
+$e^{\mu l(S)}$ on a whole polymer it suffices to use
+\[
+ b_i=a_i e^{\mu l(S_i)},\qquad
+             G_{xy}=C r^{-4}|\mathscr C_{xy}|e^{\mu d(x,y)}
+\]
+in \eqref{pins:treebound}. In particular
+$\sup_x\sum_y G_{xy}\le r^{-13}$ for small $g$.
+
+We claim that for $\eta=g^{4/5}$ one has
+\begin{equation}\label{pins:hit}
+       \sup_z\sum_{i:\,z\in S_i} b_i e^{4h_0|S_i|}\le\eta .
+\end{equation}
+The short and negative-indicator terms have supports in
+$O(B)$ or fixed neighborhoods. Their weights from diameter
+and site count are bounded since $rB\to0$ and $h_0 B^3\to0$.
+They contribute at most
+$\mathcal P(g^{9/10}+e^{-c g^{-2\eps}})$.
+For a regular error write $m=d_R(X_i)$, so $l(S_i)\le C R m$
+and $|S_i|\le C R^3 m$ including the halo. This uses at most
+half of the inherited exponential weight $e^{a m}$ for all
+small $g$. For given $m$ a hit of $z$ allows at most
+$C(1+R m)^3$ possible anchors. The remaining half of the width
+therefore gives an upper bound $\mathcal P g^P$ on their sum.
+For a forced label the bounds become
+\[
+       l(S_i)\le C R m+4d_0+C,\qquad
+       |S_i|\le C R^3 m+C d_0^3|D_\beta| .
+\]
+Here $h_0d_0^3\le r^4$, paid by the penalty per flag.
+The factor $e^{4\mu d_0}$ costs at most a fixed power of
+$g^{-1}$. Choose any anchor of each forced label. The number
+of possible anchors at given $m$ is now at most
+$C(1+R m+d_0)^3$. Summing with the remaining input width
+gives a fixed power of $g^{-1}$ times $e^{-c g^{-\eps}}$.
+This proves \eqref{pins:hit}. In particular
+$\eta r^{-13}=o(h_0)$.
+
+For a group $\Gamma$ of intersecting labels, in the sense
+of connected intersection graph, put $b(\Gamma)=\prod_{i\in\Gamma}b_i$
+and denote the union of their sites by $S_\Gamma$. The first
+tree recursion of Section~\ref{ir:cluster}, now on sites and
+with $3h_0$ retained out of $4h_0$, gives
+\begin{equation}\label{pins:grouphit}
+ \sup_z\sum_{\Gamma:\,z\in S_\Gamma}
+                   b(\Gamma)e^{3h_0|S_\Gamma|}\le\eta .
+\end{equation}
+Indeed the recursion for children on a label consumes at most
+$e^{\eta |S_i|}$ and $\eta<h_0$. Exclusions can be dropped
+in this upper bound.
+
+For the next sum we need the individual coordinate factorials
+in \eqref{pins:treebound}. Root a tree on the groups at a
+group containing a prescribed site $z$. Retain
+$e^{2h_0 |S_\Gamma|}$ at every vertex. For a subtree with
+a designated parent endpoint $x_0$ in its root group, include
+that end of the parent edge in the factorials but leave out
+its $G$ factor. For any fixed root group the sum over such
+subtrees is bounded by
+\begin{equation}\label{pins:induction}
+                   b(\Gamma)e^{3h_0|S_\Gamma|},
+\end{equation}
+uniformly in $x_0$. The same bound holds without a parent.
+To prove this, induct on the height. A single group has
+no factorial cost since $0!=1!=1$. For one child at a specified
+coordinate $x$ in the root group, its edge and subtree cost
+at most
+\[
+        u=\sup_x\sum_y G_{xy}\,\eta\le r^{-13}\eta
+\]
+by \eqref{pins:grouphit} and the inductive assertion at the
+child endpoint. This upper bound allows repetitions and has
+dropped the intergroup exclusions. Assign the children to the
+root coordinates. At a coordinate $x$, if there are $k$ such
+children, their unordered choice contributes the bound $u^k/k!$.
+This counts the original distinct branches since all their
+permutations occur in the ordered sum. Equivalently one may
+first divide by the factorial of the total number of children
+and then use the multinomial formula for their assignment.
+The remaining factorial contribution at $x$ is
+$\sqrt{(k+\delta_x)!}$, with $\delta_x=1$ for a parent end
+there and zero otherwise. For both values of $\delta_x$,
+\[
+         \sum_{k\ge0}\frac{\sqrt{(k+\delta_x)!}}{k!}u^k
+                         \le e^{Cu}\qquad (0\le u\le1).
+\]
+There are $10|S_\Gamma|$ coordinates. Since $10Cu\le h_0$,
+this proves \eqref{pins:induction}. Disjointness in the
+original tree is what lets us count the factorial at each
+coordinate in just one group before dropping exclusions.
+The forest parameter integrations all have mass one in these
+bounds.
+
+It follows from \eqref{pins:grouphit} and \eqref{pins:induction}
+that the resulting disjoint-support gas satisfies
+\begin{equation}\label{pins:polymer}
+ \sup_z\sum_{\gamma:\,z\in S_\gamma}|w(\gamma)|
+              e^{2h_0|S_\gamma|+\mu l(S_\gamma)}\le\eta .
+\end{equation}
+The logarithm expansion and alternating graph bound of
+Section~\ref{ir:cluster} now apply with these supports. The
+last tree recursion uses at most $e^{\eta |S_\gamma|}$ per
+polymer. The weights $e^{\mu l(S_\gamma)}$ stay intact, and
+the unused site weight gives absolute convergence also in a
+neighborhood of the given activities. As before the finite
+expansion can first be made with finitely many elementary labels,
+then the absolute bounds give the countable version. For fixed
+volume one can also sum their norms before the interpolation
+by \eqref{pins:hit} and the integrable frozen tails.
+
+Every mixed list in the normalized logarithm meets both source
+sets. Its polymer supports are connected by intersections, so
+$\sum_\gamma l(S_\gamma)\ge\dist(S(f),S(h))$ even when some
+of them consist of just one site. Include a fixed one-cell
+extension in the test supports for this statement, or pay a
+bounded multiplicative constant for the endpoints. Summing
+through the smaller source set proves \eqref{pins:mixed}.
+The covariance, chart constants and all other quantities
+extracted independently of the probes cancel from the
+difference. This completes the proof of Theorem~\ref{pins:thm}.
+\hfill$\square$

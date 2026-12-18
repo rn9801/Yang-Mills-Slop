@@ -1,0 +1,822 @@
+\section{Free blocking in three dimensions}\label{flat:section}
+
+Two linear problems enter the block integral.  One asks for the fine field
+stationary at a prescribed coarse field.  The other asks for a completion of
+squares which still makes sense when individual curvature rows have been
+clipped.  The second problem requires identities on \emph{all} curvature
+coordinates.  Identities restricted to curls and gradients would leave an
+uncontrolled term after clipping.
+
+We adapt the free construction of \cite[\S\S8.2--8.7]{OAI}.
+The changes involve the counting adjoint, the scalar gradient and the
+positive completion on its complementary subspace.  The formulas and
+proofs below use three lattice directions throughout.  We include the
+estimates uniform in the number of preceding steps, as well as convergence
+of the linear data as that number tends to infinity.
+
+\subsection{Spaces and normalizations}\label{flat:spaces}
+
+In this section $a$ denotes a fine field, $v$ denotes a joint coarse
+field, $H$ is a metric and $K$ is the free precision.  Use counting
+inner products, with one copy of each positively oriented cell.
+Write $D=d_1$ for the direct sum of curl on links and forward gradient on
+site scalars.  Write $d_0$ for the gradient into the gauge links alone.
+In Fourier coordinates it is convenient to use a fourth \emph{index} for
+the scalar.  For $p\in\mathbb R^3/(2\pi\mathbb Z)^3$ set
+\[
+ q_i=e^{ip_i}-1\quad (1\le i\le3),\qquad q_4=0,\qquad
+ \Delta=q^*q=4\sum_{i=1}^3\sin^2(p_i/2).
+\]
+The operators $d_j$ are $q\wedge$ on the alternating basis in four
+indices.  The components $1,2,3$ of a one-form are links based at their
+initial sites.  Component $4$ is the scalar at the site.  Thus
+$(Da)_{ij}=q_i a_j-q_j a_i$ for $i<j\le3$ and
+$(Da)_{i4}=q_i a_4$.  Write $\delta=d_2$ for the next differential.
+On the components without index $4$ these formulas carry the identity on
+the gauge color space.  On the components containing $4$ they carry the
+identity on the real scalar color space.  Each calculation in one
+coordinate is used separately in these two spaces.  No identification of
+their colors is made.  The algebra of auxiliary scalar symbols uses one
+coordinate of each type, and every resulting map respects the splitting.
+
+Use the same letters with primes at the output lattice, in its own units.
+A prime on a filtering or metric formula always refers to the coarser
+lattice.  The smoothing weight $w$ is a $J$-fold convolution of the
+centered uniform $L$-box, $J\ge6$ fixed and $L\ge3$ odd.  Let $Q_0$ average
+with this weight about $Ly$ and let $Q_1$ average the sums along the
+positive straight paths of length $L$ starting there with offsets
+distributed by $w$.  Set
+\[
+ Q=\operatorname{diag}(Q_1,LQ_0).
+\]
+The centered quadratic problem for a fine field $a$ and a prescribed
+coarse field $v$ has energy
+\begin{equation}\label{flat:energy}
+ \tfrac12\langle a,Ka\rangle+\tfrac{\kappa}{2L}\|v-Qa\|^2,\qquad \kappa>0.
+\end{equation}
+The common multiplier $g^{-2}$ is suppressed.  The desired stationary
+value is $(2L)^{-1}\langle v,K'v\rangle$ since $(g')^2=Lg^2$.
+Let $u=n-m$ count steps from the bare scale, so that $u=0$ has $K=D^*D$ and
+a prime replaces $u$ by $u+1$.
+
+For a kernel the weighted row bound is
+$\sup_x\sum_y e^{c\,\mathrm{dist}(x,y)}\|F(x,y)\|$, and the column bound
+interchanges the sum and supremum.  Use the $\ell^1$ distance in native
+units on one lattice and $|x/L-y|_1$ between a fine site $x$ and a coarse
+site $y$.  The letters $C,c$ denote positive constants allowed to depend
+on $J,\kappa$ and fixed type or derivative counts.  They are independent
+of $u,L$ and the volume.  Constants with subscript $L$ can depend also on
+$L$.  A weighted bound means a bound at some strictly positive rate with
+the stated dependencies.  Decreasing a rate allows any fixed polynomial
+in the same distance.
+
+\begin{proposition}[Free kernels]\label{flat:prop}
+For all sufficiently large odd $L$ one can choose the following real
+kernels with the indicated bounds.
+\begin{enumerate}
+\item On curvature coordinates there are positive metrics $H,\widetilde H$
+with spectra in $[c,C]$ and values $I$ at zero momentum, and
+\[
+ K=D^*HD=D^*\widetilde H D,\qquad
+ \mathcal J=\binom{\sqrt{c_d}\,I}{\ell},\qquad
+ \ell=(\widetilde H-c_d I)^{1/2},\qquad
+ \mathcal J^*\mathcal J=\widetilde H.
+\]
+At $u=0$ take $\widetilde H=H=I$, $c_d=1$, $\ell=0$.
+At positive depths $c_d>0$ is a single constant strictly below the
+uniform spectral lower bound.  These kernels, $K$ and the inverse
+metrics have weighted row and column bounds $C$.
+\item The centered column $A_0=\operatorname{diag}(P_A,P_h)$ and a
+dual column $T$ obey
+\begin{align}
+ QA_0&=I-\kappa^{-1}K',&
+ KA_0&=L^{-1}Q^*K', \label{flat:stationary}\\
+ T^*D&=L^{-1}D'Q,&
+ TH'D'&=HD A_0. \label{flat:dual}
+\end{align}
+In particular $\Psi=H^{-1}TH'$ gives $DA_0=\Psi D'$.
+After any $j$ fine differences, $0\le j\le J-2$, the weighted row
+bounds are $CL^{-1-j}$ for $A_0$ and $CL^{-2-j}$ for $T,\Psi$.
+The column bounds cost at most a further $L^3$.
+\item There are two maps $M=(M_f,M_n)^t$ and $N$ on doubled coarse
+curvature coordinates.  Their targets are respectively doubled fine
+curvatures together with coarse block noise, and a fixed finite number
+of coarse types.  They satisfy
+\begin{align}
+ M^*M+N^*N&=I,& \sqrt\kappa\, M_n^*&=\mathcal J'D',\label{flat:isometry}\\
+ M^*\binom{\mathcal J D}{-\sqrt{\kappa/L}\,Q}&=0,&
+ N\mathcal J'D'&=0,\label{flat:noise}\\
+ M\frac{\mathcal J'D'v}{\sqrt L}
+ &=\binom{\mathcal J DA_0v}{(\kappa L)^{-1/2}K'v}.
+ \label{flat:pull}
+\end{align}
+The weighted row and column bounds of $M_f$ are $CL^{-3/2}$ and
+$CL^{3/2}$, respectively.  Both bounds are $C$ for $M_n,N$.
+\end{enumerate}
+These identities include harmonic inputs and pass to periodic lattices.
+All kernels intertwine translations by coarse sites and the signed
+permutations of the three axes with the natural actions on their types.
+For fixed $L$ they converge as $u\to\infty$ in the weighted row and column
+bounds at a possibly smaller rate, with error at most $C_L L^{-2u}$.
+\end{proposition}
+
+Here and below the upper component of $\mathcal J$ is the part used for
+the direct energy.  In particular, the bare block has exactly the direct
+normalization.  The tree version of \eqref{flat:stationary} and the
+conditional gap are proved in Section~\ref{flat:tree}.
+
+\subsection{Fourier estimates and the effective metric}\label{flat:metric}
+
+\paragraph{Cell transform.}
+A coarse wave at momentum $p$ lifts to a linear combination of fine
+waves with momenta $k_l=(p+2\pi l)/L$, where $l\in\mathbb Z^3$ ranges
+over $|l|_\infty\le (L-1)/2$.  These are its aliases.  For a column with
+alias amplitudes $X_l$, the residue $r$ of a site $Ly+r$ has amplitude
+$\sum_l e^{ik_l\cdot r}X_l$.  Summing over the $L^3$ residues gives
+\[
+ X^*Y=L^3\sum_l X_l^*Y_l.
+\]
+In particular a map sending fine amplitudes $a_l$ to $\sum_l f_l a_l$
+has counting adjoint $L^{-3} f_l^*$ in alias $l$.  These identities follow
+by finite Fourier orthogonality.  We use $F^*(p)=\overline{F(\overline
+p)}^{\,t}$ for analytic continuation of the adjoint of a matrix at real
+momentum.
+
+Work on the complex cube $|\operatorname{Re}p_i|<\pi+\eta$,
+$|\operatorname{Im}p_i|<\eta$ with $\eta>0$ fixed sufficiently small,
+decreasing it finitely many times.  If a periodic analytic symbol has
+norm bounded by $S$, its Fourier coefficients at displacement $x$ have
+norm at most $S e^{-\eta |x|_1/2}$ by shifting the three contours.  The
+same assertion for the residue symbol bounds the weighted row norm of the
+column by $CS$ because $|r/L|_1\le3/2$.  The column bound is $CL^3 S$
+by summation over residues.  The residue phase has uniformly bounded
+modulus in the cube.  To prove periodicity of the assembled functions it
+suffices to check agreement on the open real overlaps of translated
+cubes, where shifting $p$ permutes the aliases modulo $2\pi$.  Analytic
+continuation then identifies their extensions.
+
+\paragraph{Filters.}
+For any $P=L^j$, $j\ge0$, define
+\begin{align*}
+ b_P(k)&=\prod_{i=1}^3
+ \left(\frac{\sin(P k_i/2)}{P\sin(k_i/2)}\right)^J,
+ & E_{i,P}(k)&=\sum_{t=0}^{P-1}e^{itk_i}\quad(i\le3),&
+ E_{4,P}&=P,\\
+ f^{(P)}_{a,I}(k)&=b_P(k)\prod_{i\in I}E_{i,P}(k),
+ & & |I|=a .
+\end{align*}
+Ratios have their removable values and $f^{(P)}_a$ is a diagonal
+matrix indexed by $I$.  For one step $f^{(L)}_1$ is the multiplier
+of $Q$ before summing over aliases.  The box factors telescope under
+composition, and consecutive line sums concatenate in each direction.
+Hence these are the cumulative filters.  The relation
+$q_i(k)E_{i,P}(k)=q_i(Pk)$ also holds for $i=4$, and gives
+\begin{equation}\label{flat:commute}
+ f^{(P)}_{a+1}(k)d_a(k)=d_a(Pk)f^{(P)}_a(k).
+\end{equation}
+All filters and differentials intertwine the signed coordinate actions.
+For an axis reflected in the $i$th direction a face containing $i$
+has amplitude factor $-e^{-ip_i}$ from its orientation and basepoint.
+The identity $E_{i,P}(-k)=e^{-i(P-1)k_i}E_{i,P}(k)$ accounts for the
+change in that phase.  Permutations reorder the alternating indices with
+their signs.  Index $4$ is fixed.  This verifies the claim on generators
+of the symmetry group.
+
+For this paragraph let $k_l=(p+2\pi l)/P$ with the centered alias range
+for $P$, and put $\omega_l=\prod_{i=1}^3(1+|l_i|)^{-J}$.  Uniformly in
+the cube,
+\begin{gather}
+ c\le |b_P(k_0)|,\quad
+ cP\le |E_{i,P}(k_0)|,\quad
+ |b_P(k_l)|\le C\omega_l,\quad
+ |E_{i,P}(k_l)|\le CP,\label{flat:filters}\\
+ |q(k_l)|+|q^*(k_l)|\le C(1+|l|)/P,\quad
+ |\Delta(k_l)|\ge c(1+|l|)^2/P^2\quad(l\ne0).
+ \label{flat:sine}
+\end{gather}
+The principal sine ratios equal
+$\operatorname{sinc}(p_i/2)/\operatorname{sinc}(p_i/(2P))$, with
+$\operatorname{sinc} x=\sin x/x$.  The ratios are bounded above and away
+from zero.  If $l_i\ne0$, the denominator $|\sin(k_{l,i}/2)|$ is
+at least $c(1+|l_i|)/P$ from its real argument.  The numerators are
+bounded.  The line estimate follows also from the same ratio multiplied
+by $P e^{i(P-1)k_{l,i}/2}$.  For $\Delta$ the imaginary displacement
+changes the real part by at most $C\eta^2/P^2$, by Taylor's formula.
+The real sine lower bound gives \eqref{flat:sine}.  The same argument
+shows, for $s_u(p)=P^2\Delta(p/P)$ with $P=L^u$, that
+\begin{equation}\label{flat:scaledpole}
+ s_u(p/L)=s_{u+1}(p)/L^2,\qquad
+ |s_u((p+2\pi l)/L)|\ge c(1+|l|)^2/L^2
+\end{equation}
+for $l\ne0$ in the one-step range.  On the real cube $s_u(p)$ is
+comparable with $|p|^2$.
+
+\paragraph{Auxiliary covariance.}
+On nonzero real momenta define $G_0=\Delta^{-1}I$ and recursively
+\begin{equation}\label{flat:covrec}
+ G_{u+1}(p)=\kappa^{-1}I+
+ L^{-4}\sum_l f^{(L)}_1(k_l)\,G_u(k_l)\,f^{(L)}_1(k_l)^*,
+ \qquad k_l=(p+2\pi l)/L.
+\end{equation}
+This is the diagonal covariance rule $\kappa^{-1}I+L^{-1}QG_uQ^*$.
+One inverse power of $L$ comes from the change in coupling and three
+from the counting adjoint.  We verify the corresponding stationary
+equations below.  With $P=L^u$ the expansion is
+\[
+ G_u=P^{-4}\sum_l
+ \frac{f^{(P)}_1 f^{(P)*}_1}{\Delta}
+ +\kappa^{-1}\sum_{j=0}^{u-1} (L^j)^{-4}
+ \sum_l f^{(L^j)}_1 f^{(L^j)*}_1 .
+\]
+A summand at dilation $P_1$ is evaluated at $(p+2\pi l)/P_1$ with its
+own alias range.  Each final alias fixes all intermediate momenta modulo
+$2\pi$ and occurs exactly once.  Separate the principal term of the first
+sum, writing $s=s_u$ and omitting the depth when unambiguous.  We obtain
+\begin{equation}\label{flat:split}
+ G_i=\frac{\alpha_i}{s}+R_i,\qquad
+ \alpha_i=P^{-2}(b_P b_P^* E_{i,P} E_{i,P}^*)(p/P),\qquad
+ \widehat G_i=\alpha_i+sR_i.
+\end{equation}
+Here $i$ labels a diagonal entry.  The analytic functions $\alpha_i$
+and their reciprocals are uniformly bounded.  So are $R_i$, which are
+nonnegative at real momentum.  Indeed, the nonprincipal terms are bounded
+by $C\omega_l^2/(1+|l|)^2$ and the $j$th propagated noise by $CL^{-2j}$
+after summation.  Since $\widehat G_i$ has a uniform positive lower bound
+on the real cube, the Cauchy derivative estimate gives a bounded inverse
+on a smaller cube.
+
+\paragraph{Metric through the pole.}
+At nonzero real momentum set $\rho_G=q^*G^{-1}q$, $h_G=\rho_G/s^2$.
+Then
+\begin{equation}\label{flat:hh}
+ h_G=\frac{1}{s}\sum_{i=1}^3\frac{q_i^*q_i}{\widehat G_i}
+ =\frac{1}{(b_P b_P^*)(p/P)}
+ -\sum_{i=1}^3\frac{q_i^*q_i R_i}{\alpha_i\widehat G_i}.
+\end{equation}
+This follows by separating $1/\alpha_i$ and applying
+$q_i(p)=q_i(p/P)E_{i,P}(p/P)$.  The right side is analytic on the cube,
+with $h_G(0)=1$.  The first expression gives a positive lower bound on
+the real cube, so the reciprocal is again uniformly bounded after reducing
+the width.  Define
+\begin{equation}\label{flat:metricdef}
+ H_{ij,ij}=(\widehat G_i\widehat G_j h_G)^{-1},\quad i<j,\qquad
+ K=D^* H D .
+\end{equation}
+Take $H$ diagonal.  On the punctured real cube
+$H_{ij,ij}=1/(G_iG_j\rho_G)$, so its analytic extensions agree on
+translated overlaps.  The unmodified metrics are periodic, real in
+position space and uniformly elliptic with $H(0)=I$.  In the case
+$u=0$ the formula gives $H=I$.  Direct multiplication gives
+\begin{equation}\label{flat:schur}
+ K=G^{-1}-G^{-1}q\,\rho_G^{-1}q^*G^{-1}.
+\end{equation}
+Indeed the coefficient at $i,j$, $i\ne j$, is
+$-q_i q_j^*/(G_i G_j\rho_G)$ and the diagonal entry is
+$G_i^{-1}-q_i^*q_i/(G_i^2\rho_G)$.  In particular the scalar entry is
+$G_4^{-1}$, and on $q^\perp$ the inverse of the restriction of $K$ is the
+compression of $G$.  Equations \eqref{flat:hh}--\eqref{flat:metricdef}
+define the regular kernels including the complex zero set of $s$.
+No value of a singular covariance at momentum zero is needed.
+
+\subsection{Two stationary columns}\label{flat:columns}
+
+Return to the one-step aliases.  Write $b_l=b_L(k_l)$, $e_{i,l}=E_{i,L}(k_l)$,
+$f_{a,l}=f^{(L)}_a(k_l)$.  Put an alias subscript $l$ on input symbols
+evaluated at $k_l$ and a prime on output symbols evaluated at $p$.
+The index $0$ in this subsection denotes the principal alias.  In
+particular $G_{i,0}$ is the input covariance entry at $p/L$, even at
+positive depth.  From \eqref{flat:scaledpole} and \eqref{flat:hh},
+\begin{equation}\label{flat:nonprincipal}
+ \|G_l\|\le CL^2(1+|l|)^{-2},\qquad
+ |\rho_{G,l}^{-1}|\le CL^4(1+|l|)^{-4}\qquad(l\ne0).
+\end{equation}
+
+\paragraph{Centered response.}
+For a coarse amplitude $v$, initially at $p\ne0$ real, set
+\begin{align}
+ \lambda_v&=(q'^*G'^{-1}v)/\rho'_G,&
+ W_l&=\frac{b_l^*G_{4,l}}{\sum_j b_j b_j^* G_{4,j}},\label{flat:lambda}\\
+ A_{0,l}v&=L^{-4}G_l f_{1,l}^* K'v+q_l W_l\lambda_v.
+ \label{flat:column}
+\end{align}
+Here $A_{0,l}$ means alias $l$ of $A_0$.  The scalar covariance in
+$W_l$ is merely an invariant positive weight for distributing the gauge
+gradient.  We have $G'K'v=v-q'\lambda_v$,
+$q_l^* f_{1,l}^* K'=b_l^* q'^*K'=0$, and $\sum_l b_l W_l=1$.
+Consequently \eqref{flat:covrec} gives $QA_0=I-\kappa^{-1}K'$.
+Multiplication by $K_l$ gives $K_l A_{0,l}=L^{-4} f_{1,l}^* K'$.
+This is exactly \eqref{flat:stationary} in the counting norm.
+
+To see that the full column is regular, put $s'=s_{u+1}(p)$ and use
+the one-step splitting
+\begin{align*}
+ \widehat G'_i &= a_i+s'R'_i,\qquad
+ a_i=L^{-2} b_0 b_0^* e_{i,0} e_{i,0}^*\widehat G_{i,0},\\
+ R'_i&=\kappa^{-1}+L^{-4}
+ \sum_{l\ne0} b_l b_l^* e_{i,l} e_{i,l}^*G_{i,l}.
+\end{align*}
+Here $R'$ denotes this \emph{one-step} remainder, and $\widehat G'$ is
+the same full regularized covariance as in \eqref{flat:split}.  Define
+$S=\sum_{l\ne0}b_l b_l^*G_{4,l}$ and
+$V=b_0 b_0^*\widehat G_{4,0}+s'S/L^2$.
+Then $\|R'\|+|S|/L^2+|V|\le C$ on the cube.  The principal term of
+$V$ is positive and uniformly bounded below on the real cube, and the
+other term is nonnegative there.  Its inverse is bounded on a smaller
+cube.
+
+Inserting \eqref{flat:schur} into \eqref{flat:column} gives, with
+$C_{i,l}=L^{-4} b_l^* G_{i,l}e_{i,l}e_{i,l}^*/G'_i$,
+\[
+ (A_{0,l})_{ij}
+  =\mathbf 1_{i=j}L^{-4}G_{i,l} b_l^* e_{i,l}^*/G'_i
+   +q_{l,i}\frac{W_l-C_{i,l}}{s'}
+      \frac{(q'^*)_j}{\widehat G'_j h'_G}.
+\]
+The only potentially singular quotients are
+\begin{align*}
+ \frac{W_0-C_{i,0}}{s'}
+ &=\frac{1}{b_0}\left(\frac{R'_i}{\widehat G'_i}
+                         -\frac{S}{L^2 V}\right),\\
+ \frac{W_l-C_{i,l}}{s'}
+ &=b_l^*\left(\frac{G_{4,l}}{L^2 V}
+  -\frac{G_{i,l} e_{i,l}e_{i,l}^*}{L^4\widehat G'_i}\right)
+       \qquad(l\ne0).
+\end{align*}
+The diagonal term for $l=0$ uses
+$G_{i,0}/G'_i=L^2\widehat G_{i,0}/\widehat G'_i$.
+Thus every entry is analytic across $s'=0$ and
+\begin{equation}\label{flat:Aest}
+ A_{0,0}(0)=L^{-1}I,\qquad
+ \|A_{0,l}\|\le C L^{-1}\omega_l/(1+|l|).
+\end{equation}
+For $l\ne0$ every entry has a factor $b_l^*$ with a zero of order at
+least $J$ on each $p_i=0$ for which $l_i\ne0$.
+
+\paragraph{Dual response.}
+The inverse problem on curvature coordinates needs a choice off the
+image of $D'$.  At real $p\ne0$ set
+\begin{align}
+ \Pi&=H'D'G'D'^*,&
+ Y_l&=L^{-4} b_l b_l^* \rho'_G/\rho_{G,l}, \notag\\
+ T_l&=L^{-4}\left(H_l D_l G_l f_{1,l}^*D'^*
+           + Y_l f_{2,l}^*(I-\Pi)\right).
+ \label{flat:Tdef}
+\end{align}
+By \eqref{flat:schur}, $D'^*(I-\Pi)=0$ and
+$(I-\Pi)H'D'=0$.  Applying $D_l^*$ on the left annihilates the
+second term by \eqref{flat:commute}.  In the first term $K_l G_l$
+acts as the identity on $f_{1,l}^*D'^*$ because
+$q_l^* f_{1,l}^*D'^*=0$.  Hence
+$D_l^* T_l=L^{-4} f_{1,l}^*D'^*$.
+Applying $H'D'$ on the right instead gives
+$T_l H'D'=H_l D_l A_{0,l}$.  These are \eqref{flat:dual}.
+
+For $l\ne0$ the expression
+\[
+ \rho'_G(I-\Pi)=h'_G\big((s')^2 I-s'H'D'\widehat G'D'^*\big)
+\]
+is regular.  Using \eqref{flat:nonprincipal} and
+$\|D_l\|\le C(1+|l|)/L$ in \eqref{flat:Tdef}, the two terms of $T_l$
+are bounded respectively by $CL^{-2}\omega_l/(1+|l|)$ and
+$CL^{-2}\omega_l^3/(1+|l|)^4$.  They have the same $b_l^*$ factor as in
+\eqref{flat:Aest}.
+
+For $l=0$ the principal dilation gives
+$Y_0=b_0 b_0^* h'_G/h_{G,0}$.  On each diagonal curvature entry the
+identity
+\[
+ \left[L^{-4}Y_0 f_{2,0}^* H' f_{2,0}\right]_{ij,ij}
+ = [H_0]_{ij,ij}\frac{a_i a_j}{\widehat G'_i\widehat G'_j}
+\]
+follows from the definitions of $a_i$ and $H$.  In particular the
+difference
+\[
+ H_\Delta=\frac{H_0-L^{-4}Y_0 f_{2,0}^* H'f_{2,0}}{s'}
+\]
+is regular and bounded, since
+$\widehat G'_i\widehat G'_j-a_i a_j=s'(R'_i\widehat G'_j+a_i R'_j)$.
+Substitute $D_0=f_{2,0}^{-1}D'f_{1,0}$ and
+$L^{-4} f_{1,0}G_0 f_{1,0}^*=G'-R'$ in \eqref{flat:Tdef}.
+The result is
+\[
+ T_0=L^{-4}Y_0 f_{2,0}^*
+   +\left(H_\Delta f_{2,0}^{-1}D'\widehat G'
+            -H_0 f_{2,0}^{-1}D'R'\right)D'^*.
+\]
+The inverse $f_{2,0}^{-1}$ has norm at most $CL^{-2}$, so the formula
+proves analyticity and the estimates
+\begin{equation}\label{flat:Test}
+ T_0(0)=L^{-2}I,\qquad
+ \|T_l\|\le C L^{-2}\omega_l/(1+|l|).
+\end{equation}
+
+\paragraph{Spatial estimates and exact transfer.}
+The real formulas for $A_0,T$ respect alias reindexing, complex
+conjugation under frequency reversal and signed permutations.  By
+continuation the residue symbols are periodic and retain these
+symmetries.  Thus \eqref{flat:stationary}--\eqref{flat:dual} hold on
+every fiber.  Each forward or backward fine difference contributes at
+most $C(1+|l|)/L$ to \eqref{flat:Aest}, \eqref{flat:Test}.  The bound
+$\sum_l\omega_l(1+|l|)^{J-2}<\infty$ and the cell estimates give the
+row and column assertions.  They apply also to $\Psi$ because the input
+and output metrics are uniformly bounded analytic symbols.  In
+particular the weighted rows from coarse curvature to $K'v$ and
+$DA_0v$ have bounds $C$ and $CL^{-2}$ by $K'=D'^*H'D'$ and
+$DA_0=\Psi D'$.
+
+More precisely, if $X$ is any of $A_0,T,\Psi$ and $\beta$ is a spatial
+multi-index with $|\beta|\le J-2$, then
+\begin{equation}\label{flat:transfer}
+ \nabla_f^\beta X=X_\beta \nabla_c^\beta,\qquad
+ \|X_\beta\|_{\mathrm{row}}\le C L^{-s_X-|\beta|},\qquad
+ s_{A_0}=1,\quad s_T=s_\Psi=2 .
+\end{equation}
+Here $\nabla$ denotes forward differences and the row bound has a
+positive exponential weight.  Multiply each alias by
+$\prod_i(q_{l,i}/q'_i)^{\beta_i}$.  When $l_i=0$ the quotient equals
+$E_{i,L}(k_l)^{-1}$ and is bounded by $C/L$.  Otherwise first divide by
+$(q_i')^{\beta_i}$ using the zeros of $b_l^*$.  On a smaller cube this
+costs a fixed constant by Cauchy's formula about $p_i=0$ and the absence
+of other zeros.  Dividing in one variable preserves the zeros in the
+others.  The numerator factors then give the same summable estimates
+as for fine differences.  Reassembly off the zero sets followed by
+continuation proves \eqref{flat:transfer}.
+
+\paragraph{Affine profiles.}
+For a face of type $I$ set $t_I=\tfrac12\sum_{i\in I,\ i\le3}e_i$.
+For a collection of affine functions $f_I$ write
+$(S f)_I(y)=f_I(y+t_I)$.  Then
+\begin{equation}\label{flat:affine}
+ (X S f)_I(x)=L^{-s_X} f_I((x+t_I)/L),\qquad X=A_0,T,\Psi .
+\end{equation}
+Indeed on the principal alias the expansion is
+\[
+ X_{0}(p)=L^{-s_X}\left(
+ \operatorname{diag}_I e^{-i(1-1/L)p\cdot t_I}+O(|p|^2)\right),
+\]
+where $X_{0}$ denotes $A_{0,0}$ if $X=A_0$.  The scalar factors
+$b_0,\widehat G_{i,0},\widehat G'_i,h_{G,0},h'_G$ are even with
+value one at zero.  The terms involving $q_{0,i}(q'^*)_j$ in
+$A_{0,0}$ and those with two differentials in $T_0$ vanish to second
+order.  The linear phases are precisely those of the conjugated
+line factors.  The nonprincipal aliases have zero value and first
+derivatives.  Applying the formula to midpoint waves and
+differentiating at zero proves \eqref{flat:affine}.
+For twice continuously differentiable $f$ with bounded second
+derivatives the error is at most $C L^{-s_X}\|\nabla^2 f\|_\infty$.
+Taylor expansion about $x/L$ and the weighted row bounds give this
+estimate without a loss depending on the number of residues.
+
+\subsection{A positive completion including the gradient sector}
+\label{flat:positive}
+
+The extension to all curvature coordinates requires a factorization in
+the three physical momentum variables.  In the scalar sector the relevant
+exterior degree is one.  Here the absence of a degree-one momentum term
+is important.
+
+\begin{lemma}[Two-sided factorization]\label{flat:factor}
+Let $F$ be a periodic analytic matrix on curvature coordinates which
+respects the gauge and scalar splitting, intertwines the signed
+permutations, and satisfies $D^*F=FD=0$.  There is a periodic analytic
+matrix $B$ on the next degree such that $F=\delta^* B\delta$.
+Its supremum on a fixed smaller cube is bounded by a constant times
+the original supremum.  The choice can be linear over the reals and
+preserve Hermiticity, position reality, the splitting and the signed
+symmetries.
+\end{lemma}
+
+\begin{proof}
+Use Laurent variables $z_i=e^{ip_i}$, $1\le i\le3$.
+For a positive exterior degree and $i_q$ contraction by $q=z-1$ in
+these three variables, a closed coefficient $i_q f=0$ has a linearly
+chosen preimage $E f$ satisfying $i_q E f=f$.  The construction is
+bounded between two successively narrower strips and loses at most
+one order of vanishing at $z=1$.  To see this, in a final coordinate
+write $f=f_0+e_j\wedge f_1$ with the other indices in $f_0,f_1$, and
+let $i_0$ be the earlier contraction.  Closure gives
+$i_0 f_0+q_j f_1=0$.  Restrict $f_0$ to $z_j=1$, lift it by induction
+to $v_0$ and extend $v_0$ independently of $z_j$.  Put
+$D_j=(f_0-i_0 v_0)/(z_j-1)$.  Then $f_1=-i_0 D_j$ and
+$E f=v_0+e_j\wedge D_j$ works.  The starting fact is that a closed
+coefficient of top degree vanishes, by injectivity of the contraction
+away from $q=0$ on that degree.  The division is bounded on a smaller
+strip by Cauchy's formula, and removes at most one Taylor order.
+The same proof works for contraction by the entries of $q^*$ by
+inverting $z$.  In degree zero a coefficient vanishing at $z=1$ also
+has a preimage, obtained by setting successive coordinates to $1$
+and dividing each telescoping difference by its coordinate minus $1$.
+
+Write $i_1,i_2$ for contractions on the target and source indices by
+the entries of $q^*$ and $q$, respectively.  They commute.  Drop the
+passive index $4$ on both sides of the scalar block.  The paired degrees
+are $(r,r)$, with $r=2$ for the gauge block and $r=1$ for the scalar
+block.  We have $i_1 F=i_2 F=0$.  Set $U=E_1 F$ so that $i_1 U=F$.
+Then $i_1 i_2 U=0$.  For $r=2$ the target degree of $i_2U$ is three,
+so $i_2U=0$ and $B=E_2 U$ works.
+
+For $r=1$ the condition $Fq=0$ implies $F(0)=0$ by taking directions
+through zero.  Inversion of the three axes acts at $p=0$ as $-I$ on
+this block.  Differentiating its covariance identity at zero gives
+$F'(0)=0$ for every momentum derivative of order one, since the
+derivatives of the action factors multiply $F(0)$.  Thus $U$ vanishes
+at least to first order, and $V=E_1 i_2 U$, of degrees $(3,0)$,
+still vanishes at zero.  Lift in degree zero to $X$ with $i_2 X=V$.
+Now $U_1=U-i_1 X$ has $i_1 U_1=F$ and $i_2 U_1=0$.  Taking
+$B=E_2 U_1$ proves the assertion.  Only finitely many width reductions
+are needed.  Average over the signed group and project to the required
+reality and Hermitian symmetries, which commute with the factorization.
+\end{proof}
+
+\paragraph{The deficit.}
+In the physical counting norm set
+\[
+ Z=H'^{-1}-L T^*H^{-1}T-\kappa^{-1}D'D'^*,\qquad
+ A_\perp=\delta'H'^{-1},\qquad C_f=\sqrt L\,\delta H^{-1}T .
+\]
+The product $L T^* H^{-1}T$ is uniformly bounded on a common complex
+cube by \eqref{flat:Test}, since the alias sum carries $L^3$.
+Equations \eqref{flat:stationary} and \eqref{flat:dual} give
+\[
+ ZH'D'=D'-D'QA_0-\kappa^{-1}D'K'=0,\qquad C_fH'D'=0.
+\]
+Thus Lemma~\ref{flat:factor} applied to $H'ZH'$ gives
+\begin{equation}\label{flat:deficit}
+ |\langle w,Zw\rangle|\le C_1\|A_\perp w\|^2
+\end{equation}
+on each real momentum fiber.  We next show
+\begin{equation}\label{flat:perp}
+ \|C_f w\|^2\le C_2 L^{-2}\|A_\perp w\|^2.
+\end{equation}
+The first term in \eqref{flat:Tdef} drops out of $C_f$ by $\delta D=0$.
+On a nonzero real fiber $\|\Pi\|\le C$ by \eqref{flat:split}.
+Also $|Y_0|\le C$, $\|\delta_0\|\le C|q'|/L$, and, for $l\ne0$,
+\[
+ |Y_l|\le C\omega_l^2 |q'|^4(1+|l|)^{-4},\qquad
+ \|\delta_l\|\le C(1+|l|)/L.
+\]
+Here we used $\rho'_G\le C|q'|^4$ and \eqref{flat:nonprincipal}.
+With $\|f_{2,l}\|\le CL^2\omega_l$ these bounds give
+$\|(C_f)_l\|\le CL^{-5/2}|q'|\omega_l$.  Summing squares with the
+$L^3$ counting factor yields $\|C_f\|\le CL^{-1}|q'|$.
+For $q'\ne0$, exterior multiplication gives
+$\ker \delta'=\operatorname{ran}D'$ and
+$\|\delta' y\|=|q'|\operatorname{dist}(y,\ker\delta')$, by splitting
+an orthonormal basis into the direction $q'$ and its orthogonal
+complement.  The formula applies separately to the scalar and gauge
+blocks.  It follows that $\ker A_\perp=H'\operatorname{ran}D'$ and
+$\|A_\perp w\|\ge c|q'|\operatorname{dist}(w,\ker A_\perp)$.
+Since $C_f$ vanishes on this kernel, \eqref{flat:perp} follows.
+Continuity covers zero.
+
+\paragraph{Changing the metric away from actual differentials.}
+Take $\sigma>C_1+2$ fixed and $\sigma_0=0$, $\sigma_u=\sigma$ for $u>0$.
+Define
+\[
+ \widetilde H^{-1}=H^{-1}+
+       \sigma_u H^{-1}\delta^*\delta H^{-1}.
+\]
+The new inverse metric has uniform upper and positive lower bounds on
+real momentum.  It has an analytic bounded inverse on a smaller cube
+and $\widetilde H D=HD$ since $\delta D=0$.  In particular it retains
+the prescribed quadratic action.  At the output $\sigma_{u+1}=\sigma$
+even for the first step.  Thus
+\[
+ \widetilde Z
+ =\widetilde H'^{-1}-L T^*\widetilde H^{-1}T
+       -\kappa^{-1}D'D'^*
+ = Z+\sigma A_\perp^* A_\perp-\sigma_u C_f^* C_f
+ \ \ge\ A_\perp^* A_\perp
+\]
+as soon as $L^2\ge\sigma C_2$.  This is the large-$L$ requirement in
+the flat completion.  We have $\widetilde Z\widetilde H'D'=0$ and
+\[
+ A_\perp\widetilde H'=
+ (I+\sigma\delta'H'^{-1}\delta'^*)^{-1}\delta'.
+\]
+Consequently $\widetilde H'\widetilde Z\widetilde H'\ge
+ c\,\delta'^*\delta'$.  A second application of Lemma~\ref{flat:factor}
+gives a bounded Hermitian analytic factor
+\begin{equation}\label{flat:positivefactor}
+ \widetilde H'\widetilde Z\widetilde H'=\delta'^*\mathcal C\,\delta',
+ \qquad \mathcal C\ge cI\quad\text{on }\operatorname{ran}\delta'
+ \text{ at real }p .
+\end{equation}
+
+We may make $\mathcal C$ uniformly positive on its entire space.
+Taking $p=tn$ with $n$ a real unit vector and letting $t\to0$ in the
+quadratic inequality shows positivity at zero on each
+$n\wedge\Lambda^2$ with $n$ in the physical three-dimensional subspace.
+The ordinary volume component is in this image for every $n$.  The
+components with index $4$ correspond to a spatial complex two-form.
+Choose $n$ orthogonal to both real and imaginary parts of its spatial
+Hodge dual.  The two-form is then $n\wedge w$ for some $w$.
+This argument is used one color at a time, since the factorization is
+the identity on colors in each block.  It proves positivity on the
+whole space at zero and hence on $|q'|\le c_0$ for a uniform $c_0>0$.
+Outside this neighborhood split into $\operatorname{ran}\delta'$ and
+its orthogonal complement.  The next differential $d'_3$ vanishes on
+the first subspace and has norm $|q'|$ on each unit vector in the
+second.  For $x,y$ in these two subspaces the mixed form is bounded by
+\[
+ 2|\langle x,\mathcal C y\rangle|
+ \le (c/2)\|x\|^2+(2\|\mathcal C\|^2/c)\|y\|^2.
+\]
+Adding $\gamma d_3'^*d_3'$ to $\mathcal C$, with $\gamma$ sufficiently
+large independently of $L,u$, gives a positive lower bound everywhere
+and preserves the identity in \eqref{flat:positivefactor}.
+
+\paragraph{Row maps.}
+Take $c_d$ as in Proposition~\ref{flat:prop}.  On positive depths take
+it smaller than half the lower bound for $\widetilde H$.  The positive
+square roots of $\widetilde H-c_d I$ and the adjusted $\mathcal C$ are
+analytic on a common smaller cube.  Indeed, a fixed contour in the cut
+plane enclosing the compact positive spectral interval gives the roots
+by holomorphic functional calculus, and the resolvent bound persists on
+the contour by a small complex perturbation.  At depth zero the first
+square root is identically zero.  Set
+\begin{align}
+ \mathcal P' &= \mathcal J'\widetilde H'^{-1}\mathcal J'^*,&
+ M_f&=\sqrt L\,\mathcal J\widetilde H^{-1}T\mathcal J'^*,\notag\\
+ M_n&=\kappa^{-1/2}D'^*\mathcal J'^*,&
+ N&=\binom{I-\mathcal P'}{
+     \mathcal C^{1/2}\delta'\widetilde H'^{-1}\mathcal J'^*}.
+ \label{flat:rows}
+\end{align}
+At real momentum $\mathcal P'$ is an orthogonal projection and
+\[
+ M^*M=\mathcal P'-\mathcal J'\widetilde Z\mathcal J'^*,\qquad
+ N^*N=I-\mathcal P'+\mathcal J'\widetilde Z\mathcal J'^* .
+\]
+This proves \eqref{flat:isometry}.
+Moreover $M_f^*\mathcal J D=L^{-1/2}\mathcal J'D'Q$ by
+\eqref{flat:dual}, $N\mathcal J'D'=0$ by $\delta'D'=0$, and
+$\widetilde H^{-1}T\widetilde H'D'=DA_0$.
+This proves \eqref{flat:noise}--\eqref{flat:pull}.
+The weighted row and column bounds follow by multiplying kernels and
+using the triangle inequality in coarse units, with the factor
+$\sqrt L$ in $M_f$ changing $L^{-2}$ into $L^{-3/2}$ in its rows.
+
+\subsection{Depth limits, periods and paths}\label{flat:limits}
+
+We give the convergence estimates used in the limit from the fine end.
+In \eqref{flat:split} let $P=L^u$.  On a common cube,
+$s_u(p)=\sum_i p_i^2+O(P^{-2})$.  For each centered alias let
+$w=p+2\pi l$.  The box ratio is
+\[
+ \frac{\operatorname{sinc}(w_i/2)}
+      {\operatorname{sinc}(w_i/(2P))}.
+\]
+The normalized line product $P^{-2}E_{i,P} E_{i,P}^*$ equals the square
+of this ratio for $i\le3$ and equals one for $i=4$.  On the centered
+range the denominator stays away from zero and differs from one by
+$O((1+|l|)^2/P^2)$.  The numerator is bounded by $C/(1+|l_i|)$.
+For $l\ne0$,
+\[
+ \left|\frac{1}{P^2\Delta(w/P)}-\frac{1}{\sum_i w_i^2}\right|
+ \le C P^{-2}.
+\]
+Indeed both denominators have modulus at least $c(1+|l|)^2$, and
+Taylor expansion of the sine bounds their difference by
+$C(1+|l|)^4/P^2$.  Thus $\alpha_i$ converges with error $O(P^{-2})$,
+and the nonprincipal bare terms of $R_i$ differ from the limiting
+terms by a summable majorant $C\omega_l^2 P^{-2}$.  The omitted outer
+aliases cost at most $CP^{-2}$ by the same decay of the limiting
+series, and the tail of the propagated noises is at most
+$C\sum_{j\ge u} L^{-2j}$.  All these bounds are uniform on the cube.
+
+Equations \eqref{flat:hh}--\eqref{flat:metricdef} give convergence of
+the metric and precision at this rate.  For a fixed step length $L$,
+the regularized formulas for $A_0,T$ have only uniformly invertible
+denominators on smaller cubes, with the nonprincipal bounds from
+\eqref{flat:scaledpole}.  They therefore converge with error
+$C_L P^{-2}$.  The lifts of Lemma~\ref{flat:factor} are fixed bounded
+linear operations after the width reductions.  The choices of
+$\sigma,\gamma,c_d$ at positive depths are independent of $u$.  The
+resolvent identity on the square-root contours gives the same
+convergence for the roots, and \eqref{flat:rows} for the row maps.
+The coefficient estimates in Section~\ref{flat:metric} now give
+convergence in the weighted bounds.  The isolated bare convention is
+included by increasing the constant for $u=0$.
+
+A kernel on matched periods is obtained by summing the input argument
+over its period translates on the cover.  Composition and the counting
+adjoint commute with this operation.  For composition, group the
+intermediate cover positions into residues and period translates and
+use simultaneous translation covariance to shift the translates to
+the input.  Absolute kernel sums justify the rearrangement.  For the
+adjoint reverse the translate.  Each summand can retain its own path
+label even when different summands have the same periodic endpoints.
+For a same-level entry choose a shortest lattice path between its
+endpoints.  For a mixed entry use the corresponding roots and measure
+path lengths in coarse units.  A path of length at most
+$C(1+|x/L-y|_1)$ in those units suffices, including passage inside
+an endpoint block.  Reversing paths for adjoints, or averaging a fixed
+number of reoriented copies, preserves the estimates.  Exponential
+decay in the lifted length permits fixed path moments after reducing
+the rate.  This completes Proposition~\ref{flat:prop}.
+
+\subsection{Rooted predictors and conditional precision}\label{flat:tree}
+
+Suppose the derivative of the rooted predictor is
+\[
+ Q_r=Q+d'_0\psi,\qquad Q_r d_0 f=d'_0(f|_{\rm roots}).
+\]
+Here $\psi$ is independent of depth, acts only on links, has rows
+supported within $CL$ fine steps and absolute row bound $CL$.
+The identities are understood on the cover, as verified for the actual
+predictor in \eqref{energy:root}.  Thus the scalar component of
+$Q_r$ is $LQ_0$.  The following argument uses just these properties
+of the predictor.  In each block fix an internal tree rooted at $Ly$
+of depth at most $CL$.  Trees can vary from block to block.
+
+\begin{proposition}[Conditional quadratic problem]\label{flat:gap}
+There is a stationary column $A_{\rm tr}$ on this tree slice with
+$DA_{\rm tr}=DA_0$, $Q_r A_{\rm tr}=Q A_0$ and weighted row bound $C$.
+The minimum of \eqref{flat:energy} with $Q_r$ in place of $Q$ and zero
+tree links equals $(2L)^{-1}\langle v,K'v\rangle$.
+If $P$ projects onto any subset of the non-tree links and scalar sites,
+then
+\begin{equation}\label{flat:gapformula}
+ c_L I\ \le\ \mathcal A_P
+ =P(K+(\kappa/L)Q_r^*Q_r)P+I-P\ \le\ C_L I .
+\end{equation}
+The constants are independent of period, depth, tree and subset.
+The inverse, positive square root, inverse square root and logarithm
+of $\mathcal A_P$ have weighted row and column bounds $C_L$ at rate
+$c_L$.  For fixed geometry they and $A_{\rm tr}$ converge with error
+$C_L L^{-2u}$ in these bounds.
+\end{proposition}
+
+\begin{proof}
+For a coarse vector $v$ put, in the block of $Ly$,
+\[
+ \phi_x(v)=-(\psi A_0 v)_y-
+     \sum_{e\in {\rm tree}(Ly,x)}\operatorname{sgn}(e)
+                   (P_A v_{\rm gauge})_{|e|},\qquad
+ A_{\rm tr}v=A_0v+d_0\phi(v).
+\]
+Here $|e|$ is the chosen positive representative.  The tree sum makes
+every tree increment zero.  The root value cancels the rooted part
+of $Q_r A_0v$ and the gradient leaves $D A_0 v$ unchanged.  Every
+weighted row costs at most $CL$ times $C/L$ before taking the bounded
+difference, giving the claimed bound.  Since $d_0'^*K'=0$,
+\eqref{flat:stationary} implies
+\[
+ K A_{\rm tr}=L^{-1} Q_r^* K',\qquad
+ v-Q_r A_{\rm tr}v=\kappa^{-1}K'v .
+\]
+These are the stationary equations.  Inserting them into the
+quadratic expression gives the stated value.
+
+For the gap take $a=(A,h)$ vanishing on tree edges.  On a box of side
+$CL$ containing a given non-tree edge $e$, the trees of its endpoints
+and the required predictor stencil, choose a potential $f$ by integrating
+$A$ along coordinate paths from a common origin in the box.  Commuting
+a final step into coordinate order costs a sum of at most $C_L$
+plaquette curls.  Thus $|A-d_0 f|\le C_L\max |d_1 A|$ throughout the
+stencil.  The path between the two block roots using their trees and
+the edge has integral $A_e$.  For an internal edge its integral on
+$d_0 f$ is zero.  For a crossing edge it equals the rooted predictor
+row on $d_0 f$ by hypothesis.  Consequently
+\[
+ |A_e|\le C_L\max_{\rm box}|d_1 A|+
+    \mathbf 1_{\rm crossing}|(Q_r a)_{\rm gauge,\,crossing}|.
+\]
+For a scalar site $x$ in the block of $Ly$, averaging the telescoping
+differences from $x$ to the smoothing sites gives
+\[
+ |h_x|\le L^{-1}|(LQ_0h)_y|+CL\max_{\rm box}|d h|.
+\]
+The boxes can be taken on the cover, and the sums of the squared
+inequalities have overlap at most $C_L$ even using periodic copies.
+Hence $\|a\|^2\le C_L(\|Da\|^2+\|Q_r a\|^2)$.  The lower bound
+\eqref{flat:gapformula} follows from ellipticity and restriction to
+the chosen coordinates.  The upper bound follows from the absolute
+row and column sums at fixed $L$.  This also establishes uniqueness
+of the stationary column on the full slice.
+
+For the last assertion use a fixed contour in the right half-plane
+around the spectral interval.  Conjugate $\mathcal A_P$ by the
+diagonal weight $e^{\eta\min\{\mathrm{dist}(x,x_0),R_0\}}$.
+The difference from the original operator has norm at most $C_L\eta$
+for small $\eta>0$ by the exponential row and column sums and the
+Schur bound.  Consequently the conjugated resolvent is uniformly
+bounded on the contour for $\eta=c_L$ sufficiently small.  Applying
+it to a column at $x_0$ and letting $R_0$ tend to infinity yields
+entrywise exponential decay.  Reducing the rate gives both absolute
+sums.  The same conjugation of the resolvent identity and the depth
+bounds for $K$ give the asserted convergence of the contour integrals.
+The tree sum gives convergence of $A_{\rm tr}$ directly.
+\end{proof}
+
+Equations \eqref{flat:isometry}--\eqref{flat:pull} hold with $Q_r,A_{\rm tr}$
+in place of $Q,A_0$ since $D'd'_0=0$ and $DA_{\rm tr}=DA_0$.  In
+particular, for arbitrary fine and coarse fields,
+\[
+ M^*\binom{\mathcal J Da}{\sqrt{\kappa/L}\,(v-Q_r a)}
+ =\frac{\mathcal J'D'v}{\sqrt L}.
+\]
+The identity is a linear one.  When the paths are supplied with
+nontrivial parallel transports, the difference from this identity has to
+be estimated in the energy comparison.

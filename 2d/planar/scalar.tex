@@ -1,0 +1,315 @@
+\section{Keeping the quartic term}\label{sec:scalar}
+For the covariance $\Sigma$ from Section~\ref{sec:operators}, set
+\begin{equation}\label{eq:poly}
+ P_i(t_i,\phi)=\avint_i\left[
+    \lambda t_i\wick{|\phi|^4}_{c_a}
+     -\tfrac12t_i^2\rho_i(|\phi|^2-dc_*)\right],\qquad
+ P=\sum_{i\in I}P_i .
+\end{equation}
+The integral uses just the assigned sites. Completing the Gaussian
+integral, including \eqref{eq:logdet}, gives exactly
+$e^\ell\E_\Sigma e^{-P}$ for the free scalar expectation of
+\[
+ \prod_{i\in I}
+ \exp\left[t_i^2\Gamma
+       -\tfrac12\ang{\phi}{(V_i(t_i)-t_i^2\rho_i\one_i)\phi}
+       -t_i\lambda\avint_i\wick{|\phi|^4}_{c_a}\right].
+\]
+In particular no $\rho_i$ remains in the original integrand.
+
+\subsection{An exponential estimate}
+For every fixed $q>0$ we have
+\begin{equation}\label{eq:nelson}
+ \E_\Sigma e^{-qP}
+ \le\exp\left(C_q\sum_{i\in I}(1+\log r_i)^2\right).
+\end{equation}
+Here is a proof with the cutoff dependence explicit. It suffices
+by \eqref{eq:BL} to prove the bound for $P_i$ at arbitrary fixed
+exponent. Smooth $\phi$ with a nonnegative compactly supported smooth
+averaging kernel at scale $1/N$, normalized on the lattice, for
+$1\le N\le D$, using the identity at $N=D$. Choose the kernel
+positive near zero and supported in the unit ball. In $P_{i,N}$ use
+the smoothed field and the variances of the correspondingly smoothed
+\emph{free} fields in the Wick subtractions. These variances are
+bounded by $C(1+\log N)$, by \eqref{eq:free-kernel}. The scalar
+quartic with its positive leading coefficient then gives
+\begin{equation}\label{eq:polylower}
+ P_{i,N}\ge-C\big((1+\log N)^2+(1+\log r_i)^2\big).
+\end{equation}
+Indeed the extra quadratic coefficient is $t_i^2\rho_i/2$, so completing
+the square costs only $C t_i^3\rho_i^2/\lambda$ even at small $t_i$.
+
+For some $\delta>0$,
+\begin{equation}\label{eq:wickdiff}
+ \|P_i-P_{i,N}\|_{L^p(\Sigma)}\le C (1+p)^2 r_i^C N^{-\delta},
+ \qquad p\ge2.
+\end{equation}
+For $p=2$ expand the square by Gaussian pairings. A contraction at one
+Wick vertex is $\Sigma-C$ at coincident arguments or its smoothed
+version (add the smooth periodization correction for $c_a$).
+This follows by expanding
+$\exp(\ang w\phi-\tfrac12 c|w|^2)$ at a site. Such contractions
+differ by $O(r_i^C N^{-\gamma})$ by \eqref{eq:kernel}. Between two
+vertices, smoothed in neither, either, or both arguments, the kernels
+are bounded by
+\[
+ C r_i^C(1+\log_+(1/(|x-y|+a))).
+\]
+At distance greater than $4/N$ their differences from the unsmoothed
+kernel cost at most $C r_i^C(N^{-\gamma}+(N|x-y|)^{-1})$ by
+\eqref{eq:free-kernel} and \eqref{eq:kernel}. On the remaining
+set use the logarithmic bound and its small integral there. The
+bounds on smoothed kernels follow by averaging the logarithm, separating
+distances smaller than the averaging radius. These estimates give
+a power of $N^{-1}$ in the integrated difference of products. The same
+argument applies to integrals along straight axis segments with mesh
+weight $a$ in place of $a^2$, since any fixed power of the logarithm
+is integrable there, uniformly with the diagonal included. The $L^p$
+claim follows by Gaussian hypercontractivity for polynomials of
+degree at most four.
+
+For $z>C'(1+\log r_i)^2$ choose $N$ near $\exp(c\sqrt z)$,
+capped at $D$, with $c$ sufficiently small, so \eqref{eq:polylower}
+is at least $-z/2$. When capped, the negative tail vanishes. Otherwise
+take $p$ of order $z^2$ in \eqref{eq:wickdiff} and increase $C'$ to
+obtain $\Prb_\Sigma(P_i<-z)\le C\exp(-c' z^2)$ by Markov's inequality.
+Integration proves \eqref{eq:nelson}. In particular a large-field
+cost polynomial in $r_i$ has not been placed in the exponent.
+
+\subsection{Smooth changes of the long-distance covariance}
+We record the test factors required later. Put several independent
+copies of the ambient free scalar space side by side. Each active
+label or marked unit cell has one definite copy. Distinct groups of
+cells in distinct copies will be separated by more than a fixed
+large number $b_0$, say $40$. Within a copy the reference is $C$
+or $C^L$. Write $B_0$ for the total number of active and marked cells,
+counting a cell only once. A permissible additional insertion is
+\[
+ \exp[-\tfrac12\ang{\phi}{R\phi}],\qquad R^{\mathsf T}=R
+\]
+for a complex kernel supported on a bounded enlargement of these
+cells, with
+\begin{equation}\label{eq:irconditions}
+ \|R\|_1^{\rm tr}\le C B_0,\qquad \|R\|\le m^2/16,\qquad
+ |R(x,y)|\le C e^{-\kappa |x-y|}.
+\end{equation}
+The first norm is trace norm and distances use physical coordinates,
+even when the two arguments lie in distinct copies. Enlargements
+have bounded multiplicity. The $L^4(\Sigma)$ norm of this insertion
+is at most $\exp(C B_0)$, since $\|\Sigma\|\le2/m^2$ and the real
+part of the kernel in the exponential can be treated by the ordinary
+Gaussian determinant formula. If needed the operator bound can be
+decreased to $m^2/32$ below.
+
+We also permit a fixed number of observations, whose supporting
+cells form a finite set $M$. They can include
+\begin{enumerate}[label=(\alph*)]
+\item a characteristic factor $\exp(i\ang{J_0}{\phi})$ with a real
+bounded function on these cells, and bounded functions of the gauge
+inputs there;
+\item fixed products of smeared Wick monomials of degree at most four,
+with bounded weights on unit cells or axis segments, including smooth
+averages as in \eqref{eq:wickdiff} and components separately;
+\item fixed products of linear observations $\ang{h}{\phi}$ supported
+on the marked cells with $\|h\|_{H^{-s}}$ bounded by a fixed polynomial
+of the local $r_i$'s, for $.99\le s<1$ fixed. Here the local random
+bounds in \eqref{eq:temp} may be included also for marked cells.
+\end{enumerate}
+Observed locations of bounded diameter may be translated arbitrarily.
+Gauge-dependent weights are frozen in differentiating scalar
+activations. They are bounded as stipulated or by fixed powers
+of the local bounds for polynomial insertions. An observation involving
+several cells may be kept as a single mark or split into terms.
+In estimates for $h$ take $s<1$ strictly, and reduce the positive
+powers in \eqref{eq:endpoint} and \eqref{eq:endpointS} at the test
+end only. Constants for observations may depend on their number, sizes,
+and these exponents. None of them will change the mass threshold
+needed for summing over unmarked cells.
+
+\subsection{Mixed derivatives at distinct labels}\label{sec:mixed}
+Let $F$ denote the stated observations, and put
+\[
+ Z(t)=e^\ell\E_\Sigma
+     \left[e^{-P-\frac12\ang\phi{R\phi}}F(\phi)\right].
+\]
+The next estimate is needed because the original unintegrated
+link interactions need not be bounded in a higher $L^p$ norm of the
+free field.
+
+\begin{proposition}\label{prop:mixed}
+For $S\subset I$ and sufficiently large $m$, there are fixed
+$\zeta>0,C$ such that
+\begin{equation}\label{eq:mixed}
+ |\partial_S Z(t)|\le C_F\,
+     e^{C B_0+C\sum_{i\in I}(1+\log r_i)^2}
+     \prod_{i\in S}(C m^{-\zeta} r_i^C)
+     \prod_{j\in M}r_j^{C_F}.
+\end{equation}
+Here $C,\zeta$ in the cost per differentiated label are independent
+of the observations. Fixed extra factors from the small-momentum
+kernel in \eqref{eq:irconditions} are uniform for the kernels
+constructed below. Without observations the factors indexed by $M$
+are omitted.
+\end{proposition}
+
+\begin{proof}
+We detail the coefficient estimate. At fixed finite cutoff use commuting
+symbols $u_i$ with $u_i^2=0$ for $i\in S$. The coefficient of $\prod_S u_i$
+is the mixed derivative, without a factorial. First, derivatives of
+$e^\ell$ satisfy the desired estimate with $e^\ell$ as prefactor.
+To see this, expand by set partitions and use \eqref{eq:det-mixed}.
+A partition into ordered lists gives directed paths, each label
+choosing a successor or stopping. Summing even over arbitrary
+successors costs at most
+$(1+\sup_i\sum_j e^{-\kappa|i-j|})^{|S|}$.
+Leibniz's rule costs only $2^{|S|}$ to split these labels off.
+
+For the Gaussian expectation, transport $\phi$ with its law at $t$
+to that at $t+u$ by the formal series
+\begin{equation}\label{eq:transport}
+ \phi(u)=\left(I+\Sigma\sum_i u_i V'_i\right)^{-1/2}\phi .
+\end{equation}
+Indeed the series times $\Sigma$ times its transpose is
+$(H+\sum_i u_i V'_i)^{-1}$ in this ring. Equivalently whiten by
+$\Sigma^{1/2}$ and use the positive matrix square root for real
+parameters. Ordinary one-sided derivatives at the cube boundary
+suffice. At fixed mesh and finite volume differentiation under
+the Gaussian integral is justified by \eqref{eq:polylower} at
+$N=D$, Gaussian tails and \eqref{eq:irconditions}, locally for real
+parameters in the cube. We use no complex continuation of the quartic.
+
+A leg of a polynomial at $x$ is now a sum over ordered lists $\pi$
+of distinct derivative labels, of the variables
+\[
+ \phi_\pi(x)=(\Sigma V'_{i_1}\cdots\Sigma V'_{i_k}\phi)(x)
+\]
+times $\binom{-1/2}{k}\prod_{i\in\pi}u_i$.
+The empty list gives $\phi(x)$. The contraction with a leg at $y$
+has the inverse line from $x$ through the list, through the second
+list in reverse, and to $y$, with $V'_i$ at the listed positions.
+If the total list length is $k\ge1$, its absolute value is at most
+\begin{equation}\label{eq:chain}
+ C^{k+1}r_x^C r_y^C\,
+ \prod_{\text{list slots }i}(m^{-\zeta} r_i^C)
+ \exp[-\kappa\,\mathrm{len}(x,\text{lists},y)].
+\end{equation}
+For this bound use \eqref{eq:endpointS} at the two ends and
+\eqref{eq:resolvent} between insertions. With one insertion test
+$V'_i$ on the two $H^{.99}$ columns. With at least two, the end
+insertions use one column and one $D_m$ norm, and each inner
+insertion gains $m^{-\delta}$ by Lemma~\ref{lem:operators}.
+This leaves a power per slot. At the fixed number of rough linear
+observations use \eqref{eq:endpointS} or its dual with $h$ in
+place of a point. A bound without a power of $m$ at those endpoints
+would only cost a fixed additional prefactor depending on $m$ and
+the observations. For smooth averages the same estimates follow by
+averaging over distance at most one.
+
+For empty lists the contraction is $C+G$. A contraction within
+one Wick polynomial with both lists empty uses $G$ instead, with
+the smooth periodization correction when appropriate. This is
+the Wick subtraction, unchanged by \eqref{eq:transport} because
+the subtracted free variances are fixed. With a nonempty list on
+either leg the contraction has no subtraction and \eqref{eq:chain}
+applies. Between distinct variables, empty-list contractions have
+the bound
+\[
+ C m^{-\zeta}r_x^C r_y^C e^{-\kappa |x-y|}
+       (1+(|x-y|+a)^{-1/16})
+\]
+for ordinary unsmoothed vertices, by \eqref{eq:free-kernel} and
+\eqref{eq:kernel}, decreasing $\zeta$ if necessary.
+This power estimate is also valid for the smooth averages by integrating
+the free bound. Contractions within a Wick vertex after subtraction
+are bounded without the singular factor. The degree bound four
+makes these estimates integrable uniformly, even along a line.
+For a rough linear observation the free contraction with a point
+is bounded by \eqref{eq:endpoint}, and the contraction with a
+second linear observation uses the dual norm estimate. These
+observations can forgo the mass gain.
+
+Expand the exponential of the change in
+$-P-\ang{\phi}{R\phi}/2+i\ang{J_0}{\phi}$
+under $(t,\phi)\mapsto(t+u,\phi(u))$. Each term of the change
+carries a nonempty set of labels. Call it a vertex. It has at most
+four legs. A derivative of an explicit $t_i$ uses the label $i$
+at its own cell. Otherwise the first label on its first nonempty
+leg is designated its root. Distinct vertices have distinct roots.
+For the quadratic $R$ vertex the two integration positions have an
+extra edge of weight $C e^{-\kappa|x-y|}$, by \eqref{eq:irconditions}.
+The original exponential, left unchanged, has bounded $L^2$ norm
+by \eqref{eq:nelson}, Hölder and the determinant bound for $R$.
+We estimate the $L^2$ norm of the remaining polynomial coefficient.
+Fixed polynomial observations are additional vertices with fixed
+locations, for which chains may be empty. In the square of this
+norm each derivative label occurs at most twice, once per copy of
+the coefficient.
+
+Here are the details ensuring an exponential rather than factorial
+bound on this polynomial norm.
+\begin{enumerate}[label=(\roman*)]
+\item Use Gaussian pairings, with the Wick convention just described.
+For a vertex with an explicit derivative but no list, the actual
+polynomial is a Wick quartic or a Wick quadratic. Thus it has at
+least two legs and gains a positive power of $m$ from its incident
+contractions. For a vertex with lists, each label in the lists
+already gains a power by \eqref{eq:chain}. If there is also an
+explicit derivative, divide one such power between that label and
+the explicit one. A contraction can serve at most two ends. Decrease
+$\zeta$ by a fixed factor for these allocations. The finitely many
+legs paired to exceptional marked tests can cost a fixed power of
+$m$. Polynomial factors in the local $r$'s occur a bounded number
+of times per slot, leg or integrated position (including $\rho_i$).
+Transfer a vertex's local factors to its root by \eqref{eq:temp};
+the distance is bounded by the first step to its root plus the
+possible $R$ edge. This uses only a fixed fraction of the distance
+decay. For extra marked vertices keep the local costs at their
+fixed cells.
+\item The singularity factors integrate to at most a constant per
+leg. Condition on all other positions and integrate a unit-cell
+position (or a line position) with at most four incident factors,
+using Hölder and the uniform integral of
+$(|x-y|+a)^{-4/16}$ there, then repeat. There are no singular
+self-pairings at a single Wick vertex. The two positions in the $R$
+term are integrated independently. All bounds not involving the
+singularities can use cell distances at the expense of a constant
+per step.
+\item Reserve a small fixed fraction of the distance weights for
+the pairings. For a paired pair of legs this pays
+$e^{-c\,\dist(\text{root},\text{root}')}$ between the associated
+roots. Indeed concatenate the route from each root to its vertex,
+the two legs and the connecting edge. Any one step is reused at
+most a fixed number of times because degrees are bounded. Give an
+extra marked vertex its own fixed cell as root. To sum pairings,
+first pair legs of fixed additional observations. Their number is
+fixed and their costs sum to a constant depending on the observations.
+For each remaining leg there are at most eight partners per root
+location, counting the two copies. Summing over the partner with
+the reserved exponential therefore costs a fixed constant, and
+induction sums all pairings. This argument uses distinct derivative
+labels before dropping any constraints in the next step.
+\item The $1/k!$ in the exponential of the change cancels the possible
+orders of $k$ distinct rooted vertices. Choose the root subset,
+vertex types, and which roots are explicit derivatives, with at most
+$C^{|S|}$ choices. List lengths on the at most $4|S|+O_F(1)$ legs
+with total length at most $|S|$ cost at most $C_F C^{|S|}$ by
+counting weak compositions. With these lengths fixed, sum the
+positions of every unanchored vertex from its root and the other
+list positions successively along the legs. Each step has a remaining
+summable exponential weight. For these upper bounds drop the
+distinctness constraints now. The $R$ edge pays for its second
+position. For vertices from a characteristic source of possibly
+large norm, use a further fraction of the root distance to its
+support. The total extra cost is bounded by
+\[
+ \prod_{i\in\Z^2}\max\{1,\|J_0\|_\infty
+                       e^{-c\,\dist(i,M)}\}^{\,2},
+\]
+finite for fixed tests, uniformly over their relative translations
+by using the product of separate bounds. The same estimate holds
+on tori. This avoids a test-size-dependent smallness condition.
+\end{enumerate}
+Taking the square root and applying Cauchy--Schwarz proves
+\eqref{eq:mixed}. The proof first uses finite systems. The estimates
+pass to finite perturbations on the plane by taking larger tori.
+\end{proof}

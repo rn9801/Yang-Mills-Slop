@@ -1,0 +1,153 @@
+\section{Removal of the spacing restriction and rotation of probes}\label{app:axes}
+\subsection{Varying the cell length continuously}
+Here is the continuity argument in the cell scale; this is needed
+in addition to comparing commensurable tori. Consider $s_n\to s$
+in $[1,2]$ and a mesh $a_n=2^{-n}$ in cell coordinates. Use the
+matched prescription \eqref{eq:matched}. For fixed $s$ all the
+estimates above apply with parameters in cell units. We claim that
+the plane-law limits along $s_n$ agree with those for constant $s$,
+for a fixed pattern of physical probes. One can arrange the cell
+origin freely by translation. When approximating fixed paths and
+integrals, use a common bounded enlargement of all their supports
+for the marks. In cell coordinates their rescaled arguments and
+weights converge, including along grid lines, by path continuity
+and the smoothing argument. One may also move a finite set of
+segments off unit seams and then take the limit.
+
+The selected gauge in a rare replacement need not depend continuously
+on parameters. To circumvent this, choose an intermediate level
+$k_n\to\infty$, $k_n<n$, sufficiently slowly. Use the algorithm with
+coupling $sg$ through level $k_n$, multiplying the pure reference
+density in each square by
+\begin{equation}\label{eq:rncoarse}
+ \prod_{p\ {\rm at\ level}\ k_n}
+ \frac{p_{(s_ng)^2 2^{-2k_n}}(U_{\partial p})}
+      {p_{(sg)^2 2^{-2k_n}}(U_{\partial p})}.
+\end{equation}
+It is possible to choose $k_n$ so that this product is $1+o(1)$
+uniformly on each whole square, and $|s_n-s|2^{4k_n}\to0$.
+Indeed at any fixed intermediate level the positive heat kernel
+and its reciprocal are uniformly continuous in the parameters
+on compact sets, and there are finitely many factors per square.
+Use a diagonal choice. Use thereafter the algorithm with $s_n g$.
+This samples exactly the required gauge law modulo the fixed
+representatives: the reweighting changes the density on the
+intermediate graph, and the subsequent conditional refinements
+are exact. In \eqref{eq:activation} the pure cell factor is now
+$p_{(sg)^2}(Q_{\partial i})$ times \eqref{eq:rncoarse}.
+Its difference from one remains uniformly small.
+
+Keep the same white noise as for constant $s$, with the linear
+reference at \emph{every} level multiplied by $s_n/s$. Before
+the switch the correction to $R$ is $(1-s_n/s)T_h$, which satisfies
+the increment bounds of Proposition~\ref{prop:gauge} by the
+choice of $k_n$. After the switch the proof of that proposition
+is uniform: the early and late small-loop bounds apply in their
+respective ranges because the law at the switch differs from the
+target by a uniformly bounded density ratio in one cell. The bridge
+and projection bounds use the same parameter compact set. Thus
+the remainder at the final level is close in probability in
+$H^r$, $r<1/2$, to interpolation of the intermediate remainder,
+by the summable tail of \eqref{eq:Rscale}. The same is true of
+the constant-$s$ remainder. The difference of the two intermediate
+remainders goes to zero by the bound on $|s_n-s|$ and the shell
+estimates. For transports one can first restrict to a fixed set
+of dyadic endpoints and segments. The endpoint gauge changes
+above the switch tend to zero in probability, and axis path
+continuity extends the comparison to converging axis paths.
+Low Gaussian modes converge on the common white noise and every
+tail estimate is uniform. Free multipliers and finite-scale
+subtractions converge at the varying masses by the same dominated
+bounds as before. Hence the fixed-activity limits agree. The
+uniform expansion tails prove the claim. The same argument or
+a diagonal choice of sufficiently fine meshes gives continuity
+of the constant-$s$ continuum limits in $s$. The Wilson comparison
+is uniform over the compact interval.
+
+\subsection{Straight paths and rotated measurements}
+On any fixed torus the common pure reference supplies transports
+along straight paths as in Appendix~\ref{app:paths}. These can
+also be defined by staircase approximations from the original
+coordinate paths, in the probability law of the measurements.
+Indeed, for a bounded straight segment split into sufficiently
+short pieces, the comparison from the proof of \eqref{eq:alinear}
+gives $L^p$ error at most $C_p\sqrt{\delta}$ for staircase width
+$\delta$ under the pure gauge law. This estimate for an individual
+segment is uniform over large tori and the location of the endpoints.
+For a small segment contained in a bounded cluster of cells the
+bound uses only an enclosing fixed disk. Products along bounded
+paths use the triangle inequality. Differences between a polygonal
+probe and a nearby one obey the analogous strip estimates after
+connecting moved vertices. For closed probes use based products,
+and for open transports use the cell-frame continuity estimates.
+
+We explain the local comparison of probabilities in applying these
+statements to the interacting law. In any fixed compact region the
+pure gauge law on the inputs of the relevant cells is bounded above
+and below relative to their product reference by constants depending
+on that region only. This follows by conditioning on all exterior
+unit edges: the factors incident to the finitely many retained
+edges lie between the positive minimum and the maximum of $p_{g^2}$,
+and the refinement inputs are independent. For this argument
+retain the unit edges as Haar variables and, when using a common
+root, attach bounded paths within the region. By approximation in
+the vertex coordinates it suffices to compare gauge events and
+bounded gauge-dependent tests of these inputs. In particular
+the local absolute continuity estimate of Section~\ref{sec:thermo}
+applies to differences of staircase products. Possible extra
+segments in the common graph are limits in probability of those
+products and hence measurable in the completed local input space
+in a cell frame. The bounds pass to the compact torus continuum
+laws and then to the plane.
+
+For an integrated transported Higgs test, normalize the difference
+of the two gauge-dependent test weights by its $L^2$ norm at fixed
+gauge, treating zero separately. The linear-observation bound in
+Section~\ref{sec:mixed} applies to the normalized test. Hölder in
+the gauge inputs gains a positive power of the reference $L^2$
+error in the marked second moment, just as for the gauge-event
+estimate in Section~\ref{sec:thermo}. Integrating the pointwise
+staircase comparison over the support gives convergence uniformly
+on large tori. Approximation may first be made for weights piecewise
+continuous in the endpoint, then by $L^2$ convergence. The resulting
+smeared variables agree with the common-torus description in
+Appendix~\ref{app:cov}. Wick squares integrated along a rotated
+segment can be approximated by smooth bulk weights concentrated
+on the segment. The error tends to zero by the diagonal logarithm
+and smoothing proof of \eqref{eq:wickdiff}: the measures on a
+straight segment and their averaged translates have mass $O(r)$
+on any ball of radius $r$ and converge weakly under such smoothing.
+This gives the uniform fixed-activity moment bounds by the same
+pairing integration. On a lattice one first uses the smooth bulk
+approximations, so no special digitization of an inclined line is
+needed. Thus the rotated tests can be compared using only limits
+of the original physical observations. The argument also gives
+continuity of their joint expectations under small rotations.
+
+\subsection{Consequences}
+Compare two rational cell lengths, in the same orientation, on
+common large tori as in Appendix~\ref{app:grid}. Their continuum
+physical laws agree by Appendix~\ref{app:cov}. Taking torus sizes
+to infinity gives the same plane law. Continuity in $s$ extends
+the equality to the whole interval. For any mesh $b\downarrow0$
+write $b=s\,2^{-n}$ with $1\le s<2$. Every subsequence has a
+further subsequence along which $s$ converges. The varying-parameter
+argument proves that the plane limit is unique, with \eqref{eq:matched}.
+
+Now compare two orientations related by a rotation with rational
+matrix entries at cell length one. The common-torus comparison,
+the uniform approximation of the rotated probes, and passage
+to the plane prove invariance under this rotation. Such rotations
+are dense, by the rational parametrization of the unit circle.
+Continuity under rotation proves Euclidean invariance of the
+indicated plane measurements, including the coordinate reflections
+already used in the main proof. This does not require an assumption
+of Euclidean symmetry of the gauge-fixed fields. It concerns the
+physical probes and the change of their paths as well as their
+test functions.
+
+For non-dyadic spacings the thermodynamic limit used here can be
+taken with increasing even numbers of the chosen cells along
+each side. The conclusions preserve the
+same continuum Hamiltonian bound, since the original dyadic
+plane law determines its positive-time generating algebra.

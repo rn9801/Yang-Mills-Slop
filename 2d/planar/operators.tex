@@ -1,0 +1,185 @@
+\section{Stability in large fields and inverse estimates}\label{sec:operators}
+Fix a finite set $I$ of active cells. Elsewhere the scalar is free.
+Use the plane or a sufficiently large torus. Superscripts denoting
+volume are omitted in estimates. Each cell $i\in I$ has its own
+$t_i\in[0,1]$. For fixed random inputs the temporary shifts will be
+independent of these parameters. Take $K_i\ge2$ to include all the
+preceding bounds at the current mesh. It suffices to take the neighboring
+pair bounds for $i,j\in I$. For small fixed $\eta>0$ let
+\begin{equation}\label{eq:temp}
+ r_x=\max(2,\max_{j\in I} K_j e^{-\eta|x-j|}).
+\end{equation}
+We use this notation also for points and cells outside $I$. Hence
+$r_x\le r_y e^{\eta |x-y|}$. For any fixed exponents $u,C_0$,
+\begin{equation}\label{eq:integrable}
+ \E\exp\left(C_0\sum_{i\in I}(1+\log r_i)^u\right)
+ \le C_1^{|I|}.
+\end{equation}
+Indeed balls of radius $\eta^{-1}\log K_j$ have at most
+$C_\eta(1+\log K_j)^2$ cells, so the sum is at most
+$C_\eta\sum_{j\in I}(1+\log K_j)^{u+2}$. Conditional on the unit edges,
+a bounded number of colors makes the neighborhoods determining $K_j$
+disjoint within each color. Use Hölder and the uniform stretched
+exponential tails. On a torus a bounded-degree coloring suffices.
+
+Let $B_i$ be the next dyadic number at least $r_i^P$, and
+$\rho_i=q_{<B_i}$. Here $P$ is a sufficiently large fixed exponent.
+It is convenient to include in $K_i$ the estimate
+$\|T_b\|_\infty\le K_i b^{1/P}$ from the proof of \eqref{eq:streams}.
+Then
+\[
+ \|A_i^{<B_i}\|_\infty\le C P r_i^2,\qquad
+ 0\le\rho_i\le C(1+P\log r_i).
+\]
+Enlarging the random bounds this way does not change any of the
+fixed powers in Lemmas~\ref{lem:operators} and \ref{lem:wardrandom}.
+Define
+\[
+ H=C^{-1}+\sum_{i\in I}V_i(t_i),\qquad
+ H_{\rm l}=C^{-1}+\sum_{i\in I}V_{i,<B_i}(t_i),\qquad \Sigma=H^{-1}.
+\]
+The low operator is exactly a unitary link Laplacian plus $m^2$,
+since its two scalar shifts cancel.
+
+\begin{proposition}\label{prop:inverse}
+For all choices of $I,t_i$,
+\begin{equation}\label{eq:stability}
+ \tfrac12 H_{\rm l}\le H\le\tfrac32 H_{\rm l}.
+\end{equation}
+The same estimates hold for the interpolation between these two
+operators. For smooth unit cutoffs $\chi_i,\chi_j$ with bounded
+enlargements, one has
+\begin{equation}\label{eq:resolvent}
+ \|D_m\chi_i\Sigma\chi_j D_m\|
+ \le C r_i^2r_j^2 e^{-c m(|i-j|-c_0)_+}.
+\end{equation}
+There are $\delta,\kappa,\gamma>0$ and a finite $C_2$ such that on
+the product of any two cells the kernel difference $G=\Sigma-C$
+obeys
+\begin{equation}\label{eq:kernel}
+ \|G\|_{C^\gamma(i\times j)}
+       \le C m^{-\delta}r_i^{C_2}r_j^{C_2} e^{-\kappa |i-j|}.
+\end{equation}
+The same bound, with possibly smaller exponents, holds on fixed
+enlargements in each argument. The constants allow a bounded number
+of independent copies, or any number if the active labels have
+distinct physical cell locations and estimates are made in each copy.
+\end{proposition}
+\begin{proof}
+Let $\cE_i(v)$ be the low magnetic gradient energy plus $m^2$ times
+the squared norm on an enlargement containing the supports of the
+cutoffs and their adjacent links. The link product rule and
+$|e^{aX}-I|\le a|X|$ give
+\[
+ \|D_m(\chi_i v)\|_2^2\le C(1+P)^2 r_i^4\cE_i(v).
+\]
+By Lemma~\ref{lem:operators} the high correction in this cell is
+therefore bounded in absolute form by
+$C(1+P)^3 r_i^{C_3-P\delta}\cE_i(v)$ with $C_3$ fixed independently
+of $P$. Take $P$ large and use bounded overlap to get
+\eqref{eq:stability}. We may increase $P$ below for the same type
+of estimate. All powers of $r_i$ from the inverse bound are independent
+of $P$.
+
+For real bounded $f$ with $|\nabla f|\le c m$, the real part of
+$e^f H e^{-f}$ in quadratic form differs from $H$ by at most
+$C c^2m^2$ in operator norm. Indeed diagonal terms cancel and the
+symmetrized link factor is $\cosh(f(x)-f(y))-1$ times a unitary
+transport divided by $a^2$. This applies also to the interpolation.
+By coercivity, $H_{\rm l}^{1/2} e^f\Sigma e^{-f} H_{\rm l}^{1/2}$
+has bounded norm. Use a truncated distance function constant on
+the supports of the two test cutoffs, with difference
+$c m(|i-j|-c_0)_+$. The preceding local energy inequality on the
+two sides gives \eqref{eq:resolvent}.
+
+Here and later a convenient endpoint estimate, for $s=.99$ and
+$0<\gamma<.005$, is
+\begin{equation}\label{eq:endpoint}
+ \|\chi_i C(\cdot,x)\|_{H^s}\le
+ C m^{-\delta} e^{-2\kappa|i-x|},
+\end{equation}
+also for differences divided by $|x-x'|^\gamma$ when $|x-x'|\le1$.
+Near the cell use the integral of
+$(1+|p|)^{2s+2\gamma}(m^2+|p|^2)^{-2}$ and away from it use
+\eqref{eq:free-kernel}. The estimate holds for $C^L$ with periodic
+distances. Equations \eqref{eq:Lest}--\eqref{eq:West} allow testing
+$V_i$ between two local $H^s$ arguments, or from $H^s$ to the dual
+of the $D_m$ norm, at cost $C r_i^{C_4}$.
+Apply these facts to
+\[
+ G=-C V C+C V\Sigma V C,\qquad V=\sum_{i\in I} V_i.
+\]
+In the second term use \eqref{eq:resolvent} between the two insertions.
+All intermediate sums converge by convolution of exponentially
+decreasing sequences. Factors $r_k^b$ at a summed intermediate
+cell may be transferred to a neighboring endpoint with loss
+$e^{b\eta|k-i|}$ by \eqref{eq:temp}. Choose $\eta$ small compared
+with the decay divided by the fixed powers used here. This proves
+\eqref{eq:kernel}. The same argument using
+$\Sigma=C-\Sigma V C$ also yields
+\begin{equation}\label{eq:endpointS}
+ \|\chi_i\Sigma(\cdot,x)\|_{H^s}\le
+ C m^{-\delta}r_i^{C_4}r_x^{C_4} e^{-\kappa |i-x|},
+\end{equation}
+with the same convention on differences, after enlarging $C_4$.
+\end{proof}
+
+\para{Choice of exponents}
+In applying these estimates we use the following order. Fix the
+positive shell decay in Lemmas~\ref{lem:operators} and
+\ref{lem:wardrandom}, then $P$ large enough for the stability and
+trace comparisons. In all subsequent products the number of inverse
+factors incident at any one position of an ordered chain is at most
+two. The number incident at a polynomial vertex is bounded by its
+degree, at most four. Thus only fixed powers per incidence are needed.
+Choose $\eta$ smaller if necessary for the finitely many transfers
+of weights per incidence. This does not affect any power of $r_i$
+or the choice of $P$. Constants in \eqref{eq:integrable} may be large.
+
+\para{A Gaussian product inequality}
+For real scalar Gaussian measure of covariance $\Sigma$ (including
+the color coordinates), functions restricted to disjoint cells satisfy
+\begin{equation}\label{eq:BL}
+ \E_\Sigma\prod_i |F_i(\phi|_i)|
+ \le \prod_i\big(\E_\Sigma |F_i(\phi|_i)|^{p_0}\big)^{1/p_0}
+\end{equation}
+for a \emph{fixed} $p_0$. To prove this choose cutoffs equal to one
+on the cells and let $\ell_i$ be linear functionals supported there.
+The product rule for the low magnetic gradient and bounded overlap give
+$\sum_i\ang{\chi_i v}{H\chi_i v}\le C\ang v{Hv}$
+by \eqref{eq:stability}, independently of the low link size.
+Duality gives
+$\|\sum_i\ell_i\|_{\Sigma}^2\le C\sum_i\|\ell_i\|_{\Sigma}^2$.
+After whitening the marginal covariances this means that the maps
+$P_i$ from standard Gaussian coordinates to whitened restrictions
+satisfy $P_iP_i^*=I$ and $\sum_i P_i^*P_i\le p_0 I$. For completeness,
+apply the Ornstein--Uhlenbeck semigroup for time $s$ to each positive
+smooth function $|F_i|^{p_0}$ in its own whitened coordinates and
+take the expected product of their $1/p_0$ powers composed with $P_i$.
+Differentiation and Gaussian integration by parts give the integral
+of the product times
+$\sum_i |v_i|^2/p_0-|\sum_i P_i^*v_i/p_0|^2\ge0$,
+where $v_i$ are the gradients of the evolved logarithms. At infinite
+time the functions are constant. Approximation proves \eqref{eq:BL}
+for the claimed functions. This argument uses only finitely many
+coordinates at fixed mesh.
+
+\para{Local continuum convergence}
+For fixed $I$ and bounded input estimates, the inverse statements pass
+to a continuum kernel difference. In using a deterministic auxiliary
+shift, it suffices to fix a common large dyadic $B$ and set
+$\rho=q_{<B}$ on all active cells, whenever $K_i$ are bounded by a
+given constant. Choose $B$ according to that constant so the same
+stability proof applies. At fixed $m$,
+$D_m^{-1} V D_m^{-1}$ converges in operator norm in probability
+on such events by Lemma~\ref{lem:operators}. The inverse of
+$I+D_m^{-1}VD_m^{-1}$ is bounded there, using
+\eqref{eq:stability} and the bounded low links. For free point
+sources the high momentum tails tend to zero in $H^s$ by
+\eqref{eq:endpoint}. The localized forms converge on these arguments
+by smooth approximation (use any $s$ slightly larger than $.99$).
+The two-term formula for $G$ then gives uniform kernel convergence
+on compact sets in probability, using the uniform Hölder estimate.
+Equivalently the estimates are Cauchy comparisons on pairs of meshes
+where the common bounds hold. This last formulation avoids selecting
+an event on which a deterministic mass shift would work on all meshes.

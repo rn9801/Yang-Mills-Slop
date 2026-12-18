@@ -1,0 +1,208 @@
+\section{Local activities and separation through the free field}\label{sec:activity}
+The elementary reference variables are independent unit-edge Haar
+transports, independent gauge refinement inputs per cell, and a free
+massive Gaussian scalar (with four independent real coordinates).
+The pure gauge density and the interaction both have to be expanded.
+Let $p_i=p_{g^2}(Q_{\partial i})$, $\epsilon_g=\sup |p_{g^2}-1|$,
+and denote the individual scalar factor displayed after
+\eqref{eq:poly} by $W_i(t_i)_{\rm sc}$. Write
+\begin{equation}\label{eq:activation}
+ p_i W_i(1)_{\rm sc}=1+(p_i-1)+p_i\big(W_i(1)_{\rm sc}-1\big).
+\end{equation}
+The two nonconstant choices are called gauge and scalar labels,
+respectively. The scalar difference is the integral from $0$ to $1$
+of the derivative. For a collection the derivatives occur once
+per scalar label, exactly as in Proposition~\ref{prop:mixed}. A gauge
+label by itself needs no large-field bound.
+
+In addition use finitely many labeled observations (marks), each
+multiplied by a formal parameter $z_j$. Insert $\prod_j(1+z_j F_j)$.
+A mark includes every cell needed to determine its gauge variables,
+path transports and scalar probes, enlarging by neighboring cells
+as necessary. It is treated as one vertex even if it has extended
+support. The observations may be products of the types of
+Section~\ref{sec:scalar}. Uniform constants for any fixed finite
+family below can be assigned to the marks, independently of their
+relative translations. In particular no per-cell base in the
+smallness test will depend on the marks.
+
+\subsection{Analytic separation of groups}
+Given a selection of nonconstant labels and marks, join vertices
+whose supports are at distance at most $b_0=40$. Denote the resulting
+connected groups by $G_1,\ldots,G_k$ and the minimum distance
+between supports in two different groups by $d_{\alpha\beta}$.
+Random gauge inputs of different groups are independent, but the
+free scalar is shared. Make an independent scalar copy for each group
+and choose smooth cutoffs $\chi_\alpha$ equal to one on all the test
+and interaction arguments of the group, including adjacent endpoints.
+They can be supported within four units of its cells with uniformly
+bounded derivatives, by smoothing the indicator of an enlargement.
+With $\mathbf C$ the block diagonal free covariance, use the
+off-diagonal perturbation
+\begin{equation}\label{eq:separate}
+ (\Delta\mathbf C)_{\alpha\beta}
+    =s_{\alpha\beta}\chi_\alpha C\chi_\beta
+       \quad(\alpha\ne\beta),\qquad
+ (\Delta\mathbf C)_{\alpha\alpha}=0,\qquad
+ s_{\alpha\beta}=s_{\beta\alpha}.
+\end{equation}
+At all ones the restrictions have exactly the original joint law.
+
+\begin{lemma}\label{lem:separate}
+For a fixed small $c_1>0$, all sufficiently large $m$, and
+$|s_{\alpha\beta}|\le e^{c_1 m d_{\alpha\beta}}$, the relative
+Gaussian density can be used as an analytic factor. It is a constant
+of absolute value at most $e^{C B_0}$ times the insertion with
+\eqref{eq:irconditions}, uniformly on this polydisc. If no factors
+depend on a scalar copy, it may simply be omitted.
+\end{lemma}
+\begin{proof}
+Let $E=\mathbf C^{-1}\Delta\mathbf C\,\mathbf C^{-1}$. By
+\eqref{eq:free-kernel}, its kernel and all differences up to any fixed
+order are bounded by $C_j e^{-c_2 m|x-y|}$ and supported on the
+enlargements of the groups in distinct copies. In fact $|x-y|\ge
+d_{\alpha\beta}-10$, so all powers from applying the massive
+operators and the factor in \eqref{eq:separate} are absorbed by
+reducing the exponent. Consequently $\|E\|\le C e^{-c_3 m}$ by
+the row and column sums, and $\|E\|_1^{\rm tr}\le C B_0 e^{-c_3 m}$.
+For the trace norm estimate use smooth unit partitions in $x,y$.
+Expand each localized kernel in Fourier series on two fixed boxes
+with margins, using discrete summation by parts four times in each
+argument. The resulting sum of absolute coefficients times the two
+mode $L^2$ norms is bounded by $C e^{-c_3 m|i-j|}$ per unit pair.
+Each term has rank at most the fixed color multiplicity. The sum
+over all pairs costs only the number of enlarged cells.
+
+Now
+\[
+ R=(\mathbf C+\Delta\mathbf C)^{-1}-\mathbf C^{-1}
+       =-E(I+\mathbf C E)^{-1}.
+\]
+The converging Neumann series gives the trace and operator bounds
+and the support assertion. For the pointwise estimate use
+\eqref{eq:free-kernel} in the exponentially weighted row and column
+norms, retaining one end factor $E$ in the weighted supremum norm.
+The analytic constant is $\det(I+\mathbf C E)^{-1/2}$ on the branch
+from zero, bounded by the trace estimate. These computations establish
+positive definiteness for the real interpolation in the polydisc.
+For complex parameters the density defines the analytic continuation,
+with integrability from \eqref{eq:irconditions} and the estimates
+of Section~\ref{sec:scalar}. One may first work at finite mesh
+and volume, where the Gaussian integrals are finite dimensional.
+\end{proof}
+
+The expectation of the selected product is now a holomorphic function
+of the $s_{\alpha\beta}$. With $I$ the scalar labels and $J$ the
+gauge labels, its absolute value in the polydisc is at most
+\begin{equation}\label{eq:analytic}
+ C_F\,\epsilon_g^{|J|}\big(C(g,\lambda)m^{-\zeta}\big)^{|I|}.
+\end{equation}
+Indeed use only copies with scalar labels or scalar probes and apply
+Lemma~\ref{lem:separate}, \eqref{eq:mixed} with $S=I$, and
+\eqref{eq:integrable}. For the extra real powers of $r_j$ at
+marks one can apply Cauchy--Schwarz to separate them before using
+\eqref{eq:integrable}. Their moments are uniformly bounded since
+$r_j$ is a supremum with exponential distance weights (sum the
+tail estimates over all possible cells). The factor $1+\epsilon_g$
+per scalar label is included in $C(g,\lambda)$. The constant $C_F$
+can depend on $m$ and the fixed probes. The number of cutoffs and
+copies in Lemma~\ref{lem:separate} can be counted using just the
+scalar labels and marked cells, even if other cells connect them
+into groups. Thus there is no $g$-dependent large-field loss on
+pure gauge labels. Differentiation and integration can be interchanged
+at fixed cutoff, or by successive applications of the fundamental
+theorem of calculus after the Gaussian integrations.
+
+\subsection{Connected weights}
+Expand at $s=0$ and then set $s=1$. The sum of terms with the
+set of positive Taylor exponents exactly a graph $E'$ on the groups
+is bounded by \eqref{eq:analytic} times
+\[
+ \prod_{\alpha\beta\in E'}(e^{c_1 m d_{\alpha\beta}}-1)^{-1}.
+\]
+This is Cauchy's inequality and a geometric sum for each pair.
+If $E'$ is disconnected the coefficient sum factors over the
+components, since on setting all cross variables to zero the
+expectation factors. Here the group cutoffs can always be chosen
+using the group's own cells alone. Equivalently these coefficient
+sums are finite differences at zero and one with all pairs outside
+$E'$ set to zero.
+
+A polymer is a nonempty collection of selected vertices with the
+weight given by the sum over graphs connecting all of its groups.
+Two polymers are incompatible if any supports are at distance at
+most $b_0$, including overlapping labels. By the previous factorization
+the partition with marks is exactly a hard-core polymer sum. The
+weight $w(A)$ for a given vertex set satisfies
+\begin{equation}\label{eq:tree-weight}
+ |w(A)|\le
+ \prod_{v\in A}\epsilon_v\
+ \sum_{\mathsf T\ {\rm tree\ on}\ A}
+          \prod_{vw\in\mathsf T}
+          e^{-\kappa_0(\dist(v,w)-b_0)_+}
+\end{equation}
+for a fixed $\kappa_0>0$, when the two possible labels of a cell
+are summed. Here
+\[
+ \epsilon_{\mathrm{cell}}=C_0\epsilon_g+C(g,\lambda)m^{-\zeta},
+ \qquad \epsilon_{\mathrm{mark}\ j}=C_F|z_j| .
+\]
+The constant $C_0$ is absolute for the fixed geometry.
+To check \eqref{eq:tree-weight}, take a spanning tree in every
+connected graph on the groups, allowing all choices as an upper
+bound. The extra edges sum to a product bounded by
+$\exp(C\sum_\alpha |\supp G_\alpha|)$ since each pair weight is
+bounded by the sum of exponentially decaying kernels between their
+unit cells. The groups have disjoint supports. Select a minimizing
+pair of vertices for each tree edge and an arbitrary fixed spanning
+tree of short edges within each group. This gives a tree of the
+original vertices, with the group tree recoverable by contraction.
+The finite mark support costs can be put into $C_F$. This proves
+the bound, including the one-group case. It also shows why there
+is no combinatorial loss depending on the lattice mesh.
+
+\subsection{Limits of individual activities}\label{sec:fixedlimits}
+For fixed selected vertices the connected sum can equivalently
+be obtained by subtracting disconnected products from the joint
+expectation on all groups. Thus for convergence it suffices to treat
+the original shared free field, without complex parameters. Expand
+the finitely many scalar differences as a signed sum of ordinary
+expectations with $t_i=0$ or $1$. At fixed mesh finite restrictions
+of the reference covariance converge from tori to the plane. The
+normalized determinants, shifts and Wick polynomials obey the
+preceding bounds. In particular the finite expectations converge
+by finite-dimensional integration, also for polynomial probes.
+
+For passage on the plane to $a=0$, couple the gauge variables as
+in Section~\ref{sec:gauge}. For a finite selection first exclude
+inputs with $K_i$ exceeding a fixed bound. Their contribution is
+uniformly small as that bound increases, by \eqref{eq:mixed}
+at $S=\varnothing$, \eqref{eq:integrable} and the same bounds
+with squared costs. On the retained inputs use a common deterministic
+large auxiliary cutoff $B$ for all the cells, as at the end of
+Section~\ref{sec:operators}. The integral is unchanged because
+the shifts cancel. Its determinant and the continuous covariance
+difference converge by the preceding lemmas. At a fixed smoothing
+scale $N$ the joint law of all smoothed scalar fields on compact
+sets converges. For example, their covariance kernels converge
+uniformly by the local kernel estimates, and the first differences
+of the averaging kernels have bounded $L^2$ norm at fixed $N$.
+Gaussian moment bounds on increments and interpolation give tightness
+on compact sets. Smeared linear probes of convergent bounded weights
+converge jointly by their covariances. For $H^{-s}$ probes, approximate
+by smooth tests in that norm and use the localized inverse bound.
+The estimates \eqref{eq:wickdiff} and \eqref{eq:nelson} allow removing
+the smoothing in the exponential in $L^1$, also in the presence of
+any fixed finite product of the indicated polynomial probes. Indeed
+$|e^{-x}-e^{-y}|\le |x-y|(e^{-x}+e^{-y})$, and the lower-tail
+argument applies uniformly to $P_{i,N}$ by comparing it to coarser
+smoothing when needed. Alternatively use convergence in probability
+of the unsmoothed polynomials via \eqref{eq:wickdiff} and uniform
+integrability of their exponentials. All conclusions hold for
+bounded gauge observations converging in probability for the
+coupled inputs. The estimates also apply to differences of these
+observables and to converging weights at fixed smoothing. Comparisons
+on two meshes with the same deterministic shift prove the Cauchy
+criterion in probability on the retained events. Letting the
+bound on the inputs increase proves convergence in expectation.
+No expansion in complex scalar couplings is used.

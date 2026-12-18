@@ -1,0 +1,122 @@
+\section{Comparison with the Wilson action}\label{sec:wilson}
+The preceding use of exact gauge refinement can be confined to the
+reference measure. This section treats the normalized Wilson
+plaquette weight
+\begin{equation}\label{eq:Wilson}
+ w_t(U)=z_t^{-1}\exp\left[-\frac{1-\Rea\tr_{\C^2}(U)/2}{t}\right],
+ \qquad t=g^2a^2 .
+\end{equation}
+In the quaternion metric the numerator is $1-\cos r$ for angle $r$.
+In a convention with $(2-\Rea\tr U)/(g_{\rm W}^2 a^2)$ in the
+action, take $g_{\rm W}=\sqrt2\,g$. Keep exactly the same scalar
+counterterms. Put $Y_i=\prod_{p\subset i}w_t(U_{\partial p})/
+p_t(U_{\partial p})$, the product of the fine ratios in a unit square.
+This is a function of the inputs of that square and its unit edges.
+The Wilson expansion replaces $p_i$ in \eqref{eq:activation} by
+$p_iY_i$. Site and link gauges need not be resampled.
+
+\begin{lemma}\label{lem:Wilson}
+Let $E_i$ denote the event that all angles in the square are at most
+$t^{1/2-\alpha}$, $\alpha=1/64$. Under the reference gauge law,
+uniformly in the unit edges, for every fixed finite $p\ge1$,
+\begin{equation}\label{eq:Y}
+ \|Y_i\one_{E_i}-1\|_{L^p}\longrightarrow0,\qquad
+ \E[Y_i\one_{E_i^c}]\le C e^{-c a^{-4\alpha}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For one plaquette with the heat law let $y$ be the likelihood ratio
+with the indicated angle cutoff. Both laws have outside mass at most
+$C e^{-c t^{-2\alpha}}$. This follows from the heat bound and from
+$1-\cos r\ge c r^2$ for $0\le r\le\pi$ with $z_t\asymp t^{3/2}$.
+The normalizing constant $z_t$ relative to the leading Gaussian
+normalization differs from one by $O(t)$: use the spherical radial
+volume element proportional to $\sin^2 r\,\dd r$, expand on the
+cutoff, and integrate $O(r^2+r^4/t)$ against the scaled Gaussian.
+There the local heat expression and the Taylor expansion of the
+cosine give
+\[
+ |\log(w_t/p_t)|\le C(t+r^2+r^4/t).
+\]
+In particular $y$ is bounded, $\E(y-1)^2=O(t^2)$, and
+$\E(y-1)=O(e^{-c t^{-2\alpha}})$. Thus for each fixed positive
+integer $k$, $\E y^k=1+O_k(t^2)$. A product of at most $D^2$
+independent $y$'s tends to one in every fixed finite $L^p$ by
+expanding even moments of the difference, since $D^2 t^2\to0$.
+
+For central plaquette functions $f_p$ their conditional product
+expectation is the convolution of $p_t f_p$ over the plaquettes
+evaluated at the boundary product, divided by $p_{g^2}$ there.
+This follows by the same convolution disintegration, or the
+axial construction of Section~\ref{sec:gauge}. In particular, on
+half the plaquettes the angle law is dominated by a fixed multiple
+of the independent heat law, because the unused kernels convolve
+to $p_{g^2/2}$. Split into two halves and apply Hölder to the
+difference of the product from one to obtain the first claim.
+For the second use the union bound in the convolution with all
+kernels replaced by $w_t$, one restricted to the tail. Its $L^1$
+norm is exponentially small. A second kernel has supremum at most
+$C t^{-3/2}$ and the others have integral one. Absorb the polynomial
+loss and the number of choices in the exponential.
+\end{proof}
+
+\para{Why the comparison survives the scalar tilt}
+An untruncated higher moment of $Y_i$ is not required. For fixed
+mesh any cell, regardless of its links, can be treated in the
+deterministic bounds of Sections~\ref{sec:local}--\ref{sec:scalar}
+with a crude label $K_i=C a^{-C_6}$. Here are the details needed
+when only some cells require this treatment. For such a cell keep
+the actual $A_i$ and use zero for its linear random component in
+the estimates, assigning all of $A_i$ to the bounded remainder.
+It has supremum at most $\pi/a$ and $H^{1/4}$ norm at most
+$C a^{-5/4}$ by the zone bound. For every frequency cutoff use
+the same actual $A_i$, still subtracting $q_{<B}$ for a low form.
+The high-minus-low difference of that scalar subtraction is of
+order at most $C(1+\log D)$ and vanishes for $B\ge D$. Thus the
+extra $B^{-\delta}$ estimates hold with the stated polynomial
+loss, taking $C_6$ large. The vacuum subtraction remains the original
+deterministic Gaussian expectation, including in the low comparison.
+Its size is bounded by \eqref{eq:wardmean}, and its truncation
+difference vanishes for $B\ge D$. The actual self-pairing is bounded
+by Lemma~\ref{lem:ward} with the crude $H^{1/4}$ bound. For a mixed
+pair with an ordinary cell use the ordinary cell's negative Sobolev
+bounds for its Gaussian component and the crude cell's $H^{1/4}$
+bound, exactly as for a remainder in Lemma~\ref{lem:wardrandom}.
+No input tail from a crude cell is needed at neighboring ordinary
+cells. The choice $B_i\ge r_i^P$ automatically includes all
+frequencies in a crude cell for small $a$. Hence all final costs
+of such cells in the averaged estimate, including through
+\eqref{eq:temp}, are at most
+\[
+ \exp\big(C(1+|\log a|)^{C_7}\big)
+\]
+per crude cell, by the deterministic counting proof of
+\eqref{eq:integrable}.
+
+In \eqref{eq:analytic} the pure gauge label now costs at most
+$\epsilon_g+o(1)$ by conditional integration of $|p_iY_i-1|$.
+For scalar labels partition according to $E_i$. On the good cells
+the conditional $L^2$ bounds in \eqref{eq:Y} and Cauchy--Schwarz
+against the large-field factors cost a fixed constant per scalar
+cell. On the other cells use the crude deterministic estimate;
+the second bound in \eqref{eq:Y} absorbs the whole displayed cost.
+The integration is conditional on unit edges, so independence is
+available for the $Y_i$ on the different cells. The ordinary random
+bounds in the remaining expectation use only ordinary inputs,
+as just verified. Summing over the choice of exceptional cells costs
+at most $2^{|I|}$. This proves the same polymer smallness test for
+sufficiently fine lattices after increasing the required $m$ if
+necessary. For this comparison it suffices to use the physical
+probes, whose path factors are bounded, and the stated Wick integrals.
+
+Finally each fixed collection of cells has the same limiting
+expectations as for heat kernels. Expand its differences at zero
+and one as in Section~\ref{sec:fixedlimits}. Contributions containing
+any exceptional cell vanish by the preceding bound (the pure label
+case follows from \eqref{eq:Y} and the heat tail). On the remaining
+cells each likelihood ratio can be replaced by one at a cost $o(1)$
+by Hölder, \eqref{eq:Y}, and \eqref{eq:integrable}. The absolute
+cluster tails are uniform. This proves equality of the limiting
+physical laws and hence of the reconstructed gap assertion. No
+exchange of an unbounded-volume product of likelihood ratios with
+the continuum limit is involved.

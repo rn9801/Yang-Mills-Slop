@@ -1,0 +1,143 @@
+\section{Extension to SU(N) and choice of units}\label{sec:su}
+The proof for $SU(2)$ used quaternions in order to make the
+normalizations explicit. Here we give the changes for each fixed
+$N\ge2$. No estimates uniform in $N$ are needed. Use
+\[
+ G=SU(N),\qquad
+ \langle X,Y\rangle_{\mathfrak g}=-\tfrac12\Rea\tr_{\C^N} XY,
+ \qquad d=2N,\qquad c_N=\frac{2(N^2-1)}N .
+\]
+All colors of the linear reference use an orthonormal basis in
+this metric. Real scalar traces use dimension $d$ throughout.
+Replace the factor $3$ in \eqref{eq:q} by $c_N$ and replace the
+Wilson density by
+\begin{equation}\label{eq:WilsonN}
+ w_t(U)=z_t^{-1}\exp[-(N-\Rea\tr_{\C^N}U)/(2t)].
+\end{equation}
+
+\subsection{Group estimates used in refinement}
+The convolution, disintegration and axial arguments are identical
+for a compact connected group with a bi-invariant metric. We give
+some detail on the two geometric issues required for the other
+estimates.
+
+\para{Heat bounds}
+Let $b=N^2-1$. For bounded positive $t$ the heat kernel of
+$\tfrac12\Delta_G$ has Gaussian upper bound
+$C t^{-b/2}\exp(-c\,\dist(I,U)^2/t)$. In a sufficiently small fixed
+exponential chart it is, uniformly there as $t\downarrow0$,
+\[
+ \Vol(G)(2\pi t)^{-b/2}e^{-|X|^2/(2t)}
+       J(X)^{-1/2}\big(1+O(t)\big),
+\]
+where $J$ is the Riemannian volume density in normal coordinates,
+$J(X)=1+O(|X|^2)$. The following argument recalls why the relative
+error may be used even on the growing rescaled cubes of
+Lemma~\ref{lem:bridge}. The compact Nash inequality
+$\|f\|_2^{2+4/b}\le C(\|\nabla f\|_2^2+\|f\|_2^2)\|f\|_1^{4/b}$
+follows by a finite partition of unity and Euclidean Fourier splitting
+at radius $R$, with the low contribution $C R^b\|f\|_1^2$ and the
+high contribution $R^{-2}\|\nabla f\|_2^2$. Apply it to the heat
+flow with an extra factor $e^{-t}$ and integrate the differential
+inequality for the squared $L^2$ norm. Duality and the semigroup
+give the $L^1$ to $L^\infty$ bound $Ct^{-b/2}$ at small times.
+The Brownian endpoint has tail $C e^{-c r^2/t}$ at distance $r$:
+each real matrix entry is a martingale with bracket rate bounded
+by the squared gradient bound plus a bounded-drift correction in
+the function value, by Itô's formula. The exponential martingale
+inequality and the comparison of chordal and geodesic distances
+on the compact embedded group give the tail. In the heat convolution
+at $t/2$ one of the two distances is at least half the total.
+This gives the claimed Gaussian upper bound.
+
+On a small normal ball the displayed leading kernel $u$ has
+$|(\partial_t-\Delta_G/2)u|\le C u$, directly from the radial
+volume factor (the terms in $1/t$ cancel). Thus $e^{\pm Ct}u$
+bound the heat solution up to a boundary error at most
+$C'e^{-c'/t}$ by the comparison principle. More precisely add
+and subtract this increasing error in the two barriers, using the
+global bound on the boundary and their identical delta initial
+data. The comparison with distributional initial data follows
+by starting at positive time and passing to zero in the Dirichlet
+heat representation. Shrinking to a smaller fixed ball absorbs
+the boundary error in the relative estimate. This proves the heat
+facts used in the bridge comparison. The quadratic Taylor term
+of $(N-\Rea\tr U)/2$ is $|X|^2/2$, the remainder is $O(|X|^4)$,
+and the function is strictly positive off identity. Consequently
+the Wilson comparison of Section~\ref{sec:wilson} holds unchanged.
+
+\para{Extension of the boundary gauge}
+Let $\mathcal D_r$ be the elements with some pair of eigenvalues
+at chordal distance less than $r$. The Haar mass of $\mathcal D_r$
+is at most $C_N r^3$. Indeed the Weyl integration formula on the
+determinant-one torus has the squared Vandermonde factor. A selected
+close pair gives a factor $r^2$, the other factors are bounded, and
+the ratio of that pair is a nonconstant character with uniform
+circle law for the unweighted torus. Sum over the pairs.
+
+For the boundary values of the tree gauge with Hölder bound $K$ of
+exponent $\beta=2/5$, cover the image by at most
+$C(1+(K/r)^{1/\beta})$ balls of radius $r$. A common left translate
+can be chosen so every translated boundary value has eigenvalue
+gaps at least $r$. In fact avoid $\mathcal D_{5r}$ at the centers
+of these balls, using the Haar bound with $r=c K^{-C'}$ and
+$1/\beta<3$. Eigenvalues of normal matrices can be matched with
+error bounded by their Frobenius distance (equivalently use disjoint
+spectral circles and continuity). Adjusting the factor $5$ for
+the metric comparison proves the assertion.
+
+On this separated set there is a traceless skew logarithm of bounded
+norm and Lipschitz constant at most $C_N/r$. For distinct eigenangles,
+lift them into an interval of span less than $2\pi$ with sum zero.
+Starting with angles in $[0,2\pi)$ subtract $2\pi$ from as many of
+the largest angles as required by their sum. This gives the unique
+such lifts, so they continue smoothly locally. Along variations
+smaller than $c_N' r$ the gaps remain at least $r/2$ and the derivative
+of the spectral projections is bounded by $C_N/r$ by the resolvent
+formula. Farther pairs use the bounded logarithm. Extend the
+components of this logarithm as real Hölder functions, exponentiate
+and undo the common translate. The matrix exponential on skew
+matrices is Lipschitz by the integral formula for its derivative.
+This is the required extension with polynomial bound. A countable
+search for the common translate with a slightly smaller gap makes
+the rule measurable. All the remaining Taylor estimates in the
+refinement use only smooth group multiplication at identity.
+
+\subsection{Matrix counterterms and scalar tests}
+For an orthonormal basis $E_\alpha$ of $\mathfrak{su}(N)$ one has
+$-\sum_\alpha E_\alpha^2=c_N I$. Indeed the sum commutes with the
+fundamental representation and its negative complex trace is
+$2(N^2-1)$. The real matrix $-X^2$ is symmetric. In the local estimates
+replace $|A_e|^2 v_x\cdot v_y$ by $v_x\cdot(-A_e^2)v_y$,
+and replace squared norms in the definition of $W^{<B}$ by
+$-(T^{<B}_\nu+R_{a,\nu})^2$ with the subtraction a multiple of $I$.
+Every estimate of a centered quadratic term applies componentwise
+because it is a fixed finite linear combination of Gaussian products.
+The deterministic variance subtraction is exactly the stated $c_N$
+by the basis identity. The polarization for $L(A)$ uses only
+skew symmetry. The link Taylor, diamagnetic, gradient-energy and
+resolvent estimates use unitarity. The Ward cancellation uses
+invariance of the determinant and the real matrix trace.
+The multiplication terms in the antisymmetric profile test
+\eqref{eq:gaugedetection} still cancel even for a nondiagonal
+matrix potential. Thus the same shift test detects the fundamental
+connection. The moment, cluster and reconstruction arguments require
+only fixed finite dimension, giving all the preceding conclusions
+for $SU(N)$.
+
+\subsection{Arbitrary positive dimensionful couplings at sufficiently
+large subtraction mass}
+Fix physical $g_{\rm ph},\lambda_{\rm ph}>0$ and $N$. Choose a
+length $\ell>0$ such that $g=\ell g_{\rm ph}$ satisfies the
+unit-cell criterion in Theorem~\ref{thm:cluster}. Set
+$\lambda=\ell^2\lambda_{\rm ph}$ and $m=\ell m_{\rm ph}$.
+In two dimensions the scalar field has scaling dimension zero.
+Physical spacing $\ell a$ in \eqref{eq:model} is therefore exactly
+the unit problem after change of units, with physical counterterm
+$q_a/\ell^2$ and scalar subtraction $c_a$. In particular the prescription
+uses a fixed reference length for the finite part of the gauge
+counterterm. For every sufficiently large finite $m_{\rm ph}$ in
+this prescription the argument gives a gap at least $\tau/\ell$.
+This does not allow making a prescribed ratio $m_{\rm ph}/g_{\rm ph}$
+arbitrarily favorable by changing units. The theorem is restricted
+to the large-mass range.

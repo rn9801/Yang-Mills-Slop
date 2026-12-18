@@ -1,0 +1,1003 @@
+\section{The terminal scale in unitary gauge}\label{ir:section}
+
+In this section $g=g_*$, $r=r_*=g^\nu$ and $t=g^{1-\eps}$. We take
+$0<\nu\le 10^{-6}$ and $0<\eps\le\nu/100$. The mesh here has physical
+length one. A constant in this section may depend on the parameters
+fixed before the final smallness choice for $g$. Write $\mathcal P$
+for any fixed polynomial in $1+\log(1/g)$, with coefficients independent
+of the ultraviolet cutoff and volume. Its powers may increase in a
+finite number of estimates. In particular $C\mathcal P<r^{-\alpha}$
+eventually for each fixed $\alpha>0$.
+
+Complete breaking by the fundamental field is used in two ways. Unitary
+gauge supplies a single chart on the entire good region. In that chart
+the vector mass term controls even the longitudinal link coordinates.
+The inverse quadratic form has a range of influence growing as a power
+of $1/r$ in the estimates below. A large-field penalty of order
+$t^2/g^2$ cannot pay a fixed entropy per site of a ball that large.
+We therefore integrate a much smaller set of variables directly and
+use an estimate by rank on the change of Gaussian determinant.
+
+\subsection{Data used at this scale}\label{ir:assumptions}
+
+Set $\tau=(z,\xi)$ and use the scaled probe norm
+\[
+ \|\tau\|=\max_{|\alpha|\le K+10}
+             r^{-|\alpha|}\|\partial^\alpha \tau\|_\infty .
+\]
+A source support includes the unit cubes meeting the supports of the
+probes. The support of any coefficient includes every site and cube
+whose fields, source data or predicates can influence its value.
+When estimating dependence we include the extra halo of a final flag
+test. This leaves the recorded overlap exclusions unchanged.
+Work first on a large periodic lattice $\Lambda$ and write
+$\mathcal Z_\Lambda(\tau)$ for the terminal partition function, with
+the previously extracted scalar factors omitted.
+
+We record the bounds used from the gauge-invariant representation
+\eqref{gas:density}. This also specifies the uniformity needed for
+changing the cutoff. Use the clipped base with direct costs for the
+three lengths
+\[
+ c(U_p),\qquad |D_e h|,\qquad
+ |W_x|,\quad W_x=\sqrt{2\lambda}\,(|h_x|^2-r^2),
+\]
+and positive extra rows with their selectors. The set $\mathrm{Bad}$
+consists of the vertices incident to a length exceeding $t$.
+The unmasked short action in the regular chart is
+\begin{equation}\label{ir:short}
+ g^{-2}\mathcal S(X,\tau)+\mathcal L(X,\tau),\qquad
+ \mathcal S=\sum_i S_i,\qquad \mathcal L=\sum_i L_i .
+\end{equation}
+Here $\mathcal S$ includes the base with all its regular branches,
+and $\mathcal L$ includes the prescribed positive loop orders with
+their factors $g^{2j-2}$ for $j\ge1$. The sign in the density is the
+negative of \eqref{ir:short}. The actual short corrections to the
+base are kept with their good-set tests. A source-only term still
+present is included with its actual convention. Coordinates $X$ are
+specified below. The following properties suffice.
+\begin{enumerate}[label=(\roman*)]
+\item Short supports have diameter at most $B$, with $B\ge R$ a fixed
+polynomial in $1+\log(1/g)$ rounded up to an integer. We increase $B$
+to include selector ranges, paths and the local bounds below.
+The short formulas $S_i,L_i$ are analytic, with sums of supremum
+norms through a given site bounded by $\mathcal P$ on the complex chart
+$\|X\|_\infty\le r^2$, $\|\tau\|\le r^2$. The same bounds apply to
+these functions on smaller restrictions of the chart. Only finitely
+many Taylor orders will be needed. The finite path formulas give
+this chart, since products of a polynomial in $\log(1/g)$ many
+matrices differing from one by $O(r^2)$ are bounded. In counting
+a smooth source in these bounds, its finitely many normalized
+evaluations include its required derivatives.
+\item At $\tau=0$ every $S_i$ vanishes through first order at $X=0$,
+after removal of unconditional field-independent factors.
+A masked constant may only be removed if its correction on the
+failed mask is already included in the forced bounds. In particular
+one cannot drop a masked constant of size $g^{-2}r^4$ in the
+exponent. For each short classical
+correction to the base the good-region bound is of order $r t^2$
+up to $\mathcal P$ in the sum through a site. This follows from
+\eqref{rep:classical} at $g=g_*$, since $g^\nu=r$. The supremum is
+taken in the box of each correction with its tested neighborhoods.
+\item The regular errors $E_i$ are exponentiated with their good
+indicators. Their anchored norm with weight
+$\exp(a d_R(X_i))$ is at most $g^P$, $P\ge100$. The forced terms
+$K_\beta$ have hit norm at most $\exp(-g^{-\eps})$ with this weight,
+or the same estimate with a fixed positive constant in the exponent.
+Here $a>0$ can be any fixed width of the input bounds. In a choice of
+forced terms their supports $X_\beta$ must be pairwise disjoint and the
+nonempty recorded sets $D_\beta\subset X_\beta$ must cover exactly
+$\mathrm{Bad}$. All individual predicates are retained. The estimates
+are uniform for complex $\|\tau\|\le g^5$, with holomorphic dependence
+on finite families of source parameters. The terms need only be
+measurable in the fields.
+\end{enumerate}
+Short supports can always be enlarged for the estimates in
+(i)--(ii), leaving the actual predicates unchanged. In particular,
+a site whose whole indicated neighborhood is good uses the unmasked
+formulas. On a retained good correction the field and source bounds
+are used on the coordinates it actually evaluates. We give separately
+the estimate for a small additional marked term.
+
+\subsection{Statement of the infrared estimate}
+
+For a source $f$ let $S(f)$ be its support in unit cubes and write
+$|S(f)|$ for their number. Distances between such sets use the lattice
+maximum norm, with periodic distance on a torus. Define
+\[
+ N_0=\left\lceil r^{-2}\big(1+\log^2(1/g)\big)\right\rceil ,
+ \qquad D=10(N_0+1)B .
+\]
+The letter $D$ by itself in this section denotes a length. In
+particular $D\le r^{-3}$ for small enough $g$.
+
+\begin{theorem}[Terminal estimate]\label{ir:theorem}
+Under (i)--(iii), for sufficiently small fixed $g$ the normalized
+logarithm
+\[
+ F_\Lambda(\tau)=
+ \log\big(\mathcal Z_\Lambda(\tau)/\mathcal Z_\Lambda(0)\big)
+\]
+exists, is analytic on finite probe families in the open norm ball of
+radius $g^5$, and has a locally absolutely convergent expansion uniform
+in $\Lambda$. For $\|f\|+\|h\|\le g^5$ it satisfies
+\begin{align}
+ |F_\Lambda(f)|&\le C |S(f)|,\label{ir:one}\\
+ |F_\Lambda(f+h)-F_\Lambda(f)-F_\Lambda(h)|
+ &\le C\min(|S(f)|,|S(h)|)
+ \exp\{-c\,\mathrm{dist}(S(f),S(h))/D\}.
+ \label{ir:two}
+\end{align}
+Changing $C$ one may use these estimates on any fixed smaller closed
+ball. The same expansion passes to local limits of the density data
+in their weighted norms, including the infinite-volume limit.
+
+Let $X_*(\tau)$ be the germ of the stationary point of
+$\mathcal S(\,\cdot\,,\tau)$ at $X=0,\tau=0$ in unitary gauge.
+For $1\le k\le3$, $\|f_j\|\le1$, put $\tau=g^5\sum_{j=1}^k s_j f_j$.
+With $S=\bigcup_j S(f_j)$,
+\begin{equation}\label{ir:tree}
+ \left|\left.\partial_{s_1}\cdots\partial_{s_k}
+ \left(F_\Lambda(\tau)+g^{-2}\mathcal S(X_*(\tau),\tau)\right)
+ \right|_{s=0}\right|
+ \le C |S|\,g^{5k}r^{-10000}.
+\end{equation}
+The estimate concerns the short action actually used at the terminal
+scale. Previously extracted scalar terms in the sources are added
+separately. The terms involving forced families, errors $E_i$, and
+excursions from the regular chart contribute at most $C|S|g^{30}$
+to the differentiated expression.
+\end{theorem}
+
+The proof occupies the remainder of this section and the next one.
+Only variation through degree three at zero is needed of $X_*$. The
+positive Hessian below gives these derivatives by inversion of a
+finite matrix on every torus.
+
+
+\subsection{Coordinates and Hessian}\label{ir:coordinates}
+
+Write $h_x=q_x(r+u_x)$ with $r+u_x\ge0$ and $q_x\in SU(2)$.
+Change each link to $q_x^{-1}U_e q_y$ and use invariance to integrate
+the $q_x$ independently. This is valid off the Lebesgue null set where
+a radius vanishes. The transformed link is again denoted by $U_e$.
+In its principal chart $U_e=\exp A_e$ with $|A_e|<\pi$. There are ten
+real coordinates at a site,
+\[
+ X_x=(u_x,A_{x,1},A_{x,2},A_{x,3}) .
+\]
+The real coordinate measure per site in the chart is
+\begin{equation}\label{ir:jac}
+ J_0 \exp\{j_x(X)\}\,\dd X_x,\qquad
+ J_0=(2\pi^2)^{-2}r^3,\qquad
+ j_x=3\log(1+u_x/r)+2\sum_{i=1}^3
+       \log\frac{\sin |A_{x,i}|}{|A_{x,i}|} .
+\end{equation}
+Indeed the area of the unit three-sphere is $2\pi^2$, each scalar
+radius carries the factor $2\pi^2 (r+u_x)^3$, and the link law is
+probability Haar. Complex continuation of the sine ratio uses its
+series in $|A|^2$ with the bilinear square.
+
+For a good vertex, $|u_x|\le Ct/r$. For a good edge with both
+endpoints good, its length satisfies
+\[
+ |U_e(r+u_y)-(r+u_x)|^2
+   =(u_y-u_x)^2+(r+u_x)(r+u_y)c(U_e)^2 .
+\]
+Since $t\ll r^2$, both radii are at least $r/2$ and $|A_e|\le Ct/r$.
+The linearized defects are
+\begin{equation}\label{ir:defects}
+ (d A)_p,\qquad
+ (u_y-u_x)+r A_e,\qquad
+ 2\sqrt{2\lambda}\,r u_x .
+\end{equation}
+The real and imaginary parts of the middle expression are orthogonal.
+The difference between the nonlinear lengths and the norms of
+\eqref{ir:defects} is bounded by $C\|X\|_\infty^2$ on any corresponding
+small patch. In particular, where all needed tests are good, the
+linearized defects have size at most $Ct$.
+
+Write $Y_d(X)$ for the three types of linearized defects
+\eqref{ir:defects}, with $d$ indexing faces, edges and vertices.
+There are nonnegative $c_{id}$ supported in the indicated short
+neighborhoods such that for the classical corrections to the base
+\begin{equation}\label{ir:localH}
+ |S_i''(0,0)[X,X]|\le r\sum_d c_{id}|Y_d(X)|^2,\qquad
+ \sup_d\sum_i c_{id}\le\mathcal P .
+\end{equation}
+The primes mean field derivatives. This is \eqref{rep:quadratic}
+at a real radial variation. One can also see it directly from
+(i)--(ii). Take the maximum of the linearized defects on the
+correction box with its incident lengths. If this maximum is one,
+then $|u_x|,|A_e|\le C/r$ on the required coordinates. The field
+$c_0 t X$ satisfies all the local good tests for a fixed sufficiently
+small $c_0>0$, by the length comparison above. Taylor expansion on
+the complex chart gives, after division by $(c_0 t)^2$, the bound
+for $|S_i''(0,0)[X,X]|$ by a constant times
+\[
+ t^{-2}\sup_{\mathrm{good}} |S_i(\,\cdot\,,0)|
+       +t r^{-9}\sup_{\mathrm{chart}} |S_i(\,\cdot\,,0)| .
+\]
+The second term uses the third-order remainder. Its extra factor
+$t r^{-9}$ is smaller than $r$ for small $g$. Scale by the square
+of the maximum for general $X$, including the zero case by continuity,
+and bound the squared maximum by the sum of squares on the box.
+Summation over boxes through a defect costs only a polynomial in $B$.
+This proves \eqref{ir:localH}.
+
+Let $\mathcal H=\partial_X^2\mathcal S(0,0)$. The direct quadratic
+terms bound $\sum_d |Y_d(X)|^2$ from below up to a positive factor.
+The remaining base terms are squares, bounded above by a constant
+times the same sum by the absolute row and column bounds of the flat
+kernels. Absorbing \eqref{ir:localH},
+\begin{equation}\label{ir:coerc}
+ c r^2\|X\|_2^2
+ \le c'\sum_d|Y_d(X)|^2
+ \le \langle X,\mathcal H X\rangle
+ \le C\|X\|_2^2 .
+\end{equation}
+The first constant can be chosen after the second.
+All these matrices are real and $\mathcal H$ has range at most $B$.
+In particular the inverse is uniformly bounded on each fixed
+terminal scale.
+
+\subsection{Separating fields with flags}\label{ir:holes}
+
+Fix a disjoint selection of forced supports subject to the inherited
+predicates. Set $\mathcal D=\bigsqcup_\beta D_\beta$. In the exact
+integral insert the condition $\mathrm{Bad}=\mathcal D$.
+Freeze the coordinates at all sites of
+\[
+ Y=\{x:\mathrm{dist}(x,\mathcal D)\le10 B\},\qquad
+ I=\Lambda\setminus Y .
+\]
+The frozen variables retain their full radial and Haar measures. A
+short row or term is assigned to the active integral if its enlarged
+short support meets $I$. On the stated condition all such terms have
+their regular formulas. The remaining terms use only frozen inputs.
+A frozen coordinate occurring in any active short formula is in a
+collar of good vertices with its entire required neighborhood good.
+
+Each defect longer than $t$ has its direct cost among the frozen
+terms. Each defect has boundedly many incident vertices, and a
+potential length with scalar radius $s\ge 2r$ is at least $c s^2>t$
+for small $g$. Thus the frozen base alone has the lower bound
+\begin{equation}\label{ir:frozbase}
+ c t^2|\mathcal D|
+  +c t \sum_{x\in Y,\ r+u_x\ge 2r}(r+u_x)^2 .
+\end{equation}
+A fraction of the first direct cost has been reserved for the second
+term. All retained frozen classical corrections at zero source are
+bounded in the exponent by
+$\mathcal P r t^2 g^{-2}|Y|$. Their changes from the sources cost
+at most $\mathcal P g^3 r^{-2}|Y|$ by (i). The loop terms cost at
+most $\mathcal P |Y|$. These estimates leave the integrable tails
+in \eqref{ir:frozbase} intact. For a term with support restricted
+to good variables the bounds use its own chart and tested locations.
+For a failed correction test its value in the masked exponent is zero.
+
+For the active formulas let $\mathcal H^{a}$ be the sum of the
+Hessians of their classical terms at zero field and source. Its
+$I I$ and $I Y$ blocks agree with those of $\mathcal H$. Use the
+notation
+\[
+ H=\mathcal H_{I I},\qquad
+ f=\mathcal H_{I Y}X_Y,\qquad
+ q_I(x)=\tfrac12\langle x,Hx\rangle+\langle x,f\rangle+
+         \tfrac12\langle X_Y,\mathcal H^{a}_{Y Y}X_Y\rangle .
+\]
+Only the collar coordinates enter these last two terms. To define
+the formulas also off the good conditions, set any collar coordinate
+to zero when its chart fails or its norm exceeds $C t/r$ with a
+fixed sufficiently large $C$. The formulas are unchanged where the
+nearby tests hold.
+
+\begin{lemma}[Quadratic boundary bound]\label{ir:boundary}
+Under the required tests on the frozen collar,
+\[
+ q_I(x)\ \ge\ -\mathcal P r t^2 |Y|
+ \qquad\text{for all real active coordinates }x .
+\]
+\end{lemma}
+\begin{proof}
+Keep the direct quadratic term for every defect that uses an active
+coordinate. Drop the other nonnegative base squares. In
+\eqref{ir:localH} any defect containing an active variable is absorbed
+by these direct terms for small $g$. A defect using only frozen
+coordinates in this estimate is in the good collar, has size at most
+$Ct$, and there are at most $C |Y|$ such defects. Applying the column
+bound in \eqref{ir:localH} proves the claim. In particular there is
+no factor $r^{-2}$ from estimating a curl by individual link sizes.
+\end{proof}
+
+\subsection{A finite-range Gaussian change of variables}\label{ir:affine}
+
+The use of finite neighborhoods in this construction is related to
+the Gaussian localization in \cite[\S\S10--12]{OAI}. Here the
+mass term permits a direct power series with no auxiliary boundary
+conditions. Take $C_0$ larger than the upper bound of
+\eqref{ir:coerc}. Write
+\[
+ T=1-H/C_0,\qquad
+ G=C_0^{-1}\sum_{j=0}^{N_0}T^j,\qquad
+ M=C_0^{-1/2}\sum_{j=0}^{N_0}
+       4^{-j}\binom{2j}{j}T^j .
+\]
+We use $H,G,M,T$ also for the full system when $Y$ is empty.
+By interlacing or by extension by zero in \eqref{ir:coerc},
+$0\le T\le (1-c r^2)1$. Hence
+\begin{align}
+ C_0^{-1/2}1\le M\le C r^{-1}1,\qquad
+ &\|M-H^{-1/2}\|+\|G-H^{-1}\|
+       \le C e^{-c b},\label{ir:poly}\\
+ \Delta=MHM-1,\qquad
+ &\|\Delta\|+\|1-HG\|\le C e^{-c b} .
+ \label{ir:delt}
+\end{align}
+Here $b=\lceil\log^2(1/g)\rceil$ and operator norms act on $\ell^2$.
+All polynomial matrices have range at most $D/2$. Every entry,
+including its dependence on the deleted sites, uses only sites on
+paths of the indicated lengths. The estimates hold also on small
+periods relative to path lengths, interpreted by periodic projection.
+
+We give crude powers for later use. A matrix of range $l$ has absolute
+row sum at most $C(1+l)^{3/2}$ times its operator norm by
+Cauchy--Schwarz. In this paragraph $\|\cdot\|_\infty$ on matrices means
+the induced supremum norm. It follows that
+\begin{equation}\label{ir:rows}
+ \|M\|_\infty\le r^{-6},\quad
+ \|G\|_\infty\le r^{-7},\quad
+ \|M^{-1}\|_\infty\le r^{-8},\quad
+ \|H^{-1}\|_\infty\le r^{-7}.
+\end{equation}
+For the inverse of $M$ use
+$c_1 r\sum_{j\ge0}(1-c_1 r M)^j$ with $c_1>0$ small. The $j$th
+power has norm at most $\exp(-c r j)$ and range $jD$.
+For $H^{-1}$ the corresponding sum is $C_0^{-1}\sum_{j\ge0}T^j$,
+with range $jB$ and norm at most $\exp(-c r^2 j)$ in each power.
+The same estimates on the tails, or the geometric sum in blocks of
+$N_0$ powers, give
+\begin{equation}\label{ir:covtail}
+ \|M^2-H^{-1}\|_\infty\le C e^{-c b}.
+\end{equation}
+For example, $M^2-G$ has finite range and exponentially small norm by
+\eqref{ir:poly}, and the tail of the series for $H^{-1}$ starts at
+$N_0+1$. Changing the rate $c$ absorbs any fixed inverse power of
+$g$ in these exponential errors.
+
+Make the affine change
+\begin{equation}\label{ir:change}
+ m=-Gf,\qquad X_I=m+g M Z .
+\end{equation}
+For $Y=\varnothing$ the shift is zero. In general
+$\|f\|_\infty\le\mathcal P t/r$ and $\|m\|_\infty\le g r^{-10}$.
+On the original good conditions, \eqref{ir:rows} and
+$|X_I|\le Ct/r$ coordinatewise imply $\|Z\|_\infty\le r^{-20}$.
+We may therefore insert this product restriction on all the scalar
+components of $Z$ before extending their domains. Conversely on
+$\|Z\|_\infty\le r^{-20}$,
+\begin{equation}\label{ir:broad}
+ \|X_I\|_\infty\le g r^{-27}.
+\end{equation}
+This lies inside the principal charts with $r+u>0$, and is much
+smaller than $r^2$. The original good conditions are still present
+at this point of the calculation.
+
+The exact exponent from the active quadratic is
+\begin{equation}\label{ir:qidentity}
+ -g^{-2} q_I(X_I)
+ =-\tfrac12 |Z|^2-\tfrac12\langle Z,\Delta Z\rangle
+  -g^{-1}\langle Z,M(1-HG)f\rangle-g^{-2}q_I(m).
+\end{equation}
+The linear term is supported within $D$ of $Y$ and is bounded in
+absolute value by $C e^{-c b}|Y|$ using \eqref{ir:delt}, the product
+restriction and the support of $f$. The final term is bounded above
+by $\mathcal P r t^2 g^{-2}|Y|$ by Lemma~\ref{ir:boundary}. Both
+terms can be included with the frozen factors. If frozen components
+are separated by more than $10D$ these expressions split additively
+between them by the polynomial ranges. The $\Delta$ term has a
+sum of local terms of size at most $C e^{-c b}$ through every site.
+
+Use independent standard real Gaussians for $Z$, each normalized on
+$[-r^{-20},r^{-20}]$. Their product law will be denoted by $\pi$.
+The normalization and the factor $J_0 g^{10}$ from the chart and
+the change of variables are constant per active site. Removing their
+values for the full lattice costs at most
+$\exp(\mathcal P |Y|)$ on the deleted sites. The same is true for
+extraction of the full field-independent loop constant
+$\exp(-\mathcal L(0,0))$. The determinant $\det M$ needs a separate
+localization.
+
+
+\subsection{Determinant comparison by rank}\label{ir:rank}
+
+The determinant identity, with $n_I=10|I|$, is
+\begin{equation}\label{ir:det}
+ \log\det M=
+ -\tfrac12 n_I\log C_0+\tfrac12\sum_{j=1}^{N_0}
+       \frac{\Tr T^j}{j}
+ +\tfrac12\sum_{j>N_0}\frac{\Tr T^j}{j}
+ +\tfrac12\Tr\log(1+\Delta).
+\end{equation}
+It follows from $MHM=1+\Delta$. The first two terms at $I=\Lambda$
+are extracted as constants. For any deletion $Y$, $T$ is a principal
+compression of the full $T$. For $j\ge1$ the difference of the
+two power traces is between $0$ and $10|Y|$, in the order full minus
+compressed. To see this, order the eigenvalues decreasingly. Each
+compressed eigenvalue is between the full eigenvalue with the same
+index and the full one $10|Y|$ indices later, by the min--max formula.
+Taking powers preserves the bounds and leaves at most $10|Y|$ terms
+of size at most one after summing. Consequently the change in the
+first two terms of \eqref{ir:det} is bounded by
+$C(1+\log N_0)|Y|$. It splits over separated frozen components.
+Indeed every changed closed path of length at most $N_0 B$ must
+visit a deleted site, and cannot visit two components separated
+by more than $D$. The bound applies to each component by repeating
+the comparison with just that deletion.
+
+The last two terms of \eqref{ir:det} are sums of very small functions.
+For the logarithm expand in powers of $\Delta$. For a trace with
+$j>N_0$ write $j=l N_0+k$, $l\ge1$, $0\le k<N_0$, and use $l$ factors
+$T^{N_0}$ and one factor $T^k$. Each of the first $l$ factors has
+norm at most $e^{-c b}$ and the last has norm at most one. Expand
+the products into closed paths of matrix indices only \emph{after}
+this grouping. Each entry depends on deletions within distance $D$
+and changes its index by at most $D$. A path with $l$ small factors
+can be supported on a chain of at most $l+1$ balls of radius $C D$.
+Its absolute weight is at most $C^{l+1}e^{-c b l}$. Through a given
+ball of radius $D$ the count, including choices of $k$ and of a
+meeting step, is bounded by
+\[
+ C(l+1) N_0 (C D^3)^{l+2}.
+\]
+The corresponding estimate for the logarithm uses $l$ small factors
+$\Delta$. Thus the sum of the norms through that ball is
+$C e^{-c' b}$ even after multiplication by any fixed
+$\exp(C' l)$. These path supports will be used in the expansion.
+A ball containing the entire trajectory would give an unnecessarily
+large volume weight.
+
+\subsection{Small terms and rare tests}\label{ir:small}
+
+Write $v_i$ for the following active logarithmic terms, evaluated
+at \eqref{ir:change} with the collar as above,
+\begin{align}
+ &-g^{-2}\big(S_i(X,\tau)-\tfrac12 S_i''(0,0)[X,X]\big),\notag\\
+ &-\big(L_i(X,\tau)-L_i(0,0)\big),\qquad j_x(X).
+ \label{ir:v}
+\end{align}
+All contributions in the first line have had their zero-source
+Hessian incorporated into \eqref{ir:qidentity}. A term absent from
+the active sum is assigned value zero as an active term. In the
+sum of supremum norms through a site of the original short supports,
+\begin{equation}\label{ir:vsize}
+ \sum\|v_i\|_\infty \le
+ \mathcal P\left[
+ g^{-2}\big((g r^{-29})^3+g^5 r^{-2}\big)
+   +g r^{-29}+g^5 r^{-2}\right]\le g^{9/10}.
+\end{equation}
+This follows by the Taylor remainder in the field along a scalar
+dilation of \eqref{ir:broad} and the source estimate on the chart
+of (i). The logarithms in \eqref{ir:jac} obey the same bound by
+their series. We may use the broad chart for the entire active
+analytic calculation. The original measurable errors $E_i$ are used
+with their actual masks, defining their masked values by zero off
+their domain.
+
+Here are the remaining restrictions in a form involving only rare
+tests and conditions near the frozen variables. Partition the lattice
+into boxes, called tiles, of sides between $D$ and $2D$ in each axis.
+One can merge a final short interval with its predecessor. Use periods
+at least $10D$. Tiles are adjacent when their closures touch, using
+the tiled unit cubes to take closures. Keep the exact $\mathrm{Bad}$
+conditions throughout every tile at distance at most $10 D$ from
+$Y$. These include all the conditions used in
+\eqref{ir:frozbase} and Lemma~\ref{ir:boundary}. Other tiles $Q$
+use the free map $X=g M Z$ of the full lattice on the tile and its
+test halo. Expand their good indicator as
+\begin{equation}\label{ir:rare}
+ 1-\one\{\text{at least one failed vertex in }Q\}.
+\end{equation}
+At a near tile the second term of \eqref{ir:rare} as an expansion
+label is set to zero, and its exact condition stays with the frozen
+factors. These conventions also apply when $Y$ is empty.
+
+For a far tile the probability of the displayed event under $\pi$
+is at most
+\begin{equation}\label{ir:prob}
+ C D^3 \exp(-c t^2/g^2).
+\end{equation}
+To prove this, a standard real Gaussian conditioned to the symmetric
+interval has moment generating function at most $e^{s^2/2}$ at real
+$s$, by monotonicity of $\cosh(sx)$ in $|x|$. Each real component
+of each linearized defect has variance proxy at most $Cg^2$ by
+independence and
+\[
+ \|Y_d M\|\le \|Y_d H^{-1/2}\|\,\|H^{1/2}M\|\le C
+\]
+from \eqref{ir:coerc} and \eqref{ir:delt}. Here $Y_d$ denotes the
+corresponding linear map. The error from the nonlinear length is
+at most $C g^2 r^{-54}=o(t)$ by \eqref{ir:broad}. The exponential
+Markov inequality and the union bound prove \eqref{ir:prob}.
+Among any $p$ selected far tiles one may choose at least $c p$ with
+disjoint Gaussian neighborhoods. Greedy selection works because the
+number of tiles within distance $5D$ of a tile is bounded by a fixed
+constant. The selected events in that subfamily are independent.
+After taking the supremum of other bounded factors, the absolute
+integral of all $p$ rare indicators therefore costs at most
+$\exp(-c' p t^2/g^2)$.
+
+The frozen factors, with the bounds of the remaining perturbations
+left out, have absolute integral bounded by
+\begin{equation}\label{ir:frozen}
+ \exp(-c t^2|\mathcal D|/g^2)
+ \prod_{\beta}\|K_\beta\|_\infty .
+\end{equation}
+Indeed \eqref{ir:frozbase} and the stated bounds for the frozen
+terms, the linear and constant terms of \eqref{ir:qidentity}, the
+site normalizations, and the first two terms of \eqref{ir:det}
+give this estimate before integration up to the factor
+\[
+ \exp\left(\mathcal P(1+r t^2/g^2)|Y|
+   -c\,\frac{t}{g^2}\sum_{x\in Y,\ r+u_x\ge 2r}(r+u_x)^2\right).
+\]
+Scalar integration with density $2\pi^2 s^3\,\dd s$ has a bounded
+integral per frozen site against this tail by splitting at $2r$.
+Link Haar measures have mass one. Since $|Y|\le C B^3|\mathcal D|$,
+$\mathcal P g^{2\eps}\to0$ and $\mathcal P r\to0$, all losses are
+absorbed into a fraction of the flag penalty. Exact nearby indicators
+are bounded by one after the bounds using them have been applied.
+These estimates hold for any fixed active Gaussian inputs on the
+product restriction. They can therefore be combined with
+\eqref{ir:prob}. They also apply to each separate group of frozen
+neighborhoods used in a connected expansion.
+
+
+\subsection{Exact connected expansion}\label{ir:cluster}
+
+For clarity we describe the dependence on the deletion set in the
+expansion. Use the following labels.
+\begin{itemize}
+\item Every selected forced term is one label. Its recorded set of
+flags helps determine all coefficients that depend on deletions.
+Old exclusions and recorded predicates are imposed inside the
+integral.
+\item For each active term \eqref{ir:v}, measurable regular error,
+small quadratic error of \eqref{ir:qidentity} and small path term
+of \eqref{ir:det}, write its exponential as $1+(\exp w-1)$ and use
+the parenthesized term as an optional label. Here $w$ is the signed
+logarithmic contribution. Its possible absence is implemented by
+$w=0$. The determinant path labels retain all intermediate matrix
+indices. The label list can include every site of $\Lambda$, with
+the value zero where the corresponding matrix entry is absent.
+\item Include the optional second terms of \eqref{ir:rare}.
+\end{itemize}
+For each label use the tiles meeting its support extended by a fixed
+large multiple of $D$, say $100D$. For a path term use the union of
+the extended neighborhoods of its steps. Include in each support any
+source sites that can affect the label. The radius covers the
+finite matrix polynomials above, all
+query locations for the flags and the exact conditions on tiles
+near the frozen set. More explicitly, deleting sites affects
+\eqref{ir:change} only within $D$ of them, and the frozen sites lie
+within $10B$ of recorded flags. All formulas with a remaining exact
+nearby restriction use data within $20D$ of the flags concerned.
+Additional dependencies of a long regular or forced term occur in
+its specified support or its one-time halo. Two labels are joined
+when their tile supports intersect.
+
+For any selection, combine the full frozen factor with the forced
+labels in its corresponding connected component. The formulas
+\eqref{ir:qidentity}--\eqref{ir:det} and the near-tile conditions
+split between different such components. The splitting of the
+short determinant difference uses the rank argument above. Conditional
+values of every other selected label use only deletions in their
+own component. In the product Gaussian reference one can add unused
+independent coordinates on the deleted sites, each with integral one.
+Thus disjoint components integrate independently. A component with
+no forced label uses the full-lattice polynomials on all its data.
+Conversely every collection of components with disjoint tile supports
+gives exactly the original selection, since the old exclusions cannot
+connect disjoint supports. This proves the following exact formula
+after the field-independent factors are removed,
+\begin{equation}\label{ir:abstract}
+ \sum_{\{\gamma_1,\ldots,\gamma_l\}\ \mathrm{disjoint}}
+             \prod_{i=1}^l w(\gamma_i).
+\end{equation}
+A polymer $\gamma$ is a nonempty connected selection of labels with
+tile support their union. Its weight is the integrated component
+just described. In particular the unselected part of
+\eqref{ir:rare} is exactly one. A new hole can disable such a
+label only inside the stated neighborhood. It creates no factors on
+unselected far tiles.
+
+Here is a quantitative proof of convergence of \eqref{ir:abstract}.
+For a tile support let $s$ be the least number of tiles in a connected
+superset. For a label $i$ write $s_i$ for this size. If the underlying
+support is $X$ then $s_i\le C d_R(X)$ since a connected covering by
+$R$-balls, enlarged by $100D$, meets at most $C$ tiles per ball
+for $R\le D$. A determinant path with $l$ small factors has
+$s_i\le C(l+1)$. All other short labels have $s_i\le C$.
+For any component $\gamma$, $s(\gamma)\le\sum_{i\in\gamma}s_i$.
+
+The absolute component weights are bounded by
+$\prod_{i\in\gamma}a_i$ with the following choices. For the
+exponentiated labels use $\|w\|_\infty e^{\|w\|_\infty}$.
+For a forced label take $\|K_\beta\|_\infty$, using
+\eqref{ir:frozen}. For each rare tile take $e^{-c t^2/g^2}$ with
+$c$ as in the selected-subfamily bound. Thus for a fixed small
+$\theta>0$
+\begin{equation}\label{ir:hits}
+ \sup_Q\sum_{i:\,Q\in\supp i} a_i e^{\theta s_i}\le \eta_g,
+ \qquad \eta_g\longrightarrow0 .
+\end{equation}
+Indeed a tile can be met by a short label with its original
+location in a box of volume at most $C D^3$, which is harmless
+in \eqref{ir:vsize}. The path estimates following \eqref{ir:det}
+apply directly. An anchored error whose extended support meets
+the tile has anchor within $C D+C R d_R(X_i)$ of it. Sum over
+$d_R(X_i)$, using the exponential weight of (iii), to bound its
+total by $C D^3 g^P$ for sufficiently small $\theta$. The same
+argument works for the forced hit norm by choosing one anchor in
+each support. Rare indicators allow a uniformly bounded number of
+choices through any tile. In particular \eqref{ir:hits} still holds
+after multiplying the bounds for all labels other than those from
+\eqref{ir:v} by $g^{-40}$. This uses $P\ge100$ and the exponential
+tails proved above.
+
+We include the summation argument to retain control under insertion
+of a mark. A connected selection of labels is bounded by summing over
+rooted trees on the labels with intersecting supports at each edge.
+One may choose the root at any prescribed tile of the selection.
+For nonnegative weights $b_i$, the upper bound for trees rooted
+at $i$ of height at most $h+1$ satisfies
+\[
+ U_i(h+1)=b_i\exp\left(\sum_{j:\,\supp j\cap\supp i\ne\varnothing}
+                          U_j(h)\right),\qquad U_i(0)=b_i .
+\]
+The exponential enumerates unordered children, allowing repetitions.
+For a selection of distinct labels the permutations of the children
+cancel their factorial. Taking $b_i=a_i e^{\theta s_i/2}$,
+induction with \eqref{ir:hits} and $\eta_g<\theta/4$ bounds this by
+$a_i e^{\theta s_i}$. Hence the polymers with weights
+$|w(\gamma)| e^{\theta s(\gamma)/2}$ have hit sum at most $\eta_g$.
+
+The logarithm of \eqref{ir:abstract} is the sum over ordered lists of
+polymers of products of their weights divided by the list factorial,
+times
+\[
+ \sum_{\substack{\text{connected spanning}\\
+                   \text{subgraphs }F\text{ of the overlap graph}}}
+            (-1)^{|E(F)|}.
+\]
+For a single vertex the sum is one. This formal identity follows
+by expanding the product of $1-\one_{\mathrm{overlap}}$ over pairs
+and collecting graph components, allowing repeated polymers in the
+list. To bound the alternating sum fix a strict order of the edges
+and sort each connected graph into its minimum spanning tree by
+Kruskal's rule. For a given tree the additional edges that preserve
+it are exactly those larger than every edge of the tree path
+between their endpoints. Any subset of those edges is allowed, so
+the signed sum over that tree has absolute value at most one.
+The preceding rooted-tree recursion now applies to polymers, with
+the list factorial accounting for the exponential generating
+function for labeled rooted trees. More explicitly, fixing the root
+position in the ordered list replaces $1/l!$ by $1/(l-1)!$ after
+summing over its possible positions. The choices of vertex lists for
+the subtrees give the multinomial coefficient for the children
+and their permutation gives the factor $1/m!$ for $m$ children.
+Using a further $\theta/4$ in the exponential weight gives the
+absolute bound through a tile for the logarithm with the factor
+\begin{equation}\label{ir:span}
+ \exp\big((\theta/4)\textstyle\sum_\gamma s(\gamma)\big)
+\end{equation}
+retained in each list. This applies also to the enlarged weights
+in \eqref{ir:hits}. For a finite lattice the series equality follows
+first with a small common parameter multiplying the polymer weights,
+then throughout a neighborhood of its closed unit disk by absolute
+convergence and the exponential identity. In particular the normalized
+partition function has no zero there. Infinite coefficient families
+follow by truncation in the absolute bounds. All terms are holomorphic
+in the probe parameters by the uniform integrable bounds.
+
+A normalized difference at nonzero sources involves only lists
+touching a source tile. A mixed difference between two sets involves
+only lists touching both. The total size in \eqref{ir:span} for such
+a list is at least $c\,\mathrm{dist}(S(f),S(h))/D-C$, by connectedness
+of the overlap graph. Summing through a tile of the smaller source
+set proves \eqref{ir:one} and \eqref{ir:two}. Lists with at least one
+of the labels enlarged by $g^{-40}$ have normalized sum at most
+$C |S|g^{40}$ before enlargement. Deleting all such labels gives
+exactly the logarithm of the independent, restricted Gaussian
+integral of \eqref{ir:v}, with $I=\Lambda$, in the same normalized
+difference. This observation will be used for \eqref{ir:tree}.
+
+\subsection{Local limits and a marked insertion}\label{ir:local}
+
+For fixed $g$, an increasing sequence of periods can use tilings
+agreeing near every fixed tile of the cover by placing the final
+adjustments at the distant seam. The weighted estimates show that
+lists of large size contribute arbitrarily little to local
+differences. They also give uniform tails for many labels within
+one tile, by multiplying every $a_i$ by a fixed factor greater
+than one. For a fixed finite collection of tiles, the terms from
+legs, paths or labels whose lengths tend to infinity are controlled
+by the corresponding input weights, with a small decrease of the
+rate. Thus we require local convergence of the analytic short
+formulas and of the regular and forced data with all their predicates,
+with summation over labels in the weighted norms. It suffices for
+the regular data to converge after grouping at fixed recorded support
+$X$ and for the forced data after grouping at fixed $(X,D_\beta)$.
+One retains every source dependency in the support even if at a
+particular value of the probes it has no influence.
+
+We give a detail about merely measurable factors. For a fixed list
+of labels the affine changes \eqref{ir:change} vary with the
+coefficients. Every principal submatrix on a finite set of active
+coordinates of $M$ is bounded below by $C_0^{-1/2}$ by
+\eqref{ir:poly}. Conditional on all other independent Gaussian
+coordinates and the frozen fields, the active coordinates in that
+set therefore have a joint density bounded by a fixed constant
+depending on $g$ and the set. The corresponding frozen variables
+have their original radial and Haar measures, with integrable
+tails by \eqref{ir:frozbase}. After truncation of these tails,
+a bounded measurable factor of the physical variables can be
+approximated in $L^1$ by continuous ones against these fixed
+measures in the coordinate charts. The density bound makes the
+error uniform under the changing affine maps. For continuous
+factors convergence follows directly, and the hard tests have
+null equality surfaces. In fact a fixed positive threshold tests
+a nonconstant real analytic squared length in the full local
+coordinates. The exceptional polar and logarithm chart sets are
+also null. If labels are
+grouped, first sum the complete regular exponents at each support.
+Forced alternatives at the same $(X,D_\beta)$ are mutually exclusive
+by their recorded overlap, so summing their full factors also preserves
+the density. These operations respect the absolute estimates. This
+proves the assertion on passing to limits for localized source
+differences on the infinite lattice as well as on a fixed period.
+
+\begin{corollary}[One marked coefficient]\label{ir:tag}
+Allow one formal parameter $\omega$ with $\omega^2=0$ in the
+terminal density. Its coefficient can occur in a short masked
+logarithmic term, a regular error, or a forced factor. At the
+fixed $g$, assume that these insertions have finite input norm
+as in (iii), using the supremum on the actual domain of that
+factor. A factor $1+\sup_{x\in X}|x|$ in the bound of an insertion
+on support $X$ is allowed. Here one may include the original physical
+locations recorded in a projected support. The constants may depend on $g$.
+The coefficient of $\omega$ in $F_\Lambda(\tau)$ is absolutely
+summable for sources in a fixed compact set, uniformly in the
+volume and cutoff. It tends to zero if the insertion norms are
+uniformly bounded this way and vanish locally, with summation of
+the local labels. The conclusion also holds using the norm
+$|a|+g^{20}|\dot a|/(1+\sup_{x\in X}|x|)$ for a coefficient
+$a+\omega\dot a$ in the input bounds.
+\end{corollary}
+\begin{proof}
+For a logarithmic insertion multiply by the single additional
+factor $1+\omega\dot w$ with its original predicate. The masked
+value may be extended by zero. For a forced insertion replace
+the norm of its factor at that label by the marked norm, without
+dividing by the unmarked coefficient. No variation of the Gaussian
+reference is needed. The preceding factorization and estimates
+apply with one marked label. Without the spatial factor, rescale
+all marked weights by a common sufficiently small constant depending
+on $g$ and their norm bound so that \eqref{ir:hits} still holds.
+This gives the estimate for one such label by linearity. A list
+surviving subtraction of the zero-source value must meet the
+source set $S$. For such a list, the spatial factor of its mark
+is at most
+\[
+ 1+\sup_{x\in S}|x|+C D\textstyle\sum_\gamma s(\gamma).
+\]
+In this bound the physical supports retained under projection cost
+at most a fixed enlargement. Indeed each projection to scale $m$
+moves a point by at most $C a_m$ and $\sum_{m\ge0}a_m$ is finite.
+On a torus take distances from the origin on that torus. For affine
+weights on the cover take the infinite-volume limit at bounded
+support first, as in Section~\ref{rot:whole}. A fraction of \eqref{ir:span} absorbs the
+last term, leaving exponential summability from the mark to the
+source set. Local convergence and the same tail argument prove
+vanishing. The fixed scalar $g^{20}$ is absorbed in the initial
+rescaling.
+\end{proof}
+
+
+\section{Comparing the terminal integral with the classical saddle}
+\label{ir:comparison}
+
+We finish the proof of Theorem~\ref{ir:theorem}. We will only expand
+a finite number of terms at fixed terminal coupling. All large or
+merely measurable contributions have already been estimated in the
+preceding section.
+
+\subsection{Finite reduction to Gaussian polynomials}
+
+Let $V(X,\tau)=\sum_i v_i(X,\tau)$ in \eqref{ir:v} with the full
+lattice active. Equivalently
+\begin{equation}\label{ir:V}
+ V=-g^{-2}\mathcal U(X,\tau)
+      -\mathcal L(X,\tau)+\mathcal L(0,0)+\sum_x j_x(X),\qquad
+ \mathcal U=\mathcal S-\tfrac12\langle X,\mathcal H X\rangle .
+\end{equation}
+Let $[\,\cdot\,]_{\tau-0}$ denote subtraction of the corresponding
+expression at zero probes. We have proved
+\begin{equation}\label{ir:fullregular}
+ F_\Lambda(\tau)=
+  \left[\log \E_\pi \exp\{V(g M Z,\tau)\}\right]_{\tau-0}
+  +O\big(|S|g^{40}\big).
+\end{equation}
+For the probes of \eqref{ir:tree} all estimates in this subsection
+are uniform on $|s_j|\le 1/(2k)$, with $S=\bigcup_j S(f_j)$.
+In particular Cauchy's estimates give the same powers of $g$ after
+the indicated differentiation at zero.
+
+Taylor expand each local logarithmic term in its field variables
+through degree $50$ around $X=0$, retaining the exact dependence on
+the sources. Denote the sum by $V^{[50]}$. By (i) and
+\eqref{ir:broad} the total remainder through a site, in the original
+short supports, is at most
+\begin{equation}\label{ir:vrem}
+ \mathcal P g^{-2}(g r^{-29})^{51}\le g^{48}.
+\end{equation}
+The estimate also holds for the Haar logarithms by
+\eqref{ir:jac}. Applying the same connected expansion to the
+polynomials and the differences as separate labels changes the
+normalized logarithm by at most $C |S| g^{40}$. Indeed one may
+again increase every difference label by $g^{-40}$ in
+\eqref{ir:hits}, after accounting for $C D^3$ possible locations
+through a tile.
+
+Put a parameter $\alpha$ in front of the entire $V^{[50]}$.
+The expansion with only these short labels still satisfies
+\eqref{ir:hits} for $|\alpha|\le g^{-1/2}$ by \eqref{ir:vsize}.
+Hence its normalized logarithm is bounded there by $C |S|$.
+Cauchy's estimate at zero bounds the tail in $\alpha$ of orders
+greater than $80$ at $\alpha=1$ by $C |S|g^{40}$. The retained
+orders are
+\begin{equation}\label{ir:cumul}
+ \sum_{v=1}^{80}\frac1{v!}
+  \left[\mathrm{cum}_{v}\big(V^{[50]}(g M Z,\tau)\big)\right]_{\tau-0},
+\end{equation}
+where the cumulant is the coefficient obtained by differentiating the
+logarithmic moment generating function $v$ times at zero. For polynomial
+expressions in unrestricted Gaussians below, cumulants are defined by
+the same formal moment identities and require no exponential moment.
+
+We justify two replacements in \eqref{ir:cumul}, with errors smaller
+than $|S|$ times any chosen power of $g$.
+First, replace the independent truncated Gaussians by independent
+unrestricted standard real Gaussians. The multilinear cumulants of
+local polynomials vanish for a tuple split into two groups with
+disjoint $Z$-coordinates. This follows by factorization of the formal
+moment series. Consequently all tuples in a nonzero normalized
+difference are connected through the $D$-neighborhoods of their short
+supports, and one of these short supports meets $S$. For a fixed
+tuple, its finitely many monomials use at most $50\cdot80$ scalar
+factors each. The moment of any product of at most that many scalar
+factors changes by at most $C\exp(-c r^{-40})$ after restriction
+and normalization, by integration of a Gaussian tail. This also
+bounds the change in each multilinear cumulant up to a fixed factor
+by its moment formula. To sum absolute polynomial coefficients,
+Cauchy's estimate on the chart of radius $r^2$ gives a factor
+at most $C r^{-2}$ per scalar field coordinate, with at most
+$C(1+B)^3$ coordinate choices per factor. Each substitution of
+$M Z$ uses the row bound \eqref{ir:rows}. Sums over tuples use
+at most $C D^3$ choices of the next short anchor for each edge of
+a spanning tree, with the hit sums in (i) controlling the individual
+coefficients. There are only finitely many tuple sizes and tree
+types here. These bounds give $|S|$ times a fixed inverse power
+of $g$, absorbed by the exponential error.
+
+Second, replace the resulting covariance $g^2 M^2$ by $g^2\mathcal H^{-1}$.
+For a tuple of monomials Wick's identity expands the moment into
+pairings of scalar coordinates. In the multilinear cumulant only
+pairings connected on the tuple of vertices remain. Indeed every
+pairing splits uniquely into connected components, giving precisely
+the partition of vertices in the moment--cumulant identity. This
+argument includes pairings internal to a vertex and the single
+constant vertex. In a difference of connected pairings telescope
+the covariance factors, designating one changed edge. If it joins
+different vertices, choose a spanning tree containing it. If it is a
+loop, use the pointwise bound there. Starting with a vertex meeting
+$S$, sum successive child placements using the row sums of the tree
+edges and the hit bounds through the paired field coordinate of the
+child. On all other edges use the pointwise bound from the same
+row estimate. The changed edge saves $C e^{-c b}$ by
+\eqref{ir:covtail}, and all other losses are fixed inverse powers
+of $g$. This proves the asserted errors uniformly in volume.
+
+\subsection{Orders in the connected diagrams}
+
+We can now use Gaussian contractions with the actual inverse
+terminal Hessian in \eqref{ir:cumul}. The following estimates apply
+after taking the derivatives of \eqref{ir:tree}. A classical vertex
+comes from $-\mathcal U/g^2$ in \eqref{ir:V}. All other vertices
+have no inverse power of $g$ in their definition. For a connected
+pairing with $v$ vertices, $v_c$ classical vertices and $e$ edges,
+its explicit power is
+\begin{equation}\label{ir:powers}
+ g^{5k}\,g^{2e-2v_c}.
+\end{equation}
+The first factor is from the source normalization. Connectivity
+requires $e\ge v-1$. The only possible power with $2e-2v_c<0$
+occurs for a tree made entirely of classical vertices.
+
+We give a bound for every other pairing with an exponent independent
+of the grade cutoff $K$. Let $n_i$ be the number of field coordinates
+at a vertex, so $\sum_i n_i=2e$. After removing the explicit factors
+in \eqref{ir:powers}, each coefficient with $q_i$ source derivatives
+has hit sum bounded by
+\[
+ \mathcal P C r^{-2(n_i+q_i)}
+\]
+after summing over its local coordinate indices. Indeed
+$n_i\le 50$ and $q_i\le3$ are absolute bounds. Cauchy's formula in
+the field coordinates and the at most three source directions gives
+the powers shown, the coordinate counts being bounded by fixed
+powers of $1+B$. The same bound holds for the logarithms in
+\eqref{ir:jac}. The sum of the $q_i$ is $k$. For small $g$ we
+can bound the polynomial loss by $r^{-1}$ per vertex. Each edge
+now costs at most $r^{-7}$ by \eqref{ir:rows}, using the spanning
+tree summation just explained. Rooting at one source derivative,
+the sum for any such pairing, including all placements, is at most
+\[
+ C |S|\,g^{5k} g^{2e-2v_c}
+    r^{-(11e+2k+v)} .
+\]
+For $e\le v\le80$ the remaining exponent of $g$ is nonnegative for
+the pairings under consideration. For $e>v$ use
+$(g^2 r^{-11})^{e-v}\le1$ and the same estimate at $e=v$.
+The possible numbers of pairings for the fixed truncation orders are
+finite. This proves a bound $C|S|g^{5k}r^{-10000}$ for their sum,
+including the errors above.
+
+\subsection{Identification of all classical trees}\label{ir:trees}
+
+At zero source every vertex of $\mathcal U$ has field degree at least
+three. If a tree has $v\ge2$ vertices and $v_s$ carry sources, every
+vertex has at least one field leg. Counting legs gives
+\[
+ 2v-2\ \ge\ 3(v-v_s)+v_s,\qquad v\le2v_s-2 .
+\]
+Here $v_s\le k\le3$. A single vertex has no paired field legs.
+Consequently no classical tree through source degree three was lost
+at either finite truncation. We verify its value, including signs
+and factors.
+
+Use a formal parameter $u$ multiplying $\mathcal U$ in
+$\tfrac12\langle X,\mathcal H X\rangle+u\mathcal U(X,\tau)$.
+The stationary equation is
+\begin{equation}\label{ir:stationary}
+ X(u)=-u\,\mathcal H^{-1}
+              \partial_X\mathcal U(X(u),\tau).
+\end{equation}
+After removal of the factor $g^{-2}$, the unrooted tree sum has
+one factor $-u$ per vertex, its Taylor tensor of $\mathcal U$,
+one factor $\mathcal H^{-1}$ per edge, and the exponential
+factorial for the labeled vertices as in \eqref{ir:cumul}.
+Differentiate this sum with respect to $u$. This distinguishes one
+vertex and removes its factor $u$. At a distinguished vertex of
+field degree $n$ the attached branches are precisely the $n$ rooted
+branches of \eqref{ir:stationary}. To see the multiplicities, write
+a field tensor of degree $m$ with coefficient $1/m!$. At a
+nondistinguished vertex one of its $m$ slots joins its parent,
+giving $m$ choices and leaving $1/(m-1)!$ for its children.
+At the distinguished vertex all $n$ slots go to children, leaving
+$1/n!$. Assigning disjoint sets of labels to the branches gives
+the multinomial coefficient that cancels the vertex factorial
+apart from the branch factorials. Thus the derivative of the tree
+sum is exactly $-\mathcal U(X(u),\tau)$. This is also the derivative,
+by stationarity, of
+\[
+ -\tfrac12\langle X(u),\mathcal H X(u)\rangle
+        -u\mathcal U(X(u),\tau).
+\]
+Both expressions vanish at $u=0$. At each of the required source
+degrees the calculation is finite by the leg count, also for a rooted
+branch with its one extra leg. Taking $u=1$ and restoring $g^{-2}$
+gives $-g^{-2}\mathcal S(X_*(\tau),\tau)$ through degree three.
+Together with \eqref{ir:fullregular} and the nontree bounds this
+proves \eqref{ir:tree} and completes the proof of
+Theorem~\ref{ir:theorem}.

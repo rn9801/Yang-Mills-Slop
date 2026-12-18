@@ -1,0 +1,354 @@
+\section{Scalar cancellation and the choice of short actions}
+\label{rep:section}
+
+On a regular box the bounds are
+\begin{equation}\label{rep:tube}
+ c(U_p),\ |D_eh|,\ \big|\sqrt{2\lambda}(|h_x|^2-\rho)\big|
+          \le C_L t .
+\end{equation}
+Consequently $|h_x|\le r+C_L\sqrt t\le C_L g^\nu$. In particular
+one cannot estimate a general degree-four polynomial of the site
+values by a small power of $g$ after division by $g^2$. This section
+gives the cancellation needed for the classical action. We use
+\[
+ w_x=|h_x|^2-\rho
+\]
+without the fixed normalization of the energy row.
+
+\subsection{Vanishing at a flat vacuum}
+Use a box of radius $l$ with a distinguished vertex $o$. Work first
+in the polynomial algebra of independent face variables $F_p$,
+site values $h_x$ in one frame, and $\rho$. The ordinary homogeneous
+degrees are $1,1,2$. A polynomial $P$ in this section is invariant
+under simultaneous left multiplication on sites and conjugation
+on faces, and under simultaneous right multiplication on sites.
+We say it has the vacuum cancellation if, for all $H\in\HH$,
+its value and its first derivatives in the site and face arguments
+vanish at
+\[
+ F_p=0,\qquad h_x=H,\qquad \rho=|H|^2.
+\]
+The assertion about a first derivative in a face at a constant
+scalar field follows already from the two color symmetries. For
+$H\ne0$ the subgroup fixing $H$ acts by all conjugations on the
+face, and the assertion at $H=0$ follows by continuity.
+
+\begin{lemma}\label{rep:two}
+Let $P$ be homogeneous of degree $d\ge3$ with vacuum cancellation.
+If $d=4$ suppose also $P(0,H,\rho)=0$ for every constant $H$ and
+every $\rho$. Its realization on paths of length at most $C(1+l)$
+on the tube \eqref{rep:tube} satisfies
+\begin{equation}\label{rep:classical}
+ |P|\le C_L (1+l)^C |P|_1\, g^\nu t^2 ,
+\end{equation}
+where $|P|_1$ sums absolute coefficients.
+At $U=1,\ h_x=r e$ its quadratic form is bounded in absolute value by
+\begin{equation}\label{rep:quadratic}
+ C (1+l)^C |P|_1\, r
+ \sum_{\text{box}}\left\{|d_1 A|^2+
+        |d u+A r e|^2+|2r\Rea u|^2\right\}
+\end{equation}
+for variations $U=\exp A,\ h=r e+u$. The box includes the paths.
+It is enough to increase its radius by a fixed multiple.
+\end{lemma}
+
+\begin{proof}
+Use variables $H=h_o$, $u_x=h_x-h_o$, and
+$w=|h_o|^2-\rho$ in the common frame, and substitute
+$\rho=|H|^2-w$. The coefficient of the constant term in
+$(F,u,w)$ is zero. The coefficients linear in $F,u$ are zero.
+The one linear in $w$ is zero as well. Differentiate the
+constant-value identity along the shell and use the vanishing
+of the first site derivatives, first for $H\ne0$ and then by
+polynomial continuation. Every remaining monomial has at least
+two factors among $F,u,w$. Each transported difference $u_x$ is
+a telescoping sum of transported $D_e h$ along its path. Thus all
+three types are $O_L((1+l)t)$. If just two occur, a power of $H$
+is also present except in the possible cases $F w,u w$ at degree
+three, and $w^2$ at degree four. The first has no invariant face
+linear form, the second is odd under the scalar sign, and the last
+is excluded by the constant-field hypothesis. Each term therefore
+has an extra small factor. At a flat vacuum differentiate the
+same products twice. The first derivatives of the transported
+factors are precisely the three displayed linear defects, with
+the second summed on a path. All terms that contribute have a
+remaining power of $r$. Cauchy--Schwarz on the finitely many paths
+gives \eqref{rep:quadratic}.
+\end{proof}
+
+\begin{lemma}[Local representatives at a given degree]\label{rep:local}
+For an invariant face and site array suppose its translation sum
+has vanishing value and first variation on all flat vacua. At
+degree four also suppose its value on all constant fields vanishes,
+for arbitrary $\rho$. For degrees $d\ge3$ the array has a choice
+of local representatives with the same translation sum such that
+each representative satisfies Lemma~\ref{rep:two}. Changing to
+these representatives preserves the norm and range bounds of
+Section~\ref{alg:section}.
+\end{lemma}
+
+\begin{proof}
+Group the array by the relative positions and types, including
+color contractions. Use individual color averages if needed.
+Remove from each group its evaluation with all $h$ equal to $h_o$
+and $F=0$. This evaluation is a polynomial of $|h_o|^2,\rho$ by
+transitivity on the unit sphere. Add the sum of these polynomials
+back at a common site. This is a change by translations. The sum
+is divisible by $(|h_o|^2-\rho)^2$ by the two vacuum tests, and
+vanishes identically at degree four under the extra hypothesis.
+Each of the subtracted groups is now zero at every constant scalar
+field. If a field derivative of such a group survives at a vacuum
+it has the form
+\[
+ \rho^{d/2-1}\sum_x b_x (H,\delta h_x),\qquad \sum_x b_x=0 .
+\]
+Indeed odd scalar degrees are absent, and at a constant field the
+stabilizer fixes exactly the real line through $H$. In an odd
+homogeneous degree there is no such term. Remove the derivative by
+subtracting $\tfrac12\rho^{d/2-1}\sum_x b_x |h_x|^2$ when required.
+Its translation sum is zero. The modifications are polynomially
+bounded in the number of arguments, preserve the earlier
+constant-field assertion and do not affect the automatic face
+derivative test. Color averaging and translating the whole identity
+also give the signed-axis convention.
+\end{proof}
+
+\subsection{A local null identity respecting the well}
+
+The following strengthened null relation is used when the terms
+already have indicators on different boxes. It controls the
+cost of writing the vanishing translation sum as a divergence.
+An uncontrolled divergence could leave a contribution of order
+$g^{-2}r^d$ next to a single excluded box.
+
+\begin{lemma}\label{rep:divergence}
+Let $f$ be a finite-range homogeneous invariant polynomial of degree
+$d\ge3$ in $F,h,\rho$ with the hypotheses of Lemma~\ref{rep:two}.
+Suppose its translation sum is zero on $F=d_1 A$ and arbitrary $h$.
+Then, at the level of independent faces, it can be written as
+\begin{equation}\label{rep:div}
+ f=\sum_{i=1}^3(\mathcal T_i-1)p_i + \sum_\alpha B_\alpha\cdot
+                                   (d_2 F)_{Q_\alpha}.
+\end{equation}
+Here $Q_\alpha$ is an elementary cube with the corresponding color
+index. The $p_i$ can be taken with vacuum cancellation. At degree
+four they are the sum of terms satisfying the extra constant-field
+condition and multiples of $w_o^2$. Each $B_\alpha$ vanishes for
+$F=0$, $h$ constant and any $\rho$. The norm and range costs have
+the bounds of Section~\ref{alg:section}.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{alg:lift}(ii) and the translation telescoping
+argument separately by number of gauge, scalar and $\rho$ factors.
+These give \eqref{rep:div} with invariant coefficients. The
+case of no dynamic argument is a scalar constant per translate,
+which vanishes here. The condition on $B_\alpha$ follows from
+the stabilizer argument, since the remaining color index is
+adjoint. Thus every cube term has vacuum cancellation. It also
+vanishes on every constant scalar background with zero faces.
+
+Subtract from each $p_i$ its value on the constant shell, a
+multiple of $\rho^{d/2}$ in even degree and zero otherwise.
+This does not change the divergence. The first face derivative
+at the shell is zero. At even $d$ the remaining first derivatives
+in site fields have the form
+\[
+ \rho^{d/2-1}\sum_x a_i(x)(H,\delta h_x).
+\]
+The derivative of the divergence in \eqref{rep:div} is zero at
+every shell, for arbitrary variations \emph{without} summing over
+translations. Consequently the Laurent polynomials $a_i$ satisfy
+$\sum_i(Z_i-1)a_i(Z)=0$. By the single contraction lift there
+are $a_{ij}=-a_{ji}$ with
+$a_i=\sum_j (Z_j-1)a_{ij}$. Define
+\[
+ q_{ij}=\tfrac12\rho^{d/2-1}\sum_x a_{ij}(x)|h_x|^2 .
+\]
+Replace $p_i$ by $p_i-\sum_j(\mathcal T_j-1)q_{ij}$. The commuting
+differences annihilate the added curl. This change removes the full
+first derivative at the shell and leaves the constant-field value
+unchanged. In odd degree the derivative was zero from the start.
+The constant-field value of a corrected $p_i$ is now divisible by
+$(|H|^2-\rho)^2$. In degree four subtract the indicated multiple
+of $w_o^2$ to obtain the part covered by Lemma~\ref{rep:two}.
+\end{proof}
+
+We use \eqref{rep:div} in group variables, with each pair of
+translates realized by translated paths. All the realized terms
+have the asserted cancellation. In particular a cube term has
+one factor from the vanishing of $B_\alpha$ and one from the
+alternating face sum. With paths chosen as in
+Section~\ref{alg:paths}, the latter also starts in strictly
+higher degree. At degree four a multiple of $(\mathcal T_i-1)w_o^2$
+is retained as a \emph{single difference}. It satisfies
+\eqref{rep:classical} since
+\[
+ |w_{o+e_i}-w_o|
+   \le (|h_{o+e_i}|+|h_o|)\,|D_{o,o+e_i}h|.
+\]
+The same estimate gives \eqref{rep:quadratic} after linearization.
+To sum the difference without a good-set restriction introduce
+\begin{equation}\label{rep:clip}
+ P_t(h)=\min\{(|h|^2-\rho)^2,\ t^2/(2\lambda)\}.
+\end{equation}
+It agrees with $w^2$ at good vertices. On the varying part of
+the function its derivative has norm at most
+$C_\lambda t(r+\sqrt t)$. The same Lipschitz bound is valid
+globally by continuity across the joins. Since $P_t$ is invariant,
+\begin{equation}\label{rep:lip}
+ |P_t(h_y)-P_t(h_x)|\le C_\lambda t(r+\sqrt t)|D_{xy}h| .
+\end{equation}
+The unmasked sum of these differences is exactly zero on every
+torus. At a failed indicator \eqref{rep:lip} will be paid either
+as a small interaction, or out of the output reserve on that same
+large edge. No bound on the maximum scalar value on a bad set is
+needed for this step.
+
+
+\subsection{The prescribed representatives}\label{rep:prescription}
+
+For clarity, the following prescription uses the entire free metric
+in the algebraic matching and its finite-range version in the
+actual integral. The distinction costs exponentially small errors
+and avoids analytic requirements on very long transports at complex
+fields.
+
+\begin{proposition}\label{rep:prop}
+At each level use the coefficients of Theorem~\ref{formal:main}.
+There are invariant short actions, determined by these coefficients
+and the free data, with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item Their unmasked translation jets through grade $K$ agree with
+the prescribed ones up to $C_L\operatorname{poly}(b)e^{-c_L b}$
+in absolute coefficient sum per site, with any fixed number of
+position moments. The analogous assertion holds with the marked
+grade cutoff for the variation in Section~\ref{rot:section}.
+\item Their regular base is the finite-range base of
+Section~\ref{energy:base}. Each correction label has a supporting
+box of radius $C_L b$. On \eqref{rep:tube} the sum of the absolute
+values of all signed correction exponents with boxes through a given
+site is at most $g^{4\delta}$. The same estimate holds in the
+slightly enlarged tubes needed for the Gaussian calculation. In
+the marked bound the additional factor recording growth of the
+affine test is kept separately.
+\item At zero tests the classical corrections have no degree
+below three, and possess the local cancellations and quadratic
+bounds \eqref{rep:classical}--\eqref{rep:quadratic} with summable
+coefficients. At the terminal level the unmasked short actions
+satisfy the hypotheses on short terms in
+Section~\ref{ir:assumptions}.
+\item The choices are continuous in their coefficient data, with
+fixed discrete paths and labels. At a fixed level the indicated
+finite-range terms converge as the bare cutoff recedes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Use first the untruncated, regular version of the base. Thus all
+tests and selectors are open, and paths of each length carry the
+exponentially summable coefficient of the corresponding free row.
+Its Taylor coefficients, obtained by differentiating a fixed
+finite number of times, have exponential bounds after a decrease
+of rate. The base has the prescribed quadratic kernel in the two
+fields, including the scalar gradient. It has classical potential
+$\lambda (|h|^2-\rho)^2$. On the flat shell every constituent
+square and its first derivative vanish.
+
+Subtract this base from the prescribed classical action.
+Use the image procedure at the end of Section~\ref{alg:paths}.
+In the unmarked source-free part proceed by increasing homogeneous
+degree $d$ in $A,h,\rho$ with the weights $1,1,2$. For each power
+of $\rho$ the difference at lower dynamic degrees has already
+been removed. Each remaining leading coefficient has a bounded
+curl lift. Combine the powers of $\rho$ at this degree before
+choosing the scalar representatives. We explain why the tests
+of Lemma~\ref{rep:local} apply to the result.
+
+At $U=1$ and constant $h$, transported scalar values are
+ordinary scalars in the same frame, and face factors vanish.
+The constant-field value is therefore exactly the value of
+the lifted array. Its summed first derivative in the site
+fields at a vacuum vanishes by the formal stationary test.
+Indeed translation invariance at constant fields makes the
+derivative the same at every site. Its contraction with an
+arbitrary constant variation determines each component.
+The face derivative has the automatic color cancellation.
+The degree-four value on every constant field agrees with
+the base by the classical local test. No realized term of a
+lower degree has changed this test. At constant fields a
+realized homogeneous term has only its own homogeneous degree.
+One can now choose the individual representatives by
+Lemma~\ref{rep:local}. Their nonlinear realizations preserve
+the vacuum cancellation, including for variations of the
+transport paths. This proves the induction on $d$.
+A pure $\rho$ term used in completing a vanishing polynomial
+is retained inside that polynomial. It is never estimated
+by itself on the regular domain.
+
+For terms with sources or a mark, and at positive loop orders,
+use the same image procedure in increasing dynamic degree with
+the external Taylor rule. The group and finite-type averages
+and all changes of path can be fixed as linear choices at each
+stage. Only a finite number of positive rates is lost. In particular,
+prior to cutting the paths, the total coefficient at each loop
+order has exponential bounds with a polynomial in $1+m$ as
+prefactor. At tree order the prefactors are bounded. At positive
+loop orders omit the pure scalar normalizations, which have
+already been recorded separately in the recursion.
+Use site arrays for scalar-only terms, so no bare scalar force
+is represented by a gauge-dependent logarithm.
+
+At the end discard complete correction labels if their range
+or total path length exceeds $C_L b$. Use the truncation of the
+free rows already prescribed for the energy estimate. This
+changes the unmasked jets by the asserted exponentially small
+amount. The scalar cancellation is preserved because it holds
+for each retained label. At the bare level use the original link
+and site formulas, including their actual external evaluations.
+These are also representatives of the required Taylor jets.
+We impose the good indicator for a correction on its entire
+box, keeping every endpoint, test evaluation and path. One
+may include every intermediate site needed to estimate the
+differences in Lemma~\ref{rep:two}.
+
+For the tube estimates, at tree order with zero sources use
+\eqref{rep:classical}. After multiplication by $g^{-2}$ this
+gives $C_L\operatorname{poly}(b)g^{\nu-2\eps}$. An unmarked
+tree term with external factors has a factor of at least $g^2$
+from \eqref{setup:tests} and \eqref{setup:sourceball}, since
+$a_m^2g_*^5\le g^4$ and $a_m g_*^5\le g^2$. Its dynamical
+arguments supply a further factor $O_L(g^\nu)$. There is no
+source-only tree term. This last assertion follows also from
+stationarity at $A=h=0$ with sources, where their quadratic
+dependence on $h$ makes the value independent of the tests.
+Every retained positive loop correction has a dynamical
+argument and hence the further small factor. A marked term
+can lose $g^{-2}$ from $a_m^{-1}$, since $g_*<1$, and $g^{-2}$
+from the action. The marked norm $g^{20}$ more than compensates.
+The polynomial dependence on the position of an affine test is
+as specified in Section~\ref{rot:section}. These estimates imply
+(ii), since $4\delta<\nu-2\eps$.
+
+On complex charts of radius $c_L(1+b)^{-C}$ at the identity,
+the path products have bounded norm because the number of
+multiplications is polynomial in $b$. The coefficient estimates
+therefore apply on such charts after removal of the stated
+coupling powers. At the terminal vacuum one may use the chart
+of radius $r^2$ in scalar displacements, link logarithms and
+scaled sources. Each complex transport is bounded by
+$\exp(C_L b r^2)$ there. The scalar site coordinate is $r$
+plus a displacement. Lemma~\ref{rep:two} gives
+\eqref{ir:localH} after restriction to the unitary chart and
+summation over all labels, using the fixed path moments.
+Finally each choice has used bounded maps between the indicated
+coefficient spaces with fixed positive decreases in exponential
+width. Convergence follows from Theorem~\ref{formal:main} and
+the free convergence estimates.
+\end{proof}
+
+The representatives just chosen are a prescription for the
+large, explicitly treated part of the short action. They have
+no freedom to drop a small term from the density itself.
+The difference from the exact integral will be retained as an
+interaction with its own support.

@@ -1,0 +1,304 @@
+\clearpage
+\appendix
+\section{Changing the reference grid}\label{app:grid}
+
+Sections~\ref{sec:setting}--\ref{sec:su} suffice for the stated
+dyadic limit and mass gap. The appendices examine two additional
+questions. Does the choice of square axes persist in the limiting
+physical law? And can one remove the dyadic restriction on the spacing?
+Here all lengths are measured with the original reference length set
+to one. Keep the original $g,\lambda,m$ in these units. Increase the
+threshold on $m$ once so the preceding bounds hold uniformly for
+cell lengths $s\in[1,2]$, with the bounded finite shift below.
+
+\subsection{Matching the subtractions}
+For mesh $b=s\,2^{-n}=sa$, use a unit in the construction of length $s$.
+Parameters in cell coordinates are $s g,s^2\lambda,sm$. The free
+plane scalar subtraction is the free variance at mass $m$ and mesh
+$b$, exactly by rescaling. Define
+\[
+ \kappa_\square=\lim_{a\downarrow0,\ 1/a\in\mathbb N}
+ \left[\sum_{k\in\cI_a}\omega_a(k)^{-2}
+                      -(2\pi)^{-1}\log(1/a)\right].
+\]
+The limit exists. Subtraction of $1/(\pi^2|k|^2)$ gives the
+Riemann sum of a bounded function continuous off the origin. For
+the remaining lattice sum subtract the integrals over the corresponding
+unit tiles away from zero, using summability of the gradient errors.
+The scale-invariant quadrant integral contributes the indicated logarithm
+and a constant. We use the matched counterterm
+\begin{equation}\label{eq:matched}
+ q(b)=c_N g^2\left((2\pi)^{-1}\log(1/b)+\kappa_\square\right).
+\end{equation}
+The difference between the cell counterterm in original units and
+\eqref{eq:matched} is
+\[
+ d_{a,s}=c_Ng^2\sum_{k\in\cI_a}\omega_a(k)^{-2}-q(sa)
+      \longrightarrow d_s=\frac{c_Ng^2}{2\pi}\log s ,
+\]
+uniformly. Implement this difference by adding
+$s^2d_{a,s}t_i^2\avint_i (|\phi|^2-dc_*)/2$ to
+\eqref{eq:poly} in cell coordinates. The omitted constant cancels
+in normalization. All scalar estimates allow this bounded change,
+including the mixed derivatives. At $s=1$ the limit is unchanged.
+The choices of $g$ and $m$ can be made uniformly over the indicated
+compact interval: $\sup|p_{s^2g^2}-1|$ is decreasing in $s$ by
+convolution, and the remaining bounds are uniform for compact
+positive ranges of $sg,s^2\lambda$.
+
+\subsection{Fixed flat tori}
+For the comparison first fix a large flat square torus, on which
+two square grids of cell lengths $s_j$ and possibly different
+orientations are periodic. More precisely the two period vectors
+belong to each of the two unit-cell lattices. This can be arranged
+for rational lengths and rotation matrices with rational entries
+by taking the side length a common large integer multiple of the
+denominators needed for those inclusions. The fundamental parallelogram
+in cell coordinates need not be axis aligned.
+
+We record why the earlier constructions also work when the mesh
+is sent to zero on such a fixed torus. All the cell proofs and
+integrable estimates are independent of how the cells wrap around
+periods. Free kernels are sums of the plane kernel over the period
+lattice, with the same local difference bounds. The fixed-torus
+free covariance limit is the inverse of $m^2-\Delta$ there, by
+Fourier series, and the free diagonal correction $c_*-c_b$ tends
+to the sum of the nonzero continuum images at zero, which is intrinsic.
+The periodized norm estimates hold by the same proofs, with frequency
+sums over the dual lattice. When comparing to a continuum operator
+use the modes in the chosen Brillouin zone. For the Ward quadratic
+form the limiting multiplier on the torus also has an intrinsic
+interpretation. In each output row at $x$, subtract from the input
+link field the gradient of
+\[
+ y\longmapsto \chi(y-x)\sum_\nu (y-x)_\nu A_\nu(x),
+\]
+with $\chi=1$ on a small ball and zero outside the injectivity radius.
+This changes no row by gradient annihilation. For smooth data the
+remaining input vanishes at the row site and is $O(|y-x|)$ near it.
+The singular off-diagonal kernel of Lemma~\ref{lem:ward} now converges
+under the sum. The continuum tensor is obtained by replacing the
+first and mixed second differences in the product formula by the
+directional derivatives of the torus Green function, so its contraction
+with the one-form is independent of the orientation of the basis.
+The removed gradient is intrinsic as well. This proves convergence
+on smooth tests and defines a common torus form $\cQ$. The fractional
+multiplier estimates pass to it. The random convergence proof of
+Lemma~\ref{lem:wardrandom} then works on the fixed torus.
+
+In particular at fixed torus size, with all cells active, one can
+perform the estimates without expanding the partition. The joint
+law is obtained by first using the pure gauge probability as reference,
+then weighting by the Gaussian determinant factor and integrating
+the tilted conditional scalar. The unnormalized measure is taken
+with the field-independent vacuum factors from \eqref{eq:logdet}.
+There are only finitely many cells now, so the fixed-selection
+proof in Section~\ref{sec:fixedlimits} gives convergence including
+normalization, which is positive by positivity of the limiting
+integrands. The uniform cluster bounds still apply, including the
+Wilson comparison. For each fixed spacing they yield the same
+plane limit from large skew tori, since finite rooted geometries
+stabilize. They also compare the continuum limits on growing tori
+with the plane law: first truncate clusters, then use the free image
+estimates and the fixed-cell limits. To make this last interchange
+explicit, for any fixed set of cells the convergence of free kernels
+and their differences to their \emph{plane} limits holds along every
+sequence with $L\to\infty$, $a\to0$. The same is true for the
+localized operator comparisons: for a fixed smooth external frequency
+cutoff the two cutoff kernels are Riemann sums with dual-lattice
+step $O(L^{-1})$, and the remaining high-frequency tails cost
+$O(R^{-\sigma})$ as in Section~\ref{sec:free}. Equivalently one
+may insert all compact test cutoffs and use powers of the truncated
+free kernels between forms. The uniform Schatten tails in
+traces follow by interpolation as before. This gives the joint
+limit of the finite-activity comparisons and hence the interchange
+by the uniform series tail. A detailed local comparison avoiding a
+change of Hilbert spaces is given below.
+
+\para{Localization of the operator comparisons}
+On a fixed compact set let $\chi$ be a smooth cutoff equal to one on
+all the finitely many insertions. Embed the support of $\chi$ in a
+fixed auxiliary periodic box and let $J_0=(1-\Delta_a)^{1/2}$ there.
+Factor the local forms as
+$\chi J_0 B_i^0 J_0\chi$, with $B_i^0=J_0^{-1}V_i J_0^{-1}$
+formed in the auxiliary box. The same factorization works separately
+for $L$ and $W$. The maps from the ambient free field are
+$B_{\rm ext}=J_0\chi D_m^{-1}$, which have bounded norms.
+Their products $B_{\rm ext}B_{\rm ext}^*=J_0\chi C\chi J_0$
+converge strongly on that fixed box, with lattice Fourier
+identifications. Indeed smooth input gives convergence in $H^1$
+before the last $J_0$ by the free difference estimates (or Fourier
+decay of compact smooth inputs), and norms are uniform.
+Thus sandwiched perturbations are, up to zero blocks and a partial
+isometry, the operators
+$(B_{\rm ext}B_{\rm ext}^*)^{1/2} B_i^0
+ (B_{\rm ext}B_{\rm ext}^*)^{1/2}$.
+This follows from polar decomposition using the same map for
+all insertions. Strong convergence of the bounded square roots
+and Schatten convergence of $B_i^0$ imply the required trace and
+inverse comparisons. For external point kernels use in addition
+the convergence of the cut off free columns in $H^{.99}$, by
+\eqref{eq:endpoint} with a slightly higher exponent or by Fourier
+truncation. The Ward subtraction for $L,L$ is treated before this
+argument, by the pointwise kernel subtraction above. The auxiliary
+box can be chosen with fixed side in cell coordinates. This proves
+the comparison also for varying volumes.
+
+\subsection{A common pure-gauge probability space}\label{app:paths}
+We give the geometric details because a change of the square axes
+in a rough connection cannot be justified by formal rotation of a
+lattice difference. Work first on the fixed torus. Use all grids under
+comparison and a countable dense set of additional vertices and
+straight paths, including the grid vertices, in a common refinement
+of finite graphs. A finite embedded polygonal graph, subdivided so
+its complementary faces are disks, has product Haar edge measure
+times a heat kernel on each face with time $g^2$ times its physical
+area. These laws are consistent under the addition of edges and
+vertices. Splitting an edge uses Haar invariance, a dangling edge
+has integral one, and splitting a disk uses heat convolution. To
+pass from a cellulation to a finer one inside a face one can first
+add a tree from the boundary to the new interior vertices, then
+split faces by the remaining edges. Thus the laws on any finite
+subcollection are well defined by a common refinement. Use ordinary
+countable probability extension. All the gauge choices may be
+taken to keep a common unit root fixed. For a simple polygon in
+a sufficiently small disk the angle bound \eqref{eq:loop} holds with
+its enclosed area, uniformly in the torus size. Indeed surround
+it by a fixed local square and condition on that boundary.
+One may integrate the annulus after cutting it along a tree path
+between the boundaries, using convolution and the bounded density
+for the remaining area. Equivalently, the inner product has heat
+law weighted by an integral of the complementary heat kernel of
+a conjugate product. This is bounded relative to the inner heat
+law. Only polygons in small coordinate charts are needed in the
+following estimates.
+
+For each grid use the representative from Section~\ref{sec:gauge}.
+At vertices already present the later gauge changes converge by
+the summable bound on $f_h$ after the final replacement. The limiting
+representatives thus also give transports of the other straight edges
+whose endpoints are vertices of this grid at some levels. We use local
+lifts of segments on the torus. Write $U(x,y)$ for these transports
+in one such frame. For short segments, all finite $p$, and
+$\alpha=1/64$ one has
+\begin{align}
+ \|\dist(U(x,y),I)\|_{L^p}&\le C_p |x-y|^{1-\alpha},\label{eq:short}\\
+ \|U(x,y)-U(x',y')\|_{L^p}
+       &\le C_p(|x-x'|+|y-y'|)^{1/2}.\label{eq:pathcont}
+\end{align}
+For \eqref{eq:short}, start at the mesh comparable to the segment
+length, rounding the endpoints there. A bounded number of mesh edges
+and triangles of that size give the estimate by the link and later
+gauge-change bounds and the polygon area bound. At each following
+level move the two endpoints to their next approximations by a
+bounded number of links of length $h$. Comparing to the new straight
+segment costs also triangles of area $O(|x-y|h)$ and $O(h^2)$,
+in $L^p$ angle of order the square root of the area. The telescoping
+sum is bounded by the right side of \eqref{eq:short}. The same triangle
+argument with the two short connecting segments proves
+\eqref{eq:pathcont}. The estimates for a finite union of charts are
+uniform for bounded path lengths. Kolmogorov continuity gives a
+continuous version, Hölder with exponent $2/5$ in the pair of endpoints.
+In addition, almost surely,
+\begin{equation}\label{eq:diagholder}
+ \dist(U(x,y),I)\le K |x-y|^{9/10}
+\end{equation}
+on compact charts, with moments of every finite order for $K$.
+For pairs at distance $O(h)$ use a net of mesh $h^3$, the high
+moments of \eqref{eq:short} and a union bound over $O(h^{-12})$
+pairs, then \eqref{eq:pathcont} in its Hölder version for the
+interpolation error. One can take arbitrarily high moments first.
+Compact sets crossing a cell boundary use the same argument since
+the tangential prescriptions coincide.
+
+Multiplicativity on collinear segments and inversion hold by continuity.
+For any polygonal loop based at the common root the loop matrices agree
+for the two grids. Indeed approximate its vertices in the lattice of
+either grid, using the common graph transports between approximating
+points and original points. The triangle estimate makes the difference
+of the based products go to zero in probability, with the root fixed.
+Use countable dense families first, then continuity. Hence the two
+representatives satisfy
+\begin{equation}\label{eq:gchange}
+ U'(x,y)=H(x) U(x,y)H(y)^{-1}.
+\end{equation}
+For example, transport from the root in the two gauges along the
+same path and take the relative frame. Equality on loops makes the
+answer independent of path. Equation \eqref{eq:diagholder} implies
+$H\in C^{9/10}$ on the whole torus.
+
+\subsection{Identifying the infinitesimal one-form}
+In a local chart, let $I_v(x,l)$ be the limit of sums of $U-I$
+over subdivisions of the straight segment from $x$ to $x+lv$,
+for a unit vector $v$. This limit is continuous, additive along
+lines and differs from $U(x,x+lv)-I$ by $O(l^{9/5})$. Indeed a
+bisection changes the sum by a product of two increments, bounded
+by $K^2 l^{9/5}$. Summation over dyadic levels gives the estimate.
+Independence of subdivision follows by the same estimate, or by
+removing successively an interior point with adjacent total length
+at most $2l/(k-1)$ in a partition with $k$ intervals, and comparing
+two partitions to their common refinement. Locally $I_v$ is a
+difference of a continuous primitive along the lines, so
+$l^{-1}I_v(\cdot,l)$ has a distributional limit $A(v)$.
+
+In a grid direction this is the previously constructed $T+R$ component.
+In fact at mesh $b$ the link product in the limiting frame is
+$k_b(x)\exp(b A_b(x))k_b(y)^{-1}$ with
+$\|k_b-I\|_\infty\le K b^{1-\alpha}$ eventually. Here $A_b$ is in
+physical units. Divide the difference from identity by $b$, pair
+with a smooth test and sum with area weight. All product and
+exponential errors tend to zero by the angle bounds. The linear
+difference of the $k_b$'s tends to zero by summation by parts.
+Replacing $U-I$ by $I_v$ costs $O(b^{4/5})$ after division.
+Summation by parts on the continuous primitive of $I_v$ and ordinary
+Riemann convergence now identify the limit. A partition of unity
+handles chart boundaries.
+
+We verify linearity in $v$; the individual small triangle errors
+cannot be bounded here by summing their absolute angles at mesh
+scale. On a segment of a fixed small length $l$, form the staircase
+of $2^k$ equal steps, each consisting of its two signed coordinate
+legs in fixed order. For any consecutive dyadic subinterval of
+length $r$ the product of its staircase transports differs from
+the straight transport in $L^p$ by at most $C_p(r l2^{-k})^{1/2}$.
+The staircase and diagonal enclose a region of that area and all
+the detours are on one side. At touches of the diagonal use
+simple polygons with the diagonal moved slightly outward, then
+continuity. This uses the area bound for a single polygon, independent
+of the number of its sides. The bound and \eqref{eq:short} imply
+an $L^p$ increment estimate $C_p r^{9/10}$ for each such subproduct.
+Group the staircase by successive bisections. Replacing a sum of
+the increments by the increment of their product on a group of
+length $r$ costs at most $C r^{9/5}$ in $L^1$, by summing the
+bisection errors and using Cauchy--Schwarz. This includes the two
+coordinate legs at the finest step.
+At any fixed intermediate grouping scale the group products converge
+to straight transports as $k\to\infty$. Let the grouping size then
+decrease to zero. It follows that the sum of the coordinate $I$'s
+converges in $L^1$ to $I_v(x,l)$.
+Integrate this assertion against a smooth test of $x$. Each
+coordinate $I$ is the integral along its leg of the corresponding
+distributional derivative of its primitive, in the sense of
+translated tests. The staircase Riemann sums on tests thus give
+the distributional integral of $v_1 A(e_1)+v_2 A(e_2)$ along the
+straight segment. Divide by $l$ and let $l\downarrow0$ to obtain
+\begin{equation}\label{eq:alinear}
+ A(v)=\sum_\nu v_\nu A(e_\nu).
+\end{equation}
+Here $e_\nu$ are spatial axes. It suffices to use a countable
+set of directions and tests for each comparison.
+
+We conclude, identifying spatial coordinates in the two grids, that
+\begin{equation}\label{eq:Atransform}
+ A'=H A H^{-1}-(\dd H)H^{-1}.
+\end{equation}
+Indeed the coordinate difference quotients of $U-I$ converge in
+$H^{-1/16}$, since the quotients of $I_v$ are averages of translates
+of $A(v)\in H^{-1/16}$ and the additive error tends to zero uniformly.
+For $H$ use $H\in C^{9/10}$, hence $\partial H\in H^{-1/5}$.
+Multiplication by $H$ and its translates and inverses is bounded on
+these negative spaces by duality and the fractional difference norm.
+Translates converge in any slightly smaller Hölder exponent. Apply
+\eqref{eq:gchange} and the ordinary difference product rule. This
+proves \eqref{eq:Atransform} without assuming pointwise derivatives of
+a random gauge.

@@ -1,0 +1,1236 @@
+\section{The finite jet recursion and the two mass subtractions}
+\label{formal:section}
+
+We first work with coefficients of the expansion at the trivial fields.
+There is no infinite series in the coupling to sum in this section.
+An exact block integration also has contributions from large fields and
+from its small-field Taylor remainder.  These require separate estimates.
+The purpose here is to determine precisely which coefficients the
+integration must reproduce and to bound them uniformly in the cutoff.
+We use the stationary construction and the Haar convention of
+\cite[\S\S8--9]{OAI}.  In three dimensions a power of the coupling
+already gives a strict improvement under a change of scale.  The
+exceptional dynamical coefficients beyond the classical action are two
+coefficients of the scalar mass.
+
+\subsection{Coefficient conventions}\label{formal:conventions}
+
+The bare scale is $m=n$, the terminal scale is $m=0$, and $u=n-m$
+is the number of steps already performed.  A prime denotes passage
+from $m$ to $m-1$.  Retain the polynomial in the exponent with the
+following sign and powers,
+\begin{equation}\label{formal:jet}
+ -\sum_{j,d}g^{2j-2} S_{j,d},\qquad
+       j\ge 0,\quad d+2j\le K_{\rm jet}.
+\end{equation}
+Here $K_{\rm jet}\ge 10$ is the fixed order $K$ of the expansion,
+distinguished in this section from the kinetic operator $K$.
+Let $S_j=\sum_d S_{j,d}$.  A fine link logarithm $A$, a scalar $h$
+and a vector source $\xi$ each have weight one.  The parameter
+$\rho=r^2$ and a scalar source $z$ have weight two.
+Each derivative on an external source adds one.  The weight of a
+monomial in these variables is $d$.  A spatial displacement or
+difference of a \emph{dynamical} field does not increase $d$.
+Its gain is measured separately by momentum moments.
+Use \(V=e^B,H\) for the coarse fields.  The native data transform as
+\begin{equation}\label{formal:rescale}
+ (g')^2=L g^2,\qquad \rho'=L^2\rho,\qquad
+ z'(y)=L^2 z(Ly),\qquad \xi'(y)=L\xi(Ly).
+\end{equation}
+All statements about coefficients treat $\rho,z,\xi$ as independent
+variables.  The condition $|h|^2=\rho$ will be imposed only for
+explicit tests.
+
+The bare $S_0$ is the Taylor expansion of the Wilson action
+\begin{align}
+ &\sum_p \tfrac12 c(U_p)^2+
+ \sum_{x,i}\tfrac12 |U_{x,i}h_{x+\widehat\imath}-h_x|^2
+ +\sum_x \lambda(|h_x|^2-\rho)^2 \notag\\
+ &\qquad-\sum_x z(x)|h_x|^2
+ -\sum_{x,i}\xi_i(x+\tfrac12\widehat\imath)
+       \cdot\operatorname{Im}(\overline h_x U_{x,i}h_{x+\widehat\imath}).
+ \label{formal:bare}
+\end{align}
+At that scale $S_j=c_{j,n}\sum_x |h_x|^2$ for $j=1,2$, with zero
+higher $S_j$.  A scalar independent of all fields and sources is
+immaterial.  We keep the classical vacuum convention under which the
+source-free $S_0$ vanishes at $U=1,\ h$ constant, $|h|^2=\rho$.
+Statements about a value on constant fields are statements per site.
+A term independent of the dynamical fields and depending on the sources
+is called a contact term.  At each step we record these terms separately,
+with their signs from \eqref{formal:jet}, and omit them from the next
+integration.
+
+\paragraph{Translation kernels.}
+Polarize every expression in its dynamical fields and its external
+sources, using symmetric arrays, including the coefficients of Taylor
+expansions in those arrays.  Positions $x_i$ of the $l$ dynamical
+arguments are their centers, namely the sites for scalars and the
+midpoints for links.  For $l>0$ put
+\[
+  c_X=l^{-1}\sum_i x_i,\qquad D_X=\max_{i,k}|x_i-x_k|_1 .
+\]
+A translation kernel specifies the types, colors and positions of
+the arguments up to one common integer translation.  All source jets
+are evaluated at $c_X$ after that translation.  In particular they
+are evaluated on the lattice cover before periodization.  A change
+of source location is implemented by Taylor's formula through the
+remaining weight.  For a source $f$ of weight $w$ the one-step rule is
+\begin{equation}\label{formal:taylor}
+ (\partial^\alpha f)(x)
+  =L^{-w-|\alpha|}
+    \sum_{\beta}\frac{(x/L-y)^\beta}{\beta!}
+                   (\partial^{\alpha+\beta} f')(y)
+\end{equation}
+as a truncated jet, with the sum taken through the remaining
+weight.  On an actual source the discarded Taylor
+remainder belongs in the exact integration estimates.  Jets
+translate by the group law through the retained grades, by the
+binomial identity.  Pure contacts can be recorded at an integer
+coarse cell using the same rule.  One can assign a translated
+calculation to the cell of a distinguished vertex and average such
+assignments over the signed coordinate group.  We use the same
+assignment at every step. In particular a source evaluated first
+at $x$, moved to $c_X$, and finally transferred to $y$ uses the
+displacement
+\[
+       (x-c_X)/L+(c_X/L-y)=x/L-y .
+\]
+The intermediate Taylor translation therefore has no effect
+through the retained grade even when all the dynamical legs
+used to define $c_X$ have subsequently been contracted. The
+contractions act only on the dynamical arguments and preserve
+grade after the coupling factors are included.
+
+For a kernel $T$ write
+\begin{equation}\label{formal:norm}
+ |T|_\sigma=\sum_{X} (1+D_X)^4 e^{\sigma D_X}|T[X]|.
+\end{equation}
+The sum uses one representative with the initial site of the first
+argument at the origin.  It includes all discrete types and the
+absolute values of the scalar color components.  Symmetrizing and
+changing the distinguished argument preserve this bound.  For $l=0$
+use the sum over scalar coefficients.  A fixed positive decrease of
+$\sigma$ absorbs any fixed additional moments.  The exponent four
+in \eqref{formal:norm} allows the large-$L$ contraction below even
+when the available exponential width is small.
+Constants $C_L,c_L>0$ can depend on the fixed order and block data.
+The constants in choosing $L$ will be specified separately.
+
+\paragraph{Statement of the coefficient result.}
+Let
+\[
+ \Delta(p)=4\sum_{i=1}^3\sin^2(p_i/2),\qquad
+ I_3=\int_{[-\pi,\pi]^3}\frac{1}{\Delta(p)}
+                        \,\frac{d^3p}{(2\pi)^3} .
+\]
+This number is finite and strictly positive.  For $j=1,2$ define
+$c_{j,m}$ by evaluating the scalar quadratic part of $S_{j,2}$ on
+constant $h$ at zero sources and $\rho=0$, with coefficient
+$c_{j,m}|h|^2$ per site.  Thus there is no factor $1/2$ in this
+definition.
+
+\begin{theorem}[Formal coefficients]\label{formal:main}
+Use the stationary and Gaussian prescription below, with the free
+data of Propositions~\ref{flat:prop} and~\ref{flat:gap}.
+For fixed $K_{\rm jet}$ and all sufficiently large odd $L$, the two
+terminal conditions $c_{1,0}=c_{2,0}=0$ have a unique solution
+within the specified bare family.  It has the following properties.
+\begin{enumerate}
+\item The classical quadratic kernel is the free kernel at depth $u$.
+The classical local Taylor tests through total spatial weight four
+are those of \eqref{formal:bare}.  At every homogeneous weight the
+source-free classical action is stationary on the flat constant
+vacua.
+\item There is a bounded sequence $C_u$ depending only on the
+classical, source-free data and a number $f_{2,\infty}$ such that
+\begin{align}
+ c_{1,m}&=-C_{n-m}+L^{-m} C_n,\qquad C_0=(3+12\lambda) I_3 ,
+ \label{formal:mass1}\\
+ |c_{2,m}|&\le C_L(1+m),\qquad
+ c_{2,n}=-n f_{2,\infty}+O_L(1).
+ \label{formal:mass2}
+\end{align}
+In particular the bare potential has a positive well radius squared
+for large $n$.
+\item There is a width $\sigma>0$, independent of $n,m$, at which all
+retained dynamical coefficients with $j=0,1$ are bounded by $C_L$.
+All other coefficients, including the recorded contacts of a single
+step, are bounded by $C_L(1+m)^{C_L}$.  For fixed $m$ the coefficients
+converge as $n\to\infty$ at a positive width.  The single-step contacts
+with $j=1,2$ are bounded uniformly.  The only source contacts with
+$j+d\le 4$ are multiples of $z$ and $\sum_i|\xi_i|^2$ at $j=1,2$.
+\end{enumerate}
+\end{theorem}
+
+This is a result about a finite coefficient recursion.  In particular
+the terminal conditions govern coefficients of the prescribed
+polynomial and need not be conditions on the full terminal density.
+
+
+\subsection{The stationary and Gaussian prescription}\label{formal:map}
+
+Use the analytic branch of the predictors of
+Lemma~\ref{energy:profiles} and suppress the radial cap in its germ
+at zero.  For the moment work on a large periodic lattice with
+one translated choice of internal tree.  With $Q_{e'}$ and $P_y$
+the predictions of $V_{e'}$ and $H_y$, set
+\[
+ \mathcal B=S_0+
+       \frac{\kappa}{2L}\left\{\sum_{e'}c(V_{e'}Q_{e'}^{-1})^2
+                          +\sum_y |H_y-P_y|^2\right\}.
+\]
+The conditional integration variables are all the fine scalar
+coordinates and the non-tree link coordinates.  Denote them together by
+$a$ in either of two charts.  One can use ordinary logarithms on the
+non-tree links and $h$ on sites, or relative coordinates
+$U_e=e^{a_e}\bar V_e,\ h_x=a_x+\bar H_x$ using the copied fields
+of the local energy estimate.  Write $j_{\rm H}(a)$ for the
+product of exponential-coordinate Haar Jacobians in the chosen
+chart, divided by their value at zero.
+
+The quadratic part is exactly the conditional problem in
+Proposition~\ref{flat:gap}.  There is a unique stationary series
+$a_\circ$ at the origin, obtained by solving
+$\partial_a\mathcal B=0$ successively in weight.  At each order the
+matrix to invert is the same positive slice Hessian $\mathcal A$ at
+zero.  Its inverse has exponential decay uniformly at fixed $L$.
+The first-order \emph{absolute} fine fields are
+$A_{\rm tr}(B,H)$, including the rooted gauge correction of
+Section~\ref{flat:tree}.  In particular they do not depend at this
+order on the external sources.  The classical output is
+\begin{equation}\label{formal:tree}
+                  S'_0=L\,\mathcal B(a_\circ).
+\end{equation}
+Here and in every output, express the parameters by
+\eqref{formal:rescale} and use \eqref{formal:taylor}.  The value of the
+quadratic form after the substitution is $(2L)^{-1}\langle
+(B,H),K'(B,H)\rangle$ before the prefactor in \eqref{formal:tree}.
+This gives the asserted quadratic kernel inductively.
+
+For example, the one-loop output, up to field-independent constants, is
+\begin{equation}\label{formal:loop}
+ S'_1=S_1(a_\circ)+\tfrac12
+       \log\det \partial_a^2\mathcal B(a_\circ)-\log j_{\rm H}(a_\circ).
+\end{equation}
+The Hessian is in the integration coordinates with $(V,H)$ held
+fixed.  At all orders take the negative logarithm of the conditional
+integral, relative to product Haar and scalar Lebesgue measures on
+the \emph{output} lattice.  Noise normalizations are independent of
+the prescribed fields, hence do not change the coefficients in
+question.  Only the formal expansion of this rule is needed here.
+
+\paragraph{A finite rule for that expansion.}
+Shift the integration variables by the linear stationary solution
+and add $g Z$, with $Z$ centered real Gaussian of covariance
+$\mathcal A^{-1}$.  The completed quadratic and its Gaussian determinant
+are accounted for separately.  Expand the negative logarithm of the
+remaining Gaussian expectation in joint cumulants.  A cumulant with
+$v$ vertices from the remaining action carries $(-1)^{v+1}/v!$.
+Use the term $-\log j_{\rm H}$ as a one-loop vertex.  To see the
+grading directly, assign $g$ weight one and scale every field,
+parameter and source jet by its indicated weight.  After substitution
+a vertex from $S_{j,d}$ has order $d+2j-2$ in the scaling parameter,
+including its multiplier.  Every remaining vertex has positive order.
+There are no input vertices with a single dynamical leg.  Indeed the
+central gauge element $-1$ rules out one scalar, while a single
+adjoint leg cannot give an invariant linear form under constant
+left rotations.  These symmetries hold initially and are preserved
+as proved below.  Field-independent factors have been set aside.
+Consequently only finitely many terms occur at each retained grade.
+Wick's formula and the cumulant identity keep just the connected
+pairings, since a pairing with several components contributes the
+product of its restrictions and is removed by the logarithm.
+For a connected pairing with $e$ contractions, including
+self-contractions, the outgoing loop index and the weight of
+the remaining fields satisfy
+\begin{align}
+ j_{\rm out}&=\sum_{\alpha=1}^{v} j_\alpha+e-v+1 ,
+ \label{formal:loopindex}\\
+ d_{\rm out}+2j_{\rm out}-2
+    &=\sum_{\alpha=1}^v(d_\alpha+2j_\alpha-2)
+                        +\text{added source derivative orders}.
+ \label{formal:grade}
+\end{align}
+Here the block-penalty vertices beyond the quadratic have $j_\alpha=0$.
+The factor converting $g^{2j-2}$ to $(g')^{2j-2}$ is $L^{1-j}$.
+Since $e\ge v-1$, no negative loop index appears.
+
+The stationary formulas follow also by shifting to the full
+$a_\circ$ and using the full classical Hessian there.  In that
+expansion each remaining classical vertex in $Z$ has at least
+three legs.  A connected tree of such vertices cannot have all
+its legs paired.  At index one only the determinant, the
+logarithmic Jacobian and the uncontracted $S_1$ contribute.
+This gives \eqref{formal:tree} and \eqref{formal:loop}.
+
+\paragraph{Independence of coordinates and slices.}
+Here are details ensuring that the algebraic prescriptions represent
+the same finite coefficients.  For fixed period take analytic
+representatives of the input to the retained orders, and in a small
+chart insert a smooth cutoff identically one near the origin.  For
+real input close to zero the sliced Hessian remains strictly positive
+in this chart.  Scale the external variables and $g$ as above, fixing
+the positive leading factor of $g$.  After scaling the fine coordinates,
+the expansion of the integral follows by differentiating a Gaussian
+integral a finite number of times.  More explicitly, after removing
+constants the scaled classical action is bounded below by
+$c|Z|^2-C$ there, by Taylor's formula and positivity, and the other
+terms are bounded at fixed period.  Differences of cutoffs, or their
+derivatives, away from the central chart have exponentially small
+integrals.  Taylor's formula with integral remainder for the classical
+part through order one removes the apparent negative powers of the
+scaling parameter.  Successive derivatives of the resulting integrand
+are bounded by a polynomial in $|Z|$ times $\exp(-c'|Z|^2)$ on this
+small chart.  This proves the finite rule.  The same expansion after
+shifting to the full stationary point is legitimate by the implicit
+function theorem.  The argument can be made before Taylor reanchoring
+of sources, with independent small external data, followed by
+\eqref{formal:taylor}.  The latter is an algebraic substitution
+preserving the filtration.  Within a fixed total grade, varying
+the positive leading factor of $g$ separates the indices $j$ by
+their powers $2j-2$.  In particular no estimate uniform in the
+period on these chart integrals is needed.
+
+A change between two rooted tree slices is obtained by gauging
+along the second tree starting at its root.  It preserves the
+conditional integrand for gauge-invariant inputs.  The induced
+product measure is the same, since fixing arbitrary tree links
+and then setting them to one uses left and right Haar translations
+on the other links and orthogonal maps on the scalar coordinates.
+Equivalently, integrating the removed independent Haar tree links
+gives one in either slice.  This identity for invariant test
+functions gives the equality of the corresponding local quotient
+measures, by lifting a test from a slice along the rooted orbits.
+The local change of slices and its inverse are analytic at the
+origin.  The cutoff argument therefore proves independence of the
+formal coefficients.  The same reasoning with the transformation
+constant on each block gives gauge invariance in the output
+variables.  Signed permutations of the axes may change the choice
+of trees.  The equality for the transformed slice restores their
+symmetry.  The right action on $h$ with the associated rotation of
+$\xi$ also preserves the integral.  All these assertions pass to
+the retained jets.  In particular the output inherits the absence
+of a single dynamical leg.  For arbitrary iterative depth, the next
+subsection supplies local gauge-invariant representatives for use
+in this argument.
+
+
+\subsection{Bounds on one step and existence of local representatives}
+\label{formal:one}
+
+\begin{lemma}\label{formal:continuity}
+For fixed $L$ the nonconstant coefficient operations at a single
+step, on inputs bounded at a positive width, are bounded and
+Lipschitz on bounded sets at some smaller positive width.  Bounds
+are polynomial in the incoming coefficient norms, with the flat
+operators held in their specified classes.  The result on the
+cover follows by using cover kernels in the connected contractions.
+If periodized cover inputs are used on a torus of coarse period
+$T$, the error relative to periodizing the answer from the cover
+is bounded per anchor by a polynomial in those norms times
+$C_L e^{-c_L T}$, for the fixed input width.  This also holds for
+any fixed collection of position moments.
+\end{lemma}
+
+\begin{proof}
+The slice covariance is a restricted inverse of the quadratic
+operator in Proposition~\ref{flat:gap}, using the full non-tree
+slice.  The bare relative-coordinate changes and the analytic
+predictors have finite stencils at fixed $L$.  A repeated implicit
+solution for $a_\circ$ uses only the slice covariance and finite
+derivatives of the input and predictor germs.  Alternatively, the
+finite Gaussian rule uses the linear stationary column and this
+same covariance.  All propagators and columns have exponential
+row and column bounds, in coarse units for a mixed kernel, at
+some rate $c_L>0$.  Their differences obey the same bounds with
+the difference norms, by the inverse identity for the covariance.
+
+In a connected contraction fix one coordinate of a vertex, or a
+retained external leg.  Sum the labels of that vertex using the
+exponentially weighted sums, and pass along a spanning tree of
+the contraction to fix one coordinate of each next vertex.
+The other connecting lines are bounded by their absolute row
+bounds.  An anchored calculation has at most $L^3$ choices of
+fine residue at its first coordinate, apart from a bounded number
+of types.  The diameter of the result in coarse units is at most
+the sum of the individual diameters and connecting lengths plus
+a fixed constant per vertex.  Extra source shifts, reanchoring
+distances and the polynomial in \eqref{formal:norm} are absorbed
+at a smaller exponential rate.  The finite counts in
+\eqref{formal:grade} prove the claimed bounds.  Replacing one
+factor at a time proves the difference estimate.
+
+For the periodic statement, linear inverses on a repeated tree
+slice are the periodizations of the cover inverses, by multiplication
+and uniqueness.  Lift a connected diagram along its spanning tree.
+Every discrepancy with a cover contraction requires a nonzero winding
+around a cycle, or an ambiguity of a lift longer than a fixed fraction
+of the period.  Such diagrams contain a total length at least
+$cT$, counting the vertex diameters and line lengths, since there
+are only boundedly many factors.  The remaining exponential
+weights give the stated error.  Source Taylor labels are lifted
+along with the diagrams.  In a chart of diameter less than a
+fixed small fraction of the period their relative positions
+coincide, and in the other terms the same estimate absorbs the
+Taylor powers.  In particular one must retain the lifted labels
+of paths in kernels with coinciding physical endpoints.
+\end{proof}
+
+\begin{lemma}[Local realization of the jets]\label{formal:local}
+At each fixed finite depth the dynamical jets have representatives
+which are sums of translations of gauge-invariant local analytic
+germs.  They can be chosen with an absolutely summable exponential
+weight in their support radius, including any fixed finite number
+of derivatives at zero.  The source locations and all transport
+paths count in the radius.  This assertion gives existence at
+some positive width, which here may depend on the depth.  The
+\emph{canonical translation kernels} will have a common positive
+width by the contraction argument below.
+\end{lemma}
+
+\begin{proof}
+Use induction starting with \eqref{formal:bare}.  The germs may
+first use source locations before Taylor reanchoring.  We require a
+common sufficiently small complex ball in the link, scalar and
+source coordinates at the given depth.  The weighted sum on that
+ball can be used to estimate all fixed derivatives on a smaller
+one.  Products at a shared site preserve these properties at a
+smaller width.  Indeed the radii add up to a fixed geometric
+factor and there are at most polynomially many ways to place one
+support of a specified radius over a site.
+
+Use relative tree coordinates as above.  Under a coarse gauge
+transformation extended constantly through each fine block, they
+transform linearly, in the adjoint representation at the initial
+block of a link and by left multiplication at the block of a site.
+Let $W_0=\mathcal A^{-1/2}$ in these coordinates at zero.  It is
+exponentially summable by Proposition~\ref{flat:gap}.  Its entries
+are scalar in color, separately in the two spaces.  Obtain $W(V)$
+by transporting each entry along a shortest path between the
+assigned coarse sites in the corresponding representation.  Use
+reverse paths for transposed entries.  This yields a covariant
+symmetric matrix at real fields.  Its row and column bounds persist
+on a complex ball about the identity.  In fact a path of length
+$s$ there grows at most as $(1+C\max|B|)^s$.  The difference from
+$W_0$ tends to zero in those bounds on shrinking the ball, so
+$W(V)$ stays invertible.
+
+Write $J_0$ for the derivative of $\mathcal B$ at zero
+\emph{relative} coordinate, with prescribed fields left arbitrary.
+It is a sum of covariant local germs.  The change
+\[
+     a=b_0+g W(V) Z,\qquad
+     b_0=-W(V)W(V)^t J_0
+\]
+is covariant if $Z$ is an independent standard Gaussian field in
+the relative-coordinate spaces.  Here $b_0$ starts at degree one,
+and its linear part is precisely the relative stationary column.
+Take out $\mathcal B(b_0)$ and use
+\[
+ \mathcal B(b_0+gWZ)-\mathcal B(b_0)-\tfrac12 g^2 |Z|^2
+\]
+in the classical interaction.  This sum starts in degree three
+when the weight of $g$ is one.  The finite rule therefore still
+applies.  In taking any fixed coefficient of $g$, the required
+$Z$-derivatives are finite in number.  Truncate the substitutions
+of $b_0$ in these derivatives by Taylor expansion in $a$ at zero
+relative coordinate, to the orders needed in the external fields.
+This truncation is covariant since $a$ transforms linearly.
+All resulting products have the asserted local representations
+by induction.  The covariance of $Z$ contracts coordinates at
+identical positions in identical representations, producing
+invariant germs, and connectedness gives the exponential support
+sum.  One can first truncate the cumulant count using the order
+of the \emph{sum} of the classical interaction and only then split
+its terms.  Individual local summands need not have the same
+order of vanishing.
+
+For completeness, the Jacobian $\log\det W(V)$ has the same
+local property.  The real spectrum of $W_0$ lies in a compact
+subinterval of $(0,\infty)$.  Choose $\gamma>0$ so that
+$D=I-\gamma W(V)$ has operator norm at most $\theta<1$ on a
+sufficiently small complex ball.  This bound holds for every
+principal restriction.  Conjugation by $\exp(s\,\operatorname{dist}
+(\cdot,x))$ changes the norm by $O_L(s)$ uniformly in the
+restriction, by the exponential row and column sums.  Take $s>0$
+small enough to keep the new norm at most $\theta'<1$.  For each
+$x$ form the diagonal trace of
+\[
+  \log W=-\log(\gamma) I-\sum_{k\ge1}D^k/k
+\]
+on successive balls around $x$.  The difference at radius $R$
+from a larger restriction is bounded by $C_L e^{-s R}$.
+Indeed in a power $D^k$ telescope the restrictions at the first
+step outside the ball.  The segment from $x$ to the exterior
+has operator bound $e^{-s R}(\theta')^i$ for length $i$ by
+weighted conjugation, and the other segment costs
+$(\theta')^{k-i}$.  Sum at most $k$ possibilities and the factor
+$1/k$.  All retained paths stay within a fixed multiple of the
+radius plus one.  Each restricted diagonal trace is gauge
+invariant under simultaneous endpoint transformations, and the
+successive differences give the desired local sum.  Cauchy bounds
+on a smaller ball give the corresponding derivative estimates.
+A torus calculation has the same cover limit, either by this
+localization or by expanding
+$\operatorname{Tr}\log(I+W_0^{-1}(W-W_0))$ to the fixed order.
+
+This is a change of coordinates in the finite rule.  Its
+coefficients thus agree in the cover limit with the previous
+prescription by Lemma~\ref{formal:continuity}.  Evaluating finite
+contact terms at shifted source positions and symmetrizing the
+representatives do not change this conclusion.  The induction
+uses exact invariant representatives before source Taylor
+expansion.  Dropping higher grades or reanchoring the jets there
+cannot affect any subsequent retained grade, by
+\eqref{formal:grade}.
+\end{proof}
+
+
+\subsection{Taylor tests and the classical action}\label{formal:tests}
+
+A smooth test at parameter $\theta$ samples $A_i,h$ as in
+Lemma~\ref{energy:profiles}, with
+\[
+ \rho=\theta^2 R_0,\qquad z(x)=\theta^2 Z_0(\theta x),\qquad
+ \xi_i(x)=\theta X_i(\theta x).
+\]
+Use the symbols $f_i,u_0$ for the smooth link and scalar profiles,
+respectively.  A Taylor test of order $b$ means the coefficient
+of $\theta^b$ in the spatial average, using $\theta^3$ times the
+lattice sum on compactly supported profiles.  We may equivalently
+use smooth periodic profiles with integral cell counts and divide
+by the volume in profile coordinates.  Subtract the field-independent
+vacuum for compact support.  In either case the tests are obtained
+by Taylor expansion about a common point and integration of the
+resulting density.  For example, the difference between the sum
+and integral of any of the resulting smooth compactly supported
+densities, in the normalization just described, is $O(\theta^M)$
+for every fixed $M$.  This follows by Fourier expansion of the
+periodization and repeated integration by parts.  For kernels of
+unbounded support, at each fixed relative placement the derivatives
+and the required support volumes grow at most polynomially in the
+diameter, so the exponential weight justifies the calculation.
+
+\begin{lemma}[Reading a test as moments]\label{formal:moments}
+Fix the loop index and take the part with at least one dynamical
+argument.  The vanishing of all Taylor tests through order $b$ is
+equivalent to the vanishing of every position moment through order
+$b-d$ of each canonical kernel of weight $d\le b$, with all discrete
+types, including external derivative labels, fixed.  The moments
+are in the relative positions $x_i-x_1$.
+\end{lemma}
+
+\begin{proof}
+Polarize and test on plane waves with momenta $p_i$ in the
+dynamical slots and $k_s$ in the source slots.  The total momentum
+is zero.  These tests follow from compact ones by taking a cutoff
+equal to one on a large cube and of bounded derivatives on its
+fixed-width collar, then dividing by the volume and taking the
+limit.  Complex plane waves follow by multilinearity.  At fixed
+source powers the contributions to the Taylor symbols are
+\[
+ \left(\prod_s (i k_s)^{\alpha_s}\right)
+  \frac{1}{a!}\sum_X T[X]\,
+       \left(i\sum_i p_i\cdot(x_i-c_X)\right)^a ,
+                  \qquad d+a\le b.
+\]
+Indeed the phase of all the source locations is evaluated at
+$c_X$.  Write $q_i=p_i-l^{-1}\sum_j p_j$.  Then
+$\sum_i p_i\cdot(x_i-c_X)=\sum_{i>1}q_i\cdot(x_i-x_1)$,
+and all the $q_i$ for $i>1$ and all the $k_s$ are independent.
+The coefficients of this polynomial give precisely the stated
+moments.  The symmetric convention for the arrays takes care of
+identical legs, and different powers of $R_0$ can be tested
+separately.  Conversely the same formula, or Taylor expansion
+and integration by parts, shows that vanishing moments imply
+the vanishing integral identities.
+\end{proof}
+
+\begin{lemma}[Stationary fields on smooth profiles]\label{formal:profiles}
+The classical Taylor tests below order four vanish.  The density
+for the tests at order four is
+\begin{align}
+ \mathcal L={}&\tfrac12\sum_{i<k}
+       |\partial_i f_k-\partial_k f_i+[f_i,f_k]|^2
+    +\tfrac12\sum_i |D_i u_0|^2+\lambda(|u_0|^2-R_0)^2
+ \notag\\[-1pt]
+ &\hspace{8mm} -Z_0 |u_0|^2
+     -\sum_i X_i\cdot\operatorname{Im}(\overline{u_0}D_i u_0),
+            \qquad D_i u_0=\partial_i u_0+f_i u_0 .
+ \label{formal:lag}
+\end{align}
+For output fields given by the same profiles at $L\theta$,
+the stationary fine fields in a root-preserving gauge agree with
+the samples at $\theta$ up to $O_L(\theta^3)$ in supremum norm,
+at each fixed depth.  This assertion through the indicated orders
+is an assertion on finite germs.  It holds uniformly in depth when
+the coefficient bounds below are used.
+\end{lemma}
+
+\begin{proof}
+Expansion of \eqref{formal:bare} gives \eqref{formal:lag}.
+In particular the leading edge term in the source current is
+$\theta^3\operatorname{Im}(\overline{u_0}D_i u_0)$, since
+$\overline{u_0}u_0$ is real.  Suppose the assertion on tests holds
+at the input.  On its smooth sample the first variation at each
+site or bond is $O_L(\theta^3)$.  For the kinetic part this follows
+from its second-order momentum zero and for weight three from the
+zero constant moment in Lemma~\ref{formal:moments}.  Differentiating
+removes one field weight and all higher terms then satisfy the
+bound directly.  This argument uses absolute summability with
+moments and also applies to differentiated source terms.
+
+The predictor mismatches are $O_L(\theta^3)$ by
+Lemma~\ref{energy:profiles}, so the same first variation bound
+holds for $\mathcal B$.  Bring the sampled fine field to its
+tree slice by fixing the roots and transforming along the tree
+links.  This is a gauge change of size $O_L(\theta)$.  For
+the variation one may hold this transformation fixed, and the
+sliced residual is still $O_L(\theta^3)$.  The inverse of the
+degree-zero Hessian has bounded row sums at fixed $L$.
+Solving the implicit equation through order two gives zero
+correction to these orders.  Thus in the original gauge the
+stationary field has the asserted expansion.  Equivalently, at
+each fixed depth one can use the ordinary implicit solution in
+a sufficiently small ball, by the row bounds on its Hessian and
+its derivatives.  Uniform estimates of the retained formal
+coefficients require only the finite solution in degrees.
+
+Replacing the sampled fields by the stationary ones now costs
+$O_L(\theta^6)$ per site in $\mathcal B$, by the first variation
+bound and the bounded second variation.  The penalty on the
+samples has this order already.  The same calculation applies
+to the integrated tests, using periodic profiles or exponential
+tails beyond the support.  One factor $L$ comes from
+\eqref{formal:tree} and $L^3$ from the number of fine sites per
+coarse site.  Since the new profile parameter is $L\theta$,
+the factor $L^4$ preserves exactly \eqref{formal:lag}.
+Taylor shifts of the external data through the retained orders
+implement this comparison by \eqref{formal:taylor}.
+\end{proof}
+
+\paragraph{Constant vacua.}
+More holds at zero sources.  The fine vacuum $U=1$, constant $h$
+with $|h|^2=\rho$ predicts $V=1,H=Lh$ exactly as a germ.
+If at the input all dynamical first variations and the value of $S_0$
+vanish on these vacua, this is also a conditional stationary
+point, and is the stationary solution by uniqueness.  The first
+variation of its stationary value is the partial variation
+with respect to the prescribed fields, which vanishes since
+the penalty is zero.  The value is zero as well.  The induction
+starts at \eqref{formal:bare}, and scaling $h$ and $\rho$ with
+weights one and two separates the homogeneous statements, to
+orders $d$ in value and $d-1$ in derivative.  Moreover the
+scalar-only weight-four value on \emph{every} constant field
+is $\lambda(|h|^2-\rho)^2$ by \eqref{formal:lag}.  There is no
+classical source contact.  At prescribed $V=1,H=0$ the fine
+solution $U=1,h=0$ is stationary for arbitrary sources, by the
+absence of a single dynamical leg.
+
+\begin{remark}\label{formal:off}
+One can see the fourth-order scalar assertion directly before
+translation summation.  Write $\mathcal B_d$ for homogeneous
+pieces and $a_1$ for the first-order solution.  The weight-four
+value before multiplication by $L$ is
+\[
+ \mathcal B_4(a_1)-\tfrac12\langle
+ \partial_a\mathcal B_3(a_1),\mathcal A^{-1}
+                              \partial_a\mathcal B_3(a_1)\rangle .
+\]
+At $B=0$ and constant $H$ the gradient in the second term
+vanishes even off the vacuum shell.  The cubic input has zero
+constant moment, and the noise mismatch is zero with
+$P_h H=H/L$.  In the scalar sector the first term at $B=0$
+is the inherited scalar quartic evaluated at $P_h H$.
+For an affine variation $\dot H$, one has
+$P_h\dot H(x)=\dot H(x/L)/L$ by \eqref{flat:affine}.
+Consequently the first variation of the difference between the
+pulled-back on-site potential and the new on-site potential
+vanishes at constants for affine variations when grouped in
+centered $L$-blocks.
+\end{remark}
+
+
+\subsection{A contraction uniform in the chosen width}\label{formal:contraction}
+
+Order the dynamical coefficients first by $j$ and within each $j$
+by $d$.  The classical quadratic kernel is already determined.
+At every other position one has
+\begin{equation}\label{formal:tri}
+ S'_{j,d}=\mathcal P_{j,d}^{(u)} S_{j,d}+\Gamma_{j,d},
+\end{equation}
+where $\Gamma_{j,d}$ uses only earlier positions and the prescribed
+block data.  In $\mathcal P_{j,d}^{(u)}$ replace each of the $l$
+fields by the \emph{centered} linear column $A_0$ of
+Proposition~\ref{flat:prop}, sum the fine residues and translate
+to coarse units.  Include the factor $L^{1-j-(d-l)}$.  Its
+first part comes from the coupling and the second from the
+undisplaced source and parameter weights in \eqref{formal:rescale}
+and \eqref{formal:taylor}.
+
+Indeed \eqref{formal:loopindex} and \eqref{formal:grade} show
+that a term at the same position $(j,d)$ can contribute only
+by linear substitution with no added derivatives and no
+contractions.  The initial column in this assertion is
+$A_{\rm tr}=A_0+d_0\phi$ for the link part and $P_h$ for the
+scalar part.  To see that centering changes only the forcing
+in \eqref{formal:tri}, apply the fine gauge transformation
+$\exp\phi$ to these fine fields in the \emph{incoming} action
+$S_j$.  Its linear effect removes $d_0\phi$, leaving the scalar
+unchanged at linear order.  The higher parts of the change
+in degree $d$ involve only $S_{j,e}$ for $e<d$.
+The transformation need not fix the roots, since it is applied
+only in the gauge-invariant input action.  Lemma~\ref{formal:local}
+and the graded gauge identities justify this use of the full $S_j$.
+The resulting additions to $\Gamma_{j,d}$ obey
+Lemma~\ref{formal:continuity}, since $\phi$ has exponentially
+summable rows at fixed $L$.
+
+\begin{lemma}[Diagonal estimate]\label{formal:diagonal}
+Let $0\le s\le4$ be an integer.  Suppose every moment of $T$
+through order $s-1$ vanishes, with the convention of no
+conditions for $s=0$.  For $0<\sigma\le\sigma_*$ one has
+\begin{equation}\label{formal:cent}
+ |\mathcal P_{j,d}^{(u)} T|_\sigma
+   \le C_{K_{\rm jet}} L^{4-j-d-s} |T|_\sigma .
+\end{equation}
+Here $C_{K_{\rm jet}}$ and $\sigma_*>0$ are independent of
+$L,u$ and of the choice of $\sigma$ in this range.  Other
+fixed filter and type parameters are implicit in these constants.
+\end{lemma}
+
+\begin{proof}
+Fix the argument types and write $x_i=n_i+t_i$, where $n_i$
+is integral, $t_i$ is the center offset of the type and $n_1=0$.
+A common fine translation is the sum of one of $L^3$ residues
+and an integer multiple of $L$ in each direction.  For a residue
+$z_0$, use the product kernel
+\[
+       \prod_{i=1}^l A_0(z_0+n_i+t_i,y_i)
+\]
+with the indicated output types at $y_i$.  Summing all $y_i$,
+including $y_1$, accounts for the common multiples of $L$ in
+the first translation, when measuring the output norm per
+anchor.  Distances to the corresponding scaled fine positions
+control $D_Y$ up to $D_X/L$ by the triangle inequality.
+Thus the product has output weighted sum bounded by
+\[
+      C_{K_{\rm jet}} L^{-l}
+                  (1+D_X/L)^4 e^{\sigma D_X/L}.
+\]
+For the moment gain, subtract the discrete Taylor polynomial in
+the integer displacements $n_i$, $i>1$, at zero through total
+degree $s-1$.  These terms disappear by the moment conditions
+since the offsets $t_i$ are fixed.  One can use the basis
+$\prod_\alpha\binom{n_\alpha}{b_\alpha}$ with coefficients
+the corresponding forward differences at zero.  For
+$1+D_X\le 2L$ the remainder costs at most
+\[
+        C_{K_{\rm jet}} L^{-l-s}(1+D_X)^s
+\]
+in the same output norm.  To verify this, in one integer
+direction telescope $f(n)-f(0)$ into consecutive forward
+differences, reversing the sum for $n<0$.  Applying this
+recursively to the differences yields the indicated binomial
+polynomials and at most $C_s(1+|n|)^s$ terms at difference
+order $s$.  Apply the one-dimensional expansion successively
+to the other directions with the remaining total order, stopping
+on every remainder.  Every resulting difference has total
+order $s$, and uses fine coordinates within $C_{K_{\rm jet}}L$
+of the common origin.  The difference bound in
+Proposition~\ref{flat:prop} applies since $J-2\ge4$.
+It gives a factor $L^{-1}$ per difference, with the same
+mixed-distance row bounds.
+
+If $1+D_X>2L$, use the unsubtracted bound and estimate the
+subtractions at their common origin by
+$C_{K_{\rm jet}} L^{-l}(1+D_X/L)^{s-1}$ when $s>0$.
+Here $(1+D_X/L)^4\le C L^{-s}(1+D_X)^4$.
+Thus in both cases the output sum is bounded by
+$C_{K_{\rm jet}} L^{-l-s}(1+D_X)^4 e^{\sigma D_X}$.
+Only the exponential rate in the mixed rows sets an upper
+bound on $\sigma_*$.  Summing residues and multiplying by
+$L^{1-j-(d-l)}$ proves \eqref{formal:cent}.
+\end{proof}
+
+\paragraph{Which moments are absent.}
+For each $d\ge3$ the difference of the classical kernel and
+the corresponding bare one has vanishing moments through
+$4-d$ by Lemmas~\ref{formal:moments} and~\ref{formal:profiles}.
+For $j=1,2$ the weight-two kernel, with zero sources, has no
+mixed scalar and link term by the gauge center.  The constant
+moment of the link quadratic is zero.  In fact its symbol $M(p)$
+annihilates the gauge gradient by the linearized gauge identity,
+so that taking the first derivative of $M(p)q(p)=0$ at $p=0$
+gives $M(0)=0$ on all three link directions.  Here $q_i(p)$
+is the forward difference multiplier.  The scalar quadratic at
+zero momentum is a multiple of $|h|^2$ by the transitive action on
+the unit sphere, and this is exactly $c_{j,m}|h|^2$.
+All first moments of the two quadratic kernels vanish by spatial
+inversion in midpoint coordinates.  The weight-three kernel at
+$j=1$ has zero constant moment.  Under simultaneous reversal
+of all axes the sign at zero momentum is $(-1)^d$, since the
+number of scalar fields is even and each link, vector source
+and external derivative is odd.  This argument includes
+spatially varying sources through their jet labels.
+
+Consequently define the unknowns in \eqref{formal:tri} by
+subtracting the bare classical kernels for $j=0$ and the
+zero-momentum scalar masses at $(j,d)=(1,2),(2,2)$.
+Use $s=\max(0,5-j-d)$ in \eqref{formal:cent} on these unknowns
+and their differences.  For all remaining positions no
+subtraction is needed.  Every such diagonal estimate is at
+most $C_{K_{\rm jet}}/L$.  We take $L$ large enough that this
+is at most $\gamma<1/2$.  The choice is made before any
+losses of width in the nonlinear operations.  This order of
+choices is important for the repeated step.
+
+\paragraph{Mass recursion.}
+For an input on-site mass $\sum_x |h_x|^2$ the output constant
+moment follows by $P_h H=H/L$ on constant $H$.  A scalar kernel
+with zero constant moment yields no constant scalar term
+under this substitution.  The same is true for link kernels
+since $A_0$ does not mix the two sectors.  Thus
+\begin{equation}\label{formal:massrec}
+ c_{1,m-1}=L c_{1,m}+f_1(u),\qquad
+ c_{2,m-1}=c_{2,m}+f_2(n,m).
+\end{equation}
+The number $f_j$ is the scalar constant moment of
+$\Gamma_{j,2}$ at the indicated step.  It depends only on
+strictly lower loop indices.  In particular $f_1$ depends
+only on the classical data.  Subtracting the output on-site
+mass from the full weight-two kernel leaves the same diagonal
+map on the zero-moment remainder, with extra forcing obtained
+from the prescribed incoming mass.  This accounts for the
+possible change of its full position kernel away from zero
+momentum.
+
+
+\subsection{Evaluation of the leading counterterm}\label{formal:landau}
+
+The first coefficient in \eqref{formal:massrec} admits a useful
+determinant identity.  It proves the sign at the bare scale without
+having to compute the gauge-dependent part of each block separately.
+
+At depth $u$ use the \emph{classical} source-free action, set
+$\rho=0$ and take $U=1$, $h=t\,1$ with $t$ a real formal variable.
+For $p\ne0$ let $\mathcal D_u(t,p)$ be its Hessian in the
+Landau coordinates $q(p)^* A=0$ with all scalar directions retained.
+Define the number
+\begin{equation}\label{formal:C}
+ C_u=\frac12\int_{[-\pi,\pi]^3}
+       [t^2]\log\det\mathcal D_u(t,p)\,\frac{d^3p}{(2\pi)^3}.
+\end{equation}
+The brackets mean extraction of the Taylor coefficient, including the
+factor $1/2$ if expressed by the second derivative.  This is a
+coefficientwise integral over nonzero momenta.  No massless
+finite-volume determinant at zero momentum is used.
+
+To verify integrability, write the compressed Hessian as
+$D_0+tD_1+t^2D_2+\cdots$.  One has $D_0\ge c\Delta(p)I$
+by Proposition~\ref{flat:prop}, $|D_1|\le C_L |p|$ by the vanishing
+constant moment at weight three, and $|D_2|\le C_L$ by the
+weight-four bound.  At fixed depth these estimates follow from
+Lemma~\ref{formal:continuity} and the Taylor tests.  They are
+uniform once the classical recursion below has been applied.
+The integrand before the factor $1/2$ is
+\[
+   \operatorname{Tr}(D_0^{-1}D_2)
+      -\tfrac12\operatorname{Tr}(D_0^{-1}D_1 D_0^{-1}D_1),
+\]
+bounded by $C_L/\Delta(p)$.  It is also continuous in the kernels
+in the weighted norms, with the same integrable bound times
+the size of their differences.  For the last claim the difference
+of two free $D_0$ has a factor $\Delta(p)$ by the curvature
+factorization, and the difference in $D_1$ retains its momentum zero.
+
+\begin{lemma}[Landau comparison]\label{formal:det}
+The one-step coefficient in \eqref{formal:massrec} obeys
+\begin{equation}\label{formal:tel}
+             f_1(u)=L C_u-C_{u+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use one coarse momentum $p\ne0$ and its $L^3$ fine aliases
+$k_l=(p+2\pi l)/L$.  Equivalently use the cell transform of
+Section~\ref{flat:metric} with orthonormal counting coordinates.
+A change of this normalization multiplies determinants by constants
+independent of $t$.  Compare quadratic forms through order two in
+$t$, in other words modulo $t^3$, at
+\[
+ U=1,\quad h=t\,1,\qquad V=1,\quad H=Lt\,1.
+\]
+The fine gradient of the classical action is $O(t^3)$ by the
+classical tests, and both block mismatches are zero.  On the
+rooted slice the stationary point at these prescribed fields
+therefore differs from the displayed fine background by
+$O(t^3)$, using the conditional gap.  The conditional Hessian,
+the coarse Schur complement and the Haar contributions through
+order two may be computed at the displayed fields.  In
+particular $[t^2]\log j_{\rm H}(a_\circ)=0$, as the background
+links are the identity.
+
+Consider the Hessian of the joint classical action $\mathcal B$
+in the fine \emph{and} coarse variables, before imposing either
+gauge slice.  It annihilates the infinitesimal gauge directions
+modulo $t^3$.  Indeed differentiating the gauge identity once gives
+this assertion with an error linear in the gradient, which has
+order three.  The infinitesimal gauge action in these coordinates
+is
+\[
+ \omega\longmapsto
+  (-d_0\omega,\ t\omega,\
+   -d'_0\omega_{\rm root},\ Lt\omega_{\rm root}).
+\]
+Take the following two complements of this gauge space at the
+chosen momentum.
+\begin{enumerate}
+\item The fine links are transverse at every alias, and the
+coarse variables are free.
+\item The internal fine tree links vanish and the coarse links
+are transverse.
+\end{enumerate}
+The first complement is valid since none of the aliases is
+zero.  For the second, first determine the root gauge parameter
+by the coarse transverse condition and then solve along the fine
+trees.  The coordinate change between the two complements is a
+gauge change depending only on the link variables.  Its link
+block is independent of $t$, and its diagonal scalar block is the
+identity.  Its determinant is therefore independent of $t$.
+The two restricted quadratic forms are related by this congruence
+modulo $t^3$.  They are positive at $t=0$ on the complements.
+It follows that the coefficients of $t^2$ in their log determinants
+coincide.  This argument also explains why there is no
+background-dependent quotient Jacobian missing in the comparison.
+
+In the first complement, the quadratic part of the noise is
+$\kappa/L$ times the squared norm of the variation of its
+mismatches, in the Hessian convention.  Subtracting the linearized
+predictions from the coarse increments is triangular with
+determinant one.  The remaining nonconstant determinant is the
+product of the fine Landau determinants.  In the second
+complement, integrate the fine increment first.  Its determinant
+is the conditional one of \eqref{formal:loop}.  The remaining
+Hessian is $L^{-1}\mathcal D_{u+1}(Lt,p)$ modulo $t^3$ by the
+Schur complement formula for the derivative of a stationary
+value and \eqref{formal:tree}.  To see the formula, differentiate
+$\partial_a\mathcal B(a_\circ)=0$ in the prescribed variables.
+The derivative of $a_\circ$ is the negative inverse conditional
+Hessian applied to the mixed derivative.  Substituting in the
+second derivative of the value gives the asserted complement.
+
+Take one half the coefficient of $t^2$ in the log determinants
+and integrate over the coarse momentum.  The fine sum contributes
+$L^3 C_u$ by partition of the Brillouin zone into aliases.
+The conditional determinant contributes $L^2 f_1(u)$ because
+the output scalar is $Lt\,1$.  This follows directly from
+\eqref{formal:loop} with $S_1$ omitted, using the covering
+coefficient of the trace per cell.  Its integrand is regular on
+the entire momentum torus by the conditional gap.  The last
+determinant contributes $L^2 C_{u+1}$.  All comparisons were on
+$p\ne0$, and the bounds before the lemma justify integration.
+This proves \eqref{formal:tel}.
+\end{proof}
+
+At the bare scale the mixed kinetic variation on the constant
+background pairs $d h_{\rm var}$ with $A_{\rm var}t$, hence vanishes
+in Landau coordinates.  The transverse gauge mass matrix at order
+$t^2$ is the identity on $3\cdot 2=6$ coordinates.  The scalar
+one from $\lambda |h|^4$ is $4\lambda I+8\lambda e e^t$ on
+$\mathbb R^4$, where $e$ denotes the real unit quaternion.
+Thus the trace at order $t^2$ is
+$(6+24\lambda)/\Delta(p)$ and $C_0=(3+12\lambda)I_3$.
+Using \eqref{formal:tel} in \eqref{formal:massrec} gives
+$c_{1,m-1}+C_{u+1}=L(c_{1,m}+C_u)$.  Solving from the terminal
+value zero gives \eqref{formal:mass1}, including its sign.
+
+
+\subsection{Tuning, convergence and contact terms}\label{formal:limits}
+
+\begin{proof}[Proof of Theorem~\ref{formal:main}]
+We give the details of the recursion, including the order in which
+to bound its two noncontracting directions.  First fix $L$ as in
+Lemma~\ref{formal:diagonal}.  Choose decreasing positive widths for
+the finitely many positions $(j,d)$, in the order of
+\eqref{formal:tri}, to allow all the losses in
+Lemma~\ref{formal:continuity}, the gauge change and the convergence
+bounds on the free data.  Use a final common smaller width for the
+statement.  The diagonal estimate does not require decreasing its
+own input width.  The difference of two diagonal operators at
+depths $u'\ge u$ has bound $C_L L^{-2u}$ in the same width,
+by replacing one free column at a time and using the
+unsubtracted product estimate of Lemma~\ref{formal:diagonal}.
+Choose the widths below the mixed-row convergence rates for this
+purpose.
+
+At $j=0$, by increasing $d$, a bounded forcing in
+\eqref{formal:tri} gives a bounded sequence, since the unknown
+after the specified subtraction satisfies an estimate
+$x'\le\gamma x+C_L$.  In particular the classical bounds used in
+\eqref{formal:C} are now uniform.  The first terminal condition
+can be solved uniquely by \eqref{formal:mass1} and gives uniformly
+bounded $c_{1,m}$.  The other positions at $j=1$ then satisfy
+the same bounded recursion.  Only now form $f_2(n,m)$.  All its
+inputs are bounded, so it is bounded.  The second terminal condition
+determines uniquely
+\begin{equation}\label{formal:sum2}
+             c_{2,m}=-\sum_{i=1}^{m} f_2(n,i).
+\end{equation}
+In particular $|c_{2,m}|\le C_L m$.  For all higher positions,
+polynomial growth in $1+m$ suffices.  Indeed applying
+Lemma~\ref{formal:continuity} to earlier entries gives such growth
+for the forcing, and for every fixed exponent $b\ge0$,
+\[
+   \sum_{k\ge0}\gamma^k(1+m+k)^b
+                    \le (1+m)^b \sum_{k\ge0}\gamma^k(1+k)^b .
+\]
+This proves the bounds, including propagation of the bare initial
+term with its factor $\gamma^{n-m}$.
+
+Fix $\theta_0\in(\max(\gamma,L^{-1}),1)$.
+When $n'\ge n\ge m$, every difference at the same level $m$
+has the bound
+\begin{equation}\label{formal:diff}
+        C_L(1+m)^{C_L}\theta_0^{\,n-m},
+\end{equation}
+with the polynomial factor omitted at $j=0,1$.  For the classical
+quadratic data this is Proposition~\ref{flat:prop}.  At each
+contracting position use the difference form of
+\eqref{formal:tri}.  At a step from $i$ to $i-1$ the bound is
+$\gamma$ times the incoming difference plus
+$C_L(1+i)^b\theta_0^{n-i}$ by the previous positions,
+the difference of the diagonal maps, and the single-step
+Lipschitz bound.  Iterating from $i=n$ proves
+\eqref{formal:diff}, since $\gamma/\theta_0<1$.  The initial
+difference costs at most $C_L(1+n)^b$.  For $c_{1,m}$ use
+\eqref{formal:mass1} and the continuity estimate for
+\eqref{formal:C}.  For $c_{2,m}$ sum the differences of
+$f_2(n,i)$ in \eqref{formal:sum2}, using the geometric decay
+for increasing $m-i$.  This orders the difference induction in
+exactly the same way as the boundedness induction.
+
+For clarity we also verify the linear asymptotic in
+\eqref{formal:mass2}.  The limiting classical data at fixed $m$
+are independent of $m$, since the input classical kernels in
+native variables depend only on $u$.  Write $C_\infty=\lim_u C_u$.
+The limiting one-loop mass is $-C_\infty+L^{-m} C_\infty$.
+Each of the other limiting one-loop entries tends to a constant
+kernel as $m\to\infty$, with error $O_L(\theta_0^m)$.  To see
+this, compare neighboring limiting entries at levels $m$ and
+$m+1$.  The limiting free data are identical, and by induction
+the forcing difference is $O_L(\theta_0^m)$.  Apply the
+$\gamma$ contraction backwards from arbitrarily high levels,
+using boundedness there, to obtain the same bound on the entry
+difference.  These bounds are summable.  It follows that
+\[
+      f_2(n,m)=f_{2,\infty}
+                   +O_L(\theta_0^m+\theta_0^{n-m}),
+\]
+where $f_{2,\infty}$ is the one-step coefficient evaluated on
+the limiting data just found.  Equation~\eqref{formal:sum2}
+gives the second assertion of \eqref{formal:mass2}.
+Combining \eqref{formal:mass1} and \eqref{formal:mass2} with
+\eqref{setup:well} yields
+\[
+ v_n^2=\frac{(3+12\lambda)I_3}{2\lambda a_n}
+            +\frac{r_*^2}{g_*^2}
+            +O_L\big(1+g_*^2(1+n)\big).
+\]
+Thus at fixed nonzero physical parameters the bare well has the
+stated sign.
+
+It remains to fix the convention and estimates for the source
+contacts.  With no dynamical legs we can take a common coarse site
+as the source location.  At fixed order the total derivative
+$\mathfrak d_i$ acting on the product of all source jets raises
+weight and is nilpotent in the truncation.  Therefore a total
+derivative is a translated difference through this order, using
+the finite expansion of
+$\mathfrak d_i/(\exp(\mathfrak d_i)-1)$ at zero.  Conversely each
+translated difference is a total derivative in the same algebra.
+A concrete symmetric convention for the coefficients modulo those
+differences is to replace the polarized source momenta $k_s$
+by $k_s-\bar k$, where $\bar k$ is their average.  In fact the
+difference of the two polynomials lies in the ideal generated
+by the components of $\sum_s k_s$, as follows by expanding in
+$\bar k$.  This construction commutes with signed permutations
+and with the color actions.  It gives the same reduced expression
+for any initial localization differing by translations or
+integrated total derivatives.  On actual sampled functions one
+uses exact translated differences and retains all Taylor errors,
+including those in the finite inverse above.  These higher-weight
+errors account for the difference between the exact sampled
+derivatives and their formal translation formulas.
+
+A pure source term first occurs at positive loop index.  At a
+given $j$ its input from the same index could only be
+$S_j(a_\circ)$, by the stationary expansion, and this has no
+source contact by the zero-field test at the end of
+Lemma~\ref{formal:profiles}.  Equivalently, a connected graph
+containing this vertex with unchanged loop index would be a
+tree with all other vertices classical.  With zero prescribed
+dynamical fields every vertex has at least two fluctuating
+legs, precluding a fully paired tree.  Thus the bounds and
+convergence of the earlier entries give the asserted single-step
+contact bounds, uniformly for $j=1,2$.  There is no invariant
+linear color term in $\xi$.  At weight two the invariant
+source terms are $z$ and $\sum_i|\xi_i|^2$, and all odd weights
+are excluded by inversion.  Thus these two expressions exhaust
+$d+j\le4$ for the source contacts.  Their use as continuum
+subtractions will be made separately.  For $d+j>4$ the
+coefficients at level $m$ in a fixed physical region have
+summable size, since
+\[
+   a_m^{-3} g_m^{2j-2} a_m^d
+           =g_*^{2j-2} a_m^{d+j-4}.
+\]
+The same conclusion holds with the polynomial factors in $1+m$.
+This completes the proof.
+\end{proof}
+
+
+\subsection{One affine vector insertion}\label{formal:affine}
+
+The following version of the coefficient result will be used to
+test rotations.  It is convenient to state it for any one
+infinitesimal insertion obeying the specified Taylor identities.
+Use a scalar parameter $\tau$ with $\tau^2=0$ and take the part
+linear in it.  The insertion is in the incoming action alone.
+It is linear in one affine field
+\[
+   w(x)=a_m^{-1}v(a_m x),\qquad
+   v(X)=c+\Omega X,\qquad \Omega^t=-\Omega .
+\]
+Give $w$ weight $-1$ and its derivative $\Omega$ weight zero.
+Thus at a step
+\[
+            w(x)=L w'(y)+\Omega(x-Ly).
+\]
+Treat the two coefficient arrays of $w$ and $\Omega$ at the
+barycenter separately, with $\Omega$ restricted to the skew
+subspace.  The norm of an array does not include the numerical
+value of the affine field.  For Taylor tests use
+$w(x)=\theta^{-1}v(\theta x)$ and compactly supported dynamical
+and ordinary source profiles, with at most the affine growth
+in the additional slot.
+
+\begin{proposition}[Linear insertion]\label{formal:tag}
+Suppose the microscopic tagged action is gauge invariant, covariant
+under the same simultaneous spatial and color actions, and has
+local analytic representatives as in Lemma~\ref{formal:local}.
+Assume that at a width $\sigma_{\rm in}>0$ independent of $n$
+all the retained initial translation kernels have norm at most
+$C(1+n)^C$, with the numerical affine field omitted and the two
+arrays estimated separately.
+Assume its classical dynamical Taylor tests vanish through
+weight four.  For each $j\ge1$ assume the symmetries and gauge
+identities imply vanishing of the dynamical Taylor tests through
+weight $4-j$ at every step.  Use the untagged recursion above
+and keep the tagged coefficients through $d+2j\le K_{\rm jet}-1$.
+Then the dynamical tagged kernels have local representatives
+at every finite depth, and in the translation norms they obey
+\begin{equation}\label{formal:tagbound}
+     |T_{j,d}^{(n,m)}|_\sigma
+        \le C_L(1+m)^{C_L}\theta_0^{n-m}
+\end{equation}
+at a common positive width, for some $\theta_0<1$.  The same
+bound with a fixed adjustment of the constant holds for
+the tagged source contacts produced at a single step from
+level $m$.  Previously extracted scalar factors do not enter
+the recursion.
+\end{proposition}
+
+\begin{proof}
+There is exactly one tagged vertex in the connected pairing
+rule.  A tagged dynamical coefficient still has at least two
+field slots.  Consequently its weight $d$ is at least one
+and its scaled order $d+2j-2$ is at least $-1$.
+In \eqref{formal:grade} all other interaction orders are positive.
+Thus the sums through a fixed order are finite, and the untagged
+data through $K_{\rm jet}$ suffice for the claimed cutoff.
+The same argument for the local representations uses one
+differentiation at zero tag in the untagged integral.
+The coordinate change in Lemma~\ref{formal:local} can be used
+without differentiating it.  The inserted analytic germ is
+then expanded by the same rule and all contractions still
+give covariant local terms. In the finite-chart justification a
+single power of the common scaling parameter removes the possible
+simple pole in the linear insertion coefficient, so the same
+dominated differentiation applies. On the cover this can also be
+implemented first for an independent smooth tag and then
+specialized to its affine jets.  All location shifts cost
+at most one extra position moment, since the first derivative
+is constant.  The affine field need never be identified with
+a periodic function on a finite torus.
+
+To read the vanishing tests as moments, first take $v$ constant
+and apply Lemma~\ref{formal:moments} coefficientwise in $c$.
+For general affine $v$ the Taylor expansion of each translated
+density may be taken at its barycenter in the integrated test.
+At fixed relative position, changing the origin of the
+integration variable is a translation, with unit Jacobian.
+In this convention the previously obtained zero moments
+annihilate all terms with undifferentiated $v$ even for
+nonconstant $v$.  Applying the lemma to each component of
+$\Omega$ now gives the remaining zero moments.  This step
+uses the derivative terms from moving the original $w$ to the
+barycenter.  Ignoring them would not give this conclusion.
+
+At tree order the tagged stationary value is the insertion on
+the \emph{untagged} stationary field, since the first variation
+of the untagged action there is zero.  On smooth samples this
+field agrees with the input profiles in a gauge up to
+$O_L(\theta^3)$ by Lemma~\ref{formal:profiles}.  The first
+variation of the tagged dynamical action at a sample is
+$O_L(\theta^4)$ per coordinate on bounded profile sets.  To
+check this assertion, take its first variation at a fixed
+leg, Taylor expanding all other arguments and the affine
+coefficient about that leg.  Each spatial term through order
+three is the corresponding differential polynomial for the
+variation of one of the integrated tests through order four.
+Indeed varying a profile supplies one factor $\theta$ at
+the chosen leg, and shifting the integration variable to this
+leg gives exactly the indicated Taylor expansion.  As the
+integrated tests vanish for every profile, polarization with
+arbitrary compactly supported variations implies that all
+these differential polynomials vanish pointwise.  The next
+coefficients are bounded by the position moments.  An
+undifferentiated affine coefficient grows at most linearly in
+the profile coordinate, which is harmless under compact tests
+and exponential tails.  The second variation on the interpolation
+from sample to stationary field has row bound $O_L(\theta^{-1})$
+on the same sets, the worst cost being a single undifferentiated
+$w$.  Thus the change of the integrated Taylor test is bounded by
+\[
+        C_L\big(\theta^4\theta^3+
+                         \theta^{-1}\theta^6\big)=O_L(\theta^5).
+\]
+For profiles supported in a fixed cube, one can make this
+estimate on a larger fixed cube and then use the exponential
+spatial decay of the finite-order stationary substitutions
+outside it, absorbing the possible linear growth.  This
+proves preservation of the classical zero tests.
+
+For a dynamical entry set $s=\max(0,5-d-j)\le4$.
+The added slot has the factor $L$ in its weight $-1$ part,
+as already included in $L^{1-j-(d-l)}$, and a shift to $\Omega$
+raises the weight by one.  Thus the diagonal map of the
+tagged recursion is exactly the map bounded by
+Lemma~\ref{formal:diagonal}.  Again the gauge change is made
+only in the incoming action.  Its norm on the zero-moment
+inputs is at most $\gamma$, and its forcing uses only earlier
+tagged positions, linearly, with coefficients polynomially
+bounded in $1+m$ by the untagged theorem.  Iterating as in
+\eqref{formal:diff} proves \eqref{formal:tagbound}, starting
+with the factor $\gamma^{n-m}$ on the initial polynomial
+bound.  A recorded source contact is linear in tagged inputs
+and is made just once, giving the analogous assertion for it.
+If the reduction modulo total derivatives is used for contacts,
+first reduce the coefficient of $w$, transferring its total
+derivatives to $\Omega$, and then reduce the $\Omega$
+coefficient.  This is the same polynomial operation as for
+the untagged contacts, with one extra application of the
+product rule.
+\end{proof}

@@ -1,0 +1,99 @@
+\subsection{A direct invariant mass bound}\label{phys:joint}
+
+We give a joint spectral version of Theorem~\ref{phys:gap} which
+does not require analytic continuation of higher Schwinger functions.
+Spatial translations preserve the Gram form and commute with
+$T(t)$. By continuity of the moments they define a strongly continuous
+unitary representation $\exp(i x\cdot P)$, $x\in\R^2$, with
+self-adjoint generators strongly commuting with $\mathsf H$. Let
+$\Sigma$ be the joint spectral support of $(\mathsf H,P)$ on
+$\Omega^\perp$. Then
+\[
+          (E,p)\in\Sigma\quad\Longrightarrow\quad
+                    E\ge\sqrt{\mu^2+|p|^2}.
+\]
+
+Fix a spatial direction $j$ and let $R_s$ send
+$(t,x_j)$ to $(t\cos s-x_j\sin s,t\sin s+x_j\cos s)$.
+Write $\mathcal R_s$ for the corresponding simultaneous motion
+of the tests and their vector components, with test supports
+moving by $R_s$. Reflection satisfies
+$\Theta\mathcal R_s=\mathcal R_{-s}\Theta$. Start with a centered
+positive-time polynomial $F$. By translating it forward in time
+a sufficiently large amount $T$, one may suppose its supports
+stay in positive time under $R_s$ for $|s|<4\delta$, where
+$\delta=\pi/16$ works for every polynomial. This translation
+multiplies its joint spectral measure by $e^{-2TE}$ and hence
+preserves the support of that measure.
+
+Put $f(s)=[\mathcal R_s F]$. This is a smooth Hilbert-space
+function, by smooth dependence of the compact tests and the
+moment bounds on their products. Rotation covariance gives
+\[
+ (f(s),f(u))=h(s+u),\qquad h(v)=(f(0),f(v))
+                   \qquad (|s|,|u|<2\delta).
+\]
+Consequently $h$ is real and
+$h^{(2k)}(2u)=\|f^{(k)}(u)\|^2\ge0$. For $|u|<\delta/2$,
+Taylor's formula through order $2k+1$ at $2u$ with the two
+increments $\pm\delta$ and nonnegative remainders gives
+\[
+ \frac{\delta^{2k}}{(2k)!}\|f^{(k)}(u)\|^2
+ \le \tfrac12\big(h(2u+\delta)+h(2u-\delta)\big).
+\]
+Since $\sqrt{(2k)!}\le 2^k k!$, Taylor's formula now gives a
+holomorphic continuation $f(z)$ for $|z|<\delta/4$. Its values
+are centered by continuation. Only the vectors for this fixed
+word have been continued.
+
+For $t>0$ consider
+\[
+ C(z;t,x)=
+       (f(-\bar z),e^{-t\mathsf H} e^{i x\cdot P} f(z)).
+\]
+For small real $s,h_1$ covariance gives
+$C(s+h_1;t,x)=C(s;R_{-h_1}(t,x))$ whenever the rotated time
+is positive. Differentiating at $h_1=0$ gives
+\[
+       \partial_z C=(x_j\partial_t-t\partial_{x_j})C .
+\]
+This holds throughout the continuation disc by testing against
+compact smooth functions in $t>0,x$ and the identity theorem.
+For $z=i\beta$ write $\sigma_\beta$ for the joint spectral
+measure of $f(i\beta)$. It varies differentiably in total
+variation by the bound $\|(v,\mathcal E(\cdot)w)\|_{\rm TV}
+\le\|v\|\|w\|$ for a spectral measure $\mathcal E$. Thus
+$C(i\beta;t,x)=\int e^{-tE+i x\cdot p}\,\dd\sigma_\beta$.
+On the exponential the operator
+$i(x_j\partial_t-t\partial_{x_j})$ equals
+$-(E\partial_{p_j}+p_j\partial_E)$. The resulting weak transport
+equation is
+\[
+ \partial_\beta\sigma_\beta
+    =(E\partial_{p_j}+p_j\partial_E)\sigma_\beta .
+\]
+Indeed the distributions on the two sides are finite sums
+of polynomial multiples and first derivatives of finite
+measures supported in $E\ge0$. Equality of their transforms
+for $t>0$ implies equality by testing in $x$, continuing in
+$t$ to $\Re t>0$ and taking $t=1+i y$. This gives equality of
+the full Fourier transforms after multiplication by $e^{-E}$.
+All continuations are justified by exponential damping in $E$
+and rapid decay in $p$ from the spatial tests.
+
+Let $\Lambda_b$ be the flow of
+$E\partial_{p_j}+p_j\partial_E$. The transport equation implies
+$\int (\varphi\circ\Lambda_\beta)\,\dd\sigma_\beta$ is constant
+for every $\varphi\in C_c^\infty$. Hence
+$\sigma_\beta=(\Lambda_{-\beta})_*\sigma_0$. Every such
+$\sigma_\beta$ is supported in $\Sigma$. The closure of the
+union of the supports of $\sigma_0$ over centered polynomials
+is $\Sigma$ by density, since the initial time translations
+preserved their individual supports. The common interval
+$|\beta|<\delta/4$ therefore gives invariance of $\Sigma$
+under small boosts of either sign and hence under all boosts
+in this direction. Spatial rotations preserve $\Sigma$ by
+covariance and reflection positivity. The infimum over boosts
+of the energy of $(E,p)$ is at least $\mu$ by
+Theorem~\ref{phys:gap}. Since the energy along a boost opposite
+to $p$ is $E\cosh b-|p|\sinh b$, this proves the joint bound.

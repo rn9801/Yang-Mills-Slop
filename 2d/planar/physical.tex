@@ -1,0 +1,210 @@
+\section{Local fields and reconstruction on the plane}\label{sec:physical}
+We make precise the measurements and Hilbert space for which the
+gap is asserted. This also addresses the possibility of a vacuous
+bound on a one-dimensional vacuum space.
+
+\subsection{The probability law}
+The finite-dimensional limits just obtained determine a joint law
+of the gauge inputs on the plane and a real four-component distribution
+$\phi$ in the cell frames used above. Here are details. Use the
+countable product of the compact group and Euclidean input spaces
+and a countable family of smooth local scalar tests. The local
+absolute continuity estimate gives tightness of the inputs on
+each finite subproduct. The marked moment estimates give, for
+each fixed compact neighborhood and $.99\le s<1$,
+\begin{equation}\label{eq:linearbound}
+ \E|\ang h\phi|^2\le C_s\|h\|_{H^{-s}}^2
+\end{equation}
+for deterministic $h$ supported there, uniformly on the lattice.
+Normalize the test to norm one and use the two linear marks in
+Theorem~\ref{thm:cluster}. Polynomial bounds in the marked input
+constants are integrable by \eqref{eq:integrable}.
+
+Consequently $\phi$ belongs locally to $H^{-\sigma}$ for every
+$\sigma>0$. Indeed for a fixed smooth localization and a Fourier
+test of frequency $p$ on a box the $H^{-s}$ norm of the localized
+mode is at most $C_s(1+|p|)^{-s}$ by rapid Fourier decay, with
+zone distances on the grid. The expected sum with weight
+$(1+|p|)^{-2\sigma}$ is bounded when $s+\sigma>1$. For tightness
+use a slightly smaller $\sigma$ and compact embedding on boxes.
+One may use the periodic Fourier interpolation of localized fields
+in these comparisons. Smooth-test limits are consistent under
+restriction, and the joint characteristic functions and bounded
+input probes give uniqueness. The same reasoning allows random
+$H^{-s}$ tests depending locally on the inputs, either by the
+marked estimates or by approximation of bounded-input tests.
+In particular no point values of $\phi$ are required.
+
+A choice of unit vertex frames remains possible. On finite tori one
+may set the transports of any unit spanning tree equal to identity
+before performing the interior sampling. This is ordinary vertex
+gauge fixing by Haar measure. The other unit edges still have product
+Haar reference measure and all preceding estimates are unchanged,
+with deterministic tree edges in place of random ones. For a rooted
+description on the plane take trees stabilizing on every compact
+set to all unit verticals and the horizontal axis. Such trees are
+obtained by deleting the wrapping vertical in each column and
+the wrapping horizontal on the axis. Each rooted dyadic loop then
+has an actual matrix value. Keeping all unit edges random instead
+gives the same expectations of local gauge-invariant observations.
+
+\subsection{Physical observations}
+In a bounded rectangle with a chosen root, take paths consisting of
+finitely many horizontal and vertical segments, and write $P_{xy}$
+for the corresponding transport from the frame at $y$ to that at
+$x$. The following generate the measurement algebra used here.
+\begin{enumerate}[label=(\roman*)]
+\item Take continuous functions of finitely many matrices of loops
+based at the root.
+\item Transport the Higgs field to the root along a fixed rectilinear
+path pattern, for example first horizontal and then vertical from the
+root to $x$. For a smooth test $f$ supported in the rectangle take
+$\int f(x)\cdot P_{\mathrm{root},x}\phi(x)\,\dd x$, and bounded
+Fourier functions of finitely many such integrals.
+\item Include integrals of $\wick{|\phi|^2}_{c_a}$, defined by their
+lattice limits, against smooth weights in the rectangle or on an
+interior axis segment. Polynomial functions of any fixed degree of
+these integrals can be used.
+\end{enumerate}
+Take the invariant part under simultaneous color rotation at the
+root, and finite products, sums and complex conjugates in arbitrary
+rectangles. Concretely one averages a cylinder function over the
+compact root group. All these measurements have lattice representatives
+using only links and sites in the rectangle, up to mesh rounding.
+The estimates for bounded characteristic sources apply uniformly
+throughout the root averages. One may also use continuous bounded
+functions of the resulting finite-dimensional variables by $L^2$
+approximation when taking closures. The assertion about the gap
+will first use only the indicated dense generating class.
+
+To justify the path tests, take the coupled transports of
+Section~\ref{sec:gauge}. Their convergence applies to paths in
+rectangles of bounded size, including arbitrary mesh roundings.
+They supply bounded weights for the characteristic sources.
+The continuous transport to a root is locally Hölder of every
+exponent less than $2/5$ for these coordinate paths, by the strip
+and endpoint bounds. In particular multiplying a distribution in
+$H^{-\sigma}$ by this matrix is well defined for small $\sigma>0$,
+by the fractional difference estimate for multipliers and duality.
+The random test interpretation agrees with this product. For
+example approximate the path weight first on a fixed coarser mesh
+by continuous interpolation. The difference tends to zero in the
+linear-test estimate with random weights, by the fixed-activity
+argument and boundedness. The limiting Hölder approximation also
+converges in every smaller positive Hölder norm. The inverse
+transport gives the inverse change of frame on distributions.
+Wick integrals are limits of their free-subtracted smooth
+approximants in the cell gauge by Section~\ref{sec:thermo}.
+Their direct lattice representatives are gauge invariant and have
+the same joint limits. In particular the definition requires no
+choice of a pointwise Higgs radius in the continuum.
+
+\para{Density of the physical tests}
+The line square can also be recovered from the transported scalar
+alone, locally in a rectangle in which its root and paths lie.
+For precision, the same proof as \eqref{eq:linearbound} with four
+legs gives an $L^4$ bound $C\|h\|_{H^{-s}}$ for a linear probe.
+For an input-dependent probe one can replace the norm by a
+deterministic upper bound times a local random constant with
+uniform moments of all orders under the reference inputs. To see
+this, normalize the test by this upper bound before applying
+Proposition~\ref{prop:mixed} and integrate the extra random
+constant by Hölder with the large-field factors. This also works
+for variables depending on the coupled inputs at every mesh in
+a fixed set of cells. Equivalently approximate by finite input
+functions in reference probability and use the same estimates.
+
+Put $s=.99$ and $\Phi(y)=P_{\mathrm{root},y}\phi(y)$. On mollifying
+at radius $\epsilon$ the test for
+$\Phi_\epsilon(x)-P_{\mathrm{root},x}\phi_\epsilon(x)$ has
+$H^{-s}$ norm bounded by $C K\epsilon^{2/5+s-1}$.
+Indeed its absolute value is at most $K\epsilon^{2/5}$ times the
+averaging kernel, and the dual of the two-dimensional Sobolev
+embedding gives this estimate using the $L^{2/(1+s)}$ norm.
+The same argument without $\epsilon^{2/5}$ bounds the norms of
+either smoothed variable. The Hölder constant is local and has all
+finite moments under the reference probability. Thus the difference
+of squared norms tends to zero in $L^2$ uniformly in $x$ on compact
+subrectangles. This also holds after integrating along the segment.
+The free subtraction cancels. In particular these measurements are
+in the $L^2$ closure of functions of the rooted fields.
+
+More generally a countable dense family of axis paths and scalar
+tests suffices by continuity. On any rectangle the bounded continuous
+functions of the finite loop data times Fourier functions of the
+finite scalar data span a dense subspace in $L^2$ of these measurements.
+Indeed finite-dimensional approximation follows by conditional
+expectation, and on each finite set one uses density for the compact
+matrix coordinates and uniqueness of Fourier transforms of finite
+measures for the real coordinates. The rooted law has the common
+rotation symmetry, since its finite-lattice version can be evaluated
+with a Haar choice of root frame. Averaging over the compact group
+projects onto the invariant subspace. Exhausting the positive half-plane
+by rectangles with a common root inside proves the asserted density
+for the physical sigma field generated by those measurements.
+The reflected norm is bounded by the $L^2$ norm. Thus it is enough
+to estimate the generating class even if one completes the physical
+algebra using all square-integrable invariant measurements.
+
+\para{Symmetries and continuity}
+For dyadic translations and reflections in dyadic coordinate lines,
+invariance of the physical law follows directly on sufficiently fine
+lattices. Under arbitrary translations tending to zero, the path
+weights converge by continuity and the gauge input bounds. For
+the scalar tests first use bounded weights and the linear-test
+estimates, then use the Wick approximation for the square observables.
+Equivalently apply the fixed-activity convergence proof to the
+second moment of the difference of translated observations. The
+tail is uniform on a common compact set and each fixed term tends
+to zero, by smoothing first. Thus translations are continuous in
+$L^2$ for the generating observations. Invariance extends to all
+translations, and to reflections in all coordinate lines. Coordinate
+interchange is also inherited from the lattice. No assumption about
+rotations through other angles is needed below.
+
+\subsection{Reflection positivity and the spectral estimate}
+Let $\theta$ reflect coordinate two about zero, reversing links
+when their orientation is reversed, and conjugate the coefficients
+of a test. For functions of the positive-time half with finite
+support, on an even torus one has
+\[
+ \E[(\theta F)F]\ge0.
+\]
+Indeed conditional on the two fixed rows of sites and the horizontal
+links on them the two halves are independent reflected copies.
+The heat kernel is central and inversion symmetric. This proof
+uses the original local variables, before any auxiliary gauge
+choices. Take limits for the local gauge-invariant algebra to get
+the same inequality. In particular it does not assert reflection
+positivity of an arbitrary nonlocal gauge fixing.
+
+Let $\cH$ be the completion of the positive-time algebra modulo
+the null space in the sesquilinear form
+$\langle F,G\rangle_{\rm OS}=\E[(\theta F)G]$, and let $\Omega$ be
+the constant one. Positive time shifts $T_t$ are symmetric in
+this form by invariance. They are contractions. Indeed
+\[
+ \|T_t F\|_{\rm OS}^2\le\|F\|_{\rm OS}\|T_{2t}F\|_{\rm OS},
+ \qquad \|T_s F\|_{\rm OS}\le\|F\|_{L^2}.
+\]
+Iterating proves the first assertion and preservation of the
+null space. Continuity at zero follows from the preceding $L^2$
+continuity. Hence the operators are a strongly continuous symmetric
+contraction semigroup, with $T_t=e^{-t\HH_0}$ for a nonnegative
+self-adjoint generator $\HH_0$ (positivity also follows by halving
+the time). For a centered generator $F$, \eqref{eq:cluster} gives
+\[
+ 0\le \langle F,T_t F\rangle_{\rm OS}
+   =\E[(\theta F)\tau_t F]\le C_F e^{-\tau t}.
+\]
+Here $\tau_t$ acts on the Euclidean variables, and a fixed enlargement
+of supports is absorbed in $C_F$. If the spectral measure of $F$
+had positive mass on $[0,b]$ for $b<\tau$, its Laplace transform
+would be at least that mass times $e^{-bt}$. Taking the union of
+these intervals and using density gives
+\begin{equation}\label{eq:gap}
+ \left.\HH_0\right|_{\Omega^\perp}\ \ge\ \tau I .
+\end{equation}
+The same proof applies with the two coordinates interchanged.
+The nonzero dimension of $\Omega^\perp$ will follow from the
+translation identity of the next section.

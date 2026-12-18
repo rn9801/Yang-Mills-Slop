@@ -1,0 +1,177 @@
+\section{Iteration and convergence at a fixed physical scale}
+\label{iter:section}
+
+We now apply the actual Markov kernels, normalized separately
+at every fine configuration. Neither selection of the small
+charts nor the terminal gauge choice enters the definition of
+the microscopic measure. Let $Z^{[m]}_{n,T}$ denote the integral
+of the represented density \eqref{gas:density} at scale $m$
+after the scalar factors generated at levels $n,\ldots,m+1$
+have been set aside. Use the prescribed coefficients of the
+trajectory with bare level $n$, including those on tori whose
+periods are larger than all fixed local stencils. Only the
+two remainder families $E^{[m]}_{n,T},K^{[m]}_{n,T}$ are
+additional dynamical data.
+
+\begin{theorem}\label{iter:theorem}
+With the choices above, for each $0\le m\le n$ the density
+\eqref{gas:density} represents the marginal exactly up to its
+recorded scalar, with \eqref{gas:input}. Denote by
+$\mathcal C_{n,m-1}$ the sum of the prescribed signed pure
+coefficients generated from $m$ to $m-1$ in
+Proposition~\ref{match:prop}. For $m\ge1$ one has
+\begin{equation}\label{iter:identity}
+ Z^{[m]}_{n,T}(\tau)
+   = A_{n,m,T}\,\exp(\mathcal C_{n,m-1}(\tau))\,
+                          Z^{[m-1]}_{n,T}(\tau),
+\end{equation}
+where $\tau=(z_*,\xi_*)$ and $A_{n,m,T}$ is independent of
+$\tau$. At each fixed level $m$ the two families have limits
+first on increasing tori at fixed $n$, then on the cover as
+$n\to\infty$. The convergence on local lists includes absolute
+sums of labels with uniformly small tails in the stated norms.
+The assertions for densities are valid for complex tests satisfying
+\eqref{setup:sourceball}. The one-mark estimates hold with
+$C_{\rm ins}=20$ in the norm of Theorem~\ref{gas:theorem}.
+The finite-period assertions apply to periodic data and to
+finite local insertions carried in the error families. Matching
+a nonconstant affine mark and summing its translated differences
+is done on the cover in the source-subtracted response at fixed
+cutoff, as detailed in Section~\ref{rot:whole}.
+\end{theorem}
+
+\begin{proof}
+Use the initialization in Section~\ref{init:section} at $m=n$.
+At a step use the same free data and a fixed set of thresholds,
+choices of chart, polynomials, box sizes and paths for all $n$
+at the given level. Only the coefficients of the kernels and
+the history labels have to vary with $n$. The free data have
+uniform bounds, so the choices such as $\mu$ in the Gaussian
+polynomial and the change of variables can be made once. The
+bare metric has its own direct coefficient as already specified.
+For limits at fixed $m$ this occurs only at the first possible
+cutoff $n=m$.
+
+Write $\mathcal R=(E,K)$ and use the distance
+\[
+ \|\Delta\mathcal R\|_m=
+  \max\left\{g_m^{-P}\|\Delta E\|_{\rm a},
+             e^{g_m^{-\eps}}\|\Delta K\|_{\rm h}\right\}.
+\]
+In comparing two input families use one common label set with
+zero values on absent labels. Compare first at identical
+prescribed coefficients. Apply Theorem~\ref{gas:theorem} and
+Proposition~\ref{match:prop}. The regular correction added in
+matching is independent of $\mathcal R$, and all changes to
+the forced family retain its suppressed difference bound.
+Consequently the resulting map $\mathcal F_{n,m}$ obeys
+\begin{align}
+ \|\mathcal F_{n,m}(0)\|_{m-1}&\le \tfrac14, \notag\\
+ \|\mathcal F_{n,m}(\mathcal R_1)-
+      \mathcal F_{n,m}(\mathcal R_2)\|_{m-1}
+     &\le \tfrac14\|\mathcal R_1-\mathcal R_2\|_m
+        \qquad(\|\mathcal R_i\|_m\le1).
+                                                        \label{iter:contract}
+\end{align}
+Indeed the independent regular contribution is at most
+$g^{P+10}+g^{P+5}$ and the forced contribution is
+$\exp(-c_Lg^{-2\eps})$ before division by the output weights.
+The linear error coefficient is at most
+$C_0 L^{3+(20-P)/2}+o(1)$ including the mark. First choose $L$
+so that the first term is at most $1/8$, and then $g_*$ so that
+all remaining inequalities hold. All growth in the coefficients
+depending on $m$ has been absorbed by one-scale polynomial costs.
+In particular there is no growing polynomial on the leading
+linear term in \eqref{iter:contract}. The same bounds apply with
+the mark omitted.
+
+Thus the unit balls propagate. Each kernel has total mass one.
+The algebraic changes at flags give identities of the entire
+density. This proves \eqref{iter:identity}, with
+$Z^{[n]}_{n,T}=Z_{n,T}$. At a finite step all choices that
+are evaluated on the actual fields are independent of the
+test amplitudes. In particular the real reference for the
+Gaussian integration does not depend on the complex source.
+The source-dependent exponents and the bounded integrals on
+the chosen sectors are holomorphic in any finite family of
+amplitudes in the open test ball. The integrable tails used
+for the large scalar variables hold locally uniformly there.
+Absolute convergence of the connected sums therefore preserves
+holomorphy.
+
+
+\para{Increasing volume}
+At fixed $n$ consider first the data at the initial scale. Compact
+supports of the tests are taken in the interior of the period
+and then extended periodically. The connected initialization
+labels have summable finite-size bounds \eqref{init:penalty}.
+At any fixed set of anchors they agree on the torus and the
+cover once their radius is less than the distance to the
+identification region. Use the local convergence assertion of
+Section~\ref{gas:continuity} successively for the finitely many
+steps, including the continuous coefficient changes of
+Proposition~\ref{match:prop}. This proves convergence of the
+local lists. For clarity, on a bounded region truncate first
+the number of factors, the sizes of seed sets and the lengths
+of determinant lists, and then the input cover costs using
+the reserves in that proof. There remain only boundedly many
+possible sites for all input anchors. Truncating their label
+tails gives finitely many lists. These use exact physical
+distances and actual external data on their lifted supports.
+They therefore have the cover limits. The discarded sums are
+arbitrarily small uniformly in the large period. This argument
+applies to input data converging only on bounded regions with
+the stated uniform tails. In particular it does not identify
+a torus field globally with a field on the cover.
+
+\para{Receding bare cutoff}
+On the cover fix $m$ and $H\ge1$. For $n\ge m+H$ make a
+comparison evolution which starts at $m+H$ with $\mathcal R=0$
+and otherwise uses the very same prescribed data at the last
+$H$ steps. This is an auxiliary calculation on coefficients.
+It does not assert that the new evolution is a probability
+law. By \eqref{iter:contract} the discrepancy from the actual
+answer at $m$ is at most $4^{-H}$. For fixed $H$ the prescribed
+coefficients on this finite interval converge by
+Theorem~\ref{formal:main}, Proposition~\ref{rep:prop} and
+Section~\ref{flat:limits}. All local tests and supports can
+be kept fixed, including zero entries in the lists. For these
+$H$ steps the continuity proof applies starting with the two
+zero families, so the comparison answer at $m$ converges.
+
+Here and in using the discrepancy, labels can be chosen as
+finite rooted records of the operations forming the term.
+A leaf belongs to a prescribed term or to an input family at
+a recorded scale. A term involving no such input errors keeps
+the same label when that scale is changed to an earlier
+initialization. In a sum, product or connected list one
+retains the labels of the occurrences with their multiplicities.
+All groupings such as merging enlarged supports are made on
+these lists by the same geometric rule. Thus the finite-depth
+comparisons are in common spaces, by adjoining zero terms for
+every list using an omitted input. In particular, for each
+bounded set of anchors the comparison gives uniformly small
+label tails for the actual sequence by taking $H$ large and
+then using a finite truncation for that $H$. The two comparisons
+and completeness of the absolute-sum norm give the asserted
+limit. The suprema in the local convergence proof can be
+taken over the bounded tests on the relevant supports, or
+uniformly on compact amplitude sets in their finite-dimensional
+test spaces. With the position weight omitted the estimates are
+uniform over translations by keeping the translated source along
+with the label.
+\end{proof}
+
+We will need a locality observation concerning the sources.
+All terms depend on a test only through their recorded evaluations,
+including the segments in Taylor remainders. If one projects a
+point to its nearest new lattice site at each step, the sum of
+the physical distances moved through level $m$ is at most
+$C\sum_{j\ge m}a_j\le C_L a_m$. One can also retain the
+unit cubes through every original physical read when passing
+to level zero. These two conventions differ by a fixed
+enlargement of the terminal support. It follows that a change
+of a source on a compact set cannot affect a terminal term
+whose support and this enlargement miss that set. The cover
+weights control the other terms reaching the set, including
+ones whose original supports were not connected.

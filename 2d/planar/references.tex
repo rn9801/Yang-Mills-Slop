@@ -1,0 +1,35 @@
+\section*{Background and verification notes}
+\addcontentsline{toc}{section}{Background and verification notes}
+The argument uses standard Fourier and Gaussian analysis, the
+Cameron--Martin translation criterion, basic compact Lie group theory,
+and the spectral theorem. For orientation, the following are background
+references for the methods. None is cited as proving the proposed
+interacting limit.
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item T. Lévy, \emph{Yang--Mills Measure on Compact Surfaces},
+Memoirs of the American Mathematical Society 166, no. 790 (2003).
+Heat-kernel holonomies and graph refinement in two dimensions.
+\item B. Simon, \emph{The $P(\phi)_2$ Euclidean (Quantum) Field Theory},
+Princeton University Press (1974). Wick polynomials, stability
+and Euclidean reconstruction.
+\item S. Janson, \emph{Gaussian Hilbert Spaces}, Cambridge University
+Press (1997). Gaussian chaos and moment inequalities.
+\item B. Simon, \emph{Trace Ideals and Their Applications}, second
+edition, American Mathematical Society (2005). Schatten ideals
+and regularized determinants.
+\item R. Kotecký and D. Preiss, \emph{Cluster expansion for abstract
+polymer models}, Communications in Mathematical Physics
+103 (1986), 491--498. Abstract cluster convergence.
+\item K. Osterwalder and R. Schrader, \emph{Axioms for Euclidean Green's
+functions}, Communications in Mathematical Physics 31
+(1973), 83--112. Reflection positivity and reconstruction.
+\end{itemize}
+
+\para{Finite checks}
+The accompanying \texttt{checks.py} uses NumPy and SciPy to test
+the Casimir normalization, Neumann spectrum and flux, exact-gradient
+refinement correction, vanishing of the quadratic trace on gradients,
+the determinant decomposition, the Gaussian transport identity and
+the quartic shift coefficient on small systems. These are checks of
+normalizations and algebra. They cannot verify the uniform bounds,
+passage to the limit or spectral gap.

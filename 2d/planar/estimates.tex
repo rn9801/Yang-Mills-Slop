@@ -1,0 +1,98 @@
+\section{Local quadratic perturbations}\label{sec:local}
+Extend a cell's $A=A_a$ by zero. In its assigned links use
+$U_e(t)=\exp(atA_e)$ for $t\in[0,1]$. Let $L(A)$ and $W_2(A)$
+be the first- and second-degree terms of
+$\nabla_{U(1)}^*\nabla_{U(1)}+\Delta_a$. In quadratic form notation,
+with the sum over assigned outgoing links,
+\[
+ \ang{v}{L(A)v}=-2a^2\sum_e v_x\cdot A_e\nabla_e v_x,\qquad
+ \ang{v}{W_2(A)v}=a^2\sum_e |A_e|^2 v_x\cdot v_y .
+\]
+Thus $L$ is trace-free against scalar translation-invariant covariance.
+All operator pairings extend by polarization. Put
+\begin{equation}\label{eq:local-V}
+ V(t)=\nabla_{U(t)}^*\nabla_{U(t)}+\Delta_a+
+      t^2(\rho-q_a)\one_{\mathrm{cell}}=tL(A)+W(t).
+\end{equation}
+Here the notation uses identity links elsewhere and $\rho\ge0$ is
+a temporary mass shift. In the version with low frequencies only, denoted
+by a subscript $<B$, replace $T$ by $T^{<B}$ and $q_a$ by $q_{<B}$,
+keeping the same $R_a$ and $\rho$.
+
+\begin{lemma}\label{lem:operators}
+There is a fixed $\delta>0$ such that with a stretched exponential
+bound $K$ as above the following estimates hold for the full and
+truncated forms. In them $P=K^C(1+\rho)$ and $m\ge1$.
+\begin{align}
+ |\ang v{L(A)w}|&\le P\|v\|_{H^{.99}}\|w\|_{H^{.99}},
+ &\|D_m^{-1}L(A)D_m^{-1}\|_{\scrS_{12/5}}&\le P m^{-\delta},\label{eq:Lest}\\
+ |\ang v{W(t)w}|&\le P\|v\|_{H^{1/4}}\|w\|_{H^{1/4}},
+ &\|D_m^{-1}W(t)D_m^{-1}\|_{\scrS_{7/5}}&\le P m^{-\delta}.\label{eq:West}
+\end{align}
+The differences between the full and low forms have the same estimates
+with an extra factor $B^{-\delta}$ for dyadic $B\ge1$. These statements
+hold for one $t$ derivative as well. For fixed $\rho$ the full forms
+converge on smooth compact tests in probability, and the sandwiched
+operators converge in $\scrS_{5/2}$ and $\scrS_{3/2}$, respectively.
+\end{lemma}
+\begin{proof}
+For a $T_b$ shell, first estimate the linear form on $H^1\times H^1$.
+For one color component with constant skew generator $E$ the relevant
+one-form is $v_x\cdot E\nabla_e w_x$. Applying $d_h$ with $h=a$ to
+this expression cancels the mixed second derivatives exactly. The
+remaining products are first differences at neighboring points. Summing
+by parts with the stream on plaquettes therefore costs
+$C\|\psi_b\|_\infty\|v\|_{H^1}\|w\|_{H^1}$ in the bulk. The missing
+boundary edges give perimeter terms pairing $\psi_b v$ with a tangential
+first difference of $w$. Reversing the traversal on some edges uses the
+corresponding endpoint for $v$. For the polarized form the current
+$v_x\cdot E\nabla_e w_x+w_x\cdot E\nabla_e v_x$ changes sign under
+reversal because $E$ is skew, so the forward perimeter convention
+can be used on all four sides. By the trace estimate and
+\eqref{eq:streams}, the total cost on $H^1\times H^1$ is
+$K b^{-1/3+\eps}$. The perimeter multiplier may be sampled at
+the beginning of each oriented edge with the adjacent stream value.
+
+For a cruder bound the zero-extended $T_b$ has
+$\|T_b\|_{H^{1/4}}\le K b^{1/4+\eps}$ by the translation estimate
+in Proposition~\ref{prop:gauge}, now using slopes bounded by
+$K b^{1+\eps}$ in the cell. Thus multiplication by $T_b$ maps
+$H^{.95}$ to $H^{.05}$ with this bound. Pair with a derivative in
+$H^{-.05}$. Interpolation with the previous estimate gives a summably
+decreasing bound on $H^{.99}\times H^{.99}$. The $R_a$ term needs
+only the cruder bound by \eqref{eq:Rbounds}. On the other hand
+\eqref{eq:kss} applied to the undifferentiated factor, and
+$\|\nabla D_m^{-1}\|\le1$, give a $\scrS_{9/4}$ bound
+$K b^\eps m^{-1/9}$ after sandwiching. Interpolate with the $H^1$
+operator bound to get \eqref{eq:Lest} with summable shell decay.
+
+For $W(t)$ the local multiplication term is
+$t^2(W^{<D}+\rho\one_{\mathrm{cell}})$ in the notation of
+Section~\ref{sec:coef}. By \eqref{eq:Wrough} each shell of this
+multiplication costs $K b^{-1/6}$ on $H^2\times H^2$ (the $H^2$
+algebra inequality follows by Fourier convolution), and $K b^{2\eps}$
+on $L^2\times L^2$. Interpolating gives a summable bound on
+$H^{1/4}\times H^{1/4}$. Replacing $v_y$ by $v_x$ in $W_2$ costs
+$C a^{1/4}\|A\|_\infty^2$ on these spaces. The remaining exponential
+Taylor error is a nearest-neighbor form of $L^2$ norm at most
+$C a\|A\|_\infty^3$, by the group Taylor formula, also after one
+$t$ derivative. Since $\|A\|_\infty\le K a^{-\eps}$, both errors
+tend to zero by a positive power. For differences they satisfy the
+required bound when $B<D$ and cancel when $B\ge D$. To sandwich a
+form of this order insert smooth cutoffs $\chi$ equal to one on its
+support on both sides. Each $J^{1/4}\chi D_m^{-1}$ is in $\scrS_{14/5}$
+with a strictly negative power of $m$. This follows by factoring through
+$J^{1/4} D_m^{-1}$ with a spatial cutoff, or more explicitly by
+interpolating $\chi D_m^{-1}$ in $\scrS_{21/10}$ from
+\eqref{eq:kss} with $J\chi D_m^{-1}$ in operator norm, using the
+analytic family $J^z\chi D_m^{-1}$. This proves \eqref{eq:West}.
+The convergence claims follow from finite-shell convergence, summation
+of the tail bounds, and the localized operator observation of
+Section~\ref{sec:free}.
+\end{proof}
+
+In all estimates a smooth cutoff around the cell may be inserted on
+each test argument, so that the norms on the right are local. The
+power $\delta$ and other positive decay exponents below may be
+decreased a finite number of times. No assertion on an optimal power
+is required.

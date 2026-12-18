@@ -1,0 +1,72 @@
+\section{Cutoff, normalization and order of limits}\label{sec:setting}
+Identify $SU(2)$ with the unit quaternions and $\C^2$ with $\R^4$,
+with $SU(2)$ acting by left multiplication. Use the metric of the
+unit three-sphere on the group. If $X\in\g$, then $X^*=-X$,
+$X^2=-|X|^2 I$, and $|Xv|=|X||v|$. Write $p_t$ for the heat kernel of
+$\tfrac12\Delta_{SU(2)}$ based at the identity, relative to Haar probability.
+The gauge coupling $g>0$ and scalar self-coupling $\lambda>0$ are constant
+as the spacing goes to zero.
+
+Take a periodic square of integer side $L$ in physical units. The lattice
+spacing is $a=2^{-n}$. Each unoriented nearest-neighbor link carries one
+group variable, integrated against Haar measure. Write $U_{yx}=U_{xy}^{-1}$,
+and let $U_{\partial p}$ be the product on a positively oriented plaquette.
+A site has one real four-vector $\phi_x$ with Lebesgue measure. Let $\avint$
+mean $a^2\sum_x$, and set
+\[
+ \nabla_{U,j}\phi(x)=a^{-1}(U_{x,x+ae_j}\phi_{x+ae_j}-\phi_x),
+ \qquad -\Delta_a=\nabla^*\nabla,\qquad
+ C=(-\Delta_a+m^2)^{-1},\quad c_a=C(0,0).
+\]
+Here $\nabla$ has identity links. Kernel conventions always use $a^2$
+counting measure, and $C,c_a$ without a volume superscript refer to
+the plane. A fixed $m\ge1$ specifies the subtraction scheme. It need
+not equal the lowest physical energy. All estimates involving $m$ use
+$ma\le1$, which leaves the continuum limit unchanged.
+
+The probability density up to normalization is
+\begin{equation}\label{eq:model}
+ \prod_p p_{g^2a^2}(U_{\partial p})\
+ \exp\left[-\avint\left(\tfrac12|\nabla_U\phi|^2+
+ \tfrac12(m^2-q_a)|\phi|^2+\lambda\wick{|\phi|^4}_{c_a}\right)\right].
+\end{equation}
+For $d=4$ the Wick polynomial is
+$|v|^4-2(d+2)c_a |v|^2+d(d+2)c_a^2$. Fix the gauge contribution to the
+subtraction by the following unit-square sum. Write $D=1/a$,
+$\cI_a=\{0,\ldots,D-1\}^2\setminus\{0\}$ and set
+\begin{equation}\label{eq:q}
+ \omega_a(k)^2=4a^{-2}\sum_{j=1}^2\sin^2(\pi a k_j/2),
+ \qquad q_a=3g^2\sum_{k\in\cI_a}\omega_a(k)^{-2}.
+\end{equation}
+This particular finite part is convenient for a transverse Gaussian
+field on a square. The action in \eqref{eq:model} has no spatially
+inhomogeneous counterterms. Comparison with the plane Fourier integral
+and the quarter-plane sum of $1/(\pi^2|k|^2)$ gives, at fixed $g,m$,
+\[
+ c_a=(2\pi)^{-1}\log(1/a)+O_m(1),\qquad
+ q_a=3g^2(2\pi)^{-1}\log(1/a)+O_g(1).
+\]
+Indeed the replacement of the sine dispersion by the quadratic one
+changes each inverse away from the origin by $O(a^2)$, and the sum
+versus integral errors for the quadratic dispersion away from zero
+are summable by its first derivative. Thus for all sufficiently small
+$a$ the bare potential, up to a constant, is exactly
+\[
+ \lambda (|\phi|^2-v_a^2)^2,\qquad
+ v_a^2=(d+2)c_a+\frac{q_a-m^2}{4\lambda}>0 .
+\]
+All subsequent vacuum factors independent of the fields cancel from
+normalized correlations. The target order of limits is first $L\to\infty$
+along even integers at fixed sufficiently small $a$, then $a\downarrow0$.
+
+\para{Conventions for estimates}
+Constants can depend on $g,\lambda$ and on explicitly fixed smooth cutoffs.
+Bounds called uniform are independent of $a,L$ and large $m$ unless stated
+otherwise. A nonnegative random bound $K\ge 2$ has a stretched exponential
+tail if $\Prb(K>r)\le C e^{-c r^\gamma}$ for some $c,\gamma>0$.
+Fixed polynomials of finitely many such bounds can be absorbed into another
+such bound. We write $K^C$ with a variable finite exponent when only
+polynomial dependence is needed. For a unit cell $i\in\Z^2$ assign to it
+the sites of $i+[0,1)^2$ and the positive links starting there. Boundary
+links are thus assigned to exactly one cell. Distances of cells below
+can use the maximum norm, with periodic distances on tori.

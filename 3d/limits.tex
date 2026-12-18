@@ -1,0 +1,208 @@
+\section{The joint continuum Schwinger functions}\label{lim:section}
+
+We now determine the source subtractions in \eqref{setup:connected}
+and take the limits. The auxiliary variables and small-field
+sets change with scale. The functions we compute are those of
+\eqref{setup:operators} at the original spacing.
+
+\subsection{Pure source terms}
+For a zero-test subtraction write $\Delta F(\tau)=F(\tau)-F(0)$.
+Iterating \eqref{iter:identity} gives the finite-volume identity
+\begin{equation}\label{lim:identity}
+ \log\frac{Z_{n,T}(\tau)}{Z_{n,T}(0)}
+     = F_{n,T}(\tau)+\sum_{l=0}^{n-1}
+                           \Delta\mathcal C_{n,l}(\tau).
+\end{equation}
+Here $F_{n,T}$ is the normalized terminal logarithm of
+Theorem~\ref{ir:theorem}. That theorem applies by
+Proposition~\ref{rep:prop} and Theorem~\ref{iter:theorem}.
+In particular the small complex neighborhood for the logarithm
+in \eqref{lim:identity} can be taken independently of $n,T$.
+The equality at zero determines the branch.
+
+Expand each recorded contact in physical units. A term of
+external and parameter weight $d$ at loop index $j$ takes the form
+\begin{equation}\label{lim:contact}
+ u_{n,l} g_*^{2j-2} a_l^{d+j-4}
+       \left(a_l^3\sum_{x\in\Lambda_l} P_\tau(a_l x)\right).
+\end{equation}
+The native index $x$ here ranges over the level $l$ torus.
+The polynomial $P_\tau$ uses the physical tests and their derivatives
+at one point, and possibly $r_*^2$. The coefficient $u_{n,l}$
+includes the sign in the logarithm. By Theorem~\ref{formal:main}
+there are finitely many types with $j\ge1$, the coefficients
+grow at most polynomially in $1+l$, and for fixed $l$ they
+converge as $n\to\infty$. The factor of $a_l$ comes from
+$a_l^d$ for the native monomial, $a_l^{j-1}$ for the coupling
+power, and $a_l^{-3}$ for the count per physical volume.
+
+Use the following exact definition of $d_{1,n},d_{2,n}$.
+For every term of \eqref{lim:contact} with $d+j\le4$ add
+$u_{n,l}g_*^{2j-2}a_l^{d+j-4}$ to $d_{1,n}$ if
+$P_\tau=z_*$, and to $d_{2,n}$ if
+$P_\tau=\sum_i\xi_{*,i}\cdot\xi_{*,i}$. There are no other
+forms in this range. The two coefficients are real, since the
+kernels, tensor contractions and projections defining them preserve
+reality on real tests. Use the integral of the test polynomial
+on the actual physical torus, or on $\R^3$ when the supports
+are embedded. Thus for these terms the expression left in
+\eqref{setup:connected} has the quadrature error
+\[
+       a_l^3\sum_x P_\tau(a_l x)-\int P_\tau(X)\,\dd^3X
+\]
+in place of the parenthesis. The error is bounded by
+$C |S(\tau)|a_l^6$ on \eqref{setup:sourceball}. For example,
+in the Fourier series on the period only nonzero frequencies
+$2\pi k/a_l$, $k\in\Z^3$, remain. Integrating by parts six
+times in the largest component gives a bound by the corresponding
+sixth derivative $L^1$ norm times $C a_l^6 |k|^{-6}$.
+Here $S(\tau)$ counts unit cubes meeting the supports as in
+Section~\ref{ir:assumptions}. The most singular remaining
+prefactor has $d+j-4=-1$. For $d+j>4$ the parenthesis itself
+is bounded by $C|S(\tau)|$ and $d+j-4\ge1$. Both estimates give
+summable level bounds, with room for the polynomial coefficients.
+They apply uniformly also on a translate of a fixed bounded
+support.
+
+Each of these source contributions is local in a single physical
+point, both for its lattice evaluations and for the subtracted
+integral. In particular it is additive for disjoint supports.
+We have made no replacement of a finite quadrature sum by an
+integral without accounting for its error.
+
+\subsection{Limits and correlation bounds}
+\begin{theorem}\label{lim:theorem}
+For smooth compact tests in the open ball \eqref{setup:sourceball}
+the limit
+\begin{equation}\label{lim:definition}
+ W(\tau)=\lim_{n\to\infty}\lim_{T\to\infty}{\cal W}_{n,T}(\tau)
+\end{equation}
+exists locally uniformly in every finite list of complex
+amplitudes. The same is true of all derivatives on smaller
+balls. Both $W$ and the normalized finite-cutoff logarithms
+satisfy the following bounds on such a ball, using the rate
+$\mu$ from Theorem~\ref{pins:thm},
+\begin{align}
+ |W(f)| &\le C |S(f)|,\label{lim:one}\\
+ |W(f+h)-W(f)-W(h)|
+ &\le C\min\{|S(f)|,|S(h)|\}
+       e^{-\mu\,\dist(S(f),S(h))}.
+                                                    \label{lim:mixed}
+\end{align}
+In the second estimate require separated supports and
+$\|f\|+\|h\|$ in the chosen ball. The norm is that of
+Section~\ref{ir:assumptions}. The limit is translation invariant.
+\end{theorem}
+
+\begin{proof}
+For $F_{n,T}$ use the local convergence of
+Theorems~\ref{iter:theorem} and~\ref{ir:theorem}. In taking
+the period to infinity use tilings fixed near the tests.
+The terminal estimates are uniform in the cutoff. For the
+remaining terms in \eqref{lim:identity} use the finite list
+of contacts at fixed $n$ and then the summable majorants
+just proved. This proves convergence and the bounds, since
+the mixed difference of every contact vanishes. Absolute
+convergence on finite amplitude balls or the normal family
+criterion gives local uniform convergence there. Cauchy's
+formula proves convergence of derivatives.
+
+For a fixed vector $u\in\R^3$ choose $u_n\in a_n\Z^3$ tending
+to $u$. The normalized infinite-volume logarithm at level $n$
+is invariant under test translation by $u_n$. This follows
+from the original variables and the integral subtraction,
+regardless of the orientation of the rooted trees. Test
+translation by $u_n$ converges in the indicated smooth norm
+to translation by $u$, and the supports stay in a fixed
+compact set. The derivatives from \eqref{lim:one} on smaller
+balls give uniform continuity there by integrating along a
+line of tests. This proves invariance, also at each correlation
+order by polarization. The same argument applies to rotations
+once their infinitesimal identities have been established.
+The coordinate symmetries and the global right color symmetry
+are inherited directly.
+\end{proof}
+
+
+\subsection{Joint distributions and growth}\label{lim:schwartz}
+Write $S_k^c$ for the $k$th polarized derivative of $W$ at zero,
+$S_k$ for that of $\exp W$, and $S_0=1$. The following estimates
+also explain why the use of a large but fixed grade cutoff does
+not restrict the number of physical insertions. We only use a
+fixed number of spatial derivatives \emph{on each test}.
+Cauchy's formula in amplitude gives every order of correlation.
+
+Let $M_0=K+10$. For $k$ tests $f_i$ supported individually on
+cubes of side four, at arbitrary centers, we have
+\begin{equation}\label{lim:product}
+ |S_k(f_1,\ldots,f_k)|+|S_k^c(f_1,\ldots,f_k)|
+        \le C^k k! \prod_{i=1}^k\|f_i\|_{C^{M_0}}.
+\end{equation}
+Indeed normalize each test by its norm and take each complex
+amplitude in a disc of radius $c_*/k$, where $c_*$ is fixed
+at the chosen physical parameters. The union of supports
+meets at most $C k$ cubes. Thus the two functions to which we
+apply Cauchy's formula are bounded by $\exp(C k)$, and
+$k^k\le e^k k!$. For two groups of such tests a distance $R_0$
+apart, use the identity
+\[
+ e^{W(f+h)}-e^{W(f)}e^{W(h)}
+ =e^{W(f)+W(h)}\big(e^{W(f+h)-W(f)-W(h)}-1\big)
+\]
+with \eqref{lim:mixed}. The difference from the product of
+moments of the two groups satisfies the bound
+\eqref{lim:product} with an additional factor $e^{-\mu R_0}$,
+increasing $C$ if needed. The same additional factor applies to
+mixed connected moments. The constants do not depend on the
+centers. For fixed orders arbitrary compact supports can be
+subdivided with a partition of unity.
+
+Here is a joint Schwartz bound. There are fixed $A,B<\infty$
+such that for $X=(X_1,\ldots,X_k)$,
+\begin{equation}\label{lim:growth}
+ |S_k(F)|+|S_k^c(F)|\le C^k(k!)^B
+ \max_{|\alpha|\le Ak}
+    \sup_X(1+|X|^2)^{Ak/2}|\partial^\alpha F(X)|.
+\end{equation}
+The functions on tensor products extend uniquely by this
+bound. To prove it, use a smooth partition of unity in three
+variables on translates by $\Z^3$, with each member supported
+in a cube of side two. On the corresponding product of $k$
+cubes, expand the localized $F$ in a Fourier series on the
+product of concentric cubes of side four. Multiply each
+one-factor plane wave by a fixed smooth cutoff equal to one
+on the inner cube and supported in the larger one. If the
+frequency indices are $m_i\in\Z^3$ their $C^{M_0}$ norms
+cost $C(1+|m_i|)^{M_0}$. Integrate by parts in the largest
+component for each $m_i$ to order $M_0+5$ for nonzero $m_i$.
+This gives Fourier coefficient bounds by
+\[
+ C^k\prod_i(1+|m_i|)^{-M_0-5}
+\]
+times the local joint derivative supremum through total
+order $(M_0+5)k$. The derivatives on a fixed partition member
+are required only through order $M_0+5$ per variable. The
+position weight of \eqref{lim:growth} with $A\ge M_0+5$
+pays $\prod_i(1+|b_i|)^4$ up to $C^k$ for cell locations
+$b_i$, since $1+|b_i|\le C(1+|X|)$ on the localized support.
+Both lattice sums converge at cost $C^k$. Tensor equality
+on the dense test subspace and absolute summability therefore
+give \eqref{lim:growth}. The argument works componentwise,
+allowing also the finite sum over field labels. With the same
+bounds the joint distributions of the finite cutoffs converge
+against compact tests after the indicated limits. The estimate
+on the cover extends this last convergence to Schwartz tests.
+
+In particular we have the linear growth in distribution order
+and factorial bound used in the Osterwalder--Schrader criterion
+\cite[\S IV.1]{OS2}. It holds here even on tests meeting a
+coincidence set, for the indicated contact prescription.
+For any fixed pair of compact joint tests translated far apart,
+the Fourier expansions over their finitely many cubes and
+\eqref{lim:product} give exponential clustering at the same
+rate. For Schwartz tests the ordinary clustering limit follows
+by the uniform bounds on products of the individual translated
+cubes and summing the tails of the tests. For a noninteger
+translation translate the cube decomposition along with the test.
+These arguments apply in particular on the strictly ordered
+time test spaces.

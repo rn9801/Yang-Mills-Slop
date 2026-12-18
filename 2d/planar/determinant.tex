@@ -1,0 +1,124 @@
+\section{Renormalized Gaussian factors}\label{sec:det}
+Here use the actual free covariance in the volume, $C$ or $C^L$,
+denoting the coincident value by $c_*$ and using the same covariance
+for $\cQ_a$. The scalar Wick quartic will still use the plane $c_a$.
+Write
+\[
+ \Gamma=\E\cQ_a(T_i)-\tfrac d2 q_a c_* .
+\]
+It is deterministic and independent of the cell. Add $t_i^2\Gamma$
+to the logarithm of the weight per active cell. At full activation
+this only changes the overall normalization. The temporary shift is
+undone by using the quadratic Wick polynomial
+$|\phi|^2-d c_*$ in the residual interaction. The log of the resulting
+Gaussian factor is
+\begin{equation}\label{eq:logdet}
+ \ell=-\tfrac12\log\det(I+B)+
+ \sum_{i\in I} t_i^2\big(\Gamma+\tfrac d2\rho_i c_*\big),\qquad
+ B=D_m^{-1} V D_m^{-1}=B_1+B_2,
+\end{equation}
+where $B_1$ is from $\sum_i t_i L(A_i)$ and $B_2$ from $\sum_i W_i(t_i)$.
+All determinants are finite dimensional or finite rank at fixed
+spacing and finite $I$.
+
+For a nonempty set $S$ write $\partial_S=\prod_{i\in S}\partial_{t_i}$
+and let $\mathcal O(S)$ be all linear orders of $S$. Denote by
+$\mathrm{len}(\pi)$ the sum of distances along an order, with no
+closing edge. In the estimates, constants denoted by $C$ and exponents
+may be relaxed a fixed number of times.
+\begin{proposition}\label{prop:det}
+There are constants independent of $I$ and the mesh such that
+\begin{align}
+ \ell&\le C\sum_{i\in I}(1+\log r_i)^2,\label{eq:det-upper}\\
+ |\partial_S\ell|&\le
+ \prod_{i\in S}(C m^{-\delta} r_i^C)
+ \sum_{\pi\in\mathcal O(S)}e^{-\kappa\,\mathrm{len}(\pi)}.
+ \label{eq:det-mixed}
+\end{align}
+The upper bound is one-sided. For fixed $I$, $\ell$ has a continuum
+limit in probability on bounded-input comparisons with a common
+auxiliary shift as in Section~\ref{sec:operators}.
+\end{proposition}
+\begin{proof}
+Define $\cR(B)=\frac12\Tr[B-\log(I+B)-B^2/2]$. The exact decomposition is
+\begin{equation}\label{eq:det-decomp}
+ \ell=\cR(B)+\tfrac14\Tr(2B_1 B_2+B_2^2)
+       -\sum_{i,j\in I}t_i t_j U_{ij}+E_a .
+\end{equation}
+The error $E_a$ is $-1/2$ times the trace against the free covariance
+of the link Taylor remainder after the quadratic terms. The odd part
+has zero trace. In each cell the absolute value and the first derivative
+are at most $C c_* a^2\|A_i\|_\infty^4\le C K_i^C a^{2-4\eps}
+(1+\log(1/a))$, by the even Taylor bound and $ma\le1$. It is a sum
+of one-cell terms. This derivation retains $W_2$ on links in the trace,
+rather than replacing it by the multiplication used to estimate forms.
+
+We give details on the trace estimates to record their volume dependence.
+For a local insertion $F_i$ such as $V_i$, insert cutoffs equal to
+one on all its sites at both sides. In a cyclic trace with inverse
+lines $C$ or $\Sigma$, use the factors
+\[
+ D_m^{-1}F_iD_m^{-1},\qquad D_m\chi_i(C\text{ or }\Sigma)\chi_jD_m .
+\]
+The former are bounded in $\scrS_{12/5}$ by
+$C m^{-\delta}r_i^C$ and, for $W$ alone, in $\scrS_{7/5}$ with this
+bound. For a high-minus-low difference the bound gains $B_i^{-\delta}$.
+The latter have operator bounds \eqref{eq:resolvent}. Thus any trace
+with at least three insertions, or two with one of type $W$, is bounded
+by a product of $C m^{-\delta}r_i^C$ per insertion times
+$e^{-\kappa |i-j|}$ per successive pair. This is Schatten Hölder,
+using $3/(12/5)>1$ and $1/(12/5)+1/(7/5)>1$. The same bounds apply
+to derivatives of the insertions. Free lines also obey the estimates
+with the $r$ powers omitted. A fixed number of summed slots on
+a chain is absorbed by exponential convolution, transferring their
+$r$ powers to retained slots by \eqref{eq:temp}.
+
+For the comparison with the low operator, use the subscript
+$\mathrm l$ for all low versions, including the Gaussian subtraction
+in $U_{ij}$. In particular in $\ell_{\rm l}$ the term
+$\Gamma+\tfrac d2\rho_i c_*$ is replaced by
+$\E\cQ_a(T_i^{<B_i})$. Here the expectation always means the
+deterministic function $b\mapsto\E\cQ_a(T_i^{<b})$ evaluated
+at $b=B_i$, even though $B_i$ was chosen from the inputs.
+The determinant inequality and
+\eqref{eq:wardmean} give
+$\ell_{\rm l}\le C\sum_i(1+\log B_i)^2$.
+Interpolate linearly between $B_{\rm l}$ and $B$. The differential
+\[
+ \dd\cR(B)[F]=-\tfrac12\Tr\big((I+B)^{-1}B^2 F\big)
+\]
+gives a three-insertion trace with two free lines and one interpolated
+inverse. One insertion has the extra $B_i^{-\delta}$.
+Transferring the other two weights to it bounds the total change
+by $C\sum_i r_i^{C_5}B_i^{-\delta}$, for a fixed power $C_5$
+independent of $P$. The two-insertion traces and \eqref{eq:wardtail}
+give the same estimate. The Taylor errors differ only if $B_i<D$
+and then gain a positive power of $B_i^{-1}$. Enlarging $P$ as
+agreed, the difference is at most $C|I|$. This proves
+\eqref{eq:det-upper} without exponentiating a polynomial in a
+large random field.
+
+For one derivative use the same formula for $\dd\cR$ with its
+differentiated slot retained. For two distinct derivatives,
+differentiating the inverse inserts another differentiated slot,
+with the replacement $\partial_j\Sigma=-\Sigma V'_j\Sigma$.
+Differentiating either free-standing perturbation instead leaves
+three slots. There are at most two summed slots, so these traces
+give \eqref{eq:det-mixed}. The other terms of \eqref{eq:det-decomp}
+use the two-insertion bound, \eqref{eq:wardtail}, and the Taylor
+estimate. A term with only one power of $m^{-\delta}$ and two marked
+slots is accommodated by halving that exponent. For $|S|\ge3$
+differentiate \eqref{eq:logdet} directly. Up to a signed factor
+$1/2$ this is the sum over cyclic orders of the traces of
+$\prod_{i\in\pi}\Sigma V'_i$. The trace estimate gives the stated
+sum without an extra factorial.
+
+Finally, \eqref{eq:det-decomp} converges by the centered quadratic
+estimate and the operator convergence already proved. For the
+third-order trace one can integrate its differential on the straight
+segment from $0$ to $B$, where the inverse is bounded on bounded-input
+comparisons by positivity of the endpoints. Convergence in
+$\scrS_{5/2}$ and $\scrS_{3/2}$ suffices for every trace. This also
+justifies the infinite plane version by free-kernel convergence as
+the torus size grows at fixed mesh.
+\end{proof}

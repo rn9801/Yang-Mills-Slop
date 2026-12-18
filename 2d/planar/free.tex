@@ -1,0 +1,182 @@
+\section{Uniform analytic estimates on the lattice}\label{sec:free}
+This section records the norms, including how much room there is in
+the exponents. Use physical coordinates. Write
+$D_m=(-\Delta_a+m^2)^{1/2}$, $J=D_1$, $\|u\|_{H^s}=\|J^s u\|_2$,
+and $\scrS_p$ for Schatten norms on real or complex $L^2$. The Fourier
+zone is $[-\pi/a,\pi/a)^2$ with measure $(2\pi)^{-2}\dd p$ on the plane,
+and the corresponding normalized sum on a torus. The multiplier of
+$D_m$ is comparable to $m+|p|$ throughout. We freely enlarge each unit
+cell by a fixed margin of at most three units for smooth cutoffs.
+All finite difference estimates below apply to any translates of
+these cutoffs, sampled from fixed smooth functions.
+
+\subsection{Free kernels and embeddings}
+For every fixed order $r\ge1$, the kernel of $C$ and its lattice
+differences satisfy, with $s=|x|+a$,
+\begin{equation}\label{eq:free-kernel}
+ |C(x)|\le C_0 e^{-c m|x|}\big(1+\log_+ (1/(ms))\big),\qquad
+ |\nabla^r C(x)|\le C_r e^{-c m|x|}s^{-r}.
+\end{equation}
+They converge off the diagonal to the continuum kernel and the
+corresponding derivatives, locally uniformly at fixed $m$. In these
+bounds and below a constant with a subscript such as $C_r$ is not the
+covariance kernel.
+
+Here are details. Shift the momentum by $i\eta$ with $|\eta|\le c m$
+in the direction giving the decaying exponential. Periodicity cancels
+the ends of the zone. On an annulus $|p|\asymp b\ge m$, derivatives of
+order $j$ of the shifted difference multiplier times the shifted
+resolvent are bounded by $C_{r,j} b^{r-2-j}$. This follows by differentiating
+the sine symbols, using the lower bound on the real part of the
+denominator for small $c$. The same bound holds on the low ball with
+$b=m$. A smooth dyadic decomposition with a periodic terminal piece
+of scale comparable to $a^{-1}$ and integration by parts give
+$C_{r,j}b^r(1+b|x|)^{-j}$ per piece, besides the exponential.
+Sum the estimates, taking $j>r+2$. Dominated convergence on bounded
+momentum pieces and the same tail estimate give convergence.
+Periodizing the kernels gives the corresponding torus bounds. In
+particular their differences from plane kernels on a fixed bounded
+set are $O_r(e^{-c m L})$ for sufficiently large $L$.
+
+We use three elementary norm facts.
+\begin{enumerate}[label=(\roman*)]
+\item If $s_1,s_2\ge0$ and $0\le s<\min(s_1,s_2,s_1+s_2-1)$, then
+$\|uv\|_{H^s}\le C\|u\|_{H^{s_1}}\|v\|_{H^{s_2}}$. Apply Cauchy--Schwarz
+in Fourier convolution. The required bound is
+\[
+ \sup_p (1+|p|)^{2s}
+ \int (1+|q|)^{-2s_1}(1+|p-q|)^{-2s_2}\,\frac{\dd q}{(2\pi)^2}<\infty .
+\]
+Split into the two balls of radius $|p|/2$ at $0,p$, the remaining
+part up to radius $2|p|$, and its exterior. The same estimates apply
+with zone distances modulo periods and to frequency sums on large tori.
+Multiplication by a fixed smooth cutoff is bounded on all fixed
+$H^s$ by rapid decay of its discrete transform. Smooth cutoffs at
+unit scale are bounded on the $D_m$ form norm by the product rule,
+uniformly for $m\ge1$.
+\item For $p\ge2$, $rp>2$, and a bounded support cutoff $\chi$,
+\begin{equation}\label{eq:kss}
+ \|\chi D_m^{-r}\|_{\scrS_p}\le C_{r,p}\|\chi\|_p m^{2/p-r}.
+\end{equation}
+The multiplication times Fourier multiplier estimate with the two
+$L^p$ norms follows by complex interpolation of Plancherel for
+Hilbert--Schmidt norm and the operator bound at $p=\infty$ (raise the
+absolute values of both factors to the interpolating powers).
+The frequency norm gives the displayed power. The same argument
+applies to $J^s D_m^{-1}$ for $0\le s<1$ and $p(1-s)>2$.
+\item Restriction to the perimeter of a unit square maps $H^1$ into
+the discrete $H^{1/2}$ on its length-four perimeter circle, uniformly
+in $a$. Indeed use continuous piecewise linear interpolation on
+triangles, with $H^1$ norm bounded by the lattice norm. The Sobolev
+trace bound on the fixed Lipschitz polygon gives the continuum
+$H^{1/2}$ estimate. Restricting Fourier modes to the first zone
+bounds the discrete norm because the linear interpolation factor
+$\operatorname{sinc}^2$ is bounded below there. Multiplication on
+that circle by a $C^\nu$ function with $\nu>1/2$ costs at most a
+constant times its Hölder norm. This follows from the squared-difference
+seminorm with kernel $|x-y|^{-2}$, equivalent to the discrete homogeneous
+$H^{1/2}$ norm by summing $(1-\cos(p x))/x^2$.
+\end{enumerate}
+
+\para{Passage to continuum operators}
+On the plane identify lattice $L^2$ by extending its Fourier transform
+by zero off the zone. In particular a sampled smooth test converges
+in every fixed $H^s$ by summation by parts. Localized forms bounded on
+$H^{1-\sigma}\times H^{1-\sigma}$ for some $\sigma>0$ and converging
+on smooth tests give operator-norm convergence after sandwiching by
+$D_m^{-1}$, at fixed $m$. Indeed cutting either exterior momentum off
+above $R$ costs $O(R^{-\sigma})$. On bounded momentum sets the kernels
+are the forms on cutoff plane waves, uniformly bounded and converging
+pointwise, so Hilbert--Schmidt convergence holds there. Uniform
+$\scrS_p$ bounds then give convergence in every $\scrS_{p'}$, $p'>p$,
+by interpolation. Point sources at $x_a\to x$ converge in $H^{-1-\sigma}$
+by the Fourier formula. Their $H^{-1-\sigma}$ differences are bounded
+by $C_\gamma |x-y|^\gamma$ for any $0<\gamma<\sigma$.
+
+\subsection{Bounds for the random coefficients}\label{sec:coef}
+Use $b=1,2,4,\ldots$ for frequency sizes in the cosine series of
+\eqref{eq:T}, with $b\le |k|_\infty<2b$. The stream in \eqref{eq:T}
+is denoted by $\psi$. Subscripts $b$ on $T,\psi$ mean these shells;
+$<B$ means the union of the smaller shells. In each cell all fields
+are extended by zero, with the convention on outgoing links in
+Section~\ref{sec:setting}. Fix $\eps=1/1000$. For fixed $a$ there
+are stretched exponential bounds $K$, uniform in $a$ and the boundary
+data, for the following simultaneous estimates over all shells,
+including the final one,
+\begin{align}
+ \|T_b\|_\infty+b\|\psi_b\|_\infty+
+ b^{1/3}\|\psi_b\|_{C^{2/3}(\mathrm{perimeter})}
+     &\le K b^\eps, \label{eq:streams}\\
+ \|R_a\|_\infty+\|R_a\|_{H^{1/4}}&\le K. \label{eq:Rbounds}
+\end{align}
+The perimeter values are those of the adjacent inside plaquettes.
+At a corner use the common corner plaquette. These estimates follow
+from Proposition~\ref{prop:gauge} and the spectral formula. In fact
+the cosine basis for plaquettes is the product of $1$ for index zero
+and $\sqrt2\cos(\pi k_i(x_i+a/2))$ otherwise. A link component of
+$T_b$ has coefficients bounded by $C/b$ multiplying products of a
+sine at an edge and a cosine in the other coordinate. Stream coefficients
+are $O(b^{-2})$. The pointwise standard deviations of $T_b,b\psi_b$
+and the first derivatives of their trigonometric interpolants divided by
+$b$ are bounded. A net of $O(b^2)$ points suffices by the trigonometric
+Bernstein inequality, followed by the union bound and summation over
+shells. Interpolating the stream and its first differences on the
+perimeter gives \eqref{eq:streams}.
+
+Let $q_{<B}$ denote \eqref{eq:q} restricted to $|k|_\infty<B$, with
+$q_{<B}=q_a$ if $B\ge D$. With $T^{<B}=\sum_{b<B}T_b$, define
+\[
+ W^{<B}=\sum_{\nu=1}^2 |T^{<B}_{\nu}+R_{a,\nu}|^2
+                   -q_{<B}\one_{\mathrm{cell}},
+ \qquad W_b=W^{<2b}-W^{<b}.
+\]
+The norm in the sum is the quaternion norm of a Lie algebra element.
+We will need
+\begin{equation}\label{eq:Wrough}
+ \|W_b\|_\infty\le K b^{2\eps},\qquad
+ \|W_b\|_{H^{-2}}\le K b^{-1/6}.
+\end{equation}
+The supremum bound follows by summation, enlarging $K$.
+
+To prove the second estimate, consider first the centered Gaussian
+quadratic part. The covariance operator of $T_b$ on the cell has
+norm at most $C b^{-2}$ by \eqref{eq:T}. The trace of the covariance
+of $T^{<2b}$ is at most $C(1+\log b)$. Testing the centered shell
+difference against any scalar Fourier mode of modulus one thus gives
+variance at most $C b^{-2}(1+\log b)$ by the two Gaussian contractions.
+This applies to the cross term between shells as well, since the
+Gaussian shells are independent. Integrate against the squared
+$H^{-2}$ weight, which is integrable. The bounds in all $L^p$,
+$p\ge2$, cost an extra factor at most $Cp$ by the Gaussian chaos
+moment inequality (or diagonalize a centered quadratic form and use
+the Gaussian square moment generating function).
+
+The deterministic expectation minus its cell average consists of cosines
+at twice the frequencies in one or both variables, with coefficients
+bounded by $C b^{-2}$ before summing over $k$. This follows by squaring
+the sines and cosines, whose squared means give exactly the sum
+\eqref{eq:q}. For a nonconstant term containing a frequency $2k_i$,
+summation of a geometric progression along that coordinate and one
+summation by parts give $H^{-2}$ norm at most
+$C/\min(k_i,D-k_i)$. Indeed the partial sums times $a$ have that bound,
+the full sum is zero, and the $L^1$ norm of the test difference
+quotient on the unit square is bounded by its $H^1$ norm. Summation
+over the shell gives $C(1+\log b)/b$, also at the upper zone edge.
+
+Finally $\|T_b\|_{H^{-1}}\le K b^{-1+\eps}$. Sum by parts against
+$\psi_b$ in the cell, including the perimeter trace of the test, and
+use \eqref{eq:streams}. Interpolation gives
+$\|T_b\|_{H^{-1/4}}\le K b^{-1/4+\eps}$. The product bound (or Fourier
+convolution with the $H^2$ test) gives
+$\|T_b R_a\|_{H^{-2}}\le K b^{-1/4+\eps}$.
+Here $H^2$ acts on $H^{1/4}$ by the weighted Fourier convolution
+inequality. The slack in \eqref{eq:Wrough} permits summation of the
+probability bounds over all shells.
+
+For each fixed frequency cutoff the coefficients converge in probability
+under the common white noise coupling as $a\to0$. Indeed the low-mode
+projections are white noise tests of convergent step functions in
+$L^2$, and the remainder converges by Proposition~\ref{prop:gauge}.
+The shell estimates apply also to continuum tails by passage on finite
+sets of modes. We only require uniform tail probabilities at each mesh,
+not a single random bound for an infinite sequence of meshes.

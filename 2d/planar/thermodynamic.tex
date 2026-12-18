@@ -1,0 +1,138 @@
+\section{Summability and exponential clustering}\label{sec:thermo}
+Here we give the convergence argument for the polymer bounds.
+For a vertex $v$ write $b_v=1+|\supp v|+\operatorname{diam}(\supp v)$,
+using the unit cells of the support. For a polymer put
+$b(A)=\sum_{v\in A}b_v$. There are constants $\epsilon_0>0$ and
+$\tau>0$, depending only on the geometric parameters of
+\eqref{eq:tree-weight}, for which the following holds. Take
+$\epsilon_{\mathrm{cell}}\le\epsilon_0$ and the finitely many
+mark parameters sufficiently small, possibly depending on all the
+marks. The logarithm of the partition has its convergent connected
+cluster expansion. The subseries meeting any given mark converges
+absolutely and uniformly in $a,L$, even after charging
+$\exp(\tau\,\mathrm{diam})$ for the physical diameter of the cluster.
+The same is true anchored at an individual cell. For these statements
+$\tau$ can be taken independent of the marks.
+
+\para{Proof of summability}
+Inflate each vertex weight in \eqref{eq:tree-weight} by
+$\exp(\tau(2b_v+2b_0))$ and each tree edge weight by
+$\exp(\tau\dist(v,w))$. Take $0<\tau<\kappa_0/4$.
+The resulting positive tree sum will be denoted $W(A)$. In a
+cluster joined by incompatibilities these factors pay for the
+diameter, by connecting all vertices with the internal trees
+and interpolymer edges of length at most $b_0$. There is also
+an exponential factor available for the number of vertex occurrences.
+Write $\tilde\epsilon_v$ and $h(v,w)$ for the inflated weights.
+For an arbitrarily small fixed $\epsilon'>0$ we can ensure
+\begin{equation}\label{eq:sumtest}
+ \sum_w h(v,w)\tilde\epsilon_w e^{2b_w}\le\epsilon' b_v
+\end{equation}
+uniformly in $v$. For the cell sum, use the summability of the
+exponential kernel and cover the support of $v$ by its unit cells.
+For the finitely many marks use their fixed sizes and small parameters.
+
+The sum of $W(A)e^{b(A)}$ over all $A$ containing $v$ is at most
+$\tilde\epsilon_v e^{2b_v}$. Indeed root each tree at $v$, drop
+the exclusion between branches and iterate from depth zero.
+The bound at the next depth is at most $\tilde\epsilon_v e^{b_v}$
+times the exponential of the sum on the left of \eqref{eq:sumtest}.
+The exponential counts unordered children, since distinct branches
+of a labeled tree on a set have different root labels. Thus
+\[
+ \sum_{B:\ B\ \mathrm{incompatible\ with}\ A} W(B)e^{b(B)}
+       \le\epsilon' b(A).
+\]
+This uses $h\ge1$ on incompatible vertex pairs.
+
+For completeness the formal logarithm is the sum over ordered
+tuples of polymers with factor $1/k!$, the product of their weights,
+and the alternating sum of connected spanning subgraphs of the
+incompatibility graph. This follows by expanding the hard-core
+factors and decomposing a graph into connected components.
+The alternating sum in absolute value is at most the number of
+spanning trees. To see this, fix a total order on edges, sort any
+connected subgraph by its greedy minimum spanning tree, and note
+that graphs with a fixed tree are obtained by freely adding any
+edges larger than every edge on their tree path. Their signs cancel
+unless there are no such optional edges. The rooted tree iteration
+just used, now on polymers with edge indicator of incompatibility,
+bounds the absolute series with a distinguished polymer $A$ by
+$W(A)e^{b(A)}$. The factorial for ordered occurrences is exactly
+the exponential-series factorial in this iteration, also for repeated
+polymers. This proves absolute convergence and the stated anchored
+estimates, with slack if $\epsilon'<1$. The identities hold at the
+desired weights by absolute convergence from the expansion at zero.
+In particular the partition there is nonzero.
+
+\begin{theorem}\label{thm:cluster}
+Choose $g$ large enough in unit-cell coordinates, then fix any
+$\lambda>0$ and take $m$ sufficiently large depending on $g,\lambda$.
+Normalized expectations of the local probes of Section~\ref{sec:scalar}
+have the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item At every sufficiently fine fixed mesh they have thermodynamic
+limits with the above periodic boundary convention.
+\item For converging probes in the sense of Section~\ref{sec:fixedlimits}
+the limits converge as $a\downarrow0$.
+\item For two fixed probes $F_1,F_2$ in separated finite supports,
+\begin{equation}\label{eq:cluster}
+ |\E(F_1 F_2)-\E F_1\,\E F_2|
+       \le C(F_1,F_2)e^{-\tau\dist(\supp F_1,\supp F_2)}
+\end{equation}
+at both stages, uniformly for their relative translations. The rate
+is independent of the probes.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First take $C_0\epsilon_g<\epsilon_0/2$, then
+$C(g,\lambda)m^{-\zeta}<\epsilon_0/2$. These choices are independent
+of $a$ and the marks. The factor $e^{\Gamma}$ cancels in normalized
+expectations. The first mark coefficient of the log partition equals
+its normalized expectation, and the coefficient of $z_1 z_2$ equals
+the covariance. A contributing connected cluster meets both marks,
+which gives \eqref{eq:cluster} by the diameter bound and the fixed
+mark radii. More generally all joint expectations follow from the
+finitely many connected coefficients. Truncating the series by
+diameter and number of vertex occurrences has a uniformly small
+tail by the inflated bounds. At fixed truncation, the rooted
+geometries stabilize on large tori, and the individual limits follow
+from Section~\ref{sec:fixedlimits}. This proves the statements.
+\end{proof}
+
+\para{Two consequences used in reconstruction}
+First, for any fixed finite region the gauge marginal of the limiting
+law is locally absolutely continuous relative to the reference product
+of the unit Haar variables and the refinement inputs. A precise
+version uses the whole sequence of inputs even at a finite cutoff,
+leaving unused future inputs independent. For a gauge event $E$ in
+that region, apply the preceding argument with mark $\one_E$.
+Before averaging over the inputs, Cauchy--Schwarz and
+\eqref{eq:integrable} gain a factor $\Prb_{\rm ref}(E)^{1/2}$
+in each weight involving this mark. The required constants per
+scalar label are still fixed, increasing the lower threshold on
+$m$ once if needed. No extra constant per pure gauge label is
+required. The same bound holds for the marked expectation because
+the coefficient has just one occurrence of that mark. Equivalently
+the marginal densities are bounded in $L^p_{\rm loc}$ of the reference
+probability for $1<p<2$, by integration of their level-set bound.
+Use bounded functions of any finite number of inputs, then
+approximate more general bounded functions in reference probability.
+The bound passes to the limit.
+
+Second, the smoothing and approximation assertions used for polynomial
+observations pass from any fixed finite selection to the full measure.
+For example in the second moment of the difference of two approximations
+of a Wick square integral, put both factors in one mark and expand.
+The estimates for the tail of the marked expansion are uniform in
+smoothing by the proof of Proposition~\ref{prop:mixed}. Every fixed
+term tends to zero by \eqref{eq:wickdiff}, first on bounded-input
+events and then by their integrable majorants. The same reasoning
+works for $H^{-s}$ convergence in probability of linear tests with
+the uniform polynomial bounds, for gauge-dependent continuous
+approximations, and for shifts of axis segments tending to zero.
+In the segment case first smooth, then use the bound for the two
+separate smoothing errors. This gives $L^2$ approximation with
+$\limsup_{a\downarrow0}$, as well as $L^2$ approximation in the
+limiting law. The argument only needs fixed-degree moments. It does
+not rely on a formal expansion in the field strength.

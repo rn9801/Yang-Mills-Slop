@@ -1,0 +1,241 @@
+\section{Decay of the terminal Gaussian covariance}\label{sharp:section}
+
+We work with the unmasked classical Hessian $\mathcal H$ of
+Section~\ref{ir:coordinates}, at zero source. Here $g=g_*$,
+$r=r_*=g^\nu$ and the terminal spacing is one. The small momentum
+scalar and vector masses of the leading quadratic form are
+$\sqrt{8\lambda}\,r$ and $r$. To get the smaller of these masses
+in an exponential bound we have to account for the longitudinal
+link directions at \emph{all} momenta. For this purpose we place
+the exponential weight of a link at its midpoint.
+
+\begin{proposition}\label{sharp:covariance}
+Put
+\[
+ \mu=\min(1,\sqrt{8\lambda}),\qquad
+ \gamma=(1-\sqrt r)\mu r,\qquad
+ \gamma_1=(1-2\sqrt r)\mu r .
+\]
+For sufficiently small $g$ the covariance $\mathcal C=\mathcal H^{-1}$
+on the infinite terminal lattice satisfies
+\begin{equation}\label{sharp:point}
+ \|\mathcal C(x,y)\|\le C_L r^{-5/2}e^{-\gamma|x-y|_2}.
+\end{equation}
+Here $x,y$ are sites with the ten coordinates of
+Section~\ref{ir:coordinates}. For the periodization on any admitted
+torus, let $\mathcal C_T$ be the inverse there and let $d_T$ be
+the shortest Euclidean distance modulo the period. Then
+\begin{equation}\label{sharp:row}
+ \sup_x\sum_y e^{\gamma_1 d_T(x,y)}
+                        \|\mathcal C_T(x,y)\|\le C_L r^{-7}.
+\end{equation}
+The same sum bound holds on the cover. The constants are uniform
+in the microscopic cutoff and the period. The covariance of the
+field with the factor $g^{-2}$ in its quadratic action is
+$g^2\mathcal C$.
+\end{proposition}
+
+\begin{proof}
+\para{The leading symbol}
+Use waves $e^{ip\cdot(x+t)}$ with $t=0$ on a site,
+$t=e_i/2$ on a link in direction $i$, and the corresponding
+cell centers on higher forms. In this basis let
+\[
+ k_i=2\sin(p_i/2),\qquad \Delta=|k|^2,\qquad
+ D a=i k\wedge a .
+\]
+Here $D$ acts on a spatial vector, and $p$ is real for the
+moment. In the notation of Section~\ref{flat:section} let
+$H_A,H_s$ denote the blocks of the unmodified metric $H$ on
+plaquettes and scalar gradients, and $\widetilde H_s$ the
+scalar-gradient block of $\widetilde H$. Write
+\[
+ K_A=D^*H_A D,\qquad K_s=k^t H_s k .
+\]
+All these matrix functions have uniformly bounded derivatives
+of any fixed order on a common complex neighborhood of the real
+cube by Proposition~\ref{flat:prop}. Conjugating by the cell
+phases preserves this property. At real momentum
+$K_A\ge c D^*D$, $K_s\ge c\Delta$ and $\widetilde H_s\ge c I$.
+
+If we keep the full flat kernels of the regular base, its
+Hessian at the vacuum in unitary coordinates is
+\begin{equation}\label{sharp:base}
+ \mathcal H_0(p)
+   =\diag\big(K_s+8\lambda r^2,\ K_A+r^2\widetilde H_s\big).
+\end{equation}
+The vector entry acts separately on the three colors. In fact
+the first variations of the scalar gradients are the sum of
+the real gradient of the radial displacement and the imaginary
+vector $rA$, which are orthogonal also after application of the
+flat rows. The curvature and gradient contributions on actual
+differentials use $\widetilde H D=HD$ in the corresponding
+blocks, while the mass term uses the entire $\widetilde H_s$.
+Transport derivatives multiplying defects at the vacuum are
+zero. Each complete orientation channel gives the same full
+flat form.
+
+\para{A comparison of the filters}
+Let $G_i$ be the diagonal entries of \eqref{flat:covrec} at the
+terminal depth. For $p\ne0$ and $i\le3$ we claim that
+\begin{equation}\label{sharp:filter}
+       G_i(p)\ \ge\ \cos^2(p_i/2)\,G_4(p).
+\end{equation}
+Consider one dilation $P$ in the expanded covariance following
+\eqref{flat:covrec}, either from the bare inverse or from a
+propagated noise. Hold the transverse aliases fixed. In direction
+$i$ put
+\[
+ u_l=(p_i+2\pi l)/P,\qquad
+ a_l=P^{-2}\left|\sum_{j=0}^{P-1} e^{iju_l}\right|^2 ,
+\]
+with $l$ running over one full set of $P$ aliases. We have
+\[
+ \sum_l a_l=1,\qquad
+ \sum_l a_l^2=1-\frac{1-P^{-2}}6\,|e^{ip_i}-1|^2
+                           \ \ge\ \cos^2(p_i/2).
+\]
+Indeed $a_l=P^{-2}\sum_{|j|<P}(P-|j|)e^{iju_l}$. Summing over
+$l$ keeps only frequencies divisible by $P$. In the square,
+the retained frequencies $0,P,-P$ have coefficients after
+summation $(2P^2+1)/(3P^2)$ and $(P^2-1)/(6P^2)$ twice.
+
+Up to common nonnegative factors, the sums for components $4$
+and $i$ are respectively $\sum_l a_l w_l$ and $\sum_l a_l^2 w_l$,
+where $w_l=a_l^{J-1}$ for a noise and the bare term has the
+additional factor $1/\Delta(p_{\rm fine})$ in $w_l$. These
+weights are nondecreasing in $a_l$. For the bare term this
+follows from
+$4P^2 a_l\sin^2(u_l/2)=|e^{ip_i}-1|^2$
+with the transverse momenta fixed. If $p_i=0$ only one alias
+has positive $a_l$, and the comparison holds directly.
+Nonnegativity of
+$\sum_{l,j}a_l a_j(a_l-a_j)(w_l-w_j)$ gives
+\[
+           \sum_l a_l^2w_l\ \ge\
+           \Big(\sum_l a_l^2\Big)\Big(\sum_l a_l w_l\Big).
+\]
+Summing the comparisons proves \eqref{sharp:filter} for every
+$\kappa>0$, including the isolated bare depth.
+
+\para{A directional second derivative}
+Let $\omega$ be a real unit vector and let a dot denote
+$\partial_\omega$ in momentum space. Thus $\dot D a=i c\wedge a$
+where $c_i=\omega_i\cos(p_i/2)$. By \eqref{flat:metricdef} and
+\eqref{sharp:filter}, for any complex vector $a$,
+\begin{align}
+ (\dot D a)^* H_A(\dot D a)
+ &=\frac1{\rho_G}
+   \left\{\left(\sum_i\frac{c_i^2}{G_i}\right)
+           \left(\sum_j\frac{|a_j|^2}{G_j}\right)
+                   -\left|\sum_i\frac{c_i a_i}{G_i}\right|^2\right\}
+       \notag\\
+ &\le\frac1{\rho_G G_4}\sum_j\frac{|a_j|^2}{G_j}
+    = a^* H_s a .                                      \label{sharp:wedge}
+\end{align}
+All sums here are over spatial indices. This calculation uses
+$p\ne0$, and the inequality extends to zero by continuity.
+The midpoint factors in $c_i$ are essential to the comparison.
+
+The next differential on scalar gradients is the same spatial
+curl $D$. Thus the metric change of Section~\ref{flat:positive}
+at depth $u$ gives, by multiplication of the two sides,
+\[
+ H_s-\widetilde H_s
+    =\sigma_u D^*(I+\sigma_u D H_s^{-1}D^*)^{-1}D
+    \ \le\ \sigma_u D^*D .
+\]
+In $\tfrac12\ddot K_A$ every term other than $\dot D^*H_A\dot D$
+has an undifferentiated curl at one end. The bounded derivatives
+and \eqref{sharp:wedge} therefore give
+\begin{equation}\label{sharp:vector}
+       \tfrac12 a^*\ddot K_A a
+          \le a^*\widetilde H_s a+C_L|Da|\,|a|.
+\end{equation}
+For the radial variable $\tfrac12\ddot K_s(0)=1$ since $H_s(0)=I$.
+The derivative bounds imply
+$\tfrac12\ddot K_s(p)\le 1+C_L\sqrt\Delta$ on the real cube.
+
+\para{Complex displacement}
+For a matrix let $\Rea$ denote its Hermitian part. For
+$0\le\alpha\le\gamma$, the analytic symbol in \eqref{sharp:base}
+satisfies
+\[
+ \Rea\mathcal H_0(p+i\alpha\omega)
+    =\mathcal H_0(p)-\tfrac12\alpha^2\ddot{\mathcal H}_0(p)
+                       +O_L(\alpha^4).
+\]
+Odd powers have zero Hermitian part because the real fibers
+are Hermitian. For $X=(v,a)$ put
+$Q(X)=\Delta |v|^2+|Da|^2$, summing over colors.
+By \eqref{sharp:vector} and the radial estimate the form on
+$X$ is bounded below by
+\[
+ c Q(X)+(8\lambda r^2-\alpha^2)|v|^2
+        +(r^2-\alpha^2)a^*\widetilde H_s a
+ -C_L\big(r^2 Q(X)^{1/2}|X|+r^4|X|^2\big).
+\]
+The term involving the derivative of $r^2\widetilde H_s$ is
+included in the $r^4$ error. Absorb the mixed error in half
+the kinetic bound and $C_L r^4 |X|^2$. Both mass differences
+are at least $\mu^2 r^{5/2}$ by the choice of $\gamma$.
+Hence for sufficiently small $g$ the lower bound becomes
+$c_L(Q(X)+r^{5/2}|X|^2)$.
+
+\para{Short corrections and truncation}
+The truncation of the base rows changes the symbol by
+$O_L(e^{-c_L b})$ throughout this complex neighborhood, by the
+exponential row and column sums of the full kernels. For the
+Hessian $E$ of the remaining classical corrections,
+\eqref{ir:localH} gives on the real fibers
+\[
+ |X^*E(p)X|\le r\mathcal P\big(Q(X)+r^2 |X|^2\big),
+\]
+where $\mathcal P$ can be any required fixed polynomial in
+$1+\log(1/g)$. Indeed one can apply the local form bound to a
+plane wave, separating real and imaginary parts and summing per
+site, or take periodic waves and use continuity. The estimate
+uses all retained labels with their vacuum cancellations from
+Proposition~\ref{rep:prop}. In particular $\sup_p\|E(p)\|
+\le C r\mathcal P$. Each position coefficient is therefore
+bounded by $C r\mathcal P$ by Fourier inversion. There are at
+most $C(1+B)^3$ possible displacements per row, of length
+at most $C(1+B)$ including midpoint shifts. In the Hermitian
+part a coefficient of displacement $d$ is multiplied by
+$\cosh(\alpha\,\omega\cdot d)$. Since $rB=o(1)$,
+\[
+ \|\Rea E(p+i\alpha\omega)-E(p)\|
+                  \le C_L r\mathcal P\alpha^2
+\]
+after increasing the polynomial. These losses are absorbed,
+since $r^3\mathcal P=o(r^{5/2})$ and the base truncation costs
+less than every fixed positive power of $r$. We have proved
+\[
+  \Rea\mathcal H(p+i\alpha\omega)\ge c_L r^{5/2} I .
+\]
+
+\para{Inversion and periodization}
+The smallest singular value is at least the same lower bound.
+Thus the inverse is analytic with norm at most $C_Lr^{-5/2}$
+throughout the indicated tube. Returning from the midpoint
+waves to ordinary site waves conjugates by diagonal phases
+$e^{ip\cdot t}$ whose norms and inverse norms are bounded
+there. The ordinary symbol is periodic. In its inverse Fourier
+integral shift the contour by $i\gamma(x-y)/|x-y|_2$ for $x\ne y$,
+with the sign for the phase $e^{ip\cdot(x-y)}$. This proves
+\eqref{sharp:point}.
+
+The terminal short Hessian on an admitted torus is the
+periodization of the same translation-invariant kernel on
+the cover. All its defining short stencils fit the chosen
+period. Absolute summability and multiplication of kernels show
+that its inverse is also the periodization of the cover inverse.
+The torus distance is bounded by the length of every lifted
+displacement. Consequently the left side of \eqref{sharp:row}
+is at most
+\[
+ C_L r^{-5/2}\sum_{z\in\Z^3}e^{-\mu r^{3/2}|z|_2}
+ \ \le\ C_L r^{-7}.
+\]
+The same calculation works directly on the cover.
+\end{proof}

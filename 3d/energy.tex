@@ -1,0 +1,1010 @@
+\section{Gauge and scalar block variables}\label{energy:predictor}
+
+We adapt the rooted alignment and noise construction of
+\cite[\S\S7.1, 8.7, 10.1]{OAI}.  For unit quaternions a mean of path
+products gives a convenient explicit frame.  The same frame must be
+used for the scalar and for every connector at that end of a bond.
+This permits an estimate of the scalar gradient with constants uniform
+in the block ratio.  A radial cutoff in the prediction will also
+control the potential at large scalar values.
+
+\subsection{Paths, frames and noise}
+
+Write $\pi x$ for the coarse site whose central $L$-block contains the
+fine site $x$, with root $L\pi x$. All geometric constructions are
+first made on the cover and then applied to the periodic fields. A
+path $\gamma$ from $x$ to $z$ has ordered product $U(\gamma)$ acting
+from the scalar space at $z$ to that at $x$. A reversed edge has the
+inverse transporter. For a permutation $\sigma$ of the three axes let
+$\gamma^\sigma_{xz}$ follow the coordinate displacements in that order.
+Use
+\[
+ K_{xz}=\tfrac16\sum_{\sigma} U(\gamma^\sigma_{xz}),
+ \qquad K_{zx}=\overline{K_{xz}}.
+\]
+Here $K_{xz}$ denotes a path average only in the frame construction. Write
+$[p]=p/|p|$ for the direction of a nonzero quaternion. We use
+$c(q)=|q-1|$ and $k(q)=\operatorname{Im}q$ for a unit quaternion $q$.
+Then
+\begin{equation}\label{energy:chord}
+ c(q_1 q_2)\le c(q_1)+c(q_2),\qquad
+ |k(q)|^2=c(q)^2-\tfrac14 c(q)^4,\qquad
+ k(e^A)=A+O(|A|^3).
+\end{equation}
+
+Let $D_y$ be the cube of radius $(J+3)L$ about $Ly$ in the maximum
+norm. With $w$ as in Section~\ref{flat:spaces}, put
+$w_y(x)=w(x-Ly)$. Thus $\|w\|_\infty\le L^{-3}$, its total mass is one
+and it has zero first moments. For $x\in D_y$ define
+\[
+ B_{y,x}=\frac1{|D_y|}\sum_{z\in D_y} K_{Ly,z}K_{zx}.
+\]
+If $|B_{y,x}|\ge 1/2$ for every $x\in D_y$, take
+$\omega_{y,x}=[B_{y,x}]$. In particular $\omega_{y,Ly}=1$ since
+$B_{y,Ly}$ is the average of $|K_{Ly,z}|^2$.
+If the test fails, put $a_x=U(\gamma^\sigma_{ux})$ for a pair
+$(u,\sigma)$ chosen uniformly among those satisfying
+\begin{equation}\label{energy:eligible}
+ \sum_{e=(x,z)\subset D_y} c(a_x U_e a_z^{-1})
+ \ \le\ C_0\,\operatorname{side}(D_y)
+             \sum_{p\subset D_y} c(U_p),
+ \qquad \omega_{y,x}=a_{Ly}^{-1}a_x .
+\end{equation}
+Here $u$ ranges over $D_y$, the edges are counted once, and the
+constant $C_0$ in Lemma~\ref{energy:axial} below ensures existence.
+
+On a positive bond $e'=(y,y+\widehat\imath)$, write $z=y+\widehat\imath$,
+$T_x=U(x\to x+L\widehat\imath)$ for the straight line, and
+\[
+ X_x=\omega_{y,x} T_x\omega_{z,x+L\widehat\imath}^{-1},
+ \qquad X_{\rm av}=\sum_x w_y(x)X_x .
+\]
+Set $Q_{e'}=[X_{\rm av}]$ if $|X_{\rm av}|\ge 1/2$. Otherwise choose
+$Q_{e'}=X_x$ with probabilities $w_y(x)$. On the reversed bond use
+the inverse of this actual choice. For the scalar let
+$\eta=L^{-3}$, and write $\widehat h$ for the orthogonal projection
+of $h$ onto the closed ball of radius $\eta$ at zero. Set
+\begin{equation}\label{energy:scalar-predictor}
+ P_y=L\sum_x w_y(x)\omega_{y,x}\widehat h_x .
+\end{equation}
+Thus $|P_y|\le L\eta$, and on the regular regions at sufficiently small
+coupling the projection is the identity.
+
+The samples are independent given the preceding choices in this order,
+with one choice at each physical site or bond shared by all its uses.
+They can be implemented with fixed product reference laws. A frame
+choice relative to the uniform law on all pairs has likelihood equal
+to the indicator of eligibility times the ratio of all to eligible
+counts. A bond sample can use the reference law $w_y$. An ignored tag
+has likelihood one. All likelihoods are bounded by $C_L$.
+The path formulas, the normalization of quaternions and all tests are
+covariant under the fine site gauges, with the action at the roots on
+the output. In particular a transformation $(s_x)$ sends
+$\omega_{y,x}$ to $s_{Ly}\omega_{y,x}s_x^{-1}$. The scalar predictor
+also commutes with right multiplication by a constant unit quaternion.
+The order average pairs each path with its inverse, and
+$w_z(x+L\widehat\imath)=w_y(x)$. These identities prove covariance in
+law under every signed permutation of the axes, including bond
+reversal.
+
+For coarse links $V$ and scalars $H$ the two noise lengths are
+\[
+ n_{e'}=c(V_{e'}Q_{e'}^{-1}),\qquad
+ n_y=|H_y-P_y|.
+\]
+Conditional on the fields and choices use the kernel proportional to
+\begin{equation}\label{energy:kernel}
+ \exp\left(-\frac{\kappa}{2Lg^2}\sum_i n_i^2\right)
+ \prod_{e'}dV_{e'}\prod_y dH_y .
+\end{equation}
+Here $dV$ is probability Haar measure and $dH$ is four-dimensional
+Lebesgue measure. Its normalizing integral is independent of all the
+conditioning data by Haar invariance and ordinary translation. This
+gives an exact marginalization after the factor is normalized, including
+the large-field branches of both rules.
+
+We fix the links on a spanning tree of each central block to one,
+with paths from its root taken in a fixed coordinate order. The gauge
+transformations to this slice leave the roots unchanged. Successively
+integrate the tree links, using the corresponding vertex transformations
+on the remaining links and on the scalars. At each step the product
+measure is preserved by left and right Haar invariance and orthogonality
+on scalars. Thus on gauge-invariant integrands at fixed $V,H$ the
+eliminated link integrals give one. A choice of tree need not be invariant
+under the coordinate symmetries for this equality to hold.
+
+\subsection{Analytic branch and first variations}
+
+If the fine link logarithms in a patch are at most $c_J/L$ in absolute
+value, all the path products there lie within $C_J c_J$ of one by
+\eqref{energy:chord}. Taking $c_J$ sufficiently small puts both
+normalizations on their analytic branches a fixed distance from their
+tests. On this neighborhood and $|h_x|<\eta$ the maps are real analytic.
+They have complex analytic germs at the flat field at every fixed $L$,
+using the complex bilinear extension of the real Euclidean norm squared
+and the square root near one.
+
+At the identity let $u_{y,x}(A)$ be the differential of the rooted
+frame in fine link logarithms $A$. It is the average of signed path
+sums on the two pieces through the intermediate site. The derivative
+of the normalization on tangent vectors is the identity. Thus
+$\psi_y(A)=-\sum_x w_y(x)u_{y,x}(A)$ has absolute row sum at most
+$C L$ and fixed range in coarse units. Differentiating the connectors
+and \eqref{energy:scalar-predictor} at $U=1,h=0$ gives the joint map
+\begin{equation}\label{energy:root}
+ Q_{\mathrm r}=\diag(Q_1+d'_0\psi,L Q_0),\qquad
+ (Q_1+d'_0\psi)d_0 v=d'_0(v|_{\mathrm{roots}}).
+\end{equation}
+Indeed the two differentiated frame terms in a bond average give
+$-\psi_y+\psi_z$, and $d_0 v$ is the first variation of the links by
+an infinitesimal gauge change with generator $-v$. In the scalar row the frame
+variation multiplies $h=0$.
+
+\begin{lemma}[Smooth profiles]\label{energy:profiles}
+For a small parameter $\theta>0$ use
+\[
+ A_i(x)=\theta f_i\big(\theta(x+\widehat\imath/2)\big),
+ \quad U_{x,i}=\exp A_i(x),\qquad h_x=\theta u(\theta x).
+\]
+For fixed $L$ and bounded smooth profiles with bounded first two
+derivatives on the relevant patches,
+\[
+ \log Q_{y,i}= L\theta
+     f_i\big(L\theta(y+\widehat\imath/2)\big)+O_L(\theta^3),\qquad
+ P_y=L\theta u(L\theta y)+O_L(\theta^3).
+\]
+\end{lemma}
+\begin{proof}
+For constant $A$ the linear frame is
+$u_{y,x}(A)=(x-Ly)\cdot A$, so $\psi$ vanishes on constants. A
+difference of adjacent $\psi$ values on a smooth profile is therefore
+$O_L(\theta^3)$ by the second spatial differences of $A$. Midpoint
+centering and the zero first moments give the displayed linear terms
+to that accuracy. In a homogeneous quadratic term we may replace
+the input on a patch by constants at cost $O_L(\theta^3)$. For
+constant links, spatial inversion of all three axes sends $A$ to
+$-A$, translates the reversed bond and inverts the output connector.
+The logarithm of the prediction is consequently odd on constant
+links. In the scalar predictor the constant mixed term has the factor
+$\sum_x w_y(x)(x-Ly)=0$. Taylor's theorem on the analytic branch
+bounds the remaining terms.
+\end{proof}
+
+\subsection{Bounds for arbitrary links and scalar values}
+
+Constants $C$ in the estimates below may depend on $\lambda,\kappa,J$
+and the free data bounds, and are independent of $L$. The choice of
+$g_*$ will ensure $r<\eta$ at every step. A box denoted by $\mathcal B$
+is a rectangular patch of side comparable with $L$ and large enough
+to contain all predictor operations for the coarse site, edge or
+plaquette in question. Only a bounded number of these boxes contain
+any fixed fine location, with the bound independent of $L$.
+
+\begin{lemma}[Axial and path estimates]\label{energy:axial}
+For a cube of side $l$ the estimate \eqref{energy:eligible} holds for
+at least one pair in the cube, with an absolute $C_0$. For each fixed
+order $\sigma$, if $b_e\ge 0$, then
+\begin{equation}\label{energy:path-pair}
+ l^{-6}\sum_{x,z}\sum_{e\in\gamma^\sigma_{xz}} b_e
+       \ \le\ C l^{-2}\sum_e b_e .
+\end{equation}
+Both assertions hold with changed constants on boxes of bounded aspect
+ratio, using $l$ equal to the largest side.
+\end{lemma}
+\begin{proof}
+For \eqref{energy:path-pair} the edge direction leaves two endpoint
+coordinates free along that axis. Each transverse coordinate fixes
+one endpoint coordinate and leaves the other free. Thus the edge is
+used by at most $C l^4$ pairs. For the axial bound choose the root
+uniformly and compare the path to one endpoint followed by the
+given edge with the path to the other endpoint. Moving the added
+edge through all later coordinate groups inserts one conjugated
+plaquette for each exchange, with exact cancellations of opposite
+steps. For an added edge in direction $i$ and a crossed group in
+direction $j$, a fixed plaquette fixes the $i$-coordinate of the
+added edge. The root's $i$-coordinate and both $j$-coordinates have
+at most $l^3$ choices. In the remaining direction one coordinate is
+fixed and the other has at most $l$ choices. There are at most
+$C l^4$ uses over roots and added edges, allowing both orders of
+$i,j$. Divide by the root count and use \eqref{energy:chord}. This
+proves the bound on the average and hence the claim of existence.
+For any fixed root the same slide uses at most $C l$ plaquettes per
+edge, giving a maximum bound $C l\max c(U_p)$ in its axial gauge.
+\end{proof}
+
+Choose a common gauge $a_x$ on $\mathcal B$ by this lemma, so the
+sum of its transformed link chords is bounded by
+$C L\sum_{\mathcal B}c(U_p)$. Write $U^a$ for the transformed links.
+For each frame involved there is a unit quaternion $d_y$ with
+\begin{equation}\label{energy:alignment}
+ |D_y|^{-1}\sum_{x\in D_y}
+   |d_y^{-1}\omega_{y,x}a_x^{-1}-1|
+       \ \le\ C L^{-1}\sum_{\mathcal B}c(U_p).
+\end{equation}
+To verify this on the normalized branch, transform the defining
+$B_{y,x}$ to $a_{Ly}B_{y,x}a_x^{-1}$ and compare it with the constant
+$K_{\rm av}=|D_y|^{-1}\sum_{z\in D_y}K^a_{Ly,z}$. Their mean distance is
+at most
+\[
+ |D_y|^{-2}\sum_{x,z\in D_y}|K^a_{zx}-1|
+ \ \le\ C L^{-2}\sum_{e\subset D_y}c(U_e^a)
+ \ \le\ C L^{-1}\sum_{\mathcal B}c(U_p).
+\]
+For $|p|\ge 1/2$ and $q\ne0$ we have
+$|[p]-[q]|\le 2|p-q|/|p|$. If $q=0$, the same bound holds with any
+unit direction in place of $[q]$. Apply this with $q=K_{\rm av}$, then
+undo the left factor $a_{Ly}$ in the constant rotation.
+On the fallback branch the edge differences of
+$\omega_{y,x}a_x^{-1}$ are bounded by the sum of the chords in the two
+axial gauges. Equation~\eqref{energy:path-pair} and eligibility show
+that the mean pairwise distance is at most the same right side in
+\eqref{energy:alignment}. One of the frame values has at most this
+mean distance to the others.
+
+The straight paths in a connector use each fixed edge at most $L$
+times. Using $\|w\|_\infty\le L^{-3}$ and \eqref{energy:alignment}
+at both ends gives
+\[
+ \sum_x w_y(x)|d_y^{-1}X_xd_z-1|
+ \ \le\ C L^{-1}\sum_{\mathcal B}c(U_p).
+\]
+On the normalized bond branch this controls
+$|d_y^{-1}Q_{e'}d_z-1|$ by the same bound with an absolute factor.
+On the sample branch the left side is at least $1/2$, so the bound
+holds for every sample. In particular it also controls
+$\sum_x w_y(x)|Q_{e'}-X_x|$.
+
+For brevity define the three lengths
+\begin{equation}\label{energy:lengths}
+ s_p=c(U_p),\quad s_e=|D_e h|,\quad s_x=|W_x|,\qquad
+ D_e h=U_e h_z-h_x\ (e=(x,z)),\qquad
+ W_x=\sqrt{2\lambda}(|h_x|^2-r^2).
+\end{equation}
+The coarse lengths $s'_i$ use $V,H,Lr$. Incidence for a length or
+noise variable means all the vertices of its cell.
+
+\begin{lemma}[All-field transfer]\label{energy:transfer}
+For any coarse location $j$, uniformly in the selections,
+\begin{equation}\label{energy:growth}
+ s'_j\le C L^{-1}\sum_{i\subset\mathcal B}s_i
+                 +C\sum_{i\ \mathrm{near}\ j}(n_i+n_i^2).
+\end{equation}
+Noise locations in this sum have bounded distance from $j$ in coarse
+units. A coarse plaquette uses only the fine plaquettes and the
+linear bond noises. A coarse gradient uses only the fine plaquettes,
+gradients and linear noises.
+\end{lemma}
+\begin{proof}
+For a coarse plaquette use the same aligning rotation at a vertex
+on both incident bonds and multiply the four comparisons. The
+actual bond differs from the predictor by its chord noise.
+For the gradient across $e'=(y,z)$, projection onto the ball is
+one-Lipschitz and commutes with unit quaternions. Hence
+\begin{align*}
+ |V_{e'}H_z-H_y|
+ &\le n_y+n_z+L\eta n_{e'}
+      + L\sum_x w_y(x)|T_x\widehat h_{x+L\widehat\imath}-\widehat h_x|
+      + L\eta\sum_x w_y(x)|Q_{e'}-X_x|\\
+ &\le n_y+n_z+L\eta n_{e'}
+      + C L^{-1}\sum_{\mathcal B}s_e
+      + C\eta\sum_{\mathcal B}s_p .
+\end{align*}
+The straight paths supply the $L^{-1}$ factor by the same count as
+above. This proves the gradient assertion since $\eta\le L^{-1}$.
+
+For the site potential put $u_x=\omega_{y,x}\widehat h_x$ and
+$u_{\rm av}=\sum_x w_y(x)u_x$. The weighted variance identity gives
+\begin{align*}
+ \big||H_y|^2-L^2r^2\big|
+ &\le L^2\sum_x w_y(x)\big||\widehat h_x|^2-r^2\big|
+       +L^2\sum_x w_y(x)|u_x-u_{\rm av}|^2
+       +2 L\eta n_y+n_y^2 ,\\
+ \sum_x w_y(x)|u_x-u_{\rm av}|^2
+ &=\tfrac12\sum_{x,z}w_y(x)w_y(z)|u_x-u_z|^2
+   \ \le\ \eta\sum_{x,z}w_y(x)w_y(z)|u_x-u_z|.
+\end{align*}
+The first term of the first inequality is bounded by
+$(2\lambda)^{-1/2} L^{-1}\sum_{\mathcal B}s_x$, because $r\le\eta$.
+For the last pair average, replace $u_x$ by $d_y a_x\widehat h_x$
+using \eqref{energy:alignment}, with mean cost at most
+$C\eta L^{-1}\sum_{\mathcal B}s_p$. Along an edge the difference of
+$a_x\widehat h_x$ is bounded by $s_e+\eta c(U_e^a)$. Thus
+\eqref{energy:path-pair} bounds the pair average by
+\[
+ C L^{-2}\sum_{\mathcal B}s_e+C\eta L^{-1}\sum_{\mathcal B}s_p .
+\]
+After multiplication by $\eta L^2$ the coefficients are at most
+$C L^{-1}$. Multiplying the complete inequality by $\sqrt{2\lambda}$
+proves \eqref{energy:growth}.
+\end{proof}
+
+\subsection{Coordinates relative to the prescribed field}
+
+Write $\bar V,\bar H$ for the copied fields, reserving the bars on
+these symbols for this operation. Set $\bar V_e=1$ on an edge internal
+to a central block and copy
+$V_{\pi x,\pi z}$ on an edge $(x,z)$ crossing between blocks. Put
+$\bar H_x=H_{\pi x}/L$. On the tree slice the following estimate holds
+on boxes of fixed radius in coarse units,
+\begin{equation}\label{energy:relative}
+ c(U_e\bar V_e^{-1})\le C_L\sum_{\mathcal B}s_p+n_{e'},
+\end{equation}
+where the last term is absent for an internal edge and otherwise
+$e'$ is its coarse crossing.
+Indeed append the paths in the two trees to form a path between
+roots, of length $\le C L$. The aligned-frame bound at the root
+holds with factor $|D_y|$ in place of the average, since
+$\omega_{y,Ly}=1$. Compare this path in the common axial gauge
+with the predictor using its aligned endpoints. The transformed
+path differs from one by at most its length times the sum of
+transformed link chords. This proves \eqref{energy:relative}, with
+the same argument for a closed path within a single block.
+
+If all fine lengths and noises in a sufficiently enlarged such box
+are bounded by $u=o(1)$, then
+\begin{equation}\label{energy:small-box}
+ s'_j\le C_L u,\quad
+ |h_x|+|H_{\pi x}|\le C_L(r+\sqrt u),\quad
+ c(U_e\bar V_e^{-1})+|h_x-\bar H_x|\le C_L u .
+\end{equation}
+The first two bounds follow from Lemma~\ref{energy:transfer} and
+the site lengths. To see the last scalar bound, move $h_x$ to its
+root along the tree at cost $C_L u$, then compare with the average
+defining $P_{\pi x}/L$. The cap is inactive, and frame transport
+differs from transport along any fixed coordinate path from the
+root by $O_L(u)$. For the latter assertion, in the axial gauge of
+that root all required links are $O_L(u)$ from one by
+Lemma~\ref{energy:axial}. The two path averages are then on their
+normalized branches and the comparison follows by covariance.
+Use the scalar noise at the root for the final difference.
+
+
+\section{Localization of the block energy}\label{energy:section}
+
+We now compare input and output energies before dividing by $g^2$.
+We use the local square completion of \cite[\S\S10.2--10.4]{OAI},
+with the factors from Proposition~\ref{flat:prop}. Here the site
+potential contributes an additional row. Its matching map is an
+isometric embedding by repetition on the central blocks. It is the
+near agreement of that row on regular fields and the bound
+\eqref{energy:growth} elsewhere that permit the same seed estimate
+for the scalar.
+
+\subsection{Paths and clipped density}\label{energy:base}
+
+At a step set
+\[
+ t=g^{1-\varepsilon},\qquad
+ b=\lceil(\log(1/g))^2\rceil,\qquad R=b^3,\qquad g'=\sqrt L\,g .
+\]
+The output cutoffs $t',b',R'=(b')^3$ use $g'$. In particular
+$t'/\sqrt L=L^{-\varepsilon/2}t\le t$. Use $0<\varepsilon<\nu<1/8$,
+$r\le g^\nu$ throughout. Native distances for geometric neighborhoods
+are maximum distances, with fine locations assigned to their coarse
+cells for mixed distances. We take the period large enough for all
+the local boxes of the argument to lift injectively.
+
+Attach a fixed shortest coordinate path to each matrix entry of a
+kernel in Proposition~\ref{flat:prop}, between the base vertices of
+its column and row. On a single lattice, compare the entries by
+parallel transport using that lattice's field. Use left multiplication
+for scalar types and conjugation for gauge types. On the mixed maps
+$M,N$ use the copied field $\bar V$ with coarse vertices at their
+fine roots. The reverse of the same path is used in the adjoint.
+For a same-level factor $\ell$ truncate to paths of length at most
+$b$ in its native units, using $b'$ for $\ell'$.
+For $M,N$ truncate to paths of length at most $b$ measured in fine
+units. Here an internal coarse path step corresponds to $L$ fine
+steps. In all formulas paths are retained with their lifted lengths.
+Write $\mathcal J_{b,U}$, $\mathcal J'_{b',V}$ for the resulting
+two-row operators and $\widehat M,\widehat N$ for the resulting
+mixed operators. The absolute bounds of Proposition~\ref{flat:prop}
+apply to these operators at arbitrary real fields, since all
+transports are orthogonal. At fixed $L$ the discarded flat tails are
+at most $C_L e^{-c_L b}$ in row and column sums, including any fixed
+number of path moments upon reducing $c_L$.
+
+Perform the entire construction in one choice of positive
+orientations and ties. Then transform the entire construction by
+each signed permutation of the axes and average the additive
+identities with equal weights. This transforms initial vertices,
+paths, tests, truncations and all conventions for inputs on
+reversed cells together. The same physical variables and samples
+are used throughout. A square in a stacked matrix includes the
+square root of its channel weight. The scalar formulas below for
+one channel are understood with this final average. For example,
+an incoming gradient on the reversed edge has value
+$-U_e^{-1}D_eh$, and its length is unchanged. This convention also
+applies to the later affine approximation, including the set of
+rows potentially acting on each coordinate.
+In particular the orientation weights, path choices and truncations
+in the \emph{base} at one level are the same on both uses of that
+level, as the output of one step and the input of the next.
+
+A site is flagged when incident to a length $s_i>t$ from
+\eqref{energy:lengths}. Let $d_i=c_d$ on plaquettes and edges and
+$d_i=1$ on sites, with $c_d$ from Proposition~\ref{flat:prop}. Write
+$d_*>0$ for a common lower bound for these numbers at all depths.
+Fix $0<b_0<d_*/16$, and put
+\begin{equation}\label{energy:clip}
+ p_{i,t}(s)=
+ \begin{cases}
+ d_i s^2/2 & s\le t,\\
+ b_0 t s   & s>t.
+ \end{cases}
+\end{equation}
+Define the vector of the three defects by
+$u_i=k(U_p),D_e h,W_x$, respectively. The unclipped row vectors
+$e_{0,i},e_{1,i}$ have $e_{0,i}=\sqrt{d_i}\,u_i$ and
+$e_1=\ell_{b,U}(k(U_p),D_e h)$ with a second component only for
+plaquettes and edges. For such a row based at $x_i$ take
+\begin{equation}\label{energy:selector}
+ m_i=\mathbf 1\{s_j\le t\exp(\sigma_{\rm sel}\,\mathrm{dist}(x_i,x_j))
+  \ \text{for every $j$ of the same sector with }
+  \mathrm{dist}(x_i,x_j)\le b+4\}.
+\end{equation}
+The two sectors are plaquettes and edges. The number $\sigma_{\rm sel}>0$
+is fixed smaller than the common exponential rate for the same-level
+$\ell$ kernels in Proposition~\ref{flat:prop}, uniformly in the block
+ratio and the depth. It is independent of the metric parameter
+$\sigma$ of Section~\ref{flat:positive}.
+The test includes every possible input of the
+truncated row. In particular $m_i|e_{1,i}|\le Ct$. There is no
+test $m_i$ on the direct row. The actual base energy at this scale is
+\begin{equation}\label{energy:clipped-base}
+ \mathcal B_{g}(U,h)
+     =\sum_i p_{i,t}(s_i)+\tfrac12\sum_i m_i|e_{1,i}|^2 .
+\end{equation}
+Here and in sums below missing second components are simply omitted.
+The depth, radius and channel average are implicit in the notation
+$\mathcal B_g$. At the bare depth $c_d=1$ and $\ell=0$, so the
+unclipped expression equals the original classical action. For the
+output define the analogous $m'_i$ and raw rows $e'_{0,i},e'_{1,i}$
+using the output data.
+
+\subsection{Exact completion}\label{energy:completion}
+
+Write $e=(e_0,e_1)$, $e'=L^{-1/2}(e'_0,e'_1)$, so a prime on the
+\emph{combined} vector includes the change of temperature. Use the
+following bounded vector on output rows,
+\[
+ v'_i=L^{-1/2}\big(\min(1,t'/s'_i)e'_{0,i},\,m'_i e'_{1,i}\big)
+\]
+where the minimum is one at zero. For the site coordinates augment
+$\widehat M_f$ by the block isometry
+\begin{equation}\label{energy:potential-map}
+ (\widehat M_f v')_x=L^{-3/2}v'_{\pi x},
+ \qquad \widehat M_n|_{\mathrm{sites}}=0,\qquad
+ \widehat N|_{\mathrm{sites}}=0 .
+\end{equation}
+There are $L^3$ repeated entries per coarse site, hence
+$\widehat M^*\widehat M+\widehat N^*\widehat N=I$ exactly on this
+sector. In particular on good sites the fine target is
+$W'_{\pi x}/L^2$. Put
+\[
+ (v,z)=\widehat M v',\qquad
+ Y=\sqrt{\kappa/L}\,\big(k(V_{e'}Q_{e'}^{-1}), H_y-P_y\big),
+\]
+where $z$ here denotes the noise part of the target.
+By Proposition~\ref{flat:prop}, \eqref{energy:selector} and
+\eqref{energy:potential-map},
+\begin{equation}\label{energy:target}
+ \|v'\|_\infty+\|z\|_\infty\le C t,\qquad
+ \|v\|_\infty\le C L^{-3/2} t .
+\end{equation}
+
+The difference
+$\mathcal B_g+\frac{\kappa}{2L}\sum_i n_i^2-L^{-1}\mathcal B_{g'}$
+is the sum of the following rows. In the display $\mathcal B_{g',i}$
+is the actual output summand of \eqref{energy:clipped-base},
+and $(\cdot)_i$ denotes the row at its indicated anchor.
+\begin{align}
+ E_f(i)&=p_{i,t}(s_i)+\tfrac12 m_i|e_{1,i}|^2
+                     -\langle v_i,e_i\rangle+\tfrac12|v_i|^2 ,
+                  \label{energy:rows}\\
+ E_n(i)&=\tfrac{\kappa}{2L}n_i^2-\langle z_i,Y_i\rangle+\tfrac12|z_i|^2 ,
+                  \nonumber\\
+ E_c(i)&=\langle v'_i,e'_i\rangle-\tfrac12|v'_i|^2
+                                      -L^{-1}\mathcal B_{g',i},
+                  \nonumber\\
+ E_m(i)&=\langle v'_i,(\widehat M^*(e,Y)-e')_i\rangle ,
+                  \nonumber\\
+ E_p(i)&=\tfrac12|(\widehat N v')_i|^2 ,
+                  \nonumber\\
+ E_d(i)&=\tfrac12\langle v'_i,
+       ((I-\widehat M^*\widehat M-\widehat N^*\widehat N)v')_i\rangle .
+                  \nonumber
+\end{align}
+All cross terms cancel by the actual adjoint identity and all
+auxiliary norm terms cancel by expansion. In particular no isometry
+assumption at a nonflat field is used. The last row keeps the complete
+failure of the transported flat identity. The numerical dependence
+of every row lies within $C_L(1+b)$ coarse units of its anchor,
+including the tests and all selections. This is less than $R'/50$
+once $g_*$ is small at fixed $L$.
+
+\subsection{Sectors and energy reserves}
+
+Take a smooth function $\chi$ with values in $[0,1]$, equal to one on
+$[0,1]$ and zero on $[4,\infty)$. At every fine defect and noise
+insert the partition into a small factor and its complement. The
+small factors are
+\[
+ \chi\big((s_i/(\alpha_0 t))^2\big),\qquad
+ \chi\big((n_i/(W_0 t))^2\big),\qquad
+ \alpha_0=1/8 .
+\]
+Here $W_0$ will be fixed after $L$. The seed list $\Sigma$ comprises
+the locations with complementary factors and the actual output flag
+sites. Seeds are typed, so that a noise and a site length at the
+same projected location are separate entries. A length seed requires
+$s_i\ge\alpha_0 t$, a noise seed requires $n_i\ge W_0t$, and at
+unlisted locations the corresponding lengths are at most twice
+their thresholds. These inequalities suffice even on the boundary
+of any profile support.
+
+Use incident sets projected to the coarse lattice to measure distance
+between seeds. Connect seeds at distance at most $20R'$. For a
+component $A$ write $H_j(A)$ for all coarse locations within $jR'$
+of its seeds. Let $\mathcal E_A$ be the sum of \eqref{energy:rows}
+with anchors in $H_2(A)$, using the projected initial vertex for a
+fine row. Denote its fine and noise seeds by $A_f,A_n$. Let
+$\mathcal D'_A$ be all output defects of length $>t'$ incident to a
+flag of $A$. The component of such a defect is unambiguous.
+
+\begin{lemma}[Local reserves]\label{energy:reserve}
+Choose $L$ sufficiently large, then $W_0$ sufficiently large, then
+$g_*$ sufficiently small. There is $c_L>0$ independent of step,
+history depth and period such that
+\begin{equation}\label{energy:reserves}
+ \mathcal E_A\ \ge\
+ c_L\left(t^2 |A|
+      +t\sum_{i\in A_f}s_i
+      +\sum_{i\in A_n} n_i^2
+      +t\sum_{i\in\mathcal D'_A}s'_i\right).
+\end{equation}
+This estimate and the local remainder bounds below are on
+the fixed internal tree slice of Section~\ref{energy:predictor}.
+They use the slice, sector inequalities, true output flags
+and actual predictor choices only on the indicated patches,
+here through $H_5(A)$. No regularity condition on the exterior
+fields is required. The slice matters for a partial sum of rows
+since the mixed maps use the copied coarse connection. A change
+of fine frame away from the roots need not preserve such a
+partial sum.
+\end{lemma}
+
+
+\begin{proof}
+All rows and short boxes used below are inside $H_5(A)$ by the
+range bound. Any input with length exceeding the upper bound of its
+small factor in these boxes is a seed in $A$, with its positive
+row assigned to $H_2(A)$. The same applies to a witness of a failed
+selector, since its length is larger than $t$. We first work in one
+orientation channel.
+
+\para{Fine terms}
+For $s_i\le t$ the direct part of $E_f(i)$ is bounded below by
+\[
+ \tfrac12\big(\sqrt{d_i}s_i-|v_{0,i}|\big)^2 .
+\]
+For $i\in A_f$ in this range, \eqref{energy:target} makes this at
+least $c\,t s_i$ if $L$ is large, with $c>0$ fixed before $L$.
+For $s_i>t$ the direct term is at least
+$(b_0-C L^{-3/2})t s_i$. A retained second row is a nonnegative
+square. At a missing row its possible loss is at most
+$C L^{-3/2}t |e_{1,i}|$. In summing these losses, input terms of
+length $>t$ give at most $C L^{-3/2}t\sum_{j:s_j>t}s_j$ by the
+column bound on $\ell$. Inputs of length $\le t$ give $Ct$ per
+missing row before the prefactor. Each missing row has a witness
+$j$ with $s_j>t\exp(\sigma_{\rm sel}\,\mathrm{dist}(x_i,x_j))$.
+For a given such $j$ the number of these rows is at most
+\[
+ C(1+\log(s_j/t))^3\le C' s_j/t .
+\]
+Consequently the total loss is at most
+$C L^{-3/2}t\sum_{i\in A_f:s_i>t}s_i$. A sufficiently large $L$
+leaves a fixed positive multiple of $t\sum_{i\in A_f}s_i$.
+
+\para{Noise and output terms}
+By \eqref{energy:chord} each noise term is bounded below by
+$\tfrac12(\sqrt{\kappa/L}\,n_i-|z_i|)^2$. On noise seeds it is at
+least $\kappa n_i^2/(8L)$ once $W_0$ is large enough.
+The second component of $E_c$ cancels identically. Its first component
+is
+\[
+ \frac1L\left\{d'_i(\gamma-\tfrac12\gamma^2)|u'_i|^2
+                  -p'_{i,t'}(s'_i)\right\},
+ \qquad \gamma=\min(1,t'/s'_i).
+\]
+If $s'_i\le t'$, the result is nonnegative except for a gauge loss
+at most $C(t')^4/L$. At $s'_i>t'$ on either scalar type and at
+$t'<s'_i\le 1$ on gauge plaquettes one has
+$|u'_i|^2\ge\tfrac34(s'_i)^2$. Thus this row gives at least
+$c t' s'_i/L$ there. At a gauge plaquette with $s'_i>1$ use
+$-b_0 t's'_i/L$ for now. We will pay for this loss and an additional
+$t's'_i/L$ below.
+
+\para{Comparison on patches with small inputs}
+Set $T=t g^{-\nu/4}$. Call an assigned anchor affected if there is an
+input $s_i>T$ or $n_i>T$ within $R'$ of it. Such inputs are seeds in
+$A$, and if $m_T$ counts them there are at most $C (R')^3 m_T$ affected
+anchors of each coarse type. A gauge output with $s'_i>1$ has an
+affected anchor by Lemma~\ref{energy:transfer} at fixed $L$.
+
+At an unaffected anchor all the fine input lengths and noises in a
+surrounding patch of radius $0.9R'$ are at most $T$. Equations
+\eqref{energy:growth} and \eqref{energy:small-box} give bounds
+$C_L T$ for the output lengths and $C_L(r+\sqrt T)$ for both
+site fields on a slightly smaller patch. Use a coarse axial gauge
+there, and the same gauge extended constantly to the fine cells.
+The coarse and copied link logarithms are at most $C_L R' T$ by
+Lemma~\ref{energy:axial}, and the fine logarithms obey that bound by
+\eqref{energy:relative}. All relevant predictor choices are on their
+analytic branches. We claim
+\begin{align}
+ |E_m(i)|&\le C_L(1+R')^C t T(r+\sqrt T)+C_L e^{-c_L b},
+       \label{energy:unaffected}\\
+ |E_d(i)|&\le C_L(1+R')^C t^2 T+C_L e^{-c_L b} . \nonumber
+\end{align}
+For the first bound on the gauge and gradient sectors, the flat
+linearized identity for arbitrary potentials $A,B$ and scalar fields
+$h,H$ is
+\begin{equation}\label{energy:flat-mismatch}
+ M^*
+ \binom{\mathcal J D(A,h)}
+       {\sqrt{\kappa/L}\big((B,H)-Q_{\mathrm r}(A,h)\big)}
+     -L^{-1/2}\mathcal J'D'(B,H)=0 .
+\end{equation}
+Indeed $M_n^*$ kills the additional coarse gradient in
+\eqref{energy:root} by \eqref{flat:isometry}, and
+\eqref{flat:noise} cancels the fine input. Extend the local
+logarithms and scalar fields by zero outside a smaller patch still
+containing the stencils. The full flat identity holds there with
+the full kernels. Its truncation error is $C_L e^{-c_L b}$,
+by the absolute tail estimates. For a path with $l$ fine or coarse
+steps the change from flat transport is at most
+$C_L l R' T$. All such moments are summable. The plaquette and
+bond noise errors from using linear coordinates are bounded by
+$C_L (R' T)^2$, by the analytic predictor and \eqref{energy:chord}.
+For a scalar gradient or scalar noise the linearization error is at
+most $C_L R' T(r+\sqrt T)$ since transport multiplies the scalar and
+the cap is inactive. In these estimates one can include the
+change of the path kernel against the linearized rows, whose sizes
+are $O_L(R'T)$ for gauge rows and at most
+$C_L(r+\sqrt T)$ for scalar rows. The site potential part of the
+mismatch uses
+\[
+ L^{-1/2}
+ \left( L^2 L^{-3}\sum_{\pi x=y} W_x-W'_y\right).
+\]
+Its absolute value is bounded by $C_L T(r+\sqrt T)$, by
+$|h_x-\bar H_x|\le C_L T$ and $r'=Lr$. Applying
+\eqref{energy:target} gives the first inequality of
+\eqref{energy:unaffected}. For the second use the full flat
+identity $I-M^*M-N^*N=0$ on all coordinates. Truncation and the
+same comparison of paths give the claimed bound after multiplying
+by two factors from \eqref{energy:target}. This step applies even
+to a clipped $v'$, since it uses no differential constraint on $v'$.
+
+\para{Comparison on affected patches}
+Only absolute bounds are needed here. The possible negative
+contribution of $E_m,E_d$ over the affected anchors, together with
+$(1+b_0)t's'_i/L$ for all assigned gauge outputs $s'_i>1$, is
+bounded by
+\begin{align}
+ &C L^{-3/2} t\sum_{i\in A_f:s_i>t}s_i
+  + C t\sum_{i\in A_n:n_i>2W_0t}(n_i+n_i^2)
+  +C_L (R')^3 m_T t^2 . \label{energy:affected}
+\end{align}
+The constants in the first two terms here are independent of
+$W_0$ and $L$. To check the estimate, in the fine part of
+$\widehat M^*(e,Y)$ sum over the affected output anchors first.
+Use the $C L^{-3/2}$ row bound of $\widehat M_f$ and then the
+uniform column bound of the fine row map. For the noise part
+use the $C$ row bound of $\widehat M_n$ and $|Y_i|\le C n_i$.
+In the part involving $e'$ use the column bound of the output
+row map and the prefactor $L^{-1/2}$. Apply
+\eqref{energy:growth} to every input of that row and note the
+bounded overlap of its comparison boxes. More explicitly, with
+$I$ the affected rows and $J'_{ij}$ the absolute entries,
+\[
+ \frac{Ct}{\sqrt L}\sum_{i\in I}\sum_j J'_{ij}s'_j
+ \le \frac{C t}{\sqrt L}
+    \sum_{j\ {\rm reached}}\left(\sum_{i\in I}J'_{ij}\right)
+    \left(L^{-1}\sum_{k\subset\mathcal B_j}s_k+
+            \sum_{h\ {\rm near}\ j}(n_h+n_h^2)\right).
+\]
+For large inputs first bound the inner column sum, then count the
+short boxes $\mathcal B_j$ containing the input. This order avoids
+a loss growing with the length cutoff $b$. It gives
+$C L^{-3/2}t$ per unit of fine length and at most $Ct$ per unit of
+$n_i+n_i^2$. The same reasoning applies to the gauge-output payment,
+since $t'/L\le t/\sqrt L$. For the remaining inputs
+$s_i\le t,\ n_i\le 2W_0t$, the preceding absolute sums cost at most
+$C_L t^2$ per affected anchor. This follows by the row bounds at
+fixed $L$, allowing the size of each comparison box. The defect
+$E_d$ costs at most $C_Lt^2$ per anchor by \eqref{energy:target}.
+These estimates prove \eqref{energy:affected}. In particular there
+is no boundedness assumption on the input or the output scalars.
+
+\para{Choice of parameters}
+The first term of \eqref{energy:affected} can be absorbed into a fixed
+fraction of the fine reserve by enlarging $L$.
+Choose $W_0$ at this $L$ to absorb $C t n_i$ on the indicated noise
+seeds into a fraction of $\kappa n_i^2/(8L)$. Taking $g_*$ small
+then absorbs $C t n_i^2$. Each of the $m_T$ large inputs retains
+at least $c_L t T$ at this point, and $(R')^3t/T=o(1)$. This pays
+the final term of \eqref{energy:affected}. Moreover
+\[
+ (1+R')^C (T/t)(r+\sqrt T)=o(1),\qquad
+ (1+R')^C e^{-c_L b}/t^2=o(1)
+\]
+for every fixed $C$. There are at most $C_L (R')^3|A|$ assigned rows.
+Consequently the small-output loss and all losses of
+\eqref{energy:unaffected} sum to $o(t^2)|A|$. The complementary
+row $E_p$ is nonnegative. Each fine or noise seed retains at least
+$c_L t^2$. Each flag has a witnessing length in $\mathcal D'_A$,
+and each such length witnesses at most four flags. The output reserve
+of $c t' s'_i/L$ also gives $c_Lt^2$ per flag. Using part of these
+reserves for the negligible losses proves \eqref{energy:reserves}.
+The proof holds in every complete orientation channel.
+\end{proof}
+
+In particular a fixed fraction of the fine scalar reserve covers
+\begin{equation}\label{energy:frozen-integral}
+ c_L t\sum_{x\in A_f\ \mathrm{site}} (|h_x|^2-1)_+ .
+\end{equation}
+Every site with $|h_x|>1$ belongs to the fine seed list once the
+sector conditions are imposed at that site. This is an integrable
+tail in the exponent after multiplication by $g^{-2}$.
+
+
+\subsection{Affine squares next to the frozen variables}\label{energy:affine}
+
+Freeze each non-tree link and each scalar site with an incident coarse
+projection within $10R'$ of $\Sigma$. All other non-tree links and
+scalar sites are active. Write
+\[
+ a=(\alpha,\beta),\qquad
+ U_e=\exp(\alpha_e)\bar V_e,\qquad h_x=\bar H_x+\beta_x ,
+ \qquad \alpha_e=0\ \text{on tree links}.
+\]
+The logarithm is used only in an injective chart. On an intact
+sector \eqref{energy:small-box} makes it available on all active
+coordinates and gives $|a_i|\le C_L t$ there. The same estimate holds
+for frozen inputs of rows meeting the active region, since those
+rows use data at distance greater than $9R'$ from the seeds. A broad
+cutoff $\chi(|a_i|^2/(C_{\rm ch}t)^2)$ may be inserted on each
+active coordinate with $C_{\rm ch}$ sufficiently large after $L,W_0$.
+For a frozen input in an affine row use the bounded extension
+$a_i\chi(|a_i|^2/(C_{\rm fr}t)^2)$ with $C_{\rm fr}$ fixed similarly,
+and zero off the link chart. This is identical on the required
+sector and bounded by $2C_{\rm fr}t$ for arbitrary frozen fields.
+Neither this extension nor the active cutoff is used to replace the
+original group integral on a seeded link.
+
+We specify the affine squares completely. Let $d_{\bar V}\alpha$ be
+the derivative of $k(U_p)$ at $\alpha=0$, and put
+\[
+ q_{\bar V,V}\alpha=
+    \left.\partial_s k\big(V_{e'}Q_{e'}(e^{s\alpha}\bar V)^{-1}\big)
+              \right|_{s=0}.
+\]
+Here $e^{s\alpha}\bar V$ denotes linkwise multiplication. The
+predictors below use their analytic branches, and $P^{\rm lin}$
+is \eqref{energy:scalar-predictor} without the scalar projection.
+For the fine gauge and gradient slots and the noise slots take
+the following vectors, respectively,
+\begin{align}
+ &\mathcal J_{b,\bar V}
+       \big(k(\bar V_p)+d_{\bar V}\alpha,\,
+                    D_{\bar V}(\bar H+\beta)\big)-v_{F,D},
+                  \label{energy:affine-formula}\\
+ &\sqrt{\kappa/L}
+     \big(k(VQ(\bar V)^{-1})+q_{\bar V,V}\alpha,\,
+                  H-P^{\rm lin}(\bar V,\bar H+\beta)\big)-z .
+                  \nonumber
+\end{align}
+Here $v_{F,D}$ denotes precisely the slots of $v$ corresponding to
+plaquettes and gradients. The site potential has no affine square.
+There is no linearization of the path transports in $\mathcal J$
+and no variation of the scalar parallel transports with $\alpha$
+in \eqref{energy:affine-formula}.
+
+Select a fine plaquette, gradient or noise row when its potential
+input stencil meets any active coordinate. Include in this stencil
+all paths and inputs allowed by its range, regardless of the current
+coefficient. One can use the full ball of radius $C_L(1+b)$ about
+the anchor for a sufficiently large fixed $C_L$, including incident
+endpoints. This choice uses the same geometry in each transformed
+channel. All data in a selected row, including the targets, have
+regular output tests. For every selected row add and subtract half
+the squared norm of the indicated vector. On stacking the selected
+vectors with their channel weights, write the extracted action as
+\begin{equation}\label{energy:affine-action}
+ \tfrac12\|\mathscr L a+f\|^2,\qquad
+ A=\mathscr L^*\mathscr L+I_{\rm inact},\qquad j=\mathscr L^* f.
+\end{equation}
+In this formula $a$ on the right has only active coordinates,
+$\mathscr L$ has zero inactive columns in the full non-tree and site
+space, and $f$ includes every frozen contribution with the bounded
+extension. On the original sector this addition and subtraction is
+an exact identity, with no selected row in any $H_2(A)$ of
+Lemma~\ref{energy:reserve}.
+
+\begin{lemma}[Bounds on the affine system]\label{energy:gram}
+With the indicated stencils and sector geometry held fixed,
+\[
+ c_L I\le A\le C_L I,\qquad \|f\|_\infty+\|j\|_\infty\le C_L t .
+\]
+The bounds include arbitrary frozen values and formal seed selections
+provided the output flags on the inspected stencils are correct.
+The matrices $\mathscr L,A$ have absolute exponential row and column
+sums at most $C_L$ at rate $c_L$ in coarse units. Their dependence
+on fields extends at most $C_L(1+b)$ lattice units, apart
+from the geometry decisions. The spectral bounds hold on every
+principal compression retaining all rows incident to its columns.
+\end{lemma}
+\begin{proof}
+On a fixed-size box in coarse units about any inspected fixed predictor
+stencil, put $V$ in the axial gauge of Lemma~\ref{energy:axial}. There
+$V,\bar V$ differ from one by at most $C_L t$. The predictor
+derivatives are uniformly bounded. The copied curvature and copied
+gradient are bounded by $C_Lt$, since a copied elementary plaquette
+is flat or a coarse plaquette up to base change, and a crossing
+gradient equals a coarse gradient divided by $L$. Within one block
+the copied gradient vanishes. For the scalar noise at zero displacement,
+transport the neighboring coarse scalars to the reference site in
+the same fixed-size box. Each transported scalar differs from the
+reference by at most $C_Lt$ by the coarse gradient condition.
+The frame and link errors there cost at most $C_Lt$ since the
+coarse scalars are bounded. This bounds
+$H-P^{\rm lin}(\bar V,\bar H)$ by $C_Lt$. The analogous gauge
+noise estimate follows directly from the analytic predictor.
+The absolute row sums for $\ell$, \eqref{energy:target}, and the
+frozen extensions now give the bound on $f$.
+
+The two maps multiplying the unknown $\alpha,\beta$ are separate.
+Their local differential or averaging entries are bounded by $C_L$
+on stencils of fixed size at fixed $L$. Each longer-range entry of
+$\mathscr L$ uses a transported $\ell$ with the exponential
+bounds of Proposition~\ref{flat:prop}. Therefore $\mathscr L$
+and its adjoint have the claimed weighted bounds, including after
+row selection and restriction to active variables. Products obey
+the same bounds by the triangle inequality, giving those on $A$,
+the upper spectral bound, and the estimate on $j$.
+
+For the lower bound consider one canonical channel. Extend an active
+test vector by zero on tree links and all inactive variables.
+Apply the two local inequalities in the proof of
+Proposition~\ref{flat:gap} at each active coordinate. In a fixed-size
+axial patch as above, the direct plaquette and gradient rows
+differ from the flat derivatives by at most $C_Lt$ entrywise.
+The derivatives of the two noise rows differ from the negative
+of \eqref{energy:root}, with their noise factor, by at most
+$C_L t$ by analyticity. The gauges are constant per block and
+rotate each input orthogonally. Every such row with a possibly
+nonzero value on the vector has been selected, and the direct
+and noise weights have positive lower bounds at fixed $L$. Squaring
+the local inequalities and summing with bounded patch overlap gives
+\[
+ \|a\|_2^2\le C_L\|\mathscr L a\|_2^2+C_L t^2\|a\|_2^2
+\]
+on the active subspace. Absorb the last term and use the identity on
+the inactive subspace. Extending by zero outside a principal set
+proves the same estimate for its compression.
+\end{proof}
+
+The matrices and vectors are covariant under the residual block
+gauges acting at the coarse roots. At a reversed fine link the
+displacement is $-\Ad_{\bar V_e^{-1}}\alpha_e$, with the exact
+orthogonal change of coordinates. Each reversed-channel formula
+uses its own $q_{\bar V,V}$ and both of its transformed input and
+output conventions. In particular the scalar block in
+\eqref{energy:affine-action} for $V=1$ with empty seed geometry
+commutes with every signed permutation about a root, at finite
+$b$ and $b'$. The trees affect only the gauge coordinates.
+
+\begin{lemma}[Remainders]\label{energy:remainder}
+Off the $H_2$ regions, on the intact small-factor stencils each row
+of \eqref{energy:rows} after the indicated affine subtraction is
+bounded below by
+\begin{equation}\label{energy:error}
+ -C_L(1+R')^C g^\nu t^2-C_L e^{-c_L b} .
+\end{equation}
+Where all fine and noise squares at the anchor are selected, the
+same right side with positive signs is an absolute bound for the
+remainders. The absolute estimate on the corresponding analytic
+formulas also holds on regular output stencils and any fixed larger
+tube $|a_i|\le C_Lt$, with all masks set to the small-field branch
+and an adjustment of the constants. In this last assertion use
+the actual, uncut displacements in the analytic formulas, including
+any frozen entries. The intact-sector estimates use the bounded
+extensions, which agree there on the selected rows.
+\end{lemma}
+\begin{proof}
+Every location needed by one of the indicated rows is separated
+from all seeds by more than $R'$, when the numerical stencil and a
+surrounding comparison patch are included. Thus all masks are one,
+all direct terms are quadratic and the formulas for $v'$ are
+unclipped. Equation~\eqref{energy:small-box} applies with $u=C_Lt$.
+On a larger tube the same local field bounds follow from the copied
+gradient, copied curvature and $\alpha,\beta=O_L(t)$. In particular
+$h,H$ have magnitude at most $C_L(r+\sqrt t)\le C_L g^\nu$ and
+$|W_x|\le C_L t$ there. For the latter bound use
+\[
+ W_x=L^{-2}W'_{\pi x}
+     +\sqrt{2\lambda}\big(2(\bar H_x,\beta_x)+|\beta_x|^2\big).
+\]
+
+In these regions the fine and noise rows are true vector squares
+plus the nonnegative direct chord errors of \eqref{energy:chord}.
+Those errors are $O_L(t^4)$. The exact vectors and the affine
+vectors are $O_L(t)$, and their differences are
+$O_L((r+\sqrt t)t+t^2)$. For the plaquette tangent and the gauge
+noise this is the ordinary quadratic Taylor estimate. Changing an
+$\ell$-path of length $l$ from $\bar V$ to $U$ costs $C_L l t$,
+multiplied by a defect of order $t$. Its weighted sum is bounded
+by the first path moment. Changing a scalar transporter from the
+copied field costs $C_Lt$ times the scalar magnitude for the
+gradient and the analytic predictor. These estimates prove the
+claim on all selected rows. Unselected squares are nonnegative.
+The site part is
+\[
+ \tfrac12\big|W_x-L^{-2}W'_{\pi x}\big|^2
+        \le C_L(r+\sqrt t)^2 t^2,
+\]
+and the output direct term has absolute error at most $C_Lt^4$.
+
+For the mismatch and defect repeat the local proof of
+\eqref{energy:unaffected} with $T=C_Lt$. For $E_p$, the identity
+$N\mathcal J'D'=0$ removes the linearized part on the patch,
+and the site component is zero. As in the same comparison, the
+resulting vector $\widehat N v'$ has size at most
+$C_L(1+R')^C(r+\sqrt t)t+C_L e^{-c_L b}$. This proves the
+absolute estimates. All comparisons hold with the analytic
+small-field branches throughout the larger tube, without
+requiring that the original profiles have nonzero values there.
+\end{proof}
+
+In particular summing the lower errors through a fixed $C R'$
+neighborhood of a seed list costs $o(t^2)$ per seed, since
+$g^\nu$ times any fixed power of $R'$ tends to zero. This allows
+the reserve in \eqref{energy:reserves} to be reduced by a fixed
+factor in order to retain the entire intervening region.
+
+\subsection{Local jets of the analytic subtraction}\label{energy:jets}
+
+We record consequences for the bulk, where every affine row is
+selected and no frozen input occurs. In this paragraph all tests
+are on the analytic branch. Regard the fine displacements,
+$\log V,H$ as degree one and $r^2$ as degree two. For the finite
+range formulas, the quadratic jets of every remainder row after
+affine subtraction have absolute coefficient sums bounded by
+$C_L e^{-c_L b}$, after decreasing $c_L$ if necessary.
+Indeed the genuine and affine vectors of the fine and noise
+squares have identical linear terms, and the site square has
+degree at least four. The chord corrections have degree at least
+four. The quadratic jets of $E_m,E_p,E_d$ vanish for the full
+flat kernels by \eqref{energy:flat-mismatch}, $N\mathcal J'D'=0$
+and \eqref{flat:isometry}. These are identities per row, with
+no summation over the anchor needed. The truncated formulas differ
+in these coefficients by the discarded tails. For the site component
+the separate exact isometry \eqref{energy:potential-map} applies.
+
+For $V=1$, $H$ constant and $a=0$, every such remainder is zero
+for arbitrary sufficiently small $H,r$. All gauge, gradient and
+noise vectors vanish, and each $W_x$ is $W'_{\pi x}/L^2$. The
+first derivative in $a$ also vanishes there except possibly in
+the site mismatch. That mismatch is exactly
+\[
+ \frac{W'_y}{L}
+       \left(L^2 L^{-3}\sum_{\pi x=y} W_x-W'_y\right).
+\]
+Its first derivative in $a$ is proportional to $W'_y H$, of
+degree three in the remaining arguments. Thus the cubic action
+has zero displacement force there, and the quartic constant-field
+value is zero, even before summing the row formulas.
+These observations concern the unscaled classical remainder,
+before any integration or change of Gaussian variables.

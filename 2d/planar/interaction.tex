@@ -1,0 +1,189 @@
+\section{Detecting the interactions}\label{sec:interact}
+Showing a nonzero fourth cumulant of a \emph{composite} observable
+would not exclude a free underlying field. Instead we examine the
+response of the fundamental field, at fixed gauge configuration, to
+additive translations in a local frame.
+
+\subsection{A conditional change of measure}
+Let $h$ be a smooth real four-vector supported strictly inside one
+unit square. Let $T_h$ now denote translation of the Higgs variable
+by $h$, keeping the gauge data fixed. Denote the joint limiting
+probability by $\nu$. In this section let $K_{\!A}$ denote the limiting
+quadratic form on the support of $h$ corresponding to
+\[
+ K_{\!A,a}=\nabla_U^*\nabla_U+m^2-q_a .
+\]
+This notation refers only to localized tests. It does not assert
+positivity of this unsubsidized quadratic form. Its construction
+requires no auxiliary shift, by Lemma~\ref{lem:operators} with $\rho=0$.
+
+\begin{proposition}\label{prop:shift}
+With $\nu$-almost sure versions of the indicated limits,
+\begin{align}
+ \frac{\dd (T_h)_*\nu}{\dd\nu}(A,\phi)&=\exp(\mathcal L_h(A,\phi)),
+                                                        \label{eq:RN}\\
+ \mathcal L_h(A,\phi)&=\ang{K_{\!A}h}{\phi}
+  -\tfrac12\ang h{K_{\!A}h}
+  +\lambda\int\left(\wick{|\phi|^4}-\wick{|\phi-h|^4}\right).
+                                                   \label{eq:shiftlog}
+\end{align}
+In the difference, Wick order the powers of $\phi$ only with the
+same free subtraction. The notation $A$ here includes the local
+gauge data fixing the frame. The identities hold conditionally
+on these data, simultaneously for any countable family of shifts.
+\end{proposition}
+\begin{proof}
+At finite cutoff \eqref{eq:shiftlog} is exactly the log density
+ratio in the variables after the pure gauge choice. The difference
+of the two Wick quartics is a sum of smooth tests of Wick monomials
+of degrees at most three and a deterministic term. The term
+$K_{\!A,a} h$ converges as a local $H^{-s}$ test in probability for
+any $.99<s<1$. Indeed the uniform $H^{-.99}$ bound on the interaction
+and convergence on smooth tests give this by high-frequency truncation
+on the compact support. The free part converges directly. A cutoff
+can be inserted inside the cell since $h$ is supported in its interior.
+For the random bound and convergence use the uniform polynomial
+estimates of Lemma~\ref{lem:operators} and the reference probability.
+Consequently the linear pairing is defined by smooth approximation
+in $L^2(\nu)$, as is the integrated Wick difference. For example
+one may truncate the frequencies of the random test on an enlarged
+box and use a cutoff again. Its error tends to zero in second
+moment by the final consequence in Section~\ref{sec:thermo}.
+This construction gives joint convergence of the log ratio with
+every bounded continuous cylinder test. To spell out the approximation,
+at fixed smoothing use a finite number of scalar test coordinates
+and bounded gauge functions first. Approximation in the gauge inputs
+uses the local absolute continuity estimate. The stated second-moment
+bounds allow the smoothing and truncations to be removed. The same
+argument applies along the thermodynamic limit first, using only
+fixed local variables at fixed mesh.
+
+Use nonnegative bounded continuous cylinder tests in the finite
+translation identity and truncate the exponential on the density
+side. Passing to the limits and then increasing the truncation gives
+$(T_h)_*\nu\ge e^{\mathcal L_h}\nu$ as measures. The inequality
+extends from finite-dimensional tests by the measure determining
+property of the cylinders. Since the densities on the right are
+finite and strictly positive and the inequality holds also with
+$-h$, the translated measure is equivalent to $\nu$. Thus limits
+in probability of the defining smoothed expressions are preserved
+under a fixed translation. The ordinary translation rule for Wick
+polynomials now gives
+$\mathcal L_{-h}(A,\phi-h)=-\mathcal L_h(A,\phi)$.
+For the linear pairing the rule follows by testing the approximating
+linear functionals against $h$ itself. Pushing the inequality for
+$-h$ forward by $T_h$ gives the reverse inequality in \eqref{eq:RN}.
+Disintegrate in the gauge data, which the translation leaves fixed.
+\end{proof}
+
+\subsection{The scalar interaction and the connection}
+For a nonzero test $h$ the polynomial in $t$ that equals
+$\mathcal L_{th}$ at rational $t$ has fourth derivative
+\begin{equation}\label{eq:fourth}
+ -24\lambda\int |h|^4<0 .
+\end{equation}
+For a Gaussian conditional field, equivalence under translation
+would imply a Gaussian Cameron--Martin log ratio affine in the
+field and at most quadratic in $t$. Thus the conditional scalar
+law is genuinely non-Gaussian. No differentiation of a limiting
+expectation is involved in this test.
+
+The conditional law also sees the connection. To show this,
+select two different real basis vectors $e_i,e_j$ of the Higgs
+space and smooth real $f,k$ compactly supported inside the cell.
+In the log ratio for $s h+t h'$ take the coefficient of $st$.
+Subtract its value for $(h,h')=(k e_i,f e_j)$ from its value
+for $(f e_i,k e_j)$. All multiplication terms cancel, including
+the Wick Hessian. The free-gradient cross term vanishes. What
+remains is the deterministic functional of the gauge data
+\begin{equation}\label{eq:gaugedetection}
+ -2\sum_{\alpha=1}^2
+    \ang{(A_\alpha)_{ij}}{k\,\partial_\alpha f-f\,\partial_\alpha k}.
+\end{equation}
+Indeed the first-order form is the limit of
+$-2\sum_\alpha\int v\cdot A_\alpha \partial_\alpha v$ in quadratic
+notation. The even link terms reduce to multiplication by the
+form convergence in Lemma~\ref{lem:operators}. All the coefficients
+can be extracted by polynomial interpolation on a finite rational
+grid. Functions $k$ equal to one, and then equal to a coordinate,
+on the support of $f$ show that the tests in \eqref{eq:gaugedetection}
+determine $A_\alpha$ as distributions. In fact testing with a coordinate
+and subtracting the gradient test for the product yields
+$-2f$ in that component.
+
+These data cannot be almost surely constant. For example the linear
+field $T$ in a cell has independent Gaussian coordinates in the
+normalized transverse basis of \eqref{eq:T}, with variances
+$g^2/(\pi^2 |k|^2)$ in the limit. The sum of variances diverges
+and the sum of squared variances is finite. For two independent
+samples their difference is therefore not in $L^2$ almost surely,
+by convergence of the series of centered squares. This test can
+be made on the open square. The sine-cosine coefficients are the
+$L^2$-probability limits of pairings with smooth interior cutoffs,
+since the covariance is bounded on $L^2$; a countable subsequence
+works almost surely. If the difference were $L^2$ on the open
+square its coefficients would be square summable. The correction
+$R_a$ has a bounded limiting representative and cannot cancel this
+property. Local absolute continuity transfers the two-sample assertion
+to the interacting law. Thus in a countable determining family some
+of the responses \eqref{eq:gaugedetection} vary with the connection.
+Indeed equal conditional laws in the same coordinates would have
+identical Radon--Nikodym derivatives for the countable shifts and
+hence identical responses.
+
+\para{Why the conditioning can be intrinsic}
+There need be no hidden noise in the above conditional test.
+Fix the unit spanning tree as in Section~\ref{sec:physical}. Based
+dyadic loop matrices with the base at the unit root determine
+the link configuration at each finite dyadic level modulo vertex
+transformations fixing the root. For instance trivialize a spanning
+tree from the root; the remaining edges are the corresponding loop
+matrices. Their values at a given level persist in all refinements.
+The unit tree fixes the unit frames. Inductively, align the subdivided
+old edges to the prescribed half-links of the previously constructed
+representative. This can be done uniquely at the old vertices and
+edge midpoints since the old graph is connected and the root is
+fixed. The $H_i$ of \eqref{eq:bridge} are then known, independently
+of the center frame. The almost everywhere invertible coupling of
+Lemma~\ref{lem:bridge} recovers the mean-zero Gaussian increments.
+These determine all the $T_h$ in \eqref{eq:T} (the constant noise
+coordinate never enters). The specified choices of spokes, small
+gauge changes and replacements reconstruct the representative.
+The exceptional null sets remain null by local absolute continuity.
+This construction needs only finite paths at each step, followed by
+countable limits.
+
+Thus given the rooted connection the change from a path-transported
+Higgs field to the cell-frame field is a known invertible linear
+transformation on the indicated distributions. Conditional Gaussianity
+would be preserved by this change. The use of a root frame merely
+retains a common global color rotation. The rooted law is invariant
+under simultaneous change of that frame, as follows from the original
+gauge invariance applied before fixing interior representatives. Its
+invariant part determines the rooted law by Haar averaging. A larger
+rectangle containing the finitely many paths can always be used in
+a physical measurement. In particular the quartic response is not
+the effect of applying a nonlinear function to a scalar Gaussian
+field after the limit.
+
+\subsection{A nonvacuum state}
+In the interior of a unit cell take a horizontal segment at a
+dyadic time $t_0$ with smooth nonnegative weight $b$ nonzero on
+an open interval. Let
+\[
+ Y(t)=\int b(x)\wick{|\phi(x,t)|^2}\,\dd x .
+\]
+The line limit in Sections~\ref{sec:scalar} and \ref{sec:thermo}
+is continuous in $L^2$ as $t$ varies. It is not almost surely
+constant. If it were constant at $t_0$, equivalence under both
+translations $\pm h$ in Proposition~\ref{prop:shift} would give
+\[
+ 0=Y(t_0;\phi+h)+Y(t_0;\phi-h)-2Y(t_0;\phi)
+      =2\int b(x)|h(x,t_0)|^2\,\dd x,
+\]
+which fails for a suitable $h$. The identity follows first after
+smoothing and then by equivalence and convergence in probability.
+For reflection in the line $t_0$, the reflected squared norm of
+$Y(t_0+\epsilon)-\E Y(t_0+\epsilon)$ tends as $\epsilon\downarrow0$
+to $\Var Y(t_0)>0$. By time translation this gives a nonzero
+centered state in \eqref{eq:gap}. Thus the gap bound is nonvacuous.

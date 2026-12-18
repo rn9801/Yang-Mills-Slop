@@ -1,0 +1,204 @@
+\section{Observations, units and cutoffs}\label{setup:section}
+
+\subsection{The model}
+Write $\HH$ for the real quaternions, $e=1$ for their unit and
+$\mathfrak s=\operatorname{Im}\HH$ for the imaginary subspace. Use
+the real scalar product $(h_1,h_2)=\Rea(\bar h_1 h_2)$. The unit
+quaternions form $SU(2)$. Their left action on $\HH$, with the complex
+structure given by right multiplication by a fixed imaginary unit, is
+the fundamental representation on $\C^2$. There is just one field $h$.
+The commuting right action is useful for distinguishing the components
+of the conserved current. Write
+\[
+ c(u)=|u-1|,\qquad k(u)=\operatorname{Im} u,\qquad
+ u\in SU(2).
+\]
+In particular $c(u)^2/2=1-\tfrac12\Rea\Tr u$ in its two-dimensional
+complex representation. A Lie algebra element of norm one has square
+$-1$ in this representation. These choices fix the factors of two in
+the mass and in the current.
+
+Take an odd integer $L$ and a periodic cube of even integer side $T$ in
+physical coordinates. At level $m$ the spacing is $a_m=L^{-m}$ and the
+native site set is $(\Z/(T L^m)\Z)^3$. A fine cutoff means level $n$.
+The terminal variables live at level zero. They are auxiliary variables
+of integration. The measurements will always be made on the original
+fine lattice.
+Set
+\begin{equation}\label{setup:scales}
+ g_m^2=a_m g_*^2,\qquad r_m=a_m r_*,\qquad \rho_m=r_m^2,\qquad
+ r_*=g_*^\nu .
+\end{equation}
+Here $\lambda>0$ is fixed and the small positive numbers $g_*,\nu$ are
+chosen below. In a step $m\to m-1$, letters $a,g,r,\rho$ without
+indices mean the input quantities. A prime means the output quantity.
+Thus $(g')^2=L g^2$ and $r'=Lr$.
+
+Place $U_{xy}\in SU(2)$ on oriented nearest-neighbor links, with
+$U_{yx}=U_{xy}^{-1}$. Denote the oriented plaquette product by $U_p$
+and set $D_{xy}h=U_{xy}h_y-h_x$. For each plaquette or bond a sum
+uses just one orientation. The bare classical action, including
+external tests, is
+\begin{align}
+ S_0(U,h;z,\xi)
+   &= \tfrac12\sum_p c(U_p)^2
+     +\tfrac12\sum_{xy}|D_{xy}h|^2
+     +\lambda\sum_x (|h_x|^2-\rho)^2
+       -\sum_x z(x)|h_x|^2                                      \notag\\
+   &\quad-\sum_{x,i}\xi_i(x+e_i/2)\cdot
+             \operatorname{Im}\big(\bar h_x U_{x,x+e_i}h_{x+e_i}\big).
+             \label{setup:classical}
+\end{align}
+In this formula $m=n$, the $e_i$ are the three positive unit lattice
+vectors, and $\xi_i$ has three real color components. Given smooth
+physical test functions $z_*,\xi_*$, use the following native tests,
+including between sites,
+\begin{equation}\label{setup:tests}
+ z(x)=a_m^2 z_*(a_m x),\qquad \xi_i(x)=a_m \xi_{*,i}(a_m x).
+\end{equation}
+The variables $z,\xi$ can be complexified near zero. A bar on an
+actual quaternion is quaternion conjugation. Under complexification
+all real polynomial formulas extend complex bilinearly.
+
+The finite dimensional integral $Z_{n,T}$ has reference measure
+product probability Haar on positive links and product Lebesgue
+measure on the real scalar coordinates. Its density is
+\begin{equation}\label{setup:bare}
+ \exp\left\{-g_n^{-2}S_0(U,h;z,\xi)
+  -(c_{1,n}+g_n^2 c_{2,n})\sum_x |h_x|^2\right\}.
+\end{equation}
+All normalized expectations without insertions refer to zero tests.
+The two real numbers $c_{1,n},c_{2,n}$ are determined by finite-order
+blocking at zero external sources. The prescription at each finite
+cutoff is independent of $T$. The quartic term ensures that all these
+integrals with bounded complex tests are absolutely convergent on any
+finite lattice.
+
+Under the local left action $h_x\mapsto t_x h_x$,
+$U_{xy}\mapsto t_x U_{xy}t_y^{-1}$, both source terms are unchanged.
+Under a global right action $h_x\mapsto h_x s^{-1}$, transform
+$\xi_i$ by $s\xi_i s^{-1}$. The current is odd under reversal of its
+bond. Thus the use of midpoints gives exact covariance for signed
+permutations of the axes, including time reflection with the temporal
+current odd. In the absence of sources the scalar potential and the
+measure have both group symmetries.
+
+\subsection{Physical normalization}
+To see the meaning of the limit, put $a=a_n$ and
+\[
+ h_x=a g_*\phi_x,\qquad U_{x,x+e_i}=\exp(a g_* A_i)
+\]
+in a smooth local frame for this calculation only. Then the continuum
+kinetic terms tested on smooth data are
+\[
+ \frac12\int\left\{\sum_{i<j}
+ |\partial_i A_j-\partial_j A_i+g_*[A_i,A_j]|^2
+       +\sum_i|(\partial_i+g_* A_i)\phi|^2\right\}\,\dd^3 x.
+\]
+In the same units the potential density is, up to a constant,
+\begin{align}
+ &\lambda g_*^2\left(|\phi|^2-\frac{r_*^2}{g_*^2}\right)^2
+       +\left(\frac{g_*^2}{a}c_{1,n}
+                    +g_*^4 c_{2,n}\right)|\phi|^2
+   =\lambda g_*^2 (|\phi|^2-v_n^2)^2+\text{constant},             \notag\\
+ & v_n^2=\frac{r_*^2}{g_*^2}
+               -\frac{c_{1,n}/a+g_*^2 c_{2,n}}{2\lambda}.
+                                                        \label{setup:well}
+\end{align}
+The sign of the leading correction matters for a bare Mexican hat.
+It is checked in the mass tuning argument. The two unrenormalized
+measured fields are
+\begin{equation}\label{setup:operators}
+ O_a(x)=|\phi_x|^2,\qquad
+ J_{a,i}(x+e_i/2)=a^{-1}
+            \operatorname{Im}(\bar\phi_x U_{x,x+e_i}\phi_{x+e_i}).
+\end{equation}
+In the exponent each is paired with the physical test with volume
+weight $a^3$. We study the connected generating function
+\begin{equation}\label{setup:connected}
+ {\cal W}_{n,T}(z_*,\xi_*)=
+ \log\frac{Z_{n,T}(z_*,\xi_*)}{Z_{n,T}(0,0)}
+ -d_{1,n}\int z_*\,\dd^3x
+ -d_{2,n}\int\sum_i \xi_{*,i}\cdot \xi_{*,i}\,\dd^3x .
+\end{equation}
+Take the branch at zero in all such expressions. The subtractions
+will be specified by recording the scalar terms in the action at
+each step. In particular we use continuum integrals for both
+subtractions. The second is a prescription at coincidence. At
+disjoint supports it makes no change to any mixed connected
+correlation. For reflection positivity these subtractions multiply a
+positive-time functional and its reflection by separate scalar factors.
+
+In physical units of length $\ell$ the dimensional couplings obey
+\[
+ g_{\rm ph}^2=g_*^2/\ell,\qquad
+ \lambda_{\rm ph}=\lambda g_*^2/\ell,\qquad M=r_*/\ell .
+\]
+Thus any specified positive $g_{\rm ph}^2,\lambda_{\rm ph}$ fix a
+positive ratio $\lambda$. In the scheme considered here $M/g_{\rm ph}^2
+=g_*^{\nu-2}$ can be taken arbitrarily large. The parameter $M$ labels
+the subtraction prescription and is the vector mass at tree level.
+Its identification with a physical pole mass would require a
+separate argument. After choosing these parameters, $g_*$ and $r_*$
+remain fixed while $a_n$ tends to zero.
+
+\subsection{Scale choices and terminology}\label{setup:choices}
+The independent use of a small terminal coupling and a small native
+mesh is important. We list the choices in order.
+\begin{enumerate}[label=\arabic*.]
+\item Fix $\lambda>0$, a noise parameter $\kappa>0$, and a fixed
+smoothing power $J\ge6$. An exponent $0<\nu\le10^{-6}$ is chosen small compared
+with the fixed power losses in the terminal expansion and the
+tree comparison. Choose $0<\eps<\nu/100$ and put $\delta=\nu/16$.
+The choices can be decreased further in the same order.
+\item Fix a sufficiently large remainder power $P\ge100$, then a
+finite large grade $K$. It suffices to take $K$ larger than
+$100(P+100)/\delta$ for the Taylor remainders below, increasing it
+for any fixed finite comparison orders. One marked infinitesimal
+variable used to test rotations can have norm $g^{20}$ and grade
+cutoff $K-1$. These numbers are independent of the number of
+blocking steps.
+\item Choose $L$ large and odd. The free bounds, the low-order
+Taylor rescalings and the covering estimates specify requirements
+before this choice. All subsequent fixed-$L$ constants are allowed
+to depend on the preceding choices. Finally choose $g_*$ positive
+and small enough in terms of all these constants, and keep it fixed.
+\end{enumerate}
+
+At the step using $g$ put
+\begin{equation}\label{setup:thresholds}
+ t=g^{1-\eps},\qquad b=\lceil(\log(1/g))^2\rceil,\qquad R=b^3.
+\end{equation}
+A fixed polynomial of $1+b$ is denoted by $\operatorname{poly}(b)$.
+Its degree can depend on previously fixed constants. At fixed $L$,
+for every fixed positive $\alpha$,
+\[
+ \operatorname{poly}(b)g^\alpha\longrightarrow0,\qquad
+ g^{-\alpha} \exp(-c_L b)\longrightarrow0,\qquad
+ e^{C_L \operatorname{poly}(b)}\exp(-c_L g^{-\eps})\longrightarrow0
+ \quad(g\downarrow0).
+\]
+The ratio $R/R'$ can be kept between one and two, $r\le g^\nu$,
+and $m\le C_L\log(1/g)$. We work on tori large enough to carry the
+local comparisons without aliasing their short paths. A requirement
+$TL^m>C_L(1+b)^C$ at all scales is met by a fixed lower bound on
+$T$ at the given $g_*$, since $L^m$ grows faster than powers of $m$.
+Long histories and their periodic images are retained in the sums.
+The thermodynamic limit will be taken at every fixed $n$.
+
+For the estimates take physical tests satisfying
+\begin{equation}\label{setup:sourceball}
+ \max_{|\alpha|\le K+10}r_*^{-|\alpha|}
+ \max(\|\partial^\alpha z_*\|_\infty,\|\partial^\alpha \xi_*\|_\infty)
+       \le g_*^5 ,
+\end{equation}
+unless a larger neighborhood is specified for a finite Taylor calculation. This imposes no restriction on test
+directions for correlation functions. Native derivatives have a
+factor $a_m r_*=r_m\le g_m^\nu$ per order in the resulting bounds,
+in addition to the powers of $a_m$ in \eqref{setup:tests}. This also
+controls Taylor remainders at the last step, where the physical mesh of
+the auxiliary variables is of order one.
+A source evaluation anywhere on a short path, Taylor segment or
+small continuum box is recorded in the support of the coefficient.
+Thus terms with a zero test on the entire support agree there with
+their test-free versions.

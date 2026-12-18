@@ -1,0 +1,512 @@
+\section{A separated scalar--vector interaction}\label{int:section}
+
+We give a quantitative nontriviality test. A connected third moment
+of the square of a scalar field by itself would not distinguish
+the Higgs interaction from a nonlinear measurement of a Gaussian.
+For this reason the test below uses both fields, in three separate
+regions, and eliminates the leading terms coming from the nonlinear
+definition of the current. We also check that the current two-point
+function used in Corollary~\ref{rot:ward} is nonzero at separation.
+
+\subsection{Comparing adjacent stationary values}\label{int:adjacent}
+
+At every level $m$ let $\mathcal S_m$ be the \emph{unscaled}
+unmasked classical short action, including the source terms and
+the base with its regular branches. We take the same finite cutoff
+of the short paths as in the actual integral. At $m=n$ use
+\eqref{setup:classical} itself. None of the loop mass terms belongs
+to $\mathcal S_m$. We always take the fine limit at \emph{fixed}
+$g_*$, including those loop mass terms in the measure. Only the
+tree comparison will use $\mathcal S_m$ by itself.
+
+For a stationary value near a vacuum, choose unitary coordinates
+$X=(u,A)$ with $h_x=r_m+u_x$ real, $U_e=e^{A_e}$. We use these
+coordinates only for germs here. At high levels there is no
+assumption that a typical good scalar has magnitude close to $r_m$
+in relative error. Denote the stationary value of $\mathcal S_m$
+in this chart by $V_m(\tau)$, using its germ at the vacuum and
+at zero external tests. Write $\partial_I$ for the polarized
+source derivative in directions $f_i$ for $i\in I$, at zero,
+and let $S$ be the union of the unit cubes meeting their supports.
+Use the norm of Section~\ref{ir:assumptions} with
+$\|f_i\|\le1$. Thus the small factor $g_*^5$ used in computing
+moments has been scaled out of each direction.
+
+\begin{lemma}\label{int:stationary}
+For $1\le |I|\le3$ and $m\ge1$ one has
+\begin{equation}\label{int:telescope}
+ \left|\partial_I\{g_{m-1}^{-2}V_{m-1}
+                     -g_m^{-2} V_m\}\right|
+            \le C_L |S|\, g_m^{40}.
+\end{equation}
+All constants are independent of the initial level and the
+admitted torus.
+\end{lemma}
+
+\begin{proof}
+We give the local precision and summation details.
+
+\para{Stationary inverses at a nonzero radius}
+The argument of \eqref{ir:coerc} applies to the Hessian
+$H_m=\partial_X^2\mathcal S_m(0,0)$, using
+\eqref{rep:quadratic} directly at each $m$. In fact the
+linearized defects are just \eqref{ir:defects} with $r_m$
+in place of $r$. The direct positive energy controls their
+squares, and the corrections cost $C_L(1+b_m)^C r_m$
+times the same sum. Here $b_m=\lceil\log^2(1/g_m)\rceil$.
+Consequently
+\[
+ c_L r_m^2 I\le H_m\le C_L I,\qquad
+ \|H_m^{-1}\|_{\mathrm{row}}+
+ \|H_m^{-1}\|_{\mathrm{col}}\le C_L r_m^{-7}.
+\]
+The row and column norms are the absolute sums. To see the
+last bound expand in powers of $1-H_m/C_L$ with $C_L$ increased.
+The $j$th power has Euclidean operator norm at most
+$e^{-c_L j r_m^2}$ and range $C_L j(1+b_m)^C$. By
+Cauchy--Schwarz its row norm costs at most a constant times
+$(1+j)^{3/2}(1+b_m)^C e^{-c_L j r_m^2}$. The sum is
+$O_L((1+b_m)^C r_m^{-5})$. Fixed powers of $1+b_m$ are
+absorbed using $g_m^2\le r_m\le g_m^\nu$.
+This proves existence of the stationary germ. The estimate
+uses no global choice of a unitary coordinate chart away from it.
+
+
+\para{Exact conditional stationary value}
+Let $l=m-1$. Form the germ
+\[
+ \widetilde{\mathcal S}_l
+  =L\,\underset{\text{fine tree coordinates}}{\operatorname{stat}}
+       \left(\mathcal S_m+
+       \frac{\kappa}{2L}\left\{\sum_b c(V_b Q_b^{-1})^2
+                             +\sum_y |H_y-P_y|^2\right\}\right),
+\]
+where $V,H$ in the formula are coarse links and scalars, and
+$Q,P$ are their respective predictions. Use the analytic
+branches. At zero ordinary gauge and scalar variables,
+zero probes and $\rho_m=0$, the conditional Hessian differs from that of
+Proposition~\ref{flat:gap} by $O_L(e^{-c_L b_m})$ in exponential
+row and column norms. This is the path truncation of the
+quadratic part. The inverse has the same uniform bounds at
+a smaller rate. On setting $\rho_m=r_m^2$ and the coarse
+field to its flat vacuum, the flat fine vacuum is stationary.
+The additional change of the conditional Hessian there is
+$O_L(r_l)$ in the same norms at a smaller rate, by the local
+analytic bounds given below. Thus the conditional Hessian
+remains positive. The distinction matters even in the bare
+potential, which contributes $-4\lambda\rho_m\one$ to the
+Hessian at zero scalar field.
+
+The stationary value of $\widetilde{\mathcal S}_l$ over the
+coarse unitary coordinates is exactly $L V_m$. Indeed start
+with the stationary fine point, apply the rooted gauge fixing
+and prescribe its predicted coarse field. A stationary point
+on the fine unitary slice is stationary in all directions by
+gauge invariance and local transversality of the slice at
+nonzero radii. Both discrepancies are zero and the differential
+of the penalty is zero in all variables. Rotate the coarse
+scalar to its positive real value at each root and transform
+the corresponding fine block with it. This realizes the joint
+stationary point on the required slices. At zero tests the
+coarse scalar has radius $r_l>0$, so the rotation is defined
+in a real neighborhood of the vacuum. The derivative identities
+also hold for the complexified germs. The nearby coarse
+stationary point is unique by the inverse estimate below.
+The factors $L$ and $g_l^2=L g_m^2$ cancel in the scaled
+stationary value.
+
+
+\para{Precision of the classical comparison}
+Before minimization over coarse variables the two actions
+$\widetilde{\mathcal S}_l$ and $\mathcal S_l$ are very close in
+their first three derivatives at the flat vacuum, including
+source derivatives. More precisely, keep the position and
+component of any differentiated dynamical variable as a root
+and sum absolutely over all the other dynamical indices.
+Use sources in the prescribed directions. Then for $p+k\le3$
+with $p$ field derivatives and $k$ source derivatives, $p\ge1$,
+\begin{equation}\label{int:accuracy}
+ \|\partial_X^p\partial_\tau^k
+       (\widetilde{\mathcal S}_l-\mathcal S_l)(0,0)\|_{\rm row}
+              \le C_L g_m^{300}.
+\end{equation}
+For $k\ge1$ one can instead sum \emph{all} indices, allowing
+$p=0$, at an additional cost $C_L |S|a_l^{-3}$. There are
+also bounds of the same form for the two actions themselves
+with the factor $g_m^{300}$ replaced by one.
+
+Here is a derivation, in order to justify using the zero-field
+matching in this neighborhood of a nonzero scalar. Until the
+evaluation on test functions regard the external jets used
+in the finite short actions as separate variables at their
+sample positions. In a Taylor coefficient use the absolute
+sum over positions through a given root, weighting each
+kernel by $e^{c d_{\rm tree}}$, where $d_{\rm tree}$ is the
+length of a shortest connecting tree in output units.
+One may include an action anchor, derivative on a field, or
+an external leg as root. The latter uses the sum over
+external legs in a unit cell in these coordinates. At fixed
+$L$ each type has finitely many possible offsets in such a
+cell. Translation gives the same estimates with these
+different roots up to fixed multiplicities and the number
+of legs.
+
+In these norms the action and its first derivatives have an
+absolutely convergent power majorant on a fixed small polydisc
+in ordinary logarithms, scalar values, $\rho$ and the finitely
+many external variables. For example a path of length $s$
+has absolute Taylor sum bounded by $C\exp(C s\zeta)$ at radius
+$\zeta$ per link coordinate, by the exponential series.
+All transported fields and their products in a label use a
+bounded number of such paths. The total length has a uniform
+exponential moment by the construction of the classical
+representatives before truncation. A derivative incurs fixed
+polynomial length factors. The predictor at fixed $L$ is local
+analytic on a uniform polydisc. This proves the assertion for
+the short inputs and the block penalty. We use it only at
+tree order, where the fixed-order coefficient bounds have no
+growth in $m$.
+
+For the stationary substitution solve the equation by moving
+the constant linear Hessian to the left and using its inverse.
+The nonlinear Taylor majorant follows from products along
+connected kernels, as in the proof of Lemma~\ref{gas:jets}.
+For detail, let $s$ measure the external radius including
+the prescribed coarse fields and let $y$ measure the absolute
+rooted series of the fine solution. After removal of the
+linear unknown term the majorant is bounded coefficientwise
+by the right side of
+\[
+ y=C_L s+\sum_{d\ge2} C_L^{d+1}(y+s)^d .
+\]
+Increase $C_L$ for the inverse and the finitely many coordinate
+types. Each substitution joins previously rooted trees at
+one summed index, so the weight on the result is at most the
+product of the original weights. The equation has a convergent
+solution near zero by the implicit function theorem, with
+nonnegative coefficients by iteration. Substitution into the
+action has the same property. Reducing the radius allows
+any fixed number of choices of differentiated slots. Thus
+the conditional calculation is uniform in the depth and
+period. The same proof applies on the cover or by periodizing
+the convergent trees.
+
+
+The Taylor coefficients of these two actions through grade
+$K$ agree after translation summation up to
+$C_L e^{-c_L b_l}$ by \eqref{formal:tree},
+Lemma~\ref{formal:continuity} and Proposition~\ref{rep:prop}.
+This includes the Taylor transfer of source data from the
+fine mesh. Pure test terms at tree order are absent, and
+vacuum constants can be ignored for this derivative comparison.
+The possible period error is smaller than the stated bound.
+In evaluating a coefficient, the constant scalar is $r_l$,
+$\rho_l=r_l^2$, and a source jet of native weight $d_1$
+in a direction of norm one is bounded by
+$r_*^{-2}r_l^{d_1}$, since $a_l=r_l/r_*$. Each field
+derivative removes at most one power of $r_l$.
+For the terms of grade above $K$, with at most three source
+legs, these facts and the convergent majorant give a bound
+\[
+ C_L r_*^{-2k} r_l^{K+1-p}.
+\]
+In this estimate use the grade of the jet at its actual
+position before reanchoring. The fixed orders moved from
+lower grades to above the cutoff by reanchoring obey the
+same estimate by Taylor's formula and exponential position
+moments. Only these finitely many orders of the test functions
+are involved. In the resulting bounds $r_*^{-2k}\le r_l^{-2k}$
+and $r_l\le L g_m^\nu$. This proves \eqref{int:accuracy}.
+For all-index summation root at a differentiated external
+argument. There are at most $C_L|S|a_l^{-3}$ translates
+meeting its support. In a Taylor remainder with an evaluation
+on a segment, fix the interpolation parameter and the relative
+positions first. This gives the same count for the shifted
+sampling lattice, or one can include a polynomial in the
+segment length. Both are allowed by the kernel bound. Without
+using cancellation, the uniform estimates with the smallness
+factor replaced by one follow by direct evaluation in the
+unsummed majorant, since the actual native test directions
+are bounded by a constant.
+
+
+\para{Taking the two stationary derivatives}
+Both coarse actions are stationary at the stated vacuum at zero
+tests. The difference of their Hessians is bounded in the row
+and column norms by \eqref{int:accuracy}. Since $r_l\ge g_m^2$,
+the second inverse satisfies the same row estimate as the first
+by a Neumann series. The difference of inverses is bounded by
+$C_L r_l^{-14} g_m^{300}$. This also proves the nonsingularity
+used in the joint stationary argument.
+
+For an action $S_1(X,\tau)$ in this comparison, with Hessian
+$H_1$ in $X$, put
+\[
+ Y_i=-H_1^{-1}(\partial_X\partial_{f_i} S_1),\qquad
+       L_i=(Y_i,f_i).
+\]
+For its stationary value the derivatives of orders one, two
+and three equal $D^k S_1[L_1,\ldots,L_k]$ at the vacuum,
+respectively. In the third derivative all terms with a second
+response cancel by
+$D^2S_1[(Z,0),L_i]=0$ for every $Z$, and terms with a third
+response vanish by stationarity. Lower orders follow from the
+same differentiation. Each $Y_i$ has supremum at most
+$C_L r_l^{-7}$ and its difference for the two actions costs
+$C_L r_l^{-14}g_m^{300}$. Their absolute sums have the
+additional factor $C_L|S|a_l^{-3}$. In a completely contracted
+term use this sum at one external argument or response and
+the suprema on the other arguments. Telescoping the difference
+therefore gives the bound
+\[
+ C_L |S|a_l^{-3} r_l^{-40} g_m^{300}
+\]
+before the common $g_l^{-2}$. Since $a_l\ge g_m^2$ and
+$r_l\ge g_m^2$, this proves \eqref{int:telescope} with room.
+\end{proof}
+
+
+\subsection{A continuum formula for the leading responses}
+
+We use derivatives only on mutually separated compact tests.
+For $2\le k\le3$ every recorded pure term in \eqref{lim:identity}
+then has zero mixed derivative, as do the two continuum
+subtractions. Divide \eqref{ir:tree} by $g_*^{5k}$ to use
+directions of norm one. Lemma~\ref{int:stationary} sums with
+error at most $C_L |S|g_*^{40}$, since the squared couplings
+decrease geometrically. Consequently for the finite-cutoff
+connected response one has
+\begin{equation}\label{int:response}
+ \left|\partial_I {\cal W}_{n,T}
+       +g_n^{-2}\partial_I V_n\right|
+      \le C_L |S| r_*^{-10000} .
+\end{equation}
+This is a bound on the full expectation at nonzero coupling.
+Only the term $V_n$ is a classical calculation.
+
+Put $r=r_*$ in this subsection and use $u,A$ for a real scalar
+and a three-component $\mathfrak s$-valued vector in physical
+coordinates. For the limiting classical comparison use the action
+\begin{align}
+ {\cal I}(u,A;z,\xi)
+    &=\int_{\R^3}\left\{\tfrac12\sum_{i<j}
+       |\partial_i A_j-\partial_j A_i+[A_i,A_j]|^2
+       +\tfrac12|\nabla u|^2+\tfrac12(r+u)^2 |A|^2
+       +\lambda(2ru+u^2)^2 \right. \notag\\
+    &\hspace{47mm}\left.{}-(r+u)^2 z
+                 -(r+u)^2\sum_i \xi_i\cdot A_i\right\}\,\dd^3X .
+                                                        \label{int:action}
+\end{align}
+Here $z,\xi$ denote the physical directions, with stars suppressed.
+The fields include the factor $g_*$ used in
+Section~\ref{setup:section}, so the factor in front of this
+classical action in the comparison is $g_*^{-2}$.
+Let $V_{\rm c}$ denote its stationary value through third
+source order. This notation requires only solving the following
+linear equations for the first responses,
+\begin{align}
+ u_z&=2r(-\Delta+8\lambda r^2)^{-1}z,                       \notag\\
+ A_\xi&=r^2(\operatorname{curl}^*\operatorname{curl}
+                              +r^2 I)^{-1}\xi .
+                                                        \label{int:linear}
+\end{align}
+All inverses act on physical coordinates with Lebesgue measure.
+The vector inverse acts separately on each color, and its
+longitudinal eigenvalue is $r^{-2}$.
+
+\begin{lemma}\label{int:direct}
+For fixed $g_*>0$ and smooth compact test directions,
+\[
+ \lim_{n\to\infty}\lim_{T\to\infty}
+      g_n^{-2}\partial_I V_n
+        =g_*^{-2}\partial_I V_{\rm c},\qquad 1\le |I|\le3 .
+\]
+\end{lemma}
+
+\begin{proof}
+Set $a=a_n$ and in the bare classical action put
+$h_x=a(r+u(ax))$ and $U_{x,i}=\exp(a A_i(a x+a e_i/2))$.
+For arbitrary lattice variations $u,A$ use the same formulas.
+The exact scalar bond square in unitary coordinates is
+\[
+ (u_y-u_x)^2 a^2+a^2(r+u_x)(r+u_y)c(U_{xy})^2 .
+\]
+The midpoint current is $a^2(r+u_x)(r+u_y)k(U_{xy})$.
+Thus in the rescaled action $a^{-1}\mathcal S_n$ the Hessian
+at zero in the physical volume inner product is the lattice
+version of \eqref{int:linear}. On the full mesh in midpoint
+Fourier coordinates set $p_i^a=2\sin(a p_i/2)/a$.
+The inverse symbols are
+\begin{equation}\label{int:symbols}
+  \frac1{|p^a|^2+8\lambda r^2},\qquad
+  \frac{I+p^a(p^a)^t/r^2}{|p^a|^2+r^2} .
+\end{equation}
+The two linear forces are $2r z$ and $r^2 \xi$ sampled at sites
+and midpoints. These formulas include zero momentum.
+
+
+At fixed $a$ and on taking the period to infinity, the linear
+solutions converge to the infinite lattice solutions. For example
+the geometric series for the inverse on the finite-range
+positive matrix gives exponential decay in lattice distance at
+fixed $a,r$, uniformly in the period. Summing the infinite
+kernel over translates gives the periodic inverse. This passes
+all vacuum contractions through order three to the full lattice.
+
+Fourier transforms of the sampled tests on the principal Brillouin
+cube are the sums of their continuum transforms over reciprocal
+translates, with phases of modulus one for midpoint samples.
+For every fixed power $j$ their absolute values are bounded by
+$C_j(1+|p|)^{-j}$ uniformly in $a$, by rapid decay of the
+continuum transforms. Indeed each nonprincipal translate has
+length at least $c(|p|+|k|/a)$ for nonzero reciprocal index $k$.
+The symbols \eqref{int:symbols} are uniformly bounded at fixed $r$.
+First differences cost at most $|p|$. The piecewise constant
+interpolants of the sampled responses and their forward or backward
+first differences therefore converge to their continuum versions
+in $L^2$ and uniformly. For the uniform estimate use Fourier
+inversion and dominated convergence at grid points followed by
+uniform continuity of the limits. For the $L^2$ estimate, local
+convergence gives weak convergence against compact tests and
+Plancherel gives convergence of the full squared norms.
+
+It remains to pass the third derivatives. Use the stationary
+derivative identity from Lemma~\ref{int:stationary}. The scalar
+and source terms follow from the two elementary bond formulas
+and $k(e^{aA})=aA+O(a^3 |A|^3)$. For the gauge term let
+$(B_1,\ldots,B_4)$ be the four oriented samples of $A$ around
+a face, with the orientation signs included. Through quadratic
+order the plaquette logarithm divided by $a^2$ has the terms
+\[
+ a^{-1}\sum_{d=1}^4 B_d,\qquad
+                 \tfrac12\sum_{d<e}[B_d,B_e].
+\]
+The first is exactly the lattice curl, and the second tends
+to $[A_i,A_j]$. At a constant vector the oriented list is
+$(A_i,A_j,-A_i,-A_j)$, giving this coefficient directly.
+The chord square is the squared logarithm through cubic order.
+All products of two or three linear responses, shifted at most
+one lattice step, converge in the integrals by two $L^2$ bounds
+and a uniform bound for a third factor. Linear terms with a
+compact test are immediate. This gives the desired convergence
+of the classical derivatives. Finally $g_n^{-2}=a^{-1}g_*^{-2}$.
+\end{proof}
+
+
+\subsection{Tests on three disjoint regions}
+
+\begin{theorem}\label{int:nonzero}
+For fixed $\lambda>0$ and sufficiently small positive $g_*$,
+the continuum scalar and current each have nonzero connected
+two-point functions at separation. There are smooth, compact,
+mutually separated directions $z,\xi,\eta$ for which
+\[
+             S_3^c\big(O(z),J(\xi),J(\eta)\big)\ne0 .
+\]
+In particular the limiting hierarchy is not Gaussian. The
+mixed response has a nonzero leading term from the bulk cubic
+Higgs--vector interaction. There are also nonvanishing connected
+current correlations at every order at separated supports.
+\end{theorem}
+
+\begin{proof}
+Write $r=r_*$, and use minus the stationary value in computing
+derivatives. Equations \eqref{int:response} and
+Lemma~\ref{int:direct} give, for each of the displayed separated
+responses below, the derivative of $-g_*^{-2}V_{\rm c}$ with
+absolute error at most $C_L |S|r^{-10000}$.
+At second order the corresponding unscaled answers are
+\begin{align}
+ -\partial_{z_1}\partial_{z_2}V_{\rm c}
+   &=4r^2\int z_1(-\Delta+8\lambda r^2)^{-1}z_2\,\dd^3X ,
+                                                        \label{int:scalar}\\
+ -\partial_\xi\partial_\eta V_{\rm c}
+   &=r^2\int \xi\cdot A_\eta\,\dd^3 X .                 \label{int:vector}
+\end{align}
+At mixed third order they give
+\begin{equation}\label{int:mixed}
+ -\partial_z\partial_\xi\partial_\eta V_{\rm c}
+    =2r\int u_z\big\{\xi\cdot A_\eta
+                  +\eta\cdot A_\xi-A_\xi\cdot A_\eta\big\}\,\dd^3 X .
+\end{equation}
+To check \eqref{int:mixed}, the only field cubic in
+\eqref{int:action} with one radial and two vector variations
+is $r u|A|^2$. The two source cubics arise from
+$-2r u\,\xi\cdot A$ and the same term for $\eta$.
+The pure gauge cubic has no radial leg. All terms involving a
+second variation of the stationary point cancel, as before.
+
+Take the test profiles at $y=rX$. A pair of nonnegative
+nonzero smooth scalar profiles of disjoint compact support
+gives \eqref{int:scalar} equal to a strictly positive constant
+times $r^{-3}$. This follows from the positive Yukawa kernel
+in the $y$ coordinates. The profiles can be fixed scalar
+multiples of time reflections of each other strictly on
+opposite sides of the reflection plane.
+
+
+For the vector profiles let $\chi_\pm$ be identical, smooth,
+radial, nonnegative nonzero bumps translated to centers
+$\pm d e_1$ with $d>0$, with sufficiently small disjoint
+supports. Take a fixed unit color $T_0$. Use
+\[
+ b(y)=\operatorname{curl}_y(\chi_+(y)e_2)\,T_0,\qquad
+ c(y)=-\operatorname{curl}_y(\chi_-(y)e_2)\,T_0,\qquad
+ \xi(X)=b(rX),\quad\eta(X)=c(rX).
+\]
+Both profiles have divergence zero. With
+$G(y)=e^{-|y|}/(4\pi|y|)$ the two vector responses are
+$B(y)=(G*b)(y)$ and $C(y)=(G*c)(y)$. Formula
+\eqref{int:vector} is $r^{-1}$ times
+\[
+ \int b\cdot C\,\dd^3y
+ =\iint \chi_+(y)\,
+        (\partial_1^2+\partial_3^2)G(y-y')\,
+                             \chi_-(y')\,\dd^3 y\,\dd^3 y'.
+\]
+At $y-y'=2d e_1$ the differentiated kernel is
+$G-G'/(2d)>0$, using $\Delta G=G$ away from zero and
+the strictly negative radial derivative. It stays positive
+in the indicated small neighborhoods. Also $B(0)=C(0)\ne0$.
+Indeed the gradient of $G*\chi_+$ at zero points in the
+positive first direction with strictly positive component,
+and that of $G*\chi_-$ has the opposite sign. Taking their
+cross products with $e_2$ and using the sign of $c$ proves
+the assertion.
+
+Fix a smooth nonnegative nonzero $f$ supported near zero where
+$B\cdot C>0$, disjoint from both bumps. Take
+\[
+       z(X)=(-\Delta_X+8\lambda r^2)f(rX).
+\]
+Then $u_z=2r f(rX)$ is itself supported away from the two
+current tests. Both source terms in \eqref{int:mixed} vanish.
+The answer from the bulk cubic alone is
+\begin{equation}\label{int:signal}
+         -4 r^{-1}\int f(y) B(y)\cdot C(y)\,\dd^3 y <0 .
+\end{equation}
+This separation also excludes any contact subtraction.
+
+All profiles can be multiplied by fixed positive constants
+independent of $r$ to put the directions in the unit test
+ball. They have $|S|\le C r^{-3}$. Thus the error in each
+comparison is bounded by $C_L r^{-10003}$. The smaller of
+the absolute leading orders is a fixed positive multiple
+of $g_*^{-2}r^{-1}$. The error divided by this order tends
+to zero, since
+\[
+                 g_*^2 r^{-10002}=g_*^{\,2-10002\nu}\to0 .
+\]
+Choose $g_*$ sufficiently small once. All assertions now
+refer to a continuum law at this strictly positive value
+of $g_*$. The use of a family as $g_*$ tends to zero proves
+nonvanishing on an interval. It is not an extra limit in
+the definition of that law.
+
+The scalar reflected pair gives a strictly positive norm
+for a centered single-field word in $\mathcal H_{\rm E}$
+and in its ordered-time subspace. The current pair and
+Corollary~\ref{rot:ward} give the assertion at all orders.
+The separated mixed third derivative proves that the two
+measured fields are coupled.
+\end{proof}

@@ -1,0 +1,82 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,xcolor,microtype,fancyhdr,enumitem,booktabs,mathrsfs}
+\definecolor{ink}{HTML}{162D46}
+\definecolor{accent}{HTML}{006560}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={The three-dimensional SU(2) Higgs scaling problem}]{hyperref}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Three-dimensional $SU(2)$ Yang--Mills--Higgs theory}
+\fancyhead[R]{\small\color{accent}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.25pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=*}
+\allowdisplaybreaks[2]
+\newcommand{\para}[1]{\par\textbf{\color{accent}#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ang}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf1}
+\newtheoremstyle{dark}{7pt}{4pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{dark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\readchapter}[1]{\IfFileExists{#1.tex}{\input{#1}\clearpage}{}}
+\begin{document}
+\readchapter{front}
+\tableofcontents\clearpage
+\part{The lattice and the block transformation}
+\readchapter{setup}
+\readchapter{flat}
+\readchapter{energy}
+\part{Renormalization and scalar tuning}
+\readchapter{formal}
+\readchapter{algebra}
+\readchapter{representatives}
+\part{The exact marginal}
+\readchapter{initial}
+\readchapter{gas}
+\readchapter{matching}
+\readchapter{iteration}
+\part{The continuum theory}
+\readchapter{infrared}
+\readchapter{rate}
+\readchapter{sharp_hessian}
+\readchapter{pins}
+\readchapter{limits}
+\readchapter{latticegap}
+\readchapter{rotations}
+\readchapter{physical}
+\readchapter{interaction}
+\readchapter{mass}
+\readchapter{triangle}
+\readchapter{wick}
+\readchapter{checks}
+\readchapter{references}
+\end{document}

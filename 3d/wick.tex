@@ -1,0 +1,384 @@
+\section{Excluding a class of free-field explanations}
+\label{wick:section}
+
+We now use the triangle measurement to test a specific alternative
+to an interacting field theory. This step is stronger than just
+showing a nonzero connected third moment. It does not use a
+scattering assumption.
+
+\begin{theorem}\label{wick:thm}
+For every fixed $\lambda>0$ and all sufficiently small positive
+$g_*$ in this construction, the separated correlations of
+\eqref{tri:probes}, including arbitrary tests of the indicated
+field components, cannot be those of pointwise local Wick
+polynomials in finitely many independent ordinary free scalar
+and massive Proca fields and their finite derivatives. We allow
+arbitrary positive elementary masses, also mass zero for scalar
+fields, and arbitrary contact conventions. The number of species,
+orders and coefficients may be chosen separately for each $g_*$.
+\end{theorem}
+
+By such an explanation we mean the usual reflection-compatible
+Wick rule on disjoint supports. At each insertion all factors of
+a monomial are taken at the same point and normal ordered.
+Coefficients are constant tensors. A scalar species of mass $m$
+uses the covariance $G_m$ of Section~\ref{tri:section}, including
+$G_0(y)=1/(4\pi|y|)$. For a Proca species of mass $m>0$ use
+$(I-m^{-2}\nabla\nabla^t)G_m$ off coincidence. Reflection of
+a vector uses $R_t=\diag(1,1,-1)$ and complex conjugation.
+In a reflected pair the negative-time polynomial represents
+the reflected adjoint of the positive-time polynomial. All
+these conventions are in $y$ units. The assertion is restricted
+to this class. In particular it is not a claim about exclusions
+of arbitrary nonlocal changes of variables.
+
+\subsection{Two observations on reflected pairs}
+
+Let $F$ denote any one of the scalar or spatial vector components
+chosen in \eqref{tri:probes}, with its specified normalization
+but arbitrary test. Write $v_F(f)$ for the centered positive-time
+class and $\delta_g=g^2 r^{-10002}$ as in Section~\ref{mass:section}.
+For each fixed smooth compact $f$ supported at positive $y$ time,
+\begin{equation}\label{wick:norm}
+  \|v_F(f)\|^2\le C_f,\qquad
+  \|v_F((-\Delta_y+\alpha^2)f)\|^2\le C_f\delta_g .
+\end{equation}
+Indeed the error bounds for the two normalized responses of
+\eqref{int:scalar} and \eqref{int:vector} are at most $C_f\delta_g$
+by \eqref{int:response}. The leading kernels in $y$ units are
+$4G_\alpha$ or $(1-\partial_j^2)G_1$ for the chosen spatial
+component $j$. Applying $-\Delta_y+\alpha^2$ to one side
+makes each a contact on the diagonal, absent for a reflected
+pair. This proves the estimates. A different bound needed only
+at each \emph{fixed} $g$ is
+\begin{equation}\label{wick:uv}
+      \|v_F(f_\tau)\|^2\le C_{g,f}\tau^{-2A},
+ \qquad f_\tau(y)=\tau^{-3} f(y/\tau),\quad 0<\tau<1 ,
+\end{equation}
+with a fixed integer $A$ independent of $g$, by
+\eqref{lim:product}. For example use $A=M_0+3$ after subdivision
+on the bounded $X$ support at fixed $g$. Finally all centered
+vectors have energy at least
+\begin{equation}\label{wick:gap}
+      m_0=(1-2\sqrt r)\alpha
+\end{equation}
+in $y$ units by Theorem~\ref{phys:gap}.
+
+\subsection{A polynomial bound from reflection positivity}
+\label{wick:polynomials}
+
+Suppose the proposed Wick representation exists. Subtract its
+constant term. A monomial of order $k\ge1$ has $k$ species labels
+$\mathbf a=(a_1,\ldots,a_k)$ and a row tensor polynomial
+$P_{\mathbf a}$ in $k$ momenta, encoding the derivatives and
+vector indices. Symmetrize in the pairs of slots and species,
+using $1/k!$ in the expansion. Write $m_j$ for the mass of
+species $a_j$ and set
+\[
+ E_j=(m_j^2+|p_j|^2)^{1/2},\quad p_j\in\R^2,\qquad
+ w_j=(p_j,iE_j),\qquad
+ \widetilde f(E,p)=\int e^{-Et+i p\cdot\mathbf y}
+                          f(\mathbf y,t)\,\dd^2\mathbf y\,\dd t .
+\]
+We include the factor $i$ for each derivative in the polynomial,
+so differentiation at the positive end corresponds to $i w_j$.
+For a vector slot put
+\[
+   \Pi_j=I+w_j w_j^t/m_j^2,\qquad
+   B_j=\Pi_j R_t=R_t+w_j\bar w_j^t/m_j^2 .
+\]
+Use $\Pi_j=B_j=1$ in a scalar slot. The vector matrix $B_j$
+is nonnegative Hermitian with eigenvalues $0,1,1+2|p_j|^2/m_j^2$,
+as seen by aligning the first axis with $p_j$.
+For a given tuple the contribution to the reflected norm is
+\begin{equation}\label{wick:gram}
+ \frac{1}{k!}\int
+  \big|\widetilde f(\textstyle\sum_j E_j,\sum_j p_j)\big|^2
+   P_{\mathbf a}(w)\left(\bigotimes_j B_j\right)P_{\mathbf a}(w)^*
+       \prod_j\frac{\dd^2p_j}{(2\pi)^2\,2E_j}.
+\end{equation}
+This follows by inverting the time momentum of $G_m$ on the
+two separated half-spaces, giving $e^{-E(t+t')}/(2E)$, and
+applying the derivatives. The identity $R_t w_j=\bar w_j$
+gives the conjugate derivatives on the reflected side. The
+$k!$ pairings cancel one factorial. Terms of different orders
+are orthogonal by normal ordering. A further separation $s$
+in time multiplies the integrand by $\exp(-s\sum E_j)$.
+
+We use reduced polynomials, of degree at most one in each
+$E_j$, using $E_j^2=m_j^2+|p_j|^2$. Reduction is unique as
+a function on an open product of real momentum boxes. In one
+slot $\sqrt{m^2+p_1^2+p_2^2}$ is not rational in $p_1,p_2$,
+even at $m=0$, since the polynomial under the root has no
+repeated factors over $\C$. Thus the two reduced coefficients
+are uniquely determined. Fixing the other momenta and repeating
+proves the general case. The same argument with all masses zero
+shows that a nonzero reduced polynomial of total degree $D$
+has a nonzero leading limit after multiplying by $\tau^D$
+and setting $p_j=q_j/\tau$, $\tau\downarrow0$, on some open box
+away from zero. Each $E_j$ counts as degree one.
+
+Use $Q_{\mathbf a}=P_{\mathbf a}(\bigotimes_j\Pi_j)$, reduced
+on the shells. This kills only directions invisible to the
+pairings, since $B_j R_t=\Pi_j$ for vector slots. A tuple with
+$Q_{\mathbf a}=0$ contributes nothing, including to any
+separated Wick diagram. Indeed a free line on separated
+points satisfies its homogeneous Klein--Gordon equation,
+so a polynomial identity modulo $w_j^t w_j+m_j^2$ can be
+applied on the line. Longitudinal contributions are killed by
+$\Pi_j$. The momentum on the other end is reversed, leaving
+$\Pi_j$ unchanged. We discard all such tuples.
+
+Every remaining tuple obeys the threshold condition
+\begin{equation}\label{wick:threshold}
+                       \sum_{j=1}^k m_j\ge m_0 .
+\end{equation}
+Otherwise on an open product of small momenta the sum of the
+energies would be strictly below $m_0$. There is a subbox
+where the nonzero polynomial gives a strictly positive density
+in \eqref{wick:gram}, and one can choose $f$ whose transform
+is nonvanishing there. This contradicts the decay of the
+positive reflected pairing at further separation $s$ by
+\eqref{wick:gap}. This reasoning allows a tuple made of
+particles each lighter than $m_0$.
+
+We next bound the possible polynomial degrees uniformly in
+$g$. Let $k_v$ be the number of vector slots and $D$ the total
+degree of $Q_{\mathbf a}$. Then $D\ge k_v$. To verify this,
+each vector slot is transverse, meaning that its contraction
+with $w_j$ vanishes as a reduced polynomial. The one-slot
+transverse space has no nonzero element of degree zero.
+Use in each slot a basis of reduced polynomials adapted to
+the degree filtration, including a basis adapted to the
+transverse subspace in a vector slot. This can be done by
+extending bases successively in degree. Tensor products of
+the resulting bases are adapted to total degree, since the
+corresponding changes of basis and their inverses preserve
+degree upper bounds. Transversality in each vector slot
+restricts the tensor product to those subspaces. Thus every
+retained tensor basis element has degree at least $k_v$.
+
+By the upper eigenvalue bound for $B_j$,
+\[
+ P_{\mathbf a}\left(\bigotimes_j B_j\right)P_{\mathbf a}^*
+    \ge |Q_{\mathbf a}|^2
+         \prod_{j\ {\rm vector}}(1+2|p_j|^2/m_j^2)^{-1}.
+\]
+Scale the momenta on a fixed box where the leading limit of
+$Q_{\mathbf a}$ is nonzero and choose $f$ with transform nonzero
+on the corresponding limiting sums. For $f_\tau$ in
+\eqref{wick:uv} the transform is
+$\widetilde f(\tau\sum E_j,\tau\sum p_j)$. Thus the
+contribution from this box is at least a positive constant
+times $\tau^{-k-2D+2k_v}$. This constant may depend on the
+proposed representation. Comparison with \eqref{wick:uv} gives
+\begin{equation}\label{wick:degree}
+       k+2(D-k_v)\le2A,\qquad k\le2A,\qquad D\le 3A .
+\end{equation}
+All subsequent finite-dimensional constants can therefore
+be chosen independently of the candidate representation.
+
+\subsection{Uniformity in light and heavy elementary masses}
+\label{wick:uniform}
+
+We need a coefficient norm controlling the separated lines,
+without constants singular at small masses. On reduced
+polynomials write $|\cdot|_{\rm c}$ for the Euclidean norm
+of all monomial and tensor coefficients. Fix a bounded open
+momentum box $K_0$ away from zero with nonempty interior.
+All assertions in this subsection are at fixed degree bounds
+from \eqref{wick:degree}. We can use the same bounds on each
+slot separately, setting $D_0=3A$.
+
+For a vector variable and $0<m\le1$ replace a row $Q$ of
+degree at most $D_0$ by its coefficient-orthogonal representative
+$P'$ modulo the finite-dimensional space
+\[
+ \mathcal N_m=\{b\,w^t:\ b\text{ reduced of degree }\le D_0-1\},
+ \qquad w=(p,iE),
+\]
+with products always reduced. For a larger mass use $P'=Q$.
+For a scalar use its reduced coefficient unchanged. In vector
+slots define the linear operation
+\[
+              \mathcal B_m P'=(P',\,P'w/m),
+\]
+and use the identity for scalars. Thus the additional component
+vanishes when using $Q$ in a heavy vector slot. For each of
+these representatives the following inequality holds, with
+constants independent of the mass,
+\begin{equation}\label{wick:slot}
+ \int_{K_0} P' B (P')^*\,\frac{\dd^2 p}{(2\pi)^2\,2E}
+        \ \ge\ c e^{-C m}\,|\mathcal B_m P'|_{\rm c}^2.
+\end{equation}
+
+For scalars of mass in $[0,1]$ this follows from uniqueness
+of reduced coefficients and compactness. For small vector
+masses, suppose the right-hand coefficient norm is one while
+the left side tends to zero. Take a subsequence on which
+$m\to m_*\in[0,1]$ and the coefficient vectors of $P'$ and
+$P'w/m$ converge, say to $P_*,L_*$. They converge uniformly
+on the momentum box as functions, using the respective
+energies. Also $P_*$ is orthogonal to $\mathcal N_{m_*}$
+by continuity of each reduced product with $w^t$.
+At $m_*>0$, vanishing of the integral implies $P_*$ is
+parallel to $w^t$ on shell, since the left null space of
+$B$ is this line. At $m_*=0$ use
+\[
+ P' B (P')^*=P' R_t(P')^*+|P'w/m|^2 .
+\]
+We have $P_*w=0$ since $P'w=m(P'w/m)$.
+On this massless transverse space $P_* R_t P_*^*\ge0$,
+with equality only for a row parallel to $w^t$, by ordinary
+Cauchy--Schwarz on the two spatial components. Hence $L_*=0$
+and again $P_*$ is parallel to $w^t$.
+
+In both cases parallelism implies $P_*\in\mathcal N_{m_*}$.
+Indeed $p_2P_{*,1}=p_1P_{*,2}$ holds separately on the two
+reduced coefficients in $E$. Polynomial divisibility supplies
+a common factor $b$ of degree at most $D_0-1$ with spatial entries
+$p_1 b,p_2 b$. The temporal entry then agrees with $iE b$ by
+parallelism and uniqueness. Thus $P_*=0$, and also $L_*=0$
+in the positive mass case, contradicting normalization.
+
+For $m\ge1$ the scalar coefficient Gram matrix on $K_0$
+without the $1/(2E)$ factor has smallest eigenvalue bounded
+below by an inverse polynomial in $m$. To see this, replace
+the basis elements containing $E$ by those with
+$E/m=\sqrt{1+|p|^2/m^2}$. In this basis the entries are
+analytic in $1/m$ near zero. The determinant is positive for
+$1/m>0$ by reduced uniqueness, so it vanishes at zero to
+at most finite order. The other eigenvalues are bounded.
+On the remaining compact mass interval use continuity.
+Restoring $E$ only increases the corresponding coefficient
+weight, and the density loses at most a factor $C(1+m)$.
+For vectors apply the eigenvalue bound before
+\eqref{wick:degree} to the transverse representative $Q=Q\Pi$.
+The extra denominator is bounded on $K_0$. This proves
+\eqref{wick:slot}.
+
+For a whole tuple put
+\[
+ a_{\mathbf a}
+      =\left|\left(\bigotimes_j\mathcal B_{m_j}\right)
+                       P'_{\mathbf a}\right|_{\rm c},
+\]
+where the representative operations on $Q_{\mathbf a}$
+are applied independently in the slots. Replacing a polynomial
+by its projection with $\Pi$, or changing by a longitudinal
+term, leaves \eqref{wick:gram} and every separated contraction
+unchanged. Tensoring the positive form inequalities
+\eqref{wick:slot} is legitimate since each acts on the
+appropriate one-slot polynomial subspace. In particular the
+result controls $a_{\mathbf a}^2$ even for a general tensor
+which does not factor into single-variable polynomials.
+
+\subsection{The cost of a connected Wick triangle}
+
+For each measured component, with constants independent of
+the representation, we claim
+\begin{align}
+ \sum_{\mathbf a:\,|\mathbf a|=1}
+             e^{-C\sum m_j}a_{\mathbf a}^2 &\le C,
+                      \label{wick:one}\\
+ \sum_{2\le k\le 2A}\ \sum_{\mathbf a:\,|\mathbf a|=k}
+             e^{-C\sum m_j}a_{\mathbf a}^2 &\le C\delta_g .
+                      \label{wick:many}
+\end{align}
+In the first line only single species occur. For the second
+line choose, at each allowed $k$, a product of momentum boxes
+away from zero on which
+\[
+        (\textstyle\sum E_j)^2-|\sum p_j|^2\ge\alpha^2+1
+\]
+uniformly in all masses. Two nearly opposite sufficiently
+large momenta in the first two slots suffice, since adding
+future nonspacelike vectors cannot decrease the squared
+invariant mass. Explicitly the cross term for a pair is
+$2(E_i E_j-p_i\cdot p_j)\ge0$, and the remaining squares are
+nonnegative. For one slot take any fixed bounded box away
+from zero. Choose $f$ a product of smooth nonnegative nonzero
+bumps in space and in time, the latter supported in $(1,2)$.
+Take the spatial bump sufficiently close to the origin that the
+real part of its Fourier transform has a strictly positive
+lower bound on all the total spatial momenta in these finitely
+many boxes. Then
+\[
+ |\widetilde f(\textstyle\sum E_j,\sum p_j)|
+                 \ge c e^{-C\sum m_j}
+\]
+there. Replacing $f$ by $(-\Delta_y+\alpha^2)f$ multiplies
+this transform by $\alpha^2+|\sum p_j|^2-(\sum E_j)^2$,
+of modulus at least one for the chosen boxes with $k\ge2$.
+Apply \eqref{wick:norm} to the unmodified test at $k=1$
+and to the modified test at $k\ge2$. Positivity in
+\eqref{wick:gram}, the product boxes and \eqref{wick:slot}
+give the claims. A factor $k!$ is harmless by \eqref{wick:degree}.
+
+Consider now three observations \eqref{tri:probes} with center
+separation $d=\sqrt3 R$. In the connected Wick formula join
+the three vertices by lines between distinct vertices.
+For an assignment of masses $m_e$ to the lines, the absolute
+value of the smeared contraction is bounded by
+\begin{equation}\label{wick:lines}
+ C \prod_{i=1}^3 a_{\mathbf a(i)}
+        \prod_{e}(1+m_e)^{C'} e^{-m_e(d-2)}
+                      \qquad(d\ge3).
+\end{equation}
+Indeed a vector line with polynomial row on either end contracts
+by $\Pi(w)$, with the momentum at the second end equal to $-w$.
+Its two terms are ordinary component contractions and the
+product of the two extra components of $\mathcal B_m$ up to
+sign. Hence the $1/m$ factors have already been included in
+$a_{\mathbf a(i)}$. This is an identity of differential operators
+modulo the Klein--Gordon equation on the line. Each monomial
+in the resulting reduced symbols differentiates the scalar
+kernel $e^{-m|y|}/(4\pi|y|)$ a bounded number of times at
+$|y|\ge d-2$. Each derivative costs at most a fixed constant
+times $1+m$ for $|y|\ge1$. There are only boundedly many
+component and derivative choices by \eqref{wick:degree}.
+The fixed test $L^1$ norms complete \eqref{wick:lines}.
+
+Choose a fixed $C_1$ large enough to pay for all mass
+polynomials and the weights of \eqref{wick:one}--\eqref{wick:many}
+out of distance $C_1$ in \eqref{wick:lines}. Each line
+occurs in the tuples at its two ends. This leaves
+$\exp(-(d-C_1)\sum_e m_e)$ multiplying the three weighted
+coefficient norms. If there is a vertex of order one, its
+single line has mass at least $m_0$ by \eqref{wick:threshold}.
+The third vertex, incident only to lines between the remaining
+two vertices, has incident mass at least $m_0$ as well.
+Thus the total line mass is at least $2m_0$. If every order
+is at least two, summing the three threshold conditions gives
+total line mass at least $3m_0/2$. In this case every vertex
+has the small coefficient bound \eqref{wick:many}.
+
+For each fixed pairing the sum over species of a product of
+the remaining three arrays is bounded by the product of their
+$\ell^2$ norms. Indeed bundle all labels between a fixed pair
+of vertices into one multi-index, using a singleton index for
+an empty bundle. The sum is then of the form
+$\sum_{a,b,c}U_{ab} V_{bc} W_{ca}$, bounded as claimed by
+two applications of Cauchy--Schwarz. All choices of orders and
+pairings are bounded in number independently of the representation.
+For $d>C_1$, since $m_0\le\alpha$, we have proved
+\begin{equation}\label{wick:bound}
+ |S_3^c(F_1,F_2,F_3)|
+      \le C\left(e^{-2m_0\sqrt3 R}
+                   +\delta_g^{3/2}e^{-3m_0\sqrt3 R/2}\right).
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{wick:thm}]
+Use $R=3\log(1/g)/\alpha$ and $m_0=(1-2\sqrt r)\alpha$.
+The first term on the right of \eqref{wick:bound} is
+$g^{6\sqrt3+o(1)}$, the second is
+$g^{3-15003\nu+9\sqrt3/2+o(1)}$. Both exponents tend to
+numbers strictly larger than $10$ for $\nu\le10^{-6}$.
+By \eqref{tri:limit} the absolute left-hand side is
+$g^{10-\nu/2+o(1)}$ with a nonzero leading coefficient.
+This is impossible for all sufficiently small $g$. All constants
+in \eqref{wick:bound} were uniform in the choice of free
+constituents and local polynomials. The proof therefore applies
+also to a proposed representation chosen separately at each
+coupling on a sequence tending to zero.
+\end{proof}

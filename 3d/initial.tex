@@ -1,0 +1,78 @@
+\section{Starting the exact density}\label{init:section}
+
+We first verify the large-field convention at the microscopic scale.
+The same convention is used for subsequent densities in
+Section~\ref{gas:norms}. Let $\mathcal D$ be the set of all sites
+incident to any of
+\[
+ c(U_p)>t,\qquad |D_e h|>t,\qquad |W_x|>t,\qquad
+ W_x=\sqrt{2\lambda}(|h_x|^2-\rho).
+\]
+Write $G_X=\{\mathcal D\cap X=\varnothing\}$. The following
+description applies also at the marked initial scale of
+Section~\ref{rot:section}. We give the argument for the ordinary
+density first.
+
+Use the clipped base $\mathcal B$ from Section~\ref{energy:base}.
+At depth zero $c_d=1$ and there are no additional metric rows.
+Use all the signed mass and source exponents of \eqref{setup:bare}
+with their own $G_X$ indicators on their fixed stencils $X$.
+There is no regular error at this step. To recover the original
+density exactly we need the remaining Boltzmann factors, including
+the deleted occurrences where $G_X$ fails. For each length $s_i>t$
+the difference between the original and clipped action at that
+length, before the factor $g^{-2}$, is
+\[
+ \tfrac12 s_i^2-b_0 t s_i \ \ge\ \tfrac{7}{16}s_i^2 .
+\]
+Every switched-off signed exponent has modulus at most
+$C_L\sum_{x\in X}|h_x|^2$. Indeed $|c_{1,n}|+g_n^2|c_{2,n}|$
+is bounded, and $g_n^{-2}|z|$ and $g_n^{-2}|\xi|$ are bounded
+by the test condition. At a site with $|W_x|\le t$ we have
+$|h_x|^2\le r^2+C_\lambda t$. At any other site
+$|h_x|^2\le r^2+C_\lambda |W_x|$, where the latter term costs
+an arbitrarily small fraction of $g^{-2}|W_x|^2$ for small $g$,
+since $g^2/t\to0$.
+
+Choose a fixed integer $b_1$ larger than the diameters of all
+initial stencils, including their incident defects. Join two
+flags when their closed $b_1$-balls meet. For a nonempty connected
+flag set $D$ put $X_D=\bigcup_{x\in D}B_{b_1}(x)$. Define
+$K_D$ to be zero unless $\mathcal D\cap X_D=D$. On this predicate
+take the exponential of the negative differences just computed,
+including $g^{-2}$, and of the switched-off exponents touching
+$D$. Each original occurrence is counted once, since all
+incident flags of a defect and all the failed vertices in one
+stencil belong to a single component. All sites used are in
+$X_D$. The residual factor is identically
+\[
+ \sum_{\substack{\{D_\alpha\}:\ X_{D_\alpha}\ \text{pairwise disjoint}\\
+                  \bigcup_\alpha D_\alpha=\mathcal D}}
+                         \prod_\alpha K_{D_\alpha}.
+\]
+In fact the nonzero family of sets is unique, including the
+empty choice. This explicit initialization is useful even
+though the representation ceases to be unique after integration.
+
+The number of switched-off stencils touching $D$ is bounded by
+$C|D|$. Each flag has a witnessing length, with at most four
+vertex charges per length. After the preceding absorptions the
+supremum of $K_D$ is at most
+\begin{equation}\label{init:penalty}
+ \exp(-c\,g^{-2\eps}|D|).
+\end{equation}
+One may retain in addition $\exp(-c g^{-2}\sum |W_x|^2)$ for
+the sites in $D$ with $|W_x|>t$, with a smaller $c$. A site
+with a large value of $|W_x|$ used anywhere in a switched-off
+stencil is necessarily itself a flag in that same component.
+There are at most $C^{k}$ connected choices of size $k$ with
+$X_D$ containing a specified point, by a walk traversing a
+spanning tree in the bounded-degree adjacency graph. These
+supports can be covered by at most $C k$ connected radius-$R$
+balls. This proves the initial forced bound of
+\eqref{gas:input}, including finite increases of the support
+exponent. The formulas are holomorphic in the tests on
+\eqref{setup:sourceball}. With a single infinitesimal variation
+one extra bounded-range stencil is included from the start.
+The retained potential reserve absorbs its additional polynomial
+in the scalar as detailed in \eqref{rot:barebound}.

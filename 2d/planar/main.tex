@@ -1,0 +1,102 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,xcolor,microtype,fancyhdr,enumitem}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Interacting planar Yang--Mills--Higgs fields}]{hyperref}
+\definecolor{ink}{HTML}{123754}
+\definecolor{accent}{HTML}{006D68}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Planar Yang--Mills--Higgs fields}
+\fancyhead[R]{\small\color{accent}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=*}
+\allowdisplaybreaks[2]
+\newcommand{\para}[1]{\par\textbf{\color{accent}#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\g}{\mathfrak{su}(2)}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\id}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\scrS}{\mathfrak S}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ang}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\wick}[1]{\mathopen{:}#1\mathclose{:}}
+\newcommand{\avint}{\int^{(a)}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cDelt}{\mathcal D}
+\newtheoremstyle{dark}{7pt}{4pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{dark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\inputpart}[1]{\input{#1}}
+\begin{document}
+\inputpart{front}
+\tableofcontents
+\clearpage
+\inputpart{setting}
+\inputpart{gauge}
+\inputpart{free}
+\inputpart{estimates}
+\inputpart{ward}
+\inputpart{operators}
+\inputpart{determinant}
+\inputpart{scalar}
+\inputpart{activity}
+\inputpart{thermodynamic}
+\inputpart{physical}
+\inputpart{interaction}
+\inputpart{wilson}\inputpart{su}
+\inputpart{intrinsic}
+\inputpart{covariant}
+\inputpart{axes}
+\inputpart{references}
+\end{document}

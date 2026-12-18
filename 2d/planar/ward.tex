@@ -1,0 +1,151 @@
+\section{The quadratic vacuum term}\label{sec:ward}
+The two traces below need to be combined before estimating them.
+Keep the real $d$-dimensional trace convention. For a deterministic
+finitely supported link field $A$ put
+\begin{equation}\label{eq:ward}
+ \cQ_a(A)=\tfrac12\Tr(C W_2(A))-\tfrac14\Tr(C L(A) C L(A)).
+\end{equation}
+Use the same letter with two arguments for the symmetric polarization.
+On the torus, use $C^L$ in both traces. In this section and below, an
+estimate for separated cells with factor $e^{-\kappa |i-j|}$ allows a
+constant on a fixed neighborhood of the diagonal. We can take $\kappa>0$
+independent of $m\ge1$.
+
+\begin{lemma}\label{lem:ward}
+On the plane the Fourier multiplier $M_a$ of \eqref{eq:ward} satisfies
+\[
+ \|M_a(p)\|\le C_\theta m^{-\theta}|p|^\theta,\qquad 0<\theta<1.
+\]
+It has a pointwise limit at fixed momentum. On a large torus a term
+$O(e^{-c m L})$ is allowed in this bound. Between two cells at distance
+greater than four the kernel and any fixed finite number of its
+differences are bounded by $C_r e^{-c m |i-j|}$.
+\end{lemma}
+\begin{proof}
+Gauge invariance of the massive scalar determinant at the identity
+implies that its Hessian annihilates gradients. More explicitly the
+first derivative vanishes in every direction by skew symmetry.
+Invariance under site transformations $\exp(t f_x)$ then gives zero
+mixed derivative with the direction $\nabla f$, by the chain rule.
+On the plane the argument can be made on large tori for compactly
+supported $f$ and tests, then passed to the limit using \eqref{eq:free-kernel}.
+
+For links $e=(x,y)$, $e'=(u,v)$ the nonlocal term in the polarized
+kernel is a constant color pairing times
+\[
+ a^{-2}\big(C(y,u)C(v,x)-C(y,v)C(u,x)\big).
+\]
+This follows by multiplying the two-entry skew link matrices in
+the trace. Subtract and add differences to obtain a product of two
+first differences and a kernel times a mixed second difference.
+With $r=|x-u|$ the bound is
+\[
+ C_1 e^{-c m r}(r+a)^{-2}
+          (1+\log_+(1/(m(r+a)))) .
+\]
+The first trace is supported at zero displacement. The plane kernel
+has zero row sums in each input component, by testing gradients of
+coordinate functions multiplied by cutoffs tending to one, using
+exponential decay. In the Fourier sum we may therefore subtract $1$
+from $e^{ip\cdot(x-u)}$. Bounding the result by $C |p|^\theta r^\theta$
+and summing gives the assertion. It also gives uniform smallness
+of the contribution near zero displacement as its radius goes to
+zero, proving convergence by the off-diagonal kernel limit.
+
+For the torus, periodize the plane expression. Products with unequal
+image indices are exponentially small away from the singular point.
+Near that point an image term times a second difference of the plane
+kernel need not be absolutely summable uniformly in $a$. For a direct
+row-sum bound instead test each row against a periodic gradient equal
+to the desired constant on a ball of radius $L/4$ about the row,
+bounded everywhere by $C$. Gradient annihilation and the kernel
+bound on the complement give $O(e^{-c m L})$. Subtract the constant
+as before using periodic distances. The bounds for separated cells
+follow directly by differencing the two products.
+\end{proof}
+
+\begin{lemma}\label{lem:wardrandom}
+Write $A_i$ for the field in a cell extended by zero. Define
+\[
+ U_{ij}=\cQ_a(A_i,A_j)-
+             \one_{i=j}\E\cQ_a(T_i),\qquad
+ U^{<B_i,<B_j}_{ij}=\cQ_a(A_i^{<B_i},A_j^{<B_j})-
+             \one_{i=j}\E\cQ_a(T_i^{<B_i}).
+\]
+The expectation in the subtraction is for the Gaussian reference
+only. There are bounds $K_i$ of stretched exponential tail depending
+on the random inputs in a fixed neighborhood of $i$ such that
+\begin{align}
+ |U_{ij}|&\le C m^{-\delta}K_i^C K_j^C e^{-\kappa |i-j|},\notag\\
+ |U_{ij}-U_{ij}^{<B_i,<B_j}|&\le C m^{-\delta}K_i^C K_j^C
+ e^{-\kappa |i-j|}(B_i^{-\delta}+B_j^{-\delta}).\label{eq:wardtail}
+\end{align}
+For $B\ge1$,
+\begin{equation}\label{eq:wardmean}
+ 0\le \E\cQ_a(T_i^{<B})\le C(1+\log B)^2 .
+\end{equation}
+On the plane the $U_{ij}$ converge in probability for each fixed pair.
+\end{lemma}
+\begin{proof}
+Positivity follows by differentiating twice at a minimum. In fact
+\[
+ \log\frac{\det(\nabla_U^*\nabla_U+m^2)}
+                 {\det(-\Delta_a+m^2)}\ge0 .
+\]
+Factor out $m^2+4/a^2$ and expand the logarithm in powers of the
+weighted nearest-neighbor matrix of norm strictly below one. Every
+closed walk has real holonomy trace at most $d$. The plane version
+for finite perturbations follows by taking the volume limit.
+The proof of Lemma~\ref{lem:ward} with
+$\min(2,|p|r)$ gives the sharper bound $C(1+\log_+(|p|/m))^2$,
+but for the mean we need just one logarithm. Here is a direct way
+to obtain it for each frequency scale.
+
+The second trace in \eqref{eq:ward} is nonnegative before its minus
+sign. For a test $A$ and a new mass $M\ge m$, its value decreases
+as the mass increases, since in a spectral basis of $C$ it is a sum
+of $|L_{kl}|^2$ times two nonnegative decreasing multipliers.
+Consequently
+\[
+ \cQ_{a,m}(A)\le\cQ_{a,M}(A)+
+       C(1+\log(M/m))\|A\|_2^2 .
+\]
+For the first trace difference use
+$\sup_x|C_m(x)-C_M(x)|\le C(1+\log(M/m))$ from Fourier summation.
+Choose $M=\max(m,b)$ on shell $b$. The $L^2$ second moment of
+$T_b$ is bounded and the $H^{\theta/2}$ second moment is $O(b^\theta)$
+for $\theta<1$, by the cell translation estimate applied in mean square
+to the sine and cosine series. Lemma~\ref{lem:ward} now gives
+$C(1+\log b)$ for that shell. Summing independent centered shells
+proves \eqref{eq:wardmean}.
+
+Take $\theta=1/16$. By the stream estimate already proved, each
+$T_b$ has $H^{-1/16}$ norm at most $K b^{-1/16+\eps}$. Thus terms
+involving $R_a$ are summable with power tails by the multiplier
+bound and \eqref{eq:Rbounds}. For Gaussian pairs of shells $b\le b'$
+in the same or nearby cells, subtract the mean. The variance is
+bounded by
+\[
+ C (b')^{-2}\,\E\|M_a T_b\|_2^2
+ \le C (b')^{-2} m^{-2\theta} b^{2\theta}.
+\]
+Indeed the larger-frequency covariance has operator norm at most
+$C(b')^{-2}$, and Wick contraction costs at most a factor two,
+including the equal-shell case. The fractional Sobolev moment used
+here follows as for \eqref{eq:wardmean}. The centered quadratic
+variables have $L^p$ bounds at most $Cp$ times this standard deviation.
+Summing the estimates with a small positive power of the larger
+frequency gives a stretched exponential bound for the absolute series
+with that weight. Include these finitely many neighboring pair
+bounds in $K_i$. Distant pairs are estimated deterministically by
+the smooth off-diagonal kernel with cell cutoffs and the two
+$H^{-1/16}$ bounds. This proves \eqref{eq:wardtail}. Fixed low modes
+and $R_a$ converge in the needed weaker norms. For the multiplier
+pairing, one can first truncate external frequencies using the
+$H^{1/4}$ bounds at fixed shell cutoff and then use pointwise multiplier
+convergence. The uniform shell tails finish the proof.
+\end{proof}
+
+The use of randomness for the centered same-cell and nearby-cell
+quadratic terms is important. A bound on $\|T_a\|_\infty$ alone in
+\eqref{eq:ward} would lose powers of the ultraviolet logarithm.

@@ -1,0 +1,1371 @@
+\section{Integration with large-field components}\label{gas:section}
+
+This section proves a local identity for a full block step.  It treats
+the normalization, the configurations outside the analytic charts and
+the convergence of the sums over supports.  We use the two connected
+expansions and the flag convention of \cite[\S\S7.4, 10.4--12]{OAI}.
+The Gaussian integration below uses a polynomial change of variables
+and independent bounded integration variables.  The higher accuracy of
+the prescribed part of the action will allow a supremum norm for the
+remaining interaction.
+
+\subsection{Densities and norms}\label{gas:norms}
+
+Write $b=\lceil\log^2(1/g)\rceil$, $R=b^3$, and use $b',R'$ at
+$g'=\sqrt L g$. We take $g$ sufficiently small, so that $R'\le R\le 2R'$.
+Unless stated otherwise, neighborhoods in this section are measured
+in the maximum norm on the output lattice, with fine vertices projected by
+$\pi$. For an edge or face use all incident sites. A numerical cutoff of
+order $C_L b^2$ will thus be smaller than $R'/100$ once $g$ is small.
+Every use of a local box on the cover assumes periods large enough to
+embed the box. The connected sums on the torus may wrap.
+
+At one lattice level let $\mathcal D$ be the actual set of flags. Every
+vertex incident to a gauge, scalar-gradient or potential length exceeding
+$t$ is flagged. Write $G_X=\{\mathcal D\cap X=\varnothing\}$. For a
+nonempty finite set of sites $X$, define $d_R(X)$ to be the minimum
+number of radius $R$ balls covering $X$ whose union is connected by
+nearest-neighbor steps. Work in the native units of the level of $X$.
+Then
+\begin{equation}\label{gas:cover}
+ |X|\le C R^3 d_R(X),\qquad
+ \operatorname{diam} X\le C R d_R(X).
+\end{equation}
+This cost is subadditive for unions with connected intersection graph.
+The same convention on the periodic lattice uses the periodic distance.
+
+A support contains all vertices of every field argument, path and test,
+and records the positions used to evaluate external functions. A
+continuum position can be included by recording the containing lattice
+cell with all its vertices. For a history of such reads retain the
+original positions as well. The final predicates $G_X$ and
+$\mathcal D\cap X=D$ may inspect the incident defects at $X$ without
+adding their far vertices to the overlap test at this level. When this
+field is integrated, this extra one-plaquette neighborhood is included.
+No additional predicates are generated at the added sites. Retaining a
+support after a numerical cancellation is always allowed. Distinct
+placement or history labels are counted separately.
+
+Denote the clipped, finite-range base action of the energy construction
+by $\mathcal B$. Relative to probability Haar measure on links and
+Lebesgue measure on scalars the incoming density, apart from a scalar,
+is
+\begin{equation}\label{gas:density}
+ e^{-\mathcal B/g^2+
+        \sum_i\one_{G_{X_i}}\Phi_i+\sum_j\one_{G_{X_j}} E_j}
+ \sum_{\mathfrak b}\prod_{\alpha\in\mathfrak b} K_\alpha .
+\end{equation}
+Here $\Phi_i,E_j$ are \emph{signed exponents}, so an action term enters
+with its negative. The $\Phi_i$ are the prescribed corrections, including
+the source terms. Each $K_\alpha$ records a nonempty $D_\alpha\subset
+X_\alpha$ and is zero unless $\mathcal D\cap X_\alpha=D_\alpha$.
+The sum is over sets of labels with pairwise disjoint $X_\alpha$ and
+$\bigcup_\alpha D_\alpha=\mathcal D$. In particular the empty family
+contributes precisely when there are no flags.
+
+For a family $F$ with anchors $o_i\in X_i$ define
+\begin{align}
+ \|F\|_{\mathrm{a},s}
+  &=\sup_x\sum_{i:o_i=x} e^{s d_R(X_i)}\|F_i\|_\infty ,
+ &\|F\|_{\mathrm{h},s}
+  &=\sup_x\sum_{i:x\in X_i} e^{s d_R(X_i)}\|F_i\|_\infty .
+ \label{gas:weights}
+\end{align}
+The subscripts refer to anchors and to hits of a site. A missing $s$
+means $s=1$. The supremum of $E_j$ is taken on $G_{X_j}$, that of
+$K_\alpha$ includes its predicates on all fields. Supremums may also
+run over allowed external functions. All estimates apply to countable
+families. We use
+\begin{equation}\label{gas:input}
+ \|E\|_{\mathrm{a}}\le g^P,\qquad
+ \|K\|_{\mathrm{h}}\le w_g,\qquad w_g=\exp(-g^{-\eps}).
+\end{equation}
+
+We specify the assumptions on the short terms needed in the integration.
+Their numerical boxes, including good-field tests, have radius at most
+$C_L b$ in the fine lattice. We allow a fixed enlargement of their
+indicator supports by $C R$ with $C$ fixed before $L$. For
+each short term use a numerical center inside its small stencil
+box as anchor. A change to such a center for prescribed short
+terms costs at most $C_L(1+R)^3$ placements, allowed by the
+slack between $g^{4\delta}$ and $g^{3\delta}$ below. We make
+no such change for the leading inherited error.
+The prescribed
+analytic formulas are used on the good set. The original $G_{X_i}$
+must ensure the defect bounds throughout the numerical box or, more
+generally, the small-value bound below must also hold on the original
+$G_{X_i}$ by a direct estimate on the stencil. On the tube where the
+three defect lengths in the numerical boxes are at most $C_L t$,
+their absolute sums per anchor are at most $g^{4\delta}$, with
+$\delta=\nu/16$ or any smaller fixed positive choice. This includes
+any fixed enlargement of the constant $C_L$ required below, after
+decreasing the coupling. The powers reflect estimates of the form
+$C_L(1+R)^C g^\nu t^2/g^2$ with $\eps\ll\nu$. For coefficient
+comparisons we also use bounds polynomial in $1+R$ on complex flat
+charts of radius $c_L(1+R)^{-C}$, after separating the displayed powers
+of $g$ and the external arguments. All such bounds for sums of local
+terms mean sums of bounds for their separate labels. We require only
+bounded measurable functions for $E,K$. The formulas have the common
+gauge and color covariance of \eqref{gas:density} term by term.
+
+\begin{theorem}[Local integration and stability]\label{gas:theorem}
+Fix the exponents above, $P\ge 100$ and an integer $N$ with
+$\delta N>P+20$. Choose $L$ sufficiently large and then $g$
+sufficiently small. The Markov image of \eqref{gas:density} has the
+following exact representation.
+\begin{enumerate}
+\item The scalar in \eqref{gas:scalar} and the clipped output base
+$e^{-\mathcal B'/(g')^2}$ multiply an expression of the form
+\eqref{gas:density} with that base removed. Its new prescribed exponents
+are the connected moments through $N$ in \eqref{gas:bulk}. They are
+independent of $E,K$, have total hit norm at most $g^\delta$, and are
+analytic local functions on their good sets. Each has numerical radius
+at most $C_{L,N} b^2$ and indicator radius at most $C_N R'$ in output
+units.
+\item Write $(\widehat E,\widehat K)$ for the remaining regular and
+forced families before matching these prescribed exponents to the next
+scale. For $E=K=0$,
+\[
+ \|\widehat E\|_{\mathrm{a}}\le g^{P+10}.
+\]
+For all inputs, $\widehat K$ satisfies \eqref{gas:reserve} below, in
+particular $\|\widehat K\|_{\mathrm{h}}\le e^{-c_Lg^{-2\eps}}$.
+\item On common label lists let
+$d=\max\{\|\Delta E\|_{\mathrm{a}}/g^P,
+                  \|\Delta K\|_{\mathrm{h}}/w_g\}$.
+For fixed base and prescribed terms,
+\begin{align}
+ \frac{\|\Delta\widehat E\|_{\mathrm{a}}}{(g')^P}
+   &\le \big(C_0 L^{3-P/2}+o(1)\big)d,
+ &\frac{\|\Delta\widehat K\|_{\mathrm{h}}}{w_{g'}}
+   &\le o(1)d . \label{gas:stability}
+\end{align}
+$C_0$ is numerical and independent of $P,N,L$.
+Here and below $o(1)$ tends to zero with $g$ at fixed $L$.
+\end{enumerate}
+All bounds retain source dependence in the indicated supports. The
+same assertions apply with a first-order insertion as described at the
+end of the proof, with $P$ replaced by $P-C_{\rm ins}$ in the exponent
+of $L$ in \eqref{gas:stability}.
+\end{theorem}
+
+We prove the theorem in the following subsections. Numerical margins
+such as $200R'$ are used to keep all decisions local. The proof will
+also give the additional freedom to move indicators at the end of the
+step.
+
+\subsection{Exact integration on a fixed sector}\label{gas:fixed}
+
+Select an incoming family of $K$ with pairwise disjoint original supports.
+Its predicates impose the stated flags inside these supports. Multiply by
+\[
+ q_x=\one_{\{x\notin\mathcal D\}}
+ \quad\text{at each fine site outside their union}.
+\]
+This is precisely the remaining coverage condition. Fix the internal
+trees as in Section~\ref{energy:predictor}. Use the product reference
+law for the shared predictor tags, with each likelihood included once.
+At a zero likelihood declare the product containing that tag
+zero as soon as its eligibility is computed. Thus each
+predictor choice used in the reserve bound is eligible. Use the fine-defect and
+noise partitions of unity of the energy estimate. Their selected
+complementary factors and \emph{all} actual output flags give the list
+of seeds $\Sigma$. A selected $K_\alpha$ must have at least one
+incident fine-defect seed at every vertex in $D_\alpha$, since the
+default profile forces the fine length below threshold. Discard
+selections failing this incidence test and retain the test when
+expanding other defaults. We call the fixed lists a sector.
+Outside the $R'$-neighborhood of the seeds the predictor choices on the
+intact sector are analytic and the likelihoods equal one. Make that
+replacement before expanding the defaults.
+
+Use the frozen set and affine squares from the energy construction.
+For the active displacements $a$ write the selected squares before
+the factor $g^{-2}$ as
+\[
+ \tfrac12\|\mathscr L a+f\|^2,\qquad
+ A=\mathscr L^*\mathscr L+I_{\rm inact},\qquad
+ j=\mathscr L^*f .
+\]
+Inactive columns are zero in $\mathscr L$. Frozen displacement
+contributions to $f$ use the bounded extensions. We can use a fixed
+coordinate space of all non-tree links and scalar sites, with identity
+on the inactive coordinates. At every fixed choice of frozen variables
+the estimates we use are
+\begin{equation}\label{gas:gram}
+ c_L I\le A\le C_L I,\qquad
+ \|f\|_\infty+\|j\|_\infty\le C_L t.
+\end{equation}
+Both $\mathscr L$ and $A$ have bounded absolute exponential row and
+column sums with rate $c_L$, and numerical range $C_L b$. These are
+the energy estimates with the selection geometry held fixed. They
+continue to hold for the stated extended formulas irrespective of
+whether an active field realizes the sector. Dependence on nearby
+seed, projection and freezing decisions is retained separately.
+
+
+\para{A polynomial change of variables}
+Choose a fixed $\mu>\max(1,\sup\|A\|_2)$ and put $T=I-A/\mu$.
+Then $\|T\|_2\le q<1$. There are $q_1<1$ and $\gamma>0$ depending
+only on the fixed step data such that
+\begin{equation}\label{gas:powers}
+ \sup_i\sum_j e^{\gamma d(i,j)}\|(T^k)_{ij}\|
+ \ \le\ C_L q_1^k .
+\end{equation}
+Indeed conjugating $T$ by the diagonal weight
+$e^{2\gamma d(\cdot,j)}$ changes its norm by at most $C_L\gamma$,
+by the exponential sums and the row and column test. Take $\gamma$
+so that the new norm is at most $q_1<1$. The entry estimate for the
+power comes with $e^{-2\gamma d(i,j)}$, leaving a summable exponential.
+The block types have bounded dimension and there are at most $C_L$
+indices per projected site. This also proves the column version.
+
+Define
+\[
+ G_b=\mu^{-1}\sum_{k=0}^{b-1}T^k,\qquad
+ d_b(A)=\mu^{-1/2}\sum_{k=0}^{b-1}4^{-k}\binom{2k}{k}T^k,
+ \quad D_b=d_b(A)/d_b(1),\qquad u=-G_b j .
+\]
+Here $d_b(1)$ is the scalar polynomial at $A=1$. The polynomial
+notation $d_b$ in this formula is separate from the cover cost.
+The errors in $G_b-A^{-1}$ and $D_b-A^{-1/2}$ are at most
+$C_L e^{-c_L b}$ in the exponential sums, by \eqref{gas:powers}.
+The matrix $D_b$ is positive definite with uniform upper and lower
+bounds. It equals the identity on inactive coordinates. The row norm of
+$D_b^{-1}$ is bounded by the Neumann expansion around
+$A^{1/2}=A A^{-1/2}$. In particular
+\begin{equation}\label{gas:poly-bound}
+ \|u\|_\infty\le C_L t,\qquad
+ \|Au+j\|_\infty\le C_L t e^{-c_L b},\qquad
+ \mathcal T=I-D_b A D_b,\qquad
+ \|\mathcal T\|_{\infty\to\infty}\le C_L e^{-c_L b}.
+\end{equation}
+All polynomials used here have range $C_L b^2$. Their entries read
+only the numerical data within that range and the decision stencils of
+the individual factors.
+
+On the intact sector, the active relative link logarithms and scalar
+displacements satisfy $|a_i|\le C_L t$. Put an indicator of these
+bounds with a larger fixed constant on each, strictly inside the link
+chart. The indicator equals one there. Make the substitution
+\begin{equation}\label{gas:substitution}
+ a=u+gD_b Z
+\end{equation}
+on the active space. Since $\|D_b^{-1}\|_{\infty\to\infty}\le C_L$,
+one may restrict every active block to $|Z_i|\le C_Z t/g$ for a
+fixed sufficiently large $C_Z$. A block has three real components on a
+link and four on a scalar site. Conversely on this product restriction
+$|a_i|\le C'_L t$, whether or not the sector conditions hold. The
+exponential chart, its Haar ratio and all fine field values are thus
+defined throughout the product even when the chart indicators are
+subsequently expanded. Use independent standard real Gaussians
+conditioned on these balls, also on unused blocks. Denote their
+product law by $\gamma_b$. It is invariant under the blockwise
+orthogonal changes of frames.
+
+The exact affine exponent relative to the normalized Gaussian density,
+apart from constants, is
+\begin{equation}\label{gas:affine-difference}
+ -\frac{\|\mathscr L u+f\|^2}{2g^2}
+ -\frac1g Z^*D_b(Au+j)+\tfrac12 Z^*\mathcal T Z .
+\end{equation}
+This follows by expanding the square and adding $|Z|^2/2$ on active
+coordinates. The last two terms can be written as a sum over the
+initial coordinate blocks, contracting all components in each block.
+Their support radius is $C_L b^2$ before adding decision stencils.
+By \eqref{gas:poly-bound} each block contribution is bounded by
+$C_L (t/g)^2 e^{-c_L b}$.
+
+\para{The determinant and the scalar}
+Let $j_{\rm H}$ denote the exponential-chart Haar density, in the
+fixed Lie metric. Put $p_d=\Prb\{|Z^{(d)}|\le C_Z t/g\}$ for a
+standard $d$-dimensional normal, and
+\[
+ s_3=(2\pi g^2)^{3/2} p_3 j_{\rm H}(0),\qquad
+ s_4=(2\pi g^2)^2 p_4 .
+\]
+For each active link keep the local exponential with logarithm
+$\log(j_{\rm H}(a_i)/j_{\rm H}(0))$. This analytic function is
+$O_L(t^2)$ since the Haar density in this chart is even. Extract one
+$s_d$ for each non-tree link and scalar site, retaining $s_d^{-1}$ at
+each frozen location. For the frozen scalar integral use product
+probability density $c_{\rm f}^{-1}e^{-(|h|^2-1)_+}$ on $\R^4$ and
+insert $c_{\rm f}e^{(|h|^2-1)_+}$ there.
+
+For a matrix $A$ as above write
+\[
+ \mathcal P_b(A)=-\tfrac12\log\mu\, I
+                  +\tfrac12\sum_{k=1}^{b-1} T^k/k .
+\]
+Let $A_{\rm fl}$ denote the same truncated precision for no seeds
+and the trivial output field. Denote by $n_3,n_4$ the total numbers
+of non-tree links and scalar sites. If $Z_{\rm bl}$ is the normalizing
+integral of \eqref{energy:kernel}, the extracted scalar in the step is
+\begin{equation}\label{gas:scalar}
+ Z_{\rm bl}^{-1} s_3^{n_3}s_4^{n_4}
+                     \exp(\Tr\mathcal P_b(A_{\rm fl})).
+\end{equation}
+The determinant of the polynomial change of variables gives the
+additional signed logarithm
+\begin{align}
+ \log\det D_b-\Tr\mathcal P_b(A_{\rm fl})
+   &=
+ \Tr\big(\mathcal P_b(A)-\mathcal P_b(A_{\rm fl})\big)
+ +\tfrac12\sum_{n\ge b}\frac{\Tr T^n}{n}
+ -\tfrac12\sum_{k\ge1}\frac{\Tr\mathcal T^k}{k}.
+ \label{gas:trace}
+\end{align}
+Indeed $A,D_b$ commute and $AD_b^2=I-\mathcal T$. The identity
+completion contributes zero to $\log\det D_b$.
+The first trace on the right is kept as paired diagonal block traces.
+Each is bounded by $C_L$ by \eqref{gas:powers}. Its flat term uses a
+fixed tree, and is independent of the fields and of all selections.
+
+For the infinite sums write $n=kb+j$ with $0\le j<b$. Use $k-1$
+factors $T^b$ and a last factor $T^{b+j}$. Resolve each trace of
+a product of $k$ blocks into cyclic lists of $k$ intermediate sites
+and types, keeping the finite-dimensional trace. Use $\mathcal T$
+as the single step of the other cyclic lists. Each step has norm at
+most $C_L e^{-c_L b}$, numerical radius $C_L b^2$, and decision
+stencils contained in the $20R'$-neighborhood of its initial position.
+Here one chooses the coupling small enough that the numerical radii
+plus the freezing radius $10R'$ fit within $20R'$.
+A list has a support of cover cost at most $C k$ formed from these
+neighborhoods. A list hitting a specified site has at most
+$k(C_L(1+R)^3)^k$ choices for the positions and types, times $b$ for
+the possible last powers. This bound uses cardinality only, even if a
+path returns many times to one site. For each fixed support exponent,
+the resulting hit norm, also after replacing each such exponent $v$
+by $e^v-1$, is at most $C_L e^{-c_L b}$ at a reduced rate.
+In particular no convex hull of a long list is required.
+
+
+\subsection{Fields away from seeds}\label{gas:guards}
+
+We record the small-noise criterion including the absolute scalar level.
+Use a stencil with its $100R'$-neighborhood free of seeds. Below, the
+radius of the stencil before this neighborhood is at most $C_L b^2$.
+All polynomial maps there use only the empty-sector decisions.
+
+\begin{lemma}[Prediction on a regular patch]\label{gas:prediction}
+There exists $\alpha_L>0$ such that if $|Z_i|\le\alpha_L t/g$ on the
+blocks used by a fine defect, noise or chart test, the defect and noise
+are in the interiors of the plateaus of their respective defaults, and
+the active coordinates are inside the chart indicators. Without this
+restriction, throughout the support of $\gamma_b$ the defects and noises
+of the stencil are at most $C_L t$, the scalar norm is at most
+$r+C_L\sqrt t$, and the predictor uses its analytic branch.
+\end{lemma}
+
+\begin{proof}
+Work in a coarse axial gauge, extended constantly on each fine block.
+On a box of radius $5R'$ about the stencil one has
+\[
+ V=e^B,\quad \|B\|_\infty\le C_L R t,\quad
+ |H_y|\le r'+C_L\sqrt t,\quad
+ |H_y-H_o|\le C_L R^2t
+\]
+for a central site $o$. The first estimate follows by axial slides from
+the coarse plaquette bound. The variation estimate follows by summing
+$|D H|$ and the transport errors along paths of length $C R$.
+Extend $B$ and $H-H_o$ by zero outside this box and denote the resulting
+pair by $v$. The copied linear field $T_{\rm cp}v$ puts the gauge
+potential on crossing edges only, and copies the scalar with factor
+$1/L$. Put $a_{\rm lin}=(A_{\rm tr}-T_{\rm cp})v$ in the notation
+of Proposition~\ref{flat:gap}. For the full flat affine rows and their
+linear coarse source $f_{\rm lin}$,
+\begin{equation}\label{gas:flat-rows}
+ \mathscr L_{\rm fl}a_{\rm lin}+f_{\rm lin}(v)=0 .
+\end{equation}
+Indeed the curl and gradient of $A_{\rm tr}v$ equal $DA_0v$, while
+$v-Q_{\rm r}A_{\rm tr}v=\kappa^{-1}K'v$. Equation~\eqref{flat:pull}
+gives the equality row by row, including all signed channels. A constant
+scalar in the coarse pair contributes its exact constant divided by $L$
+to the fine stationary field and zero to the relative displacement.
+This follows also by substituting it into the zero-energy equations
+and using the conditional gap.
+
+On the $2R'$-neighborhood of the stencil,
+\begin{equation}\label{gas:linear-error}
+ |(A a_{\rm lin}+j)_i|
+ \le C_L(1+R)^C t\big(r+\sqrt t+e^{-c_L b}\big).
+\end{equation}
+For this estimate truncate the full identity \eqref{gas:flat-rows}
+and use the exponential kernel tails on its arguments of size
+$C_L R^2t$. Changing the transport matrices from flat costs at most
+$C_L R t$ per unit path length, with all fixed moments summable.
+The local analytic predictor and exponential-chart errors follow
+by Taylor expansion. In detail, the affine source is identically
+zero for $B=0$ and any constant $H_o$, since the copied scalar then
+has zero gradient and zero scalar noise. Thus its difference from
+the linear source at zero has at least one factor from $B,H-H_o$,
+and a second factor bounded by $C_L(R^2 t+|H_o|)$. There is no
+error of order $|H_o|^2$ alone. The change in the coefficient of
+$a_{\rm lin}$ is bounded by $C_L(1+R)^C(r+\sqrt t)$.
+Multiplication by the adjoint of the affine matrix uses its column
+bound and only a further $C_L b$ of the box. This proves
+\eqref{gas:linear-error}. Since $G_b A=I-T^b$ and $G_b$ is local,
+\[
+ u-a_{\rm lin}=-G_b(Aa_{\rm lin}+j)-T^b a_{\rm lin}.
+\]
+Consequently the right side of \eqref{gas:linear-error} also bounds
+$|u_i-a_{{\rm lin},i}|$ on the stencil.
+
+Use the bound $DA_0=\Psi D'$ from Proposition~\ref{flat:prop}.
+On the inner box the difference between $D'v$ and the actual
+coarse curvature and gradient has size
+$C_L(1+R)^C t(r+\sqrt t)$ by the same product estimates. The outer
+extension costs only an exponential tail against $\Psi$. The fine
+curvature and gradient at the mean are therefore bounded by
+$C L^{-2} t'+o_L(t)$, and the noise by $C t'+o_L(t)$.
+For the noise use $K'=D'^*\widetilde H'D'$ and the rooted equation
+above. Replacing relative logarithms by logarithms of the full
+links costs $O_L((1+R)^C t^2)$ on this patch. The potential length
+has the bound
+\[
+ |W_x|\le L^{-2}|W'_{\pi x}|+
+                     C_L t(r+\sqrt t)
+\]
+at the mean because its scalar displacement is bounded by $C_L t$.
+Here $o_L(t)/t\to0$ at fixed $L$. Since $t'/t\le\sqrt L$, choose
+$L$ large for the fine lengths, then $W_0$ large for the noise. The
+chart constant can be chosen larger than the fixed bound on $u/t$.
+On the stated restricted blocks the perturbation from the mean is
+at most $C_L\alpha_L t$. All tests have bounded local Lipschitz
+constants on these charts, so choosing $\alpha_L$ small gives the
+strict plateau claims. On the full support of $\gamma_b$ the same
+argument with $C_Z$ gives the asserted enlarged bounds. The caps and
+the branch thresholds have fixed positive margins for small $g$.
+\end{proof}
+
+\para{Local analytic exponents}
+We now specify a list $\psi_i$ on the empty-sector geometry. At any
+label take these formulas on a good output box containing its full
+\emph{numerical} stencil. The larger overlap support, which also
+records assignments to sectors, need not be good for the evaluation
+inside a component with output flags. After \eqref{gas:substitution}
+use the following signed scalar terms.
+\begin{enumerate}
+\item Include $-g^{-2}$ times the difference between each row of
+\eqref{energy:rows} and its selected half-square, and $-(2g^2)^{-1}$
+times the corresponding
+row of $\|\mathscr L u+f\|^2$. Use the good formulas for the direct
+costs, row selectors and output vector. All physical noise and path
+arguments are on the analytic branches. Group the site-potential
+contributions of the centered fine block and their coarse mismatch
+at its coarse root.
+\item Include the paired diagonal traces of
+$\mathcal P_b(A)-\mathcal P_b(A_{\rm fl})$, the active Haar logarithms,
+and each incoming $\Phi_i$ with its good formula. Signed copies may be
+grouped at a common nearby root with the union of their supports.
+\end{enumerate}
+The two tiny coordinate sums of \eqref{gas:affine-difference} and
+the infinite traces of \eqref{gas:trace} are kept separately.
+All arguments needed here fit in radius $C_L b^2$. For the indicator
+and overlap support of a short exponent include a fixed multiple
+of $R'$ about its projected anchor, large enough for every decision
+specified below.
+
+Here is the size estimate for the list. The fine gauge, gradient and
+noise rows are differences between their actual square and the
+corresponding affine square, up to the chord corrections in
+\eqref{energy:chord}. Each vector has size $O_L(t)$ and the changes in
+those vectors are at most $C_L t(r+\sqrt t)$ by expansion in $a$,
+with the fitted transports included. The chord corrections are
+$O_L(t^4)$. For the potential the fine square is proportional to
+$(W_x-L^{-2}W'_{\pi x})^2$. The latter difference is at most
+$C_L t(r+\sqrt t)$. The mismatch and isometry defect are bounded by
+\eqref{energy:unaffected} with the input lengths bounded by $C_L t$,
+using the analytic formulas on this larger tube. The complementary
+square is small since its flat first order is zero by
+\eqref{flat:noise}. To see this last estimate, compare the transported
+vector with $\mathcal J'D'v/\sqrt L$ in the proof of
+Lemma~\ref{gas:prediction}. The change after applying $\widehat N$
+is at most $C_L(1+R)^C t(r+\sqrt t+e^{-c_Lb})$ and the site component
+is killed identically. The same bound holds for the rows of
+$\mathscr L u+f$ by \eqref{gas:flat-rows} and
+\eqref{gas:linear-error}. Thus the first group, including $g^{-2}$,
+costs at most
+\begin{equation}\label{gas:bulk-size}
+ C_L(1+R)^C g^{-2}
+             \big(t^2(r+\sqrt t)+e^{-c_L b}\big)
+\end{equation}
+per projected anchor. This estimate is valid for the full bounded
+$Z$ domain. The small-field analytic continuations in the list are
+equal to the original factors whenever the unexpanded defaults hold.
+
+For the paired diagonal logarithm use the local comparison with the
+flat matrix, after the same gauge rotation. An entry reached in powers
+of degree less than $b$ is in the box above. Extend the weak
+logarithms by zero to compute the diagonal in the no-seed geometry.
+The $\ell^2$ operator difference from the flat matrix is bounded by
+$C_L(1+R)^C(r+\sqrt t)$ by the row and column bounds and the sum
+of path moments. The trace of a diagonal block is unchanged by the
+rotation. The identity
+$T^k-S^k=\sum_{j=0}^{k-1}T^j(T-S)S^{k-1-j}$
+and the strict norm bound on both matrices prove a bound
+$C_L(1+R)^C(r+\sqrt t)$ after summation with the logarithm
+coefficients. The Haar logarithm and the prescribed terms have
+already been bounded. By \eqref{gas:cover} all fixed support exponents
+are allowed, and for each such exponent
+\begin{equation}\label{gas:psi}
+ \|\psi\|_{\mathrm{h},s}\le g^{3\delta}
+\end{equation}
+at sufficiently small coupling. This notation includes the supremum in
+the bounded integration variables.
+
+The numerical formulas are analytic in flat logarithms and scalar
+components on a complex polydisc of radius $c_L(1+R)^{-C}$. Here one
+takes $gZ$ as an independent variable. The path products are bounded
+by $(1+C\varrho)^{C_L b}$ on a polydisc of radius $\varrho$, and
+the local analytic predictors have bounded derivatives on a smaller
+fixed chart. Taking a sufficiently high inverse power of $1+R$ makes
+the complex perturbation of $T$ small in both row and column norms.
+The same proof as \eqref{gas:powers}, using the strict norm bound,
+then applies to the polynomials, with transpose in the analytic
+extension of a real adjoint. This proves polynomial bounds on the
+polydisc after stripping the explicit powers of $g$. Gauge rotations of
+the real patch just rotate the independent $Z_i$ on each block.
+Thus integrated terms are invariant on the indicated good sets.
+
+
+\subsection{Local factors and the component identity}\label{gas:components}
+
+Write $H_j(S)$ for the $jR'$-neighborhood of a seed set $S$. Join two
+seeds if their $H_{500}$ neighborhoods overlap, and let $S$ be any
+resulting connected set of seeds. It contains entire components of
+Lemma~\ref{energy:reserve} whenever it intersects them. On $H_{500}(S)$
+make one required product $B_S$ with the following factors, using
+each physical index once.
+\begin{enumerate}
+\item At anchors in $H_{200}(S)$ take the exponential of all the
+rows of \eqref{energy:rows} after subtracting their selected affine
+squares, with multiplier $-g^{-2}$. Include there the corresponding
+row terms in the first term of \eqref{gas:affine-difference}, the
+paired diagonal traces of \eqref{gas:trace} and the incoming short
+$\Phi_i$ with their original indicators. Use the actual formulas and
+the actual shared tags. The site-potential group can use the projected
+site as anchor throughout.
+\item Include all frozen normalizing factors of this component and
+the retained predictor likelihoods in $H_1(S)$.
+\item Include all fine and noise partition factors through $H_{300}(S)$
+with their designated choices and all eligible $q_x$ there. Record a
+query also at every site where a selected $K$ suppresses $q_x$.
+Include the chart indicators and active Haar ratios through $H_{304}(S)$.
+\end{enumerate}
+The numerical arguments of these factors, including the stencils of
+the predictor tests, lie in $H_{310}(S)$, with the freezing and
+projection decisions inside $H_{340}(S)$. In these estimates take $L$
+large compared to any fixed incoming indicator enlargement. The
+$K$-query is a test of a covered site and hence its projection. Any
+selected $K$ that changes its answer has a support meeting that site,
+and is included separately at its own full support. No enumeration of
+absent $K$ labels is required. A seed outside $S$ changing the geometry
+would have an $H_{500}$ intersecting this one, so it would already
+be in $S$.
+
+For an output flag set $D$ define the charge
+\begin{equation}\label{gas:charge}
+ \mathcal W(D)=g^{-2\eps}|D|+
+     \frac{t'}{(g')^2}\sum_{y\in D}
+          \ \sum_{\substack{i\text{ incident to }y\\s'_i>t'}} s'_i .
+\end{equation}
+This is additive on disjoint flag sets. If $D_S$ is the set of
+output flags among the seeds in $S$, then pointwise
+\begin{equation}\label{gas:seed}
+ |B_S|\le
+ \exp\big(-c_L g^{-2\eps}|S|-c_L\mathcal W(D_S)\big).
+\end{equation}
+Evaluate the retained fine defect profiles first, declaring the
+product zero on failure of a required factor. Thus a normalization
+on the analytic branch outside $H_1$ need never be evaluated at a
+zero quaternion. There the retained fine profiles through $H_{300}$
+give its margin, and farther out the enlarged active tube gives
+the same margin. Check the retained predictor likelihoods before
+using the sampled choices, then the retained noise profiles,
+with the same zero convention. Otherwise the required defaults include the prerequisites
+of Lemmas~\ref{energy:reserve} and \ref{energy:remainder} on every
+region used for their bounds. The loss in \eqref{energy:error}
+summed through $H_{200}$ is $o(t^2)|S|$ before division by $g^2$.
+The $u$ squares in \eqref{gas:affine-difference} have nonpositive
+exponents. A fixed fraction of \eqref{energy:frozen-integral} covers
+the change to the frozen scalar probability law. All other
+normalizations, likelihoods, paired logarithms, Haar ratios and
+$\Phi_i$ cost at most $C_L(1+R)^3(1+|\log g|)|S|$ in the exponent.
+The remaining profiles have modulus at most one. Comparing
+\eqref{energy:reserves} with \eqref{gas:charge} uses only fixed $L$
+and the fact that a defect has at most four incident sites.
+These bounds leave \eqref{gas:seed} after decreasing $c_L$.
+The argument uses the retained conditions only and persists after
+any omissions of remote defaults.
+
+\para{Optional factors}
+All selected incoming $K$ remain compulsory at their original
+supports with the original hard-core constraint. The remaining
+factors are written $1+h$ as follows.
+\begin{enumerate}
+\item Use $h=e^{\psi_i}-1$ for the short analytic exponents outside
+the specified regions of $B_S$. Membership is tested separately for
+each type at the same anchor convention used in $B_S$. These analytic
+formulas agree with the factors on the intact sector by the default
+conditions and Lemma~\ref{gas:prediction}. For a grouped label use
+the same anchor for the entire group, including on a boundary, and
+group only terms with the same assignment rule. Thus short rows and
+prescribed terms belong to the required product through $H_{200}$,
+and chart indicators and Haar terms through $H_{304}$.
+\item For the coordinate ratios and the long traces use $h=e^v-1$
+for each exponent specified after \eqref{gas:affine-difference} and
+\eqref{gas:trace}, in all sectors.
+\item For each $E_j$ use $h=e^{\one_{G_{X_j}}E_j}-1$ on the actual
+fine fields. In particular its good indicator continues to act on
+these fields when the defaults are expanded.
+\item A remaining default, chart indicator or eligible $q_x$ gives
+its actual factor minus one, a function of modulus at most one.
+Call these the rare factors. Each vanishes when the Gaussian blocks
+of its test satisfy the bound of Lemma~\ref{gas:prediction}.
+\end{enumerate}
+
+For a short optional label take an overlap ball of radius $400R'$
+about its projected anchor. This is sufficient for its sector queries
+and for all possible arguments, including those used only for tests.
+A label $250R'$ from a flag, for example, may use its analytic
+formulas on the numerical stencil and still meet the flag's required
+product. Its overlap ball then belongs to the same integrated
+component. The good predicate on the entire overlap union is imposed
+only for a component with no recorded output flags.
+For the tiny coordinate and trace terms use the $20R'$ neighborhoods
+already described. For $E,K$ include $20R'$ about the projection of
+their entire incoming supports and the extra neighborhood used in
+reading their fine flags. All such neighborhoods include both ends of
+any projected crossing edge. The incoming incompatibility of two $K$
+labels continues to use their original supports. Only the enlarged
+supports are used to group terms for integration.
+For either inherited type the enlargement $\widehat X$ satisfies
+\begin{equation}\label{gas:project}
+ d_{R'}(\widehat X)\le C_{\rm p}\big(1+d_R(X)/L\big)
+\end{equation}
+with numerical $C_{\rm p}$. To prove it visit a connected cover of
+$X$ by a tour of its centers of length at most $C R d_R(X)$.
+Break the tour into pieces of length at most $LR'$ before projecting,
+with at most $1+C d_R(X)/L$ pieces. After projection the part of $X$
+reached by each piece and all its added neighborhoods lie in a box of
+radius $C R'$. Each such box is covered by a bounded number of
+connected $R'$ balls. Consecutive boxes can use their common tour
+point. This proof also applies to a periodic cover.
+
+We give a bound for the rare factors jointly, so that many uses of
+the same Gaussian coordinate incur no independence assumption. If
+$k$ distinct rare labels are present, at least
+$k/[C_L(1+R)^3]$ of their Gaussian test sets can be made disjoint
+by successive selection and deletion of intersecting sets. Indeed
+each test set is within $C_L b^2$ of its anchor and the number of
+labels per projected site is bounded by $C_L$. A single such test
+requires some $|Z_i|>\alpha_L t/g$ in that range. Its probability
+under $\gamma_b$ is at most
+$C_L(1+R)^3 e^{-c_L g^{-2\eps}}$. Thus in an integrated product
+bounded elsewhere by supremums we may give \emph{each} rare label the
+weight
+\begin{equation}\label{gas:rare}
+ \exp\big(-c_L g^{-2\eps}/(1+R)^3\big).
+\end{equation}
+The estimate is uniform conditional on the frozen arguments and tags.
+
+\para{First connected expansion}
+Select each optional label at most once. Join the selected factors,
+the $K$ and the required products $B_S$ by intersection of their
+integration supports. In each connected component $\Gamma$ let
+$X_\Gamma$ be the union of the supports and $D_\Gamma$ the recorded
+output flags. Integrate the product against the independent
+$\gamma_b$ variables, frozen probability laws and tag laws used in
+the component. Keep all predicates. In particular impose
+\[
+ \mathcal D'\cap X_\Gamma=D_\Gamma
+\]
+on the exterior field. Write $u_\Gamma$ for this coefficient if
+$D_\Gamma=\varnothing$ and $v_\Gamma$ otherwise. Then the integral
+after removal of \eqref{gas:scalar} and $e^{-\mathcal B'/(g')^2}$ is
+\begin{equation}\label{gas:first}
+ \sum_{\substack{\mathfrak c:\ X_\Gamma\ {\rm pairwise\ disjoint}\\
+                  \bigcup_{\Gamma\in\mathfrak c}D_\Gamma=\mathcal D'}}
+     \ \prod_{\substack{\Gamma\in\mathfrak c\\D_\Gamma=\varnothing}}
+           u_\Gamma\,
+        \prod_{\substack{\Gamma\in\mathfrak c\\D_\Gamma\ne\varnothing}}
+           v_\Gamma .
+\end{equation}
+
+Here are details establishing the identity and the label convention.
+A component is specified by its listed seeds with types and physical
+locations, the $K$ labels and the selected optional labels, including
+their ordered indices. Its support is determined by these lists.
+Require the specified seed products to be the connected sets of seeds
+under the $H_{500}$ rule and impose the original exclusions on $K$,
+their fine-seed incidence, and the rules for assigning each selected
+optional label. All tests of membership in the compulsory regions,
+eligibility at a $q_x$, and frozen or active status are computed from
+these lists. A different seed product or $K$ that would change such
+a decision has overlapping support, and must be in the same component.
+Every change of branch at a fixed field is a numerical evaluation of
+its test with its shared arguments. It contributes no additional label.
+Thus the support includes all data even when a numerical factor happens
+to vanish. For the purpose of evaluating an entry of a polynomial
+matrix one may fill in all actual output flags outside the support and
+no further fine or noise seeds. This cannot change the retained reads.
+The larger grouping neighborhoods decide which terms are assigned,
+and do not enter the numerical polynomial matrices. This exterior
+completion is solely for evaluating local entries. One must not
+recompute the maximal seed components using that completion.
+A flag outside a candidate $H_{500}$ whose own neighborhood
+would overlap it is handled by the exclusion on assembly, and a
+merged candidate occurs on its own list. Give each physical
+factor a single label with fixed potential support, even when
+its value is zero. Its bound is uniform over the evaluations
+resulting from different companions. There is no separate sum
+over answers to the geometry queries.
+
+In a full expansion each output flag occurs in a required product,
+so any component containing its site contains this product. The
+recorded predicate follows. Components on disjoint supports use
+disjoint sets of independent variables. Therefore their product
+integral factors, including normalization on unused coordinates.
+Conversely assemble a compatible family in \eqref{gas:first}.
+Duplicate labels, conflicting $K$ supports, a changed eligibility or
+a pair of seed sets that should have joined would require an overlap.
+Since all output flags are covered, this yields exactly a full
+expanded selection. Unselected optional factors have value one and
+impose no test. In particular a negative answer to a geometry query
+about possible seeds is not an extra constraint on an unexamined
+field. Summing the expansions restores every original default, so
+all analytic replacements at the start hold on the reconstructed
+integrand. This proves the finite-list identity. The estimates below
+give absolute convergence for the infinite lists.
+
+
+\subsection{Summing connected families}\label{gas:counting}
+
+We include the counting argument to track the linear constant in
+\eqref{gas:stability}. For nonnegative weights $p_i$ on supports $Y_i$
+write $d_i=d_{R'}(Y_i)$. If
+\begin{equation}\label{gas:tree-cond}
+ C (1+R')^3 \sup_y\sum_{i:Y_i\ni y}p_i e^{(s+1)d_i}\le\tfrac12 ,
+\end{equation}
+then, at support exponent $s$, the sum for connected subsets hitting
+a site, with their spanning trees, is at most
+$\sup_y\sum_{i:Y_i\ni y}p_i e^{(s+1)d_i}$. The conclusion also holds
+for tuples with repeated labels and factor $1/n!$ on $n$ positions.
+Indeed start with $F_0(Y)=1$ and use the recursion
+\[
+ F_{j+1}(Y)=\exp\left(
+     \sum_{i:Y_i\cap Y\ne\varnothing}p_i e^{s d_i} F_j(Y_i)\right).
+\]
+By \eqref{gas:cover} and \eqref{gas:tree-cond} the iterates are
+bounded by $e^{d_{R'}(Y)}$. Expanding them enumerates rooted trees
+with child supports intersecting their parent. The ordering of
+distinct children cancels the factorial at the parent. For repeated
+occurrences mark a position hitting the site as root, leaving
+$1/(n-1)!$. For $k$ children with subtree sizes $n_1,\ldots,n_k$
+the other positions can be assigned in
+$(n-1)!/\prod_i n_i!$ ways, and each subtree has $n_i$ choices
+of its root. This gives the same recursion with the factor $1/k!$.
+We may mark any hitting position for this upper bound. The cover
+weight of a connected union is at most the product of its constituent
+weights, proving the estimate.
+
+\para{Weights for the first expansion}
+For each required product use \eqref{gas:seed}, and for each optional
+factor use its supremum, except for the rare factors which use
+\eqref{gas:rare}. Use the supremum also for a compulsory $K$. The
+absolute value of an integrated component is bounded by the product
+of these weights. At fixed overlap support exponent the following
+estimates hold.
+\begin{itemize}
+\item A required product with $k$ seeds hitting a given site has at
+most $(C_L(1+R)^3)^{2k+1}$ possible lists. Start at a seed near the
+site and traverse a spanning tree of the seed graph, returning along
+each edge. Every step has the indicated number of possibilities,
+including types and the full fine locations. The cover cost is at
+most $C k$. Thus the seed weights remain summable with hit at most
+$e^{-c_L g^{-2\eps}}$ even after multiplication by
+\[
+ \exp\!\big(\chi g^{-2\eps}|S|+\chi\mathcal W(D_S)\big)
+\]
+for a fixed sufficiently small $\chi>0$ depending on $L$.
+\item All tiny coordinate, long-trace and rare weights have total
+hit at most $C_L e^{-c_L b}$ at a reduced rate. In particular
+$g^{-2\eps}/(1+R)^3$ grows faster than $b$.
+\item For an inherited family at any fixed exponent needed in the
+counting argument the hit of the projected weights is bounded by
+\begin{equation}\label{gas:project-hit}
+ C_L(1+R)^C\|E\|_{\mathrm{a}}
+ \quad\text{or}\quad C_L(1+R)^C\|K\|_{\mathrm{h}} .
+\end{equation}
+To see this, fix $d=d_R(X)$. If the enlarged support hits a site
+$y$, the old anchor projects within $C R'(1+d/L)$ of $y$. Sum
+over the resulting at most $C_L(1+R)^3(1+d)^3$ anchors. For $K$
+one may choose any designated site of its original support.
+Use \eqref{gas:project} for the new exponential and take $L$ large
+enough that its coefficient of $d$ is at most $1/2$. The remaining
+$e^{-d/2}$ absorbs the sum of the polynomial in $d$. For $E$ the
+exponential minus one costs at most twice the same bound.
+\item The short analytic weights obey \eqref{gas:psi}, with at most
+a factor two for exponentiation.
+\end{itemize}
+These estimates count one weight per physical label or listed variant.
+The decisions made by the selected seeds and $K$ introduce no further
+multiplicity. They hold with any fixed finite reserve of support
+exponents by choosing $L$ before decreasing the coupling. For instance,
+for an output exponent one, the three tree estimates below and two
+extra applications for changes of indicators can start with exponent
+eight.
+
+We will use the estimates coefficientwise as well. Each short
+$e^{\psi_i}-1$ is expanded in powers of its exponent. Multiply the
+weights for each such power by $g^{-\delta}$ per occurrence. For
+$e^{\one_{G_X}E_i}-1$ multiply by $g^{-P+\delta/4}$ per occurrence
+of $E_i$. Multiply the tiny and rare weights by $g^{-P-20}$
+and retain the displayed seed enhancements. In estimates comparing
+two inputs one may use the sum of their majorants. With $L$ fixed
+the largest hit at this stage is bounded by
+$C_L(1+R)^C g^{\delta/4}$. This follows from \eqref{gas:project-hit}
+and $e^x-1\le 2x$ for small positive $x$. It still implies
+\eqref{gas:tree-cond} with room for an additional factor of two
+per elementary occurrence. These multipliers describe nonnegative
+estimates on an absolutely convergent series.
+
+Apply the tree estimate to the components in \eqref{gas:first}.
+This gives small hit norms for $u,v$ with the indicated reserves.
+It also justifies the infinite factor lists. On a finite torus the
+sum of absolute integrated terms over disjoint families is bounded
+by the exponential of the sum of the component supremum bounds.
+For the traces and the optional exponential series the unexpanded
+sums also converge absolutely at fixed volume by their hit estimates.
+One can therefore truncate their defining lists, use the component
+identity, and pass to the limit. In infinite volume the same argument
+defines each anchored or hitting sum of local coefficients. We do
+not take a product of the scalar factors on an infinite lattice.
+
+\para{Logarithm and restoration of exclusions}
+For the regular components set
+\begin{align}
+ \mathcal U
+ &=\sum_{n\ge1}\frac1{n!}
+     \sum_{\Gamma_1,\ldots,\Gamma_n}
+       \varphi_{\rm T}(\Gamma_1,\ldots,\Gamma_n)
+                        \prod_i u_{\Gamma_i},\nonumber\\
+ \varphi_{\rm T}(\Gamma_1,\ldots,\Gamma_n)
+ &=\sum_{G\ {\rm connected}}\prod_{\{i,j\}\in G}
+                 \big(-\one_{X_{\Gamma_i}\cap X_{\Gamma_j}
+                                      \ne\varnothing}\big).
+ \label{gas:log}
+\end{align}
+Repeated labels are allowed with intersection with themselves. The
+single-position coefficient is one. The absolute value of the
+connected graph sum is at most the number of spanning trees of the
+overlap graph. In fact, root a connected graph at the first position
+and choose the least numbered neighbor in the preceding distance layer
+as parent. For a fixed resulting tree the possible additional edges
+are the allowed edges within a layer, and those between successive
+layers where the earlier endpoint has index at least that of the
+parent. These edges can be added independently, leaving all distances
+and parents unchanged. The alternating sum for this tree has modulus
+at most one. The repeated-occurrence tree estimate now proves absolute
+convergence with the stated reserves. By multiplying the pair factors
+$1-\one_{\rm overlap}$ and grouping the graphs by connected components,
+one obtains $e^{\mathcal U}$ as the unrestricted regular gas. The
+argument is first a power-series identity in a multiplier of all
+$u_\Gamma$, and absolute convergence through modulus two justifies
+the equality at one. Each term of \eqref{gas:log} carries exactly
+$G_{\bigcup X_{\Gamma_i}}$.
+
+A fixed disjoint family of flagged components excludes precisely
+those regular components that meet it. Its accompanying logarithm
+therefore omits all terms of \eqref{gas:log} whose supports meet the
+family. Extract $e^{\mathcal U}$ and expand the remaining exponential
+of the negatives of the omitted terms. Retain each correction
+occurrence once, even if it meets several flagged components, with
+the usual repeated-occurrence factorials. Join the flagged components
+and corrections by all overlaps, keeping the original exclusions
+between the flagged supports and requiring each correction to meet
+an original flagged component. A connected collection has a nonempty
+set of flags, the union of its original sets. Enforce equality with
+the actual flags in its support, which holds in every full selection
+by coverage. Identical correction copies lie in one collection so
+the factorials split exactly. Conversely disjoint such collections
+reconstruct the original family and its correction multiset. This
+gives the forced family $\widehat K$ of \eqref{gas:density}.
+The third tree estimate applies with repetitions for the corrections.
+The flagged factor enhancements multiply because the original sets
+of flags are disjoint. In particular for a sufficiently small $c_L>0$
+we obtain the reserve
+\begin{equation}\label{gas:reserve}
+ \left\|\left\{
+ e^{c_L\mathcal W(D_\alpha)}\widehat K_\alpha
+                     \right\}\right\|_{\mathrm{h},s}
+       \le e^{-c_L g^{-2\eps}} .
+\end{equation}
+This holds at the output exponent $s=1$ and at any fixed extra
+exponents reserved above. The weight inside the norm is pointwise
+in the output field. Each collection contains a required product,
+so a factor $e^{\chi g^{-2\eps}}$ from the seed enhancement is
+available in addition to its flag charges.
+
+
+\subsection{The analytic part and the inherited error}\label{gas:inheritance}
+
+In \eqref{gas:log} keep first the terms built solely from the short
+analytic optional factors. There are no seeds or $K$ in these
+components. On their supports all projection and numerical data
+therefore have the empty-sector values. Their sum is exactly the
+logarithm of
+\[
+ \int \exp\left(\sum_i \one_{G_{X_i}}\psi_i\right)\,d\gamma_b
+\]
+with each $\psi_i$ evaluated only on its own output good set. Indeed,
+expanding that exponential as a product of $1+(e^{\psi_i}-1)$
+with the indicators on the differences, then grouping by overlap,
+produces precisely these components. Disjoint support implies
+independence of their $Z$ variables, even when the boxes are larger
+than the numerical ranges. These good-set placements are also valid
+on a field with flags elsewhere.
+
+For random variables $Y_1,\ldots,Y_k$ denote by
+$\langle Y_1,\ldots,Y_k\rangle_{\gamma_b}^{\rm T}$ the joint cumulant,
+the coefficient of $\tau_1\cdots\tau_k$ in the logarithm of the
+expectation of $\exp(\sum_j\tau_j Y_j)$. The distinguished analytic
+exponents of the theorem are the separate summands of
+\begin{equation}\label{gas:bulk}
+ \sum_{k=1}^N\frac1{k!}\sum_{i_1,\ldots,i_k}
+ \one_{G_{\cup_j X_{i_j}}}
+        \left\langle \psi_{i_1},\ldots,\psi_{i_k}
+                            \right\rangle_{\gamma_b}^{\rm T}.
+\end{equation}
+To see this put a common parameter on the exponents in the preceding
+identity and extract degrees through $N$. The remaining terms may
+keep their labels from \eqref{gas:log}. Undoing the multiplier
+$g^{-\delta}$ per power gives a tail at most $g^{\delta(N+1)}$ in
+hit norm. At each fixed $k$ the joint cumulant vanishes when the
+numerical Gaussian supports split into two disjoint groups, by
+factorization of the generating function. Deterministic arguments
+may be dropped at $k>1$. Thus a nonzero cumulant has numerical
+diameter at most $C_{L,N} b^2$. A union of the decision supports lies
+in a box of radius $C_N R'$. The cumulant is a sum over set partitions
+of products of moments, with coefficients
+$(-1)^{j-1}(j-1)!$ for $j$ parts by expanding the logarithm.
+This gives the bound $C_k\prod_\ell\|\psi_{i_\ell}\|_\infty$.
+For fixed $k\le N$ sum along a spanning tree, using
+\eqref{gas:psi} and \eqref{gas:cover}. Since the support cost of
+each short label is bounded independently of $g$, the bound at
+each $k$ is $C_{L,k}(1+R)^{C_k}g^{3k\delta}$. This proves the
+announced $g^\delta$ bound for \eqref{gas:bulk}, with absolute
+summation even in this ordered cumulant representation.
+
+All other terms of \eqref{gas:log}, including the analytic tail,
+form $\widehat E$. Choose anchors in their supports. At $E=K=0$
+each such term outside that tail has a tiny factor, a rare factor
+or a required product. The retained multipliers and
+$\delta N>P+20$ give the bound $g^{P+10}$ for small $g$.
+To track changes compare on common lists, using zero coefficients
+at missing labels. Interpolate the input families linearly. If
+$d>0$, a derivative occurrence of $E$ or $K$ divided by $d$
+has the original respective input bound, and the case $d=0$ is
+immediate. For a common absolute majorant sum the bounds at
+both endpoints and the bound for the normalized difference
+at each label. The resulting factor at most three in the
+input norms is harmless for the enhanced tree sums. The
+leading linear term is estimated directly below.
+All tests, suppressions and selections are fixed at
+the level of labels. Thus the derivative only replaces one input
+coefficient. The number of choices of position is absorbed by a
+factor two per elementary occurrence in the estimates. These
+arguments apply also to the exclusion corrections. In particular
+\eqref{gas:reserve} holds for a difference divided by $d$, at a
+reduced $c_L$. A marked $K$ in a regular term forces a seed product
+by the fine-flag incidence test, and hence costs at most
+$C e^{-c_L g^{-2\eps}} d$ in the regular hit sum.
+
+A marked $E$ and at least one further occurrence cost at most
+$C g^{P+3\delta/4}d$ in hit norm. Indeed the inverse multiplier for
+the marked power is $g^{P-\delta/4}$. A further short power costs
+$g^\delta$, a further $E$ costs $g^{P-\delta/4}$, and the remaining
+possibilities have the stronger tiny or seed bounds. It remains
+to treat exactly one power of $E$ and no other occurrence. This is
+the single-label expectation on the empty-sector geometry,
+\begin{equation}\label{gas:single}
+ \one_{G_{\widehat X_i}}
+   \int \one_{G_{X_i}} E_i(U,h)\,d\gamma_b .
+\end{equation}
+Here the inner indicator is at the input and the outer one at the
+output. Use anchor $\pi o_i$. By \eqref{gas:project}, at exponent
+one,
+\[
+ e^{d_{R'}(\widehat X_i)}\le e^{C_{\rm p}}e^{d_R(X_i)}
+\]
+for $L\ge C_{\rm p}$. The expectation has supremum at most
+$\|E_i\|_\infty$. There are exactly $L^3$ choices of the original
+anchor over a given output anchor. Hence the norm of the difference
+of \eqref{gas:single} summed by anchors is at most
+$e^{C_{\rm p}}L^3 g^P d$, without a factor measuring the volume of
+a chart. This gives \eqref{gas:stability}. The representation uses
+the linear term of \eqref{gas:single} as a separate label, including
+when $e^{E_i}-1$ initially provided a single optional factor.
+All assertions to this point hold for complex exponents. If the
+incoming $\Phi,E,K$ are holomorphic in a finite collection of
+complex source parameters with locally uniform absolute majorants
+and the profile and predicate choices are independent of those
+parameters, the same is true of the output on the common domain.
+This follows by bounded integration and normal convergence of the
+series. Measurability alone in the integration variables suffices
+for this argument.
+
+\para{First-order insertions}
+One can take values in the algebra $x+\theta y$ with $\theta^2=0$,
+for an extra insertion in the input interactions. The base, block
+kernel and affine integration are kept real and unmarked.
+For a label retaining physical support $D_{\rm phys}$ use the norm
+\[
+ |x|+g^{C_{\rm ins}} |y|/\omega(D_{\rm phys})
+\]
+where $C_{\rm ins}\ge0$ is fixed and $\omega\ge1$ is nondecreasing
+under inclusion, for example $1+\sup_{x\in D_{\rm phys}}|x|$.
+The product on the union is bounded by the product of the norms.
+Retain all old physical supports under projection. Perform the
+estimates first with the input weight on all output terms and
+change to the output weight only at the end. This costs at most
+$L^{C_{\rm ins}/2}$ once, because there is at most one marked
+occurrence in a nonzero product. There is room for this fixed factor
+in all small-power bounds, with the adjustment displayed in
+Theorem~\ref{gas:theorem}. The same argument handles a fixed finite
+collection of marks with all products of two marks zero. This
+completes the proof of the theorem. \hfill$\square$
+
+
+\subsection{Changes of indicators and use of the reserve}\label{gas:attachment}
+
+We give precise auxiliary rules for the changes made when matching
+the short analytic formulas. If $X\subset Y$ then
+\[
+ e^{\one_{G_X}F}
+  =e^{\one_{G_Y}F}
+       e^{(\one_{G_X}-\one_{G_Y})F}.
+\]
+The second exponent is evaluated on the original good domain and
+can be nonzero only in the presence of an actual flag in $Y$.
+The identity with a negative sign has the same property. Moving
+a constant or a pure source polynomial into a scalar or a separate
+factor uses $e^{\one_{G_X}F}=e^F e^{-\one_{G_X^c}F}$.
+For all such changes retain the enlarged supports. If the
+correction exponents have hit norm bounded by a fixed positive
+power of $g$ at a reserved exponent, expand them into occurrences
+with repetition factorials. A nonzero correction meets a flagged
+label at its witnessing flag. Joining all overlaps with the original
+forced labels and imposing their former exclusions gives the exact
+new forced gas by the same argument as after \eqref{gas:log}.
+One tree estimate gives \eqref{gas:reserve} at reduced constants.
+If the corrections are independent of $E,K$, the difference
+version of that bound holds as well.
+
+There is a variant for an additional signed exponent
+$\sum_j b_j$ whose terms may be large at flags. Suppose a term
+can be assigned to a flag $y$ in its support, is zero otherwise,
+and all possible supports of terms assigned to $y$ lie within
+$C R'$ of $y$ for a fixed $C$. The choice can be made with local
+tests, including all their stencils in these supports. Suppose
+that for each $y$ the sum of absolute values assigned to $y$ is
+bounded by
+\begin{equation}\label{gas:localcharge}
+ \tfrac12 c_L \mathcal W(\{y\})
+\end{equation}
+using the rate available in \eqref{gas:reserve}.
+Keep their exponential once at the label whose $D_\alpha$
+contains $y$, extending that support deterministically by the
+balls about every $y\in D_\alpha$. The label now has bound given
+by the old weighted supremum times
+$e^{-c_L\mathcal W(D_\alpha)/2}$. The enlarged cover cost
+increases by at most $C'|D_\alpha|$, because each added ball
+meets the old support. A hit at a new site incurs at most
+$C'(1+R')^3$ choices of a nearby old hit. Both losses are absorbed
+by \eqref{gas:reserve} at a reduced rate. Merge the enlarged labels
+by intersection while keeping their original disjointness in
+each merged function. Enforce exact flags in the merged support.
+In either direction of this regrouping every flag has a unique
+owner, and disjoint enlarged collections cannot change an assignment.
+A further tree estimate proves \eqref{gas:reserve}, with smaller
+rate. The same argument for differences holds when the charged
+corrections are fixed.
+
+For example, the map $h\mapsto\min\{W(h)^2,t^2\}$ is globally
+Lipschitz with constant $C_\lambda t(r+\sqrt t)$. Where it varies
+one has $|W|\le t$ and $|h|\le r+C_\lambda\sqrt t$, giving the
+derivative bound there, and the function is continuous at the
+clipping boundary. This and gauge invariance give
+\[
+ |\min\{(W'_y)^2,(t')^2\}
+       -\min\{(W'_z)^2,(t')^2\}|
+ \le C_\lambda t'(r'+\sqrt{t'})\, |D_{(y,z)}H|
+\]
+on a coarse edge. A fixed power of $1+R$ times this difference
+divided by $(g')^2$ is bounded by a positive power of $g$ on
+edges with $|D H|\le t'$. On the other edges the same expression
+obeys \eqref{gas:localcharge} if the sum of the coefficient costs
+at any edge is at most polynomial in $1+R$. Assign it, for example,
+to the initial vertex. This separates the large terms without
+assuming a bound on the maximum scalar value.
+
+
+\subsection{Local limits of the coefficients}\label{gas:continuity}
+
+The use of hard tests requires care in passing to limits. We state the
+continuity needed for the step. Fix the scale, geometry constants,
+thresholds, cutoffs and radius of the $Z$ restriction. Keep
+the predictors and likelihood rules, the copied fields as
+functions of the exterior data, the cap radius, selector
+exponents and placement of source reads fixed. All matrix
+polynomial constants may be chosen uniformly by the stated bounds.
+Consider convergence of the flat kernels in their exponential sums
+and of the prescribed formulas in their local absolute sums of
+analytic bounds on common labels with uniformly small tails.
+Include convergence on the actual $G_{X_i}$ in local sums of
+suprema. For a fully tested numerical box it follows from the
+analytic bounds in a local path gauge. For a term admitted on a
+sparser mask by a direct stencil estimate it is a separate
+hypothesis. Use
+common labels and the same actual predicates, allowing zero
+coefficients. Assume the incoming $E,K$ converge in their stated
+norms, and that for each bounded region the tails of the
+weighted sums of absolute bounds there are uniformly small.
+One may first sum each tail and then take the supremum in the
+sequence parameter. Then the coefficients
+obtained above converge in the local anchored and hitting sums.
+The conclusion is uniform over translates when the input convergence
+and the tail bounds are uniform over translates. It also holds for
+the extension from increasing periodic boxes to the cover, provided
+the input data have these limits on fixed lifted labels with the
+same bounds. Here one takes the limits over boxes containing all
+short stencils.
+
+\begin{proof}
+First keep a fixed finite list of integrated labels. Only finitely
+many actual field variables and tests are involved. In a sector all
+decisions made from the lists, the actual output flags and the incoming
+$K$ supports are held fixed. Uniform convergence of the polynomial
+matrices and affine means on the relevant bounded sets follows by
+finite composition. The branch and cap tests in the active analytic
+data have fixed margins. There is no need to assert uniform continuity
+of an incoming $E,K$ or of a threshold indicator under a change of
+its arguments.
+
+To verify this, let $I$ consist of the active blocks occurring as
+actual fine fields in any Borel evaluations of the component. Include
+all tests, incident neighborhoods, paths, predictor tags and
+membership stencils that use these fields, and one can include all
+other active displacement arguments as well. Hold all $Z$ blocks
+outside $I$ fixed and use $a_I$ as integration variables. On $I$ this
+is an affine map with linear part $gD_b[I,I]$. The principal submatrix
+has the same strict lower and upper bounds as $D_b$. All blocks read
+by its entries, offset and tag tests are in the integration support.
+At fixed $a_I$, the actual fine fields and all their indicators
+are independent of the varying kernels. This also applies to every
+choice of fallback branches inside a seed product. The changes of
+Haar coordinates in \eqref{gas:substitution} do not act on $V,H$.
+
+For fixed $I$ the Jacobians, inverse affine maps and Gaussian
+densities converge uniformly on compact sets. The transported
+product restrictions converge in $L^1$ there, uniformly in all the
+parameters under consideration. Indeed a disagreement requires that
+one block of the limiting inverse image be within $o(1)$ of the
+boundary of its ball. Such shells have volume $o(1)$ under the
+bounded affine Jacobian. The integration variables $a_I$ are
+bounded on the union of the images, since the shifts and the $Z$
+domains are bounded. All actual fine-field factors are thus tested
+at fixed arguments in their original domains. The other numerical
+coefficients converge uniformly there. For unbounded frozen scalars
+truncate first, using their probability reference and
+\eqref{gas:seed}. For the output scalars a large value in a retained
+field argument forces a flag or makes the coefficient zero on its
+predicate. If the flag is present, \eqref{gas:seed} includes a
+positive multiple of the excess potential length in its charge.
+This gives uniform tails also in the exterior supremum, after
+reducing the charge rate if used. Good exterior arguments are
+already bounded. This proves convergence for the retained finite
+list. If no active Borel arguments occur the same proof just uses
+the original $Z$ integration.
+
+To remove the restriction to finite lists, first truncate the number
+of occurrences using the additional factors of two allowed in the
+majorants. Cut long determinant lists using their geometric bounds
+and large seed products by \eqref{gas:seed}. For any inherited
+labels meeting a bounded region, \eqref{gas:project-hit} with the
+unused fraction of the incoming exponential gives a uniform tail in
+their old cover costs. The same is true of \eqref{gas:single} by taking
+$L>2 C_{\rm p}$. One may bound the contribution from any one omitted
+class by rescaling its weights up to the tree threshold and undoing
+that multiplier once. For example doubling an already small hit
+by a factor $M$ with $M$ times the hit still below the threshold
+gives a bound $O(1/M)$ for every connected sum containing it.
+These estimates are applied at each of the finitely many connected
+expansions. The remaining labels have bounded numbers of factors
+of bounded diameter, so all incoming anchors that can occur are in
+a fixed enlarged region. Their remaining label tails are small by
+hypothesis. Now there are only finitely many lists per tested site,
+which proves the assertion. In a sufficiently large periodic box
+each of these lists is evaluated on an embedded chart, giving the
+cover statement by the same truncations. The proof applies to
+\eqref{gas:bulk} by its fixed-order bounds and to the indicator
+changes by their tree estimates, provided the corresponding local
+corrections converge with these bounds.
+\end{proof}
+
+
+\subsection{Comparison for the short Taylor coefficients}\label{gas:coefficients}
+
+The following observations concern only the distinguished terms
+\eqref{gas:bulk}. We use them to relate actual local formulas to
+a calculation with full flat kernels. No Taylor expansion is made in
+a flag predicate, a rare factor or an unrestricted large-field
+integral.
+
+\begin{lemma}[Removal of the short integration cutoffs]\label{gas:jets}
+At any fixed joint Taylor order in the link logarithms, scalar
+components, $\rho$, external arguments and $g Z$, first strip the
+explicit powers of $g$. In \eqref{gas:bulk} one can replace
+\begin{itemize}
+\item all truncated analytic path rows by their full rows,
+\item $u,D_b$ by $-A^{-1}j,A^{-1/2}$ on the no-hole geometry, and
+the paired short logarithms by the corresponding diagonal blocks of
+$-\frac12(\log A-\log A_{\rm fl})$,
+\item the bounded product law by the full independent Gaussian law.
+\end{itemize}
+The total error in the translation coefficients per anchor, including
+any fixed spatial moments, is at most $C_L e^{-c_L b}$. For prescribed
+incoming terms this assumes that the analytic jets themselves have
+exponentially summable full kernels with this tail estimate, allowing
+fixed polynomial factors in $1+R$. Alternatively leave the incoming
+terms at their cut lengths. The finite-period comparison to the
+cover uses an additional $C_L e^{-c_L B_{\rm per}}$ for internal
+wrappings, where $B_{\rm per}$ denotes the shortest output period.
+This assumes agreement of the incoming prescribed stencils with
+the corresponding lifted formulas up to the stated tails, as
+holds for the translation-invariant prescriptions here.
+The assertion is about unmasked coefficients and uses the indicated
+fixed finite orders. It does not replace the indicator supports in
+the exact representation.
+\end{lemma}
+
+\begin{proof}
+For clarity, measure a coefficient kernel by fixing any one of its
+positions (including the row and matrix indices, or the translated
+anchor) and summing absolutely in the others with a weight
+$e^{c\ell}$, where $\ell$ is the length of a shortest connected tree
+through them in coarse units, allowing intermediate vertices. Use
+the worst such sum. The anchored form also suffices for translated
+kernels since fixing another position instead and summing over the
+anchor is a reindexing, up to a bounded number of fine residues.
+Color and coordinate types are finite. Products summed over shared
+positions in a connected pattern obey the product bound at a common
+smaller rate. Indeed the union of the individual trees is connected
+and supplies an upper bound on the resulting length. Starting from
+the anchored factor, visit the remaining factors along a spanning
+tree. Each new factor has a fixed common position. Dropping extra
+coincidence constraints in this nonnegative sum gives the bound.
+
+The elementary row and path estimates give these norms for each
+fixed derivative of the analytic factors in $A,\mathscr L,f$ and the
+energy. A derivative hitting a transport chooses a position on the
+retained path. Its polynomial length factor and any fixed position
+moments are absorbed by a rate decrease. Terms removed by the
+path cutoffs therefore cost $C_L e^{-c_L b}$. For a Taylor coefficient
+of order $j_0$ in $T^k$, at most $j_0$ matrix factors have positive
+order. Between them one has entire \emph{flat} powers of $T$, bounded
+by \eqref{gas:powers}. Thus the norm is at most
+\[
+ C_{L,j_0}(1+k)^{j_0} q_1^{\max(0,k-j_0)}.
+\]
+The same argument with one changed factor gives the difference
+estimate, with one more polynomial factor and the small norm of that
+difference. These summable bounds prove all the asserted matrix
+replacements, including the trace diagonals. In particular the scalar
+$d_b(1)$ differs from one by $O_L(e^{-c_L b})$.
+
+After Taylor expansion only finitely many Gaussian factors per
+vertex are present. Every fixed joint moment of a single bounded
+Gaussian block differs from its unrestricted value by
+$O_L(e^{-c_L(t/g)^2})$, by integration of a polynomial against its
+tail. The same is true of each block cumulant. For the joint cumulant
+of products one retains only partitions of the Gaussian factors
+connecting the vertex list, with a cumulant on each part. This
+follows by expanding every moment in cumulants, grouping by the
+resulting connected partition of the vertices and inverting that
+moment identity. A part vanishes unless its variables have a common
+block. The surviving index sums are connected, so the product
+estimate just proved applies. For the full Gaussian only pairings
+remain. At a fixed number of vertices and fixed Taylor order these
+are finite combinatorial sums, and $(t/g)^2$ grows faster than $b$.
+This proves the claimed absolute error. For a periodic computation
+lift the index sums along a spanning tree. Any discrepancy with the
+cover after periodizing the external indices requires a closed
+chain with nonzero period displacement. Its total length is at least
+$B_{\rm per}$, which gives the additional estimate by spending a
+fraction of the exponential rate.
+\end{proof}
+
+\para{Low classical terms at constant scalar field}
+We detail the local, unsummed behavior that is useful when the
+indicators are subsequently enlarged. Use the analytic formulas of
+Section~\ref{energy:jets} and give $B,H$ degree one and $\rho$ degree
+two. The quadratic terms of the classical residuals there have the
+exponentially small bounds of Lemma~\ref{gas:jets}. The same assertion
+holds for the additional row squares $|\mathscr L u+f|^2$ since
+\eqref{gas:flat-rows} gives exact cancellation in their first-order
+vectors with the full kernels. At $V=1$, constant $H$, the copied
+scalar is $H/L$, $j=0$ and $u=0$ exactly at finite cutoff. All
+the residual rows vanish there for every sufficiently small constant
+$H,\rho$, and the degree-three part has zero displacement derivative.
+
+Here and in the next paragraph use the following conditions on the
+incoming unmarked source-free classical corrections. Their unscaled quadratic
+parts vanish and they vanish to first order at the constant vacuum.
+Their degree-four parts at constant scalar and trivial links vanish
+for every $\rho$, and for the affine-response statement use
+inversion-symmetrized scalar placements, grouped on centered blocks.
+The cubic displacement derivative at trivial links and constant
+scalar is zero. Indeed terms with at least two gauge legs have zero
+derivative there. A term with one gauge leg and two constant scalar
+legs would give a linear invariant on the adjoint under the diagonal
+color group fixing that scalar, which has no such invariant. A purely
+scalar odd term is ruled out by the central sign symmetry.
+
+For the pure scalar test of the degree-four term set $B=0$ and vary
+$H$ away from a constant in an affine direction on the lifted box.
+In the no-seed geometry the scalar part of $u$ is linear in $H$ and
+commutes with inversion about the root at finite $b,b'$, by the
+signed channels of the affine construction. The gauge part of $u$ is
+zero. At $Z=0$ a constant perturbation gives zero derivative on the
+grouped constant-field values just discussed. For an affine perturbation
+odd about the root the fine scalar response is odd about that root.
+The site mismatch is a centered block average against $W'_y$,
+so its first variation vanishes. All remaining square terms have
+zero first variation since their vectors are zero. The other
+scalar mismatch and defect terms have at least two factors vanishing
+at the constant field. The prescribed scalar terms grouped with
+their inverted placements have zero first variation by the same
+inversion. This gives a local affine-response statement, without
+summing over all output anchors.
+
+For the full-law coefficient of $g^{-2}$ in the connected moments,
+only classical vertices and Gaussian trees can occur. In fact $k$
+vertices need at least $k-1$ pairs to connect them. Each pair costs
+$g^2$ and each vertex contributes at most $g^{-2}$. A tree having
+more than one vertex has at least two leaves. The derivative of
+each leaf in the displacement is zero at the constant vacuum, so
+the product and its first field derivative vanish there. A single
+classical vertex has the same property by the affine subtraction,
+the site mismatch formula and the incoming assumption. The identity
+persists in each homogeneous part by scaling $H,r$ together.
+After the exponentially small quadratic terms have been removed,
+each classical vertex has degree at least three, so a tree with
+$k$ vertices has remaining degree at least $k+2$. At degree four
+the only multiple-vertex possibility is a pair of cubic vertices.
+Their displacement derivatives both vanish at every constant scalar
+and trivial links, giving zero first variation even away from the
+vacuum. This proves the preceding constant and affine tests also
+for the tree terms at degree four. The cutoff replacement is used
+here before counting the Gaussian trees.
