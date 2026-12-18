@@ -14,14 +14,22 @@ positive \(g=g_*\), the separated scalar correlations of every
 subsequence in Theorem~\ref{sunloc:theorem} have no representation
 by local Wick polynomials of independent free scalars and massive
 Proca fields and their finite derivatives with the reflection
-convention of Theorem~\ref{wick:thm}. One may allow zero scalar
+convention below. One may allow zero scalar
 masses, arbitrary contacts, and different species, masses, degrees
 and coefficients at each coupling. The exclusion holds also for
 the direct integrals specified below.
 \end{theorem}
 
-Use the usual Wick rule and reflection-adjoint convention of
-Section~\ref{wick:section}. In the direct integral version
+Use the usual Wick rule on disjoint supports, with
+constant tensor coefficients and all factors at an insertion
+normal ordered at a single point. Write
+\(G_m(y)=e^{-m|y|}/(4\pi |y|)\) for the covariance of a scalar
+species. A Proca species of mass \(m>0\) uses
+\((I-m^{-2}\nabla\nabla^t)G_m\) off coincidence. Reflection
+uses complex conjugation and, on vectors, the matrix
+\(R_t=\diag(1,1,-1)\). The negative-time member of a
+reflected pair represents the reflected adjoint of its
+positive-time member. In the direct integral version
 replace species sums by integrals over a \(\sigma\)-finite
 measured space \((\mathcal A,\mu)\), a disjoint union of scalar
 and vector species, with measurable finite masses \(m(a)\ge0\),
@@ -36,6 +44,8 @@ local Wick polynomials of independent generalized free fields
 with the corresponding spectral measures whenever these Wick
 rules are defined. Singular species kernels outside the stated
 integral convention are not considered.
+
+\input{wick_kinematics}
 
 \subsection{What the short-distance pair permits}
 
@@ -60,8 +70,7 @@ Suppose a representation exists. Use the on-shell reduction and
 the positive Gram integral in Section~\ref{wick:polynomials}.
 The degree estimate \eqref{wick:degree} uses only the
 short-distance bound and positivity. It applies with \(A=1\)
-by \eqref{sunfree:uv}, without the threshold
-\eqref{wick:threshold}. In detail, for a nonzero reduced
+by \eqref{sunfree:uv}, with no spectral threshold assumption. In detail, for a nonzero reduced
 projected tensor \(Q=P\bigotimes_j\Pi_j\) of order \(k\),
 degree \(D\), with \(k_v\) vector slots, a momentum box
 scaled by \(\tau^{-1}\) contributes at least

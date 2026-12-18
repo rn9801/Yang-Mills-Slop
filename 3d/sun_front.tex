@@ -1,97 +1,54 @@
-\section*{The general-rank extension}
-\addcontentsline{toc}{section}{The general-rank extension}
-For the additional arguments we write $q=N$ for the size of
-the color matrices. Take \emph{one} fundamental Higgs field
-$h\in\C^q$ with $q\ge2$ fixed. The group is $SU(q)$ throughout.
-The same scaling and deep Higgs regime are used, with constants
-that can depend on $q$. We use the renormalized scalar
-density $O$ and phase current $J$, and specify the cases that
-include more observations. The proposed conclusions are as follows.
+\section*{What survives at general rank}
+\addcontentsline{toc}{section}{What survives at general rank}
 
+Write \(q=N\) for the size of the color matrices. Use one
+field \(h\in\C^q\) in the fundamental representation of \(SU(q)\).
+Fix \(q\ge2\) and \(\lambda=\lambda_{\rm ph}/g_{\rm ph}^2>0\).
+Choose the exponents and \(L\) as in Section~\ref{setup:choices},
+with the further smallness conditions of the general-rank argument,
+and then take \(g_*>0\) sufficiently small. The physical units are
+\[
+ \ell=g_*^2/g_{\rm ph}^2,\qquad
+ a_{\rm ph}=\ell L^{-n},\qquad
+ M=g_*^\nu/\ell .
+\]
+The continuum limit sends \(n\) to infinity at fixed \(g_*\).
+The further limit \(g_*\downarrow0\) makes \(M/g_{\rm ph}^2\)
+large. It is used to control errors in interaction tests.
+
+\para{Proposed construction}
+Use the action \eqref{sungas:bare}, the mass coefficients
+of Theorem~\ref{sunjet:formal}, and the source subtractions
+of Corollary~\ref{sungas:contacts}. The fields are the scalar
+density \(O\) and the current \(J\) of the global phase symmetry.
 \begin{enumerate}[label=\arabic*.]
-\item At fixed sufficiently large physical period the hierarchy
-has a continuum limit. On $\R^3$ we obtain subsequences of the
-joint renormalized moments with translation invariance, signed
-coordinate symmetry and reflection positivity. For the latter
-use dyadic growing periods and meshes $\ell L^{-n}$. One may
-take the fixed-period continuum limit first or let both the
-volume and resolution increase. See Theorems~\ref{sunfixed:torus}
-and~\ref{sunloc:theorem}. Theorems~\ref{sunflux:rot}
-and~\ref{suncover:rot} give full orthogonal covariance in
-the iterated and simultaneous limits.
-\item The scalar pair and connected scalar triple on separated
-supports have nonzero leading terms. A mixed density--current--current
-test isolates a contribution from the cubic interaction in the action,
-with both terms due to the nonlinear current measurement zero.
-Theorems~\ref{sunng:theorem} and~\ref{suncur:theorem} use physical
-separations of order $M^{-1}$. Theorems~\ref{sunscale:theorem}
-and~\ref{suncurrent:thm} test the same observations at very short
-distances at fixed couplings. Theorem~\ref{sunwick:theorem}
-excludes a finite local Wick polynomial representation in
-ordinary free scalar and massive Proca fields.
-Theorem~\ref{sunfree:theorem} extends the exclusion to
-specified direct integrals. With fixed-resolution charged
-observations, Theorem~\ref{sunbar:ward} gives nonzero connected
-Ward identities of arbitrary order.
-\item In the time-translation reconstruction, the joint spectrum
-has weight near the scalar and the diagonal vector tree energies,
-in units of $M$, as $M/g_{\rm ph}^2$ increases. This conclusion of
-Theorem~\ref{sunsp:theorem} needs no assumption about the
-bottom of the excited spectrum. For $q>2$,
-Theorems~\ref{sundeep:theorem} and~\ref{shearflow:thm}
-detect energies of order $g_{\rm ph}^2$ with curvature
-measurements and with the local shear stress, respectively.
-Theorem~\ref{magnetic:main} reaches the same scale in
-the ordinary scalar density $O$, with spectral weight of
-order $(g_{\rm ph}^2/M)^8$ in the normalization of
-\eqref{magnetic:weight}. These are upper bounds on an
-excitation energy. Corollary~\ref{magthree:result}
-also gives a separated scalar triple at this scale.
-Theorems~\ref{maglow:thm} and~\ref{magtri:thm} study
-the scalar pair and separated triple as the Higgs scale
-tends to infinity in gauge units.
-\item Corollary~\ref{suncond:baryon} gives a lower bound
-$c M$ for every nonzero global charge sector in an enlarged
-space containing fixed-resolution determinants.
-For $q>2$ Theorem~\ref{chargewin:thm} gives the upper bound
-$(|k|(q-1)+o(1))M$ at each fixed charge $kq\ne0$. At $q=3$ the
-lower bound $cM$ holds in the conjugation-odd sector, including the
-phase current. Theorem~\ref{suncond:reduction} reduces the
-remaining problem in that space to decay for individual closed
-loops of the actual residual marginal at a common rate.
-At all ranks Theorem~\ref{sunpole:thm} excludes a massless
-pole for the phase current. Theorem~\ref{sunnear:thm} bounds
-the low-mass weight. Theorem~\ref{sunavg:thm} treats
-scalar susceptibility over a range of radii.
-\item With the two spatial periods fixed, the cutoff can
-be removed while retaining a positive gap. See
-Theorems~\ref{suncyl:theorem} and~\ref{suncyl:complete}.
-For arbitrary positive spatial periods see
-Theorems~\ref{sunpatch:gap}, \ref{sunpatch:words} and
-\ref{pugraph:gap}. The bounds depend on the area.
-Theorem~\ref{puwin:coupled} and Section~\ref{sunpower:all}
-identify the scale for a family of growing sections.
+\item On a sufficiently large fixed periodic cube, their
+renormalized moments have a cutoff limit. The proof uses the
+exact marginals in Theorem~\ref{sungas:theorem} and the
+terminal integral in Theorem~\ref{sunfixed:torus}.
+\item On \(\R^3\), take the periods to infinity through powers
+of two in terminal units. Theorem~\ref{sunloc:theorem} gives
+joint subsequential limits of the Schwinger distributions.
+One can remove the cutoff first at each period or let
+both indices grow simultaneously. The limits are tempered
+and reflection positive. They have the growth bounds of
+\eqref{sunloc:growth} and the phase Ward identity
+\eqref{sunrot:contact}. Theorems~\ref{sunflux:rot}
+and~\ref{suncover:rot} give full orthogonal covariance.
+\item At separated supports, Theorem~\ref{sunng:theorem}
+gives a nonzero scalar third cumulant. A measurement with
+two currents in Theorem~\ref{suncur:theorem} isolates the
+cubic interaction in the action. The short-distance scalar
+calculation in Theorem~\ref{sunscale:theorem} and the
+large-\(M\) calculation together exclude the local Wick
+representations of Theorem~\ref{sunfree:theorem}, including
+the specified direct integrals. These conclusions hold
+uniformly over the subsequences.
 \end{enumerate}
 
-\para{The open step}
-The vector mass form $r^2|A e|^2$ vanishes on
-$\mathfrak{su}(q-1)$. Lemma~\ref{sunres:null} explains why a
-local analytic quadratic correction cannot give the missing
-uniform lower bound. Theorems~\ref{sunir:theorem}
-and~\ref{sunbox:theorem} give sufficient mixing conditions in
-one box. Theorem~\ref{sunpr:theorem} instead uses the ratio
-$Z(l,2l,2l)^2/Z(2l,2l,2l)$ at zero source. With the additional
-parameter choices of Theorem~\ref{sunheavy:entry},
-Corollary~\ref{sunheavy:pure} reduces a sufficient test to the
-pure $SU(q-1)$ Wilson limit. Theorem~\ref{sunskew:criterion}
-gives a threshold of $11/8$. With the rotated pure tori,
-Theorem~\ref{suntilttest:criterion} gives $7/5$ at one side.
-Theorems~\ref{sunrate:theorem} and~\ref{higgsrate:theorem}
-give the conditional large-section rates.
-Theorems~\ref{thmatch:theorem} and~\ref{longsec:theorem}
-match the periodic mass and the leading counts in the
-large Higgs mass limit under the same hypothesis,
-with no restriction on the spatial aspect ratio.
-The ratio diverges at small sides by Theorem~\ref{sunsmall:theorem}.
-We have not established the test at any side. The full mass gap,
-clustering and uniqueness remain unresolved in general.
+\para{Scope of the gap assertion}
+The doublet admits a separate construction with clustering
+and a unique vacuum. At \(q>2\) this paper does not establish
+uniqueness of the full-space limit, clustering or an
+infinite-volume gap. The arguments below do not assume any
+of these three properties for the higher-rank theory.

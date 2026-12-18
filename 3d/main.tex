@@ -1,53 +1,8 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[margin=1in,headheight=16pt]{geometry}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,xcolor,microtype,fancyhdr,enumitem,booktabs,mathrsfs}
-\definecolor{ink}{HTML}{162D46}
-\definecolor{accent}{HTML}{006560}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Three-dimensional SU(N) Yang--Mills theory with one fundamental Higgs field}]{hyperref}
-\setcounter{tocdepth}{2}
-\setcounter{secnumdepth}{3}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink}Three-dimensional $SU(N)$ Yang--Mills--Higgs theory}
-\fancyhead[R]{\small\color{accent}Research draft}
-\fancyfoot[C]{\thepage}
-\setlength{\parindent}{0pt}\setlength{\parskip}{4.25pt}
-\setlength{\emergencystretch}{2em}
-\setlist{nosep,leftmargin=*}
-\allowdisplaybreaks[2]
-\newcommand{\para}[1]{\par\textbf{\color{accent}#1}\enspace}
-\newcommand{\E}{\mathbb E}
-\newcommand{\Prb}{\mathbb P}
-\newcommand{\R}{\mathbb R}
-\newcommand{\C}{\mathbb C}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\HH}{\mathbb H}
-\newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\Rea}{\operatorname{Re}}
-\newcommand{\Ad}{\operatorname{Ad}}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\norm}[1]{\left\|#1\right\|}
-\newcommand{\abs}[1]{\left|#1\right|}
-\newcommand{\ang}[2]{\left\langle #1,#2\right\rangle}
-\newcommand{\loc}{\mathrm{loc}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\diag}{\operatorname{diag}}
-\newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\one}{\mathbf1}
-\newtheoremstyle{dark}{7pt}{4pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
-\theoremstyle{dark}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
-\newtheorem{corollary}[theorem]{Corollary}
-\numberwithin{equation}{section}
-\newcommand{\readchapter}[1]{\input{#1}\clearpage}
+\newcommand{\PaperTitle}{Yang--Mills--Higgs in three dimensions I. Continuum limits and the SU(2) mass gap}
+\newcommand{\PaperHeading}{One fundamental Higgs field I \quad Continuum limits and the doublet}
+\newcommand{\PaperStatus}{Research draft}
+\input{preamble}
 \begin{document}
 \readchapter{front}
 \tableofcontents\clearpage
@@ -77,118 +32,24 @@
 \input{mass}
 \input{sharp_transfer}
 \readchapter{sharp_upper}
-\readchapter{triangle}
-\readchapter{wick}
 \part{One fundamental multiplet for general rank}
 \readchapter{sun_energy}
 \readchapter{sun_formal}
 \readchapter{sun_gas}
 \readchapter{sun_local}
 \readchapter{sun_rotation}
-\part{Testing nontriviality without a gap assumption}
-\readchapter{sun_nongaussian}
-\readchapter{sun_current}
+\part{Short distances and Euclidean covariance}
 \readchapter{sun_scalar}
-\readchapter{sun_uvcurrent}
-\readchapter{sun_baryon}
 \readchapter{sun_stress}
 \readchapter{sun_flux}
 \readchapter{sun_uniform}
 \input{sun_cover}
 \input{sun_matrix}
 \readchapter{sun_mixed}
-\readchapter{sun_wick}
+\part{Detecting the interaction at general rank}
+\readchapter{sun_nongaussian}
+\readchapter{sun_current}
 \readchapter{sun_free}
-\readchapter{sun_spectrum}
-\readchapter{sun_lorentz}
-\readchapter{sun_dispersion}
-\input{sun_weighted}
-\input{sun_susceptibility}
-\readchapter{sun_average}
-\part{The remaining mass-gap problem}
-\readchapter{sun_residual}
-\readchapter{sun_light}
-\readchapter{sun_shear}
-\readchapter{su3_odd}
-\input{sun_conditional}
-\readchapter{sun_fixed_residual}
-\readchapter{sun_currentpole}
-\readchapter{sun_nearzero}
-\readchapter{sun_sharpresponse}
-\readchapter{sun_terminal}
-\readchapter{sun_box}
-\part{Reduction to a pure gauge partition function}
-\readchapter{sun_pressure}
-\readchapter{sun_bridge}
-\readchapter{sun_heavy}
-\input{sun_entropy}
-\readchapter{sun_entropy_extra}
-\readchapter{sun_skew}
-\readchapter{sun_tilt}
-\readchapter{sun_tilt_cone}
-\readchapter{sun_tilt_test}
-\readchapter{sun_deep}
-\readchapter{sun_shear_deep}
-\input{sun_magnetic}
-\input{sun_magclass}
-\input{sun_magclass_rank3}
-\input{sun_response}
-\input{mag_calculus}
-\input{mag_fp}
-\input{mag_limit}
-\input{sun_scalar_grade}
-\input{sun_magpair}
-\input{mag_spectrum}
-\input{sun_magnetic_point}
-\input{sun_magthree}
-\input{mag_rescale}
-\readchapter{mag_triangle}
-\readchapter{sun_charge_band}
-\part{Small tori and thermal spectra}
-\input{sun_small}
-\readchapter{sun_rank}
-\readchapter{sun_asym}
-\readchapter{sun_heat}
-\readchapter{sun_band}
-\readchapter{sun_massrate}
-\readchapter{sun_rshell}
-\readchapter{sun_particles}
-\readchapter{sun_precise}
-\readchapter{sun_higgs_heat}
-\readchapter{sun_higgs_zero}
-\readchapter{sun_shrink}
-\part{Auxiliary estimates for the pure residual group}
-\input{pure_front}
-\readchapter{pure_plane}
-\readchapter{pure_covariant}
-\readchapter{pure_transfer}
-\readchapter{pure_bridge}
-\part{The full gap at fixed spatial volume}
-\readchapter{sun_cylinder}
-\readchapter{sun_measured}
-\readchapter{sun_complete}
-\readchapter{pure_section}
-\readchapter{pure_cylinder}
-\readchapter{pure_windows}
-\input{sun_higgs_rate}
-\input{sun_thermal_match}
-\readchapter{sun_long_sections}
-\part{Arbitrary spatial periods and quantitative bounds}
-\input{sun_patch_info}
-\readchapter{sun_info}
-\readchapter{pure_aspect}
-\readchapter{sun_masscal}
-\input{pure_graph}
-\readchapter{sun_allperiods}
-\input{pure_center}
-\readchapter{pure_center_trace}
-\readchapter{sun_tilt_sharp}
-\section{What two parallel planes detect}\label{planes:section}
-\input{sun_info_thermal}
-\readchapter{sun_info_band}
-\readchapter{pure_analytic}
-\readchapter{sun_tensorband}
-\readchapter{sun_lowcount}
-\readchapter{checks}
+\readchapter{core_checks}
 \readchapter{references}
 \end{document}

@@ -64,70 +64,18 @@ vectors have energy at least
 \end{equation}
 in $y$ units by Theorem~\ref{phys:gap}.
 
-\subsection{A polynomial bound from reflection positivity}
-\label{wick:polynomials}
+\subsection{The threshold and degree bounds}
 
-Suppose the proposed Wick representation exists. Subtract its
-constant term. A monomial of order $k\ge1$ has $k$ species labels
-$\mathbf a=(a_1,\ldots,a_k)$ and a row tensor polynomial
-$P_{\mathbf a}$ in $k$ momenta, encoding the derivatives and
-vector indices. Symmetrize in the pairs of slots and species,
-using $1/k!$ in the expansion. Write $m_j$ for the mass of
-species $a_j$ and set
-\[
- E_j=(m_j^2+|p_j|^2)^{1/2},\quad p_j\in\R^2,\qquad
- w_j=(p_j,iE_j),\qquad
- \widetilde f(E,p)=\int e^{-Et+i p\cdot\mathbf y}
-                          f(\mathbf y,t)\,\dd^2\mathbf y\,\dd t .
-\]
-We include the factor $i$ for each derivative in the polynomial,
-so differentiation at the positive end corresponds to $i w_j$.
-For a vector slot put
-\[
-   \Pi_j=I+w_j w_j^t/m_j^2,\qquad
-   B_j=\Pi_j R_t=R_t+w_j\bar w_j^t/m_j^2 .
-\]
-Use $\Pi_j=B_j=1$ in a scalar slot. The vector matrix $B_j$
-is nonnegative Hermitian with eigenvalues $0,1,1+2|p_j|^2/m_j^2$,
-as seen by aligning the first axis with $p_j$.
-For a given tuple the contribution to the reflected norm is
-\begin{equation}\label{wick:gram}
- \frac{1}{k!}\int
-  \big|\widetilde f(\textstyle\sum_j E_j,\sum_j p_j)\big|^2
-   P_{\mathbf a}(w)\left(\bigotimes_j B_j\right)P_{\mathbf a}(w)^*
-       \prod_j\frac{\dd^2p_j}{(2\pi)^2\,2E_j}.
-\end{equation}
-This follows by inverting the time momentum of $G_m$ on the
-two separated half-spaces, giving $e^{-E(t+t')}/(2E)$, and
-applying the derivatives. The identity $R_t w_j=\bar w_j$
-gives the conjugate derivatives on the reflected side. The
-$k!$ pairings cancel one factorial. Terms of different orders
-are orthogonal by normal ordering. A further separation $s$
-in time multiplies the integrand by $\exp(-s\sum E_j)$.
-
-We use reduced polynomials, of degree at most one in each
-$E_j$, using $E_j^2=m_j^2+|p_j|^2$. Reduction is unique as
-a function on an open product of real momentum boxes. In one
-slot $\sqrt{m^2+p_1^2+p_2^2}$ is not rational in $p_1,p_2$,
-even at $m=0$, since the polynomial under the root has no
-repeated factors over $\C$. Thus the two reduced coefficients
-are uniquely determined. Fixing the other momenta and repeating
-proves the general case. The same argument with all masses zero
-shows that a nonzero reduced polynomial of total degree $D$
-has a nonzero leading limit after multiplying by $\tau^D$
-and setting $p_j=q_j/\tau$, $\tau\downarrow0$, on some open box
-away from zero. Each $E_j$ counts as degree one.
-
-Use $Q_{\mathbf a}=P_{\mathbf a}(\bigotimes_j\Pi_j)$, reduced
-on the shells. This kills only directions invisible to the
-pairings, since $B_j R_t=\Pi_j$ for vector slots. A tuple with
-$Q_{\mathbf a}=0$ contributes nothing, including to any
-separated Wick diagram. Indeed a free line on separated
-points satisfies its homogeneous Klein--Gordon equation,
-so a polynomial identity modulo $w_j^t w_j+m_j^2$ can be
-applied on the line. Longitudinal contributions are killed by
-$\Pi_j$. The momentum on the other end is reversed, leaving
-$\Pi_j$ unchanged. We discard all such tuples.
+Use the Gram integral \eqref{wick:gram}, notation and reduction
+of Section~\ref{wick:polynomials} of the first paper. In particular
+\(P_{\mathbf a}\) is the polynomial for a tuple of elementary
+species, \(Q_{\mathbf a}\) its projection onto the physical
+polarizations, and the time components of each momentum are
+reduced modulo the mass shell equation. Discard the tuples for
+which this last polynomial vanishes. With \eqref{wick:uv} as
+the input \eqref{wick:degreeinput}, the bounds
+\eqref{wick:degree} apply to every remaining tuple.
+Here we can also use the gap.
 
 Every remaining tuple obeys the threshold condition
 \begin{equation}\label{wick:threshold}
@@ -141,42 +89,6 @@ is nonvanishing there. This contradicts the decay of the
 positive reflected pairing at further separation $s$ by
 \eqref{wick:gap}. This reasoning allows a tuple made of
 particles each lighter than $m_0$.
-
-We next bound the possible polynomial degrees uniformly in
-$g$. Let $k_v$ be the number of vector slots and $D$ the total
-degree of $Q_{\mathbf a}$. Then $D\ge k_v$. To verify this,
-each vector slot is transverse, meaning that its contraction
-with $w_j$ vanishes as a reduced polynomial. The one-slot
-transverse space has no nonzero element of degree zero.
-Use in each slot a basis of reduced polynomials adapted to
-the degree filtration, including a basis adapted to the
-transverse subspace in a vector slot. This can be done by
-extending bases successively in degree. Tensor products of
-the resulting bases are adapted to total degree, since the
-corresponding changes of basis and their inverses preserve
-degree upper bounds. Transversality in each vector slot
-restricts the tensor product to those subspaces. Thus every
-retained tensor basis element has degree at least $k_v$.
-
-By the upper eigenvalue bound for $B_j$,
-\[
- P_{\mathbf a}\left(\bigotimes_j B_j\right)P_{\mathbf a}^*
-    \ge |Q_{\mathbf a}|^2
-         \prod_{j\ {\rm vector}}(1+2|p_j|^2/m_j^2)^{-1}.
-\]
-Scale the momenta on a fixed box where the leading limit of
-$Q_{\mathbf a}$ is nonzero and choose $f$ with transform nonzero
-on the corresponding limiting sums. For $f_\tau$ in
-\eqref{wick:uv} the transform is
-$\widetilde f(\tau\sum E_j,\tau\sum p_j)$. Thus the
-contribution from this box is at least a positive constant
-times $\tau^{-k-2D+2k_v}$. This constant may depend on the
-proposed representation. Comparison with \eqref{wick:uv} gives
-\begin{equation}\label{wick:degree}
-       k+2(D-k_v)\le2A,\qquad k\le2A,\qquad D\le 3A .
-\end{equation}
-All subsequent finite-dimensional constants can therefore
-be chosen independently of the candidate representation.
 
 \subsection{Uniformity in light and heavy elementary masses}
 \label{wick:uniform}
