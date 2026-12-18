@@ -1,0 +1,651 @@
+\subsection{The trace identity and a negative mass moment}
+\label{magtrace:section}
+
+Continue with the \emph{second} limit in
+Theorem~\ref{maglow:thm}. We use the conserved symmetric
+tensor of the residual theory only in separated pairs.
+In particular we do not assume that this theory has a
+unique infinite-volume state, or even that its tensor
+pairs are rotation covariant.
+
+\begin{theorem}\label{magtrace:thm}
+Every measure \(\sigma\) in Theorem~\ref{maglow:thm}
+satisfies
+\begin{equation}\label{magtrace:bound}
+       \sigma(\{0\})=0,\qquad
+       \int_{(0,1]} u^{-4}\,\dd\sigma(u)<\infty .
+\end{equation}
+Consequently
+\[
+ \int_{|Y|\ge1}|Y|^2(D(Y)-K)\,\dd^3Y<\infty,\qquad
+                  D(Y)-K=o(|Y|^{-5})
+                       \quad (|Y|\to\infty).
+\]
+The ordinary function on the right of
+\eqref{maglow:contact} after deleting the delta term
+has a continuous first derivative in \(t\) down to
+\(t=0\).
+\end{theorem}
+
+The proof separates the massless shell from the atom
+at zero energy and momentum. We treat the latter in
+Section~\ref{magvac:section}.
+
+\para{Residual observations}
+Use the actual positive joint law of
+Section~\ref{shearflow:section}, initially at finite
+\(n,T\). At the entrance, on residual \(H\) links \(V\)
+on the terminal lattice, form the clover of
+Section~\ref{sunstress:section} with \(k_H\). Write
+\(b=({\cal F}_{23},{\cal F}_{31},{\cal F}_{12})\),
+and use the residual Lie algebra inner product. Our
+insertions are
+\begin{align}
+ B_g(f)&=g^{-2}\sum_z f(g^2 z)|b(z)|^2,\notag\\
+ T^g_{ij}(f)&=g^{-2}\sum_z f(g^2 z)
+    \big((b_i(z),b_j(z))-\tfrac12\delta_{ij}|b(z)|^2\big).
+                                                   \label{magtrace:T}
+\end{align}
+Thus \(\tr T^g=-B_g/2\). We use centering in the actual
+law, and always take connected pairs. On a finite
+collection of fixed compact regions all the measurements
+here can be made on a common grid, with their cones
+in the interior of the original torus.
+
+\begin{lemma}\label{magtrace:pairs}
+On a further subsequence these centered pairs have
+distribution limits on separated supports. They are
+translation invariant, tensorial under signed axes and
+reflection positive for linear combinations supported
+in the open positive time half-space. Denote the limiting
+tensor by \(T\) in pair notation, and set
+\(S=-2c_\lambda\tr T\). Then
+\begin{equation}\label{magtrace:ward}
+      C_{SS}=D,\qquad
+      \sum_i\partial_i C_{T_{ij}S}=0
+                       \qquad\text{off the origin}.
+\end{equation}
+For two fixed compact smooth profiles in separated
+boxes the limit pair of any two components on
+\(f_a(\cdot/h)\), \(a=1,2\), is bounded as \(h\downarrow0\).
+Bounds are uniform on bounded smooth test sets in the
+boxes. For translates separated by at least one the pair
+grows at most polynomially in the translation.
+\end{lemma}
+
+\begin{proof}
+We give details of the marked comparisons for this lemma
+and one variant needed below. As before take sufficiently
+many fixed test derivatives and decrease \(\alpha\) in the
+pure step estimates for the finite orders in use. This
+choice is made before \(\nu\) and \(L\).
+
+\para{Two types of vanishing tests}
+We use single insertions with factor \(y_i^{2k-2}\) at
+index \(k\ge-1\), as in Section~\ref{maggrade:section}.
+Remove the field-independent terms separately at every
+step. In addition to the marks there we use the following
+ones with zero low tests.
+\begin{enumerate}
+\item The scalar mark of that section with
+\(\kappa=0\) in \eqref{maggrade:test}. This includes
+differences obtained by subtraction of the matching
+multiple of \(B_g\). We also allow scalar marks starting
+at \(k=0\) with the same zero test.
+\item A mark with a vector profile \(w\) of weight zero.
+The integrated tests at \(k=-1\) vanish through spatial
+weight five, counting one for each link argument and
+one for each derivative. At all indices the dynamical
+degree in link logarithms is at least two. The mark
+is invariant under simultaneous signed axis changes of
+the links and the vector.
+\end{enumerate}
+Use the same local analytic and moment bounds as in
+Section~\ref{maggrade:section}, with fixed additional
+powers in \eqref{sunbridge:loss} allowed. An uncut free
+base may be used for formal tests, with its prescribed
+path cutoff for the actual insertions. The discrepancy
+in each of the finitely many norms with moments is
+smaller than every power by the logarithm-squared cutoff.
+
+For either type all stripped coefficients at level \(i\)
+from level \(i_0\), in the norms needed for realization,
+are bounded by
+\begin{equation}\label{magtrace:gain}
+       C_L L^{-(i-i_0)/2} y_i^{-C\alpha}.
+\end{equation}
+For the vector the potentially new issue is the degree
+two term at negative index. Here is the verification.
+At \(k=-1\) the insertion is evaluated at the ordinary
+stationary solution. The smooth comparison of
+Lemma~\ref{formal:profiles} in the pure sector changes
+the links, after gauge change, by \(O_L(\zeta^3)\) on
+a sample of parameter \(\zeta\). By
+Lemma~\ref{formal:moments} the first variation of the
+marked sum per differentiated link on that sample is
+\(O_L(\zeta^5)\), with coefficient constants allowed at
+each fixed step. Indeed differentiation leaves degree
+one less and the same vanishing relative moments, with
+the profile expanded at that link. The second variation
+has bounded row sums. Hence the change has no test
+through five, since even the squared correction starts
+in weight six. The stationary samples therefore preserve
+the zero tests. At \(k=0\) every dynamical contribution
+has zero tests through weight four. Gauge invariance and
+the two-face lift start it at weight four, and inversion
+excludes a term of weight four with one external vector.
+For positive index the two-face property alone suffices.
+For the scalar use the argument of
+Lemma~\ref{maggrade:one}, including the lower bound of
+four link slots on contributions to index zero from its
+negative index.
+
+For explicit cutoffs one may retain \(l+2k\le124\) in
+these marks and \(b_{\rm ext}\le\lceil2000/\tau\rceil\)
+as before. In the count of Lemma~\ref{maggrade:one}
+a single mark now contributes at least \(-2\) to
+\(l+2k-2\), and every ordinary vertex contributes at
+least one. Thus the ordinary grades through \(128\)
+suffice, as do \(N_b=300\) and \(D_b^{\rm Tay}=1500\).
+In fact there are at most \(125\) vertices in any
+retained term, with total initial link degree at most
+\(124+2v\) for \(v\) vertices. Constants have no role
+in the recursion of dynamical terms.
+With \(d_0=l+b_{\rm ext}\), use
+\(s=\max(0,5-k-d_0)\le4\) in
+Lemma~\ref{formal:diagonal}. The canceled moments
+just proved give the diagonal bound
+\(C L^{4-k-d_0-s}\le L^{-3/4}\) at large \(L\).
+Every forcing contains a single earlier marked
+coefficient, with the ordinary factors and translations
+costing only the fixed powers of \eqref{sunbridge:loss}.
+There is no subtraction forcing. The finite induction
+and the geometric sum in Lemma~\ref{maggrade:one}
+give \eqref{magtrace:gain}, also when the successive
+ratios are chosen from \(L,L+2\) with scales as in
+\eqref{sunbridge:round}. In the latter case use the
+actual coupling for the prefactors and the comparable
+prescribed scales for cutoffs. The free estimates and
+the ordinary coefficient bounds in
+Lemma~\ref{sunbridge:stability} apply to both ratios.
+
+\para{Bounds for the comparisons}
+For fixed boxes in gauge units and bounded profiles, at
+scale \(y=y_i\) the support with margins has \(O(y^{-6})\)
+sites and derivatives of order \(b\) cost \(O(y^{2b})\).
+Separate different profiles by a fixed positive distance
+in gauge units. As in Section~\ref{magtri:section}, the
+matching ranges are then smaller than their separation
+at all steps up to a sufficiently small fixed last
+coupling. On the good masks the vector bound per anchor
+is now at most
+\[
+       C_L(1+b_y)^C y^{-C\alpha} y^{-4} t_y^2 .
+\]
+The lift starts at two faces. Constants produced by
+a step start at index zero, since stationary evaluation
+of a dynamical term vanishes at zero links. Their bound
+per anchor uses \(y^{-2}\) in place of \(y^{-4}t_y^2\).
+These give suprema at most \(C y^{-8-1/10}\) for the
+marks and the single-step constants. The actual marked
+comparison of Lemma~\ref{maggrade:one} works with weight
+\(2y^{12}\). Indeed its crude bound before the weight
+was already \(C_L(1+b_y)^C y^{-4-C\alpha}\).
+The field and profile Taylor tail bounds there are
+unchanged, and the discarded-grade exponent with
+\(k_b=124\) still exceeds \(60\). Thus the same
+\(O(y^{40})\) regular error per anchor and exponential
+forced estimates apply. At a later starting level one
+can include an insertion given by the prescribed lifted
+lists at that level. In passing to the centered kernels
+expand its profile at the center of the link arguments
+through the stated order, as at the original entrance.
+The range \(O_L(R_y)\) and the derivative gains above
+make the discarded tail smaller than \(y^{60}\) even
+after the fixed losses. The uncut germs can be used
+for the recursion since their path tails are smaller
+than every power.
+
+Here and below the single and pair estimates use the
+shifts and coefficient functional in the proof of
+\eqref{magpair:step}. On the pure steps take
+\(u=\pm y^{33}\), weight \(y^{12}\) before the factor
+two and \(\|W\|_\infty\le C y^{-16-1/5}\).
+The pressure error per tile is \(O(y^{34})\). The tilt
+error after division by \(|u|\) is \(O(y^{33-32-2/5})\).
+Thus the adjacent covariance error is \(O(y^{1/2})\),
+summable up to the last coupling \(x\) with sum
+\(O(x^{1/2})\). These bounds include mixed pairs of
+different marks. When one mark first occurs on the
+outgoing mesh, multiply both terms of the incoming
+and outgoing difference by that same centered outgoing
+mark. In the coefficient argument place it only in the
+outgoing factors, with a distinct variable. The regular
+terms again cancel exactly, and its weighted supremum
+is less than one. Equivalently one can keep any later
+measurement at the other placement throughout the
+earlier comparisons. Condition on the outgoing links
+and use the normalized later kernels there. The centered
+later factor has the same supremum bound, since its
+coupling is larger. Its support and all reads are
+separated from those of the earlier mark and its copies,
+so different tiles use independent randomizers in this
+conditional calculation. This proves the comparison also
+for a different starting level in each slot.
+
+In particular, if one slot has the vanishing tests
+above and the other is a fixed bounded family of
+marks of these types or of
+Section~\ref{maggrade:section}, the covariance tends
+to zero as both starting couplings tend to zero.
+For this assertion use first a fixed last coupling
+window \(x_0/\sqrt{L+2}\le x\le x_0\).
+At the last level the shifted covariance of the
+prescribed marks tends to zero by
+\eqref{magtrace:gain} and boundedness of all remaining
+factors at this fixed window. Then let \(x_0\downarrow0\)
+in the accumulated errors. We use the very same
+argument when a mark at the later level cancels the
+weight-four test of the propagated earlier mark there.
+Their difference at the later level starts with the
+allowed bounds by Lemma~\ref{maggrade:one}, so from
+then on \eqref{magtrace:gain} applies. The argument
+requires that the subsequent prescribed steps be common
+to the two observations.
+
+\para{Identification of the trace}
+For \(S_g\) of Section~\ref{magtri:section} use
+\eqref{magpair:replace} and the entrance comparison in
+the proof of \eqref{magpair:step}. The profile estimates
+are those in the fixed-box part of
+Section~\ref{magtri:section}. These comparisons replace
+its pair, up to an error tending to zero, by the pair
+of the prescribed \(P_0\) of
+Section~\ref{magpair:section} in the actual law.
+The difference \(P_0-\kappa_{g,n} B_g\) has the first
+type of vanishing tests. In this comparison impose the
+local good masks on \(B_g\), changing any pair by less
+than every power of \(g\). Indeed the measurements in
+\eqref{magtrace:T} have only polynomial suprema, and
+the fixed-fraction plaquette tail at the entrance follows
+from the terminal defect estimate in
+Lemma~\ref{shearflow:bad} and the projected plaquette
+bound of Section~\ref{sunheavy:section}. The same
+argument applies in large dyadic tori by the original
+one-length bound. All supports here have only polynomial
+size. The preceding vanishing argument now applies to
+the difference of pairs, by bilinearity. Since
+\(\kappa_{g,n}\to c_\lambda\ne0\) in the indicated limits,
+the trace gives the first equality of
+\eqref{magtrace:ward}.
+
+\para{Conservation}
+Let \(v\) be any smooth compactly supported vector field
+in gauge units, disjoint with a margin from the second
+profile, and put \(w(z)=v(g^2z)\). Use on each positive
+link \(e=(z,z+e_i)\) the tangent vector \(X_e V_e\)
+with
+\[
+ X_e=\frac{1}{2g^2}\sum_k
+   \left(w_k(z){\cal F}_{ki}(z)
+      +\Ad_{V_e}\big(w_k(z+e_i){\cal F}_{ki}(z+e_i)\big)\right).
+\]
+Use \(X\) also for the corresponding differentiation.
+The endpoint symmetrization gives the reversed vector
+under bond reversal. Write \(D_g^0\) for the prescribed
+unmasked exponent on \(\mathcal G_g\) in
+\eqref{sunbridge:entrance} at the actual free depth.
+Use the local insertion
+\[
+                  M_g(v)=\operatorname{div}_{\rm Haar}X+ X D_g^0
+\]
+on good boxes, with the same local masks as for other
+marks elsewhere. The divergence is a sum of the left
+frame derivatives of the corresponding coefficients.
+Each term of this formula is a gauge invariant local
+germ. Differentiation of the prescribed formulas and
+the sum over affected links cost fixed additional powers
+of the radius and inverse analytic radius, as permitted
+in \eqref{sunbridge:loss}.
+
+First, in the actual hierarchy the covariance of
+\(M_g(v)\) with the second measurement in
+\eqref{magtrace:T} tends to zero. To see this insert a
+smooth cutoff \(\chi_e\) on the vector of each link,
+equal to one if all lengths in its enlarged local box
+are at most \(t_g/4\), zero if any exceeds \(t_g/2\).
+Use the product of smooth functions of squared lengths,
+including all plaquettes incident to \(e\) and the
+boxes of terms differentiated by this link. Define
+\(M^\chi\) by the same score formula for the cut vector,
+including its cutoff derivative. This is an ordinary
+bounded local sum. On the affected boxes the unmasked
+exponent agrees with the good formulas. Only incident
+plaquettes enter a derivative of the cutoff with
+respect to \(e\), at cost \(O(t_g^{-1})\), against
+\(|X_e|\le Cg^{-2}t_g\). The classical differentiated
+terms cost at most the fixed losses times
+\(g^{-4}t_g^2\) per anchor, by their quadratic zeros.
+Thus \(\|M^\chi\|_\infty\le C g^{-8-1/10}\).
+Removing these cutoffs in favor of the ordinary good
+masks costs less than every power by the same
+probability argument as for \(B_g\).
+
+Use \eqref{shearflow:lift} with \(W=M^\chi\) times
+the second measurement centered by its actual mean,
+\(u=\pm g^{34}\), and \(M\le C g^{-2}\) for the tile
+side. Here \(\|W\|_\infty\le Cg^{-16-1/5}\).
+By \eqref{shearflow:entrance} the logarithmic price
+per tile of replacing \(J\) by the prescribed entrance
+law is at most \(C g^{45}M^3\). In that law
+\(\E\prod_b(1+uW_b)=1\) exactly. In each nonempty
+term of the expansion integrate by parts on one
+touched tile. No other factor, including the second
+measurement there, reads a differentiated link.
+The vector vanishes before the boundary of the
+integration domain in that link, so the Haar divergence
+integrates to zero. The price divided by \(|u|\)
+and the extra tilt errors vanish. This proves the
+asserted covariance limit.
+
+Second, \(M_g(v)-T^g(e(v))\) has the second type of
+vanishing tests, using the uncut germs as above and
+\(e(v)_{ij}=(\partial_i v_j+\partial_j v_i)/2\).
+Indeed \(T^g(e(v))\) in these variables uses \(g^{-4}\)
+and the strain of \(w\) in terminal coordinates.
+At index \(-1\) the vector acts on the classical
+action. The test through weight four of that action
+is \(\tfrac12\int |b|^2\) by
+Lemma~\ref{sunbridge:stability}. In smooth link
+logarithms the vector without its prefactor starts
+at weight two with \(w_k F_{ki}\), summed on \(k\).
+Thus through weight five one differentiates just this
+classical test. This follows also by expanding the
+first variation at the differentiated link using
+Lemma~\ref{formal:moments}. By the Bianchi identity,
+the variation of the positive action is
+\[
+ \int\left(\sum_{i,j,l}\partial_i w_j(F_{il},F_{jl})
+              +\tfrac12 w\cdot\nabla |b|^2\right)
+   =-\int\sum_{i,j}\partial_i w_j
+                  \left((b_i,b_j)-\tfrac12\delta_{ij}|b|^2\right).
+\]
+The exponent has the opposite sign. The divergence
+and the variation of the \(D_i^+\) start at index zero.
+After removing constants the sum has signed-axis
+symmetry with its vector, so all the required zeros
+hold. Equation~\eqref{magtrace:gain} proves that the
+stress strain pairing has the same vanishing covariance
+as the score. This gives the second assertion of
+\eqref{magtrace:ward} on separated boxes.
+
+\para{Compactness and reflection}
+The estimates just used for scalar marks with bounded
+weight-four coefficient also apply to any fixed tensor
+component of \eqref{magtrace:T}. At index zero subtract
+that clover combination in the coefficient estimate.
+Stationary substitution preserves its test by the proof
+of Lemma~\ref{maggrade:one}. The rest has the same
+moment zeros, and the positive indices start with two
+faces. The bounds up to fixed \(x_0\) give the needed
+uniform estimates on separated compact sets. For two
+translates with a gap of at least one, use finitely
+many fixed small boxes per profile, and a common tile
+of side at most \(C(1+\text{distance})g^{-2}\).
+The last coupling can be chosen independently of the
+distance. The only increased costs in the bounds are
+polynomial, from the tile volumes in the logarithmic
+comparisons. These comparisons are used at each fixed
+distance before taking the limit.
+
+For the small-scale estimate follow the short-distance
+part of Section~\ref{magtri:section} with two profiles,
+using \(h/(2L)\le x^2d\le h\). First use amplitude
+\(d^{-3}\) at each profile and multiply the answer
+by \(d^6\). The last Gaussian comparison of
+Proposition~\ref{magpair:result} has error
+\(O(x^{1/300})\) before this factor, using the same
+bounded profile sums on regions of size \(O_L(d)\)
+and separation at least \(\delta d\). Only the
+coefficient tensors change. In the connected Gaussian
+pair each of two cross covariances costs \(O(d^{-3})\).
+After multiplication by \(d^3\) in each covariance,
+replacing the two curl positions by their profile
+anchors costs \(O(d^{-1})\) times the fixed offset
+moments by Lemma~\ref{shear:green}. The coefficient
+loss \(x^{-2\tau/100}\) is harmless for this error
+and the terms with profile derivatives. The resulting
+constant-curl tensors are the bounded original ones.
+This proves the \(O(1)\) assertion.
+
+As in Section~\ref{magtri:section}, use Fourier series
+on enlarged product boxes and subsequence extraction.
+Integer terminal translations become dense and the
+uniform derivative bounds pass their invariance to
+arbitrary translations. On separated tests in opposite
+time half-spaces the actual measurements have disjoint
+read cones for sufficiently small \(g\). Their conditional
+microscopic lifts therefore have exactly these pairs.
+Lattice reflection positivity applies, including to
+centered linear combinations. The signs are the tensor
+signs of \eqref{magtrace:T}, and the signed axis
+symmetries pass to the limit. This finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{magtrace:thm}]
+Write \(Y=(t,x)\), \(P=(E,p)\) as in
+Section~\ref{sunlor:section}. We explain how to use the
+trace identity without assuming continuous rotations of
+the additional observations.
+
+\para{Mixed spectral measure}
+For \(U,V\) among the components of \(T\) and \(S\)
+there is a positive Hermitian matrix measure
+\(\mu_{UV}\) in \(E\ge0,\ p\in\R^2\) with
+\begin{equation}\label{magtrace:spectral}
+ \sigma_V C_{UV}(t,x)=\int e^{-Et+ip\cdot x}
+                          \,\dd\mu_{UV}(P),\qquad t>0,
+ \qquad
+ \sum_U\mu_{UU}(\{E+|p|\le R\})\le C R^6
+                           \quad(R\ge1).
+\end{equation}
+Here \(\sigma_V\) is the reflection sign. The transform
+may initially be taken in distributions. For the details,
+use the single-field reflection space of
+\eqref{suncover:spectral}, starting with smooth compact
+profiles instead of point vectors. The Cauchy--Schwarz
+iteration for positive time shifts works also with
+polynomial growth, since the bound at the \(2^k\)-th
+shift is taken to power \(2^{-k}\). Strong continuity
+follows from distribution continuity on separated
+supports.
+
+Take a common real radial smooth probability mollifier
+\(\psi_\eta\) of radius \(\eta\), rescaled from a fixed
+one. With centers at \(u>\eta\) and the joint spectral
+resolution as in \eqref{suncover:spectral}, multiply
+the spectral matrix of the vectors by \(e^{2uE}\)
+to obtain \(\mu^\eta\), independent of \(u\).
+It represents the twice smeared pair on \(t>2\eta\).
+Further smoothing by \(\psi_\delta\) in both slots gives
+\[
+       \widetilde\psi_\delta(P)^2\mu^\eta
+         =\widetilde\psi_\eta(P)^2\mu^\delta,\qquad
+       \widetilde\psi_\eta(P)=
+                 \int e^{-Et+ip\cdot x}\psi_\eta(t,x)
+                                         \,\dd t\,\dd^2x .
+\]
+Indeed the multipliers are real, the transforms agree
+at \(t>2(\eta+\delta)\), and uniqueness holds there by
+continuation and Fourier inversion as in
+\eqref{sunlor:transform}. On each compact box the
+multiplier tends uniformly to one. Division therefore
+gives a positive matrix measure \(\mu\) with
+\(\mu^\eta=\widetilde\psi_\eta^2\mu\).
+For \(\eta=c/R\) and small enough \(c\) the multiplier
+on the stated box is at least \(1/2\). The diagonal
+transforms at \(t=3\eta,x=0\) are \(O(\eta^{-6})\)
+by the small-scale estimate of Lemma~\ref{magtrace:pairs}
+and the two normalization factors. This proves the growth
+bound. Passing from the smeared transforms to the original
+ones on \(t>0\) now follows by rapid spatial test decay,
+using \(|\widetilde\psi_\eta|\le e^{\eta E}\).
+
+In particular, with
+\(\dd\lambda_u=\dd^2p/((2\pi)^2\,2E)\) on
+\(E=\sqrt{|p|^2+u^2}\), we have
+\[
+        \rho:=\mu_{SS}=K\delta_{P=0}
+                           +\int\lambda_u\,\dd\sigma(u).
+\]
+Positivity gives for the symmetric matrix of mixed
+measures \(\mu_{ij}=\mu_{T_{ij}S}\)
+\begin{equation}\label{magtrace:L2}
+        \mu_{ij}\ll\rho,\qquad
+        \int_A \left|\frac{\dd\mu_{ij}}{\dd\rho}\right|^2
+                          \dd\rho\le\mu_{T_{ij}T_{ij}}(A).
+\end{equation}
+This follows by taking densities of the positive
+spectral matrix relative to its trace. In particular
+only the mixed measures need to be supported on the
+cone \(E\ge|p|\) in the next argument.
+
+\para{Averaging without rotating the reflection plane}
+Write \(C_{ij}=C_{T_{ij}S}\). The mixed tensor is
+analytic on \(t>0\) by the cone and polynomial growth.
+The signed axes extend this assertion to the punctured
+space. We claim that its ordinary rotation average
+\[
+             C^\circ(Y)=\int_{SO(3)} Q^t C(QY)Q\,\dd Q
+\]
+has on \(t>0\) a transform by measures with locally
+square integrable densities relative to \(\rho\).
+We give the argument since rotating a general
+reflection-positive kernel need not preserve its
+positivity with respect to the original time.
+
+First \(C\) on each sphere has only finitely many
+angular harmonics, with a uniform degree bound.
+In the \(01\) plane let \(R_{01}(\theta)\) be rotation
+and let \(a\) be the length of the projection of a
+fixed \(Y\) on that plane. If \(a>0\), the entries of
+\(C(R_{01}(\theta)Y)\) extend to entire \(2\pi\)-periodic
+functions of \(\theta\). In fact at \(\theta+i s\)
+for real \(\theta,s\), choose for time the signed
+coordinate with larger absolute value in this plane
+at the real angle. The complex arguments in those
+coordinates satisfy
+\[
+               \Rea t'-|\operatorname{Im}x'|
+                            \ge a e^{-|s|}/\sqrt2 .
+\]
+The cone transform therefore defines the continuation
+in the corresponding strip, bounded by
+\(C_a(1+e^{6|s|})\) by \eqref{magtrace:spectral}.
+On overlaps the continuations agree by equality for
+real angles, using signed axis covariance. Shifting
+the Fourier contour to either end shows that modes
+of absolute order above six vanish. For \(a=0\) the
+orbit is constant. The same proof works in plane
+\(02\). Project a component on any spherical harmonic
+degree \(l\). This projection commutes with rotations,
+so each of the two rotation derivatives has norm at
+most six times the norm of the projection in \(L^2\)
+on the sphere. The remaining rotation derivative has
+bound \(l\), since the degree \(l\) harmonics are
+restrictions of homogeneous polynomials. The sum of
+squares of the three derivative norms is \(l(l+1)\)
+times the squared norm by the spherical Laplacian.
+Thus \(l\le72\) for a nonzero projection.
+
+Now use Euler angles
+\(Q=R_{12}(\phi)R_{01}(\theta)R_{12}(\psi)\).
+Each entry of \(C(QY)\) is a trigonometric polynomial
+of degree at most \(72\) in \(\theta\). Interpolate
+it at \(145\) distinct imaginary angles \(i s_j\)
+with \(|s_j|\le1\). This is ordinary Laurent polynomial
+interpolation at distinct positive numbers, with bounded
+coefficients for real \(\theta\). For \(t>0\) its value
+at any such angle is the original transform continued
+along the imaginary rotation, since
+\(\Rea t'-|\operatorname{Im}x'|\ge t e^{-|s_j|}\)
+on that path with the external spatial rotations.
+It is therefore the transform of a pushforward of
+\(\mu_{ij}\) by a real Lorentz transformation. Indeed
+a single imaginary rotation replaces \((E,p_1)\)
+by \((E\cosh s_j+p_1\sinh s_j,p_1\cosh s_j+E\sinh s_j)\)
+in the exponential. Spatial rotations act directly on
+the momentum. The measure \(\rho\) is invariant under
+all these transformations, and they range over a
+compact family. By \eqref{magtrace:L2} all the pushed
+densities have a common \(L^2(\rho)\) bound on each
+compact box. Integration of the interpolated formula,
+including the bounded factors \(Q,Q^t\), proves the
+claim, with polynomial growth of the measures as well.
+
+\para{The transverse tensor}
+The average is covariant under rotations and retains
+the divergence equation and trace
+\(\tr C^\circ=-D/(2c_\lambda)\). Put
+\(J=\diag(i,1,1)\) and \(G=\diag(1,-1,-1)\).
+Write its transform measure as \(J A(P) J\,\dd\rho(P)\).
+Then \(A\) is symmetric with entries in
+\(L^2_{\rm loc}(\rho)\), and
+\[
+             P^t G A=0,\qquad
+             \tr(GA)=\frac{1}{2c_\lambda}
+                                  \quad \rho\text{-a.e.}
+\]
+These follow by transform uniqueness at positive time.
+Exactly the rotation differentiation in the proof of
+Theorem~\ref{sunlor:kl} gives
+\(A(LP)=L A(P)L^t\) for proper orthochronous Lorentz
+transformations \(L\), almost everywhere for each \(L\).
+The computation uses only the transform and covariance,
+so applies also to this mixed measure.
+
+On almost every shell off the origin the tensor can
+be taken equivariant pointwise. For instance integrate
+the almost-everywhere equality on a countable exhaustion
+of the group by compact sets with Haar measure, and
+disintegrate by \(u\). For almost every shell choose
+a base point \(P\) where both tensor identities hold
+and the equality holds for Haar almost every \(L\).
+For any fixed stabilizer element \(h\) the full sets
+for \(L\) and \(Lh\) intersect, so \(A(P)\) is fixed
+by \(h\). Its equivariant extension thus agrees almost
+everywhere on the orbit, since the image of Haar
+measure has the same null sets as the smooth invariant
+shell measure by local orbit coordinates.
+
+At a timelike rest point spatial rotations and
+transversality leave only the spatial identity up to
+scale. The trace fixes the scale, giving on \(u>0\)
+\[
+             A(P)=\frac{1}{4c_\lambda}
+                      \left(G-\frac{P P^t}{u^2}\right).
+\]
+On the nonzero null orbit take \(P=(1,1,0)^t\).
+The transverse plane is spanned by \(P\) and \(e_2\).
+Its null rotations fix \(P\) and take \(e_2\) to
+\(e_2+sP\). They extend to Lorentz transformations by
+taking the complementary null vector
+\((1,-1,0)^t/2\) to that vector plus
+\(s e_2+s^2 P/2\). The only symmetric transverse
+tensor invariant under all of them is a multiple of
+\(P P^t\), of zero metric trace. This contradicts the
+trace identity and excludes that orbit. Finally on
+\(1\le|p|\le2,\ 0<u\le1\), the absolute \(00\) entry
+is at least \(c u^{-2}\) and \(\lambda_u\) assigns
+the annulus uniformly positive mass. Local square
+integrability proves \eqref{magtrace:bound}.
+
+The large-distance integral follows by radial
+integration of the Yukawa kernels, using
+\eqref{maglow:tail} above unit mass. For the pointwise
+decay apply dominated convergence to
+\((u|Y|)^4e^{-u|Y|}\) against \(u^{-4}\dd\sigma(u)\)
+below unit mass. Above it the decay is exponential.
+The same moment allows one derivative under the
+integral at \(t=0\) in \eqref{maglow:contact}.
+\end{proof}

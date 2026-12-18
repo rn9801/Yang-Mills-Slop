@@ -1,0 +1,287 @@
+\section{A two-dimensional test allowing growth with the side}
+\label{rowslope:section}
+
+Here the issue is the entropy of many levels near the
+ground state. We give a test in terms of the vacuum law
+on two adjacent spatial sections, and another in terms
+of transport between sets on one section. Both allow
+a constant growing linearly with the physical side, with
+a sufficiently small prefactor. They are sufficient
+conditions. We do not establish them for the pure Wilson
+vacuum.
+
+Use the pure Wilson theory and notation of
+Sections~\ref{purebr:section} and~\ref{onediv:section},
+with \(\tau=(2\beta)^{-1}\) as the length unit of a
+microscopic step. At a fixed physical length \(b>0\) use
+square spatial sections of even lattice side \(L\), with
+\(\tau L\to b\) as \(\tau\downarrow0\). Use the pair
+test \(A\) of Theorem~\ref{purebr:thm} with \(M>2\),
+so that eventually all the plaquettes in that test must
+pass. Set
+\[
+ R_b(t)=\log S(t\mid b,b),\qquad
+        D(h)=2R_{2h}(h)-R_{2h}(2h)=\log(1+X_H(h)).
+\]
+We use \(R_b\) for the logarithm only in this section.
+
+\subsection{The slope needed at one aspect ratio}
+
+\begin{lemma}\label{rowslope:sufficient}
+Suppose for some fixed \(\xi>0\) and all sufficiently
+large \(h\) with \(X_H(h)>2/5\) one has
+\begin{equation}\label{rowslope:condition}
+             -h R_{2h}'(h)\ge(5+\xi)R_{2h}(h).
+\end{equation}
+Then \(X_H(h)\to0\) as \(h\to\infty\).
+The same conclusion holds if instead
+\begin{equation}\label{rowslope:long}
+             -h R_{2h}'(t)\ge\pi R_{2h}(t)
+                    \qquad (h\le t\le 2h)
+\end{equation}
+at the indicated \(h\).
+\end{lemma}
+
+\begin{proof}
+Write \(R=R_{2h}\), with the subscript held fixed under
+time differentiation. By \eqref{sunentropy:bound} at
+aspect two, discarding a nonpositive transverse contribution,
+\[
+ \tfrac h2 D'(h)\le 2R(h)+hR'(h)-3hR'(2h).
+\]
+Convexity gives \(-hR'(2h)\le R(h)-R(2h)\).
+Thus \eqref{rowslope:condition} gives \(hD'(h)\le-\xi D(h)\).
+Under \eqref{rowslope:long}, use convexity on the last
+interval of length \(h/\pi\) and integration up to that
+interval to get
+\[
+      -hR'(2h)\le \pi R(2h-h/\pi)
+                             \le\pi e^{1-\pi}R(h).
+\]
+This gives the same differential bound with
+\(\xi=\pi-2-3\pi e^{1-\pi}>0\).
+In either case the two-fifths test of
+Theorem~\ref{suntilttest:criterion} must succeed.
+\end{proof}
+
+\subsection{The two-section entropy bound}
+
+Use \(\operatorname{Ent}_\alpha Y=\int Y\log Y\,\dd\alpha
+-(\int Y\,\dd\alpha)\log\int Y\,\dd\alpha\) for a probability
+\(\alpha\) and a nonnegative function \(Y\).
+
+\begin{theorem}\label{rowslope:pair}
+Suppose along a sequence of cutoffs for section \(b\) that
+\begin{equation}\label{rowslope:lsi}
+ \operatorname{Ent}_{\pi_A} H^2
+      \le 2C_A \int (|\nabla_U H|^2+|\nabla_V H|^2)\,\dd\pi_A
+\end{equation}
+for smooth \(H\) invariant under simultaneous gauges, with
+\(\limsup C_A\le C_b\), \(0<C_b<\infty\). Then
+\begin{equation}\label{rowslope:differential}
+             -R_b'(t)\ \ge\ \frac{\pi}{4 C_b} R_b(t)
+                          \qquad(t>0).
+\end{equation}
+In particular \(C_b\le b/8\) for all sufficiently large
+\(b\) implies \(X_H(h)\to0\). It is enough to have this
+bound when \(X_H(b/2)>2/5\).
+
+Alternatively, it suffices to verify \eqref{rowslope:lsi}
+for the functions in \eqref{rowslope:H} below at the one
+time \(t=b/2\) alone if \(C_b\le c b\) at these sections,
+with any fixed \(c<\pi/40\).
+\end{theorem}
+
+\begin{proof}
+Write \(P_{\rm inv}=P\mathcal P\) with \(\mathcal P\)
+the average over gauges of a section. For integer
+\(j\ge1\) use the kernel \(p_j(x,U)\) of \(P_{\rm inv}^j\)
+relative to \(\mu\). Its rows are positive, smooth,
+invariant and have \(\mu\)-mean one. Put
+\[
+ S_\tau(l)=\Tr P_{\rm inv}^l,\qquad f_x(U)=p_j(x,U),\qquad
+             2j\tau\longrightarrow t>0 .
+\]
+By Proposition~\ref{sunentropy:analytic},
+\(S_\tau(l)\to e^{R_b(t)}\) when \(l\tau\to t\).
+This uses the positive limiting largest power in the
+normalization of that proposition. The trace as a function
+of \(l\tau\) is convex, so for fixed \(k=1,2\)
+\begin{equation}\label{rowslope:secant}
+    \frac{S_\tau(2j)-S_\tau(2j+k)}{k\tau}
+                         \longrightarrow -e^{R_b(t)} R_b'(t).
+\end{equation}
+Indeed bracket the quotient by secants to times tending
+to \(t\pm\delta\), then decrease \(\delta\) to zero.
+
+At \(0<u<1\) take \(X\) of \eqref{purebr:latent} at
+\(s=u\tau\), and
+\(F_{u,x}(X)=\E[f_x(U)\mid X]\) in the unconditioned
+law. Our compact tests are
+\begin{equation}\label{rowslope:H}
+ H_{u,x}(U,V)=\big(\E_Z F_{u,x}(X)^2\big)^{1/2}.
+\end{equation}
+They are smooth and simultaneous gauge invariant, by
+positivity, Gaussian averaging and the equivariance in
+Section~\ref{purebr:section}. Denote the mass of \(A\) by
+\(a\) and put
+\[
+ I_{u,x}=\E[\one_A F_{u,x}(X)^2],\qquad
+                     I_u=\int I_{u,x}\,\dd\mu(x).
+\]
+For a positive \(Y\) and a probability \(\alpha\), Jensen
+under \(Y^2\,\dd\alpha/\int Y^2\dd\alpha\), applied to
+\(-\log(1/Y)\), gives
+\[
+ \operatorname{Ent}_\alpha Y^2\ge
+         \left(\int Y^2\,\dd\alpha\right)
+        \log\frac{\int Y^2\,\dd\alpha}{(\int Y\,\dd\alpha)^2}.
+\]
+In the law conditional on \(A\), the mean of \(F_{u,x}\)
+is at most \(1/a\). Hence the conditional entropy of its
+square multiplied by \(a\) is at least
+\(I_{u,x}\log(a I_{u,x})\).
+
+For the upper bound, decompose the entropy by first
+conditioning on \(U,V\). Apply the Gaussian logarithmic
+Sobolev inequality to the part in \(Z\), and
+\eqref{rowslope:lsi} to \eqref{rowslope:H} for the
+remaining part. The squared derivatives of \(H_{u,x}\)
+are bounded by \(((1-u)^2+u^2)\E_Z|\nabla_X F_{u,x}|^2\)
+in sum, by Cauchy--Schwarz and projection on the group
+tangents. Thus integrating also over \(x\) and using
+convexity gives
+\begin{equation}\label{rowslope:point}
+ I_u\log(a I_u)
+ \le 2\big(2\tau u(1-u)+ C_A((1-u)^2+u^2)\big)
+              \int\E|\nabla_X F_{u,x}|^2\,\dd\mu(x).
+\end{equation}
+
+We check that \(I_u\to e^{R_b(t)}\) uniformly in \(u\).
+By the conditional mean property and the monotonicity
+in Proposition~\ref{purebr:formula},
+\[
+ \int \E|F_{u,x}-f_x(U)|^2\,\dd\mu(x)
+                      \le S_\tau(2j)-S_\tau(2j+2).
+\]
+Here \(\int\|f_x\|_2^2\,\dd\mu(x)=S_\tau(2j)\) by symmetry
+and composition. The same argument as in
+\eqref{onediv:good} on the full exceptional pair event gives
+\[
+ \int \E[\one_{A^c} f_x(U)^2]\,\dd\mu(x)
+   \le S_\tau(2j)-S_\tau(2j+1)+\beta^{-M} S_\tau(2j).
+\]
+Both errors tend to zero. This also avoids any supremum
+bound on the rows.
+
+Replace \(C_A\) by \(C_b+\delta\), for fixed \(\delta>0\)
+and sufficiently late cutoffs. Divide
+\eqref{rowslope:point} by the factor multiplying the
+integral and integrate from \(u=0\) to \(1\).
+By \eqref{purebr:debruijn}, which holds unchanged after
+adding a constant to a centered function, the resulting
+right hand side is \((S_\tau(2j)-S_\tau(2j+2))/(2\tau)\).
+Use \eqref{rowslope:secant} and \(a\to1\), and let
+\(\delta\downarrow0\). Since
+\(\int_0^1 ((1-u)^2+u^2)^{-1}\dd u=\pi/2\), the result
+is \eqref{rowslope:differential} at the chosen time.
+Apply Lemma~\ref{rowslope:sufficient}.
+\end{proof}
+
+
+\subsection{An alternative using sets on one section}
+
+Keep \(G_0\) of \eqref{onediv:good}. For disjoint invariant
+measurable sets \(E,F\subset G_0\) with \(\mu(E)>0\), use
+the infimum \(\mathcal B_\beta(E,F)\) of
+\(\limsup_i\mathscr A_\beta(X_i)\) over smooth real
+fields such that \(-\operatorname{div}_\mu X_i\to a\)
+in \(L^2(\mu)\) for some \(a\) satisfying
+\[
+       a=0\quad\text{off }E\cup F,\qquad
+       \int_E a\,\dd\mu=\mu(E).
+\]
+The mass on \(F\) is then \(-\mu(E)\). The density
+\(a\) is otherwise free, including its sign inside
+each set.
+
+\begin{theorem}\label{rowslope:sets}
+There are constants \(c>0\) absolute and \(C<\infty\)
+depending only on the group such that the following test
+suffices for \(X_H(h)\to0\). At each sufficiently large
+\(b\) with \(X_H(b/2)>2/5\), take any sequence of cutoffs
+approaching this square section. Suppose along this
+sequence, at all sufficiently late cutoffs, that
+\begin{equation}\label{rowslope:cost}
+ \mathcal B_\beta(E,F)\le c\frac{\beta b}{s}\,\mu(E)
+ \quad\text{when}\quad
+ \begin{cases}
+  1/16\le s\le C b^2,\\
+  0<\mu(E)\le e^{-s},\quad\mu(F)\ge1/20 .
+ \end{cases}
+\end{equation}
+Only the disjoint invariant sets just specified are used.
+In particular the test asks for no additional gain
+from \(\log(1/\mu(E))\) beyond order \(b^2\).
+\end{theorem}
+
+\begin{proof}
+For real \(v\) equal to \(d\) on \(E\) and zero on \(F\),
+Theorem~\ref{onediv:main} and Cauchy--Schwarz give
+\[
+      d^2\mu(E)^2
+      \le \mathcal B_\beta(E,F)
+           \left\langle v,\frac{1-P}{1+P}v\right\rangle_\mu
+      \le \mathcal B_\beta(E,F)\langle v,(1-P)v\rangle_\mu .
+\]
+The inverse on the mean-zero space in that theorem is
+bounded at fixed cutoff. The second inequality uses
+positivity of the transfer.
+
+Fix \(h=b/2\), \(r=R_b(h)\) and choose \(s=r/2\).
+Since \(2r\ge D(h)>\log(7/5)\), we have \(s>1/16\).
+Also \(s\le C b^2\) for a uniform \(C\), by applying
+\eqref{sunheat:thermal} at a sufficiently small fixed time
+and using monotonicity. Let \(q_0=21/20\). Given a
+nonnegative invariant \(f\in L^2(\mu)\) of mean one, set
+\[
+ \begin{split}
+ T_n&=q_0^n e^s,\qquad
+ v_n=\min\{(f-T_n)_+,(q_0-1)T_n\},\\
+ E_n&=G_0\cap\{f>T_{n+1}\},\qquad
+ F_n=G_0\cap\{f\le T_n\},\qquad n\ge0 .
+ \end{split}
+\]
+The mass of \(E_n\) is at most \(e^{-s}\), and the mass
+of \(F_n\) is at least \(1-\beta^{-M}-e^{-s}\ge1/20\)
+eventually. Apply the last display for the quadratic form
+at each \(n\) with \(\mu(E_n)>0\). The sum of the forms
+of \(v_n\) is bounded by the form of \(f\), since the
+lengths of the portions of any interval in the disjoint
+bands add to at most its length. Therefore
+\[
+ \begin{split}
+ \langle f,(1-P)f\rangle_\mu
+ &\ge\frac{s}{c\beta b}\sum_{n\ge0}
+                       (q_0-1)^2 T_n^2\mu(E_n)\\
+ &\ge\frac{s(q_0-1)^2}{c\beta b q_0^4}
+                 \left(\int_{G_0} f^2\,\dd\mu-q_0 e^s\right).
+ \end{split}
+\]
+Indeed whenever \(f>T_1\) the last \(n\) with
+\(T_{n+1}<f\) has \(T_n\ge f/q_0^2\). The remaining part
+has integral of \(f^2\) at most \(T_1\).
+
+Use the rows \(f_x\) above with \(2j\tau\to h\) and
+integrate in \(x\). By \eqref{onediv:good} the term
+restricted to \(G_0\) tends to \(e^r\).
+Divide by \(\tau\), use \eqref{rowslope:secant} at \(k=1\)
+and multiply by \(h e^{-r}\). This gives
+\[
+ -hR_b'(h)\ge
+ \frac{(q_0-1)^2(1-q_0 e^{-1/16})}{2c q_0^4}\,r .
+\]
+The numerator is positive, so choose \(c\) to make the
+coefficient larger than five. Now apply
+Lemma~\ref{rowslope:sufficient}.
+\end{proof}

@@ -1,0 +1,537 @@
+\section{Screening between two boundaries in a ball}
+\label{sunscreen:section}
+
+Here we give a local sufficient condition for the gap using the
+residual links alone. The test compares conditional laws on two
+concentric boundaries. Their intervening region may have fixed
+links. Only finitely many patterns of fixed sites are needed,
+independently of the mesh. Exceptional assignments can be charged
+at their probabilities in the original law, even though the proof
+uses successively more conditional distributions. In particular
+one can dispense with all assignments which do not admit an
+extension with uniformly small elementary plaquettes.
+
+We first give the finite calculation. A site can carry the three
+positive links with that initial point. Consider any translation
+invariant nonnegative density given by products of local factors,
+relative to a product reference measure, on the two tori
+\[
+       (T,2T,2T),\qquad (2T,2T,2T).
+\]
+Use the same local formulas on both, with Euclidean read diameters
+at most an integer \(w\). Denote the respective finite positive
+integrals by \(Z_1,Z_2\), and the probability law on the first torus
+by \(\mu\). We allow hard constraints. It suffices to use standard
+Borel spaces with probability reference measures. All conditional
+laws below need only be specified on sets of full measure unless
+further conditions are imposed.
+
+Take a positive integer \(d\) divisible by five, with
+\[
+                       T=14d,\qquad w\le d/100 .
+\]
+Use centers on the grid \((d/5)\Z^3\) modulo the periods.
+For a center \(z\) let \(C\) be its closed Euclidean ball of radius
+\(d\) in lattice sites. Use \(D\) for the closed ball of radius
+\(21d/20\), \(B\) for the open ball of radius \(21d/20-w\),
+and \(A=D\setminus B\).
+A pattern \(P\) is the intersection with \(D\) of a union of
+balls like \(C\) on the same grid. Only boundedly many grid
+centers can contribute to a pattern.
+
+Given values \(\xi\) on \(P\) and \(a\) on \(A\), agreeing on
+the overlap, integrate over \(B\setminus P\) with all factors
+meeting this last set. They read only \(D\). Write
+\(K_\xi(a)\) for the resulting normalized law on \(C\),
+including the pinned values. We require finite positive
+normalization for any data used in this definition. Write
+\(\mathcal A(\nu,\nu')=\int\sqrt{\dd\nu\,\dd\nu'}\) for
+affinity using any common dominating measure. One can compute
+the affinity between two such laws using only the sites of
+\(C\) at distance at most \(w\) from its complement. Indeed
+given these sites and the pins the remaining factors give
+the same conditional interior law for both exteriors.
+Disintegration proves equality of the two affinities.
+
+\begin{theorem}[Local screening test]\label{sunscreen:test}
+For each pattern allow a measurable set of accepted data
+\((\xi,a)\), of probability at least \(1-\delta\) under the
+corresponding marginal of \(\mu\). Suppose that at every pattern
+\begin{equation}\label{sunscreen:local}
+              \mathcal A(K_\xi(a),K_\xi(a'))\ge u
+\end{equation}
+for any two accepted data with the same pins. Set
+\[
+ b=4(1-u^2),\qquad
+ e=28^2\left(b^{26}+4\delta\sum_{j=0}^{25} b^j\right).
+\]
+Then for \(e<1\),
+\begin{equation}\label{sunscreen:ratio}
+                      Z_1^2/Z_2\le(1-e)^{-4}.
+\end{equation}
+In particular \(u=11/12\) and \(\delta=5\cdot10^{-6}\)
+give \(b=23/36,\ e<0.051\) and \(Z_1^2/Z_2<5/4\).
+\end{theorem}
+
+The acceptance test uses only the marginal on \(P\cup A\).
+It does not require small exceptional probabilities uniformly
+after fixing \(P\). Equivalently one may choose any smaller list
+of patterns containing all those in the recursion below.
+A stronger check using one reference law \(Q_\xi\) per pin
+assignment is \(\mathcal A(K_\xi(a),Q_\xi)\ge47/48\) on the
+accepted data. The triangle inequality for the distance
+\(\sqrt{1-\mathcal A}\) gives \eqref{sunscreen:local} with
+\(u=11/12\).
+
+\begin{proof}
+We give the information estimate used for each ball. If a
+channel \(a\mapsto K(a)\) has pairwise affinities at least
+\(u>0\), then for any prior on its input and any bounded real
+function \(f\) of its output \(c\),
+\begin{equation}\label{sunscreen:contraction}
+       \Var(\E[f(c)\mid a])\le(1-u^2)\Var(f(c)).
+\end{equation}
+In fact write \(m_a,s_a\) for the mean and standard deviation
+under \(K(a)\). For two inputs, take the square roots \(v,v'\)
+of their densities as unit vectors. Then
+\[
+ \begin{split}
+ |m_a-m_{a'}|\langle v,v'\rangle
+ &\le |\langle(f-m_a)v,v'\rangle|
+       +|\langle v,(f-m_{a'})v'\rangle|\\
+ &\le (s_a+s_{a'})\sqrt{1-\langle v,v'\rangle^2}.
+ \end{split}
+\]
+Each centered vector is orthogonal to its own square root.
+Consequently the intervals \(m_a\pm s_a\sqrt{u^{-2}-1}\)
+have a common point by pairwise intersection. Computing the
+variance of the means about that point and applying total
+variance gives \eqref{sunscreen:contraction}.
+For a random variable \(\Theta\) with \(\Theta,a,c\) a Markov
+chain this implies
+\begin{equation}\label{sunscreen:dual}
+ \Var(\E[\Theta\mid c])\le(1-u^2)\Var(\E[\Theta\mid a]).
+\end{equation}
+Indeed take \(f(c)=\E[\Theta\mid c]\), compute
+\(\Cov(\Theta,f(c))\) by conditioning on \(a\), and apply
+Cauchy--Schwarz. Bounded \(\Theta\) suffices here.
+
+Take \(X,Y\) to be slabs of \(w\) time layers starting at
+zero and \(T/2\) respectively. Use a fair sign \(\Theta\).
+In both cases take the field off \(Y\) with its marginal under
+\(\mu\). For positive sign complete the field according to
+\(\mu\). For negative sign use an independent draw of \(Y\)
+from its marginal. For sets of sites \(S,\Gamma\) disjoint
+from \(Y\), possibly overlapping each other, let
+\[
+ J(S\mid\Gamma)
+ =\E\left[
+   \left(\E[\Theta\mid Y,\Gamma,S]
+            -\E[\Theta\mid Y,\Gamma]\right)^2\right].
+\]
+A site set in a conditioning list means its field values.
+This number lies in \([0,1]\), is increasing in \(S\), and
+satisfies the exact chain rule
+\[
+ J(S\cup S'\mid\Gamma)=J(S\mid\Gamma)
+                         +J(S'\mid\Gamma\cup S).
+\]
+These properties follow from orthogonal projection.
+
+Assume \(D\) is disjoint from \(Y\), and \(\Gamma\) is any
+union of the grid balls, disjoint from \(Y\). Put
+\(P=D\cap\Gamma\). Conditional on \(Y,\Gamma,A,\Theta\) the
+law on \(C\) is \(K_\xi(a)\) for both signs, with the indicated
+values of the pins and shell. For positive sign this is the
+finite-range Markov property, since all factors meeting
+\(B\setminus P\) read only \(D\). For negative sign first
+marginalize the same law over \(Y\). This leaves the conditional
+kernel unchanged. This reasoning also proves the assertion
+for hard constraints by integration of the factors.
+
+Condition on \(Y,\Gamma\). Write \(F\) for the rejection
+indicator and \(q\) for its conditional probability. Revealing
+\(F\) along with \(C\) can only increase the explained
+variance. On acceptance use \eqref{sunscreen:dual}, since \(F\)
+is fixed by the shell and pins. On rejection use the entire
+conditional variance of the sign. The contribution of the
+indicator and this last bound together is at most \(4q\).
+Indeed with \(m_0,m_1\) the two conditional means it is at most
+\[
+      q(1-q)(m_1-m_0)^2+q(1-m_1^2)\le4q .
+\]
+Also the accepted contribution with \(A\) revealed, weighted by
+\(1-q\), is at most the explained variance on revealing \(A\).
+Integrating the resulting bound gives
+\begin{equation}\label{sunscreen:iteration}
+          J(C\mid\Gamma)\le(1-u^2)J(A\mid\Gamma)+4\delta .
+\end{equation}
+In this integration the field off \(Y\) has exactly its
+\(\mu\) marginal. There is no counting factor for the
+possible pin values along the history.
+
+The four balls of radius \(d\) centered at
+\[
+ z+(d/5)v,\qquad v\in\{-1,1\}^3,\qquad v_1v_2v_3=1
+\]
+cover \(D\). The convex hull of the four vectors \(v\)
+contains the Euclidean ball of radius \(1/\sqrt3\), by its
+four face equations. For \(|x-z|=td\) some center thus gives
+squared distance at most
+\[
+               d^2(t^2+3/25-2t/(5\sqrt3))<d^2
+                      \quad (0\le t\le21/20).
+\]
+Use monotonicity and the chain rule to bound \(J(A\mid\Gamma)\)
+by the sum of the four child quantities, each with all earlier
+child balls added to \(\Gamma\). Inclusion of extra sites in
+the covering and overlaps cause no loss. Similarly cover \(X\)
+by the \(28^2\) balls of radius \(d\) with time center zero
+and both spatial centers multiples of \(d\).
+Iterate \eqref{sunscreen:iteration} for 26 generations.
+All centers used have time displacement at most \(26d/5\)
+and all the read regions are disjoint from \(Y\).
+Bounding each last quantity by one gives
+\[
+                            J(X\mid\varnothing)\le e .
+\]
+
+Let \(p\) be the joint density on \(X,Y\) under \(\mu\)
+and \(p_0\) the product of its marginal densities. The sign
+is independent of \(Y\) before \(X\) is observed. Its posterior
+mean on the two slabs is \((p-p_0)/(p+p_0)\) on the support
+of the mixture. Thus
+\[
+  1-\mathcal A(p,p_0)
+    =\tfrac12\int(\sqrt p-\sqrt{p_0})^2
+    \le\tfrac12\int\frac{(p-p_0)^2}{p+p_0}
+    =J(X\mid\varnothing).
+\]
+
+Finally, the slabs separate consecutive half periods.
+Integrating the fields between them gives a nonnegative
+kernel \(K(x,y)\), with the within-slab factors assigned
+to the following half period. By translation the same kernel
+occurs twice on the first torus and four times on the second.
+In particular \(p(x,y)=K(x,y)K(y,x)/Z_1\). No symmetry of
+\(K\) is assumed. Average the integral of the four kernels
+around a cycle with its reversal and bound the arithmetic
+mean below by the geometric mean. With \(M\) the symmetric
+Hilbert--Schmidt kernel \(\sqrt{p(x,y)}\) this gives
+\[
+        \frac{Z_2}{Z_1^2}\ge\Tr M^4
+          \ge\|M\|_{\rm op}^4\ge\mathcal A(p,p_0)^4 .
+\]
+The last bound tests against the square roots of the two
+marginals. The cycle formulas follow by Tonelli, including
+for vanishing factors, or first with bounded truncated
+factors and then by monotone convergence.
+This proves \eqref{sunscreen:ratio}.
+\end{proof}
+
+\subsection{The residual test and allowed data}
+
+We give two versions with \(H=SU(q-1)\), \(q>2\). Use the
+parameters of Theorem~\ref{sunheavy:entry}. In each version
+let \(y\) be sufficiently small and let \(T=14d\) be a multiple
+of a sufficiently large fixed even integer as well as \(70\).
+Keep \(y^2T\) in any given compact subinterval of
+\((0,\infty)\). Consider the following local densities on
+the \(H\) links, relative to probability Haar.
+\begin{enumerate}
+\item For the theory with the scalar use \(y=g\) and the
+integrand on the right of \eqref{sunbridge:entrance} from
+Theorem~\ref{sunheavy:entry}, including the indicator of
+\(\mathcal G_g\) and omitting the extensive constant.
+\item For the pure calculation use the limiting free base
+and prescribed cutoff representatives of \(S^\infty\)
+at \(y\) as in the definition of \(U_j\) after
+\eqref{sunbridge:reset}, with the indicator of \(\mathcal G_y\).
+Take \(\theta=1\) in \eqref{sunbridge:scales}.
+\end{enumerate}
+The no-flag indicator in each case is a product of plaquette
+indicators. Use local extensions for short formulas off their
+good read boxes, for instance zero exponents there. Their values
+off those boxes are immaterial for the periodic integrals and
+their conditional laws almost surely. Include the good read
+boxes in the factor supports. One can take an integer
+\(w=O(y^{-2\alpha})\) bounding all diameters, by the short
+radii of Definition~\ref{sunbridge:entry} and
+Section~\ref{sunbridge:exact}, enlarging the constant as needed.
+In particular \(w\le d/100\).
+
+In either version the following acceptance rule is available.
+Keep exactly those data on \(P\cup A\) admitting a completion
+on \(D\) with
+\begin{equation}\label{sunscreen:good}
+                c_H(V_p)\le y^{1-\eps_0/2}
+\end{equation}
+for every plaquette read entirely there. This is a compact
+condition by projection. The local normalization is positive
+on this set. Indeed the completing links can be varied in
+small balls, since \eqref{sunscreen:good} has strict slack
+relative to the actual flag threshold and fixed pins do not
+vary. The integrals are finite by compactness and the regular
+formula bounds. In \eqref{sunscreen:local} keep the full local
+density with the original flag threshold, not an interior
+restriction at \eqref{sunscreen:good}.
+
+\begin{corollary}\label{sunscreen:gap}
+Suppose \eqref{sunscreen:local} with \(u=11/12\) holds on
+the accepted data \eqref{sunscreen:good} of the first version
+at a single such \(g,T\). Then \(x_*(T)<3/8\) and the gap
+and convergence conclusions of Theorem~\ref{sunskew:criterion}
+hold for that theory.
+For the second version the same check at a single such \(y,T\)
+gives \(X_H(y^2 T)<3/8\) and hence the lower spectral bound
+\(c_{y^2 T}g^2\) in terminal units for all sufficiently small
+\(g\).
+
+In either check the accepted sets can instead be arbitrary
+measurable subsets of the regular data with rejection
+probability at most \(4\cdot10^{-6}\) for each pattern under
+the \emph{actual} residual law on the first torus. In the
+first version this means measuring the residual links of
+\eqref{sunheavy:chart} at mesh one with any measurable local
+completion off the chart. In the second version it means the
+links obtained by normalized pure block measurements to \(y\)
+from a Wilson start at \(yL^{-n/2}\) on the torus enlarged by
+\(L^n\). It suffices that the probability bound hold along a
+common subsequence as the microscopic depth tends to infinity.
+\end{corollary}
+
+\begin{proof}
+We check the probability and ratio comparisons explicitly.
+Write \(V=(2T)^3\), so \(V=O(y^{-6})\). In the first version
+\eqref{sunheavy:rare} applies with \(\eps_0/2\) in the threshold,
+as is seen either by repeating its penalty estimate or by using
+the smaller exponent in that statement. By
+\eqref{sunheavy:project}, with that threshold and a sufficiently
+small fixed multiplier, all measured residual plaquettes then
+satisfy \eqref{sunscreen:good}. Thus outside a set of probability
+smaller than every power of \(g\) we have this bound and both
+the original and residual no-flag conditions.
+The conditional logarithm estimate in the proof of
+Theorem~\ref{sunheavy:entry} is uniform at fixed residual links
+on \(\mathcal G_g\). On the joint no-flag event it gives
+a ratio of normalized residual densities between
+\(\exp(\pm Cg^{30}V)\), absorbing the original regular errors.
+The same comparison follows by integrating any nonnegative
+function of the residual links against the two conditional
+integrals there. Passing from the conditioned law to the full
+law costs at most the probability just estimated in total
+variation. Fixed-torus convergence gives the claimed comparison
+at infinite depth, including for measurable events by convergence
+of the densities in \(L^1\). Consequently the total variation
+error is \(o(1)\), and by \eqref{sunbridge:entrance},
+\[
+       \log(1+x_*(T))=\log(Z_1^2/Z_2)+O(g^{30}V).
+\]
+
+For the second version start at the stated bare Wilson
+coupling and use Proposition~\ref{sunbridge:step} at fixed
+ratio \(L\). Its comparison tori have terminal side \(T\)
+and scaled side \(y^2T\). The law after the measurements is
+nonnegative and normalized by its true integral. A single
+measured plaquette with \(c_H(V_p)>y^{1-\eps_0/2}\) has
+probability at most \(\exp(-c y^{-\eps_0})\) for small \(y\),
+uniformly in the depth. Here are details of the bound.
+As in \eqref{sunheavy:rare}, a sufficiently large fixed tile
+contains the full microscopic cone of that plaquette, including
+its auxiliary reads. The divisibility of the periods allows
+the reflected repetitions in \eqref{sunscale:reflect}.
+On the repeated event the direct cost is at least
+\(c y^{-\eps_0}\) per tile. Below \(t_y\) this uses the
+quadratic cost, and above \(t_y\) the clipped cost bounds it as
+well. Dropping other nonnegative costs, the masked short sums,
+regular error and absolute forced sums cost at most a constant
+times volume in the logarithm by \eqref{sunbridge:bounds}
+and the estimates preceding \eqref{sunbridge:reset}. The
+denominator is bounded below by restricting all links to
+balls of radius \(c' y\) about the identity. This costs at most
+\(C(1+|\log y|)\) per site by the row bounds and Haar volume.
+Taking the root in the number of tiles gives the stated
+probability. Only the original Wilson law with its
+measurements enters the reflection step.
+
+The union bound now permits restriction to \(\mathcal G_y\)
+on either torus with relative integral error smaller than
+every power of \(y\). There the forced factor is one and the
+regular logarithmic error is bounded by \(V y^{40}\).
+At fixed \(y,T\) the remaining short exponent converges
+uniformly on that domain by the fixed-ratio argument of
+Corollary~\ref{sunbridge:wilson}. Thus the upper limit in
+depth of the total variation distance to the second local law
+is \(O(Vy^{40})\), and cancellation of the extensive constants
+gives
+\[
+       \log(1+X_H(y^2T))=\log(Z_1^2/Z_2)+O(Vy^{40}).
+\]
+Here the identity of the Wilson limit uses
+Proposition~\ref{sunbridge:all}.
+
+In either case the probability of rejection under the first
+local torus law is at most \(5\cdot10^{-6}\) for sufficiently
+small \(y\), with the stated slack for the alternative rule.
+Theorem~\ref{sunscreen:test} gives \(Z_1^2/Z_2<5/4\).
+Both logarithmic errors tend to zero. The conclusions follow
+from Theorem~\ref{sunskew:criterion}.
+\end{proof}
+
+This reduces the question to a conditional overlap estimate
+on fixed balls with an assignment test using only residual links.
+Neither the plaquette probability estimate nor the removal of
+the massive variables proves \eqref{sunscreen:local}.
+
+\subsection{A test involving only a marginal of the measured law}
+\label{sunscreen:marginal}
+
+There is also a version without a supremum over any fixed
+assignments. It uses bounded functions and mean square errors.
+It can be applied directly to the actual measured residual links,
+even though we have no finite-range Markov assertion for their
+law.
+
+Retain \(C,A\) from Theorem~\ref{sunscreen:test}. Enlarge \(D\)
+to the closed ball \(D^+\) of radius \(7d/4\), with outer shell
+\(E\) the sites at radius at least \(7d/4-w\) in \(D^+\).
+Use the patterns \(P^+\) given by intersections with \(D^+\)
+of unions of the same grid balls. For a law \(\lambda\) on
+\(D^+\) let \(\xi,e\) be the arrays on \(P^+,E\). At a fixed
+pattern write \(\lambda_\xi\) for the conditional law on \(C\)
+given only \(\xi\). For \(|F|,|G|\le1\) real and measurable,
+with the indicated read sets, put
+\[
+ F=F(\xi,e,C),\qquad G=G(\xi,e,A),\qquad
+ \bar F(\xi,e)=\int F(\xi,e,c)\,\dd\lambda_\xi(c).
+\]
+Thus the reference prediction keeps \(e\) as an argument
+of \(F\) but resamples \(C\) using only the pins. For
+\(0<\eta<1\) form the statistic
+\begin{equation}\label{sunscreen:predictor}
+ \Delta_\eta(\lambda,P^+)
+ =\sup_{F,G}\left\{
+       (1-\eta)\E_\lambda (F-\bar F)^2
+                -\E_\lambda(F-G)^2\right\}.
+\end{equation}
+It measures how much the inner shell can improve prediction
+beyond the allowed fraction, including the use of the outer
+shell. All expectations are local to \(D^+\). In particular
+there is no conditioning on fields outside that ball.
+
+\begin{proposition}\label{sunscreen:measured}
+In either version of Corollary~\ref{sunscreen:gap}, let
+\(\lambda\) be the restriction of the actual measured law on
+the first torus to \(D^+\). A sufficient replacement for
+\eqref{sunscreen:local} is
+\begin{equation}\label{sunscreen:predictcheck}
+ \eta=23/144,\qquad
+          \Delta_\eta(\lambda,P^+)\le  2.5\cdot10^{-6}
+                          \quad\text{at every pattern}.
+\end{equation}
+As before one may take a common subsequence in microscopic
+depth. In fact a single prediction statistic with the given
+bound is required at each of a fixed finite number of
+geometries, independently of the coupling. The same conclusion
+applies using any chosen measurable reference kernels in place
+of \(\lambda_\xi\) in \(\bar F\), held fixed throughout the
+comparison with the local density.
+\end{proposition}
+
+\begin{proof}
+First use the finite-range law \(\mu\) in
+Theorem~\ref{sunscreen:test}. Keep the two-sign experiment of
+its proof and the history \(\Gamma\). Put \(H_0=(Y,\Gamma)\)
+for the conditioning data and set
+\[
+ f_{H_0}(C)=\E[\Theta\mid H_0,C],\qquad
+ g_{H_0}(A)=\E[f_{H_0}(C)\mid H_0,A].
+\]
+At each stage where the recursion is applied the time
+displacement of the center is at most \(25d/5\), so even
+\(D^+\) is disjoint from \(Y\). The pattern now is
+\(P^+=D^+\cap\Gamma\). Conditional on \(\xi,e\), the data
+\(H_0\) are independent of \(C,A\) in the experiment. Indeed
+the outer shell separates all unpinned sites in the smaller
+open ball from the remaining observations. For positive sign
+use the Markov property as before, and for negative sign
+marginalize over the true \(Y\) before making the independent
+draw. The same interior conditional law is obtained in both
+cases. The joint law on \(D^+\) is its original \(\mu\)
+marginal.
+
+Let \(z_{H_0,e}\) be the reference average of \(f_{H_0}\)
+using the pins \(\xi\). For the moment it is important that
+the reference kernel uses only \(\xi\), so \(z_{H_0,e}\)
+does not vary with \(e\) at fixed \(H_0\). Then
+\begin{align*}
+ & (1-\eta)J(C\mid\Gamma)
+             -\E(f_{H_0}(C)-g_{H_0}(A))^2\\
+ &\quad\le (1-\eta)\E(f_{H_0}(C)-z_{H_0,e})^2
+             -\E(f_{H_0}(C)-g_{H_0}(A))^2\\
+ &\quad\le \Delta_\eta(\mu|_{D^+},P^+).
+\end{align*}
+The first inequality uses minimization over predictors
+depending on \(H_0\). For the second, generate \(H_0\) from
+its conditional distribution given \(\xi,e\) using an
+independent uniform variable. This is possible on the
+standard Borel spaces here, by embedding in the unit interval
+and using conditional quantiles. For each fixed value of that
+uniform variable the two functions are allowed tests in
+\eqref{sunscreen:predictor}. Conditional independence justifies
+averaging these inequalities.
+
+By total variance this proves
+\[
+ \E\Var(g_{H_0}(A)\mid H_0)
+         \le \eta J(C\mid\Gamma)+\Delta_\eta(\mu|_{D^+},P^+).
+\]
+Now compute the covariance of \(\Theta,f_{H_0}(C)\)
+conditional on \(H_0\), first by conditioning on \(C\)
+and then on \(A\). Conditional independence of \(\Theta,C\)
+given \(H_0,A\) holds as in Theorem~\ref{sunscreen:test}.
+Integrate and apply Cauchy--Schwarz to get
+\[
+ J(C\mid\Gamma)^2
+ \le J(A\mid\Gamma)
+       \big(\eta J(C\mid\Gamma)+\Delta_\eta(\mu|_{D^+},P^+)\big).
+\]
+In particular
+\begin{equation}\label{sunscreen:weak}
+ J(C\mid\Gamma)\le
+     \eta J(A\mid\Gamma)+\Delta_\eta(\mu|_{D^+},P^+)/\eta .
+\end{equation}
+For the case in which the left side exceeds the first term
+on the right, subtract that term in the preceding quadratic
+inequality and divide by \(J(C\mid\Gamma)\).
+
+Finally \(\Delta_\eta\) changes by at most \(24\) times the
+total variation distance of its two input laws, taken as the
+supremum over events. For fixed \(F,G\) changing the outer
+expectation costs at most eight times this distance.
+The change of the squared error from changing its reference
+average is bounded by four times the absolute change in that
+average. This contributes at most another sixteen times
+the distance, since the conditional total variation distances
+of the two laws on \(C\) given the pins, integrated against
+either pin marginal, are bounded by twice their joint total
+variation distance on the pins and \(C\). The last assertion
+follows by inserting the law with the first pin marginal
+and the second conditional kernel and using the triangle
+inequality. For chosen common reference kernels the second
+cost is absent. Taking the supremum preserves the bound.
+By the total variation comparisons of
+Corollary~\ref{sunscreen:gap}, the rightmost term in
+\eqref{sunscreen:weak} is at most \(2\cdot10^{-5}\) for
+sufficiently small \(y\) under \eqref{sunscreen:predictcheck}.
+This is the numerical allowance of
+\eqref{sunscreen:iteration} and the rest of the proof
+applies unchanged.
+\end{proof}
+
+The condition \eqref{sunscreen:predictcheck} is open with
+strict slack in local total variation. The bounded losses in
+\eqref{sunscreen:predictor} avoid requiring a uniform spectral
+inequality on conditional laws of arbitrarily rare pinned
+fields. Verification that the stated number is attained at a
+suitable scale is still needed.

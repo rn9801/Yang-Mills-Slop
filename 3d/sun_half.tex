@@ -1,0 +1,379 @@
+\section{A half-unit test for the pure gauge limit}
+\label{sunhalf:section}
+
+\begin{theorem}\label{sunhalf:test}
+If \(X_H(h)\le1/2\) at any \(h>0\), then
+\(X_H(s)\to0\) as \(s\to\infty\). In particular the
+rectangular entrance comparison gives the lower spectral
+bound \(c_h g^2\) at sufficiently small \(g\).
+More precisely, for some integer \(0\le n\le12\),
+\(X_H(2^{n/2}h)<2/5\).
+\end{theorem}
+
+We give an integer certificate for the estimate. The main
+change is to apply the half-period translation identities
+at several different powers on each section. This controls
+the even-even spectrum at a higher power by a supporting
+line with an explicit correction for the other three classes.
+
+\subsection{The data for one step}
+
+Take \(a=\sqrt2\) and use
+\(A_p,B_p,C_p,L_p,F_p,W_p,G_p,I_p,J_p,K_p\)
+as in Section~\ref{sunskew:section}, at time \(T\) in
+the limiting theory with \(\alpha_0=1\). All the
+identities \eqref{sunskew:trace} and inequalities
+\eqref{sunskew:pressure} and the multiplicity bounds
+apply as in Theorem~\ref{suntilttest:criterion}.
+Use the same pressure inequalities at power \(a\) in
+place of power one, by changing the temporal length in
+that argument. Write \(X_p,Y_p,Y_p,Z_p\) for the four
+classes of \(C_p\) in the same order, with \(X_p\)
+including the top power.
+
+Rotating the two appropriate periods gives
+\begin{equation}\label{sunhalf:rot}
+ B_a^{01}=A_2,\qquad C_a^{10}=B_2,\qquad B_1^{10}\ge A_a .
+\end{equation}
+Here and below the common volume multiplier is included.
+The first two equalities follow from
+\(Y_{1/2}(t,2t,w)=Y_0(at,at,w)\) as in
+\eqref{suntilttest:twists}. For the third, the same formula
+gives \(B_1^{10}=Y_0(aT,2aT,aT)\).
+Inserting a half translation in the direction of length
+\(2aT\) can only decrease this trace and now gives \(A_a\).
+
+Write \(M=A_1-1\) and suppose
+\begin{equation}\label{sunhalf:state}
+ M\le m\le0.268,\qquad L_1\le e,\qquad F_1\le f,\qquad W_1\le w .
+\end{equation}
+Unless specified take \(e=f=m,\ w=m/2\).
+Indeed \(A_1^{10}\ge1\) by \eqref{sunhalf:rot} and
+\eqref{sunskew:pressure}, so \(W_1\le L_1\).
+Take \(0<e\le m\) throughout. Put
+\[
+ U=(1+m)^a,\quad V=(1+m)^2,\quad
+ d=A_2-1,\quad \delta=A_{2a}-1,\quad
+ i=I_a,\quad j=J_a,\quad k=K_a .
+\]
+We will enclose the five nonnegative variables
+\(d,\delta,i,j,k\). We have
+\begin{align}
+ d&\le \min\{m^2,\max\{m^2/4,e^2+(m-e)^2/4\}\}, \notag\\
+ d(d/m)^{2a-2}&\le \delta\le d^a .
+ \label{sunhalf:d}
+\end{align}
+In fact \(2F_2+W_2\le(2F_1+W_1)^2/4\) by multiplicity,
+so maximize the convex quadratic
+\(L_1^2+(m-L_1)^2/4\) on \([0,e]\).
+The bounds on \(\delta\) follow from interpolation between
+powers one and \(2a\) and the power-sum bound.
+
+Define
+\[
+ \ell=\begin{cases}
+   0 & 4d\le m^2,\\
+   (m+2\sqrt{5d-m^2})/5 & 4d>m^2 ,
+ \end{cases}
+\]
+and
+\[
+ L=\max\{\ell^a,(d-f^2-w^2/4)_+^{1/a}\},\quad
+ F=2\left(\frac{\min(2f,m-\ell)}4\right)^a,\quad
+ W=4\left(\frac{\min(w,m-\ell)}4\right)^a .
+\]
+Then
+\[
+ \ell\le L_a^{1/a}\le L_1,\quad
+ L\le L_a,\quad F_a\le F,\quad W_a\le W .
+\]
+Indeed \(z=L_a^{1/a}\) satisfies \(L_2\le z^2\), so
+\(d\le z^2+(m-z)^2/4\). This gives the lower root test
+for \(\ell\). Also \(2F_2+W_2\le f^2+w^2/4\), giving the
+other bound on \(L_a\). The remaining estimates follow
+from the multiplicities.
+
+By \eqref{sunhalf:rot},
+\[
+ G_a=1+d-i+j+k=:G,\qquad B_a=1+d+2(j+k)=:H .
+\]
+The pressure bound \(B_a\le A_a^a\) and interpolation give
+\begin{equation}\label{sunhalf:jk}
+ j+k\le\tfrac12\left((1+m(d/m)^{a-1})^a-1-d\right).
+\end{equation}
+Further bounds come from the first powers. Put
+\(r=B_1,\ s=B_1^{10}\). Thus \(r\le U\) and
+\(A_a\le s\le(1+e)^a\). By \eqref{sunskew:trace},
+\[
+ \begin{split}
+ 4I_1&=r-s+2F_a-2W_a,\\
+ 4J_1&=r+s-2-2L_a+2F_a,\\
+ 4K_1&=r-s-2F_a+2W_a .
+ \end{split}
+\]
+Consequently
+\begin{equation}\label{sunhalf:single}
+ \begin{split}
+ i&\le2((U-1-L)/8)^a,\\
+ j&\le2((U+(1+e)^a-2-2L+2F)/8)^a,\\
+ k&\le4((U-1-L+W)/16)^a .
+ \end{split}
+\end{equation}
+The arguments are nonnegative on feasible data.
+Set
+\[
+ I=4(i/2)^{1/a},\qquad J=4(j/2)^{1/a},\qquad
+ K=8(k/4)^{1/a},\qquad P=(1+d+2(j-i))_+^{1/a}.
+\]
+These first three numbers bound \(2I_1,2J_1,2K_1\)
+from below. The pressure inequality
+\(1+d+2(j-i)=B_a^{10}\le(A_a^{10})^a\)
+gives \(P\le1+L_a-W_a\). Here \(A_a^{10}\) is positive,
+also directly from \(1+L_a-W_a\ge1-W>0\). This yields
+\begin{equation}\label{sunhalf:joint}
+ \begin{split}
+ J+K&\le U-\max(P,1+L-W),\\
+ I+J&\le U-\max(P,1+L)+2F,\\
+ I+K&\le U-H^{1/a}.
+ \end{split}
+\end{equation}
+Indeed the first two follow by subtracting
+\(B_1^{01}=1+L_a-W_a\) and \(B_1^{11}=1+L_a-2F_a+W_a\)
+from \(B_1\), respectively. The third follows by subtracting
+\(s\ge A_a\ge H^{1/a}\).
+
+For the \(C\) classes we have
+\(C_1^{10}=1+d+2(j-i)\) and \(C_1^{11}=1+d-2(i-k)\).
+Since \(C_1\le V\), this gives
+\[
+  Y_1\le Y=\tfrac14(V-1-d+2i-2k)_+,\qquad
+  Z_1\le Z=\tfrac14(V-1-d+2i+2k-4j)_+ .
+\]
+Define
+\[
+ Q=4(Z/4)^a,\qquad R=1+\delta+Q,\qquad
+ D=2(Y/2)^a .
+\]
+By multiplicity \(Z_a\le Q,\ Y_a\le D\), and
+\(X_a-Z_a=C_a^{10}=1+\delta\) gives \(X_a\le R\).
+We have the two upper bounds
+\begin{equation}\label{sunhalf:total}
+ C_a\le 1+\delta+2D+2Q,\qquad C_a\le H^a
+\end{equation}
+by summing the classes and by pressure monotonicity.
+
+
+\subsection{Two tests for a leading power}
+
+For \(A,t\ge0\) define
+\[
+ \Phi(A,t)=z^a+(A-z)_+^a,\qquad z=\max(t,A/2).
+\]
+This is the minimum of \(z^a+(A-z)_+^a\) over \(z\ge t\).
+It is convex in \((A,t)\) by joint convexity before
+minimization, and nondecreasing in each. For a list of
+nonnegative entries of total at most \(A\), with maximum
+\(b\le t\), its \(a\)-th power sum is at most \(\Phi(A,t)\).
+Indeed if \(b\le A/2\) use \(A b^{a-1}\). Otherwise use
+\(b^a+(A-b)^a\) and monotonicity on \(b\ge A/2\).
+
+Put \(\beta=\beta_0^a,\ \gamma=\gamma_0^a\). We require a
+lower estimate on \(\gamma\) in order to change time
+from \(T\) to \(aT\). Suppose a rectangle in
+\((d,\delta,i,j,k)\) is under consideration. Choose a
+number \(\tau\) in \(\{0.120,0.145,0.090,0.060\}\) and put
+\[
+ C=(1+a)\tau^{2-a},\qquad B=a\tau,\qquad
+ q(z)=z^2-Cz^a,\qquad b_*=0.97 .
+\]
+Thus \(q(z)/z\) has minimum \(-B\) at \(\tau\), and
+\(q''(z)=2-a(\tau/z)^{2-a}\) is positive for \(z>\tau\)
+and negative for \(0<z\le\tau/2\). In particular
+\[
+ p=q'(b_*)+B>0,\qquad
+ q_*=q(b_*)-b_* q'(b_*).
+\]
+For each \((r,n)=(i,2),(j,2),(k,4)\) define a function
+on the whole rectangle. If the maximum of \(r/n\) there
+is at most \(\tau/2\), take \(\mathcal L_n(r)=-n q(r/n)\).
+Otherwise take \(\mathcal L_n(r)=Br\). Both choices give
+a convex function on the rectangle.
+
+We claim
+\begin{equation}\label{sunhalf:lower}
+ C_2\ \ge\ p\beta+q_*+C(1+\delta)-\mathcal L,\qquad
+ \mathcal L=BG+\mathcal L_2(i)+\mathcal L_2(j)+\mathcal L_4(k).
+\end{equation}
+In fact take the list \(z_i=\beta_i^a\), so
+\[
+ \sum z_i^2=B_{2a}=C_2,\qquad
+ \sum z_i^a=B_2=1+\delta .
+\]
+The leading entry satisfies
+\(\beta\ge U^{-a}=(1+m)^{-2}>0.6\)
+by \(1\le B_2\le\beta_0 B_1\). Its contribution to
+\(\sum q(z_i)\) is bounded below by the tangent at \(b_*\).
+For the remaining entries of class \(00\) use \(-B(G-\beta)\).
+A class of total \(r\) with multiplicity bound \(n\)
+has each entry at most \(r/n\), so the sum of \(q\)
+there is at least \(-\mathcal L_n(r)\) by the decrease of
+\(q(z)/z\) up to \(\tau\) and the global minimum of that
+quotient. This proves \eqref{sunhalf:lower}.
+
+The output at time \(aT\) has
+\[
+ M'=C_a/\gamma-1,\qquad
+ L'_1=X_a/\gamma-1,\qquad
+ F'_1=Y_a/\gamma,\qquad W'_1=Z_a/\gamma .
+\]
+For output bounds \(m',e',f',w'\), take either upper
+bound \(A\) of \eqref{sunhalf:total} and set
+\[
+ t=\max\!\left\{\frac A{1+m'},\frac R{1+e'},
+                       \frac D{f'},\frac Q{w'}\right\}.
+\]
+For a bound on \(M'\) alone retain only the first term.
+Define
+\begin{align}
+ b&=\frac{\big(\Phi(R,t)+Y^2+Z^2/4-q_*
+                            -C(1+\delta)+\mathcal L\big)_+}{p},
+                                  \label{sunhalf:beta}\\
+ \mathcal T&=\Phi(G,b)+2(i/2)^a+2(j/2)^a+4(k/4)^a
+                                       -1-\delta . \label{sunhalf:last}
+\end{align}
+If \(\mathcal T<0\), all the selected output bounds hold.
+Indeed if \(\gamma\le t\), then \(X_2\le\Phi(R,t)\)
+by applying the list estimate to the \(a\)-th powers of
+the entries in class \(00\) of \(C\). Multiplicity gives
+\(2Y_2+Z_2\le Y^2+Z^2/4\).
+Using \eqref{sunhalf:lower} we obtain \(\beta\le b\).
+Applying the list estimate now to the \(a\)-th powers in
+class \(00\) of \(B\), and multiplicity to the other classes,
+gives \(1+\delta=B_2\le1+\delta+\mathcal T\), a contradiction.
+Therefore \(\gamma>t\), which suffices.
+
+For a fixed choice of the output requirements, of \(A\)
+and of \(\tau\), the function \(\mathcal T\) is convex
+on the rectangle. In fact \(G,H\) are affine,
+\(Y,Z,Q,R,D,t,\mathcal L\) are convex, and
+\(\Phi\) is convex and nondecreasing in both arguments.
+Here all rectangles used have \(G>0,\ H>0\), as is also
+immediate from \eqref{sunhalf:single} with the displayed
+range of \(m\). Thus testing all corners suffices.
+The same choices are used at every corner of a given test.
+
+\subsection{Integer verification}
+
+All entries of the table except the last column are in units
+of \(10^{-5}\). A triple denotes the bounds on
+\(L_1,F_1,W_1\), with a dash for the unrestricted input or
+no extra output condition. A row with an output triple permits
+the alternative \(M'\le0.257\) with no condition on the three
+classes. A nonzero lower endpoint \(l\) uses \(M\ge l\)
+and \(X_H(T)\le1/2\), hence
+\(d\ge 2(1+l)^2/3-1\). Other rows require just the input
+bounds. Write
+\[
+    D_1=(15000,5300,2800),\qquad D_2=(15000,6200,4000).
+\]
+The last column counts the boxes visited, including the initial
+box and all discarded boxes.
+\[
+\begin{array}{rrcrcr}
+ l&m&\text{in}&m'&\text{out}&\#\\ \hline
+ 25700&26247&-&26600&D_1&75\\
+ 26247&26521&-&26600&D_1&77\\
+ 26521&26658&-&26600&D_1&75\\
+ 26658&26726&-&26600&D_1&61\\
+ 26726&26760&-&26600&D_1&45\\
+ 26760&26795&-&26600&D_1&77\\
+ 0&26600&D_1&26000&D_2&2785\\
+ 0&26000&D_2&25700&-&215\\
+ 0&25700&-&25600&-&441\\
+ 0&25600&-&25500&-&335\\
+ 0&25500&-&25300&-&323\\
+ 0&25300&-&24900&-&309\\
+ 0&25000&-&24000&-&583\\
+ 0&24000&-&22500&-&171\\
+ 0&23000&-&20500&-&203\\
+ 0&21000&-&18800&-&17\\
+ 0&19000&-&17400&-&3
+\end{array}
+\]
+
+
+Here is the verification procedure, implemented in
+\texttt{check\_sun\_half.py}. Start with the interval for
+\(d\) just given and \eqref{sunhalf:d}, and \([0,1]\)
+for each of \(i,j,k\). These latter bounds follow already
+from \eqref{sunhalf:single}. On each visit compute
+\(\ell,L,F,W\) using the lower endpoint of \(d\), discarding
+if \(\ell>e\). Reduce the three upper endpoints by
+\eqref{sunhalf:single}. Take \(P\) at low \(d,j\)
+and high \(i\), and \(H\) at low \(d,j,k\), to obtain upper
+bounds on the right sides of \eqref{sunhalf:joint}. In
+\eqref{sunhalf:jk} take high \(d\) in the positive term
+and low \(d\) in the negative one. Discard if any of these
+four inequalities fails already at the lower endpoints
+on its left. For each variable on a left side, with the
+other one at its lower endpoint, solve for an upper
+bound and reduce its upper endpoint accordingly.
+Discard empty intervals throughout.
+
+Use \eqref{sunhalf:d} with the current endpoints of \(d\)
+to enclose \(\delta\), and test the resulting 32 corners
+as above. If no allowed test succeeds, bisect the longest of
+the \(d,i,j,k\) intervals in that order of preference, using
+a common midpoint rounded down. Visit both children.
+No bisection is needed at widths all below \(10^{-10}\).
+
+For rounding, use multiples of \(1/S\) with \(S=10^{16}\).
+The lower and upper exponents for the power \(a\) are
+\[
+        \frac{\lfloor 2^{26}\sqrt2\rfloor}{2^{26}},
+        \qquad \frac{\lfloor 2^{26}\sqrt2\rfloor+1}{2^{26}}.
+\]
+Use the bits of the fractional part as in the proof of
+Theorem~\ref{suntilttest:criterion}, rounding each square
+root and multiplication outwards. The \(1/a\)-power
+is a square root of the \(a\)-power. In
+\eqref{sunhalf:d} and \eqref{sunhalf:jk} first round \(z=d/m\)
+down or up respectively, then use \(z^{a-1}=z^a/z\)
+at that rounded argument, with value zero at zero.
+The coefficients \(C,B\) are bounded by the same operations
+using \(\tau^{2-a}=\tau^2/\tau^a\). For \(p,q_*\) use
+lower bounds from
+\[
+ p=2b_*-aC b_*^{a-1}+B,\qquad
+ q_*=-b_*^2+(a-1)C b_*^a .
+\]
+In \eqref{sunhalf:beta} take a lower \(C\) in the subtracted
+term and upper estimates for \(\mathcal L\) and all the
+positive costs. In \(\Phi\) with upper inputs use the maximum
+of the second input and the upward rounded half of the first,
+which can only increase the cost. Test an upper bound in
+\eqref{sunhalf:last} by strict integer comparison.
+These directed operations preserve the enclosures by the
+monotonicities above.
+
+\begin{proof}[Proof of Theorem~\ref{sunhalf:test}]
+At \(T=h\), \(A_2\le A_1\) and \(A_2\le1+M^2\).
+Hence
+\[
+         M\le X_H(h)\le 1/2,\qquad
+              \frac{2M}{1+M^2}\le 1/2 .
+\]
+It follows that \(M\le2-\sqrt3<0.26795\).
+If \(M>0.257\), use one of the first six rows and at
+most the next two, until \(M\le0.257\).
+The last nine rows then give \(M\le0.174\). At each step
+the time changes by the factor \(a\), with the common volume
+normalization readjusted for the new input, so the ratios
+are unchanged by the normalization. At the last time
+\(X_H(T)\le(1.174)^2-1<2/5\). Apply
+Theorem~\ref{suntilttest:criterion}.
+\end{proof}
+
+This certificate bounds the ratios after a successful test.
+The initial inequality on the actual pure theory still
+requires a separate argument.

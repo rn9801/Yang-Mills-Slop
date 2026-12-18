@@ -1,0 +1,405 @@
+\subsection{A uniform inverse moment with a moving cutoff}
+\label{magfinite:section}
+
+There is also a quantitative estimate on the original
+measures at finite \(g\). Work with the hypotheses of
+Theorem~\ref{maglow:thm}.
+
+\begin{theorem}\label{magfinite:thm}
+For all sufficiently small \(g\), uniformly over the
+continuum hierarchies,
+\begin{equation}\label{magfinite:bound}
+       \int_{[0,1]}\frac{\dd\sigma_g(u)}
+                          {(u+g^{1/11})^4}\le C .
+\end{equation}
+In particular \(\sigma_g([0,u])\le C(u+g^{1/11})^4\)
+for \(0\le u\le1\), and
+\(D_g(Y)-K_g\le C |Y|^{-5}\) for
+\(1\le |Y|\le g^{-1/11}\).
+\end{theorem}
+
+This time we use the original off-diagonal stresses
+of \eqref{sunstress:T}, with the scalar density
+\(S_g\) of Section~\ref{magtri:section}. Write
+\[
+      U^g_{ij}(f)=\mathcal T_{ij}(f(g^2\,\cdot)),
+                       \qquad i\ne j ,
+\]
+and use any joint limit of Theorem~\ref{sununiform:ward}.
+Index the axes by \(0,1,2\). In a sum over \(i\ne j\)
+write \(l\) for the remaining axis.
+
+\begin{lemma}\label{magfinite:ward}
+There are real numbers \(a_g\) bounded uniformly such
+that for smooth \(f,F\) in balls of radius \(1/16\)
+with center separation \(R\), \(1\le R\le 2g^{-1/11}\),
+\begin{align}
+ \left|\,\Cov(S_g(\partial_0\partial_1\partial_2 f),S_g(F))
+   -2a_g\sum_{i\ne j}
+      \Cov(U^g_{ij}(\partial_i^2\partial_l f),S_g(F))
+                          \,\right|
+                       \le C g(1+R)^3 .             \label{magfinite:wardest}
+\end{align}
+The constants are uniform on bounded smooth profile
+sets after translation to their centers. For any two
+fixed separated boxes the \(U^g_{ij}\) pair on bounded
+smooth test sets is \(O(1)\).
+\end{lemma}
+
+\begin{proof}
+We give the accuracy and placement details. Use the
+two types of ordinary physical marks, scalar and shear.
+Their replacements before integration of the massive
+variables are those of \eqref{magpair:minus} and of
+the proof of \eqref{shearflow:minus}. For arbitrary
+profiles remove deterministic constants separately
+as in the scalar proof. The partition of unity and
+reflected difference estimates there work for the
+mixed pair as well. They use the single-letter
+difference norms \(O(g^{68})\), crude short
+suprema \(g^{-3}\) per unscaled piece and at most
+\(C g^{-6}\) pieces per slot. Thus the replacement
+error is \(O(g^{20})\). At the scalar entrance use
+the bound \(C g^{-9-1/10}\) on \eqref{magpair:minus}.
+For the shear even the per-anchor bound \(g^{-2}\)
+times fixed losses gives \(C g^{-8-1/10}\) after
+summing. This estimate does not need radial tests
+or a pointwise cancellation of linear terms.
+
+At the entrance take weight \(2g^{12}\) and the
+tilt \(\pm g^{38}\) for the conditional comparison
+of \eqref{magpair:step}. One may use the two marks
+together in \eqref{sunresp:conditional} and
+\eqref{shearflow:conditional}. Indeed in the marked
+bulk calculation a connected family of at most \(120\)
+vertices cannot meet two distinct supports. In
+the absolute tail and deletion estimates only the
+maximum per-anchor marked norm is used, with the
+distinct profiles separated by at least a fixed
+positive distance in gauge units. The weight here
+is no larger than that allowed for the shear.
+Set aside its deterministic constants also, including
+any profile-dependent vacuum term, before extending
+by masks. These are bounded by the same crude
+\(C g^{-9-1/10}\) bound as for the scalar. The proof
+of Lemma~\ref{shearflow:entrancemark} of the
+weight-four test uses the sum at constant external
+profile and applies unchanged. We get the scalar
+coefficient \(k_S=\kappa_{g,n}\) of
+Section~\ref{magpair:section} and the shear coefficient
+\(k_T=1+o(1)\) of Lemma~\ref{shearflow:entrancemark}.
+The latter is common to the three components by
+signed permutations.
+
+Use a tile of side \(M\le C(1+R)g^{-2}\), rounded
+and aligned as in Section~\ref{magtri:section}.
+For a fixed last coupling window the side can be
+chosen with all placements away from the boundary
+by the necessary margins. The divisibility choices
+for \(A\) of \eqref{shearflow:lift} still fit, since
+\(R\le 2g^{-1/11}\). The mirror error per tile there
+is now \(O((1+R)^3 g^{75})\). The pressure comparison
+at the entrance costs \(O((1+R)^3 g^{39})\) per
+tile. Thus by the single and pair argument of
+\eqref{magpair:step}, after division by the tilt
+the adjacent errors are \(O(g(1+R)^3)\), including
+the quadratic tilt cost \(O(g^{38-36-2/5})\).
+The product of two mean errors fits this bound
+since \(g(1+R)^3=o(1)\).
+
+Next replace the prescribed scalar and shear by
+\(k_S B_g\) and \(k_T T^g_{ij}\), respectively.
+The differences have zero tests as in the proof
+of Lemma~\ref{magtrace:pairs}, the latter at
+nonnegative indices only. To make its argument
+quantitative take \(p_b=54\) as justified in
+Section~\ref{magvac:section}. For each insertion
+with zero tests originating at level zero divide
+its level \(i\) list by \(h_i=L^{-i/2}=g/y_i\).
+The resulting coefficients have the same bounds
+as the undivided general marks by
+\eqref{magtrace:gain}. For the comparison at \(i\)
+divide its outgoing list and its constant also by
+\(h_i\), before moving to the next comparison.
+This is a linear calculation with a uniformly
+bounded input in the specified coefficient norms.
+In particular no division of a remainder estimate
+by \(h_i\) is needed. At input coupling \(y=y_i\)
+take weights \(2 y^{12}\) and tilt \(\pm y^{36}\).
+The per-tile pressure costs in the proof of
+\eqref{magpair:step} are bounded by
+\[
+           C(1+R)^3(g^{39}+ y^{54-6}).
+\]
+For the second term use the open cubes and exceptional
+fraction of Section~\ref{magvac:section} with \(y\)
+in place of \(\eta\). The increased divisibility
+\(4 B_i H_i\), \(H_i\asymp y^{-64}\), fits even at
+the first step, since \(B_i=y^2/g^2\) and
+\(M B_i H_i=O(g^{-67})\). The tilt cost after
+division is \(O(y^{36-32-2/5})\). This gives adjacent
+errors \(O((1+R)^3 y^3)\) for the normalized single
+and pair comparisons. For the product of mean errors
+one can use that same estimate when the bound is
+at most one. For larger bounds use the refinement
+below.
+
+Indeed for a single comparison the tile need include
+only one placement. Its bound thus holds without
+the factor \((1+R)^3\). The single-letter shifts
+are exactly the same since the laws are the actual
+ones, with the same observation grid. Such smaller
+tiles can be centered at that placement, with a
+bounded number of extra mesh units to align the
+origin. Thus the product of the two mean errors
+is \(O(y^6)\) in all cases. Without normalization
+a pair comparison involving at least one vanishing
+mark costs at most \(C(1+R)^3 h_i y_i^3\).
+Sum up to a fixed small last coupling window and
+use the suprema there, again with at least one
+factor \(h_j\). This gives \(O((1+R)^3 g)\) for
+the replacements. The fixed-box bound of the lemma
+also follows, by the same estimates without the
+vanishing factor up to a fixed last window.
+
+Finally use the score calculation in
+Lemma~\ref{magtrace:pairs} with the vector having
+components \(v_j=\partial_i\partial_l f\), where
+\(i,l\) are the two axes different from \(j\).
+All diagonal strain coefficients equal
+\(\partial_0\partial_1\partial_2 f\).
+The score comparison itself costs
+\(O((1+R)^3(g^{39-34}+g^{34-32-2/5}))\).
+Its difference from the strain mark has the vector
+zero tests, so the quantitative estimate just proved
+also applies. Since \(\tr T^g=-B_g/2\), this gives
+\eqref{magfinite:wardest} with \(a_g\) any limiting
+value of \(k_S/k_T\) on the joint subsequence at
+fixed \(g\). These constants are bounded by the
+entrance formulas. One can always extract them
+without changing the joint limit.
+\end{proof}
+
+\begin{lemma}\label{magfinite:mixed}
+For the off-diagonal mixed pair at finite \(g\)
+there is a common measurable function \(b_g\) with
+\begin{align}
+ C_{U^g_{ij}S_g}(Y)&=
+          \partial_i\partial_j\int G_u(Y)b_g(u)
+                                     \,\dd\sigma_g(u),
+                                  \qquad Y\ne0,\ i\ne j,
+                                               \label{magfinite:mix}\\
+            \int e^{-u}|b_g(u)|^2\,\dd\sigma_g(u)&\le C .
+                                               \label{magfinite:L2}
+\end{align}
+The integral before differentiation is understood
+away from the origin. The constant is uniform in \(g\).
+\end{lemma}
+
+\begin{proof}
+We prove the angular assertion, since rotation
+covariance of the ordinary sector alone would not
+justify applying the tensor formula to a mixed pair.
+
+Use time \(0\) and write \(C=C_{U^g_{12}S_g}\).
+The argument of \eqref{magtrace:spectral} applies
+to the two letters. At this fixed \(g\) the bounds on
+\(\{E+|p|\le R\}\), \(R\ge1\), for their diagonal
+measures are \(C_g R^{6+2\rho_0}\) and \(C_g R^2\),
+respectively. The first follows by the same mollifier
+argument using \eqref{sunstress:many} with
+\(\rho_0=1/100\), and the second by
+\eqref{sunlor:uv}. For the scalar the measure is
+\[
+     \rho=K_g\delta_{P=0}+\int\lambda_u\,\dd\sigma_g(u).
+\]
+The mixed transform measure is \(f_C\rho\) with
+\(\int_{E+|p|\le R}|f_C|^2\dd\rho\le C_g R^{6+2\rho_0}\).
+Thus the mixed transform is on the cone and extends
+to the tube used in Theorem~\ref{magtrace:thm}.
+Every signed axis image uses another such component,
+up to sign, with the same bounds.
+
+The angular argument of that theorem now gives a
+finite-dimensional space \(\mathcal V\) spanned by
+\(C(QY)\), \(Q\in SO(3)\). Indeed one can use seven
+in place of six in the growth estimate on imaginary
+angles, hence degree at most \(98\) on each sphere.
+Only the finitely many original radial coefficients
+are needed in the span. By the interpolation at
+imaginary angles in that proof, every \(F\in\mathcal V\)
+has a transform by \(f_F\rho\) on \(t>0\), with
+\[
+          \int_{E+|p|\le R}|f_F|^2\,\dd\rho
+                             \le C_{F,g}R^{6+2\rho_0}.
+\]
+Only bounded boosts and spatial rotations are used
+in this estimate. The functions \(f_F\) are linear
+in \(F\) by uniqueness.
+
+Here are details showing that the densities on the
+shells are polynomials of degree at most two. Set
+\(D_0=\diag(1,i,i)\) and let \(\pi(Q)F(Y)=F(Q^{-1}Y)\)
+on rotations. This action on the spherical harmonics
+extends by the same polynomial formulas to complex
+rotations, keeping the radial coefficients fixed.
+For \(L\) a proper orthochronous Lorentz transformation
+put \(Q_L=D_0 L D_0^*\). Continuation along a single
+imaginary rotation in a time-space plane and spatial
+rotation covariance of the transform variables give
+\[
+                 f_{\pi(Q_L)F}(P)= f_F(L^t P).
+\]
+Indeed the exponent is \(-P^tD_0^*Y\), so the
+measure is pushed by \(L^{-t}\), preserving \(\rho\).
+Successive such transformations suffice, and
+\(\mathcal V\) is invariant under the continuation
+by finite dimensionality.
+
+For almost every shell off the origin the evaluation
+functionals \(\ell_P(F)=f_F(P)\) can be represented
+equivariantly. Use a basis and the group Fubini
+argument in Theorem~\ref{magtrace:thm}. In particular
+the functional at a base point is invariant under
+the stabilizer of \(D_0^*P\) acting by the corresponding
+\(Q_L\), since \(Q_L^{-1}D_0^*P=D_0^* L^t P\).
+Extend the functional to the ambient finite sum of
+harmonic spaces with radial multiplicities by zero on
+an invariant complement. Such a complement is obtained
+by averaging an inner product over the real rotations,
+then using invariance of the complement under imaginary
+rotation by continuation.
+
+On the space of homogeneous harmonic polynomials of
+degree \(d\) each invariant functional is a multiple
+of evaluation at \(D_0^*P\). For a timelike base point
+at rest this is the one-dimensional axisymmetric
+subspace, by rotations about the axis. More explicitly,
+an invariant homogeneous polynomial depends only on
+the axial coordinate and the squared length, and
+harmonicity leaves one free coefficient. For a null
+base point use an isotropic basis \(e,f,h\) for the
+complex bilinear Euclidean form, with
+\(e=D_0^*P,\ e\cdot f=1,\ h^2=1\) and all other
+pairings zero. In the coordinates
+\(Z=\xi e+\zeta f+\omega h\), invariance under null
+rotations annihilates the polynomial by
+\(\zeta\partial_\omega-\omega\partial_\xi\), up to
+a nonzero scalar on this generator. At \(\zeta\ne0\)
+move \(\omega\) to zero by this flow. Thus the
+invariants are polynomials in \(\zeta\) and
+\(Z^2=2\xi\zeta+\omega^2\), initially allowing
+negative powers of \(\zeta\). At \(\zeta=0\) with
+\(\omega\) arbitrary, polynomiality excludes negative
+powers. Among the homogeneous monomials
+\(\zeta^{d-2k}(Z^2)^k\), harmonicity leaves just
+\(k=0\), by the Laplacian on each monomial.
+In both cases the same dimension holds for invariant
+functionals by the nondegenerate invariant bilinear
+spherical integral on harmonic polynomials. Evaluation
+is nonzero and invariant. This proves the assertion,
+also at any conjugate base point.
+
+Transport from the base point now expresses \(f_C(P)\)
+on almost every shell as a sum of homogeneous harmonics
+in \(D_0^*P\). If the largest nonzero degree \(d\)
+there is at least three, its leading polynomial is
+nonzero on an open arc of \(P=(1,\mathbf n)\) with
+\(|\mathbf n|=1\). Indeed a homogeneous polynomial
+vanishing on those null vectors vanishes also on
+the opposite cone and is divisible by \(E^2-|p|^2\)
+by division in \(E\). A nonzero harmonic in \(D_0^*P\)
+cannot have this factor, by the homogeneous harmonic
+decomposition. On this arc the shell square integral
+up to \(E+|p|\le R\) grows at least as \(c_u R^{2d+1}\),
+by integrating in the radial spatial momentum.
+Fatou's lemma after division by \(R^7\) contradicts
+the preceding bound if this occurs on a positive
+measure of shells. Hence only degrees at most two
+remain, including on any nonzero null shell.
+
+The two spatial reflections for \(C\) now force
+\(f_C(P)=-p_1p_2 b_g(u)\), since it is odd in
+each of \(p_1,p_2\). They remove a possible origin
+term as well. The coefficient may be taken measurable
+by averaging over \(1\le p_1,p_2\le2\) on each shell.
+The same restriction shows local square integrability
+in mass and at most polynomial growth of the integrated
+square at fixed \(g\). Thus differentiation of the
+radial transform gives \eqref{magfinite:mix} for
+\(i=1,j=2\) at positive time. Time reversal and
+continuity off the origin give the formula everywhere
+there, and signed coordinate permutations give it for
+the other components. Alternatively the mixed cone
+transforms in the three time directions give the
+continuous versions directly.
+
+For the uniform estimate take a smooth radial
+probability mollifier of radius \(1/32\) in gauge
+units at center separation \(1/2\) in time.
+Its multiplier on the cone is real and at least
+one. In fact its power series is a series in
+\(E^2-|p|^2\) with nonnegative coefficients and
+constant one, by radial integration. By
+Lemma~\ref{magfinite:ward} the reflected diagonal
+stress pairing for these two profiles is uniformly
+bounded. Use \eqref{magtrace:L2} with the positive
+weight \(e^{-E/2}\) times the squared multiplier.
+On \(1\le p_1,p_2\le 2\) the integral of
+\(e^{-E/2}p_1^2p_2^2\) against \(\lambda_u\) is
+at least \(c e^{-u}\). This proves
+\eqref{magfinite:L2}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{magfinite:thm}]
+Take nonnegative smooth \(F\) of integral one supported
+in a ball of radius \(1/16\) about zero. Use its translate
+\(f_R\) to the point \(R(1,1,1)^t/\sqrt3\) for
+\(10\le R\le U=g^{-1/11}\). Write
+\[
+ w_R(u)=-R^4\int f_R(Y)F(Z)
+       \,\partial_0\partial_1\partial_2 G_u(Y-Z)
+                                         \,\dd^3Y\,\dd^3Z .
+\]
+This is positive. At \(X=Y-Z\) the negative derivative
+is
+\[
+ \frac{X_0X_1X_2}{4\pi |X|^7}e^{-z}
+                 (15+15z+6z^2+z^3),\qquad z=u|X|.
+\]
+In the mixed term of \eqref{magfinite:wardest}
+the sum of the differential operators after using
+\eqref{magfinite:mix} is
+\(2\partial_0\partial_1\partial_2\Delta\).
+On the separated supports \(\Delta G_u=u^2G_u\).
+The constant \(K_g\) drops out, so
+\[
+    \left|\int w_R(u)(1-4a_g u^2 b_g(u))
+                                    \,\dd\sigma_g(u)\right|
+                         \le Cg R^7 .
+\]
+Let \(W(u)=\int_{10}^U R^3 w_R(u)\,\dd R\).
+The displayed kernel gives
+\[
+       W(u)\ge c (u+1/U)^{-4}\quad(0\le u\le1),
+              \qquad u^4 W(u)\le C e^{-u}\quad(u\ge0).
+\]
+For example bound \(w_R\) from below by \(c e^{-2uR}\)
+and from above by \(C(1+uR)^3 e^{-uR/2}\), and
+integrate, taking \(U\ge20\).
+Put \(I=\int W\,\dd\sigma_g\). Integration of the
+error gives at most \(CgU^{11}=C\). By
+Cauchy--Schwarz and \eqref{magfinite:L2},
+\[
+ I\le C+C I^{1/2}
+        \left(\int u^4 W(u)|b_g(u)|^2
+                                    \,\dd\sigma_g(u)\right)^{1/2}
+       \le C+C I^{1/2}.
+\]
+This proves \eqref{magfinite:bound}. For the pair
+bound use \(e^{-u|Y|}(u+1/U)^4\le C|Y|^{-4}\) when
+\(|Y|\le U\). The part above unit mass costs
+\(O(e^{-|Y|/2})\) for \(|Y|\ge1\), by the uniform
+Laplace bound at distance \(1/2\) in
+Theorem~\ref{maglow:thm}.
+\end{proof}

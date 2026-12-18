@@ -1,0 +1,208 @@
+\section{A joint limit of the pressure per spatial area}
+\label{arealimit:section}
+
+This section requires no large-box smallness condition.
+Use either the pure theory of
+Proposition~\ref{sunentropy:analytic} or the coupled theory
+of Theorem~\ref{higgsheat:theorem}. The physical units are
+those of the respective statements. Denote the log
+partition functions with their indicated volume subtractions
+by \(Q_a\), where \(a\) is the spacing, and their limit by
+\(Q\). Write \(S_{a,\mathcal X}\) for a relative trace on
+the spatial section \(\mathcal X\) of area \(A\), and
+\(S_{\mathcal X}\) for its fixed-section continuum limit.
+
+\begin{theorem}\label{arealimit:theorem}
+The number and function
+\[
+ p=\inf_{u,v,w>0}\frac{Q(u,v,w)}{uvw},\qquad
+ f(t)=\inf_{v,w>0}\frac{Q(t,v,w)}{vw}-tp
+\]
+are finite, and \(f\) is nonnegative, decreasing in the
+non-strict sense, convex and continuous for \(t>0\).
+For \(t_a\to t>0\), along arbitrary approximating sections
+with both sides tending to infinity,
+\begin{equation}\label{arealimit:joint}
+ \lim_{a\to0}\frac1A\log S_{a,\mathcal X}(t_a)
+     =f(t)=\lim_{\min\mathcal X\to\infty}
+                    \frac1A\log S_{\mathcal X}(t).
+\end{equation}
+Both convergence assertions are locally uniform in time.
+In particular \(f_a(t_a)\to f(t)\) with \(f_a\) as in
+\eqref{arealocal:pressure}. The microscopic bulk pressures
+after the same volume subtractions converge to \(p\).
+\end{theorem}
+
+\begin{proof}
+We first establish an estimate on grids. In the coupled
+case take \(b=2h_0 L^{-d}\). In the pure case write
+\(a=y^2 L^{-n}\) with \(y\) in a fixed sufficiently small
+interval \([y_0/\sqrt L,y_0]\) and use
+\(b=2h_0 y^2 L^{-d}\). Here \(h_0\) is a sufficiently
+large fixed power of two and \(d\) is any sufficiently
+large fixed integer. Thus \(b\) may depend on \(a\),
+with its upper bound tending to zero as \(d\) increases.
+For any \(t_0>0\), whenever \(u,v,w\) are multiples of
+\(b\) and at least \(t_0\), we have at sufficiently
+small \(a\)
+\begin{equation}\label{arealimit:grid}
+   0\le 2Q_a(u,v,w)-Q_a(2u,v,w)\le C_{t_0}vw .
+\end{equation}
+The constant may depend on \(d\) and does not depend on the upper
+end of the periods.
+
+Here are details of the uniformity used in this estimate.
+Apply the area bound \eqref{sunpatch:area} to two opposite
+planes in the \(u\) direction, using separation \(t_0/2\).
+The proof of that bound applies to the indicated rectangles.
+Indeed choose patch radius below \(t_0/100\), and take
+all comparison levels \(m\) in \eqref{sunpatch:rare} at
+least \(d\), increasing the initial threshold \(d\) if
+necessary. The local meshes fit the whole rectangle.
+At each level \(l\ge m\) the three tile counts of side
+\(h_0\) in native units are even. In the reflected
+ordinary test \eqref{odd:ordinary}, use their product
+for \(M_{\rm t}\) and \(h_0^3 M_{\rm t}\) for the number
+of sites. The penalty, numerator estimate and denominator
+restriction there are per tile or per site and have no
+aspect-ratio dependence. The shortest side dominates
+the local ranges since it is at least \(t_0\) in physical
+units. Thus one uses the direct reflected test throughout,
+including the bare tail test, with no use of
+\eqref{sunpatch:slab} at a growing transverse period.
+For the pure case use the same changes as in
+Corollary~\ref{sunpatch:pure}, uniformly over the compact
+interval of \(y\). The subsequent local exchange and
+boundary covering in the proof of \eqref{sunpatch:area}
+require only these patch estimates, the stipulated
+separation and a fixed number of colors of covering
+boxes. Consequently the information is at most
+\(C_{t_0}vw\). The finite-cutoff affinity argument of
+Proposition~\ref{suninfo:planes} bounds
+\(\log S_{a,(v,w)}(u)\) by that information. The
+left-hand difference in \eqref{arealimit:grid} is
+\(2\log S_{a,(v,w)}(u)-\log S_{a,(v,w)}(2u)\), giving
+the estimate.
+
+Write \(q_a(u,v,w)=Q_a(u,v,w)/(uvw)\) and put
+\[
+       p_a=\inf q_a,\qquad
+       p_a(t)=\inf_{v,w}q_a(t,v,w)
+\]
+on the microscopic grid, using periods of at least two
+steps. By monotonicity these infima can be evaluated by
+successive doublings along any cofinal grid. Dividing
+\eqref{arealimit:grid} by twice the volume and telescoping
+in the relevant directions gives, for the indicated
+periods \(t,r\),
+\begin{equation}\label{arealimit:sandwich}
+ \begin{split}
+   0&\le q_a(r,r,r)-p_a\le C_{t_0}/r,\\
+   0&\le q_a(t,r,r)-p_a(t)\le C_{t_0}/r .
+ \end{split}
+\end{equation}
+Even for non-grid \(v,w\ge r\) the first line gives
+\(0\le\inf_u q_a(u,v,w)-p_a\le C_{t_0}/r\)
+by taking \(u=r\) and monotonicity.
+
+For fixed grid choice \(d\) take \(r\) the upward
+rounding of a large fixed \(R\) to \(b\mathbb N\).
+The fixed-box limits of \(Q_a\) apply uniformly on
+compact subsets, including for this rounding. By
+monotonicity and the first line of
+\eqref{arealimit:sandwich}, \(p_a\) is bounded below,
+and its limit is \(p\) on letting \(R\to\infty\).
+Indeed the limsup is bounded by each fixed-box pressure,
+and the liminf by \(p-C_{t_0}/R\). This proves also that
+\(p\) is finite. The same comparison with the second line
+gives, for a converging sequence of multiples \(t_a\)
+of \(b\) with limit \(t>t_0\),
+\[
+      q_a(t_a,v,w)\ \longrightarrow\
+                    \inf_{v',w'>0}\frac{Q(t,v',w')}{t v'w'}
+                 \quad(\min(v,w)\to\infty).
+\]
+The limiting right side times \(t\) is convex in \(t\),
+being the decreasing limit along growing squares of
+the log power sums divided by the area. It is finite
+by the bulk bound and hence continuous. Now bracket
+arbitrary \(t_a\) by the neighboring multiples of \(b\)
+using monotonicity of \(q_a\), passing to further
+subsequences for the two rounding limits if necessary.
+Sending the fixed \(d\) to infinity after these limits
+gives the same assertion at arbitrary times.
+
+The identity
+\[
+     A^{-1}\log S_{a,(v,w)}(t_a)
+         =t_a\big(q_a(t_a,v,w)-\inf_u q_a(u,v,w)\big)
+\]
+proves the first equality of \eqref{arealimit:joint}.
+Its second equality follows directly from the analogous
+continuum identity and monotonicity, using
+\eqref{sunentropy:spectrum} or its coupled counterpart
+for the infimum over time. This argument also proves
+convergence of \(f_a\) by taking arbitrarily large
+sections at each spacing. Convexity and monotonicity of
+the relative log traces give the remaining assertions.
+\end{proof}
+
+\begin{corollary}\label{arealimit:asym}
+Let \(a_{\rm UV}\) be the coefficient of
+\eqref{sunheat:thermal} or \eqref{higgsheat:thermal},
+as appropriate. Then \(f(t)\sim a_{\rm UV}/t^2\)
+as \(t\downarrow0\). In the pure case under the
+hypothesis of Theorem~\ref{sunrate:theorem},
+\[
+        f(t)=\sum_{M_j<\beta}
+             \frac{a_j(1+tM_j)e^{-tM_j}}{2\pi t^2}
+                      + O(e^{-\beta t})
+\]
+at large \(t\), with the notation and thresholds of
+\eqref{precise:ratio}. In particular the thermal rate
+of the limiting area pressure then equals \(\mathfrak m_H\).
+\end{corollary}
+
+\begin{proof}
+The first assertion follows by taking the spatial limit
+in the uniform small-time estimates. For the second choose
+\(\beta/2<c<\mathfrak m_H\). The two-direction excess
+of \eqref{longsec:square}, with shorter side \(t\),
+gives
+\[
+        Q(t,2t,2t)-4t^3 p =4t^2 f(t)+O(e^{-2ct}).
+\]
+Together with \eqref{longsec:cube} this implies
+\(\log(1+X_H(t))=8t^2 f(t)+O(e^{-2ct})\).
+Use \eqref{precise:ratio}.
+\end{proof}
+
+\para{Entropy at fixed energy density}
+Define \(s(e)\) at \(e>0\) by the formula of
+Section~\ref{arealocal:entropy} for the continuum periodic
+levels. The limsup in that formula is a limit and
+\[
+         s(e)=\inf_{t>0}\{te+f(t)\}
+                  =\lim_{a\to0}s_a(e).
+\]
+The entropy supremum divided by area has this same limit
+in the joint regime of \eqref{arealimit:joint}. Indeed use
+the finite-section variational argument in the proof of
+Proposition~\ref{arealocal:rate}. The minimizers for fixed
+\(e>0\) are confined to a common compact subinterval of
+\((0,\infty)\) once the area is large and the spacing small.
+The test at time one bounds them above. For the lower
+bound use the small-time divergence just proved, first
+choosing a single sufficiently small positive comparison
+time and then using monotonicity for all shorter times.
+The convergence of the infima follows by local uniformity,
+also at non-mesh times by monotonic bracketing.
+The same two bounds in the proof of \eqref{arealocal:dual}
+therefore give
+\[
+   \limsup_{t\to\infty}\frac{-\log f(t)}{t}
+      =\left(\liminf_{e\downarrow0}
+                \frac{s(e)}{e\log(1/e)}\right)^{-1}.
+\]
+This does not exchange the large-time rate with the
+cutoff limit.

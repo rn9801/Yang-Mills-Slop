@@ -1,0 +1,962 @@
+\section{The exact residual density in arbitrarily large volumes}
+\label{fullres:section}
+
+We give a version of the reduction of
+Section~\ref{sunheavy:section} in which no exceptional configurations
+are discarded. This permits additional pure gauge integrations in
+unbounded volumes. The issue here is the marginal of the measured
+residual links themselves. Integrating a density on a small-field
+event of high probability on the comparison rectangles would not
+give a representation of this marginal uniform in the periods.
+
+Take \(q>2,\ H=SU(q-1)\), zero sources, and the choices of
+Theorem~\ref{sunheavy:entry}, with
+\(0<\eps_0<\eps/2\). We may decrease the allowed upper bound on
+\(\alpha\) by a constant depending on the fixed orders, before
+choosing \(\nu\). Write \(g=g_*,\ r=g^\nu,\ t=g^{1-\eps}\)
+for the parameters at mesh one and
+\[
+         t_x=\theta x^{1-\eps_0}
+\]
+for the pure gauge threshold of \eqref{sunbridge:scales}.
+In particular \(t_g/t\) tends to zero by a power. Start with
+the actual law of Theorem~\ref{sungas:theorem} at mesh one at
+any depth \(n\), including the fixed-torus limit. Use the
+measurement of \(V\) in \eqref{odd:coset} and \eqref{odd:outside}.
+The scalar directions are removed by site gauges. Haar
+disintegration in the first column of each link uses
+probability Haar on its residual factor on both branches.
+
+There is a reason for changing the clipping of very large
+plaquettes for the first few pure steps. A scalar of nearly zero
+norm pays an energy of order \(t r^2\) in the original clipped
+base. An arbitrary change of frame there need not control an
+order-one defect on a residual link. We will use only a
+truncated residual length in the cost of such plaquettes.
+
+For a cap \(a\), with \(x^{2\nu}\le a\le a_{\max}=2\sqrt q\),
+put
+\[
+        s^a=\min(s,a),\qquad
+        k^a(V_p)=\min(1,a/s)\, k_H(V_p),
+           \qquad s=c_H(V_p).
+\]
+Use the multiplier one at zero. Define
+\(\mathcal B^H_{x,a}\) as in Section~\ref{sunbridge:section}
+with the following changes.
+\begin{enumerate}
+\item Above \(t_x\) use \(b_H t_x s^a\) for the direct cost.
+Use \(k^a\) for the inputs of the second rows.
+\item Keep the tests and flags at the \emph{actual} lengths
+\(s\), with the same selectors as before.
+\end{enumerate}
+This agrees with the ordinary base on the no-flag domain,
+and on every configuration at \(a=a_{\max}\).
+At the initial residual mesh use \(a=r^2\). At each
+additional pure block step of ratio \(B=L\) or \(L+2\)
+use
+\begin{equation}\label{fullres:cap}
+             x'=\sqrt B\,x,\qquad
+             a'=\min(a_{\max},B^{1/4}a).
+\end{equation}
+The lower bound \(a'\ge(x')^{2\nu}\) follows since
+\(\nu<1/4\) and \(x'\le1\).
+
+\begin{theorem}\label{fullres:theorem}
+For sufficiently small \(g\), on every rectangular torus with
+minimum side at least a sufficiently large fixed multiple of
+\(R_g\) of \eqref{sunbridge:scales}, the density of \(V\),
+apart from a scalar, has form \eqref{sungas:density} with
+base \(\mathcal B^H_{g,r^2}\). The prescribed short terms are
+those obtained by the conditional calculation of
+Theorem~\ref{sunheavy:entry} with the actual depth-\(n\) data,
+using filled good masks. The remainders satisfy
+\begin{equation}\label{fullres:weights}
+    \|E\|_{\mathrm a}\le g^{40},\qquad
+    \|K\|_{\mathrm h}\le \exp(-g^{-\eps_0})
+                  \qquad\text{at radius }R_g .
+\end{equation}
+The additional logarithmic scalar extracted in the integration
+is proportional to volume, with the same coefficient for all
+these tori. The coefficient lists have local limits on the cover.
+
+The pure gauge step of Proposition~\ref{sunbridge:step}, including
+its contraction at fixed prescriptions, holds with
+\eqref{fullres:cap} and the changed bases. Consequently the
+representation and the bounds at the new coupling hold for the
+actual measured law through any such run of steps with small
+enough final coupling and the same lower bounds on the periods
+at each step. One may also use the fixed last-run cutoff
+convention of \eqref{sunbridge:round}.
+\end{theorem}
+
+All statements about the density concern nonnegative measures.
+Individual forced coefficients may have either sign. We need
+the overlap norm and flag convention of \eqref{sungas:density},
+including the empty family when and only when there are no
+flags.
+
+\subsection{Choice of rows in the presence of large fields}
+
+At the initial integration refer to the lengths \(s_i\) in
+\eqref{energy:lengths} as full lengths, and write
+\(v_p=c_H(V_p)\) for a residual length. Let \(\mathcal P\)
+denote fixed powers of \(1+\log(1/g)\) with allowed constants,
+which may change between bounds. The following local estimate
+holds even for exceptional columns,
+\begin{equation}\label{fullres:project}
+      \min(v_p,r^2)\le C\sum_{i\in I_p}s_i ,
+\end{equation}
+where \(I_p\) consists of the plaquette, its edges and its
+vertices. Indeed if the maximum \(a_0\) of these full lengths
+is at least \(c_0r^2\) this is immediate. Otherwise take
+\(c_0\) small enough that all four scalar radii are at least
+\(r/2\). In the chart \eqref{sunheavy:chart} the edge identity
+there gives \(|B|\le C a_0/r\), and the projection calculation
+of \eqref{sunheavy:project} gives
+\(v_p\le C(a_0+a_0^2/r^2)\). This proves \eqref{fullres:project}.
+In particular if all full lengths on \(I_p\) are at most \(t\),
+then \(v_p\le Ct\).
+
+Use the following two types of seeds.
+\begin{enumerate}
+\item Each full length \(s_i>t\) is one seed. Impose the
+complementary default \(s_i\le t\) at every unlisted length.
+\item Each site of the residual flag set is one seed. These flags
+are determined by \(V\) alone.
+\end{enumerate}
+The support of a seed includes its incident sites. For fixed
+seeds the full flag set is the union of the incident sites
+of the first type. Require the chosen incoming forced labels
+to cover exactly this union, in addition to all their original
+tests and exclusions. This choice of sectors requires no further
+uncovered-site factors.
+
+Choose \(P_0=\mathcal P\) large enough to contain with a factor
+ten of room the full base stencils, prescribed short boxes,
+their original masks, the neighborhoods for \eqref{sunjet:localH}
+and the corresponding residual base stencils. The range
+\(C_L b^4\), increasing its constant, suffices.
+Use maximum-norm distance. Freeze scalar sites within
+\(10P_0\) of a seed and links with at least one frozen endpoint.
+All other site and link variables are active. Use the scalar
+radius and unit first column at frozen positions. At active
+positions use the coordinates \(X=(u,B)\) in
+\eqref{sunheavy:chart}, which exist with
+\(\|X\|_\infty\le Ct/r\) on the intact sector.
+
+We call the following terms selected.
+\begin{enumerate}
+\item Select the direct potential at an active site, the direct
+gradient at an active link, and the direct plaquette if all its
+links are active.
+\item Select a second row or a full prescribed short term if
+its anchor has distance greater than \(20P_0\) from every
+seed.
+\end{enumerate}
+All selected terms have their regular expressions on the sector.
+No selected term reads a frozen variable. In particular both
+endpoints of an active link are active. Unselected terms have
+anchors within \(22P_0\) of seeds. Pair each plaquette
+direct or second row, whether selected or not, with the
+corresponding term of the residual base. The latter term
+is subtracted in the action. For selected terms this is
+the ordinary regular residual row at small plaquettes.
+
+Write the selected regular expression before pairing as
+\(-g^{-2}\mathcal S_{\rm sel}+\mathcal L_{\rm sel}\) in
+the notation of Section~\ref{sunheavy:section}. Let \(A_S\)
+be the Hessian of \(\mathcal S_{\rm sel}\) at \(X=0\),
+where \(S\) denotes the full seed geometry. The direct
+variations \(Y_i\) are those of \eqref{sunheavy:coerc}.
+Uniformly in the selections we have on active variables
+\begin{equation}\label{fullres:gram}
+  c r^2\|X\|_2^2
+   \le c'\sum_{i\ {\rm direct,\ selected}} |Y_i X|^2
+   \le (X,A_S X)\le C\|X\|_2^2 .
+\end{equation}
+In fact the active potential and gradient variations alone
+give the first inequality. In the second, keep the direct
+squares and the nonnegative second-row Hessian terms with
+two first variations. The possible losses from a second
+variation paired with a residual defect cost at most
+\(\mathcal P t_g\|X\|_2^2\). Every selected classical correction
+has all the direct variations of \eqref{sunjet:localH} present,
+by its distance from the frozen set. The argument in the proof
+of \eqref{sunheavy:coerc} bounds their total possible loss by
+\(\mathcal P r\sum_{\rm sel}|Y_i X|^2+\mathcal P t_g\|X\|_2^2\).
+The upper bound follows from the same estimates and the bounded
+row and column sums. This proof also applies when the seeds
+are any geometric set and the residual plaquettes on the
+selected stencils are at most
+\begin{equation}\label{fullres:strong}
+                            \tau=t r^{-20}
+\end{equation}
+in place of \(t_g\). Indeed \(\mathcal P\tau=o(r^2)\).
+
+\para{Payment at the unselected rows}
+Here and below an estimate for one collection of nearby seeds
+uses only the tests in its displayed neighborhoods. In particular
+retain all full defaults through \(40P_0\) of the seeds.
+For a collection separated from the others by more than
+\(100P_0\), write \(S_f,S_v\) for its two sets of seeds.
+Let \(\mathcal E\) be the sum of the unselected full base
+energies assigned to this collection, less their paired
+residual energies. For a fixed \(c>0\) one has
+\begin{align}
+ \mathcal E\ \ge\
+ c\left(t\sum_{i\in S_f}s_i+t_g^2|S_v|
+        +t^2 r^{-20} N_\tau\right),                   \label{fullres:pay}
+\end{align}
+where \(N_\tau\) counts residual plaquettes with \(v_p>\tau\)
+incident to this collection. One may in addition keep the
+tail \(ct\sum_{x\ {\rm frozen}} (|h_x|^2-1)_+\) on the
+right after reducing \(c\).
+
+Here is the proof. Call an unselected paired row affected if
+a full seed is within \(3P_0\) of its anchor. All full seeds
+contribute direct cost \(b_0 t s_i\). For the affected rows
+use nonnegativity of all remaining full terms. The residual
+second row costs at most \(Ct_g^2\) by the selector and
+\(|k^{r^2}|\le v_p\). Its direct cost is at most
+\(C(t_g^2+t_g\min(v_p,r^2))\). By \eqref{fullres:project},
+the total residual cost on the affected rows is bounded by
+\[
+                 \mathcal P t_g
+                  \left(t|S_f|+\sum_{i\in S_f}s_i\right).
+\]
+This is absorbed into an arbitrarily small fraction of the
+full direct reserve, since \(\mathcal P t_g=o(t)\).
+
+On the other unselected paired rows all full lengths needed in
+the comparison are at most \(t\). Thus all relevant
+\(|B|,|u|\le Ct/r\) and \(v_p\le Ct\).
+In the direct row,
+\[
+              c(U_p)^2\ge v_p^2-Ct^3 r^{-3}.
+\]
+Indeed move the residual links to the right, writing the product
+as \((I+Z+O(t^2/r^2))V_p\) with \(Z\in\mathfrak m\) of size
+\(O(t/r)\). In the square of the chord the cross term of
+\(ZV_p\) with \(V_p-I\) costs at most \(C(t/r)v_p^2\),
+by orthogonality to the linear \(\mathfrak h\) term. The other
+errors obey the displayed bound. The direct coefficient at
+the two ranks is the same. Hence, up to this error, the
+difference pays \(c v_p^2\) if \(v_p>t_g\) and is
+nonnegative otherwise.
+In a second row the full selector is one. Project its output
+orthogonally to \(\mathfrak h\). At \(B=0\) this projection is
+the residual row exactly, before its own selector. Each input
+changes under this projection by at most
+\(C(t^2/r^2+v_p t/r)\), by the same product expansion and the
+definition of \(k\). Changing the paths acting on the inputs
+costs at most \(\mathcal P t^2/r^2\) as well.
+The cap is inactive on these inputs. Thus the row difference
+is bounded below by \(-\mathcal P t^3/r^3\), also when the
+residual selector vanishes. Unpaired full rows not needed for a
+seed reserve are nonnegative.
+
+There are at most \(\mathcal P(|S_f|+|S_v|)\) unselected
+anchors. The errors just obtained are \(o(t_g^2)\) per seed
+after all these losses. Each residual flag has a witnessing
+plaquette, and each such plaquette is unselected. Witnesses
+in the affected region require at most
+\(\mathcal P t_g^2 |S_f|\) from the full reserve. Elsewhere
+the residual direct differences just proved pay for the
+flags. Finally \(v_p>\tau\) forces a full seed in \(I_p\)
+and
+\(\sum_{i\in I_p,\ s_i>t}s_i\ge c\tau\) by
+\eqref{fullres:project} and \(\tau\ll r^2\).
+The sets \(I_p\) have bounded multiplicity. This proves
+\eqref{fullres:pay}. The radial tail follows from the direct
+potential on sites with \(|h_x|>1\). Each such site is a
+full seed.
+
+\subsection{A Gaussian calculation with holes}
+
+Complete \(A_S\) by \(C_0 I\) on frozen blocks with no cross
+entries, where \(C_0\) exceeds the common upper bound of
+\eqref{fullres:gram}. Use the polynomial of
+\eqref{sunheavy:M} with this matrix. In detail, set
+\begin{gather*}
+ b=\lceil\log^2(1/g)\rceil,\qquad n_0=\lceil r^{-2} b\rceil,\qquad
+ T_S=I-A_S/C_0,\\
+ M_S=C_0^{-1/2}\sum_{j=0}^{n_0}
+              4^{-j}\binom{2j}{j}T_S^j,\qquad
+ \Delta_S=M_S A_S M_S-I .
+\end{gather*}
+Let \(D=\lceil r^{-3}\rceil\). The numerical stencils, paths
+and selection queries for these entries have radius \(o(D)\)
+and \(D=o(g^{-\alpha})\). Equation~\eqref{fullres:gram}
+gives exactly the operator estimates \eqref{sunheavy:M},
+uniformly in the holes. For example
+\(\|T_S\|\le1-c r^2\), so the tail in \(M_S\) and
+\(\|\Delta_S\|\) are \(O(e^{-cb})\) with a reduced \(c\).
+The row-sum bound \(\|M_S\|_\infty\le r^{-6}\) follows by
+Cauchy--Schwarz over \(O(D^3)\) blocks using
+\(\|M_S\|\le C/r\). The same argument for \(\Delta_S\)
+gives an exponentially small row sum. Using
+\(M_S^{-1}=A_S M_S(I+\Delta_S)^{-1}\) gives
+\(\|M_S^{-1}\|_\infty\le r^{-8}\).
+
+Use \(X=g M_S Z\) on the active blocks only. Insert the
+restriction \(|Z_i|\le r^{-20}\) on each such block, automatic
+on the intact sector by \(\|X\|_\infty\le Ct/r\) there. Use
+independent standard Gaussian blocks restricted and renormalized
+on these balls, including unused independent blocks on frozen
+coordinates. Everywhere on this product space
+\(\|X\|_\infty\le g r^{-27}\ll r^2\) on the active set.
+Thus the active scalar and column charts are available even
+after expansion of the defaults. The Gaussian correction is
+\(-\tfrac12(Z,\Delta_S Z)\), with the frozen block of
+\(\Delta_S\) identically zero. The scalar multipliers for
+the empty geometry are the powers of \(g\), the chart
+constants in \eqref{sunheavy:jac}, the normal integrals
+on the balls and the flat trace factors below. Use these for
+every site, leaving the reciprocal block factors for each
+frozen coordinate. Using the full \(\det M_S\) requires also
+the factor \(C_0^{d_i^{\rm blk}/2}\) for a frozen block of
+real dimension \(d_i^{\rm blk}\).
+
+\para{Terms on selected stencils}
+Let \(A_\emptyset(I)\) be the uncut-by-seeds Hessian at
+identity residual links, with the same finite-range action.
+Subtract the flat value of each positive-loop exponent
+\(\mathcal L_i(I,0)\) once everywhere. This extracts a scalar,
+with the compensating difference at unselected positions.
+The absolute cost there is \(O(\mathcal P)\) per seed by
+Proposition~\ref{sunjet:reps}. Classical terms at the flat
+vacuum vanish. In the selected terms at \(X=0\) subtract
+the residual regular base as specified above. These paired
+differences and the positive-loop differences at \(X=0\)
+have absolute sums per anchor bounded by
+\[
+                         \mathcal P(g^{-2}t_g^3+t_g^2)
+\]
+by Lemma~\ref{sunbridge:shell} and constant \(H\) symmetry
+in a local residual axial gauge. For the selected terms
+depending on \(X\), after extracting the quadratic form, use
+the actual regular differences \(R_i\) in \eqref{sunheavy:tilt},
+including the chart logarithms on active blocks. Their summed
+bound per anchor is \(g^{9/10}\) by that equation. Its proof
+uses only the local variation estimates, the selected
+residual stencils and the broad bound on \(X\).
+These expressions agree with the exact terms on intact sectors.
+The analytic extensions just specified will be used when
+expanding defaults. Unselected full short terms keep their
+actual predicates and actual fields.
+
+\para{Trace estimates}
+Define the polynomial
+\[
+       p(z)=-\tfrac12\log C_0+
+            \tfrac12\sum_{j=1}^{n_0}(1-z/C_0)^j/j .
+\]
+Use the exact formula
+\[
+ \log\det M_S=\Tr p(A_S)
+       +\tfrac12\sum_{j>n_0}\Tr T_S^j/j
+       +\tfrac12\Tr\log(I+\Delta_S).
+\]
+Extract \(\Tr p(A_\emptyset(I))\) as a scalar. The periods are
+large enough that its diagonal reads do not wind.
+
+The two tails and the Gaussian correction have local exponent
+lists with hit norm \(O(e^{-c b})\) at every fixed support
+exponent needed below, using radius \(R_g\). To see this for
+the first tail, group each power \(j>n_0\) into factors of
+length \(n_0\) and a last factor of length between \(n_0\)
+and \(2n_0-1\), using the single factor when appropriate.
+Sum a trace over the cyclic lists of the intervening block
+indices. Each step has length at most \(D\), with a fixed
+multiple of \(D\) allowed for all its queries, and operator
+norm at most \(e^{-c b}\) before summing indices. A cycle
+of \(k\) factors therefore has at most
+\(C k(C D^3)^k\) choices through a site, with a possible
+extra \(2n_0\) choices of final length. Its cover cost at
+\(R_g\) is \(O(k)\). The same proof applies to the powers
+of \(\Delta_S\), and the quadratic correction has just two
+Gaussian reads of polynomial size per entry. This gives the
+assertion including summation of the individual absolute
+bounds.
+
+For the polynomial part let \(\tr_x\) denote the trace on
+one coordinate block in a diagonal matrix entry, assigning
+its site or edge anchor to \(x\). At anchors farther than
+\(2D\) from seeds use the optional exponents
+\begin{equation}\label{fullres:powers}
+            \tr_x\big(p(A_S)-p(A_\emptyset(I))\big) .
+\end{equation}
+The local polynomial here is the one with no holes. Its
+absolute value is at most \(g^{4/5}\). We show this also
+for the no-hole polynomial on a stencil with plaquettes
+bounded by \(\tau\). Put the residual links on its complete
+read box in an axial gauge, with logarithms of size \(C D\tau\)
+by plaquette slides. Extend these logarithms by zero. If
+necessary work on a larger torus. The local Hessian difference
+from the flat one has operator bound \(\mathcal P D\tau\)
+by the derivative sums of Section~\ref{sunheavy:section}.
+This applies also to the extended small links, by the flat
+chart bounds there and
+\(\mathcal P D\tau=o(r^2)\).
+The two matrices \(I-A/C_0\) have norm at most one.
+Telescoping powers gives a bound
+\(\mathcal P n_0 D\tau\le g^{4/5}\) on the difference
+of the block traces. Orthogonal transformation of the blocks
+preserves these traces. The extension calculation uses
+the analytic unmasked Hessian, which agrees on all stencils
+of the diagonal read.
+
+It would be too expensive to pay a constant for every site
+within \(2D\) of a seed. Group the seeds by overlap of their
+\(100D\) neighborhoods. For a resulting component \(S_0\)
+let \(U_0\) be the set of block anchors within \(2D\) of it.
+Then
+\begin{align}
+ \left|\sum_{x\in U_0}\tr_x
+            \big(p(A_S)-p(A_\emptyset(I))\big)\right|
+       \le \mathcal P |S_0|+\mathcal P D^3 N_\tau .
+                                                   \label{fullres:rank}
+\end{align}
+Here \(N_\tau\) uses the component in question. To prove it,
+form \(A_*\) by placing seeds only at the vertices of the
+residual plaquettes exceeding \(\tau\), on the entire torus.
+The same row selection, freezing and frozen completion apply.
+It has the spectral bounds of \eqref{fullres:gram}. Add the seeds
+of \(S_0\) to this list and denote the matrix obtained by
+\(A_{*,0}\). On the diagonal reads for \(U_0\) it agrees with
+\(A_S\), since the seeds for \(A_*\) are already residual flags
+and no other seed component can intervene. The difference of
+the diagonals of \(p(A_{*,0})\) and \(p(A_*)\) vanishes
+outside \(U_0\). The matrix change before taking \(p\) has
+rank at most \(\mathcal P |S_0|\), because all changed rows
+and columns are within \(O(P_0)\) of \(S_0\).
+For two self-adjoint matrices differing by rank \(k\) the
+counts below any given level differ by at most \(k\), by
+restricting to the kernel of the difference in the min-max
+principle. Integrating the derivative of \(p\) against that
+count difference costs at most \(k\) times the variation of
+\(p\) on \([cr^2,C_0]\), which is \(O(1+|\log r|)\).
+This bounds the difference in total traces.
+
+To compare \(A_*\) with the flat matrix on \(U_0\), use
+the local no-hole estimate just proved away from the
+\(2D\) neighborhoods of the plaquettes exceeding \(\tau\).
+Their contribution is at most \(C D^3 |S_0|g^{4/5}\).
+In the exceptional neighborhoods use the operator bound
+\(C(1+\log n_0)\) per block, at most \(C D^3\) blocks per
+exceptional plaquette. These plaquettes all belong to the same
+seed component whenever they affect this comparison.
+This proves \eqref{fullres:rank}. Its first cost is
+\(o(t_g^2/g^2)|S_0|\), and its second is
+\(o(t^2 r^{-20}/g^2)N_\tau\) since \(D^3=O(r^{-9})\).
+Thus both are covered by \eqref{fullres:pay}.
+
+\para{Simultaneous failures of defaults}
+Use the actual indicators through distance \(40P_0\) of the
+seeds. Farther away expand the default as
+\(1-\one_{\{s_i>t\}}\). For every \(k\) distinct such optional
+failures one has the joint bound
+\begin{equation}\label{fullres:fail}
+      \Prb_{\pi}\{s_{i_1}>t,\ldots,s_{i_k}>t\}
+                    \le \exp(-c k g^{-2\eps}).
+\end{equation}
+Here \(\pi\) is the Gaussian product on the balls. The bound
+is uniform in the retained geometry. Indeed all these direct
+rows are selected. Their lengths at zero are at most \(t_g\)
+and their nonlinear remainders on the balls are
+\(O(g^2 r^{-54})=o(t)\). Thus failure requires
+\(|Y_i M_S Z|>t/(2g)\).
+By \eqref{fullres:gram} the stacked linear map for these
+rows has norm at most a constant independent of \(k\).
+For the unrestricted normal variables the vector of these
+reads has dimension \(O(k)\) and covariance at most \(CI\).
+Its squared norm has exponential moment at a sufficiently
+small constant bounded by \(e^{C'k}\), by diagonalization.
+The restrictions on the at most \(C k D^3\) blocks used
+divide the estimate by a probability at least
+\((1-Ce^{-c r^{-40}})^{C k D^3}\). Applying the exponential
+moment bound gives \eqref{fullres:fail}. In particular no
+power of \(D\) is lost from the rare event exponent through
+a disjoint-set selection.
+
+\subsection{Exact assembly and the prescribed entrance}
+
+For each component \(S_0\) just defined take one compulsory
+factor with the following assignments, giving each physical
+term a single owner.
+\begin{itemize}
+\item Take the exponential of the unselected base terms
+with their residual subtractions, of the unselected full
+short terms with the compensating vacuum subtractions, and
+of the diagonal trace differences on \(U_0\).
+\item Take the full seed indicators and all full defaults
+through \(40P_0\), and require the listed residual flags.
+Use the reciprocal normalization factors at the frozen
+positions. For a frozen link use the probability law of
+its unit column, with its section evaluated at the fixed
+residual link. For a frozen scalar integrate its radius
+\(\rho\) using a fixed probability density proportional to
+\(\rho^{2q-1}e^{-(\rho^2-1)_+}\) on the positive axis, putting
+the ratio to this law in the compulsory factor.
+\end{itemize}
+The integrable reserve of \eqref{fullres:pay} bounds these
+ratios. All chart and Gaussian normalizations at frozen
+positions cost at most \(\mathcal P |S_0|\) in the logarithm.
+Use the uniform masked bounds of
+Proposition~\ref{sunjet:reps} on the unselected short terms.
+By \eqref{fullres:pay} and \eqref{fullres:rank} the resulting
+compulsory factor has pointwise modulus at most
+\begin{equation}\label{fullres:seedbound}
+       \exp\{-c g^{-2\eps_0}|S_0|\}.
+\end{equation}
+Retain half of this rate in reserve. The estimate only checks
+the specified defaults and actual residual flags. It still
+holds when any other defaults have been expanded. Take the
+\(100D\) neighborhood used to form \(S_0\) as its integration
+support. All frozen placements, queries, diagonal reads and
+actual arguments in the factor lie in this support.
+
+Keep incoming forced labels on the original full fields,
+with original exclusions. Use the following optional factors.
+For each selected regular exponent at zero after the flat
+subtractions, each regular \(R_i\), and each
+\eqref{fullres:powers} farther than \(2D\) from seeds, take
+the exponential minus one of that term. Include the placements
+of the active Jacobian logarithms as in
+\eqref{sunheavy:tilt}. We call these the short factors.
+Use the exponential minus one also for each tiny trace or
+Gaussian correction exponent and each original regular error
+with its full-field predicate. Finally use the negative
+failure indicators of \eqref{fullres:fail}. Use fixed
+\(10D\) overlap balls for short and failure factors,
+the unions of such balls on the trace and correction lists,
+and \(10D\) enlargements of the entire original supports of
+\(E,K\), including any incident flag reads. One may choose
+a fixed grouping of short terms at a common anchor when
+their assignment rules agree. All tests are made before
+using an expression on its allowed branch.
+
+We detail why the component sums of
+Section~\ref{sungas:section} apply to this construction.
+Select each optional factor at most once. Join all retained
+factors by intersection of their integration supports. A
+resulting component records exactly its own seed list, chosen
+incoming forced labels and selected optional indices. Use
+the union of its supports and impose there the actual residual
+flag set recorded by that component. Inside it require that
+the incoming forced sets be disjoint in their original supports
+and cover the incident sites of exactly the listed full
+defects. A label affecting that coverage would meet one of
+the corresponding seed supports. A change to any selection or
+necessity of a frozen coordinate also requires such an overlap.
+All polynomial matrix entries used in the component can be
+evaluated with all actual residual flags present and no further
+full seeds. This completion is used only for numerical reads.
+For deciding the components themselves use the listed seeds,
+with conflicting neighborhoods excluded between components.
+Thus different components have disjoint independent integration
+variables, and an unused coordinate has integral one.
+
+Conversely a family of such components on disjoint supports
+covering the residual flags reconstructs the selected factors
+and the sector indices uniquely. Full defects at unlisted
+positions are excluded when the defaults are restored.
+The original predicate of each \(E,K\) acts on its actual
+arguments throughout this expansion. The disjoint sum is
+therefore the required integral after removal of the scalars
+and the residual base. This proves exactly the component
+identity of \eqref{gas:first} with the new supports.
+For any one integrated component take supremums for all its
+factors except the failure indicators, for which the joint
+bound \eqref{fullres:fail} gives one exponential factor per
+occurrence. Each seed index, short term and incoming label
+is counted once, without additional indices for the outcomes
+of the stencil queries.
+
+\para{Bounds for the connected sums}
+We give the quantitative details, using \(R=R_g\) from
+\eqref{sunbridge:scales} only in the new cover norm. In the
+old norm the radius is \(R_{\rm old}=b^3\). For either
+inherited type the enlarged integration support satisfies
+\[
+        d_R(\widehat X)
+           \le C\big(1+(R_{\rm old}/R)d_{R_{\rm old}}(X)\big).
+\]
+Indeed follow a tour of the old covering and cut it into
+pieces of length at most \(R\). Its enlarged reads along
+each piece fit in a bounded number of \(R\) balls. Since
+\(R_{\rm old}/R=o(1)\), every fixed support exponent in
+the new estimates uses at most half the old exponent for
+large old covers, apart from a constant. At a hit of the
+new support the old anchor lies within \(C R(1+j)\) for
+old cost \(j\). Summing the resulting number of anchors
+against \(e^{-j/2}\) bounds the new hits by
+\(C(1+R)^3\) times the old norms \eqref{sungas:weights}.
+For the regular exponentials use also
+\(e^v-1\le2v\) for small \(v\ge0\).
+
+The number of lists of \(k\) seeds with a compulsory support
+through a given site is at most \((C D^3)^{2k+1}\) by a
+tour of the seed tree. Their cover cost is at most \(Ck\).
+Thus \eqref{fullres:seedbound} is summable with its reserve
+at all the needed fixed exponents. Short exponents have
+absolute sums per anchor at most \(C g^{4/5}\). At a hit
+they cost at most \(C D^3 g^{4/5}\) with fixed support
+exponents. Take the following extra multipliers before
+applying the connected bounds,
+\[
+ \begin{array}{c|c}
+ \text{occurrence}&\text{multiplier}\\ \hline
+ \text{one short exponent in its exponential series}&g^{-1/2}\\
+ \text{one inherited regular error}&g^{-55}\\
+ \text{one tiny or failure factor}&g^{-55}.
+ \end{array}
+\]
+For the inherited regular error one may count each power in
+its exponential separately. The bounds \eqref{sungas:weights}
+with \(P\ge100\), \eqref{fullres:fail} and the trace bounds
+give small hits even with these multipliers. In particular
+the largest weighted hit times \(C(1+R)^3\) tends to zero.
+Here \(R^3\le \mathcal P g^{-6\alpha}\),
+\(D^3=O(g^{-9\nu})\), and the powers of \(\alpha,\nu\) in
+these fixed losses are less than \(1/64\) by the parameter
+choices. An additional fixed factor per occurrence is allowed.
+
+Apply the rooted tree estimate \eqref{gas:tree-cond} first
+to the integrated components, then to the connected logarithm
+of the unrestricted regular components, and then to the
+correction terms restoring exclusions with forced components.
+More explicitly, the unrestricted logarithm has coefficients
+\eqref{gas:log}. At fixed forced components its terms meeting
+their supports must be omitted. Expand the exponential of
+the negatives of these terms, and group each connected
+family of forced components and attached corrections by all
+overlaps. Keep the original exclusions. Each such family
+has a nonempty flag set with the predicate of exactly those
+flags on its union. This is the proof of \eqref{gas:reserve},
+with the reserve \eqref{fullres:seedbound} here. It gives a
+forced hit bound \(\exp(-c g^{-2\eps_0})\) at exponent one and
+at any fixed number of spare exponents. The same tree estimates
+justify absolute summation before each identity on a torus
+and local sums on the cover. The argument counts bounds
+for the labels, without positivity of individual coefficients.
+
+\para{Identification of the regular part}
+Regular logarithm terms using a seed, an inherited label,
+a failure term or a tiny factor cost \(O(g^{55})\) in hit
+norm by removal of the weights. An incoming forced label
+must touch a full seed. Terms with more than \(120\)
+short exponents cost \(O(g^{121/2})\).
+For the remaining terms take empty seed geometry.
+They are precisely the first \(120\) connected moments
+of the short exponent under the product of Gaussian balls,
+with the good predicate on each union. This follows by
+applying the same overlap grouping to the logarithm with
+independent formal multipliers on the short exponents.
+Each coefficient of a fixed list keeps the same union
+regardless of the intermediate partitions. A disconnected
+numerical read graph has vanishing cumulant even if enlarged
+supports meet.
+
+Only first moments of constants survive. These include the
+selected zero-field differences and the polynomial traces
+in \eqref{sunheavy:det}. For the \(R_i\)'s take their Taylor
+polynomials in \(X\) through degree \(120\) and replace the
+moments on balls by unrestricted normal moments, only in these
+finite coefficients. For clarity, on \(|X|\le g r^{-27}\)
+the Taylor cost per anchor is bounded by
+\[
+      \mathcal P g^{-2}(C g r^{-29})^{121}
+\]
+using the common-dilation Cauchy estimate at radius \(c r^2\).
+The number of relative placements in a surviving list of length
+at most 120 costs at most \(C(1+D)^{3\cdot120}\).
+In the finite Gaussian moments the degrees and the number
+of coordinates are polynomially bounded in \(g^{-1}\), the
+degrees in fact fixed. The change of moments costs less than
+every power by Cauchy--Schwarz and the normal tail beyond
+\(r^{-20}\), as in the proof of \eqref{sunheavy:cumulant}.
+The fixed losses, including the extra hit count, leave at
+most \(O(g^{50})\) in hit norm. The same polynomial \(M_S\)
+with empty geometry is exactly \(M\) of \eqref{sunheavy:M}.
+Thus the retained coefficients, before the final vacuum
+subtraction, are those of \eqref{sunheavy:cumulant} and
+\eqref{sunheavy:det} with the residual classical and loop
+terms at \(X=0\).
+
+Enclose each retained union in a filled good box. All boxes have
+radius \(C D<g^{-\alpha}\). The retained exponential differences
+have a positive power of \(g\) in absolute hit sums, with room
+for fixed powers of the new cover radius used in the overlap
+bounds. For the cumulants this follows directly from the above
+weighted estimates and the replacement bounds. It also holds
+with the contractions separated as in the entrance prescription.
+Indeed each original vertex on the Gaussian scale supplies
+a power \(g^{9/10}\) up to the fixed losses of the Wick
+summation. For a linear classical vertex use
+\eqref{sunheavy:linear}, for a higher classical vertex use
+degree at least three, and for the other vertices degree
+at least one. The derivative sums, the slots of \(M\), and
+the placement counts cost at most \(\mathcal P r^{-10^6}\)
+as in Theorem~\ref{sunheavy:entry}. These bounds hold also
+at identity residual links. Thus the vacuum subtractions on
+the retained terms can be made and extracted on all sites.
+Where a change of mask or extraction of a constant alters the
+result, the difference is supported on a witnessing residual
+flag in the enlarged box. Expand its exponential minus one
+and attach it to the forced components, joining all overlaps
+as in the proof of Proposition~\ref{sunbridge:step}. The
+same tree estimate keeps \eqref{fullres:seedbound} at a
+reduced rate. All bounds for such corrections use only the
+domain of the original term. This gives the prescribed
+\(F_i,D_i^+\) of Definition~\ref{sunbridge:entry}.
+The regular error has anchor norm at most \(g^{40}\)
+and the forced hit bound is stronger than
+\eqref{fullres:weights}. Every extracted constant occurs with
+fixed multiplicity per site, with the same local formula at
+all periods considered.
+
+\subsection{Propagation of the cap}
+
+We verify the last part of Theorem~\ref{fullres:theorem}.
+Use the proof of Proposition~\ref{sunbridge:step} at ratio
+\(B\), first modifying the energy calculation.
+In the raw fine and output vectors \(e,e'\) of
+\eqref{energy:rows} use \(k^a,k^{a'}\) respectively,
+also for their direct entries. Use actual lengths in the
+multipliers of \(v'\) as before. Keep the noise vectors.
+The complete row sum still gives the difference between
+the two bases and the noise cost by the adjoint identity,
+and the target bounds of \eqref{energy:target} still hold.
+
+In the reserve calculation write \(t_1,t_2\) for the fine
+and output thresholds. Then \(t_2/t_1\le2\sqrt B\).
+The conclusions of \eqref{energy:reserves} hold in the
+pure sectors with \(s^a\) and \((s')^{a'}\) in the two
+length sums, respectively. We give the changes to the proof.
+For \(s>t_1\) the direct fine row is bounded below by
+\((b_H-C B^{-3/2})t_1 s^a\).
+In the missing second-row loss the input column bound
+uses \(s^a\) as well. A witness still accounts for at most
+\(C(1+\log(s/t_1))^3\) missing rows, bounded by \(C' s^a/t_1\)
+for \(s>t_1\). For \(s>a\) this follows from the compact
+diameter bound and \(a/t_1\gg(1+|\log x|)^3\).
+Hence the same fine reserve is available with truncated
+lengths. The noise estimate is unchanged.
+
+For a fixed small \(\zeta>0\) use the original output
+estimate through \(s'\le\min(\zeta,a')\), by
+\eqref{sunenergy:chord} for \(H\). Above that range
+the direct output row is at least
+\(-b_H t_2(s')^{a'}/B\) and we include the payment
+of another \(t_2(s')^{a'}/B\) in the affected-patch bound.
+The second-row cancellation is exact. Use the
+affected-patch threshold \(T=t_1 x^{-1/8}\) from
+Proposition~\ref{sunbridge:step}. Then \(T\ll a,a',\zeta\),
+so a row needing this extra payment is affected by
+\eqref{energy:growth}. All unaffected estimates and their
+small errors are unchanged.
+
+For the affected estimates replace the growth bound there by
+\begin{equation}\label{fullres:growth}
+ (s'_j)^{a'}\le
+ C(B^{-1}+a'/a)\sum_{i\subset\mathcal B_j}s_i^a
+                + C\sum_{h\ {\rm near}\ j}(n_h+n_h^2).
+\end{equation}
+Indeed if no input in the comparison box exceeds \(a\), apply
+the original bound, even without \(a'/a\). If one exceeds \(a\),
+its contribution with coefficient \(a'/a\) already equals
+the output cap. This argument uses the same comparison boxes,
+with bounded multiplicity independent of \(B\). In
+\eqref{energy:affected} sum the absolute output columns
+first, exactly as in that proof. The terms involving \(e'\)
+or the extra output payment now cost at most
+\[
+  C B^{-1/2}(B^{-1}+a'/a)t_1
+           \sum_{i\in A_f:\ s_i>t_1}s_i^a
+ + C t_1\sum_{i\in A_n:\ n_i>2W_0t_1}(n_i+n_i^2)
+ + C_L (b')^9 m_T t_1^2 .
+\]
+Here the small radii \((b')^3\) are used in the energy
+calculation, \(A_f,A_n\) are the local seed sets and \(m_T\)
+counts inputs above \(T\) as in that proof. The part
+involving the fine rows retains the coefficient
+\(C B^{-3/2}t_1\) on their truncated large lengths.
+Since \(a'/a\le B^{1/4}\), the first loss is absorbed by
+taking \(L\) large, then the noise loss by choosing \(W_0\).
+The inputs above \(T\) retain at least \(c_L t_1 T\)
+each because \(T\ll a\). This proves the required
+absorption and hence the reserve.
+
+All active, no-hole and Taylor computations use stencils
+with \(s\le C_L t_1,\ s'\le C_L t_1\), where neither cap
+can act. The branch and expansion rules away from those
+computations use only the reserve just proved. The indicator
+changes in the purely gauge matching require only a bound
+per witnessing flag, as seen after the translation comparison
+of Proposition~\ref{sunbridge:step}. Thus that proof,
+including its isolated regular coefficient estimate and
+the normalized contraction, applies unchanged. For the
+last-run convention the thresholds and radii use \(y_i\)
+of \eqref{sunbridge:round}, while the cap recurrence and
+the Gaussian temperature use \(x_i\). Uniform comparability
+of the two couplings suffices for every preceding estimate.
+
+\para{Local continuity}
+At fixed coupling, the integrated lists at the initial
+reduction have the same local continuity under changes of
+history depth as those of Theorem~\ref{sungas:theorem}.
+Here are details for the Borel factors. On a fixed finite
+list keep the seed decisions as indices and include all
+active coordinates entering any actual predicate or Borel
+input of the list in a set \(I\). Condition on the other
+Gaussian variables. Change variables on \(I\) to \(X_I\)
+using the principal compression \(gM_S[I,I]\).
+It has both spectral bounds uniformly at this fixed coupling.
+The linear parts, offsets and Jacobians converge uniformly,
+since the coefficient data converge and the matrix
+polynomials use a fixed length. At a common \(X_I\) all
+the actual tested arguments and frozen section choices are
+fixed. The Gaussian ball domains after the change of variables
+converge uniformly in measure. Disagreement can occur only
+near a block boundary of a ball in the limiting inverse
+coordinates, with uniformly bounded volume distortion.
+Thus no continuity of a Borel predicate in its field arguments
+is required. Frozen radial tails can first be truncated using
+\eqref{fullres:pay}. For the compressed integral this
+argument uses the broad chart on the common domain, and
+the uniform bounds before the change of variables on the
+vanishing differences of domains.
+
+For the local sums first truncate trace lengths, the numbers
+of seeds and factors, and old support costs by the spare
+weights in the connected estimates. Then use local absolute
+convergence of the old lists on the remaining finite region.
+Every retained operation is the same on the cover and on
+all sufficiently large periods. This proves the assertion
+at the initial reduction, and the corresponding conclusion
+after a fixed number of further pure steps follows by the
+same continuity argument as in Theorem~\ref{sungas:theorem}.
+This completes the proof of Theorem~\ref{fullres:theorem}.
+\hfill\(\square\)
+
+\subsection{Common laws of the last residual measurements}
+
+Here is an unconditional consequence for comparison of the
+coupled and pure theories. The conclusion about local coefficient
+lists is uniform in volume. For probability laws we state
+the convergence on fixed tori.
+
+Fix a sufficiently small \(y>0\) and a terminal rectangle
+\(\Lambda\) of integer sides at least \(C_L R_y\), increasing
+the constant to contain the stencils at every preceding level
+after the dilations. In the pure calculation use Wilson links
+at \(yL^{-m/2}\) with all sides enlarged by \(L^m\), followed by
+the \(m\) pure measurements of ratio \(L\). In the coupled
+calculation take \(g\downarrow0\), with sides enlarged in
+original terminal units by \(A_m^{\rm dil}\) from
+\eqref{sunbridge:round}, using \(y\) for \(\gamma\). Start
+the additional measurements at the true residual links.
+One can alternatively take \(g=yL^{-m/2}\) and ratio \(L\)
+throughout. Keep the same pure measurement conventions in
+both calculations.
+
+\begin{corollary}\label{fullres:universal}
+For every fixed \(k\ge0\), the arrays of all links at the last
+\(k+1\) measured levels converge in total variation on their
+fixed rectangles to the same law in the two calculations.
+This holds for any choice of the original coupled cutoff depths,
+including infinity. The limits for different \(k\) are
+consistent. The final density can be taken with the ordinary
+pure gauge base at \(y\), the prescribed cutoff representatives
+of \(S^\infty\), and common limiting remainder lists with
+\eqref{sunbridge:bounds}. The convergence of the two lists in
+the respective anchor and hit norms, on common labels, is
+uniform over these terminal rectangles and holds as well for
+the lists on the cover.
+\end{corollary}
+
+\begin{proof}
+First take \(k=0\). The mixed run has a final string of
+ratio \(L\) of length tending to infinity. The cap is
+\(a_{\max}\) throughout any fixed number of last steps
+eventually, since at level \(i\) it is
+\[
+       \min\{a_{\max},g^{2\nu}(x_i/g)^{1/2}\}
+\]
+and at these levels \(x_i\) has a positive limit.
+The initial prescribed bounds of
+Lemma~\ref{sunbridge:stability} are uniform in the original
+depth, by \eqref{sundeep:logcost} and the local calculation
+above. The free operators admit every such preceding depth
+by the argument of Theorem~\ref{puwin:coupled}.
+Thus \eqref{sunbridge:delay} and the last-run convergence
+proof give the common limits of the prescribed coefficients
+at every fixed distance from the end. The ordinary pure Wilson
+calculation already has these conclusions. The periods in
+the statement suffice for the local step estimates, since the
+radii grow more slowly towards earlier levels than the
+dilations of the periods.
+
+For fixed \(j\) reset both remainder lists to zero \(j\)
+steps from the end of each run. In each calculation the
+normalized difference at the end is at most \(4^{-j}\)
+by Theorem~\ref{fullres:theorem} and
+Proposition~\ref{sunbridge:step}. The prescribed terms are
+unchanged by reset. Associate labels by their finite operation
+history, using zero for terms involving a reset input.
+In these \(j\) steps the flag thresholds and integer cutoffs
+are common, by the convention after \eqref{sunbridge:round}.
+The local continuity proof of Theorem~\ref{sungas:theorem}
+therefore gives convergence for each of the reset evolutions
+to the same lists. In applying that proof, the Gaussian
+temperatures may vary to positive limits. Principal
+compressions used to change variables to actual field
+arguments still converge with both bounds. A varying
+Gaussian cutoff radius tending to a positive limit gives
+the same boundary shell estimate. The remaining physical
+tests in field arguments use the fixed thresholds.
+All tails can be cut uniformly as in the local continuity
+argument. For fixed truncations the operation histories
+have bounded geometric extent, so only finitely many periodic
+identifications of their sites are possible. This gives
+uniform convergence over the rectangles as claimed. Let
+\(j\to\infty\) and use the summable bounds on the normalized
+differences. This proves the assertion about remainder lists.
+
+On a fixed \(\Lambda\), their convergence and the common
+predicates give convergence of the unnormalized densities
+after removal of the extensive scalar, in \(L^1\) of product
+Haar. Indeed the exponential sums cost at most a constant
+times volume in the logarithm and the forced products have
+an exponential majorant obtained by dropping exclusions.
+Telescoping one factor bounds differences by a fixed-volume
+constant times the normative difference. The base comparison
+has the same predicates and converging finite coefficients.
+The integrals have a common positive lower bound at fixed
+\(y,\Lambda\) by restricting to sufficiently small link balls
+about the identity, using nonnegativity of the full measured
+density elsewhere. Thus normalized laws converge in total
+variation.
+
+For \(k>0\), apply this proof at the first observed level.
+Its limiting coupling is \(yL^{-k/2}\) and its periods
+are those of \(\Lambda\) enlarged by \(L^k\).
+The remaining pure measurements have common predictors
+and choices of selections. The normalized noise densities
+of \eqref{sunenergy:normal} depend continuously in total
+variation on the positive temperature, uniformly in the
+predictors by Haar invariance. There are only finitely many
+links in those levels. Append these kernels successively,
+using contraction of total variation under common kernels.
+This proves the joint assertion and consistency.
+\end{proof}
+
+The corollary allows the measured-law test of
+Proposition~\ref{sunscreen:measured} in the pure version
+to be taken in this common limit, with strict slack.
+No limit in total variation uniform in the volume follows
+from the coefficient convergence alone. In particular the
+argument does not bound long-distance correlations within
+the remaining pure gauge law.

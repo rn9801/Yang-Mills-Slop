@@ -1,0 +1,376 @@
+\subsection{Removal of the constant in gauge units}
+\label{magvac:section}
+
+\begin{theorem}\label{magvac:thm}
+In Theorem~\ref{maglow:thm} one always has \(K=0\).
+In particular
+\[
+       \kappa=o(g^{16}r^{-6}),\qquad
+       D(Y)=o(|Y|^{-5})\quad (|Y|\to\infty)
+\]
+for the original constant in \eqref{sunlor:rep} as
+\(g\downarrow0\), and for every second limit, respectively.
+\end{theorem}
+
+\begin{proof}
+Fix a subsequence in Theorem~\ref{maglow:thm}. We use
+gauge units throughout. We can choose an intermediate
+coupling \(y\) arbitrarily small but fixed while
+\(g\downarrow0\). By \eqref{sunbridge:round} the
+successive pure ratios \(L+2,L\) give a measured level
+\(i\) with total dilation \(B\) and coupling
+\(\xi=g\sqrt B\to y\). In the last run the prescribed
+scales are those of that construction with target \(y\).
+The actual limits are taken first at each \(g\), with
+the dyadic thermodynamic estimates uniform in depth.
+All bounds with \(o_g(1)\) below allow dependence on
+the fixed target. We can append ordinary \(L\) steps
+after level \(i\) for comparisons of separated marks.
+
+The proof will choose \(y\) by averaging a pressure
+estimate. It is essential that the choice of a measured
+mesh can be made \emph{within the given sequence},
+without changing any of its physical couplings.
+
+\para{An energy observable on the measured mesh}
+Use \(D_i^0\) of Section~\ref{shearflow:section},
+the prescribed exponent at level \(i\) without its
+field-independent constants and errors. On the good
+formulas differentiate in \(\log\xi^2\) acting only on
+the explicit factors \(\xi^{2k-2}\). Distribute twice
+this derivative over anchors \(z\) on the measured grid
+and call the resulting local functions \(E_z\).
+Take the anchor assignments covariant under signed axes,
+for instance by averaging the assignments over those
+axes. Include the full numerical and predicate boxes
+in the supports. Use the good local masks, also on the
+base, and set a term to zero where its good formula is
+unavailable. Then
+\begin{equation}\label{magvac:E}
+             |E_z|\le C y^{-1/10}.
+\end{equation}
+Indeed the classical terms cost at most the fixed
+losses of \eqref{sunbridge:loss} times \(\xi^{-2}t_y^2\),
+and all higher terms cost less. The analytic and
+path bounds of Section~\ref{sunbridge:exact} apply
+to these lists, since only bounded grade multipliers
+have been used.
+
+For a smooth compact test \(\psi\) in gauge units,
+write \(E(\psi)=\sum_z\psi(Y_z)E_z\) with \(Y_z\)
+the actual gauge position of \(z\). At index zero the
+mark has the same test \eqref{maggrade:test} as \(B_g\)
+with coefficient one. Indeed the factor two in the
+derivative gives twice the positive classical action,
+whose test is \(\tfrac12\int |b|^2\). The other
+indices are positive. Here use the uncut germs in
+Lemma~\ref{sunbridge:stability}, with the actual path
+cutoffs in the measurements. As in the proof of
+Lemma~\ref{magtrace:pairs}, the path errors are smaller
+than every power at the corresponding scale.
+Consequently, for a fixed separated reflection of
+the profile, in the reflected norm of centered letters
+one has
+\begin{equation}\label{magvac:match}
+ \lim_{y\downarrow0}\limsup_{g\downarrow0}
+             \|E(\psi)-B_g(\psi)\|_{\rm refl}=0 .
+\end{equation}
+Here and in what follows the norms are first taken on
+the actual tori and the inner upper limit includes
+passage along the original continuum sequence at each
+\(g\). The statement is uniform for reflections with
+the two profile supports in fixed separated compact
+boxes, translated together. To verify it, expand the
+squared norm into four covariances. Up to level \(i\)
+propagate the \(B_g\) entries, keeping the later
+measurements in the other slots. The accumulated errors
+are \(O(y^{1/2})\) by the adjacent comparison of
+Lemma~\ref{magtrace:pairs}. At level \(i\) the resulting
+difference has the scalar vanishing test there.
+Propagate both differences to a small fixed last
+window and use \eqref{magtrace:gain}, then shrink that
+window. Reflections through measured site planes
+preserve the grids and the lifts. This proves
+\eqref{magvac:match}.
+
+\para{Choice of a favorable coupling}
+Let \(\eta\downarrow0\). For \(y\in[\eta,6\eta/5]\)
+write \(t=\log y^2\). Choose dyadic integers
+\[
+      \eta^{-64}\le H<2\eta^{-64},\qquad
+      \eta^{-13}\le m<2\eta^{-13}.
+\]
+Use \(H\) for the open comparison cube and \(m\)
+for the observation tile, both in measured units.
+In a subinterval of the \(t\) interval of length
+\(\eta^{1/5}\) keep the integer cutoffs
+\(b_y,D_y,R_y\) fixed. Such an interval exists by
+\eqref{sunbridge:scales}, since the number of changes
+is \(O(\eta^{-2\alpha}(1+|\log\eta|)^6)\).
+For the open cube use the common threshold
+\(t_\circ=\theta\eta^{1-\eps_0}/16\) on all internal
+plaquettes. It lies inside the good formulas throughout.
+Use the stationary prescribed lists, that is the
+limiting free data and \(S^\infty\) of
+Lemma~\ref{sunbridge:stability}, with these same fixed
+realizations and cuts. Let
+\[
+      p(t)=H^{-3}\log I(t)
+\]
+where \(I(t)\) is the open-cube integral on that
+restricted set with all internal summands of the
+prescribed exponent. As in \eqref{shearflow:regular}
+an internal term must have its full boxes inside.
+On this domain the only \(t\) dependence is by the
+explicit powers \(e^{(k-1)t}\). The first two
+derivatives of the exponent per anchor are bounded
+by \(C\eta^{-1/10}\) as in \eqref{magvac:E}. Hence
+\[
+         |p'|\le C\eta^{-1/10},\qquad
+         p''\ge-C\eta^{-1/10}
+\]
+by differentiating the finite integral, using the
+nonnegative variance in its second derivative.
+
+Set \(\beta=\eta^{63/10}\) and \(s_0=8\beta\eta^{33}\).
+There is a \(t\) in the middle half of the subinterval
+with
+\begin{equation}\label{magvac:pressure}
+    p(t+s)-p(t)-s p'(t)
+                 \le C\eta^{-2/5}s_0^2\qquad (|s|\le s_0).
+\end{equation}
+In fact add a quadratic of second derivative
+\(C\eta^{-1/10}\) centered in the subinterval to make
+the function convex. The integral of its symmetric
+second difference at \(s_0\) over the middle half
+is at most \(C\eta^{-1/10}s_0^2\) by the derivative
+bound. Divide by the interval length and choose a
+point with at most this average. Convexity bounds
+both one-sided Taylor remainders at every smaller
+increment by the full second difference. Removing the
+quadratic preserves the upper bound. Fix such a
+\(t\), put \(y=e^{t/2}\), and use
+\[
+         R=m y^2\asymp\eta^{-11},\qquad
+         a=2 y^{-6}p'(t).
+\]
+
+\para{The squared fluctuation}
+Let \(\Lambda_m^\circ\) be the sites of the \(m\)-tile
+at distance at least \(\lceil\eta^{-1/10}\rceil\)
+from its boundary. Define
+\[
+       Z=R^{-3}\sum_{z\in\Lambda_m^\circ}E_z-a .
+\]
+All cones of its measurements are internal with a
+margin, since the range is \(O_L(R_y)\) and the
+additional read costs a bounded number of measured
+units. By \eqref{magvac:E},
+\(\|Z\|_\infty\le C\eta^{-6-1/10}\), so
+\(\beta\|Z\|_\infty\to0\). We prove
+\begin{equation}\label{magvac:small}
+        \lim_{\eta\downarrow0}\limsup_{g\downarrow0}
+                          \langle Z^2\rangle=0 .
+\end{equation}
+
+Use the mirror construction of \eqref{shearflow:lift}
+with \(M=mB\) in terminal units, and auxiliary torus
+\(\Lambda'\) of side \(2A\) as there. Choose \(A\)
+divisible by \(4M,4HB\) and the indicated additional
+fixed factors. For fixed \(\eta\) this fits the
+interval for \(A\) when \(g\) is sufficiently small.
+Write \(N=(2A/M)^3\) and \(V=N m^3\), the measured
+volume. Keep the exponential tilt before the last
+linearization in the proof of \eqref{shearflow:lift}.
+This gives
+\[
+       \beta^2\langle Z^2\rangle
+           \le N^{-1}\log\E_J\prod_b e^{\beta^2 Z_b^2}
+                              +o_g(1)
+\]
+in thermodynamic upper limit. Indeed the conditional
+mean, Jensen and mirror steps there use only the
+bounded tilt in each tile and \(M=O_\eta(g^{-2})\).
+In particular there is no quadratic error from passing
+to a linear factor.
+
+For small \(|w|\), \(e^{w^2}\le\cosh(2w)\).
+Expand the resulting product as an average over signs.
+By \eqref{shearflow:actual} each positive integral under
+\(J\) is bounded from above by the same integral under
+the actual law on \(\Lambda'\), with a cost \(o_g(1)\)
+in the logarithm per tile. In that actual law the
+maximum over all sign assignments to
+\(\prod_b e^{\pm2\beta Z_b}\) is attained among the
+two constant signs. Indeed apply the bond-cut
+Cauchy--Schwarz argument of Lemma~\ref{shearflow:bad}
+on the tile planes. At a maximizing assignment
+reflecting either half into the other again gives
+a maximizer. Starting with one tile, extend its sign
+to a row, then a layer and the whole torus as in
+\eqref{sunscale:reflect}. The measured letters lift
+independently inside the tiles. Thus
+\begin{equation}\label{magvac:tilt}
+ \beta^2\langle Z^2\rangle
+     \le \max_{\pm}N^{-1}\log
+        \E_{\rm act}\exp\left(\pm2\beta\sum_b Z_b\right)+o_g(1).
+\end{equation}
+This use of reflection is on the auxiliary microscopic
+torus. It requires no divisibility of the original
+dyadic periods by \(B\).
+
+\para{Comparison to the open pressure}
+For this paragraph use the unmarked pure comparison
+with \(p_b=54\) instead of \(40\). We record why no
+new input estimate is needed. The exact prescribed
+entrance integral in \eqref{shearflow:entrance} starts
+with zero regular error. The price \(C g^{45}|\Lambda'|\)
+is paid directly in the logarithm, hence is
+\(o_g(1)\) per observation tile. In
+Proposition~\ref{sunbridge:step} the tail exponent
+\((N_b+1)/4=75.25\) exceeds \(54+20\) and both Taylor
+tail exponents there exceed this as well. The discarded
+grades through the unchanged cutoff \(128\) have the
+same spare powers. The other small regular terms in
+the weighted regrouping use the weight \(x^{-p_b-20}\)
+against superpolynomial estimates. Regular differences
+use the unchanged gain \(3/16\) or the improved
+singleton factor \(e^{C_{\rm p}}B_{\rm step}^{3-p_b/2}\),
+where \(B_{\rm step}\) is the ratio of one step. Thus
+the proof there applies with this power and the same
+prescribed lists. The estimates are all local on tori
+of the present polynomial sizes, just as in
+\eqref{shearflow:regular}.
+
+For each of the two homogeneous signs the factors in
+\eqref{magvac:tilt} lie between \(1/2\) and \(2\).
+Use Lemma~\ref{shearflow:bad} for this product. With
+probability at least \(1/2\) in the tilted law the
+domain of \(J\) holds and at most a fraction
+\(\eta^{60}\) of the measured \(H\)-cubes contain an
+internal plaquette exceeding \(t_\circ\). In fact the
+failure probability for the latter condition is at
+most \(C\eta^{-60}H^3 e^{-c y^{-2\eps_0}}\).
+The argument there works with the two possible block
+ratios, since the cones, aligned odd grids, normalized
+measurements and direct costs have the same bounds.
+Restriction to these two events costs at most
+\((\log 2)/N=o_g(1)\) per tile. On them, pass through
+\eqref{shearflow:actual} and \eqref{shearflow:entrance}
+and use the exact measured density with the unmarked
+normalizations. Replacing the interior sum by the
+sum over all measured anchors costs at most
+\[
+       C\beta\eta^{-6-1/10}\eta^{-1/10}m^{-1}
+                                  \le C\eta^{131/10}
+\]
+per tile, by \eqref{magvac:E}. Put \(s=\pm4\beta/R^3\)
+with corresponding sign, so \(|s|\le s_0\). The added
+exponent is now \(s\sum_z E_z/2\), besides
+\(\mp2N\beta a\).
+
+For clarity, the logarithm of the measured integral
+with this added exponent on the restricted cubes, minus
+the logarithm of the full untilted measured integral,
+is at most
+\begin{equation}\label{magvac:open}
+       V\big(p(t+s)-p(t)
+              +C\eta^{-1/10}s^2+C\eta^{54}+o_g(1)\big).
+\end{equation}
+Here are the details. The denominator uses the lower
+bound by reflected open good cubes in
+\eqref{shearflow:regular}, now with cutoff \(t_\circ\).
+The extra plaquettes in that construction have length
+\(O(y^3)\) and all flags are absent. In the numerator
+take the absolute bounds on regular and forced lists
+on the allowed event as following
+\eqref{shearflow:regular}. The new tilt is a prescribed
+real function of the measured links and no unmarked
+list is differentiated. Omit crossing summands and
+allow the exceptional cubes as in that proof. The
+tilt terms obey the same crude crossing and interior
+cost bounds by \eqref{magvac:E}. The error per site
+in these operations, including the choice of exception
+sets, is bounded by
+\[
+     C\left(\eta^{-3}/H+\eta^{57}+H^{-3}+\eta^{54}\right).
+\]
+In a nonexceptional cube the internal tilt is precisely
+\(s\) times the derivative of the good exponent with
+the explicit power convention. The ordinary coefficients
+and free kernels with all these fixed realizations tend
+to the stationary ones by
+Lemma~\ref{sunbridge:stability}. At this fixed \(\eta\)
+there are only fixed finite boxes, with the same cuts,
+and \(\xi\to y\). Consequently the internal exponents
+and their derivatives can be replaced uniformly on
+the good domains at cost \(o_g(1)\) per site. Taylor's
+formula on the fixed domain gives the open exponent
+at \(t+s\) up to \(C\eta^{-1/10}s^2\) per site.
+The untilted open integral is treated at \(t\).
+This proves \eqref{magvac:open}.
+
+Since \(m^3 s p'(t)=\pm2\beta a\), apply
+\eqref{magvac:pressure} in \eqref{magvac:tilt} to get
+\[
+     \limsup_{g\downarrow0}\beta^2\langle Z^2\rangle
+       \le C\left[
+               \eta^{131/10}+
+               m^3(\eta^{54}+\eta^{-2/5}s_0^2)
+                                                   \right].
+\]
+Each term is \(o(\beta^2)\), since \(m^3=O(\eta^{-39})\)
+and \(\beta^2=\eta^{126/10}\).
+This gives \eqref{magvac:small}.
+
+\para{Testing against a distant scalar}
+Choose a nonnegative smooth \(\psi\) of integral one
+supported in a ball of radius \(1/4\). For
+\(z\in\Lambda_m^\circ\) put
+\(\psi_z(Y)=\psi(Y-Y_z)\) and form
+\[
+                W=m^{-3}\sum_{z\in\Lambda_m^\circ} E(\psi_z).
+\]
+By translation invariance and
+\eqref{magvac:small} the variance of \(W\) tends to
+zero in the successive upper limits. Indeed \(W\)
+is the sum of the translates of \(Z+a\) by \(k\)
+measured sites, with weights \(y^6\psi(\xi^2 k)\)
+of bounded total sum. Apply the triangle inequality
+in the ordinary centered \(L^2\) space. This step
+smooths the average without any boundary estimate.
+
+Place the original tile at times between \(0\) and
+\(R+o_g(1)\) in gauge units. Take another translate
+\(\psi_*\) of \(\psi\) centered at time \(3R+10\)
+and over the tile. The covariance
+\(\Cov(W,B_g(\psi_*))\) tends to zero. To see this,
+use reflection Cauchy--Schwarz through a measured
+site plane near \(2R+5\). The reflected norm of
+centered \(W\) is bounded by its ordinary standard
+deviation by ordinary Cauchy--Schwarz. The other
+reflected norm stays bounded by the trace pair
+identification in Lemma~\ref{magtrace:pairs}, since
+\(D\) is bounded at distances above one. The inner
+limit here is always at fixed \(\eta\).
+
+On the other hand, in each summand of this covariance
+we may replace \(E(\psi_z)\) by \(B_g(\psi_z)\) at a
+cost tending to zero uniformly in the successive limits.
+Reflect through a measured site plane at distance
+\(1+O(\xi^2)\) forward in time from \(Y_z\) and use
+\eqref{magvac:match}. The reflected norm of the other
+letter is again bounded. The matching estimate involves
+only two compact profiles at a bounded distance, even
+when \(R\) is large. For fixed \(\eta\) there are
+finitely many positions, so the other norm and all
+the scalar cross pairs use the original separated
+limits before sending \(\eta\) to zero. By
+Lemma~\ref{magtrace:pairs} and positivity of the
+Yukawa kernels, every resulting cross pair is at
+least \(K/c_\lambda^2\) in the inner limit. Since
+\(|\Lambda_m^\circ|/m^3\to1\), this forces \(K=0\).
+The assertion for the full sequence of original
+constants follows by subsequence compactness, and
+the decay by Theorem~\ref{magtrace:thm}.
+\end{proof}

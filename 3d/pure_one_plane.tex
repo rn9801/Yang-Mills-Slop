@@ -1,0 +1,211 @@
+\section{A divergence estimate on one spatial section}
+\label{onediv:section}
+
+We work with the pure Wilson transfer of
+Section~\ref{puretr:section} on the spatial torus, with
+\(G=SU(k)\), the Hilbert--Schmidt metric and \(\beta\ge1\).
+Use the vacuum probability \(\mu\), pair law \(\pi\), reversible
+operator \(P\) and neutral spectral ratio \(\rho\) of
+\eqref{purebr:pair}. We give another sufficient inequality
+for a physical gap. In this one the only measure to be
+tested is \(\mu\) on one spatial section. The derivatives
+of a vector field enter in a signed contraction. In
+particular for fields triangular in the links all strictly
+triangular blocks disappear.
+
+Let \(\mathcal M=G^{\mathcal E}\) for the positive spatial
+links \(\mathcal E\). Write \(\nabla\) for its product
+Levi-Civita connection. For a real vector field \(X\),
+\[
+  \operatorname{div}_\mu X=\operatorname{div}X+
+                   2\langle X,\nabla\log\psi\rangle,\qquad
+  \mathscr A_\beta(X)=
+      \int\left\{\tr((\nabla X)^2)
+                       +(12\beta+C_{\rm ad}/4)|X|^2\right\}\dd\mu .
+\]
+Here \(\nabla X\) denotes \(Y\mapsto\nabla_Y X\) and
+\(C_{\rm ad}\) is the adjoint Casimir in the indicated
+metric. The trace is that of the square, with no adjoint
+in the product. In particular it is bounded above by
+\(\|\nabla X\|_{\rm HS}^2\).
+
+\begin{theorem}\label{onediv:main}
+For every smooth real \(X\) and \(a=-\operatorname{div}_\mu X\)
+one has on the mean-zero space
+\begin{equation}\label{onediv:mainbound}
+ \left\langle a,\frac{1+P}{1-P}\,a\right\rangle_\mu
+                      \le \mathscr A_\beta(X).
+\end{equation}
+In particular the right side is nonnegative. If all
+smooth real invariant mean-zero \(a\) admit vector fields
+with \(-\operatorname{div}_\mu X\) approximating \(a\)
+in \(L^2(\mu)\) and
+\[
+             \limsup\mathscr A_\beta(X)
+                          \le C\beta\|a\|_{L^2(\mu)}^2 ,
+\]
+then
+\[
+                      1-\rho\ge\frac{2}{1+C\beta}.
+\]
+Neither the fields nor their divergences need be invariant
+in the approximation. Uniform \(C\) would suffice for a
+positive spectral lower bound in physical units.
+\end{theorem}
+
+\begin{proof}
+At fixed parameters the inverse is bounded on the indicated
+space by compactness and simplicity. For a positive smooth
+density \(p\) on a compact Riemannian manifold without
+boundary, integration by parts gives
+\begin{equation}\label{onediv:bochner}
+ \int(\operatorname{div}_p X)^2 p
+  =\int \big\{\tr((\nabla X)^2)+\operatorname{Ric}(X,X)
+                      -\nabla^2\log p(X,X)\big\}p .
+\end{equation}
+Indeed differentiate \(\operatorname{div}_p X\) in the
+direction \(X\), commute the two covariant derivatives
+and integrate the resulting divergence. This proof uses
+no gradient representation of \(X\).
+
+Set
+\[
+ d_1(U,V)=\operatorname{div}_U X(U)+
+                 \langle X(U),\nabla_U\log\pi(U,V)\rangle,
+ \qquad d_2(U,V)=d_1(V,U),
+\]
+where the logarithm uses the density in product Haar.
+Then \(\E_\pi[d_1\mid U]=-a(U)\) and
+\(\E_\pi[d_1\mid V]=0\), by differentiating the marginal
+and integrating in the first variable respectively.
+For any real \(b\) this gives
+\[
+  2\langle a,b\rangle_\mu
+       =\E_\pi[(d_2-d_1)(b(U)-b(V))].
+\]
+Applying Cauchy--Schwarz and taking
+\(b=(1-P)^{-1}a\) proves
+\begin{equation}\label{onediv:flow}
+ \langle a,(1-P)^{-1}a\rangle_\mu
+     \le \tfrac12\E_\pi(d_1-d_2)^2
+     =\E_\pi d_1^2-\E_\pi d_1d_2.
+\end{equation}
+
+In matrix coordinates the mixed log derivative of the
+kernel is particularly simple. In fact
+\[
+ \log\pi(U,V)=c+
+ \tfrac12(\log\mu+\log W)(U)+
+ \tfrac12(\log\mu+\log W)(V)
+          +\beta\sum_e\Rea\Tr(U_e^*V_e).
+\]
+Write \(X^\sharp\) for the array of matrix tangents,
+so \(X^\sharp_e(U)=A_e(U)U_e\) for skew-Hermitian
+traceless \(A_e\). Integration by parts in \(U\) gives
+\[
+      -\E_\pi d_1d_2
+       =\beta \E_\pi\langle X^\sharp(U),X^\sharp(V)\rangle
+       \le\beta\|X\|_{L^2(\mu)}^2.
+\]
+To evaluate \(\E_\pi d_1^2\) apply \eqref{onediv:bochner}
+in \(U\) at fixed \(V\), then apply it to \(\mu\)
+to eliminate the Hessian of \(\log\mu\). This gives
+\begin{align*}
+ 2\E_\pi d_1^2
+ &=\|a\|_{L^2(\mu)}^2
+ +\int\{\tr((\nabla X)^2)+\operatorname{Ric}(X,X)
+                          -\nabla^2\log W(X,X)\}\dd\mu\\
+ &\quad -2\beta\E_\pi\sum_e\Rea\Tr((A_e(U)^2U_e)^* V_e).
+\end{align*}
+The last line is bounded above by \(2\beta\int |X|^2\dd\mu\)
+by unitarity and negativity of the squares \(A_e^2\).
+For a plaquette the absolute second derivative of its
+real trace along the product geodesic is bounded by
+\((\sum_{e\in p}|A_e|_{\rm HS})^2\). This follows by
+placing the two differentiations in the cyclic word
+and applying the matrix Cauchy--Schwarz inequality.
+Every spatial link meets two plaquettes. Thus
+\(-\nabla^2\log W(X,X)\le8\beta |X|^2\).
+Finally \(\operatorname{Ric}(X,X)=C_{\rm ad}|X|^2/4\)
+by the bi-invariant curvature formula. Combining the
+bounds in \eqref{onediv:flow} and subtracting \(\|a\|^2\)
+after doubling proves \eqref{onediv:mainbound}.
+The approximation claim follows by testing the eigenfunction
+at \(\rho\), or directly by the spectral theorem.
+\end{proof}
+\subsection{Removing exceptional configurations}
+
+Fix \(M>0\), use \(\delta\) of Section~\ref{purebr:section}
+and put \(\epsilon=\beta^{-M}\). Let \(G_0\) be the set
+of individual sections on which at most
+\(\lfloor|\Lambda|\beta^{-M}\rfloor\) spatial plaquettes
+fail the test at \(\delta\). Then \(\mu(G_0)\ge1-\epsilon\).
+For invariant \(f\),
+\begin{equation}\label{onediv:good}
+     \int_{G_0^c}|f|^2\dd\mu
+            \le\langle f,(1-P)f\rangle_\mu+\epsilon\|f\|_2^2.
+\end{equation}
+Indeed \(U\notin G_0\) implies failure of the pair test
+\(A\) of that section. On \(A^c\) use symmetry to write
+the integral of \(|f(U)|^2\) as the sum of the integrals
+of \(\tfrac12|f(U)-f(V)|^2\) and
+\(\Rea(\overline{f(U)}f(V))\). Apply \eqref{purebr:bad}
+to the latter term.
+
+It suffices in the hypothesis of Theorem~\ref{onediv:main}
+to test \(a\) supported on \(G_0\), allowing general
+\(L^2\) functions there and retaining the same approximation
+convention. The resulting bound, for \(\epsilon<1/2\), is
+\[
+                     1-\rho\ge\frac{1-2\epsilon}{1+C\beta}.
+\]
+In fact take \(f\) a normalized invariant real eigenfunction
+at \(\rho>0\) with mean zero. Put
+\(a=\one_{G_0}(f-\E_\mu[f\mid G_0])\). By
+\eqref{onediv:good} and Cauchy--Schwarz,
+\[
+ J=\langle a,f\rangle_\mu=\|a\|_2^2
+        \ge 1-\frac{1-\rho+\epsilon}{1-\epsilon}.
+\]
+The spectral projection onto \(f\) in
+\eqref{onediv:mainbound} gives
+\((1+\rho)J^2\le (1-\rho)C\beta J\).
+Together these estimates give the claim even if \(J=0\).
+
+\subsection{Triangular fields}
+
+Order the links arbitrarily from \(1\) to \(m\).
+Suppose \(X_j=A_j U_j\) with \(A_j\) depending only
+on \(U_1,\ldots,U_j\). Then
+\[
+ \tr((\nabla X)^2)=\sum_{j=1}^m\tr((\nabla_j X_j)^2).
+\]
+This follows from the triangular block matrix of \(\nabla X\)
+in the product connection. If \(A_j\) does not depend on
+\(U_j\), the \(j\)-th trace cancels exactly its Ricci term
+\(C_{\rm ad}|X_j|^2/4\). Indeed the diagonal derivative
+in a right invariant frame is then
+\(\frac12\operatorname{ad}_{A_j}\).
+
+For completeness the divergence equation always has a
+smooth triangular solution for smooth real mean-zero \(a\).
+Let \(c_j\) be the density of link \(j\) conditional on all
+earlier links and put \(a_j=\E_\mu[a\mid U_1,\ldots,U_j]\),
+\(a_0=0\). Solve successively
+\[
+ -\operatorname{div}_{c_j}^{(j)} X_j
+       =a_j-a_{j-1}
+           +\sum_{i<j}\langle X_i,\nabla_i\log c_j\rangle .
+\]
+The right side has \(c_j\)-mean zero since
+\(\int c_j\,\dd U_j=1\). One may solve by taking the
+Haar Poisson equation on the compact connected group
+with right side multiplied by \(c_j\), and dividing the
+gradient of its solution by \(c_j\). Use the negative
+Laplacian and the solution of Haar mean zero. This
+preserves smooth dependence on the earlier links by
+the fixed continuous inverse on smooth mean-zero
+functions. Summing gives the desired equation by
+\(\mu=\prod_j c_j\) in product Haar density. Uniform
+control of the diagonal costs and the lengths of these
+fields is a separate question.

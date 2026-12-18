@@ -31,7 +31,7 @@ These calculations check specific finite identities and sign conventions. The gr
 | `sun_shear_flow` | Exact cancellation for two tiles, positive reflected weights on a chain, and the powers of the error estimates |
 | `sun_current_twist` | Phase variation and residual coordinates at four ranks, and a test measure with no gap and finite inverse-square moment |
 | `sun_currentpole` | Symbolic tests of the broken direction, transverse Yukawa derivative and inverse-square mass weight |
-| `sun_tilt` | Integer enclosures for the rotated two-fifths test conditional on its starting inequality |
+| `sun_tilt`, `sun_half` | Integer enclosures for the two-fifths and one-half tests on the ratio minus one. Both require the starting inequality on the actual Wilson integral. |
 | `sun_shrink`, `sun_rshell` | Small-section heat coefficients and estimates used for the conditional translation-sector count |
 | `pure_aspect`, `pure_aspect_four`, `pure_graph` | Rectangular gauge and scalar filters, and enumeration of bounded-slope separating surfaces on small binary masks |
 | `magclass` | Exact noncommuting frame expansions and stationary response through sixth order |

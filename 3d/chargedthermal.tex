@@ -1,0 +1,449 @@
+\section{A charged thermal estimate independent of the neutral trace}
+\label{cstherm:section}
+
+The norm bound in Corollary~\ref{csharp:fixed} gives a trace
+estimate involving the relative partition function. Here we
+remove this dependence. This matters, for example, when both
+the time and the spatial sides grow and there is no assumed
+control of the low neutral spectrum. We use an open slab and
+the positive square of its transfer kernel.
+
+Use the parameters of Section~\ref{csharp:section}, including
+\(\eta,N_g\). On the spatial torus let \(\Pi_{\ge N}\) project
+onto the sum of the charge spaces \(kq\) with
+\(|k|(q-1)\ge N\), for an integer \(1\le N\le N_g\).
+At \(q=3\) also let \(\Pi_-\) project onto the odd part
+of the neutral space and associate \(N=\alpha_J\) to this
+projection. Set
+\[
+                       b_1=(1-10\eta)r .
+\]
+
+\begin{theorem}\label{cstherm:theorem}
+Take sufficiently large dyadic spatial periods \(u,v\)
+and integral dyadic \(t\ge1\) in terminal units, and the positive
+transfer \(\mathsf T\) of Corollary~\ref{odd:thermal}.
+For either projection \(\Pi\) just specified,
+\(m=t/a_n\) and sufficiently small \(g\),
+\begin{equation}\label{cstherm:ratio}
+      \frac{\Tr(\Pi\mathsf T^{2m})}{\Tr(\mathsf T^{2m})}
+            \le \min\{1,(C_g u v\, e^{-b_1 t})^{2N}\}.
+\end{equation}
+The constant is independent of \(u,v,t,n,N\).
+For the entire odd space at \(q=3\) the same conclusion
+holds with \(N=\alpha_J\), increasing \(C_g\).
+The estimate holds also on the measured continuum cylinder
+of Theorem~\ref{suncyl:complete}, with \(\mathsf T^{2m}\)
+replaced by \(e^{-2t\mathsf H_{\rm cyl}}\).
+\end{theorem}
+
+In particular at fixed sufficiently small \(g\) and
+\(\log(u v)=o(t)\), the thermal probability of a fixed
+nonzero charge \(kq\), with \(|k|(q-1)\le N_g\), is at most
+\(\exp\{-2t(b_1 |k|(q-1)-o(1))\}\).
+The estimate allows an arbitrary number of neutral states
+at energies below the charged threshold.
+
+\subsection{Opening the torus}
+
+Write \(K_t(x,y)\) for the nonnegative kernel of
+\(\mathsf T^m\) on the two microscopic planes at \(0,t\).
+Use product Haar and scalar Lebesgue reference measure on
+each plane, with the two half plane weights included in
+the kernel. We have
+\begin{equation}\label{cstherm:square}
+      \frac{\Tr(\Pi\mathsf T^{2m})}{\Tr(\mathsf T^{2m})}
+           =\frac{\|\Pi_y K_t(x,y)\|_2^2}{\|K_t(x,y)\|_2^2}.
+\end{equation}
+For the projection on the kernel use the combined action
+of Section~\ref{odd:coordinates} on \(y\), leaving \(x\)
+fixed. On the full plane, before restriction to gauge
+invariants, use the \(2\pi\)-periodic angle \(\phi\) of
+Section~\ref{csharp:relative}. Let \(R_\phi\) denote its
+action, and \(C\) the combined conjugation at \(q=3\).
+The high-frequency projection is the identity minus
+the sum of the Fourier projections at \(|j|<N\).
+The neutral odd projection is
+\[
+      f\ \longmapsto\
+           \tfrac12\int_0^{2\pi}
+                 (f(R_\phi y)-f(R_\phi C y))\,
+                                  \frac{\dd\phi}{2\pi}.
+\]
+These are orthogonal projections in the plane norm.
+Indeed \(C R_\phi C^{-1}=R_{-\phi}\) and \(C^2=R_\pi\)
+at \(q=3\), so conjugation is an involution on the invariant
+part of the circle action. The projections have the required
+meaning in \eqref{cstherm:square} since the kernel is gauge
+invariant separately on each plane. They have norm at most
+\(2N+1\) on bounded functions. We use \(R\) for either the
+phase alone or one of the two displayed actions.
+
+\para{Open measurements}
+Multiply the open kernel integrand by normalized measurement
+kernels in the interior only. At each output level \(j<n\)
+take all fields with physical positions at distance at
+least \(C_L\sum_{i=j}^{n-1} a_i\) from the ends. For
+links use both endpoints. Take \(C_L\) sufficiently
+large that the maximal support of a prediction, including
+all tags, lies in the retained input. Include all tags
+needed by these predictions with the original sharing
+rule. Each step is a marginal of the original normalized
+step by \eqref{sunenergy:normal}, including the common
+conditional sampling of the tags. All interactions and
+all tree operations in a region at distance greater than
+a fixed \(C_L'\) from the ends can thus be made exactly
+as in the joint torus law. These insertions do not change
+\(K_t\). When closing with the other copy of \(K_t\),
+the retained variables on this half have the corresponding
+marginal of the periodic joint law. This follows as well
+by taking the full kernel chain on the periodic geometry
+and discarding all variables outside the chosen dependency
+cones. The grids agree since \(t\) is integral.
+
+Leave raw microscopic plane variables at the two ends.
+Use the tree and terminal gauge choices in the interior,
+leaving a fixed-width strip of the outer data in the
+original coordinates. More explicitly one can omit tree
+eliminations on blocks near the ends, performing them
+only on full blocks at distance at least \(2C_L'\) from
+the ends. Extend each root gauge to finer sites by its
+block-constant extension there, including on full blocks
+where no tree was fixed. Take the identity on unused sites.
+Equivalently assign the finer gauge recursively to agree
+at the roots and be constant where a finer tree has been
+fixed. Omit terminal unitary gauges in the same outer
+strip. The sum of the physical radii of the extensions is
+bounded by a fixed constant, so these changes can all be
+made identity on the two microscopic planes. Haar invariance,
+scalar isometry and the covariance of the retained kernels
+give precisely the tree and radial reference measures
+of Section~\ref{odd:coordinates} in the interior.
+Indeed conditioning on each eliminated tree or scalar
+direction, all the other variables are changed by the
+corresponding site gauge and the likelihoods are unchanged.
+The eliminated variables then integrate out. Constant
+combined symmetries preserve every retained slice, and
+act also on the outer variables that were left untouched.
+
+
+\para{Prescribed collars}
+Take as prescribed frozen sets all \(D\)-tiles within
+\(100D\) of either end of the slab. We can assume
+\(t\ge 10^4D/\eta\) by increasing \(C_g\). Use the
+selection of Section~\ref{odd:selection} with one
+replica, omitting strong tests in the first \(50D\)
+at either end. No such test can touch an active
+variable. The usual fixed enlargements and all boundary
+tests at an active interface are retained. Physical
+boundaries of the slab are exempt from the boundary
+tests. Thus the outer convention is used only inside
+the prescribed frozen pieces. All tests
+that are made have the same local meanings as in the
+full chain. In particular the probability estimate
+\eqref{odd:rare} applies when we close the kernel with
+its second copy. For boundary mean tests one uses
+the local masks there, which are a permitted subfamily.
+This statement uses the gauge invariance of the tests
+in the joint law and the fact that all inspected cuts
+are deep in the common interior.
+
+Call the history good if the frozen components containing
+the two prescribed sets lie respectively in the strips of
+width \(\eta t\) at the two ends. They are then distinct.
+For the positive subkernel \(K_t^{\rm bad}\) from the
+other histories we have
+\begin{equation}\label{cstherm:bad}
+  \frac{\|\Pi_y K_t^{\rm bad}\|_2^2}{\|K_t\|_2^2}
+     \le\frac{\int K_t^{\rm bad} K_t}{\|K_t\|_2^2}
+     \le C_g u v\,
+           \exp\{-c_0 g^{-\eps/2}\eta t/D\}.
+\end{equation}
+In fact the first inequality uses contraction and
+\(0\le K_t^{\rm bad}\le K_t\). For the second there
+must be a path of distinct frozen tiles away from the
+prescribed strips of \(100D\) and their fixed margins,
+of length at least \(c\eta t/D\), starting near one
+of those margins. Count at most \(C u v\) starts and
+exponentially many paths per length, and use the witness
+proof of \eqref{csharp:rare} on the path outside the fixed
+margins. The decay rate in \eqref{cstherm:bad} is much
+larger than \(N_g r\) for small \(g\).
+
+\subsection{Terms depending on both ends}
+
+At a fixed good history and fixed interior \(V\), apply
+Proposition~\ref{odd:uv} and the expansion of
+Sections~\ref{csharp:logs}--\ref{csharp:positive}.
+The integrations use only the interior formulas. To
+check this, fill unmeasured positions by frozen placeholders
+when defining the active sets and matrices. The relative
+form proof uses stencils lying within \(o(D)\) of
+active coordinates, even at the first comparison with
+the flat matrices. The conditional fine expansion uses
+the nested frozen sets for all its short operations,
+so every such operation is inside the regular interior
+measurement scheme. Terms with only deep frozen arguments
+can use the actual open density from the start. Long
+errors keep their reads at every step. All short factors
+that would cross an omitted measurement or a physical
+boundary are absent or use only data within a single
+frozen component. Hence the open formula has the
+same bounds and component factorization. For the
+relative form and covariance estimates one can use the
+active principal matrix on the doubled time torus,
+with all positions of the other half frozen. The time
+distances between used coordinates in the open slab
+are the ordinary distances there. The same mark covers
+work on the time interval, since the time projection
+of the reads has span at most the cover diameter bound.
+
+Denote the two end components by \(B_0,B_1\). Their
+reference factors, including any predicates and
+one-component interactions, are now kernels of \(x,y\),
+respectively, in their internal variables. Under \(y\mapsto
+R y\) change the other variables in \(B_1\) by \(R\) too.
+They have the same reference factors after this change
+with the original argument \(y\). Indeed the true
+densities on raw fields and all the tests on the slices
+respect this simultaneous action. The history predicates
+on these variables are local to that same component,
+and the fixed \(V\)'s are unchanged. Thus the only
+dependence on \(R\) remaining is in the arguments
+from \(B_1\) of the occupied factors \(Q_i\) in the
+positive graph expansion. The menu of histories and
+geometric labels can be fixed for this operation, using
+zero where predicates fail. The constants \(p_i\) of
+that expansion do not depend on the end fields.
+
+Contract each frozen component to a vertex and retain
+the occupied label vertices, incident to the components
+they read. Delete the two end vertices and their incident
+edges, keeping the label vertices, even an isolated label
+that previously met only the two ends. Each connected
+piece \(\mathcal C\) of this graph gives a factor
+\(W_\mathcal C(R)\), integrating all its interior component
+variables against their reference measures with the
+product of its occupied factors. Here the remaining
+end variables are fixed. A piece whose factors did
+not meet both ends has \(W_\mathcal C(R)=W_\mathcal C(I)\),
+by simultaneous symmetry on all its interior variables
+in case it met just \(B_1\). Call the pieces that did
+meet both ends bridges. In each write
+\[
+          W_\mathcal C(R)= W_\mathcal C(I)
+            + \big(W_\mathcal C(R)-W_\mathcal C(I)\big).
+\]
+Expand only these choices, keeping the full positive
+factor on all pieces where the difference is not used.
+A term with no differences is killed by the projection.
+
+Use \(j\ge1\) differences. For each of their bridges
+write \(\mathcal F_\mathcal C\) for its interior frozen
+tiles and \(\mathcal I_\mathcal C\) for its labels.
+Neither end component is counted in
+\(\mathcal F_\mathcal C\). Put
+\[
+    T_0=(1-3\eta)t,\qquad
+    D_\mathcal C=C D |\mathcal F_\mathcal C|
+                      +\sum_{i\in\mathcal I_\mathcal C}L_i .
+\]
+Use the Taylor calculation of Section~\ref{csharp:count}
+separately on each bridge, with the same species there.
+Collapse the two end strips of width \(\eta t+30D\)
+each to constant heights, and use the other erased
+intervals of that proof for the interior tiles and the
+marks in this bridge. Use the remaining length measured
+from the left end as height. In particular the height
+difference \(h_\mathcal C\) of the ends obeys
+\(h_\mathcal C\ge T_0-D_\mathcal C\). The interval
+count and buffer estimate in \eqref{csharp:buffer}
+are unchanged on an interval. This use of the whole
+end strips charges their widths only once per bridge,
+independently of their areas.
+
+
+\para{The degree of one coefficient}
+For a coefficient of \(W_\mathcal C(R)\) in the Taylor
+variables take the minimum \(d_\mathcal C\) of
+\(n_P+\alpha_J n_J\) over the cuts separating its ends,
+omitting \(J\) for \(\Pi_{\ge N}\). Use \(+\infty\)
+if \(h_\mathcal C=0\). In the calculation at a cut
+change the interior integration variables on the right
+by \(R\), as in the proof of \eqref{csharp:cut}.
+This is allowed since \(R\) already acts on the right
+end arguments. Thus if \(d_\mathcal C=0\) the
+coefficient is independent of \(R\), so its difference
+vanishes. For the circle alone the coefficient as
+a function of \(R_\phi\) has Fourier degree at most
+\(d_\mathcal C\) when this is finite. In the neutral
+odd calculation, a minimum of one is attained by
+one \(P\) and no \(J\) on that cut. Then the coefficient
+has zero circle average on each of \(R_\phi\) and
+\(R_\phi C\), since each rotated block has frequencies
+\(1,-1\) on both cosets. These facts give the same
+projection exclusions after subtracting the constant
+value at \(I\).
+
+Consequently, for a product of \(j\) coefficient
+differences to survive projection, the numbers
+\(b_\mathcal C=\min(N,d_\mathcal C)\) must satisfy
+\[
+      b_\mathcal C\ge1,\qquad
+      \sum_\mathcal C b_\mathcal C\ge\max(N,j).
+\]
+For the high frequencies this follows by adding Fourier
+degrees if the sum of the minima were less than \(N\).
+For the neutral odd projection, a sum less than
+\(N=\alpha_J\) would require one bridge of minimum
+one, already excluded. By integrating over cuts of
+each bridge, its exponential Taylor weight has logarithm
+at least \(b(1)b_\mathcal C h_\mathcal C\). The product
+therefore has log weight at least
+\[
+           b(1)\max(N,j) T_0-b(N)\sum_\mathcal C D_\mathcal C .
+\]
+Use the coefficient norms of the \(Q_i\)'s, uniform
+in the transformed arguments. Passing to a difference
+costs at most two, and the projection costs at most
+\(2N+1\) in supremum norm. Replacing the positive
+factors by their bounds from below \(Q_i\ge p_i\)
+as in \eqref{csharp:comparison} gives an upper bound
+on the absolute projected term by its original positive
+graph integral at \(x,y\) times
+\begin{equation}\label{cstherm:weight}
+   (2N+1)e^{-b(1)\max(N,j)T_0}
+       \prod_{\mathcal C}
+       \left(
+        2 e^{C N r D|\mathcal F_\mathcal C|}
+           \prod_{i\in\mathcal I_\mathcal C} C e^{b(N)L_i}
+       \right).
+\end{equation}
+Products in this formula use the bridges on which
+differences were selected. In particular the unchanged
+pieces pay no factor for their attached labels.
+All arguments use absolutely convergent expansions.
+One can first restrict the positive graph sum to finite
+selections, then use the estimates below for the total.
+
+\subsection{Summing the bridges}
+
+At the original open integration data after the active
+integrations, take conditional expectation over the
+independent occupations of the sum, over choices of \(j\)
+bridges, of the product in \eqref{cstherm:weight}. Denote
+this nonnegative weight by \(Z_j\), setting it to zero
+on bad histories. Its second norm when closing the slab
+by the ordinary second copy of \(K_t\) satisfies
+\begin{equation}\label{cstherm:sum}
+                      \|Z_j\|_2\le (C u v t)^j .
+\end{equation}
+For detail, order the chosen bridges for an upper bound.
+Their interior frozen tile sets are disjoint and their
+label lists disjoint. Bound the occupation cost by
+\(\prod_i 3p_i\) over their combined list, then allow
+additional choices by dropping the exclusions except
+disjointness of the interior frozen tile sets.
+For each bridge the set
+\[
+     \mathcal A_\mathcal C=
+       \mathcal F_\mathcal C\cup
+                  \bigcup_{i\in\mathcal I_\mathcal C}Y_i
+\]
+is nonempty and connected at ten tile steps even
+after removing the end components from the counting
+rule. Indeed the piece is connected through its
+interior vertices and covers, or is a single label.
+For fixed \(\mathcal A_\mathcal C,\mathcal F_\mathcal C\)
+the sum of label products including the costs of
+\eqref{cstherm:weight} is bounded, as in
+\eqref{csharp:animal}, by
+\[
+    \exp\{-M_0 |\mathcal A_\mathcal C\setminus
+                            \mathcal F_\mathcal C|
+                   +C g^{1/4}|\mathcal A_\mathcal C|\}.
+\]
+Here use hits of any tile in \(\mathcal A_\mathcal C\)
+for the exponential sum. This permits even a single
+label with no interior read. Apply the second estimate
+of Lemma~\ref{csharp:hit} with \(c=N\), which follows
+from the proof there for every \(1\le N\le N_g\).
+
+An interior frozen tile belongs to neither end component,
+so its witness must come from a failure, without any
+exemption for prescribed tiles. For a given disjoint
+list of these sets the probability of their simultaneous
+presence is bounded by
+\[
+          \exp\{-c_0 g^{-\eps/2}
+                        \sum_\mathcal C|\mathcal F_\mathcal C|\}
+\]
+by \eqref{odd:rare}. In the triangle inequality in second
+norm use the square root of this bound. It absorbs the
+\(C N r D\) loss per interior frozen tile in
+\eqref{cstherm:weight}, uniformly for \(N\le N_g\).
+For a bridge of \(s\) tiles in \(\mathcal A_\mathcal C\)
+there are at most \(C u v t\, C_0^s\) choices for its
+set and its subset of interior frozen tiles, since
+the starting tile can now be anywhere. Taking \(M_0\)
+sufficiently large and summing proves \eqref{cstherm:sum}.
+
+
+To pass to the plane norm, let \(\dd\kappa_{x,y}\)
+be the positive integration for \(K_t(x,y)\) retaining
+the history and frozen data and summing the occupations.
+For any weight \(Z\),
+\[
+  \frac{\displaystyle
+       \int\left|\int Z\,\dd\kappa_{x,y}\right|^2\dd x\dd y}
+       {\|K_t\|_2^2}
+    \le
+  \frac{\displaystyle
+       \int K_t(x,y)\left(\int |Z|^2\,\dd\kappa_{x,y}\right)
+                              \dd x\dd y}{\|K_t\|_2^2}.
+\]
+The right side is exactly the expectation in the closed
+geometry used in \eqref{cstherm:sum}, by symmetry of the
+kernel. This explains why probabilities of exceptional
+sets given plane boundary conditions are unnecessary.
+Apply the bound to \eqref{cstherm:weight} after summing
+the occupations and using \eqref{cstherm:sum}. We obtain
+\[
+   \frac{\|\Pi_y K_t^{\rm good}\|_2}{\|K_t\|_2}
+        \le (2N+1)\sum_{j\ge1}
+               e^{-b(1)\max(N,j)T_0}(C u v t)^j .
+\]
+Since \(b(1)T_0\ge(1-8\eta)r t\), the quantity
+\(x'=C u v t e^{-b(1)T_0}\) is at most
+\(C'_g u v e^{-b_1 t}\). Assume this last upper bound
+is at most \(1/2\), using the trivial estimate otherwise
+after increasing the final constant. Each summand with
+\(j\le N\) is at most \((x')^N\), taking \(C u v t\ge1\),
+and the rest sum to at most \(2 (x')^N\).
+All constant and polynomial losses in \(N\) are bounded
+by a fixed number to the power \(N\).
+The square root of \eqref{cstherm:bad} satisfies the
+same final bound by its much larger exponent. Squaring
+in \eqref{cstherm:square} proves \eqref{cstherm:ratio}.
+At \(q=3\) use the sum of the neutral odd estimate and
+the estimate at \(N=2\) for all nonzero charges.
+
+Finally the trace comparison passes to the measured
+continuum cylinder. The denominator for the normalized
+powers converges by \eqref{suncpl:trace}. For the numerator
+use any finite orthonormal list in the stated projection
+space in the limit. Approximate it by projections of
+finite combinations of the dense measured vectors of
+Theorem~\ref{suncyl:complete}, and orthonormalize by
+the finite Gram matrix. These projections commute with
+the lifts, by the symmetry of the normalized kernels.
+They are themselves bounded measured observations for
+bounded input, by compact averaging and the finite Fourier
+sums. The Gram entries and time-\(2t\) pairings of this
+finite list converge by the cylinder construction, using
+the aligned grids. At finite depth the resulting
+orthonormal list gives a lower bound on the projected
+trace. Taking limits, then arbitrary approximations and
+finite lists, bounds the projected continuum trace by
+the lower limit of the corresponding regulated traces.
+This proves the last assertion.

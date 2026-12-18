@@ -46,6 +46,10 @@ Here M is the tree vector scale, g_ph² is the squared physical gauge coupling a
 | Small tori in sectors of prescribed magnetic flux | [Twists and electric characters](3d/pure_flux.tex). A primitive twist removes the flat directions. In the ordinary problem projecting onto the neutral electric character leaves the small-side divergence. |
 | Positive gap on fixed finite spatial sections | [Cylinders](3d/sun_cylinder.tex) and [arbitrary rectangles](3d/pure_graph.tex). The lower bound can deteriorate exponentially with area. |
 
+### Provisional arguments in Paper II
+
+The part titled *Further estimates awaiting review* collects recently drafted arguments. Earlier parts do not rely on them. They include [sharper charged thresholds](3d/chargedsharp.tex), [thermal fractions](3d/chargedthermal.tex), [inverse scalar mass moments](3d/mag_trace.tex), [pressure limits](3d/sun_area_limit.tex), [localized gradients](3d/sun_area_gradient.tex), [momentum bounds](3d/sun_boost.tex), [spatial inequalities](3d/pure_thermal_slope.tex), [local screening](3d/sun_screen.tex) and [the residual density in large volumes](3d/sun_fullres.tex). These arguments still need a mathematical audit, particularly the factorization at the boundaries of thermal slabs and the estimates uniform in the spatial volume.
+
 ### The unresolved estimate
 
 One fundamental field leaves SU(N−1) unbroken. [The residual loop criterion](3d/sun_conditional.tex) reduces a gap in the enlarged space to exponential decay of individual closed-loop traces of the actual residual marginal at a common positive rate. The [current calculation](3d/sun_currentpole.tex) excludes a massless pole and still allows a continuous tail down to zero. The [scalar susceptibility bound](3d/sun_average.tex) holds for almost every nearby radius on a further sequence.
@@ -53,10 +57,10 @@ One fundamental field leaves SU(N−1) unbroken. [The residual loop criterion](3
 A different sufficient test uses the **pure** SU(N−1) Wilson limit. If the limiting ratio
 
 $$
-\frac{Z(l,2l,2l)^2}{Z(2l,2l,2l)}\le\frac75
+\frac{Z(l,2l,2l)^2}{Z(2l,2l,2l)}\le\frac32
 $$
 
-holds at one positive scale, the [transfer argument](3d/sun_pressure.tex), [massive-field comparison](3d/sun_heavy.tex) and [rotated-period calculation](3d/sun_tilt_test.tex) would give a lower bound of order g_ph² for sufficiently large M/g_ph². The inequality has not been established at any scale. The [small-torus calculation](3d/sun_small.tex) gives divergence at small sides. The deductions about [large-section masses](3d/sun_massrate.tex), [level counts](3d/sun_particles.tex) and [exponential accuracy](3d/sun_precise.tex) are conditional.
+holds at one positive scale, the [transfer argument](3d/sun_pressure.tex), [massive-field comparison](3d/sun_heavy.tex) and [rotated trace bounds](3d/sun_half.tex) would give a lower bound of order g_ph² for sufficiently large M/g_ph². The [integer certificate](3d/checks/check_sun_half.py) verifies the conditional propagation of this bound. The inequality for the Wilson integral has not been established at any scale. The [small-torus calculation](3d/sun_small.tex) gives divergence at small sides. The deductions about [large-section masses](3d/sun_massrate.tex), [level counts](3d/sun_particles.tex) and [exponential accuracy](3d/sun_precise.tex) are conditional.
 
 Under that same smallness hypothesis, the [periodic transfer comparison](3d/sun_thermal_match.tex) matches the coupled spectrum to the pure SU(N−1) limit as M/g_ph² tends to infinity and both spatial sides grow in gauge units. Each fixed excited index approaches the pure mass in those units. Counts below successive multiples of the mass have the same leading coefficients as in the pure theory. The [comparison with one spatial side held fixed](3d/sun_long_sections.tex) removes the aspect ratio restriction. These statements concern periodic traces. Proving equality of a local vacuum gap with the periodic mass also requires control of the local spectral weight.
 

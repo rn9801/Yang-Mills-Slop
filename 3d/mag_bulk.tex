@@ -1,0 +1,421 @@
+\subsection{A power bound on the original constant}
+\label{magbulk:section}
+
+For a quantitative estimate one needs control of the
+open pressure in Section~\ref{magvac:section} at a
+specified coupling, instead of one selected by averaging.
+We give such control by comparing the same normalization
+under two choices of the ratios in the pure calculation.
+
+\begin{theorem}\label{magbulk:thm}
+In the setting of Theorem~\ref{magfinite:thm},
+\begin{equation}\label{magbulk:bound}
+              K_g\le C g^{1/120} .
+\end{equation}
+\end{theorem}
+
+\para{Open pressure}
+Write \(z=y^2\) for the squared coupling and
+\(\omega_*\) for the stationary free and dynamical
+coefficient data of Lemma~\ref{sunbridge:stability}
+at ratio \(L\). Let \(p_\omega(z)\) be the log integral
+per site of the prescribed good exponent on an open
+cube with data \(\omega\), as in
+Section~\ref{magvac:section}. Omit field-independent
+constants, keep whole internal summands and restrict all
+internal plaquettes to length at most \(t_y/16\).
+Use dyadic side \(H\) in \([y^{-64},2y^{-64})\).
+Write \(p_*(z)=p_{\omega_*}(z)\).
+Below the data can also be the successors of \(\omega_*\)
+after one ratio \(L+2\) and any number of steps of
+ratio \(L\). All coefficients in these data are the
+uncut ones. The exponent uses the prescribed cuts.
+We continue to take \(p_b=54\) in the pure comparison.
+
+\begin{lemma}\label{magbulk:asymp}
+There are real constants \(c,d,c_k\) such that
+\begin{equation}\label{magbulk:expansion}
+     p_*(z)=c\log z+d z^3\log z+
+                \sum_{k=0}^{26}c_k z^k+O(z^{27}).
+\end{equation}
+The estimate still holds with the cube side,
+threshold and integer cuts frozen at \(z_0\) for
+\(z_0\le z\le L z_0\), or on a fixed smaller
+two-sided neighborhood in relative units. Constants
+in these statements can depend on \(L\).
+\end{lemma}
+
+\begin{proof}
+Write \(b\) for a step ratio, \(b=L\) or \(L+2\).
+We use two consequences of the pure comparison.
+
+\para{Coefficients and normalizations}
+Let \(\omega_0=\omega_*\), with
+\(\omega_{i+1}\) obtained by taking the chosen step
+on \(\omega_i\). For \(L\) alone the data stay
+at \(\omega_*\). With \(L+2\) first and then \(L\),
+they tend to \(\omega_*\) exponentially in \(i\)
+in a fixed positive width. Indeed the free filters
+after \(i-1\) final \(L\)'s differ from the stationary
+ones by \(O_L(L^{-2(i-1)})\) by the bare and noise
+estimates before Section~\ref{sunbridge:coeff}.
+The fixed-width diagonal bound in the proof of
+Lemma~\ref{sunbridge:stability} is \(L^{-3/4}\).
+The preceding positions enter the forcing by bounded
+polynomials with the stated Lipschitz estimates.
+First obtain boundedness in each position by induction,
+then use the same induction for the differences,
+summing against the diagonal bound. This gives
+\(O_L(L^{-i/2})\), with all initial data of bounded
+norm after the first step. A common sufficiently small
+width can be used since \(\omega_*\) has a positive
+fixed width and the two step ratios have the same
+range estimates.
+
+Let \(A_b(\omega,z)\) denote the extracted log scalar
+per \emph{input} site, including the formal constants.
+It has an expansion
+\begin{equation}\label{magbulk:scalar}
+  A_b(\omega,z)
+       =a_b\log z+\sum_{k=0}^{26}a_{b,k}(\omega)z^k
+                                      +O(z^{27})
+       =:P_b(\omega,z)+O(z^{27}).
+\end{equation}
+The error is uniform for the stated data. The
+coefficients along the second trajectory at steps of
+ratio \(L\) converge to the stationary coefficients at
+the same exponential rate. To check these facts use
+\eqref{sungas:scalar} with only the pure gauge blocks
+and the constants in Proposition~\ref{sunbridge:step}.
+The flat trace polynomial per site can be replaced
+by the full flat trace density with superpolynomial
+accuracy by the gap and the logarithm-squared truncation.
+The full density is Lipschitz in the free data by the
+convergent trace series, or the fixed positive spectral
+bounds for the logarithm. The truncated Gaussian
+probabilities differ from one by less than every power.
+Haar factors, multiplicities and the coefficient of
+\(\log z\) depend only on the ratio and rank.
+The noise normalizer \eqref{sunenergy:normal} uses a
+single group integral per coarse link. In the exponential
+chart its leading factor is a constant times
+\(z^{\dim H/2}\). The remaining logarithm has a Taylor
+asymptotic expansion to every finite order in \(z\).
+For instance the squared chord near zero is a positive
+analytic quadratic form with analytic varying matrix,
+by the integral Taylor formula. Use its analytic positive
+square root to make it the exact squared coordinate
+norm, then integrate the Taylor polynomial of the
+new analytic density through degree \(53\) against
+the Gaussian. Odd terms vanish and the remainder
+is \(O(z^{27})\) relative to the leading factor.
+The complement of a fixed chart costs exponentially
+little. Finally the remaining formal constants begin
+at positive powers of \(z\) by the grade count in
+Proposition~\ref{sunbridge:step}. They are finite
+sums of contractions in the given kernels, with
+the same Lipschitz estimates as the dynamical
+coefficients by the anchored tree bound. This proves
+\eqref{magbulk:scalar}.
+
+\para{Comparison of a string of steps}
+For either trajectory let \(b_i\) be the ratio in
+step \(i\) to \(i+1\), \(D_i=\prod_{j<i} b_j\) and
+\(z_i=D_i z\), \(0\le i\le n\). When \(z_n\) is small
+we claim
+\begin{equation}\label{magbulk:compare}
+ p_*(z)=\sum_{i=0}^{n-1}D_i^{-3}P_{b_i}(\omega_i,z_i)
+                +D_n^{-3}p_{\omega_n}(z_n)
+                +O(z^3 z_n^{24}),
+\end{equation}
+uniformly in \(n\).
+
+To justify this comparison without a positivity
+assumption on a prescribed short approximation,
+measure a level of target coupling \(\sqrt z\) in
+the actual theory with \(g\downarrow0\) by
+\eqref{sunbridge:round}. For each fixed \(z,n\)
+append the indicated string to that prefix. Use
+the actual auxiliary torus of
+Section~\ref{shearflow:section} with divisibility
+for both endpoint cubes, possible since the extra
+string and target are fixed first. The exact pure
+evolution here starts at the prescribed entrance law.
+At either measured endpoint its full unmarked log
+normalization per site after removing previous
+scalars differs from the corresponding open pressure
+by at most
+\[
+                       C z_i^{27}+o_g(1),
+                                  \qquad i=0,n .
+\]
+For the lower estimate use reflected open cubes as
+in \eqref{shearflow:regular}. For the upper estimate
+use Lemma~\ref{shearflow:bad} in the actual law
+without a tilt and restrict to \(J\) and the event
+of Section~\ref{magvac:section} with at most a fraction
+\(y_i^{60}\) of exceptional cubes, \(y_i=\sqrt{z_i}\).
+This costs at most a factor two there. The exponential
+comparison back to the prescribed normalized law costs
+\(O(g^{45})\) per original terminal site, which is
+\(o_g(1)\) per measured site. Therefore the logarithm
+of its unrestricted integral is bounded by the
+restricted one with that same per-site allowance.
+Apply the numerator argument of \eqref{magvac:open}
+at zero tilt. The errors per measured site are
+\(O(y_i^{54})\). The two-ratio proofs use only the
+uniform pure bounds, aligned grids and odd ratios
+in this argument. The endpoint data tend to the
+stated ones by Lemma~\ref{sunbridge:stability} and
+the fixed appended steps. If needed use the target
+cutoffs in the appended steps just as in
+\eqref{sunbridge:round}, since the ratios of target
+to actual coupling tend to one.
+
+The logarithmic scalars between the two endpoints
+are exact multiples of the respective volumes.
+Pass to the limit at fixed \(z,n\) in this identity,
+using the estimates just proved. The errors from
+the two endpoints are bounded by
+\(C(z^{27}+D_n^{-3} z_n^{27})\).
+Those from \eqref{magbulk:scalar} cost at most
+\(C\sum_{i<n}D_i^{-3}z_i^{27}\le C' z^3 z_n^{24}\).
+The constants after the limit are uniform in the
+string by the uniform bounds on the data, which
+proves \eqref{magbulk:compare}.
+
+The same endpoint argument permits changing \(H\)
+by fixed comparability factors and the open threshold
+to any fixed sufficiently small positive fraction of
+\(t_y\), at price \(O(z^{27})\). For a frozen threshold
+that might exceed the regular threshold at another
+point of the interval, first choose a common smaller
+one which stays inside the regular branch throughout.
+The integer cuts can be kept fixed on such an
+interval. Indeed on the common good domains the
+omitted path and base tails are smaller than every
+power by the fixed width and the logarithm-squared
+cutoffs. Changes to internal boxes near the boundary
+cost at most \(C y^{-3}/H\) as before. In particular
+on each interval \(z_0\le z\le Lz_0\) the open
+pressure is within \(C z^{27}\) of a continuous
+function there, obtained by using a single cube,
+threshold and set of cuts.
+
+\para{Excluding a periodic term}
+There exists a function \(Q(z)\) of the form on the
+right side of \eqref{magbulk:expansion} without error
+and with cubic coefficient \(c_3=0\), satisfying
+\[
+             Q(z)-L^{-3}Q(Lz)=P_L(\omega_*,z).
+\]
+Indeed the multiplier on \(z^k\) is \(1-L^{k-3}\)
+and the missing cubic is supplied by \(z^3\log z\).
+The plain logarithm contributes also a constant,
+which is then matched separately. Put
+\[
+              h(z)=z^{-3}(p_*(z)-Q(z)).
+\]
+The one-step case gives \(h(z)-h(Lz)=O(z^{24})\).
+It follows that \(h\) is bounded near zero, by
+summing up to a fixed compact interval on which
+the pressure is bounded by the link-ball lower
+bound and the absolute upper bound. Moreover
+\[
+      H_*(z)=\lim_{j\to\infty}h(L^{-j}z)
+                     =h(z)+O(z^{24})
+\]
+is continuous and satisfies \(H_*(Lz)=H_*(z)\).
+For continuity use the continuous approximations
+on each fixed-ratio interval just proved. Their
+errors after dividing by \((L^{-j}z)^3\) tend to
+zero uniformly on compact intervals.
+
+Set \(b=L+2\). Now use the trajectory \(b,L,\ldots,L\)
+of length \(n+1\) with initial \(z=w/(bL^n)\)
+and fixed small final \(w\). Subtract the telescoping
+sum for \(Q\) from \eqref{magbulk:compare} and divide
+by \(z^3\). The resulting contributions of the
+individual steps are
+\[
+    z_i^{-3}
+      \left[P_{b_i}(\omega_i,z_i)
+              -Q(z_i)+b_i^{-3}Q(b_i z_i)\right].
+\]
+The brackets are polynomials through degree \(26\)
+with a possible plain log term only at \(i=0\).
+For \(i\ge1\) every coefficient is \(O_L(L^{-i/2})\)
+by \eqref{magbulk:scalar}. The endpoint contribution
+\(w^{-3}(p_{\omega_{n+1}}(w)-Q(w))\) tends to \(h(w)\),
+by convergence on that fixed open cube. The comparison
+error is bounded by \(C w^{24}\).
+
+For degree \(k<3\) the sum is \(z^{k-3}C_k+o(1)\)
+as \(n\to\infty\), where \(C_k\) is the infinite
+sum of the degree \(k\) coefficients times \(D_i^{k-3}\).
+Indeed the scaled tail is \(O_w(L^{-n/2})\).
+The plain log term would give a multiple of
+\(z^{-3}\log z\). Boundedness of \(h\) forces that
+multiple and then each \(C_k\) to vanish. The degree
+three terms have a convergent sum independent of \(w\).
+Every higher degree tends to zero after summation.
+For the last assertion sum in reverse order using
+\(z_i^{k-3}\le w^{k-3}L^{-(n+1-i)(k-3)}\)
+and coefficient convergence to zero. We obtain for
+one constant \(C_*\)
+\[
+           H_*(w/b)=H_*(w)+ C_*+O(w^{24}).
+\]
+Replace \(w\) by \(L^{-j}w\) and let \(j\to\infty\).
+Boundedness and iteration then force \(C_*=0\).
+The two periods \(\log L,\log(L+2)\) in the log
+variable generate a dense subgroup. By continuity
+\(H_*\) is constant. Restoring this constant as
+\(c_3\) proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{magbulk:thm}]
+Use only ratio \(L\), and take the last measured
+coupling
+\[
+         y=g\sqrt B,\quad B=L^i,\qquad
+              g^{1/60}/\sqrt L< y\le g^{1/60}.
+\]
+We use the proof of Theorem~\ref{magvac:thm} with
+\(\eta=y\), \(R=m y^2\asymp y^{-11}\),
+\(\beta=y^{63/10}\), \(H\asymp y^{-64}\)
+and \(m\asymp y^{-13}\). Keep its masks and cubes
+at this \(y\). We detail the bounds for this
+simultaneous choice.
+
+\para{Stationary accuracy}
+At the measured level the difference of the ordinary
+dynamical coefficients from the stationary ones at
+width \(c_L y^\alpha\) is
+\begin{equation}\label{magbulk:stationary}
+          O_L(g^{-C\alpha}L^{-i/2})=O_L(g^{-C\alpha}g/y)
+\end{equation}
+in the continuum upper limit at fixed \(g\).
+The free data agree in that limit, since the preceding
+free depth tends to infinity and all ratios are \(L\).
+To verify the estimate in the other positions use the
+difference induction for \eqref{sunbridge:delay}
+against the stationary solution. The forcing difference
+has a factor from one earlier difference, by the
+Lipschitz bounds there. The other coefficients are
+bounded by fixed powers of \(g^{-C\alpha}\).
+The diagonal is bounded by \(L^{-3/4}\), so the
+geometric summation gives \eqref{magbulk:stationary}
+at each position. At every fixed \(g\) there are
+finitely many pure steps, so the initial finite-depth
+free discrepancy can first be sent to zero. Realizing
+these differences on the measured cut boxes costs
+at most \(C_L y^{-2-C\alpha}\) per anchor including
+the prefactor and polynomial range losses. This
+uses the fixed linear choices at each degree in the
+lift and the same finite induction in degrees as
+in Proposition~\ref{sunbridge:step}. The explicit
+power derivatives satisfy the same bounds. Taking
+all the fixed \(C\alpha<1/100\), the per-anchor
+discrepancy is \(O(y^{54})\), since \(g\asymp_L y^{60}\).
+
+\para{A quantitative squared fluctuation}
+In place of \(p(t)\) in the centering constant \(a\)
+use the finite expression in \eqref{magbulk:expansion}
+at \(z=e^t\) without its error. In particular
+\(|a|\le C y^{-6}\) and the second derivative in
+\(t\) of this expression is bounded. By
+Lemma~\ref{magbulk:asymp} on the frozen cube the
+pressure error after a shift by \(s=\pm4\beta/R^3\),
+besides the linear term, is \(O(s^2+y^{54})\).
+Thus the open numerator and denominator estimate
+\eqref{magvac:open} applies with this substitution
+and an error \(O(y^{54})\) per measured site in
+addition to its Taylor error.
+
+All other estimates there hold uniformly. In detail
+\(M=m B\asymp y^{-11}g^{-2}\) and
+\(H B\asymp y^{-62}g^{-2}\), so the required choices
+of \(A\) fit the same interval. The mirror and
+entrance costs per tile are at most
+\(C(g^{75}+g^{39}) y^{-33}\), and \(N^{-1}\le C(Mg^{90})^3\).
+These are negligible even after division by \(\beta^2\).
+The exceptional fraction bound uses the same
+\(H^3 y^{-60}e^{-c y^{-2\eps_0}}\).
+Consequently the last bound for the squared fluctuation
+in Section~\ref{magvac:section} gives in the continuum
+upper limit
+\[
+                    \Var(W)\le C y^{1/2},
+\]
+using the same smoothing of the sharp cube as there.
+In fact the leading boundary cost before division
+by \(\beta^2\) is \(C y^{131/10}\).
+
+\para{Transferring the bound}
+Let \(W_B=m^{-3}\sum_{z\in\Lambda_m^\circ}B_g(\psi_z)\)
+with the same unit-integral nonnegative smooth profiles,
+now of radius \(1/16\). Use the reflected norm at a
+measured site plane near time \(2R+5\). In this norm
+\[
+                 \|W-W_B\|_{\rm refl}\le C y
+\]
+in the continuum upper limit. First use the fixed
+distance of the proof of \eqref{magvac:match} for
+each letter. At levels up to \(i\) the four terms
+of the squared norm have accumulated errors \(O(y^3)\)
+by the pure estimates of Lemma~\ref{magfinite:ward},
+including the later measurements as in the proof of
+Lemma~\ref{magtrace:pairs}. After level \(i\) the two
+slots have vanishing tests. In the normalization
+argument of Lemma~\ref{magfinite:ward} they now have
+factors \(y/y_j\) each for \(j\ge i\).
+The accumulated error to a fixed last window is
+\(O(\sum_{j\ge i}(y/y_j)^2 y_j^3)=O(y^2)\), where
+the sum stops in that window. The last pair itself
+is \(O(y^2)\) by the two gain factors. This proves
+the fixed-distance norm bound.
+
+The norm cannot increase on moving the reflection
+plane farther forward in measured site increments.
+For completeness at fixed \(g\) use the conditional
+microscopic lifts, uniformly bounded in the original
+period and depth. For a centered letter let \(F(d)\)
+be its squared reflected norm with plane at distance
+\(d\). For an allowed larger \(d\), reflection
+Cauchy--Schwarz at the nearer plane, with one translate,
+gives \(F(d)^2\le F(d_0)F(2d-d_0)\) when the supports
+fit. Iterate a fixed number of times and first take
+the original thermodynamic upper limit. The last
+uniform bound at this \(g\) is raised to an exponent
+tending to zero. This proves the needed comparison.
+The triangle inequality gives the bound for the sum.
+Since ordinary Cauchy--Schwarz gives
+\(\|W\|_{\rm refl}^2\le\Var(W)\), it follows that
+\(\|W_B\|_{\rm refl}^2\le C y^{1/2}\).
+
+Finally the pair replacement in the proof of
+Lemma~\ref{magfinite:ward} gives
+\[
+    \left|\Cov(B_g(\psi_1),B_g(\psi_2))
+           - k_S^{-2}\Cov(S_g(\psi_1),S_g(\psi_2))\right|
+                    \le C g(1+R)^3
+\]
+in the continuum upper limit for the reflected
+placements in this norm. Here \(k_S\) is a subsequential
+value as there and is bounded away from zero. The
+replacement estimate itself works through distances
+\(O(g^{-1/5})\), since the product \(M B_j H_j\)
+in that proof is still \(O(g^{-67})\) and
+\(g(1+R)^3=o(1)\). Our \(R=O(g^{-11/60})\) is
+in this range. Each scalar covariance on the right
+is at least \(K_g\) by \eqref{maglow:pair}. Averaging
+and using \(|\Lambda_m^\circ|/m^3\to1\) gives
+\[
+            K_g\le C(y^{1/2}+g y^{-33})
+                           \le C' g^{1/120}.
+\]
+This proves the assertion without an assumption on
+the differentiability of a thermodynamic pressure
+of the coupled theory.
+\end{proof}

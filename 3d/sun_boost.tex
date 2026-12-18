@@ -1,0 +1,167 @@
+\section{Momentum bounds from finite section pressures}
+\label{sunboost:section}
+
+In this section \(Q\) has the common volume subtraction of
+Proposition~\ref{sunentropy:analytic}. Write
+\[
+ P(v,w)=\frac{\log\eta_0(v,w)}{vw}
+   =\lim_{t\to\infty}\frac{Q(t,v,w)}{tvw}.
+\]
+The quotient on the right is nonincreasing in each length,
+by symmetry and the power trace. In particular \(P\) is
+nonincreasing in both variables. All the differences of pressures
+below are independent of the subtraction. We retain
+\(E_i,P_i\) of Theorem~\ref{suntiltcone:bound}, with \(P_i\)
+denoting a momentum, distinct from the pressure \(P\).
+
+\begin{theorem}\label{sunboost:inequality}
+Let \(n/r=(a_1/v,a_2/w)\), where \(n\) is a Euclidean unit
+vector, \(r>0\), and \(a_1,a_2\) are coprime integers. Put
+\[
+        \ell=vw/r,\qquad u=\frac r{\sqrt2}e^{-y/2},
+                \qquad y\ge0 .
+\]
+For every positive integer \(j\), with \(T=jr\cosh y\), one has
+\begin{align}
+ \log\sum_i e^{-T(E_i-\tanh y\, n\cdot P_i)}
+ &\le T vw
+   \left(\frac{Q(u,2ju,\ell)}{2ju^2\ell}-P(v,w)\right) .
+ \label{sunboost:trace}
+\end{align}
+Consequently
+\begin{equation}\label{sunboost:point}
+     E_i \ge \tanh y\, |n\cdot P_i|
+                -vw\big(P(u,\ell)-P(v,w)\big) .
+\end{equation}
+In particular the error for \(n=(1,0)\) is
+\(vw(P(u,w)-P(v,w))\) with \(u=v e^{-y/2}/\sqrt2\).
+\end{theorem}
+
+\begin{proof}
+Use the spatial basis of the proof of
+Theorem~\ref{suntiltcone:bound}, first for the rational
+parameters there, and put \(c=c(z),d=d(z)\) as in that proof.
+Keep the spatial periods \(x=(0,r,\rho\ell)\) and
+\(b=(0,0,\ell)\). Replace the first period by
+\(p=(jr\cos z,jr\sin z,0)\). Take the integral basis
+\(x,p+jx,b\). In the first two coordinates take
+\((-c,d)\) and \((d,c)\) as the new coordinate directions.
+The new periods are
+\[
+          (rd,rc,\rho\ell),\quad
+          (0,2jrc,j\rho\ell),\quad (0,0,\ell).
+\]
+Write \(W(s,h)\) for the limiting partition function at
+these periods with \(rd,rc\) replaced by \(s,h\).
+The shape is rational for rational \(\rho\).
+Exactly the rational rotation and continuity argument of
+\eqref{suntiltcone:rotate} gives
+\begin{equation}\label{sunboost:arc}
+        W(rd,rc)=
+        \sum_i\eta_i^{jr\cos z} e^{i jr\sin z\, n\cdot P_i}
+\end{equation}
+for real \(z\) in the arc. Both sides are holomorphic on
+\(|\Rea z|<\pi/2\) by Lemma~\ref{suntiltcone:tube}
+and Theorem~\ref{suntiltcone:bound}.
+
+For real \(h>0\), \(\Rea s>0\) we have
+\[
+              |W(s,h)|\le \exp Q(\Rea s,2jh,\ell).
+\]
+Take the first axis as time, omit the translation, then use
+the second axis as time to omit the remaining shear. These
+are precisely the bounds in Lemma~\ref{suntiltcone:tube}.
+For real \(s>0\), \(\Rea h>0\), the analogous bound is
+\[
+              |W(s,h)|\le \exp Q(\Rea h,2js,\ell).
+\]
+Indeed taking \(2j\) times the first column minus the second
+leaves the spatial period \((2js,0,j\rho\ell)\) for transfer
+in the second axis, with duration \(h\).
+
+Fix \(u_0>0\) and set \(q_0=Q(u_0,2ju_0,\ell)/u_0^2\).
+The function \(G(s,h)=W(s,h)e^{-q_0sh}\) satisfies
+\[
+           |G(s,h)|\le1
+\]
+whenever both real parts exceed \(u_0\) and one variable is
+real. This follows by monotonicity of the rectangular
+pressure. The same bound holds in
+\[
+  |\arg(s-u_0)|+|\arg(h-u_0)|<\pi/2 .
+\]
+For completeness, apply the Fourier argument of
+Lemma~\ref{suntiltcone:tube} in \(\log(s-u_0),\log(h-u_0)\)
+to \(G^N\) for each positive integer \(N\). The contour
+shift in the variable with larger Fourier frequency costs at
+most one, independently of \(N\), since the other variable is
+real. At each point of the indicated domain take the two
+centers, the radius and the strip parameter as in that lemma.
+The sum of the resulting absolute Fourier bounds at that
+point is finite independently of \(N\). The domain is contained
+in the original holomorphy domain and the Fourier sum agrees
+there by analytic continuation. Taking \(N\)-th roots gives
+the assertion.
+
+At \(z=-iy\), \(s=rd\) and \(h=rc\) are conjugates,
+\(\Rea s-|\Im s|=u\) and \(sh=r^2\cosh y/2\).
+The preceding bound applies for \(u_0<u\). Taking
+\(u_0\uparrow u\) and dividing \eqref{sunboost:arc}
+by \(\eta_0^T\) proves \eqref{sunboost:trace} for the
+rational data. For arbitrary lengths take the rational
+approximations of Theorem~\ref{suntiltcone:bound}. The series
+in \eqref{sunboost:arc} are locally bounded in the strip by
+the uniform estimate \eqref{suntiltcone:box} and converge
+on the real arc by the joint continuity in
+\eqref{suntiltcone:joint}. Normal families give convergence
+at \(z=-iy\). All rectangular quantities on the right of
+\eqref{sunboost:trace} are continuous. Taking one summand,
+letting \(j\to\infty\) and using both signs of \(n\)
+proves \eqref{sunboost:point}.
+\end{proof}
+
+
+\begin{corollary}\label{sunboost:rate}
+Uniformly on compact sets of \((v,w)\), for a fixed
+primitive pair \((a_1,a_2)\) as above,
+\[
+      E_i\ge |n\cdot P_i|- C(1+|n\cdot P_i|)^{3/7}.
+\]
+For the full Euclidean length there is a bound
+\[
+      E_i\ge |P_i|- C(1+|P_i|)^{9/13}.
+\]
+\end{corollary}
+
+\begin{proof}
+For \(u\downarrow0,\ell\ge\ell_0>0\) we have
+\[
+ P(u,\ell)\le P(1,\ell_0)
+                   +(a_p+o(1))u^{-3}.
+\]
+Indeed divide \eqref{sunheat:thermal} for time \(u\) and
+section \(T,\ell\) by \(uT\ell\) and let \(T\to\infty\).
+The subtracted pressure \(P(T,\ell)\) is bounded above by
+\(P(1,\ell_0)\) for \(T\ge1\). On compact sets of the original
+lengths \(P(v,w)\) is bounded below, and \(\ell\) is bounded
+below uniformly over the primitive pairs. Hence the error in
+\eqref{sunboost:point} is at most
+\(C(1+e^{3y/2}r^{-3})\), using monotonicity also when \(u\)
+is bounded below. Put \(D=|n\cdot P_i|\).
+Since \(1-\tanh y\le2e^{-2y}\), the first claim follows
+by taking \(e^y=(1+D)^{2/7}\).
+
+For the second claim put \(M=1+|P_i|\) and let
+\(R=M^{2/13}\). For large \(M\), round the two coordinates
+of \(R(v P_{i,1},w P_{i,2})/|P_i|\) to the nearest integers,
+then divide out their greatest common divisor. The resulting
+unit vector \(n\) has distance \(O(R^{-1})\) from \(P_i/|P_i|\)
+and \(r^{-1}\le C R\), uniformly. The loss on projection is
+at most \(CM R^{-2}\) by the unit-vector identity. Taking
+\(e^y=R\) in \eqref{sunboost:point} gives total loss
+\(O(MR^{-2}+R^{9/2})\), as asserted.
+\end{proof}
+
+The pressure term in \eqref{sunboost:point} may be substantial
+on a finite section. The bounds alone do not exclude low
+momentum states of arbitrarily small energy as the section grows.

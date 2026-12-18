@@ -1,0 +1,1048 @@
+\section{Sharp thresholds in the charged sectors and in the odd sector for three colors}
+\label{csharp:section}
+
+In this section we improve the broken-sector estimate of
+Section~\ref{odd:section}. A path of dependencies was sufficient
+for the bound there. To recover the charge dependence we keep
+the number of propagators across every time cut. The large
+field regions are treated in the original positive law. In
+particular there is no small-field restriction on the charged
+sources themselves.
+
+Put
+\[
+  \Lambda_g=\log(1/g),\qquad \eta=\Lambda_g^{-1/8},\qquad
+  N_g=\lfloor\Lambda_g^{1/4}/1000\rfloor,\qquad
+  b(c)=(1-5\eta)c r .
+\]
+Here \(g=g_*, r=g^\nu\), and all distances and energies are
+in terminal units. Use \(\alpha_O,\alpha_J\) of
+Theorem~\ref{sunsp:theorem} and put \(\mu=\min(1,\alpha_O)\).
+
+\begin{theorem}\label{csharp:theorem}
+Use the hypotheses and measured spaces of
+Corollary~\ref{suncond:baryon}, including the bounded terminal
+generators for the assertions involving \(\mathcal K\) or
+Theorem~\ref{chargewin:thm}. For sufficiently small \(g\),
+uniformly in the indicated limits,
+\begin{align}
+  \mathsf H_{\rm ext}|_{\mathcal H_{kq}}
+      &\ \ge\ b\big(\min(|k|(q-1),N_g)\big)I
+                              &&(k\in\Z\setminus\{0\}), \label{csharp:charge}\\
+  \mathsf H_{\rm ext}|_{\mathcal H_{\rm odd}}
+      &\ \ge\ b(\alpha_J)I       &&(q=3),               \label{csharp:odd}\\
+  \mathsf H_{\rm ext}|_{\mathcal K^\perp}
+      &\ \ge\ b(\mu)I .                                  \label{csharp:perp}
+\end{align}
+The odd estimate holds also in every ordinary hierarchy
+of Theorem~\ref{suncond:theorem}.
+For \(q>2\) under the hypotheses of Theorem~\ref{chargewin:thm}
+this gives for every fixed nonzero \(k\)
+\[
+                 \lim_{g\downarrow0}\frac{m_{kq}}{M}
+                                      = |k|(q-1).
+\]
+At \(q=3\) the corresponding infimum of the odd spectrum
+divided by \(M\) tends to \(\sqrt{4/3}\), both for the enlarged
+space and for the ordinary hierarchy. These limits use physical
+units.
+\end{theorem}
+
+Here \(\mathcal K\) is the residual trace space of
+Theorem~\ref{suncond:reduction}. In particular
+\eqref{csharp:perp} permits all the low residual energies that
+are at issue for the full mass gap. The theorem gives no claim
+of an isolated eigenvalue.
+
+\subsection{Estimates with fixed residual links}
+
+We first work with the positive law of Section~\ref{odd:coordinates}.
+Use the dyadic periods of Theorem~\ref{odd:thm}. With periodic
+maximum distance \(d\) between the enclosing boxes and
+\(\|\,\cdot\,\|_p\) under the original law, we shall prove
+\begin{align}
+ \E\big|\E_V(F_1 F_2)-\E_V F_1\,\E_V F_2\big|
+    &\le C_g \|F_1\|_4\|F_2\|_4 e^{-b(\mu)d},
+                                                      \label{csharp:cov}\\
+ \|\E_V F-\E(F\mid V_B)\|_2
+    &\le C_g \|F\|_4 e^{-b(\mu)d}.                     \label{csharp:local}
+\end{align}
+In the second inequality \(B\) is the terminal neighborhood
+of radius \(d\) in Corollary~\ref{odd:localmean}. For opposite
+charges \(\pm kq\), \(k\ne0\), or two odd observations at
+\(q=3\), respectively, the left side of \eqref{csharp:cov} is
+\(\E|\E_V(F_1 F_2)|\). We shall prove
+\begin{equation}\label{csharp:pair}
+ \E|\E_V(F_1 F_2)|
+       \le C_g\|F_1\|_4\|F_2\|_4 e^{-b(c)d_t},\qquad
+ c=\min(|k|(q-1),N_g)\quad\text{or}\quad c=\alpha_J ,
+\end{equation}
+where \(d_t\) is the periodic distance of the time projections
+of the boxes. All observations have the meaning in
+Theorem~\ref{odd:thm}. The constants in front have the
+uniformity there. The smallness requirement on \(g\) in the
+decay estimates is independent of the boxes, the
+measured levels and \(k\).
+
+For \eqref{csharp:cov} use the two replicas of
+Section~\ref{odd:selection} and for \eqref{csharp:local}
+the shared interior of Corollary~\ref{odd:localmean}. For
+\eqref{csharp:pair} use just one replica with the very same
+rules, replacing each union of two answers by its sole answer.
+The proofs of \eqref{odd:rare} and Proposition~\ref{odd:uv}
+apply, since the former already estimates simultaneous
+events in one replica and the latter integrates one replica
+at a time. In all cases keep the history fixed for the active
+integrations. In particular \(F,A\) in the matrix formulas
+below denote the frozen and active terminal sets, independent
+of the values still to integrate. Retain the approximate
+mean of \eqref{odd:mean}. We change the terminal calculation
+of Section~\ref{odd:terminal} by using the exact covariance
+\(\mathscr C=K_A^{-1}\) throughout. This covariance depends
+only on the history and the shared residual data.
+
+\subsection{A relative covariance estimate}
+\label{csharp:relative}
+
+In coordinates orthonormal for the Lie algebra metric of
+\eqref{sunenergy:orbit}, call the off-diagonal link space \(P\).
+The combined phase acts on its complex column \(v\) by
+\(e^{i\phi}\), with \(\phi=q\theta/(q-1)\). On all the fine
+fields in these gauges the action is also \(2\pi\)-periodic
+in \(\phi\), by the simultaneous scalar phase and constant
+gauge \(S_\theta\). On the rest of the active terminal space
+the phase acts trivially. At \(q=3\) the combined conjugation
+fixes the radius and changes sign on the diagonal link space
+\(J\). It acts on \(P\) by \(v\mapsto J_0\overline v\),
+where \(J_0\) is as in Section~\ref{odd:coordinates}.
+Accordingly \(P\) is a separate block of \(K_A\), and at
+\(q=3\) so are \(J\) and the radius. We do not separate
+the neutral directions by conjugation at higher rank.
+All active restrictions retain whole link and site blocks.
+
+Use any of the following choices of block and speed \(m\),
+\[
+       (\text{whole space},\mu),\qquad (P,1),\qquad
+                         (J,\alpha_J)\quad(q=3).
+\]
+For this calculation write \(K,\mathscr C\) for the restriction
+and its inverse. Use one coordinate direction and its periodic
+circle, placing each link at its midpoint.
+If a smooth real function \(w\) on the circle has
+\[
+          |w'|\le(1-\eta)m r,\qquad
+          |w''|\le C_m r^2 \Lambda_g^{-1/2},
+\]
+then
+\begin{equation}\label{csharp:relativeform}
+          \Rea(e^w K e^{-w})\ \ge\ c_m\eta K ,
+\end{equation}
+where \(\Rea\) denotes the Hermitian part.
+
+\begin{proof}
+At trivial background the leading vector symbols in
+\eqref{sharp:base} become
+\[
+                K_A(p)+a^2r^2\widetilde H_s(p)
+\]
+with \(a=1\) on \(P\) and \(a=\alpha_J\) on the diagonal,
+by \eqref{sunenergy:orbit}. Here \(K_A(p)\) denotes the
+curl kinetic symbol of Section~\ref{sharp:section}. The
+radius has the unchanged symbol \(K_s(p)+8\lambda r^2\).
+Thus the calculation from \eqref{sharp:vector} through the
+complex displacement estimate there gives for an affine
+weight of the indicated slope a lower bound on the flat
+symbol by
+\[
+             c_m\big(Q(X)+\eta r^2 |X|^2\big).
+\]
+Indeed \(m\) does not exceed any of the relevant mass
+coefficients. The mixed error is absorbed in half the
+kinetic term and \(O(r^4)|X|^2\). The flat short corrections
+satisfy the real form estimate there by
+\eqref{sunjet:localH}, and in the Hermitian part their
+change under the displacement is \(O(r^3\mathcal P)\)
+by the same finite-range argument. Here and below
+\(\mathcal P\) denotes a fixed polynomial in \(1+\Lambda_g\).
+These losses and the row truncation are \(o(\eta r^2)\)
+after absorbing the small relative kinetic loss. The flat
+unweighted form is bounded above by
+\(C(Q(X)+r^2|X|^2)\). These Fourier estimates on the cover
+apply to arbitrary finitely supported vectors, in particular
+ones extended by zero through holes.
+
+Localize with a real partition of squares on cubes of side
+\(O(R)\), \(R=r^{-1}\Lambda_g^{1/4}\), of bounded overlap and
+first derivatives \(O(1/R)\). One may take translates
+of smooth bumps on a grid of spacing comparable to \(R\)
+and divide by the square root of the sum of their squares.
+For both forms in \eqref{csharp:relativeform} the resulting
+error is \(O(R^{-2})\) in operator norm. Indeed the entries
+are multiplied in the difference by half the sum of squared
+cutoff differences, up to sign, and \eqref{odd:second}
+applies including the midpoint offsets and the factor
+\(\cosh(w_i-w_j)\).
+
+Any such cube meeting the active set, with the enlarged
+coefficient stencils, lies in the regular region for \(V\).
+This uses \(R=o(D)\), the strong tests and the successful
+weak strip tests of the last round. In an axial gauge on
+the cube with its enlargement, the residual links differ
+from identity by \(O(R^2 S)\), by the plaquette rectangles.
+The curvature indicators of the retained matrix formulas
+there are one. By Lemma~\ref{odd:massive} the cost of
+changing to the flat entries on these stencils is at most
+\(\mathcal P R^2 S=o(\eta r^2)\) in norm for either form.
+The residual frame changes commute with the weights and
+preserve the blocks under consideration. In the weighted
+Hermitian part one can also replace \(w\) by its tangent
+affine function at the cube center. Indeed the difference
+of the two increments at entries \(i,j\) is at most
+\(C_m r^2\Lambda_g^{-1/2} R (1+d(i,j))\). The derivative of
+\(\cosh\) on these increments costs
+\(C_m r(1+d(i,j))e^{C_m r(1+d(i,j))}\). By
+\eqref{odd:second} the resulting operator error is
+\(O(r^2\Lambda_g^{-1/4})\). All these errors and \(O(R^{-2})\)
+are \(o(\eta r^2)\). Summing the flat estimates with the
+partition and using \eqref{odd:bounds} proves
+\eqref{csharp:relativeform}.
+\end{proof}
+
+For sets of coordinates \(X,Y\) at distance \(u\) in the
+chosen projection and vectors \(f,h\) supported on them,
+we obtain
+\begin{equation}\label{csharp:angle}
+ |f^*\mathscr C h|
+ \le C_m\eta^{-1}
+    e^{C_m\sqrt{\Lambda_g}-(1-\eta)m r u}
+       \|\mathscr C^{1/2}f\|\,\|\mathscr C^{1/2}h\| .
+\end{equation}
+In fact \eqref{csharp:relativeform} bounds the norm of
+\(K^{1/2} e^w\mathscr C e^{-w}K^{1/2}\) by
+\(C_m/\eta\), by taking the inverse of the normalized
+conjugated precision. Choose \(w\) high on \(X\), low on
+\(Y\), constant on each. One construction uses distance
+from \(Y\), clipped below at \(W=r^{-1}\sqrt{\Lambda_g}\) and
+above at \(u-W\), convolved with a smooth probability
+kernel of radius \(W\), and multiplied by \((1-\eta)m r\).
+Use zero if \(u\le2W\). This gives the loss displayed in
+\eqref{csharp:angle}. In particular with maximum distance
+between anchors,
+\begin{equation}\label{csharp:entries}
+         |\mathscr C_{xy}|
+           \le r^{-3} e^{-(1-\eta)m r d(x,y)}
+\end{equation}
+for sufficiently small \(g\), by choosing a maximizing
+axis and using \eqref{odd:bounds}. The midpoint offsets
+cost a bounded factor. The relative form \eqref{csharp:angle}
+will be important for large charges. In that estimate there
+is no power of \(r^{-1}\) in front of the exponential.
+
+
+\subsection{Terminal interactions and their supports}
+\label{csharp:logs}
+
+In one replica set
+\[
+                       x_A=m_A+g Z,\qquad
+                          Z\sim N(0,\mathscr C)
+\]
+on the active coordinates, using the whole-space covariance.
+As in Proposition~\ref{odd:components}, put the terms quadratic
+in the means or involving only one frozen component and the
+fixed matrices into the component factors when appropriate.
+The determinant is constant in the frozen variables. There
+is just one residual linear exponent
+\[
+            -g^{-1} Z^t(K_A m_A+j),\qquad j=K(V)_{AF}x_F .
+\]
+Its coefficient uses \((I-K_A G_A)j\) and hence has
+absolute sums \(O(g^{90})\) per active site by
+\eqref{odd:inverse}, \eqref{odd:second} and the weak strip
+bounds. All mean and forcing reads are within \(D/100\)
+of the active positions.
+
+Impose auxiliary upper bounds
+\(|Z_i|\le g^{-\eps} r^{-20}\) on each active site or link
+block. They contain the actual domain since
+\(|x|=O(S/r)\), \(|m|=O(W_0/r)\), with \(W_0\) as in
+\eqref{odd:tolerances}. Include these bounds as indicators
+inside the unrestricted Gaussian integral. For evaluating
+the small functions off this product, project each block
+radially to its ball, including in evaluations of the
+physical indicators. This leaves the restricted integral
+unchanged. The estimates of Section~\ref{odd:terminal}
+now give the following elementary factors \(1+v_a\).
+\begin{enumerate}
+\item Each short logarithm, including the linear remainder
+and the Jacobian variations, contributes its exponential
+minus one as \(v_a\), with absolute sums at most
+\(C g^{1/2}\) through a site before the frozen mean reads.
+These use at most \(\mathcal P\) neighboring sites.
+\item The inherited errors give exponentials minus one
+with the anchor estimates \eqref{odd:errors} up to a
+constant factor. Include the projected finer reads. Use
+the bounded local continuation from the proof of
+Proposition~\ref{odd:uv}, clipping to the recorded bounds
+and setting undefined local formulas to zero. This preserves
+the combined symmetries on each mark.
+\item For each auxiliary or physical indicator take the
+negative of its failure indicator. A selection of \(p\)
+distinct such terms will have cost \(e^{-c g^{-\eps}p}\).
+\end{enumerate}
+
+We specify the support convention used for the third bound
+and the expansions. Each mark \(a\) has a finite site set
+\(S_a\) containing all its active anchors and all projected
+reads, before adjoining the frozen arguments of the terminal
+mean and forcing. Include the whole physical indicator
+stencil and extend sets by a bounded site margin to include
+midpoints in their boxes. In the linear remainder count
+\(Z\) at its anchor and keep the other positions as frozen
+reads. A frozen argument reached by the mean or forcing is
+within \(D/100\) of this set. With \(R_0=\mathfrak b_0^3\)
+of Section~\ref{odd:terminal}, let \(j_a\ge1\) be a connected
+\(R_0\)-cell cover count as in \eqref{odd:errors} for an
+inherited term. We can use
+\[
+        |S_a|\le C R_0^3 j_a,\qquad l_a=C R_0 j_a
+\]
+where \(l_a\) bounds both the diameter and the length of
+a single covering arc of the time projections. This follows
+by walking through the cover. For other marks use the short
+stencil and take \(l_a\) a fixed polynomial in \(1+\Lambda_g\)
+bounding these lengths. An inherited mark needs at most
+\(C(1+R_0 j_a/D)\) tiles for a connected cover including
+the indicated frozen reads and tiles of their components.
+A short mark needs \(O(1)\), by the same walk estimate as
+in Section~\ref{odd:terminal}. These rules permit marks
+containing only frozen variables. Use geometric supports
+and all possible reads, irrespective of actual values.
+
+Expand the finite product first, and group a selection by
+connected components of intersection of the \(S_a\).
+Use the forest identity \eqref{pins:forestid} on these
+groups, varying only the Gaussian density of the active
+coordinates on their union. Its covariance at any forest
+parameter is a mixture \(U\) of block diagonal compressions
+of \(\mathscr C\) as in \eqref{pins:positive}. At a
+forest the factors separate by trees, since frozen inputs
+are fixed parameters. The tree weights therefore form
+a gas with disjoint site supports, the union of the
+\(S_a\) for the marks in that tree. Take the connected
+logarithm as in Section~\ref{pins:sum}. A label \(i\)
+of this logarithm is a list of trees connected by support
+intersections, with its connected coefficient, and
+includes all sums over coordinate ends and all forest
+integrals. We keep the derivatives of entire covariance
+blocks together, even though their estimates will use
+entrywise bounds. At real covariances each label is
+invariant under simultaneous combined symmetries. Indeed
+these preserve all coordinate blocks, commute with the
+forest interpolations and act on the projected fields
+and their means by the original symmetries.
+
+Give \(i\) a connected tile cover \(Y_i\) by uniting the
+mark covers and walks along the forest edges. For this
+definition an edge may use fixed site endpoints in the two
+groups, with the derivative summed over the whole active
+blocks at those sites. Equivalently split the derivative
+as a sum over pairs of sites before forming labels.
+We use this split. A site edge \(x y\) costs at most
+\(C(1+d(x,y)/D)\) tiles. Put
+\[
+   E_0=r^{-1}\Lambda_g^{3/4},\qquad
+   L_i=\sum_{a\in i}(l_a+2E_0),\qquad
+   H_i=\sum_{a\in i} l_a+\sum_{xy\in i}d(x,y).
+\]
+Here marks and edges count with multiplicity. The union
+of the mark sites in \(i\) has diameter bounded by \(H_i\)
+because of the connectedness just described. Let \(J_i\)
+be the set of frozen tiles to which the component reads
+in \(i\) are assigned, contained in \(Y_i\). In this
+assignment there is always a position in \(\bigcup_{a\in i}S_a\)
+within \(C D\) of the assigned tile, allowing the frozen
+layer widths.
+
+We detail a strengthened absolute bound on these labels.
+It includes a Taylor expansion to be used only for
+\eqref{csharp:pair}.
+
+\subsection{Taylor coefficients between separated time intervals}
+\label{csharp:arcs}
+
+Take any union of closed arcs of the time circle containing
+the covering arc of each mark in a label with a margin of
+\(E_0\) on both sides. The whole circle is allowed. Assign
+a real height \(h\) constant on each connected interval of
+the union, with
+\[
+        |h(t)-h(s)|\le
+         \text{length outside the union on either arc from \(s\) to \(t\)} .
+\]
+In particular the interval of each active site used in
+the label is defined unambiguously. Use only intervals
+containing active indices of the tree currently under
+consideration. If two such intervals \(a,b\) have
+different heights and \(u_{ab}\) is the minimum circular
+time distance between their used coordinates in that tree,
+\begin{equation}\label{csharp:buffer}
+                       u_{ab}\ge |h_a-h_b|+2E_0 .
+\end{equation}
+This holds for midpoint times too by our covering convention.
+
+Use a complex variable \(z_{ab}^\rho\) for each unordered
+pair of intervals at different heights and each of the
+following species \(\rho\). For charged pairs use \(P\)
+only. For the three-color odd case use both \(P,J\).
+Multiply the corresponding cross covariance entries
+in both directions by \(z_{ab}^\rho\), including in
+each differentiated covariance factor of the forest
+identity. Use the same variable in all trees of a label
+and in all labels of a product when the same union of
+arcs is used. Write \(m_P=1,\ m_J=\alpha_J\), and
+\[
+                  t_{ab}^\rho=(1-5\eta)m_\rho r |h_a-h_b|.
+\]
+For a function with Taylor series \(\sum_\mathbf n
+b_{\mathbf n} z^{\mathbf n}\) use the norm
+\[
+              \sum_\mathbf n |b_{\mathbf n}|
+                         \exp\Big(\sum_{ab,\rho}
+                                      t_{ab}^\rho n_{ab}^\rho\Big).
+\]
+The norm is submultiplicative, also if functions use
+different sublists of variables. For a function of frozen
+data use uniform majorants over those data.
+
+\begin{lemma}\label{csharp:hit}
+For every fixed \(M_0<\infty\), for sufficiently small \(g\),
+the logarithm labels \(\psi_i\) can be given deterministic
+majorants \(p_i\), depending on the geometry and shared
+background, such that
+\[
+    \sup_{\gamma\ {\rm tile}}
+       \sum_{i:\gamma\in J_i}
+          p_i\, e^{M_0 |Y_i|}
+          \begin{cases}
+              e^{b(\mu) H_i}, &\text{for the real estimate},\\
+              e^{2 b(c)L_i},  &\text{for the Taylor estimate}
+          \end{cases}
+                                  \ \le\ g^{1/4}.
+\]
+In the real estimate \(p_i\) bounds \(|\psi_i|\). In
+the Taylor estimate it bounds the displayed Taylor norm
+for every choice of the arcs and heights, with \(c\) as
+in \eqref{csharp:pair}. In both estimates the connected
+logarithm is absolutely convergent, including the terms
+with \(J_i\) empty. The two choices of \(p_i\) need not
+be the same.
+\end{lemma}
+
+\begin{proof}
+\para{Real indicators}
+At covariance \(U\), each test row on a physical stencil
+is wholly in one group. If its physical indicator fails
+and all its input blocks lie in the auxiliary balls,
+the proof for the strong indicators in
+Section~\ref{odd:terminal} implies an entry
+\(|(Y_A Z)_j|\ge c S/g\). Otherwise some block in that
+stencil has \(r|Z_i|\ge c S/g\), which also holds
+for an auxiliary failure. Each selected indicator
+therefore contributes at least \(c S^2/g^2\) to the
+squared norm of the collection of all its linear test
+rows, including the \(r Z_i\) rows. They have bounded
+multiplicity, and the covariance of this collection
+is bounded in operator norm by \eqref{odd:bounds}.
+Indeed the assertion at \(\mathscr C\) passes to the
+mixtures by the group support property. The dimension
+is \(O(p)\) for \(p\) distinct indicators. Gaussian
+exponential moments give the claimed cost
+\(e^{-c g^{-\eps}p}\), also after a fixed square root.
+We use distinctness within each selected tree, with
+separate estimates for trees repeated in the logarithm.
+
+\para{Relative perturbation}
+For one tree impose on the complex variables the radii
+\begin{equation}\label{csharp:radii}
+ |z_{ab}^\rho|\le
+     \exp\big(t_{ab}^\rho+\tfrac12 r E_0+\eta r u_{ab}\big).
+\end{equation}
+We use Cauchy estimates separately on each tree, so
+\(u_{ab}\) can use just that tree's indices. Let \(U_z\)
+denote its modified interpolated covariance. Then
+\begin{equation}\label{csharp:small}
+          \|U^{-1/2}(U_z-U)U^{-1/2}\|
+                   \le e^{-r E_0/2}.
+\end{equation}
+The normalization is by \(U\), which includes
+real correlations between intervals. We give the details.
+First normalize by the block diagonal matrix \(U_0\)
+of the compressions of \(U\) to each interval, leaving
+all within-interval covariances unchanged. For a pair
+of intervals and one species the relative cross
+operator norm is bounded by \eqref{csharp:angle}.
+Indeed use \eqref{csharp:angle} for the two test vectors
+restricted to each part in a block diagonal compression,
+then Cauchy--Schwarz over the parts and over the mixture.
+The species projections commute with all real covariances.
+For the entire unmodified cross block use the same
+argument at speed \(\mu\), including intervals of equal
+height. Distinct intervals have \(u_{ab}\ge2E_0\)
+regardless of height.
+
+For a fixed interval, at most \(C(1+s/E_0)\) other
+used intervals have \(u_{ab}\le s\). Indeed all lie
+in the complementary arc and each such interval has
+a used point within distance \(s\) along that arc of
+one of the two ends. Points from distinct intervals
+are separated by \(2E_0\). Hence the sums of the real
+relative cross norms tend to zero by
+\eqref{csharp:angle}, and \(U\ge U_0/2\).
+For the changed blocks, multiplying \eqref{csharp:angle}
+by the right side of \eqref{csharp:radii}, and using
+\(m_\rho\ge1\) and \eqref{csharp:buffer}, bounds the
+relative norm by
+\[
+     C_m\eta^{-1}
+        \exp\{C_m\sqrt{\Lambda_g}-r E_0-2\eta r u_{ab}\}.
+\]
+The same bound up to a constant applies to the difference.
+The interval count and \(rE_0=\Lambda_g^{3/4}\) give
+\eqref{csharp:small} by the row and column test.
+This argument allows groups much larger than a mass
+length and does not charge a power of \(r^{-1}\) per
+Taylor degree.
+
+\para{The density and forest derivatives}
+Write \(s_0=e^{-r E_0/2}\). For \(Z\) of real covariance
+\(U\), \(p_U\) its density, and \(v\) a complex vector,
+\eqref{csharp:small} gives
+\[
+ \left\|\frac{p_{U_z}(Z-v)}{p_U(Z)}\right\|_{L^2(U)}
+                 \le e^{C s_0 |S|+C\|v\|^2},
+\]
+where \(S\) is the tree support. Indeed in the variables
+\(U^{-1/2}Z\) the determinant costs \(e^{C s_0 |S|}\)
+and the error in the inverse quadratic matrix is
+\(O(s_0)\). The linear term is bounded in Gaussian
+exponential moment by \(e^{C\|v\|^2}\) since
+\(\|U^{-1/2}\|\le C\), by \eqref{odd:bounds}.
+The determinant branch is that of the power series
+around the real matrix. Taking Cauchy radii
+\(\sqrt{n_x}\) at each used scalar coordinate shows
+that replacing the numerator by \(\partial^n p_{U_z}(Z)\)
+costs at most
+\(e^{C s_0 |S|} C^{|n|}\prod_x\sqrt{n_x!}\) in this norm.
+The proof is the generating function calculation of
+\eqref{pins:derivatives}, here without pins.
+Cauchy--Schwarz with the real indicator estimate above
+therefore applies also to the complex derivatives.
+These bounds justify holomorphy and the covariance
+derivative identity for the density, including for
+Borel factors. Equivalently the derivative identity
+follows by differentiating the complex Gaussian formula.
+No identity for the value of the full integral at
+complex weights is needed.
+
+The Cauchy estimate to sum the Taylor coefficients at
+the stated weights costs per tree at most
+\[
+ \prod_{ab,\rho}
+     \big(1-e^{-rE_0/2-\eta r u_{ab}}\big)^{-1}
+                         \le e^{C s_0 |S|},
+\]
+by the same interval count. For each differentiated edge
+the corresponding entry of the covariance, multiplied
+when relevant by \eqref{csharp:radii}, is bounded by
+\begin{equation}\label{csharp:edge}
+           r^{-4} e^{-\eta m' r d(x,y)},\qquad
+                       m'=\min(1,\mu).
+\end{equation}
+Indeed use \eqref{csharp:entries} at the species speed
+and \eqref{csharp:buffer}, with \(u_{ab}\le d(x,y)+1\)
+for this edge. Unchanged edges use
+\eqref{csharp:entries} at speed \(\mu\).
+For the real estimate there is no modification of
+the Gaussian. Weight each edge by \(e^{b(\mu)d(x,y)}\)
+and obtain \eqref{csharp:edge} directly.
+
+\para{Tree sums}
+Let \(h_0=e^{-rE_0/10}\). Take the absolute elementary
+bounds above, with the actual absolute suprema for
+the exponentials minus one and the exponential
+indicator penalty. Charge the tile factor \(e^{M_0|Y_i|}\)
+using the individual cover bounds on marks and edges.
+The latter factors \(e^{C M_0(1+d(x,y)/D)}\) preserve
+a row sum bound \(r^{-10}\) on the numerical edges in
+\eqref{csharp:edge} with all the fixed derivative constants,
+since \(\eta rD\to\infty\). To each mark charge also
+\(e^{b(\mu)l_a}\) in the real case or
+\(e^{2b(c)(l_a+2E_0)}\) in the Taylor case.
+The extra buffer factor satisfies
+\(e^{4b(c) E_0}\le g^{-1/100}\) since \(c\le N_g\)
+for sufficiently small \(g\). Short marks have only
+bounded additional costs, even with \(e^{5h_0|S_a|}\).
+For the inherited marks the extra exponent proportional
+to \(j_a\) has coefficient bounded by
+\[
+             C\big(h_0 R_0^3+N_g r R_0+M_0 R_0/D\big)=o(1).
+\]
+For a site hit, summing the possible anchors costs at
+most \(C(1+R_0 j_a)^3\), absorbed with part of the
+cover exponential in \eqref{odd:errors}. Thus the
+elementary sum through any site, with all charges
+including \(e^{5h_0|S_a|}\), is at most \(g^{2/5}\).
+
+The factors \(e^{C s_0|S|}\) use at most one of the
+five units of site weight \(h_0\). Now the three
+sums of Section~\ref{pins:sum} apply with
+\(\eta\) there replaced by \(g^{2/5}\) and the site
+weight just chosen. In detail, connected groups of
+intersecting marks consume at most one further unit
+by the rooted intersection recursion. For trees of
+disjoint groups the total cost for a child at one
+specified scalar coordinate is at most
+\(u=r^{-10}g^{2/5}=o(h_0)\). The coordinate factorial
+remaining from the derivatives sums with unordered
+children by
+\(\sum_{k\ge0}\sqrt{(k+\delta)!}\,u^k/k!\le e^{Cu}\)
+for \(\delta=0,1\), allowing the incoming end.
+There are a fixed number of coordinates per site.
+This uses another unit. The connected logarithm
+on the resulting disjoint-support gas uses one
+further unit by the alternating graph bound and
+the intersection recursion. The resulting site hit
+sum is at most \(C g^{2/5}\). These estimates give
+numerical majorants of each label independent of
+the arcs, since the common bounds \eqref{csharp:edge}
+and \(e^{C s_0|S|}\) are independent of them. Dividing
+out the specified length and tile charges gives \(p_i\).
+A hit at a frozen tile in \(J_i\) requires a site hit
+within \(C D\) of it. The extra factor \(C D^3\) gives
+the stated bound. The unused site weight justifies the
+logarithm and all countable limits by absolute convergence
+at each fixed volume.
+\end{proof}
+
+
+\subsection{The positive graph and the real estimates}
+\label{csharp:positive}
+
+We have a law of the form \eqref{odd:componentlaw},
+with the logarithm labels just obtained. In two replicas
+use the sum of each label and its counterpart as a single
+interaction \(\Psi_i\), doubling the bound \(p_i\).
+In one replica use \(\Psi_i=\psi_i\). Include all terms
+reading at most one component in the reference factors,
+which are positive and invariant under the respective
+symmetries. The real logarithms are bounded at each fixed
+volume, so the same argument as in
+Proposition~\ref{odd:components} gives finite nonzero
+component reference measures at almost every conditioning
+of positive weight. For each remaining term of positive
+majorant write
+\[
+       e^{\Psi_i}=e^{-2p_i}(1+Q_i),\qquad
+             Q_i=e^{2p_i+\Psi_i}-1,\qquad
+                     p_i\le Q_i\le C p_i .
+\]
+Keep an indicator of selecting \(Q_i\), called occupation.
+Given the geometry, shared data and frozen variables the
+indicators are independent of one another and have
+probability at most \(3p_i\). Almost surely only finitely
+many are occupied. In the Taylor estimate the weighted
+Taylor norm of \(Q_i\) is at most \(C p_i\), by the
+submultiplicative norm and Lemma~\ref{csharp:hit}.
+The strictly positive lower bound on \(Q_i\) will allow
+comparison with the unmodified measure.
+
+Use a graph of frozen tiles with adjacency at up to ten
+tile steps, adding a vertex for each occupied label joined
+to all tiles in \(J_i\). This extends the frozen component
+graph. The connected tile covers \(Y_i\) are used for
+counting only. In the shared-interior case also identify
+the prescribed exterior tiles as in
+Corollary~\ref{odd:localmean}. No identification is needed
+elsewhere. We record the cost of exceptional tiles.
+If a fixed set \(\mathcal F\) is required to be frozen,
+then
+\begin{equation}\label{csharp:rare}
+ \Prb\{\mathcal F\text{ frozen}\}
+ \le \exp\{-c_0 g^{-\eps/2}(|\mathcal F|-C_g)\}.
+\end{equation}
+For the exterior variant require \(\mathcal F\) to contain
+at most one tile in a fixed large tile margin of the
+prescribed exterior. Indeed outside fixed margins of
+the originally prescribed boxes and exterior, each frozen
+tile needs a witness of \eqref{odd:rare} in a bounded
+neighborhood. The same packing as in
+Section~\ref{odd:connectivity} proves \eqref{csharp:rare}
+in the actual probability law. The bounded interior
+margins cost at most \(C_g\) tiles.
+
+For the real estimates put \(\sigma=b(\mu)\). The sign
+change under replica exchange requires connection of
+the two boxes for the product of their differences to
+contribute. For the local mean take replicas independent
+given just \(V_B\) as in Corollary~\ref{odd:localmean},
+then condition on their complete residual data
+\(V,\widetilde V\). Under this conditioning,
+\[
+        u(V)-u(\widetilde V)=
+              \E(\Delta F\mid V,\widetilde V),
+                   \qquad u(V)=\E_V F .
+\]
+Conditioning on the two exterior values freezes variables
+of the exterior component alone. In particular, exchange
+on any graph component disjoint from it is still allowed.
+All active matrices and their inverses use common \(V_B\)
+by the prescribed margin. The frozen factors acting on
+other components respect the exchange, and any long read
+of a nonshared residual link is included in \(J_i\).
+Thus \(\Delta F\) needs a path to the exterior to
+contribute. As in Corollary~\ref{odd:localmean}, stop the
+path on first reaching the fixed exterior margin, before
+any extra identification is used. This argument uses
+conditioning on the exterior values only for the exchange
+and the ensuing conditional expectation. The probability
+bound \eqref{csharp:rare} is always used unconditionally.
+
+Here is a bound on connection at fixed history and
+frozen data. A simple witnessing path has a set
+\(\mathcal F\) of frozen tiles, beginning at a fixed
+tile of the first box, and a set \(\mathcal I\) of distinct
+occupied labels, each incident to \(\mathcal F\).
+Take a fixed tile for the target box too when present.
+All its prescribed tiles are connected. For either
+task
+\begin{equation}\label{csharp:pathcost}
+        d\le C D |\mathcal F|+\sum_{i\in\mathcal I}H_i .
+\end{equation}
+Indeed a passage through a label costs at most \(H_i+C D\)
+by the read assignment, neighboring frozen tiles cost
+\(O(D)\), and there are at most \(|\mathcal F|\) label
+visits. The fixed exterior margin also costs \(O(D)\).
+For small \(d=O(D)\) the estimates are immediate by
+increasing \(C_g\).
+
+By the union bound over witness sets, without ordering
+the path, the conditional probability of connection
+is at most \(e^{-\sigma d}\mathcal W\), where
+\[
+ \mathcal W=\sum_{\mathcal F,\mathcal I}
+       \one_{\{\mathcal F\ {\rm frozen}\}}
+           e^{C\sigma D|\mathcal F|}
+                      \prod_{i\in\mathcal I}3p_i e^{\sigma H_i}.
+\]
+In this upper bound require only the stated starting
+tile, the exterior restriction when applicable, the
+incidences and connectedness of
+\(\mathcal A=\mathcal F\cup\bigcup_{i\in\mathcal I}Y_i\)
+at ten tile steps. For each fixed \(\mathcal A,\mathcal F\)
+the sum of the products is at most
+\begin{equation}\label{csharp:animal}
+     \exp\big(-M_0|\mathcal A\setminus\mathcal F|
+                              +C g^{1/4}|\mathcal F|\big).
+\end{equation}
+For this, charge \(e^{M_0 |Y_i|}\) to each label and
+drop all constraints except a hit of \(\mathcal F\).
+The sum over distinct-label sets is bounded by the
+exponential of the sum over labels, using
+Lemma~\ref{csharp:hit}. This proof applies for any
+given conditioning, even if the label lists themselves
+depend on the geometry.
+
+We have \(\|\mathcal W\|_4\le C_g\). Indeed apply the
+triangle inequality in fourth norm over
+\(\mathcal A,\mathcal F\) using \eqref{csharp:animal}
+and the fourth root of \eqref{csharp:rare}. The number
+of choices at \(|\mathcal A|=s\) is at most \(C_0^s\)
+by walking a spanning tree from the specified tile and
+choosing the subset. Choose \(M_0>2\log C_0+10\).
+The term \(C\sigma D |\mathcal F|\) is absorbed by the
+rarity exponent for small \(g\). All constants are
+independent of the distance and of the number of exterior
+tiles.
+
+Consequently \eqref{csharp:cov} follows as in
+\eqref{odd:swap}, integrating the occupation variables
+in the absolute bound first and using H\"older on the
+two differences and \(\mathcal W\) \emph{after}
+extracting \(e^{-\sigma d}\). For the local mean the
+same cancellation and bound give
+\[
+      |u(V)-u(\widetilde V)|
+       \le e^{-\sigma d}
+             \E\big(|\Delta F|\mathcal W\mid V,\widetilde V\big).
+\]
+Jensen and H\"older bound the second norm by
+\(C_g\|F\|_4 e^{-\sigma d}\). The conditional variance
+identity given \(V_B\) proves \eqref{csharp:local}.
+
+\subsection{Counting the lines required by symmetry}
+\label{csharp:count}
+
+Now take one replica and the Taylor estimate of
+Lemma~\ref{csharp:hit}. Put \(\sigma=b(c)\).
+Fix the history, residual links and a selection of
+occupied labels. Disconnected endpoints have zero
+integral by the separate symmetry on each graph
+component. Otherwise take the entire graph component
+containing the two prescribed boxes. Write
+\(\mathcal F\) for its frozen tiles and \(\mathcal I\)
+for its occupied labels. The integrals outside this
+component are unchanged positive factors.
+
+On the time circle erase the following closed arcs,
+using the whole circle if necessary.
+\begin{enumerate}
+\item Erase the projections of the tiles of \(\mathcal F\),
+with a margin of \(20D\) on both sides.
+\item For every mark in every label of \(\mathcal I\)
+erase its projected covering arc with a margin \(E_0\)
+on both sides.
+\end{enumerate}
+Take as height the distance from a fixed time of the
+first box on this circle with all erased lengths counted
+as zero. This is the shorter of the remaining lengths
+in the two directions. It has the property of
+Section~\ref{csharp:arcs}. All reads of each frozen
+component have the same height by the ten-step connections.
+Each elementary factor uses frozen arguments and active
+coordinates at a single height, including all its mean
+reads. This follows from the frozen tile margins and
+the distance bound on the extra reads. Each endpoint
+has its own height, the first zero and the second \(h_*\)
+satisfying
+\begin{equation}\label{csharp:loss}
+             h_*\ \ge\ d_t-C D |\mathcal F|-
+                                         \sum_{i\in\mathcal I}L_i.
+\end{equation}
+Every elementary factor is invariant under the indicated
+combined symmetries on its arguments at that height.
+For the mean this uses the commutation of its fixed
+coefficients with the combined symmetry, and the
+inclusion of \emph{all} possibly contributing frozen
+arguments in that height. The reference factors are
+invariant on each frozen component separately.
+
+Expand \(\prod_{i\in\mathcal I}Q_i\) in the common Taylor
+variables of Section~\ref{csharp:arcs}. Consider a cut
+between heights, at any \(s\in(0,h_*)\) different from
+the finitely many heights. Let \(n_P,n_J\) be the total
+Taylor degrees on pairs straddling the cut in the
+respective species, omitting \(J\) for charged pairs.
+We claim that a coefficient which gives a nonzero
+integral with the endpoints must satisfy
+\begin{align}
+     n_P&\ge |k|(q-1)                  &&\text{for opposite charges}, \notag\\
+     n_P+\alpha_J n_J&\ge\alpha_J      &&\text{for two odd endpoints at }q=3 .
+                                                            \label{csharp:cut}
+\end{align}
+
+To verify the claim, apply the combined phase on the
+low side of the cut to its frozen components. In each
+tree change active variables on that side by the same
+orthogonal transformation. Real Gaussian integrations
+are over the full Euclidean spaces, and the local
+projections used in defining the factors are equivariant.
+The change has the effect of rotating one end of each
+straddling \(P\)-covariance by the phase or its inverse.
+All other blocks are unchanged, including the
+unmodified neutral cross blocks. The same operation
+applies to the site-block covariance derivatives of a
+forest, since differentiation in an intergroup scalar
+multiplier commutes with orthogonal changes on entire
+site blocks. More explicitly, each differentiated factor
+is the contraction of the covariance at the two sites
+with one density derivative at each site. This contraction
+obeys the same change of variables rule even after
+splitting the site pairs. Keeping the sums over internal
+coordinate indices is essential here.
+
+A Taylor coefficient is homogeneous in each indicated
+cross block of its specified degree. This follows from
+multilinear differentiation at zero cross block, including
+the differentiated covariance factors, and passes to
+products and to the exponential in \(Q_i\). The added
+numbers \(2p_i\) are constants for these rotations.
+Consequently under the low-side rotation a coefficient
+has Fourier frequencies in \(\phi\) between \(-n_P\)
+and \(n_P\), of the parity of \(n_P\). Indeed every
+factor linear in the rotated charged block has frequencies
+\(1,-1\). There is no dimension factor in this frequency
+count, regardless of the multiplicity of \(P\) or of
+the real form of the covariance in that space.
+The argument may also be applied directly at the
+unmodified block diagonal matrix with independent
+infinitesimal variables for its cross entries. All the
+Taylor differentiations there are justified by the
+density estimates above.
+
+The first charged endpoint has frequency \(\pm k(q-1)\)
+in \(\phi\), because it has charge \(\pm kq\) in
+\(\theta\). The other endpoint is unchanged. Averaging
+the change of variables proves the first assertion of
+\eqref{csharp:cut}. For three colors every gauge-invariant
+endpoint is invariant under \(\phi=\pi\). Indeed this
+is \(\theta=2\pi/3\), a central gauge transformation on
+the original fields. Hence an odd \(n_P\), in particular
+one, gives zero integral. If \(n_P=n_J=0\), use the
+combined conjugation on the low side instead. The only
+unmodified cross entries are those of the radius and
+are unchanged by this map. All within-side covariances
+are invariant. Thus the coefficient is unchanged,
+whereas the first odd endpoint changes sign. The
+reference measures are invariant under the change.
+This gives zero also in that case. As \(2>\alpha_J\),
+this proves the second assertion. This proof does not
+require the odd endpoints to be charge eigenvectors.
+
+Integrating the cut inequalities over \(s\in(0,h_*)\)
+shows that every surviving coefficient has
+\[
+              \sum_{ab,\rho} t_{ab}^\rho n_{ab}^\rho
+                                      \ \ge\ \sigma h_* .
+\]
+This remains true when \(h_*=0\). All sums are absolutely
+convergent. Take absolute values after these cancellations
+and use the Taylor norm bound \(C p_i\) on each \(Q_i\).
+Since \(Q_i\ge p_i\) in the original positive graph
+law, the absolute integral for this selection is bounded
+by the original integral with \(|F_1 F_2|\) in place of
+\(F_1 F_2\), times
+\begin{equation}\label{csharp:comparison}
+         e^{-\sigma d_t}\,
+            e^{C\sigma D|\mathcal F|}
+                     \prod_{i\in\mathcal I} C e^{\sigma L_i}.
+\end{equation}
+Indeed the angular cancellations were against the product
+of the component reference measures. Reinstating the
+positive \(Q_i\)'s using their pointwise lower bounds
+therefore costs only the displayed factor, by
+\eqref{csharp:loss}. This also works for arbitrary
+fourth-moment observations by integrability.
+
+The part of \eqref{csharp:comparison} after
+\(e^{-\sigma d_t}\), set to zero when there is no
+connection, has bounded second moment \(C_g\) in the
+actual graph law. To see this, for each possible
+\(\mathcal F,\mathcal I\) bound the conditional probability
+of its occupations by \(\prod_{i\in\mathcal I}3p_i\).
+For the square of the comparison factors the analogue
+of \eqref{csharp:animal} now uses the second estimate in
+Lemma~\ref{csharp:hit}, with the fixed numerical factors
+absorbed in \(C g^{1/4}\). The same sum over connected
+\(\mathcal A\) and its subsets applies to the whole
+component. All its labels hit \(\mathcal F\).
+The term \(C\sigma D|\mathcal F|\) is at most
+\(C\Lambda_g^{5/4}|\mathcal F|\) and is absorbed by
+\eqref{csharp:rare}. This proves the second moment
+bound without assumptions on probabilities given the
+residual links. Summing the comparisons, then using
+H\"older in the original law, proves \eqref{csharp:pair}.
+
+
+\subsection{Passage to the spectrum}
+\label{csharp:limit}
+
+\begin{proof}[Proof of Theorem~\ref{csharp:theorem}]
+In the transfer to source derivatives use
+\eqref{suncond:replace} and \eqref{suncond:double} at
+exactly the level chosen in the proof of
+Theorem~\ref{suncond:theorem}. Thus for the mixed words
+\(X=P F,\ Y=Q G\) replace the ordinary factors by the
+bounded local ones there. The joint moment and both
+individual conditional means are approximated in
+first and second norms, respectively, with errors
+\(C e^{-c'(1+d)^2}\). This works for the means given
+\(V_B\) as well. The fourth norms of the replacements
+including the measured factors cost at most a polynomial
+in \(1+d\). When applying \eqref{csharp:pair} one can
+use \(d_t\) instead throughout, for \(d_t\ge5\).
+
+The ordinary factors are phase-neutral, and can be
+taken of definite conjugation parity by splitting the
+words. Their local replacements may be projected to
+the same symmetries. Indeed the single conditional
+moments have these symmetries, so averaging preserves
+the approximation in every finite norm. The change
+to the previous replacements is then exponentially
+small in all these norms. H\"older on the change of
+the product preserves the double replacement estimate.
+Projecting measured words to a charge or to conjugation
+parity is a compact average in the same boxes. Thus
+the improved estimates on mixed words take the forms
+\eqref{csharp:cov}--\eqref{csharp:pair} with the
+fourth-norm prefactors replaced by word-dependent
+polynomials in \(1+d\) or \(1+d_t\), with the same
+rates. The estimates are uniform in cutoffs. This
+argument uses no bound on the unconditioned fourth
+moment of a continuum current word at the fine cutoff.
+
+For a projected generator use the translated pairings
+at shifts \(2j\) in Corollary~\ref{suncond:baryon}.
+For each fixed positive integer \(j\) the aligned
+lifts on the disjoint cones give the pairing of mixed
+words. In the limit the bound for its absolute value
+is a polynomial in \(1+j\) times \(e^{-2b(c)j}\).
+The spectral theorem excludes all energies below
+\(b(c)\). The projections of the generators and
+their translates span the respective subspaces by
+the continuity and density arguments of that corollary.
+The identical argument with just ordinary words
+works directly in every hierarchy, as in the proof
+of \eqref{suncond:odd}. This proves
+\eqref{csharp:charge} and \eqref{csharp:odd}.
+
+For \eqref{csharp:perp} take the translated generator
+and the approximating \(v_i\) of
+Theorem~\ref{suncond:reduction}. The squared reflection
+distance there is bounded using \eqref{csharp:cov}
+at distance \(2j-O(1)\) and the \emph{square} of
+\eqref{csharp:local} at radius \(j-O(1)\). Both are
+bounded by a polynomial times \(e^{-2 b(\mu)j}\).
+The truncation and weak-\(*\) argument at fixed \(j\)
+is unchanged. Hence the distance to \(\mathcal K\)
+itself is at most a polynomial times \(e^{-b(\mu)j}\).
+Spectral calculus on the reducing complement gives
+\eqref{csharp:perp}. Finally divide the bounds in
+terminal units by \(r\), and use the upper estimates
+of Theorem~\ref{chargewin:thm} and
+\eqref{sunsp:window} at zero spatial momentum.
+The ordinary odd subspace embeds isometrically with
+its semigroup in the enlarged space. This proves both
+assertions on the limits.
+\end{proof}
+
+\begin{corollary}\label{csharp:fixed}
+In Proposition~\ref{odd:fixed}, the exponent \(c r\)
+of \eqref{odd:fixedcomp} and \eqref{odd:fixedbound}
+can be replaced by \(b(\mu)\). In
+Corollary~\ref{odd:thermal}, for the projection to one
+charge \(kq\ne0\), the rate \(c r\) in both transfer
+and trace estimates can be replaced by
+\(b(\min(|k|(q-1),N_g))\). For the three-color odd
+projection it can be replaced by \(b(\alpha_J)\).
+\end{corollary}
+
+\begin{proof}
+As in Corollary~\ref{odd:thermal} the probability
+estimates and the ultraviolet integration work on
+rectangles with three sufficiently large dyadic periods.
+The localized form estimates only use cubes much
+smaller than the shortest period. The interval count
+uses the periodic time circle, and the connected-set
+count is uniform on these tori. A whole spatial plane
+at fixed spatial periods costs a bounded number of
+prescribed tiles independent of the time period.
+Thus \eqref{csharp:pair} applies in the plane
+calculation of that corollary and gives the claimed
+rates by the same trace inequality. In
+Proposition~\ref{odd:fixed} use \eqref{csharp:cov}
+and the square of \eqref{csharp:local} directly for
+the squared reflection distance. Passing to the
+limit there gives the rate \(b(\mu)\) in the norm
+distance and hence in the transfer bound.
+\end{proof}
