@@ -117,14 +117,16 @@ functions in reference probability and use the same estimates.
 Put $s=.99$ and $\Phi(y)=P_{\mathrm{root},y}\phi(y)$. On mollifying
 at radius $\epsilon$ the test for
 $\Phi_\epsilon(x)-P_{\mathrm{root},x}\phi_\epsilon(x)$ has
-$H^{-s}$ norm bounded by $C K\epsilon^{2/5+s-1}$.
-Indeed its absolute value is at most $K\epsilon^{2/5}$ times the
+$H^{-s}$ norm bounded by $C K\epsilon^{1/3+s-1}$.
+Indeed its absolute value is at most $K\epsilon^{1/3}$ times the
 averaging kernel, and the dual of the two-dimensional Sobolev
 embedding gives this estimate using the $L^{2/(1+s)}$ norm.
-The same argument without $\epsilon^{2/5}$ bounds the norms of
+The same argument without $\epsilon^{1/3}$ bounds the norms of
 either smoothed variable. The Hölder constant is local and has all
-finite moments under the reference probability. Thus the difference
-of squared norms tends to zero in $L^2$ uniformly in $x$ on compact
+finite moments under the reference probability. The local fourth
+moment estimates applied to the sum and difference of the smoothed
+variables bound the $L^2$ error of the squared norms by
+$C\epsilon^{1/3+2s-2}$. It therefore vanishes uniformly in $x$ on compact
 subrectangles. This also holds after integrating along the segment.
 The free subtraction cancels. In particular these measurements are
 in the $L^2$ closure of functions of the rooted fields.

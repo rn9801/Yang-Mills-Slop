@@ -44,19 +44,44 @@ on the compact support. The free part converges directly. A cutoff
 can be inserted inside the cell since $h$ is supported in its interior.
 For the random bound and convergence use the uniform polynomial
 estimates of Lemma~\ref{lem:operators} and the reference probability.
-Consequently the linear pairing is defined by smooth approximation
-in $L^2(\nu)$, as is the integrated Wick difference. For example
-one may truncate the frequencies of the random test on an enlarged
-box and use a cutoff again. Its error tends to zero in second
-moment by the final consequence in Section~\ref{sec:thermo}.
-This construction gives joint convergence of the log ratio with
-every bounded continuous cylinder test. To spell out the approximation,
-at fixed smoothing use a finite number of scalar test coordinates
-and bounded gauge functions first. Approximation in the gauge inputs
-uses the local absolute continuity estimate. The stated second-moment
-bounds allow the smoothing and truncations to be removed. The same
-argument applies along the thermodynamic limit first, using only
-fixed local variables at fixed mesh.
+The integrated Wick difference is defined by smooth approximation
+in $L^2(\nu)$ by the final consequence in Section~\ref{sec:thermo}.
+
+Here is a direct estimate for the random linear pairing. Choose
+a fixed dyadic box about the support of \(h\) with positive interior
+margin and a smooth cutoff \(\chi\) in the box equal to one on this
+support and its neighboring links for all small meshes. Let \(S_R\)
+be the Fourier projection to frequencies at most \(R\) in the box.
+With \(u_a=K_{\!A,a}h\), the local form bound gives, uniformly in
+the cutoff,
+\[
+ \|u_a-\chi S_R u_a\|_{H^{-s}}
+       \le C R^{.99-s}\|u_a\|_{H^{-.99}}
+       \le C_h R^{.99-s}K^C .
+\]
+The norm can be computed in the box, using another smooth cutoff
+for extension. This follows by duality from the uniform smooth
+cutoff bound on \(H^s\) and the fixed support margin. The last
+random constant uses only the gauge inputs of a fixed finite
+neighborhood. Apply the estimate of Section~\ref{sec:thermo}
+to the square of the linear pairing with the error test divided
+by \(R^{.99-s}\). It gives
+\[
+ \E\big|\ang{u_a-\chi S_Ru_a}{\phi}\big|^2
+                          \le C_h' R^{2(.99-s)} .
+\]
+Indeed first divide the two tests by their common polynomial
+gauge bound and then use H\"older in the gauge average with
+\eqref{eq:integrable}. The estimate is uniform for linear probes
+of bounded \(H^{-s}\) norm on this fixed support. At each fixed
+\(R\), convergence of the finitely many gauge coefficients of
+\(S_Ru_a\) follows from the form convergence on smooth tests.
+The coefficients can be truncated at any common large bound
+with a vanishing second moment error by the same gauge estimate.
+Then use the joint convergence with bounded gauge inputs.
+Passing first at fixed \(R\) and then letting \(R\) increase
+gives the claimed \(L^2\) pairing in the limiting law and joint
+convergence in distribution with all cylinder tests.
 
 Use nonnegative bounded continuous cylinder tests in the finite
 translation identity and truncate the exponential on the density
