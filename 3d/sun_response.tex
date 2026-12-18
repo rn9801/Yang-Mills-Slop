@@ -1,0 +1,534 @@
+\subsection{The scalar insertion at constant residual curvature}
+\label{sunresp:section}
+
+Use Theorem~\ref{sunheavy:entry} at terminal coupling \(g\),
+depth \(n\) finite or infinite and \(\rho=r^2,\ r=g^\nu\).
+All terminal formulas in Taylor coefficients are the regular
+expressions with their actual path truncations, before application
+of the good-field masks.
+
+Let \(F_{ij}=-F_{ji}\) be commuting elements of \(\mathfrak h\)
+of norm at most one. On the cover put
+\begin{equation}\label{sunresp:field}
+     V_{x,i}(f)=
+       \exp\left(\frac f2\sum_k x_k F_{ki}\right).
+\end{equation}
+The oriented \(ij\) plaquette is \(\exp(f F_{ij})\).
+Write \([f^2]\) for the ordinary power series coefficient,
+with no factorial added. It will be taken in a density per
+site. Translating all reads together leaves this density
+unchanged, since the translated field is gauge equivalent
+by a commuting linear phase at sites in \(H\). We do not
+insert a uniform small flux on a periodic lattice.
+
+Write \(\mathcal S_\rho(t;V,X)\) for the unmarked classical
+action of Section~\ref{sunheavy:section} with well parameter
+\(\rho\) and the coordinates \eqref{sunheavy:chart} with
+\(t+u_x\) in place of \(r+u_x\). Here \(t\) denotes a radial
+origin only. Write \(\mathcal L^{(1)}_\rho(t;V,X)\) for the
+term of explicit order \(g^0\) in the remaining exponent,
+with the sign of \(\mathcal L\) there. Put
+\[
+ \begin{split}
+  U_\rho(t;V,X)&=\mathcal L^{(1)}_\rho(t;V,X)+j_t(X),\\
+  j_t(X)&=|\Lambda|\log j_0(t)+\sum_i j_i(X),\\
+  A_\rho(f)&=\partial_X^2\mathcal S_\rho
+                        (\sqrt\rho;V(f),0),
+ \end{split}
+\]
+where the Jacobian is \eqref{sunheavy:jac} with radial
+origin \(t\). Write \(\langle\,\cdot\,\rangle_0\) for the
+value per site on this background, and \(\tr_0\) for the
+trace on the diagonal block at site zero, including all
+outgoing positive links and the radial site slot. The trace
+of a logarithm below uses the differentiated series in the proof.
+
+\para{The coefficient to be identified}
+For a profile \(p\) let \(\mathcal O(p)\) be the derivative
+of the signed terminal base and short exponent at \(z=0\)
+in the direction of the native scalar test \(p\) of
+\eqref{sunjet:tests}, keeping the dynamical variables fixed.
+Pure contacts may be omitted. In \eqref{sunheavy:tilt} include
+\(s\mathcal O(p)\), \(s^2=0\), with the same unmarked \(M\),
+including terms independent of \(X\) in the insertion.
+Denote by \(Q(p)\) the coefficient of \(s\) in the finite
+connected sum on the right of \eqref{sunheavy:cumulant},
+using degree 120 also for the Taylor expansion of the
+insertion. Separate the powers given by \(X=gMZ\), the
+classical prefactor and the explicit loop factors, holding
+all other data fixed. Write
+\[
+                 Q(p)=g^{-2}Q_{-2}(p)+Q_0(p)+Q_+(p),
+\]
+where \(Q_+\) includes the positive powers. Omit \(p\)
+for the uniform test \(p=1\).
+
+\begin{proposition}\label{sunresp:response}
+Uniformly in depth the uniform insertion satisfies
+\begin{align}
+ [f^2]\langle Q_{-2}\rangle_0&=O(g^{20}),
+     \qquad [f^2]\langle Q_+\rangle_0=O(g^{3/2}),
+                                                    \label{sunresp:other}\\
+ [f^2]\langle Q_0\rangle_0
+   &=\frac1{2\lambda}\frac{\dd}{\dd\rho}[f^2]\left\{
+       -\tfrac12\tr_0\log A_\rho(f)
+       +\langle U_\rho(\sqrt\rho;V(f),0)\rangle_0
+                          \right\}+O(g^{20}).       \label{sunresp:main}
+\end{align}
+The derivative keeps the cutoff choices, \(g\) and the
+bare mass coefficients fixed. The contribution from
+\(U_\rho\) to this derivative is \(O(1)\).
+
+For profiles \(p_a\) as in \eqref{magnetic:obs},
+including all the reflected placements, take independent
+commuting parameters \(s_a\) with \(s_a^2=0\) and coefficient
+weight \(g^{12}\). Use the same residual good set and
+conditional law as in Lemma~\ref{shearflow:entrancemark}.
+The normalized conditional integral of
+\(\prod_a(1+s_a(r^3/g^2)\mathcal O(p_a))\) on the domain
+of \eqref{sundeep:J} at fixed \(V\) is
+\begin{equation}\label{sunresp:conditional}
+   \exp\left\{\frac{r^3}{g^2}\sum_a s_a Q(p_a)
+                                +\mathcal E\right\},
+                     \qquad \|\mathcal E\|\le C g^{45}|\Lambda|.
+\end{equation}
+The same statement holds with the value at the flat vacuum
+subtracted from both \(\mathcal O(p_a)\) and \(Q(p_a)\),
+using for both subtractions the value of \(\mathcal O(p_a)\).
+Indeed that only multiplies the integral by a scalar exponential.
+With this choice the contribution of \(Q_{-2}(p_a)\) at
+identity vanishes. Every nontrivial classical tree has
+an unmarked leaf, zero at identity by the shell cancellation.
+A fixed multiple of the weight is allowed. The estimate
+also holds for one uniform test. It is an estimate on
+values. The Taylor coefficient assertions concern the
+analytic finite sum alone.
+
+For every such profile the negative-order contribution
+\(Q_{-2}(p)\), modulo pure terms, vanishes through residual
+link degree five in the formal calculation. In the collected
+regular expressions of Lemma~\ref{magclass:theory}
+it is a sum of terms starting in degree at least six, up to
+the negligible cutoff errors specified below. The estimates
+for the local formulas in this assertion and for
+\(Q_0(p),g^{-2}Q_+(p)\) have the analytic and support bounds of
+Definition~\ref{sunbridge:entry}, with the test removed,
+allowing the fixed small increases in \(\alpha\) there.
+The latter two families start in degree two after subtracting
+their values at identity. These subtractions are scalar terms
+and must be accounted for when the insertion is not centered.
+\end{proposition}
+
+\begin{proof}
+\para{Use of the indicators}
+The prescription of \(\mathcal O(p)\) has the analytic
+bounds of Proposition~\ref{sunjet:reps}, with the external
+profile and its derivatives removed. For one derivative
+the explicit cost before the mark scaling is at most
+\(g^{-2}\mathcal P\) per anchor, with \(\mathcal P\)
+a fixed polynomial in \(1+|\log g|\). On the original
+domain every mask is one. Apply the proof of
+Lemma~\ref{shearflow:entrancemark}. Indeed
+\(g^{12}r^3/g^2\le g^{10}\), so on the balls of
+\eqref{sunheavy:broad} the weighted insertion cost per
+anchor is at most \(C g^8\mathcal P\). As in that lemma a
+connected tuple of order at most 120 cannot meet two
+different marked supports, and the profile estimates after
+\eqref{shearflow:minus} apply to all fixed external orders.
+
+For any \(k\) distinct failed direct tests the stack of
+their linear variations applied to \(MZ\) has bounded
+covariance norm and trace \(O(k)\) by \eqref{sunheavy:coerc}.
+Failure costs at least \(c g^{-\eps}\) in each such
+variation. Thus the unrestricted Gaussian probability
+is at most \(\exp(-c' k g^{-2\eps})\) by the positive
+quadratic exponential moment. Restricting the inspected
+blocks to their balls costs at most \(e^{o(1)k}\) in
+normalization. The connected deletion estimate of that
+lemma still removes terms involving the original indicators
+with superpolynomial accuracy per site. The same applies
+to \(\Delta\) of \eqref{sunheavy:M}. Taylor truncation,
+connected truncation and replacement of the finitely many
+moments on the normalized balls by full Gaussian moments
+give \eqref{sunheavy:cumulant} in the weighted norm.
+Subtract the unmarked logarithm to get
+\eqref{sunresp:conditional}. No indicator is differentiated.
+
+\para{Counting the trees}
+Use the pairing count following \eqref{sunheavy:cumulant},
+including a marked vertex of degree zero for a single
+vertex. Write \(A=\mathcal S_{XX}\) at \(X=0\), and
+\(G=M^2\) for the polynomial covariance. The only negative
+power is \(g^{-2}\), from a tree of classical vertices.
+At a vertex with specified \(X\) slots use the sum over
+local summands giving that tensor, with their actual test
+positions. This collection is legitimate before contraction,
+since every positive-degree slot fixes the locality of
+the sum. An unmarked classical vertex has one slot or
+at least three, since the quadratic part has been put
+in \(A\).
+
+Use \eqref{magclass:six} and \eqref{magclass:three}, with
+the same estimates for a single test coefficient. In the
+formal calculation the single marked classical value,
+modulo a scalar term, has degree at least six in the
+residual links. The unmarked one-slot coefficient for
+a radial field starts in degree six and for a broken
+bond in degree three. The radial constant at the
+unmarked shell vanishes by stationarity. The marked
+one-slot coefficient on a broken bond starts in degree
+three, but the marked radial force may have degree zero.
+The radial to broken block of \(A\) starts in degree
+three, by differentiating the one-bond assertion in
+the radial field. Consequently the same holds for that
+block of \(G\), by polynomial multiplication.
+
+Every tree with at least two unmarked leaves therefore
+has degree at least six. If a nontrivial tree has just
+one unmarked leaf, the other leaf must be marked and
+there are no other vertices. Indeed a tree with exactly
+two leaves is a path, and the unmarked interior vertices
+would have degree two in the pairing. On its unique edge
+the only case still needing a gain is a marked radial
+force paired with an unmarked broken force. The off-diagonal
+covariance just proved supplies the remaining three
+degrees. This proves the negative-order cancellation.
+In particular the proof does not require an unmarked
+force to vanish at each individual anchor before its
+local summation.
+
+\para{Local bounds and accuracy}
+For the collected regular terms apply the preceding argument
+to the separated vertices before the contractions. For the
+mixed covariance one can use a difference of polynomials
+at \(A\) and at its block diagonal. More explicitly, telescope
+each power of \(T=I-A/C_0\) once against the same power
+of its block diagonal. This supplies one mixed entry with
+the two surrounding powers kept intact. It does not require
+an absolute sum over matrix walks. In replacing any tiny
+part of a vertex one can likewise telescope at the slot of
+the replacement. On the residual log polydisc of radius
+\(g^\alpha\), the norm of \(T\) and that of its block
+diagonal are at most \(1-c r^2\) as in the proof of
+Theorem~\ref{sunheavy:entry}. For a telescope against a
+tiny perturbation of \(A\) the same bound holds after
+decreasing \(c\). All products and contractions here
+are equivariant under residual gauges. This includes
+a whole matrix block with both its color indices retained,
+since changes of frame act by orthogonal transformations.
+
+For clarity the maximum number of vertices is 120 and
+each has at most 120 slots. The radius including all
+reads is \(C D\le C r^{-3}\) with \(D\) as after
+\eqref{sunheavy:coerc}. Each centered \(X\)-slot costs
+at most \(C r^{-2}\) besides \(\mathcal P\) for Cauchy,
+and each slot of \(M\) at most \(r^{-6}\) in row sums.
+There are at most \(C(1+D)^{3\cdot120}\) choices of
+relative anchors before the pairing count. In the
+telescopes one may bound the number of positions by
+\(C(n_0+1)^3\) per covariance, and the row sums of
+each remaining matrix power separately by \(C(1+D)^3\)
+using the norm bound. The fixed orders of scalar-test
+derivatives enter only as constants and logarithmic
+powers. Thus even \(\mathcal P r^{-10^7}\) suffices
+for the local analytic sums at the indicated orders,
+after stripping the explicit factors. In this estimate
+one fixed test or a finite derivative of its jet is used
+at a time. Taking any additional fixed moments of
+the positions costs the corresponding powers of \(1+D\).
+As usual we choose \(\nu\) sufficiently small relative
+to \(\alpha\) also for the finitely many moments needed.
+The errors \(O(g^{P+20})\) in the vertex separations,
+including their needed field derivatives, have at most
+an additional \(C g^{-5}\) cost for one scalar test derivative
+by Lemma~\ref{magclass:theory}. Indeed \((BR)^{-1}\le
+g^{\tau/2}\le r\) for the profiles used here. The errors
+consequently cost
+at most \(g^{P+10}\) per anchor after collection on the
+regular domain or in the fixed low coefficients. For the
+latter it suffices to take the errors with their fixed
+path moments. All these replacements can be included in
+\(\mathcal E\) of \eqref{sunresp:conditional}.
+
+Each family at order zero or higher in the resulting
+connected sums may be centered at identity term by
+term. Constant \(H\)-gauge invariance kills the linear
+term as there is no invariant adjoint vector.
+The same estimates hold on the filled good boxes using
+a local axial gauge with logarithms of size
+\(O((1+D)^2t_g)=o(g^\alpha)\), where \(t_g\) is the
+residual threshold. This gives the asserted local bounds.
+For \(Q_+\) there is an explicit \(g^2\) left. To take
+\([f^2]\) center the box at the origin and take
+\(|f|\le c g^\alpha/(1+D)\). Thus the loss is at most
+\(C g^{-2\alpha}(1+D)^2\) in addition to the preceding
+bounds, proving the second assertion of
+\eqref{sunresp:other}. The first follows already from
+the negative-order cancellation.
+
+\para{The uniform mass derivative}
+For the uniform test at the bare level,
+\[
+ \lambda(|h|^2-\rho)^2-z|h|^2
+   =\lambda(|h|^2-\rho-z/(2\lambda))^2
+                                -z\rho-z^2/(4\lambda).
+\]
+The last two terms are independent of the dynamical
+fields. The two mass coefficients at the bare level are
+independent of the formal \(\rho\) by
+Theorem~\ref{sunjet:formal}. At every level \(\rho\)
+and the undifferentiated \(z\) have the same scaling and
+grade. The blocking rules and the noises have no well
+parameter. Hence at each loop index the dynamical
+translation coefficients of the uniform insertion are
+those obtained by \(\partial_\rho/(2\lambda)\), taken
+at fixed fields. This follows by substitution in the
+formal stationary and contraction formulas, since a
+field-independent term is simply set aside. The identity
+is through the retained grades, including the loss of
+two units on differentiation.
+
+Apply it to the classical and first-loop exponents at
+the terminal level. For any fixed variation in \(X\)
+through order four use the summed tensor at that
+variation, and for zero variations discard pure terms
+and use the density at \([f^2]\). In these tests the
+difference between the uniform insertion and the well
+derivative is at most \(g^{80}\), with explicit loop
+factors removed. Here and below the estimate is uniform
+in \(n\). We give the details that relate this assertion
+to the translation convention.
+
+For tensors with slots, sum at the position of one slot,
+as for the tree argument. The errors of the translated
+jets with all fixed position moments are
+\(\mathcal P e^{-c_L b}\) by Proposition~\ref{sunjet:reps}.
+Change coordinates by \eqref{sunheavy:chart} and evaluate
+at scalar \(r e\) and well parameter \(r^2\). The
+translation comparison remains valid by the chain rule.
+In the coefficient of \(f^j,\ 0\le j\le2\), the
+uncompared higher grades are bounded by
+\(\mathcal P (C_L(1+b)^{C_L}r)^{K-20}\), by the analytic
+chart estimate of that proposition. Indeed the \(X\)
+slots, the residual variations, the loop and the uniform
+test take a bounded number of grades. All remaining
+grades at zero \(X\) cost the indicated powers of \(r\).
+The change of an affine coefficient on shifting a local
+origin inside the box costs only a polynomial in its
+radius. This proves the error bound for the tensors.
+
+For the scalar density without slots, the coefficient
+of \(f^2\) is also determined by translated jets.
+Each local term at the constant scalar is residual
+gauge invariant, so its residual quadratic term can
+be evaluated in a linear axial gauge on its box,
+as in Lemma~\ref{shear:quad}. It is a quadratic in
+the linear curls with polynomial cost in the box
+diameter. Test the summed quadratic on a single
+slow plane wave in one Lie direction with a link
+polarization perpendicular to the wave vector. Pair
+the wave and its opposite and divide by their squared
+frequency. As the frequency tends to zero this is
+the constant-curl quadratic density for that polarization
+with the common bilinear normalization. Indeed the
+curl on each bounded stencil divided by the frequency
+converges to the same constant times the phase at the
+anchor. On the translated kernel the limit uses just
+the second position moments, since the constant and
+linear momentum terms vanish by the curl expression.
+One may take a coordinate wave vector and another
+coordinate as polarization. These tests determine
+the whole density by signed coordinate symmetry and
+the unique invariant bilinear form on \(\mathfrak h\).
+This proves the stated error bound also without slots,
+without interpreting a sum of derivatives on a boundary
+as zero on an unbounded link potential.
+
+The same local bounds show that the contribution from
+\(U_\rho\) to the derivative in \eqref{sunresp:main} is
+bounded. The Jacobian at zero has no \(f\)-dependence.
+In the first-loop term the two residual derivatives
+use only fixed position moments. The retained homogeneous
+coefficients have uniformly bounded such moments at the
+terminal level. The dependence on a constant scalar \(t e\)
+is even by scalar sign, so that differentiating
+\(t=\sqrt\rho\) does not lose a power of \(r\) after
+combining the powers of \(t\). The higher analytic terms
+are controlled by the same chart estimate.
+
+\para{Stationarity through second order}
+Let \(d\) be the variation with \(d_{u_x}=1/(4\lambda r)\)
+at every site and \(d_B=0\) on every link. Denote the
+well derivative at fixed fields by a dot, so
+\(\dot{\mathcal S}=(2\lambda)^{-1}\partial_\rho
+\mathcal S_\rho(t;V,X)\), and use the analogous notation for
+other exponents. In particular \(\dot j=0\).
+For evaluation at the moving shell the derivative
+of a function \(W\) is \(\dot W+d\cdot W_X\), using
+that \(t\) enters as \(t+u_x\) also in the full Jacobian.
+At \(V=V(f)\) and \(X=0\) we have
+\begin{equation}\label{sunresp:stationary}
+             \mathcal S_X=O(g^{80}),\qquad
+                 \dot{\mathcal S}_X+A d=O(g^{80})
+                 \pmod {f^3}.
+\end{equation}
+Indeed the radial force starts in degree six in residual
+links by \eqref{magclass:six} and the unmarked vacuum
+stationarity. The broken force starts in degree three
+by \eqref{magclass:three}. These assertions hold along
+the full formal shell, hence also after differentiating
+along it. Use the preceding translated-jet estimates to
+pass to the actual tensors. The same small errors cover
+the extra loss of two grades in that differentiation.
+
+There is a direct check on this background of the formal
+identity used in \eqref{sunresp:stationary}. At the bare
+level the scalar is covariantly constant. In the bond
+variation the two faces of each type cancel since their
+curvatures are constant and all transports commute with
+them. Thus the full classical gradient vanishes. Under
+a step take the same affine fine sample and coarse target
+with curvature multiplied by \(L^2\) and scalar by \(L\).
+In a common diagonal basis translation by \(L\widehat
+\imath\) multiplies a path from \(Ly\) to \(x\) by a
+fixed diagonal phase depending only on this displacement.
+It lies in \(H\). Thus the mean \(B_{y,x}\) and its
+projection \eqref{sunenergy:polar} acquire the same phase.
+In \(X_x\) of Section~\ref{energy:predictor} the two
+frames cancel up to the inverse phase. The connector is
+the coarse affine transport times a diagonal exponential
+linear in \(f\) and in the offset \(x-Ly\). The symmetric
+offset average of the latter factor is positive diagonal
+at small real \(f\), so the predicted link is exactly
+the target. Also \(B_{y,x}e=e\) and \(P(B_{y,x})e=e\).
+The log determinant of \(P(B_{y,x})\) is odd in \(f\)
+by conjugation and has zero linear part by tracelessness
+of the path derivatives. Thus the scalar predictor is
+\(Lt e+O(f^3)\). The two penalty gradients vanish through
+order two. Pass to the fine trees by gauges in \(H\)
+fixing their roots. Uniqueness gives the fine sample
+as stationary solution through that order, so the coarse
+gradient vanishes by induction. At each coordinate these
+substitutions use only polynomial moments of exponentially
+summable kernels. The rooted inverses act as two-sided
+inverses on polynomially growing coefficients by absolute
+convergence. This check works for every formal shell
+parameter \(t\).
+
+\para{One-loop contractions}
+We work modulo \(f^3\) when evaluating the tensors,
+and take \([f^2]\) at the end. In a connected pairing
+of order \(g^0\) a classical one-slot unmarked tensor
+can be discarded by \eqref{sunresp:stationary}. Indeed
+its slot fixes the local sum over translates, and the
+finite pairing bounds above apply also to the errors
+after the two residual derivatives. On a connected
+box the affine link variations cost at most \(C(1+D)\)
+per slot of \(f\), and the same argument treats the
+terms in the uniform-test comparison. These deletions
+and replacements cost at most \(O(g^{30})\) in the
+coefficient, using \(\nu\ll\alpha\) and the fixed
+power losses just estimated.
+
+For the remainder of the calculation all tensors are
+evaluated at \(t=r,\ X=0\). The surviving order-zero
+terms give
+\begin{equation}
+ [f^2]\langle Q_0\rangle_0
+   =[f^2]\big\langle\,
+        \dot U
+      -\tfrac12 G:\dot{\mathcal S}_{XX}
+      -\dot{\mathcal S}_X^{\,t}G U_X
+      +\tfrac12\dot{\mathcal S}_X^{\,t}
+                          G(\mathcal S_{XXX}:G)
+                      \,\big\rangle_0+O(g^{30}).
+                                                 \label{sunresp:wick}
+\end{equation}
+A colon contracts the two indicated slots. To verify
+the list, count a first-loop vertex and a Jacobian
+vertex with the same prefactor one. With \(k\) vertices
+in a connected pairing at least \(k-1\) pairs are
+needed, so at order zero there is at most one such
+vertex and no higher-loop vertex. Each surviving
+unmarked classical vertex has at least three slots
+and each unmarked nonclassical one at least one.
+With only classical vertices there are \(2k\) slots.
+Thus only the marked quadratic or a marked linear
+vertex paired with an ordinary cubic is possible.
+The latter contraction has three choices against
+the cubic factorial and positive sign from the two
+classical exponents. With one first-loop or Jacobian
+vertex there are \(2k-2\) slots, leaving just the
+test coefficient at zero or the pairing of a classical
+linear test with an ordinary first derivative. All
+these terms lie within the finite cumulant and Taylor
+orders.
+
+In \eqref{sunresp:wick} use
+\(\dot{\mathcal S}_X=-A d\) to the stated accuracy.
+The convolution \(A G=I+\Delta\) can be replaced by
+the identity with superpolynomial accuracy, also in
+the coefficients of \(f\) through order two. Consequently
+the expression becomes
+\[
+ [f^2]\left\{
+    \langle\dot U+d\cdot U_X\rangle_0
+     -\tfrac12\tr_0 G\big(\dot{\mathcal S}_{XX}
+                                     +\mathcal S_{XXX}d\big)
+          \right\}+O(g^{20}).
+\]
+The first term includes the derivative of the radial
+volume at the moving origin. The tensor in parentheses
+is precisely \((2\lambda)^{-1}\dd A_\rho(f)/\dd\rho\).
+This proves \eqref{sunresp:main} subject to the matrix
+estimates below.
+
+\para{Polynomial covariance and the trace}
+For real \(f\) near zero the shell Hessian is bounded
+between \(c r^2 I\) and \(C I\) by
+\eqref{sunheavy:coerc}, also on the cover by testing
+on finite supports. Write \(T=I-A/C_0\) as before.
+The definition of the density is
+\[
+        \tr_0\log A=(\tr_0 I)\log C_0
+                         -\sum_{l\ge1}\frac{\tr_0 T^l}{l}.
+\]
+All products are covariant under the translated affine
+gauge. The trace per site is cyclic for finite products
+of such finite-range matrices. Indeed translate the
+second index in the sum for \(\tr_0(PQ)\) to zero,
+use the compensating orthogonal changes of frame,
+and take the ordinary cyclic trace. The same identity
+holds for a well derivative of a factor, since these
+frame changes are independent of the well.
+
+For explicit control of the series, a product of \(l\)
+factors through the origin has its reads within
+\(C(l+1)B_0\), where \(B_0=\mathcal P\) is the locality
+radius of Section~\ref{sunheavy:section}. Differentiating
+twice in \(f\) and once along the moving shell uses at
+most three distinguished factors. Their operator norms
+on this box are bounded by a fixed polynomial in
+\(1+l,1+b,r^{-1}\) by row and column sums and the fixed
+derivative estimates. The intervening powers of the
+undifferentiated \(T\) have norm at most
+\((1-c r^2)^a\) for power \(a\). These estimates hold
+also at sufficiently small real \(f\) for fixed \(r\),
+and for the well derivative by varying \(t\) along the
+shell. Summation over distinguished positions and even
+over endpoints for a row sum costs only further polynomial
+factors. Thus the tail from \(l>n_0\) is bounded by
+\(C e^{-c' b}\) after the indicated differentiations.
+The same proof applies to products with a fixed number
+of extra factors or endpoint sums against a constant
+radial vector.
+
+By cyclicity the derivative of the trace series gives
+\(\tr_0 A^{-1}\dd A/\dd\rho\). The polynomial \(G=M^2\)
+agrees with \(A^{-1}=C_0^{-1}\sum_{l\ge0}T^l\) through
+power \(n_0\), with all remaining coefficients bounded
+in absolute value by \(C_0^{-1}\), by the binomial series.
+The preceding tail estimate therefore proves both
+replacements, of \(G\) in the trace and of \(A G\)
+against \(d\). This completes the proof.
+\end{proof}

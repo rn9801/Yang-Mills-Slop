@@ -16,19 +16,17 @@ Theorem~\ref{suntilt:real}. Write
  E_i=\log(\eta_0/\eta_i),\qquad
  P_i=2\pi(k_i/v,l_i/w),\qquad k_i,l_i\in\Z .
 \]
-For every \(0<\varepsilon<1\), with a finite constant
-depending on the two lengths and \(\varepsilon\),
+For any compact set \(K\subset(0,\infty)^2\) and
+\(0<\varepsilon<1\), uniformly over \((v,w)\in K\),
 \begin{equation}\label{suntiltcone:box}
-       E_i\ge(1-\varepsilon)\|P_i\|_\infty-C_{\varepsilon,v,w}.
+       E_i\ge(1-\varepsilon)\|P_i\|_2-C_{\varepsilon,K}.
 \end{equation}
-If \(v/w\) is rational, this holds with \(\|P_i\|_2\)
-in place of \(\|P_i\|_\infty\). In particular the trace
+In particular the trace
 \[
                 \sum_i e^{-t E_i+iP_i\cdot u}
 \]
 is holomorphic in complex time \(t\) and complex shift
-\(u\in\C^2\) for \(\|\Im u\|_1<\Rea t\), or for
-\(\|\Im u\|_2<\Rea t\) in the rational aspect case.
+\(u\in\C^2\) for \(\|\Im u\|_2<\Rea t\).
 \end{theorem}
 
 \subsection{Fixed rational shapes and complex lengths}
@@ -134,7 +132,39 @@ multiplicities of each pair at each positive eigenvalue,
 by extracting the distinct powers and using Fourier
 uniqueness. At fixed section the series is continuous
 in both real shifts and positive time, by the ordinary
-power tails.
+power tails. This continuity is joint in the shifts
+and all three lengths. Indeed for fixed rational shifts
+the length continuity follows from the lemma. The same
+cluster argument as in Lemma~\ref{suntilt:fixed} gives
+length equicontinuity uniformly in both rational shifts.
+Each cluster sum of joint characters has the same
+finite-set property and the separations between clusters
+depend only on the unshifted spectrum. The equicontinuity
+therefore persists on passing to real shifts by density.
+
+\para{A uniform domain for two of the lengths}
+For a rational number \(\rho\) put
+\[
+                 D_\rho=\begin{pmatrix}
+                  1&0&0\\ 1/2&1&0\\ \rho&\rho&1
+                          \end{pmatrix}.
+\]
+For \(s,u\ne0\), \(|\arg s|+|\arg u|<\pi/2\), and
+\(\ell>0\) real, \(\mathcal Z_{D_\rho}(s,u,\ell)\)
+is locally bounded independently of \(\rho\).
+In fact in the first-axis transfer bound of
+Lemma~\ref{suntiltcone:tube} one may use the rectangle
+with lengths \(\Rea s,u,\ell\) when \(u\) is real.
+The remaining spatial periods are \((u,\rho\ell)\)
+and \((0,\ell)\). In the second-axis bound for real
+\(s\) the duration is \(\Rea u/2\), and the remaining
+periods are \((2s,\rho\ell)\) and \((0,\ell)\),
+by taking twice the first column minus the second.
+The rectangular bounds therefore use only the two
+fixed rescalings just indicated, independent of the
+denominator of \(\rho\). Applying the same Fourier
+proof to the first two log lengths alone gives the
+asserted locally uniform bound.
 
 \subsection{A positivity argument on an arc}
 
@@ -148,15 +178,21 @@ of zero with
 \end{equation}
 For each \(\varepsilon>0\) one has
 \(A_i\ge(1-\varepsilon)|B_i|-C_\varepsilon\).
+This bound is uniform for families with a common real
+interval of agreement, locally uniform holomorphic
+bounds and uniform bounds on the positive sums at
+each fixed \(t>0\).
 \end{lemma}
 
 \begin{proof}
 First we prove \(A_i\ge c|B_i|-C\), where \(c>0\)
 requires only the size of a complex neighborhood at
-zero and of its real interval of agreement. Remove the
-finitely many terms with \(A_i<0\), subtracting entire
-functions. Denote the remaining holomorphic function
-by \(F\). Choose \(0<d<\pi/4\) so the square
+zero and of its real interval of agreement. Write
+\(F\) for the holomorphic function. We may assume
+\(A_i\ge0\) by adding a common constant \(h\) to all
+\(A_i\) and multiplying \(F\) by \(e^{-h\cos z}\).
+The constant can be chosen uniformly by the sum at
+time one. Choose \(0<d<\pi/4\) so the square
 \(|\Rea z|,|\Im z|\le d\) lies in the neighborhood and
 there is agreement on \([-d,d]\). For \(N>1\) real,
 \(\sigma=\pm1\), integrate
@@ -195,11 +231,13 @@ contributions together cost at most
 is at least \(c N^{-1/2}e^{-A_i}\), by restricting
 to \(|z|\le N^{-1/2}\). Taking \(N=|B_i|\) proves
 the asserted first bound, with slope depending only
-on \(d\).
+on \(d\). Every other constant so far is uniform for
+the indicated families.
 
 If \(|B_i|\) is unbounded write
 \(\mu=\liminf_{|B_i|\to\infty} A_i/|B_i|>0\).
-Suppose \(\mu<1\) and choose a sequence attaining
+For a family take this lower limit over its combined
+set of pairs. Suppose \(\mu<1\) and choose a sequence attaining
 this lower limit, with \(B_i\) of fixed sign
 \(\sigma\). For \(|\tanh y|<\mu\) set
 \[
@@ -211,6 +249,9 @@ on compact subsets of the strip with this additional
 restriction on the imaginary part \(y\). Indeed there
 \(A_i'\ge c A_i-C\) for some \(c>0\) by the lower limit
 and the terms have modulus \(e^{-A_i'\cos(\Rea z)}\).
+At each fixed such \(y\) the primed positive sums
+are bounded uniformly over the family by comparison
+with the original ones.
 Uniqueness gives agreement with the holomorphic function
 there. At \(z=x+i y\) its series is the original one
 in \(x\) with the primed parameters. Apply the first
@@ -249,82 +290,104 @@ Lemma~\ref{suntiltcone:tube} the function at lengths
 \(r d(z),2r c(z),b\), with \(r,b>0\), is holomorphic
 throughout that strip.
 
-For the first coordinate take \(r=v,\ b=w\).
-Equation~\eqref{suntilt:angle} with shift \(1/2\),
-using \(2c(z)d(z)=\cos z\) and \(2c(z)^2=1+\sin z\),
-gives on the real arc
+Choose any coprime integers \(a_1,a_2\). We use a
+direction in the dual period lattice, given by the
+unit vector \(n\) and length \(r>0\) defined by
 \[
-        Y_{1/2}(r d(z),2r c(z),b)
-              =Y_{\sin z}(r\cos z,r,b).
+          n/r=(a_1/v,a_2/w).
 \]
-The left side has the stated holomorphy by the fixed
-rational shape. For the right side apply
-Lemma~\ref{suntiltcone:arc} with
-\(A_i=-r\log\eta_i,\ B_i=2\pi k_i\).
-The additive change from \(-\log\eta_i\) to \(E_i\)
-is constant. Interchanging the spatial coordinates
-gives \eqref{suntiltcone:box}.
+Take integers \(b_1,b_2\) with \(a_1 b_1+a_2 b_2=1\).
+Use the spatial period basis
+\[
+      X=(b_1 v,b_2 w),\qquad Y=(-a_2 v,a_1 w).
+\]
+Its oriented area is \(vw\) and \(n\cdot X=r\),
+\(n\cdot Y=0\). Thus in the oriented frame with
+first unit vector \(n\) the basis becomes
+\[
+                  (r,\rho\ell),\qquad(0,\ell),\qquad
+            \ell=vw/r,\qquad \rho=X\cdot Y/\ell^2 .
+\]
+This choice places the possible irrational shear
+entirely in the third coordinate of the spacetime
+periods.
 
-For the Euclidean bound take \(v/w\) rational. Choose
-a unit vector \(n\) in the spatial plane with rational
-entries. There are coprime integers \(a_1,a_2\) such
-that
+For real \(z\) in the indicated strip put
 \[
-            (a_1 v,a_2 w)=r n,\qquad r>0 .
+     F(z)=Y_{(r n_1/v)\sin z,(r n_2/w)\sin z}
+                                  (r\cos z,v,w).
 \]
-Take \(b_1,b_2\) with \(a_1 b_2-a_2 b_1=1\).
-In the oriented frame with first unit vector \(n\)
-the spatial period basis becomes
-\[
-        (r,0),\qquad (\rho r,b),\qquad
- \rho=\frac{a_1 b_1 v^2+a_2 b_2 w^2}{r^2},\qquad b=vw/r .
-\]
-Here \(r,b\) are rational multiples of \(v\) and
-\(\rho\) is rational. We claim
+First suppose \(v,w\) and the coordinates of \(n\)
+are rational. Thus \(r,\ell,\rho\) are rational.
+We claim
 \begin{equation}\label{suntiltcone:rotate}
- Y_{a_1\sin z,a_2\sin z}(r\cos z,v,w)
-       =\mathcal Z_D(r d(z),2r c(z),b),\qquad
- D=\begin{pmatrix}
-        1&0&\rho\\
-        1/2&1&\rho/2\\
-        0&0&1
-     \end{pmatrix}
+       F(z)=\mathcal Z_{D_\rho}(r d(z),2r c(z),\ell) .
 \end{equation}
-on the real arc. In the new spatial frame the periods
-on the left have columns
+In the new spatial frame the original periods have
+columns
 \[
-        p=(r\cos z,r\sin z,0),\quad x=(0,r,0),
-                          \quad y=(0,\rho r,b).
+        p=(r\cos z,r\sin z,0),\quad x=(0,r,\rho\ell),
+                         \quad y=(0,0,\ell).
 \]
-Use \(x,p+x,y\) as a basis, and in the first plane
-use \((-c(z),d(z))\) as time direction and
-\((d(z),c(z))\) as spatial direction. This gives
-the right hand matrix with its row lengths. For
-rational \(v,c(z),d(z)\) this is a rational rotation
-and integral change of period basis. Hence the identity
+Use \(x,p+x,y\) as a basis. In the first plane use
+\((-c(z),d(z))\) as time direction and \((d(z),c(z))\)
+as spatial direction. The identities
+\(2c(z)d(z)=\cos z,\ 2c(z)^2=1+\sin z\) give
+precisely the matrix on the right of
+\eqref{suntiltcone:rotate} with its row lengths.
+For rational \(c(z),d(z)\) this is a rational rotation
+and integral change of period basis. Hence the equality
 follows from Theorem~\ref{suntilt:rational} by taking
-a common compatible sequence. One may choose the
+a common compatible sequence. One can choose the
 fixed terminal size to meet all divisibility conditions
 including those after the basis change. The equal
-volume subtractions preserve equality. At fixed
-rational circle coordinates extend to all \(v>0\)
-at the fixed ratio using length continuity for the
-fixed rational shapes. Finally use density on the
-circle and the continuity of \eqref{suntiltcone:joint}
-in the shifts to obtain \eqref{suntiltcone:rotate}.
+volume subtractions preserve equality. Density on the
+circle and continuity of \eqref{suntiltcone:joint}
+extend the identity to the whole real arc.
 
-Apply Lemma~\ref{suntiltcone:arc} with
-\(A_i=-r\log\eta_i\) and \(B_i=r n\cdot P_i\).
-The resulting directional bounds yield the Euclidean
-one by taking finitely many rational unit vectors so
-that the maximum of the absolute projections is at
-least \(1-\varepsilon/2\) times the Euclidean norm,
-and using \(\varepsilon/2\) in each bound.
-The holomorphy assertion follows by absolute convergence
-uniform on compact subsets, comparing with the unshifted
-trace at a smaller positive time.
+For arbitrary \(v,w>0\) approximate these lengths by
+rational pairs whose corresponding directions \(n\)
+also have rational coordinates, keeping \(a_1,a_2\)
+fixed. If both integers are nonzero use rational
+points of the unit circle approaching the actual
+direction in its quadrant. The required ratio
+\(w/v=a_2 n_1/(a_1 n_2)\) is then rational, and one
+can choose the common scale by rational approximation.
+On a coordinate axis arbitrary rational pairs work.
+The left sides converge pointwise on the real arc
+by joint continuity. By the uniform two-length domain
+above the right sides are locally bounded holomorphic
+functions on the entire vertical strip. The bounds are
+uniform over any compact set of spatial lengths for
+the fixed pair \(a_1,a_2\), since \(r,\ell\) remain
+in compact positive intervals. Normal families thus
+give the required holomorphic extension of \(F\),
+with the same local bounds, also for these lengths.
+
+Apply Lemma~\ref{suntiltcone:arc} using
+\[
+             A_i=-r\log\eta_i,\qquad B_i=r n\cdot P_i .
+\]
+The necessary positive sums are uniformly bounded
+on compact sets of spatial lengths by the rectangular
+trace. Dividing by \(r\) and adding \(\log\eta_0\)
+changes only the additive bound since \(\eta_0>0\)
+varies continuously. We obtain the directional
+estimate with slope \(1-\varepsilon/2\). For any
+fixed lengths the directions \(n\) are dense on the
+unit circle, by density of rational slopes before
+the two coordinate rescalings. By compactness of
+\(K\) times the unit circle one can choose finitely
+many pairs \(a_1,a_2\) such that at every section in
+\(K\) the maximum absolute projection of each unit
+vector exceeds \(1-\varepsilon/2\). Combining their
+estimates gives \eqref{suntiltcone:box}. The holomorphy
+assertion follows by absolute convergence uniform on
+compact subsets, comparing with the unshifted trace
+at a smaller positive time.
 \end{proof}
 
-These estimates allow an additive constant at every fixed
-aspect and slope. They place no positive lower bound on the
-first excitation as the spatial periods tend to infinity.
+The bound allows an additive constant depending on
+the compact range and the slope. It places no positive
+lower bound on the first excitation as the spatial
+periods tend to infinity.

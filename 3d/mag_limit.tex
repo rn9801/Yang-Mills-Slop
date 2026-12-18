@@ -1,0 +1,162 @@
+\subsection{The scalar coefficient from the massive determinant}
+\label{magnet:limitsection}
+
+We compute the singular part in the mass and justify the
+small-momentum limit. The following calculation keeps all
+lattice momenta through the estimate of the remainder.
+
+\begin{lemma}\label{magnet:integral}
+Let \(K\) be one weight block of a gauge-fixed operator
+or a ghost in the preceding calculation. Write
+\(K=K^{[0]}+f K^{[1]}+f^2 K^{[2]}\) in the convention
+of Section~\ref{magnet:calculus}. Use \(\rho=r^2\).
+Suppose, for small \(r>0\), that
+\begin{align}
+ K^{[0]}&\ge c(|p|^2+r^2) I,\qquad p\in[-\pi,\pi]^3,
+                                                     \label{magnet:coerc}\\
+ K^{[0]}&=(|p|^2 I+r^2 M)+O((|p|+r)^3),\qquad
+ K^{[1]}=S+O(|p|+r).                                \label{magnet:symbol}
+\end{align}
+Here \(M\) is fixed positive definite, and \(M=I\)
+in a charged block. Assume the Taylor bounds through the
+needed orders in \(p,r\) are uniform, allowing negligible
+cutoff errors in \eqref{magnet:symbol} of size \(O(g^{10})\)
+also after four derivatives. In a neutral block assume
+\(\mu=0,\ S=0\). Then in a charged block of dimension \(n_K\)
+\begin{equation}\label{magnet:answer}
+ \lim_{g\downarrow0} r^3 \partial_\rho [f^2]\,
+                 \operatorname{tr}_0\log K
+     = \frac1{32\pi}
+           \left(\operatorname{tr} S^2-\frac{n_K}{3}\mu^2\right).
+\end{equation}
+A neutral block contributes zero in this limit.
+The bounds and the limit may be used uniformly in the
+microscopic depth.
+\end{lemma}
+
+\begin{proof}
+Write \(G_0,G_1,G_2\) for the coefficients of
+\(K^{\star-1}\). They are, with all products on the right
+ordinary matrix products,
+\begin{align*}
+ G_0&=(K^{[0]})^{-1},\\
+ G_1&=-G_0\big(K^{[1]}G_0+\mathcal C_1(K^{[0]},G_0)\big),\\
+ G_2&=-G_0\big(K^{[2]}G_0+K^{[1]}G_1
+                      +\mathcal C_1(K^{[1]},G_0)
+                      +\mathcal C_1(K^{[0]},G_1)
+                      +\mathcal C_2(K^{[0]},G_0)\big).
+\end{align*}
+Put \(z=r+|p|\). For \(|\beta|\le 2\),
+\(\|\partial_p^\beta K^{[0]}\|\le C z^{2-|\beta|}\).
+This follows from the Taylor coefficients near zero
+and uniform estimates elsewhere. In the same way
+\(\|\dot K^{[0]}\|\le C z/r\), since
+\(\partial_\rho=(2r)^{-1}\partial_r\) and there is
+no constant first derivative in \(r\) at the joint origin.
+For the other two coefficients the derivatives through
+fixed orders in \(p,r\) are bounded. For the magnetic
+derivatives on the classical unmasked lists, differentiate
+paths on the affine background in a frame based at one anchor.
+Each differentiated transport costs at most a fixed power
+of the path radius. Use the exponential path moments of
+Proposition~\ref{sunjet:reps} for the homogeneous terms.
+One can first keep a fixed Taylor polynomial in \(r\)
+to degree at least eight, with the remainder bounded by
+a fixed power of \(1+\log(1/g)\) times the omitted power
+of \(r\). This follows from the analytic charts there,
+and tends to zero also after the indicated fixed derivatives.
+It gives uniform constants despite the path cutoff.
+The base rows use the exponential bounds of the free
+calculation. The derivatives hold the cutoffs and \(g\)
+fixed.
+
+The inverse identity and \eqref{magnet:coerc} now give
+\[
+ \|\partial_p^\beta G_0\|\le C z^{-2-|\beta|}\ (|\beta|\le2),
+ \qquad
+ \|\partial_p^\beta G_1\|\le C z^{-4-|\beta|}\ (|\beta|\le1),
+ \qquad \|G_2\|\le C z^{-6}.
+\]
+For example \(\mathcal C_1(K^{[0]},G_1)=O(z^{-4})\)
+and \(\mathcal C_2(K^{[0]},G_0)=O(z^{-4})\).
+By \eqref{magnet:variation} and \eqref{magnet:cyclic}
+the integrand before multiplying by \(r^3\) is the trace of
+\[
+        G_2\dot K^{[0]}+G_1\dot K^{[1]}+G_0\dot K^{[2]} .
+\]
+The last two terms give \(O(r)+O(r^2)\) after integration
+and multiplication by \(r^3\), using \(\|\dot K^{[j]}\|
+\le C/r\) for \(j=1,2\). In the first put \(p=rP\)
+and include the volume factor. The resulting integrand
+is dominated by \(C(1+|P|)^{-5}\) on the expanding cube.
+
+For a charged block put \(G=(1+|P|^2)^{-1}\). On compact
+sets \(r^2G_0(rP)\to G I\) through two momentum derivatives
+in \(P\), \(\dot K^{[0]}(rP)\to I\), and
+\(r^4 G_1(rP)\to -G^2 S\) through one derivative.
+Here the dot is taken before scaling momentum.
+The first-order product term between the two leading
+radial functions vanishes. In \(G_2\) it vanishes again
+between \(1+|P|^2\) and \(-G^2 S\). The term with a
+derivative of \(K^{[1]}\) vanishes in the scaling limit
+since its leading symbol is constant. Thus
+\[
+   r^6 G_2(rP)\longrightarrow G^3 S^2+
+       \frac{\mu^2}{4}G(\partial_{P_1}^2+
+                              \partial_{P_2}^2)G\,I .
+\]
+In a neutral block both terms disappear because the
+phase and the leading \(K^{[1]}\) are zero. In that
+case no scalar-matrix assumption on \(M\) is needed.
+Finally, with momentum volume \(\dd^3P/(2\pi)^3\),
+\[
+ \int G^3=\frac1{32\pi},\qquad
+ \int G(\partial_{P_1}^2+\partial_{P_2}^2)G
+    =-4\int (P_1^2+P_2^2)G^4=-\tfrac43\int G^3 .
+\]
+Use radial integration for the first identity and
+integrate \(\partial_{P_i}(P_i G^3)\) for the last.
+This proves the claim, with uniform convergence by
+the same majorant and uniform compact estimates.
+\end{proof}
+
+\para{Counting real degrees of freedom}
+For one residual weight \(i\mu_j\) there are two
+conjugate copies in the complexification of the real
+charged sector. In each copy the three bond components
+and one scalar have \(n_K=4\). The spin matrix acts
+on the first two bond components with eigenvalues
+\(2\mu_j,-2\mu_j\), and is zero on the others.
+Thus \(\operatorname{tr}(S^2)=8\mu_j^2\).
+There is one ghost entry per copy with \(S=0\).
+The sign in the logarithm of the integral is
+\(-1/2\) on the real boson trace and \(+1\) on
+the real ghost trace. Consequently the limit for
+the derivative of the logarithm, before the uniform
+source factor, is
+\begin{equation}\label{magnet:total}
+ \frac{2}{32\pi}
+ \sum_{j=1}^{q-1}\mu_j^2
+ \left[-\frac12\left(8-\frac43\right)-\frac13\right]
+        =-\frac{11}{24\pi}.
+\end{equation}
+The neutral scalar and diagonal vector have zero
+contribution. A constant scalar source differentiates
+in \(\rho\) with factor \(1/(2\lambda)\). Hence the
+coefficient after the normalization in \eqref{magnetic:obs}
+tends to \(c_\lambda\).
+
+To identify the local smooth test, a two-face contribution
+at weight four must use an undifferentiated scalar profile
+and one curvature in each factor. Signed coordinate
+symmetry makes its spatial tensor a multiple of the
+Euclidean metric on the three dual components. Invariant
+bilinear forms on the residual Lie algebra are multiples
+of its trace metric, as in Lemma~\ref{sunbridge:shell}.
+The calculation at \(|H|_{\mathfrak h}=1\) therefore
+determines the whole coefficient of
+\(\int f_z\sum_a |b_a|_{\mathfrak h}^2\). An external
+derivative on \(f_z\) contributes strictly above this
+weight. These observations concern only the coefficient
+calculation, prior to the estimates for the marked
+steps.

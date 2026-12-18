@@ -1,0 +1,126 @@
+\subsection{Magnetic coefficients on the covering lattice}
+\label{magnet:calculus}
+
+Here is our convention for the constant-field calculation.
+Only a second-order Taylor polynomial in the magnetic field
+is needed. No infinitesimal nonzero flux is put through a
+finite periodic lattice. For commuting \(F_{ki}=-F_{ik}\in
+\mathfrak h\) use, on the cover,
+\begin{equation}\label{magnet:field}
+     V_{xi}(f)=\exp\bigg(\frac f2\sum_k x_k F_{ki}\bigg).
+\end{equation}
+The oriented plaquette in the \(ki\) plane is
+\(\exp(f F_{ki})\). To compute the scalar coefficient
+it suffices to put \(F_{12}=H\) and all other independent
+components zero. Take \(H=i\diag(\mu_1,\ldots,\mu_{q-1})\)
+in the residual block, \(\sum_j\mu_j=0,\ \sum_j\mu_j^2=2\).
+Then \(|H|_{\mathfrak h}=1\). One may use regular \(H\)
+and extend the formulas by continuity. The coefficient
+of \(f^2\), denoted by \([f^2]\), includes the Taylor
+factor \(1/2\).
+
+After complexifying real coordinates, decompose into
+weights under the constant residual torus. On a space
+where \(H\) acts by \(i\mu\), a background covariant
+translation kernel has the form
+\begin{equation}\label{magnet:kernel}
+     K_f(x,y)=e^{if\mu(x_1y_2-x_2y_1)/2}k_f(y-x).
+\end{equation}
+We attach a bond to its initial site, transporting its
+components there if necessary. One may also put a component
+at a fixed offset provided both the phase and the Fourier
+exponential use its displaced position. Indeed a translation
+of \eqref{magnet:field} by \(h\) is the gauge change
+\(\exp(-f\sum h_k x_i F_{ki}/2)\) at \(x\).
+This proves \eqref{magnet:kernel} by translating the
+initial point to zero. Gauge equivariance at a common
+torus element forbids mixing different weights. Degeneracies
+of the weights pose no problem, since all formulas are
+matrix formulas within a weight.
+
+Write \(K(p,f)=\sum_a k_f(a)e^{ip\cdot a}\) and
+\(\operatorname{tr}_0 K=\int \operatorname{tr}K(p,f)
+\,\dd^3p/(2\pi)^3\), summing over weights. This is the
+sum of the diagonal traces per site. For a real operator
+its real trace is the trace on the complexification, so
+both conjugate weights must be counted. The product rule
+through order two is
+\begin{align}
+ K\star W&=KW+f\,\mathcal C_1(K,W)
+                         +f^2\mathcal C_2(K,W)\pmod{f^3},
+                                                  \label{magnet:star}\\
+ \mathcal C_1(K,W)&=-\tfrac{i\mu}{2}
+                    (K_1 W_2-K_2 W_1),\notag\\
+ \mathcal C_2(K,W)&=-\tfrac{\mu^2}{8}
+       (K_{11}W_{22}+K_{22}W_{11}-2K_{12}W_{12}).\notag
+\end{align}
+Subscripts on the right are momentum derivatives. To see
+this, multiply the two kernels. For consecutive displacements
+\(a,b\) the excess phase is
+\(\exp(if\mu(a_1 b_2-a_2 b_1)/2)\).
+For the trace \(a+b=0\), so
+\begin{equation}\label{magnet:cyclic}
+  \operatorname{tr}_0(K\star W)
+       =\int\operatorname{tr}(KW)\frac{\dd^3p}{(2\pi)^3}
+       =\operatorname{tr}_0(W\star K).
+\end{equation}
+This holds as well for rectangular operators when both
+products make sense. The rule is associative by the phase
+identity, or directly by composition of kernels. Moment
+bounds through every fixed order used in the rules suffice.
+
+\para{Inverses and logarithms}
+The formulas here are valid for an unperturbed symbol
+\(K(p,0)\) between \(\delta I\) and \(C I\), with
+\(\delta>0\) allowed to depend on \(r\). At fixed cutoff
+take its inverse at \(f=0\), then solve recursively for
+the two coefficients of the inverse in the product
+\eqref{magnet:star}. For the logarithm, use the series in
+\(T=I-K/C'\) for \(C'>C\). Its coefficients through
+order two converge in each fixed differentiability norm.
+In detail, in the product of \(n\) kernels the phase
+has exponent summed over pairs of ordered steps.
+A derivative in \(f\) through order two can therefore
+mark at most four factors by momentum derivatives of
+total order at most four, in addition to the factors
+differentiated directly in \(f\). At \(f=0\) all
+unmarked factors have norm at most \(1-\delta/C'\).
+The number and costs of the marked choices after any
+further fixed momentum or parameter derivatives are
+bounded by a polynomial in \(n\) times fixed derivative
+bounds. This proves convergence, and for \(\delta\ge c r^2\)
+gives an exponentially small tail in \(n r^2\) up to
+fixed powers of \(r^{-1}\) and of the derivative bounds.
+It justifies replacing the finite matrix polynomials in
+\eqref{sunheavy:M} and \eqref{sunheavy:det} by the
+corresponding inverse and log series in this calculation.
+The same argument applies to the binomial series.
+The coefficients computed on the cover agree with the
+per-anchor coefficients of the local terms on every torus
+containing their lifted support. In particular we need
+no comparison of infinite-volume partition functions
+in a magnetic field.
+
+For a differentiable real parameter \(\rho\) independent
+of \(f\), with a dot denoting \(\partial_\rho\),
+cyclicity gives
+\begin{equation}\label{magnet:variation}
+ \partial_\rho\operatorname{tr}_0\log K
+       =\operatorname{tr}_0(K^{\star-1}\star\dot K).
+\end{equation}
+The proof differentiates the series and moves the
+differentiated factor to the end. It also gives the
+usual trace-log Schur identities for positive block
+matrices. Explicitly, factor by a unit triangular
+congruence into the diagonal of the pivot and its Schur
+complement. Interpolate the off-diagonal block of the
+unit triangular factor linearly from zero. Along this
+path the derivative of the traced logarithm is the
+sum of the traces of two strictly triangular terms
+and vanishes. The unperturbed matrices along the path
+are uniformly positive at fixed \(r\) by invertibility
+of the triangular factor. The argument uses derivatives
+only in this path parameter and gives the identities
+including all coefficients through \(f^2\). Similarly
+a fixed invertible diagonal change of variables contributes
+its ordinary twice log absolute determinant per site.

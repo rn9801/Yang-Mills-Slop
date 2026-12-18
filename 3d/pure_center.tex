@@ -1,0 +1,381 @@
+\section{A transverse bound for nonzero electric flux}
+\label{pucenter:section}
+
+In the pure theory the exchange method can be localized
+further. A center transformation on a spatial plane
+can be performed with a change of the action confined
+near a line. We obtain a cost depending only on the
+length of that line. We work in the physical, gauge
+invariant space throughout this section. The charge
+here is a character of a spatial center transformation,
+distinct from a local gauge charge.
+
+For $SU(q)$ let $z=e^{2\pi i/q}I$. On a spatial
+torus of side counts $V,W$ let $\Omega$ act on the
+fields by multiplying by $z$ every positive link
+in direction one crossing a chosen cut perpendicular
+to that direction. Write also $\Omega$ for the unitary
+pullback on functions. Moving the cut does not change
+this operator on physical states, since two choices
+differ by a gauge transformation on a strip. The pure
+Wilson transfer $T$ commutes with $\Omega$ by a change
+of variables in a slab. Its first state is invariant,
+by positivity and simplicity. Put $\widehat T=T/\lambda_0$,
+and let $\Pi_\omega$ project onto the eigenspace
+of $\Omega$ with character $\omega$, $\omega^q=1$.
+At bare coupling $\sqrt s$ set
+\[
+             m_{\omega,s}(V,W)
+                 = -s^{-1}\log\|\Pi_\omega\widehat T\|,
+\]
+allowing infinity when the norm is zero.
+
+\begin{theorem}\label{pucenter:thm}
+If $s\downarrow0$ and $s(V,W)\to(v,w)$ with $v,w\ge1$,
+then for $\omega\ne1$,
+\begin{equation}\label{pucenter:bound}
+          \liminf m_{\omega,s}(V,W)\ \ge\ e^{-C w}.
+\end{equation}
+The constant is independent of $v,w$. For the other
+direction of flux interchange $v,w$.
+\end{theorem}
+
+In particular this lower bound survives increasing the
+first period without bound after the cutoff limit at
+fixed second period. The theorem gives no bound in the
+sector invariant under both center transformations.
+
+\subsection{A cut ending on a tube}
+
+First use the approximating tori of
+Section~\ref{pugraph:section} with one change. Allow the
+bare parameter $s$ to be prescribed, and require only
+$s P_A\to a^\circ$. For $v,w\ge1$ all retained mesh
+parameters can be taken in fixed ranges, in particular
+$K_1\asymp v$, $K_2\asymp w$. The coupling $g=\sqrt{sP_A}$
+is small and bounded away from zero, uniformly in these
+shapes. The claimed lists are obtained by taking the
+pairs giving the limiting spatial shapes sufficiently
+slowly as $s\to0$ so that their product $P_0$ satisfies
+$sP_0\to0$, then appending cubic dilations $L,L+2$.
+Indeed the rounding argument of \eqref{sunbridge:round}
+gives nonnegative powers of these dilations whose product
+divided by $a^\circ/(sP_0)$ tends to one. The earlier
+prefix shape bounds are unaffected. Consequently all
+local estimates of Section~\ref{pugraph:section} apply.
+All constants below may use the fixed ranges of $g,J$
+there.
+
+Use time period $T_0$ in retained units, a sufficiently
+large multiple of $4k$, where $k$ is dyadic and large.
+We will let $T_0\to\infty$ at each fixed cutoff. We
+require two separating curves, the first with heights
+in $[k/2,3k/2]$ and the other in
+$[T_0/2-k/2,T_0/2+k/2]$. Use the spatial cut at
+$x_1=-1/2$ in retained units, writing $x_2$ for
+the second spatial coordinate and $\tau$ for time.
+All distances are in those units. This cut lies between
+tree blocks at every finer mesh. Indeed the centered
+blocks have odd counts and the boundary of an interval
+formed by successive subdivisions is still a boundary
+at the next subdivision.
+
+Use a single copy of the chain and run the height
+construction in Section~\ref{pugraph:section} over
+intervals partitioning the $x_2$ circle, with neighbor
+condition along that circle. In a test of a pair
+$(p,i)$ use only the additional spatial strip
+$|x_1+1/2|\le1000J$, with periodic distance.
+All boxes have sides $O(J)$ and the simultaneous
+bad bound \eqref{pugraph:rare} holds. The obstruction
+path argument now gives probability at most
+$C K_2 e^{-c k}$ of failure in either interval.
+There are at most $C k^2 e^{C K_2}$ pairs of
+admissible curves. For a fixed pair let $\mathcal H$
+be the event of goodness at every selected position.
+Use the piecewise linear heights $u_i(x_2)$ of the two
+curves, with slope at most one, and put
+\[
+        d_i(x,\tau)=
+             \max\{|x_1+1/2|,|\tau-u_i(x_2)|\},
+\]
+using periodic distances. All lengths are at most
+$c_L W_x$ at their own coupling $x$ on $d_i\le500J$
+including the required margins.
+
+For any bounded nonnegative gauge-invariant function
+$B(X,Y)$ of the two microscopic spatial planes at
+$0,2k$ we have
+\begin{equation}\label{pucenter:compare}
+   \E\big[\one_{\mathcal H} B(X,\Omega Y)\big]
+                             \le e^{C K_2}\E B(X,Y).
+\end{equation}
+The constant has no dependence on the bound for $B$.
+To verify this, use the constrained integration in the
+proof of \eqref{pugraph:exchange}, taking the active
+regions now to be the tubes $d_i<100J$ before the
+nested reductions of their widths. Use the same strong
+tests, weak frozen margins and the additional upper
+restriction at $d_i\le110J$ on the retained mesh.
+The core at each tube has $d_i\le20J$.
+
+On the finer frozen variables and retained exterior
+multiply the positive links crossing the cut by $z$
+if their time is between the two curves at their
+second coordinate. Other links keep their values.
+This is a product of Haar translations preserving
+the tree gauges and it changes the indicated planes
+to $X,\Omega Y$. Away from the two cores the change
+on any short calculation is a simultaneous gauge change
+by central elements. In fact either it does not meet
+the spatial cut or it sees a constant prescription
+across that cut. In the latter case use a central
+step function of $x_1$ on the lifted box. Its values
+at the roots give the corresponding gauge change at
+the next level. The fixed maximal short ranges are
+smaller than $J/100$, and the graph slope bound ensures
+the constant prescription whenever such a stencil meets
+the cut outside the cores. All retained exterior
+constraints needed for the lower comparison are
+therefore preserved.
+
+We give more detail on the factors left by integrating
+the active fields. The original factors outside the
+tubes are unchanged, including the local laws of the
+predictor choices. At an interface the frozen deterministic
+factors that arose during the integrations are preserved
+as well. They use the local central gauges just described.
+The adjoint transports do not change, a copied link
+and its input have the same central multiplier, and
+relative coordinates, their comparison predicates and
+the coefficients of the affine calculation are unchanged.
+The local short terms and translated differences on
+frozen arguments are sums of local gauge invariants.
+These observations cover all short factors on frozen
+data described in the proof of Proposition~\ref{odd:uv}.
+The short logarithms involving active retained variables
+cost at most $C K_2$ in sum since there are at most
+$C K_2 J^2$ sites of the tubes with their margins.
+
+The long errors can all be charged to the tubes.
+To check this directly in Proposition~\ref{odd:uv},
+start without inherited errors, leaving the unchanged
+microscopic factors on frozen data in their original
+form. New logarithm errors come from the active affine
+calculation, constraint expansion or finite matching
+near the active set. Each such calculation has a
+position there or within its prescribed comparison
+range. For the determinant one can take the trace on
+the active coordinates alone, since the identity on
+omitted coordinates is decoupled. Keep the position
+with the support. In subsequent steps a product involving
+an inherited error retains its projected support, also
+for a term carried through as a constant. The summed
+projection and comparison margins are bounded by
+$C_L R_g$. Thus an error of cover cost $d$ has an
+anchor within $C_L(1+d)R_g$ of a tube. There are at
+most $C_L K_2(J+(1+d)R_g)^2$ such anchors, by counting
+in each section at fixed $x_2$ and using the bounded
+slope. Equation~\eqref{odd:errors} gives total cost
+$C K_2$ in the logarithm. In particular this estimate
+does not require invariance of an arbitrary winding
+error under the partial center change.
+
+For filling, choose an original template and make
+the same center change on its collar $8J\le d_i\le16J$,
+including the cells of the frame construction meeting
+the collar. On those cells the multiplier is a flat
+center field since the end of the cut lies at distance
+at least $2J$ from them. Thus all plaquette bounds
+there are preserved. As in the proof of
+\eqref{pugraph:exchange} choose consistent frames there,
+interpolate the logarithms to zero using the same
+cutoff in $d_i$ and fill by flat links farther inside.
+Only the edge and face bounds on the collar enter
+this argument. It does not require trivial holonomy
+around the tube.
+The new lengths are $O(W_g+J^{-2})=o(S_g)$,
+so balls of radii $c S_g$ on all core variables
+are admissible in the lower comparison. This has
+reference volume at least $e^{-C K_2}$ since $g,J$
+lie in the fixed ranges. The entire upper volume
+is at most one by probability Haar. Integrating first
+over the cores and using the factor estimates proves
+\eqref{pucenter:compare}.
+
+\subsection{A norm bound on unsuccessful cuts}
+
+For the first candidate interval let $\mathcal F$ be
+the event that there is no admissible good curve.
+Denote by $K_{\mathcal F}$ the unmarked kernel of
+$\widehat T^{2k P_A}$ with the additional insertion
+of this event on its paths. Equivalently insert the
+conditional probability given the microscopic fields.
+All auxiliary reads of the event are strictly inside
+the slab. We claim
+\begin{equation}\label{pucenter:operator}
+                 \|K_{\mathcal F}\|\le C K_2 e^{-c k}.
+\end{equation}
+For any prescribed $d$ distinct bad pairs let $K_D$
+use this simultaneous event instead. Then
+\[
+ \|K_D\|^{2l}
+ \le \Tr[(K_D^*K_D)^l]
+ \le e^{-c g^{-\epsilon/2}2ld}
+                           \Tr\widehat T^{4klP_A}.
+\]
+Indeed the trace uses $2l$ copies, alternately
+reflected. Their enlarged reads remain in disjoint
+slabs by the margins and finite sampling radius.
+The joint law of the auxiliary variables is the actual
+one, by independence of those reads given the microscopic
+fields and by covariance in law under reflection.
+The bound \eqref{pugraph:rare} on this longer torus
+therefore applies to all $2ld$ pairs simultaneously.
+The kernels are Hilbert--Schmidt by domination.
+The last unmarked trace tends to one as $l\to\infty$
+at each fixed cutoff, by simplicity of the microscopic
+leading eigenvalue.
+Take the $2l$th root and let $l\to\infty$.
+The obstruction path count in one spatial direction
+then gives \eqref{pucenter:operator} by kernel
+domination and summation of the bounds. This step
+removes the dependence on the thermal trace of the
+full spatial section.
+
+Let $\psi_0$ be the positive unit vacuum eigenfunction
+and $\psi$ a unit eigenfunction in the character
+space at its largest eigenvalue, assumed nonzero.
+Write $\mu=\|\Pi_\omega\widehat T\|^{P_A}$, and set
+\[
+       b(X)=|\psi(X)|/\psi_0(X),\qquad
+       u(X)=\psi(X)/|\psi(X)|
+\]
+with arbitrary unit phase at zeros. Both functions
+are bounded at each cutoff since the strictly positive
+continuous transfer kernel is on a compact space.
+Use $B(X,Y)=b(X)b(Y)|u(X)-u(Y)|^2$ in
+\eqref{pucenter:compare}. Sending $T_0\to\infty$
+at fixed $k$ gives
+\begin{align*}
+ \lim \E b(X)b(Y)
+        &=(|\psi|,\widehat T^{2kP_A}|\psi|)\ge\mu^{2k},\\
+ \lim \E B(X,Y)
+        &=2\big((|\psi|,\widehat T^{2kP_A}|\psi|)
+                              -\mu^{2k}\big)\le2(1-\mu^{2k}),\\
+ \lim \E B(X,\Omega Y)
+        &=2\big((|\psi|,\widehat T^{2kP_A}|\psi|)
+                     -(\Rea\omega)\mu^{2k}\big)
+                         \ge2(1-\Rea\omega)\mu^{2k}.
+\end{align*}
+These identities follow by closing the complementary
+power on the vacuum. In the last line the phase
+is multiplied by $\omega$.
+
+For the first interval
+\[
+        \lim \E \one_{\mathcal F} b(X)b(Y)
+                 =(|\psi|,K_{\mathcal F}|\psi|)
+                       \le C K_2 e^{-c k}.
+\]
+For failure in the second interval the same upper
+bound holds. Indeed it recedes to infinite distance
+from both observations as $T_0\to\infty$, so its
+expectation with their product factors in the limit.
+This follows by taking both long intervening powers
+to their vacuum projections at fixed cutoff. The
+unmarked failure estimate then suffices. Since
+$B(X,\Omega Y)\le4 b(X)b(Y)$, summing
+\eqref{pucenter:compare} over possible pairs of
+curves gives
+\[
+       2(1-\Rea\omega)\mu^{2k}
+            \le C K_2 e^{-c k}
+              + C k^2 e^{C K_2}(1-\mu^{2k}).
+\]
+For dyadic $k$ comparable to a sufficiently large
+constant times $K_2$ this implies
+$-\log\mu\ge e^{-C K_2}$, using the positive lower
+bound on $1-\Rea\omega$ at fixed $q$ for nontrivial
+characters. Indeed if $\mu^{2k}<1/2$ one can use the
+direct logarithmic bound. Since $sP_A\to a^\circ$
+and $K_2\asymp w$, this proves \eqref{pucenter:bound}
+on the chosen approximations.
+
+\subsection{Passing to arbitrary approximations}
+
+We justify this passage without presupposing convergence
+of a continuum transfer with specified electric flux.
+Write $Q_s$ for the pure subtracted logarithm of
+Proposition~\ref{sunentropy:analytic}. With the
+same scalar normalization denote by $Z_{j,s}(t,V,W)$
+the partition function with insertion $\Omega^j$,
+where $t$ is a time count. Thus $Z_{0,s}=\exp Q_s$.
+All these functions have uniform local Lipschitz
+bounds in the scaled periods on the grids.
+
+To see this, closing the temporal links with the
+insertion puts a multiplier $z^{\pm j}$ in every
+plaquette of the time and first spatial directions
+at the intersection of the two cuts, one at each
+value of the second coordinate. Indeed the two
+spatial end slices are identified with the center
+change and their spatial plaquettes are unchanged.
+Exactly the temporal plaquettes there use one changed
+link. Thus exchanging the time and first spatial
+directions gives the same insertion up to reversing
+its power. Using instead the second spatial direction
+as time gives a fixed modification of the spatial
+potential on each slice. Its transfer is still positive
+semidefinite, since the two multipliers of the kinetic
+operator are the positive square roots of that
+modified spatial weight. In all directions the volume
+subtraction multiplies the transfer by a scalar.
+
+Consequently, in any one of the three scaled periods
+the function on the grid is a sum of positive powers
+with coefficients of modulus at most one. In the
+first two directions diagonalize the transfer with
+the commuting central change, and in the last the
+coefficients are all one. At positive integer numbers
+of steps the absolute sum is bounded by the unmarked
+trace $\exp Q_s$, also in the last direction because
+the original trace has a unitary insertion. On a
+compact range of positive periods this bound is
+uniform by Proposition~\ref{sunentropy:analytic}.
+It extends to the sums of absolute values between
+grid points by interpolation. Differentiation of
+the powers is then bounded on the interior by using
+a fixed slightly larger compact range. In fact for
+$x>0$,
+\[
+              |\log x| x^a
+                  \le C_\delta(x^{a-\delta}+x^{a+\delta}).
+\]
+This proves the claimed Lipschitz bounds.
+
+At the same $s$ use the prescribed spatial counts
+and the approximating counts from the first part
+of the proof. They approach the same scaled section.
+For any $s t\to u>0$ the Lipschitz bounds show
+that the two values of every $Z_{j,s}$ differ by
+$o(1)$. Their corresponding normalizing top powers
+converge to the same strictly positive number
+$\eta_0(v,w)^u$, by the ordered-entry convergence
+for the unmarked transfer. Taking the character
+combination and dividing by these powers shows that
+the two values of $\Tr(\Pi_\omega\widehat T^t)$
+also differ by $o(1)$.
+
+For $u>1$ use the proved lower bound on the
+approximating sections, retaining one unit of
+physical time for the unmarked trace. Thus on the
+original sequence
+\[
+   \limsup_{s\to0} \exp\{-s t\,m_{\omega,s}(V,W)\}
+         \le \limsup_{s\to0}\Tr(\Pi_\omega\widehat T^t)
+         \le S(1\mid v,w)\exp\{-(u-1)e^{-C w}\}.
+\]
+Here $S$ is the relative trace of
+Section~\ref{sunheat:section}. Letting $u\to\infty$
+proves Theorem~\ref{pucenter:thm}.

@@ -1,0 +1,310 @@
+\subsection{Propagation of the magnetic coefficient}
+\label{maggrade:section}
+
+We give the pure gauge part of the argument for the insertion
+scaled by \(r^3/g^2\). Keep \(B_i,B,y_i,j,x,d,R\) of
+\eqref{shearflow:units} and the profiles \(f_i\) of
+Section~\ref{shearflow:section}, in particular
+\[
+ R_i'=(B/B_i)R,\qquad
+ |\partial^\beta f_i|\le C_\beta R^{-3}(R_i')^{-|\beta|},
+ \qquad (R_i')^{-1}\le y_i^{\tau/2},\qquad
+                 (R_i')^3R^{-3}\le C y_i^{-6}.
+\]
+Use \(a\) for a center label when there are several disjoint
+profiles, with the placements of that section.
+
+Here are the input properties needed from the marked entrance.
+Separate the deterministic constant of each profile. Write
+the remaining local coefficient \(P_0\) in powers \(g^{2k-2}\)
+beginning with \(k=-1\). Coefficients after removing these
+powers may depend on \(g,n\). Use the local invariant germs,
+analytic bounds and good masks as in
+Lemma~\ref{shearflow:entrancemark}, after removing the
+profile factors. The \(k=-1\) germs start in degree at least
+six in link logarithms, and the rest in degree at least two.
+At \(k=0\) the spatial weight-four test is
+\begin{equation}\label{maggrade:test}
+                \kappa\int f_0\sum_{a=1}^3 |b_a|_{\mathfrak h}^2 ,
+\end{equation}
+where \(b\) denotes the dual curvature and \(\kappa\) here
+denotes the bounded coefficient of the magnetic term.
+One can count additional terms with nonnegative explicit
+powers of \(g\) either at \(k\ge1\) or with their powers
+included in the coefficient at \(k=1\). This convention
+does not change \eqref{maggrade:test}.
+
+\begin{lemma}\label{maggrade:one}
+Use the same ordinary pure evolution as in
+Lemma~\ref{shearflow:one}. There are real single-profile
+observations \(P_i\) on the corresponding residual links,
+with deterministic terms \(C_i\) for the step \(i\) to
+\(i+1\), having the following properties.
+\begin{enumerate}
+\item At level \(i\) the \(k=-1\) list, with prefactor
+\(y_i^{-4}\), still starts in degree six or higher. The
+\(k=0\) list, with prefactor \(y_i^{-2}\), has exactly
+the test \eqref{maggrade:test} with \(f_i\) in place of
+\(f_0\) before cutting paths. All other dynamical lists
+start in degree at least two. The bounds are
+\begin{equation}\label{maggrade:size}
+       \|P_i\|_\infty\le y_i^{-6-1/10},\qquad
+                   |C_i|\le y_i^{-6-1/10}\quad(i<j).
+\end{equation}
+At \(i=j\), \(\|P_j\|_\infty\le x^{-\tau/10}\).
+The fixed coefficient, position moment and analytic
+derivative sums needed for the last quadratic comparison
+are at most \(x^{-\tau/100}\) there after stripping the
+prefactors and summing the profile weights.
+\item At step \(i\) put \(y=y_i,\ y'=y_{i+1}\). Multiply
+the actual unmarked input density by
+\(\prod_a(1+\sigma_a P_{i,a})\) for commuting parameters
+\(\sigma_a^2=0\) with weights \(y^{10}\). After the
+step the scalar normalizations and \(D_{i+1}^0\) are
+unchanged, and the additional prescribed factor is
+\begin{equation}\label{maggrade:product}
+        \prod_a\big(1+\sigma_a(P_{i+1,a}+C_{i,a})\big).
+\end{equation}
+The remaining regular anchor norm is at most \(C(y')^{40}\)
+and the forced hit norm is at most \(e^{-c(y')^{-\eps_1}}\)
+in the weighted coefficient algebra, also with weights
+\(2y^{10}\) in place of \(y^{10}\). At zero parameters
+these are the unmarked remainders.
+\end{enumerate}
+All estimates are uniform in the original free depth and
+the number of pure steps. The product assertion concerns
+one step starting with the unmarked errors each time.
+\end{lemma}
+
+\begin{proof}
+\para{Degrees and the negative index}
+Use the single insertion recursion of
+Lemma~\ref{shearflow:one}, retaining the positions
+\[
+       k\ge-1,\qquad l+2k\le k_b=128,\qquad
+           0\le b_{\rm ext}\le b_*=\lceil 2000/\tau\rceil ,
+\]
+where \(l\) is the number of link slots and \(b_{\rm ext}\)
+is the derivative order on the scalar profile. In particular
+at \(k=-1\) we keep up to \(130\) link slots. Only the
+dynamical positions are propagated. For the calculation
+of a constant record its actual profile sum and set it
+aside, including the sign of the insertion in the logarithm.
+There is no symmetry requiring this constant to vanish.
+
+To define the negative index, one can apply the ordinary
+linear insertion rule to this part of the input with
+\(y^{-2}\) in place of \(y^{-4}\), then multiply the
+answer by \(y^{-2}=L(y')^{-2}\). Thus the rule shifts the
+loop index by minus one and has the conversion factor
+\(L^{1-k}\) at output index \(k\). In particular the
+expansion can use the unmarked stationary solution and
+conditional covariance throughout, inserting the extra
+vertex in the contractions. At the lowest index the
+contribution is just evaluation at the unmarked stationary
+solution. This description also gives invariant germs
+coefficientwise for that part of the linear recursion.
+
+In a connected Gaussian term with \(v\) vertices and
+\(e\) paired lines the outgoing link count and index obey
+\[
+ l_{\rm out}=\sum l_s-2e,\qquad
+ k_{\rm out}=\sum k_s+e-v+1,\qquad
+ l_{\rm out}+2k_{\rm out}-2=\sum_s(l_s+2k_s-2).
+\]
+Here a leg on a mean linear in the prescribed links keeps
+its slot. Nonlinear substitutions may equivalently be
+expanded into their vertices. The identities follow by
+counting the factor \(y^2\) per contracted line.
+Ordinary vertices after quadratic extraction contribute
+at least one to the last sum, and a dynamical marked
+vertex contributes at least zero. A vertex with \(k=-1\)
+contributes at least two. Thus in the part originating
+from the negative index the following lower bounds persist
+\[
+ \begin{array}{c|ccc}
+ k&-1&0&1\\ \hline
+ l&6&4&2
+ \end{array}
+\]
+before discarding constants. In particular an induced
+term at \(k=0\) cannot change the quadratic kernel.
+The count treats the linear Gaussian law as the
+reference measure. In particular its quadratic kernel is
+not counted as an ordinary vertex. These bounds hold for
+each external derivative order.
+Taylor translation only increases that order. The rule
+requires the same unmarked grades as before and at most
+\(k_b+1\) vertices through the retained grades.
+
+\para{The test at index zero}
+Keep the contribution from the negative index separate
+by linearity. At \(k=0\) its invariant representative can
+begin with four transported faces, by
+Lemma~\ref{sunjet:lift} in increasing degree, since the
+first three link orders vanish. On a smooth sample each
+face starts at weight two, so this part has zero
+weight-four test. The original \(k=0\) part propagates
+at that index by ordinary stationary evaluation. An
+invariant dynamical representative with two or more
+faces has no test below weight four. Its first variation
+on a smooth sample is of order at least three, by the
+vanishing lower moments in Lemma~\ref{formal:moments},
+as in Lemma~\ref{formal:profiles}. The stationary
+replacement therefore leaves its weight-four test
+unchanged. The volume factor \(L^3\) and the coupling
+conversion \(L\) give precisely \(L^4\), canceled by
+the rescaled sampling parameter. Thus \(\kappa\)
+in \eqref{maggrade:test} is preserved, including in
+the presence of the other indices.
+
+\para{Diagonal and forcing estimates}
+Order the positions first by \(k\), then by
+\(d_0=l+b_{\rm ext}\). The same-position coefficient
+uses only the linear centered columns, with multiplier
+\(L^{1-k-b_{\rm ext}}\) as in \eqref{formal:tri}.
+A nonlinear substitution or a positive Taylor shift
+increases \(d_0\) at the same index. The change to the
+centered column is a gauge change in the input insertion
+and contributes only earlier positions to the forcing.
+The proof of Lemma~\ref{formal:diagonal} at \(k=-1\)
+with no subtractions bounds the diagonal by
+\[
+                         C L^{5-l-b_{\rm ext}}\le C/L .
+\]
+At \(k=0\) subtract \(\kappa\) times the scalar sum of
+squared residual clovers, paired with the profile, in
+the coefficient estimate. Its test is \eqref{maggrade:test}
+by \(d(k_H\circ\exp)_0=I\). The remaining moments through
+\(4-d_0\) vanish. At \(k\ge1\) the quadratic constant
+moment at derivative order zero vanishes by the linear
+gauge identity. Inversion gives vanishing odd total
+moments, with each link and external derivative odd.
+These are the required cancellations through \(4-k-d_0\).
+There is no invariant one-link coefficient. Thus the
+diagonals after subtraction are all bounded by
+\(L^{-3/4}\) for large fixed \(L\), using
+\(s=\max(0,5-k-d_0)\) in Lemma~\ref{formal:diagonal}.
+
+Use widths \(c_L y_i^\alpha\) as in
+Lemma~\ref{shearflow:one}. The estimates there give
+\(C_L y_i^{-C\alpha}\) for the canonical coefficient
+norms, including here the extra two possible slots.
+More explicitly, each forcing has a single earlier
+marked coefficient and only boundedly many ordinary
+factors with the losses \eqref{sunbridge:loss}.
+Translation of the external slot costs at most a
+moment of order \(b_*\), paid at cost
+\(C_L y_i^{-b_*\alpha}\) by the spare input width.
+The subtraction also produces a bounded forcing.
+All positions originating from the negative index
+alone even have bounds
+\[
+                 C_L L^{-i/2} y_i^{-C\alpha}.
+\]
+Indeed no subtraction is needed for these positions,
+and each forcing inherits \(L^{-i/2}\) from an earlier
+one. In summing over preceding steps, the ratio of
+the geometric bound is at most
+\(L^{-3/4+1/2+C\alpha/2}<1\) with \(C\alpha<1/4\).
+This proves the estimates by finite induction, using
+the entrance bounds at \(i=0\). The exponent constants
+are determined by the fixed pure orders before choosing
+\(L\). This decay concerns the stripped coefficients.
+We retain the prefactor \(y_i^{-4}\) at every step.
+
+\para{Realization and suprema}
+Use the lift and good-box prescription of
+Lemma~\ref{shearflow:one}, now beginning at six faces
+for the negative index. This is possible because the
+lift solves at the first nonzero dynamical degree
+and subsequent restorations only increase that degree.
+At any fixed grade the losses to restore transported
+paths are polynomial in the inverse width. The restoration
+is performed anew at each level on the canonical arrays.
+The positive-level paths are cut as whole labels at
+the range of Section~\ref{sunbridge:exact}. On the
+good mask at \(y=y_i\), the per-anchor bound including
+the profile is at most
+\[
+ C_L(1+b_y)^C y^{-C\alpha} R^{-3}
+                    \left(y^{-4}t_y^6+y^{-2}t_y^2\right).
+\]
+The same bound at the entrance follows by a local axial
+gauge, the given Taylor zeros and Cauchy's estimate.
+The pure constants \(C_i\) generated by a step can
+start only at \(k=1\), and thus obey the corresponding
+bound with the parentheses replaced by one. For these
+use the finite connected bounds with no remaining link
+slot, anchoring at the profile and summing all relative
+positions by the same tree estimates. The factor
+\(R^{-3}(R_i')^3\) accounts for summing the anchors
+in either case. For \(y'= \sqrt L y\) the corresponding
+volume factor changes only by a fixed factor. Use
+\(C\alpha<\tau/10^4\) for all the required finite losses
+and absorb logarithms by decreasing the upper bound
+on \(x\). This gives \eqref{maggrade:size} and the
+last-level bounds since \(R_j'=R\). In particular on a
+last open chart of link size \(O(x^{11/15})\) the
+negative-index contribution is bounded by
+\[
+                 C x^{-\tau/100} x^{-4} x^{66/15}.
+\]
+Thus it can be omitted at the precision of the final
+quadratic comparison.
+
+\para{Exact comparison}
+We detail the changes to the last part of the proof
+of Lemma~\ref{shearflow:one}. At weight \(2y^{10}\)
+even the crude per-anchor estimate before the weight
+\(C_L(1+b_y)^C y^{-4-C\alpha}\) leaves a positive
+power with room for the short-factor cost \(y^{-1/4}\).
+On seeds only the masked suprema are needed. The
+unmarked block, energy, frozen supports and affine law
+are unchanged. At most one marked occurrence can enter
+a retained connected matching stencil. Indeed two
+copies of the same parameter vanish, and distinct
+profiles are separated by order \((B/B_i)d\ge
+y^{-\tau}\) in level \(i\) units. This exceeds all
+the required multiples of the matching ranges by the
+choice of \(\alpha\). The large connected families
+use submultiplicativity as in that lemma.
+
+Retain all marked vertices at the indicated orders.
+For the equality of the affine and stationary jets in
+the unmasked translation comparison first clear the
+extra factor \(y^{-2}\) when it occurs, as
+in the definition of the rule. The count above ensures
+that the cutoff \(N_b=300\) suffices. A list of \(v\)
+vertices at retained grade has total initial link degree
+at most \(k_b+2v\), since the sum of its indices is
+at least \(-1\). This fits \(D_b^{\rm Tay}=1500\).
+Before the losses \eqref{sunbridge:loss}, the bounds
+for Taylor tails in fields and in the profile are now
+\[
+ y^{(1-\eps_0)(D_b^{\rm Tay}+1)-2N_b-2},
+       \qquad y^{(\tau/2)(b_*+1)-2N_b-2}.
+\]
+This uses the factors of any already present profile
+derivatives, including derivatives above \(b_*\) at
+the entrance. A discarded dynamical grade costs at
+most \(y^{(1-\eps_0)(k_b+1)-2-2\eps_0}\), since
+\(k\ge-1\). All three exponents exceed \(p_b+20\).
+The exponentially small translation and path errors
+absorb the additional fixed inverse power.
+
+Set aside the retained pure coefficients as \(C_i\)
+with the actual translated profile evaluations. One
+may keep all their derivatives before any summation by
+parts. Removing a good mask on a pure term leaves
+a correction supported on witnessing flags. As for
+all other mask changes in the proof of
+Proposition~\ref{sunbridge:step}, the weighted crude
+bound \(C_L(1+b_y)^C y^{10-4-C\alpha}\) pays the
+additional marked occurrences in these corrections.
+The pure terms exponentiate into
+\eqref{maggrade:product} since each parameter squares
+to zero. The regular and forced estimates therefore
+hold in the unchanged weighted norm throughout this
+single comparison, proving the lemma.
+\end{proof}

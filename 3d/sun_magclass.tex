@@ -1,0 +1,286 @@
+\subsection{Classical separation on the regular domain}
+\label{magclass:section}
+
+We use the notation of Section~\ref{sunbridge:restriction}.
+Here \(q>2\), \(H=SU(q-1)\), and \(z\) is the scalar
+source of \eqref{sunjet:tests}, with all other probes zero.
+Write \(\exp(B)V\) on a positive link, \(B\in\mathfrak m\),
+\(V\in H\), and \(f e\) at a site, with \(f\) real. We use
+\(B\) locally for these broken link coordinates. Order
+\(O(A^k)\) for \(A=\log V\) refers to the number of
+residual link slots only. The real radial profile \(f\)
+and source \(z\) may depend on position.
+
+\begin{proposition}\label{magclass:theory}
+At every classical step, coefficientwise through the
+retained grades,
+\begin{align}
+ S_0(V,f;\rho,z)
+     &= S_0(V,0;0,0)-S_0(1,0;0,0)
+                + S_0(1,f;\rho,z)+O(A^6), \label{magclass:six}\\
+ \left.\partial_B S_0(\exp(B)V,f;\rho,z)\right|_{B=0}
+     &= O(A^3). \label{magclass:three}
+\end{align}
+The notation suppresses \(e\) in a real radial argument.
+The second estimate also holds for a first derivative
+in any scalar direction real orthogonal to \(e\).
+
+Use the original representatives of the unmasked
+classical action \(\mathcal S\) at the terminal level,
+with their regular formulas, and allow the scalar source.
+In \eqref{magclass:three} the order holds for each
+summand individually. For \eqref{magclass:six} the
+actual difference
+\[
+ \mathcal S(V,f;\rho,z)-\mathcal S(V,0;0,0)
+                  +\mathcal S(1,0;0,0)-\mathcal S(1,f;\rho,z)
+\]
+on a regular torus such as that of \(J\) is a sum of
+local residual invariants starting in degree six in
+independent residual faces, plus local errors bounded
+as below. This decomposition is used only in unmasked
+sums. No choice in the ultraviolet integration is changed.
+
+
+The new terms have radius \(C_L b\),
+\(b=\lceil\log^2(1/g)\rceil\), and bounds polynomial
+in \(1+b\) in absolute sums per anchor on residual
+logarithm charts of radius \(g^\alpha\) or on the
+regular residual domain \(\mathcal G_g\). These bounds
+hold with external factors removed, including fixed
+Taylor orders in \(f\) near \(r\), and fixed derivatives
+in the residual chart. On \(\max|f|\le 2r\),
+\(|\rho|\le 2r^2\), with
+\(\|\partial^a z\|_\infty\le g^5 r^{|a|}\) through
+order \(K+10\), the local error sum per anchor is at most
+\(g^{P+40}\), including field derivatives through order
+\(2000\). Here \(r=g^\nu\) and \(K,P\) are as in
+Section~\ref{sungas:section}. For a single source
+derivative at zero in a profile bounded through these
+orders by \(C_a r^{|a|}\) the cost is at most an extra
+\(C g^{-5}\). Positions, reflected copies and actual
+Taylor segments are retained in the supports.
+\end{proposition}
+
+\begin{proof}
+\para{First variations}
+The order in \eqref{magclass:three} follows for each
+invariant function from constant \(H\) and charge
+conjugation. The off-diagonal directions in
+\(\mathfrak m\) and the last \(q-1\) scalar components
+have no fixed vector under the center of \(H\), which
+fixes every residual link. The remaining directions
+are the commuting traceless diagonal generator and
+\(i e\), both odd under charge conjugation. With up to
+two residual slots every real invariant tensor is even
+under this operation. At one slot it is zero and at two
+slots it is a multiple of the trace metric, by simplicity
+as in Lemma~\ref{sunbridge:shell}. This proves the order,
+also in independent transported residual faces on a box
+by Lemma~\ref{sunjet:lift} for \(H\). For the diagonal
+direction the derivative itself is a residual invariant.
+The same argument applies to the conditional classical
+functional on a rooted tree slice counting both fine and
+coarse residual link slots.
+
+
+\para{Stationarity}
+The bare identity \eqref{magclass:six} is exact since
+residual links fix \(e\). For the next step keep the
+analytic branch of the predictors. On residual input
+each path fixes \(e\), but the projected frame need
+only fix this vector up to a phase. In fact its
+unprojected matrix has block form \(\diag(1,D)\).
+Equation~\eqref{sunenergy:polar} gives
+\(\omega_{y,x}e=e^{i\vartheta_{y,x}}e\).
+The phase near zero is a real invariant under the
+constant residual group and odd under conjugation.
+It thus starts in residual degree three by the same
+tensor argument. For a real radial input the scalar
+predictor is consequently along the complex line
+through \(e\). Its real part differs from the ordinary
+scalar average with multiplier \(L\) by order six,
+and its imaginary part starts in order three.
+Against a real radial output the scalar penalty
+therefore changes by order six. The link penalty
+involves no scalar arguments.
+
+By induction the restriction of the conditional action
+to the radial and residual variables is a sum of a
+scalar part and a link part, up to residual order six.
+Solve the two separate stationary problems on the fine
+variables. Their zero-field Hessians are invertible
+blocks of \eqref{flat:gapformula}. The separated fine
+link solution vanishes at zero coarse link logarithms.
+Insert these solutions with all remaining coordinates
+zero. In the full fine variables the gradient then
+starts in residual order at least three, by the
+first-variation argument in the other directions and
+by differentiating the order-six error in the two
+chosen blocks. Thus the true stationary displacement
+from this trial point is of order at least three.
+Indeed the full fine Hessian is invertible over the
+formal series in the scalar and external variables
+by its constant part, and one solves successively in
+the coarse residual degree. The change in value is
+of order at least six. This proves the induction
+after multiplying by the output factor.
+
+
+This argument can first be made at fixed depth in
+formal series before truncation. The stationary
+substitution has no constant term at zero fields and
+parameters, and the graded identities of
+Section~\ref{sunjet:section} retain the resulting
+coefficients. Taylor translation in \(z\) does not
+change the residual degree. In particular the identity
+is for the full translation kernels with arbitrary
+scalar momenta.
+
+\para{Collection on the regular branch}
+Write \(F_p=k_H(V_p)\). The regular base has zero
+difference in the proposition since each gradient along
+\(e\) and all its transports are independent of the
+residual field, and the two free blocks are separate.
+The remaining mixed expression uses just the prescribed
+short germs. On their filled boxes expand in independent
+residual faces by Lemma~\ref{sunjet:lift}. Work in a
+rooted coordinate gauge in \(H\). The sites \(f\) are
+then ordinary real scalar variables with trivial
+transport. In particular \(k_{SU(q)}(\diag(1,V_p))\)
+is expressed using the actual analytic reconstruction
+of \(V_p\) from \(F_p\). This keeps all of its commuting
+diagonal part.
+
+We give details because a small summed coefficient on
+curls alone would not bound arbitrary local choices of
+its primitives. The mixed expression at zero faces
+is zero, and the linear term is zero by residual color.
+Induct on face degree \(p=2,3,4,5\), retaining the
+ordinary grade
+\[
+          p+\deg_f+2\deg_\rho+2\deg_z+
+                         \text{external derivative order}
+                           \le K .
+\]
+At degree \(p\) translate test evaluations to the
+anchor through this grade. For the resulting homogeneous
+polynomial substitute \(F=d_1 A\) and take its
+translation kernel. This is the degree-\(p\) link
+coefficient since the lower degrees have been removed.
+Its absolute sums are bounded by
+\(C_L(1+b)^C e^{-c_L b}\). Initially this follows from
+Proposition~\ref{sunjet:reps} and the formal identity.
+Throughout the induction Taylor errors beyond the
+retained grade are set aside and do not enter its
+coefficients.
+
+
+Use the image assertion of Lemma~\ref{alg:lift}, with
+the residual colors and trivial scalar representation,
+to lift this small kernel, realizing the lift on paths
+and putting it in the local error. The known polynomial
+is a preimage, also in the case of two gauge slots
+with external derivatives and no site slot. The small
+lift still has range \(C_L b\) and the same estimate
+with a polynomial loss. What remains at this degree
+is null on summed curls. The null assertion of that
+lemma expresses it on independent faces as a sum of
+unit translation differences and terms containing
+\(d_2 F\). Realize the differences with the same paths
+translated in both copies, keeping actual translated
+tests. Their sums vanish exactly on this torus.
+The discrepancies beyond the Taylor budget go to the
+error. Replace the alternating sums by the nonlinear
+cube identities of Lemma~\ref{sunjet:lift}. These
+raise the face degree by at least one, as does each
+change of face transport. Thus the next expression
+starts at least one face higher. Its retained summed
+link coefficients still have the stated exponential
+bound since whole translated differences have zero
+sum, the cube replacements are exact and the small lift
+has exponentially small higher coefficients as well.
+All these operations commute with polarization and can
+be averaged under the spatial and color symmetries.
+This proves induction through five. Keep the analytic
+remainders starting with six faces.
+
+For uniform radial and source data the same conclusion
+holds per site on the cover for constant commuting
+curvature in a linear potential. Indeed every translated
+primitive here is a residual invariant. Translating
+the background changes it by a residual gauge, so
+each unit difference on it is zero. In particular
+the procedure does not discard a derivative of an
+unbounded potential by appealing to periodicity.
+
+Each of the finitely many range and norm losses is
+bounded as in Lemma~\ref{sunjet:lift}. In particular
+the resulting terms use a radius \(C_L b\) and have
+absolute sums polynomial in \(1+b\) on charts of
+inverse polynomial radius, with the same bounds for
+each fixed Taylor order on smaller such charts. On
+\(\mathcal G_g\) local axial gauges bound residual
+logarithms by \(C_L(1+b)^C t_g\), so these estimates
+apply without a global logarithm. They apply directly
+on the complex charts in the statement.
+
+
+In the degrees at most five that were collected, terms
+above grade \(K\) and integral Taylor remainders are
+bounded by
+\[
+       C_L(1+b)^C r^{K-4005}
+\]
+even after \(2000\) field differentiations. Indeed the
+face slots can all be ignored here. Each scalar slot
+gives \(O(r)\), \(\rho\) gives \(O(r^2)\), each test
+gives at least \(O(r^2)\) and a derivative on a test
+gives another \(r\). One loses at most two powers per
+field differentiation, even including \(\rho\).
+The Taylor segments use at most \(K+1\) derivatives
+of a test. This bound and the exponential errors are
+smaller than \(g^{P+40}\) by the choice of \(K,b\).
+The assertion for one test derivative follows by
+homogeneity of the linear part or Cauchy's estimate.
+For a profile \(R^{-3}\chi((\,\cdot-z_0)/(BR))\)
+as in \eqref{shearflow:profile} the stated derivative
+gains hold since \(BR\ge g^{-\tau/2}\) and
+\(\nu<\tau/2\).
+\end{proof}
+
+\para{Use inside the massive integral}
+All selectors and short masks in this comparison are
+one on the domain of \(J\). On the enlarged integration
+balls of \eqref{sunheavy:broad} the unmasked regular
+expressions are used throughout, and \(|r+u|\le2r\).
+No passage through a flag boundary or field derivative
+of a measurable ultraviolet error is required.
+For a localized source the collected source terms are
+still within \(C_L b\) of its support. Equivalently the
+same collection for the linear source coefficient works
+in a good region with that margin enlarged by a fixed
+factor. Outside that region no label meeting the source
+or its Taylor segments occurs. For the ordinary
+ultraviolet errors the only separate input on the
+regular event is \eqref{sungas:weights}, using Cauchy
+in a source amplitude when necessary.
+
+
+In particular for the unmarked Taylor vertices in
+\eqref{sunheavy:tilt}, the radial linear coefficient
+after collection starts with six faces up to the
+indicated small error. The constant radial action
+has zero first derivative at \(f=r,\rho=r^2\) by the
+shell cancellations. The broken linear coefficient
+starts at order three. In the exact classical Hessian
+at \(B=0,f=r\), the radial to broken block starts in
+order three by \eqref{magclass:three} differentiated
+in \(f\), independently of the small error in
+\eqref{magclass:six}. The off-diagonal block of the
+polynomial \(M\) in \eqref{sunheavy:M} therefore
+starts in order three as well, since every matrix
+word crossing the two spaces uses such a block.
+These order statements continue to hold in local
+residual gauges. One may keep the original unmarked
+Hessian and all of its matrix functions intact.

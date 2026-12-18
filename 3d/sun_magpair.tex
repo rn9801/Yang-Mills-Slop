@@ -1,0 +1,333 @@
+\subsection{The centered scalar pair at the gauge scale}
+\label{magpair:section}
+
+Use \eqref{shearflow:units}, \eqref{magnetic:obs}
+and the scalar mark of Section~\ref{maggrade:section}.
+Write \(X_a=P(z_a)\) for the placements
+\(z_1=0,z_2=sD e_3\) with fixed integer \(s>0\).
+At finite cutoff \(O(f_z)\) denotes the derivative of
+\eqref{sunloc:G} at zero in the indicated scalar direction.
+Write the bounded coefficient of the stripped weight-four
+test at this cutoff as \(\kappa_{g,n}\)
+in the convention
+\[
+            \kappa_{g,n}\int f_j\sum_{l=1}^3
+                                     (b_l,b_l)_{\mathfrak h},
+        \qquad b=(F_{23},F_{31},F_{12}).
+\]
+In particular the sum of squares has no factor \(1/2\).
+\begin{proposition}\label{magpair:result}
+With the scalar marked estimates of
+Section~\ref{maggrade:section}, for \(m=q(q-2)\),
+\begin{equation}\label{magpair:pair}
+     d^6\Cov(X_1,X_2)
+               =\frac{12m\,\kappa_{g,n}^2}{(4\pi)^2 s^6}+o(1)
+                                    \qquad(x\downarrow0).
+\end{equation}
+As in Theorem~\ref{shearflow:thm} one takes the dyadic
+thermodynamic upper limit of the absolute error uniformly
+in the microscopic depth. The formula thus applies also
+on ordinary limiting hierarchies with the corresponding
+limit of the coefficient.
+\end{proposition}
+
+\begin{proof}
+\para{Replacement before the massive integration}
+Let \(L_0\) denote the masked prescribed short exponent
+at the terminal mesh. Use \(R_{n,T}\) for the extracted
+pure exponent including the ordinary subtractions.
+For a single profile \(f=f_z\), write
+\[
+     U^\sharp=\partial_f L_0,\qquad
+     \ell_f=\partial_f R_{n,T}+
+                   U^\sharp\big|_{U=I,\ h=r e}.
+\]
+All derivatives are at zero. Before imposing a regularity
+restriction we subtract \(\ell_f\) from the unscaled
+microscopic insertion and the vacuum value from
+\(U^\sharp\). Thus with \(G\) the enlarged-box regularity
+test in the definition preceding \eqref{shearflow:minus},
+use the terminal observation
+\begin{equation}\label{magpair:minus}
+ P_-=\one_G\frac{r^3}{g^2}
+           \left(U^\sharp-U^\sharp\big|_{U=I,\ h=r e}\right).
+\end{equation}
+This choice of deterministic origin is also used in the
+entrance constant. We claim
+\begin{align}
+ \|P_-\|_\infty&\le g^{-9-1/10},\notag\\
+ \big|\Cov(X_1,X_2)
+    -\Cov(P_{-,1},P_{-,2})\big|&\le C_s g^{20}.
+                                             \label{magpair:replace}
+\end{align}
+
+First compare the unscaled differences without \(G\),
+using the conditional lifts to the microscopic mesh.
+Use the partition of unity and the reflection tiles
+of the proof of \eqref{shearflow:minus}. Derivatives of order \(k\)
+of each piece are bounded by
+\(C_k R^{-3}g^{k\tau/2}\) since \(BR\ge g^{-\tau/2}\).
+In particular its test norm of Section~\ref{sunloc:section}
+is bounded. As there, the integer offset can place
+any given pair of pieces with their enlarged reads
+in the interiors of distinct tiles. There are at most \(C_s g^{-6}\) pieces
+per profile.
+
+For a single piece the reflected norm of the unscaled
+difference is at most \(C g^{68}\). Indeed introduce
+one commuting variable \(\sigma_b^2=0\) per tile in
+the fully reflected product. The ordinary generating
+function at the sum of the corresponding scalar tests
+can be used directly. The pure exponent linear in each
+variable is cancelled by its deterministic subtraction
+and the terminal short coefficient is cancelled by
+\(\prod_b(1-\sigma_b U^\sharp_b)\). No pure term depends
+on two disjoint tests and no short stencil reads two of
+the reflected supports. These cancellations hold before
+any absolute estimates.
+
+To bound the remaining coefficients give each variable
+weight \(g^{-68}\). On the simultaneous polydisc of
+radius \(c g^5\) the total test is admissible by
+disjointness. For a label meeting \(k\) different test
+regions the sum of the weighted coefficient bounds costs
+at most \((1+C g^{-73})^k\) times its original bound,
+by Cauchy's formula. When \(k\ge2\) use
+\eqref{sunstress:packing} to pay all but one factor
+by the cover exponential in \eqref{sungas:weights}.
+At this last mesh we need just the unweighted sum over
+anchors or forced hits. Thus the regular cost is at most
+\(C g^{P-73}\) per anchor and the forced cost is smaller
+than every power. Apply the same absolute integral bound
+and root as in Lemma~\ref{shear:replace}. Extracting
+the coefficient involving every variable gives the
+asserted norm. This proof uses the actual positive
+joint law for lifting and conditional independence of
+the separated reads. It includes \(n=0\) by the split
+into regular and failed stencils at initialization.
+
+The unscaled short coefficient and its vacuum value on a
+single piece have suprema at most \(g^{-3}\), by the
+through-site bounds and the support volume. Apply the
+product reflection inequality, including the one-letter
+case for the means. In the covariance of the two centered
+measurements every difference term has at least one factor
+\(C g^{68}\), and the other factor costs at most
+\(C g^{-3}\). The loss from the pair count and the two
+scaling factors is at most \(C_s g^{-12-4}\). Deterministic
+shifts cancel in covariance. Imposing \(G\) changes these
+estimates by less than any power by the one-length bound
+and the polynomial suprema. This proves the second
+assertion of \eqref{magpair:replace}.
+
+For the improved pointwise bound on \(G\) work on each
+short stencil in its own axial gauge with root scalar
+aligned. The link logarithms and scalar displacements
+from \(r e\) have norm at most \(\mathcal P t/r\), with
+\(t=g^{1-\eps}\), by the tree paths and the root potential.
+The unmasked analytic formulas apply, with derivatives
+after removal of \(g^{-2}\) bounded by \(\mathcal P\)
+in absolute sums through a site as in
+Section~\ref{sunng:absolute}. Subtraction at the vacuum
+therefore bounds \eqref{magpair:minus} by
+\[
+                 C\mathcal P\, r^3 g^{-4}(t/r)B^3 .
+\]
+Indeed the normalized test weights and their derivatives
+sum in absolute value to \(O(B^3)\). Since \(B\le g^{-2}\)
+this proves the first assertion.
+
+\para{A comparison of adjacent centered pairs}
+For \(0\le i\le j\) use \(i^-=i-1\) if \(i\ge1\),
+and \(0^-=-\). Write \(C^{\rm step}_{i,a}\) for the
+deterministic constant at placement \(a\) in passing from
+\(P_{i^-,a}\) to \(P_{i,a}\). Thus the single outgoing
+coefficient before its deterministic subtraction is
+\(C^{\rm step}_{i,a}+P_{i,a}\). We use the bounds
+\begin{align*}
+ |C^{\rm step}_{0,a}|&\le C g^{-9-1/10},\\
+ |C^{\rm step}_{i,a}|&\le C y_{i-1}^{-6-1/10}\quad(i\ge1),
+     \qquad \|P_{i,a}\|_\infty\le C y_i^{-6-1/10}
+                                                    \quad(i\ge0).
+\end{align*}
+To recall the powers, at the entrance the \(g^{-4}\)
+constant is removed by \eqref{magpair:minus}. In any
+nontrivial tree contributing at this power there is
+an unmarked leaf which vanishes at identity residual
+links by \eqref{sunheavy:linear}. The other constants
+cost at most \(g^{-2}\) times the fixed small losses and
+the total test weight \(O(B^3)\). At the pure steps the
+order-six negative-index term and the order-two tree
+term produce no constant by stationary substitution.
+The first possible pure terms have index one with
+no inverse coupling. The total weight on the incoming
+mesh is \(O(y_{i-1}^{-6})\), with the same small losses.
+The dynamical bounds use the two-face estimate as in
+\eqref{shearflow:markedbound} and the smaller
+\(y_i^{-4}t_{y_i}^6\) cost for the order-six part.
+
+At given \(n,T\) put \(\mu_a=\langle P_{i,a}\rangle\)
+in the actual law and form
+\[
+     A_a=P_{i^-,a}-C^{\rm step}_{i,a}-\mu_a,\qquad
+     H_a=P_{i,a}-\mu_a .
+\]
+Use the same constants for all the reflected placements.
+This is consistent by the radial profile, grid placement
+and signed axis symmetry. For
+\[
+           W=A_a-H_a\quad\text{or}\quad
+                      W=A_1A_2-H_1H_2
+\]
+we claim
+\begin{equation}\label{magpair:step}
+           \limsup_{T\to\infty}|\langle W\rangle|
+                                      \le C_s y_i .
+\end{equation}
+All upper estimates below are uniform in the depth and
+in these deterministic shifts within the displayed bounds,
+so the shifts can depend on \(n,T\).
+
+Apply \eqref{shearflow:lift} to each of these choices.
+Use the following parameters, where the last column gives
+the coefficient weight before allowing a factor two,
+\[
+\begin{array}{c|c|c|c|c}
+ &y& \|W\|_\infty\ \text{at most} & u &\text{weight}\\ \hline
+ i=0 & g & Cg^{-18-1/5} &\pm g^{38}&g^{12}\\
+ i\ge1&y_{i-1}& C y^{-12-1/5}&\pm y^{28}&y^{10}.
+\end{array}
+\]
+In particular the positive factors \(1+uW\) lie in
+\([1/2,2]\). For \(i\ge1\) restrict to \(\mathcal D_i\)
+by Lemma~\ref{shearflow:bad} and \eqref{shearflow:actual},
+then use \eqref{shearflow:entrance}, all before expanding
+the product. For \(i=0\) work conditionally at fixed
+residual links in \(J\) as in the proof of
+\eqref{shearflow:telescope}.
+
+For clarity, multiplying the incoming marked integral by
+\(\prod_a(1-\sigma_a(C^{\rm step}_{i,a}+\mu_a))\)
+implements its shifts exactly, since \(\sigma_a^2=0\).
+After the marked calculation this combines with the
+retained factors to give \(\prod_a(1+\sigma_a H_a)\).
+The outgoing factors are \(\prod_a(1+\zeta_a H_a)\)
+with separate variables. Apply the pair functional of
+Section~\ref{shearflow:section}, or for the single comparison
+send \(1\) to one, \(\sigma_a,\zeta_a\) to \(u,-u\) and
+all remaining monomials to zero. In both cases the
+functional gives one on the regular factors without
+remainder variables. Its norm is at most one for the
+specified weight. At each tile touched by a remaining
+monomial, the product of the regular factors has norm
+at most two by the bounds on \(H_a\). As in
+\eqref{shearflow:telescope} this costs at most \(2^k\)
+on a degree-\(k\) monomial, paid by taking twice the
+coefficient weight in the marked estimates. There is
+no volume loss on the untouched tiles. In particular
+the deterministic shifts were combined exactly before
+this absolute bound.
+
+With the notation \(M,N\) of \eqref{shearflow:lift} the
+resulting bound for \(N^{-1}\log\E_J\prod_b(1+uW_b)\)
+at the entrance is
+\[
+                        C g^{45}M^3\le C_s g^{39}.
+\]
+At \(i\ge1\) the pure step and \eqref{shearflow:regular}
+give \(C_s y^{34}\) as in \eqref{shearflow:telescope}.
+The extra tilt errors after division by \(|u|\) are
+at most \(C g^{38-36-2/5}\) and \(C y^{28-24-2/5}\)
+respectively, besides \(C_s g^{75}/|u|\).
+Taking both signs proves \eqref{magpair:step}.
+
+Since \(\langle H_a\rangle=0\), the error in passing
+from the adjacent pair comparison to the adjacent covariance
+comparison is at most
+\(|\langle A_1\rangle\langle A_2\rangle|\), bounded in
+upper limit by \(C_s y_i^2\) by the single comparisons.
+Thus the accumulated error from \eqref{magpair:replace}
+through the final scalar pair is \(O_s(g^{20}+x)\).
+No error in a mean has been multiplied by the full size
+of another uncentered observable.
+
+\para{The final Gaussian calculation}
+At \(j\) compare both \(\langle P_{j,1}P_{j,2}\rangle\)
+and each \(\langle P_{j,a}\rangle\) with the corresponding
+Gaussian moments. Use the same placements,
+\(H_0\asymp x^{-1/20}\), and \(u=\pm x^{1/100}\)
+as in the final calculation of
+Section~\ref{shearflow:section}. Here the total weight of
+the normalized test on the last grid is bounded.
+Consequently \(|P_{j,a}|\le x^{-\tau/10}\) and the
+coefficient sums after stripping the coupling factors,
+including the fixed path and axial losses for the quadratic
+calculation, are at most \(x^{-\tau/100}\) as there.
+On the broad open tree coordinates of size \(O(x^{11/15})\)
+use the quadratic part from index zero, in the linear curls
+divided by \(x\). The error on retained placements for a
+single insertion is at most
+\[
+ C x^{-\tau/100}
+           \big(x^{-4} x^{66/15}+x^{-2}x^{33/15}
+                                      +x^{22/15}\big).
+\]
+The first term uses the order-six zero of the negative-index
+part. The other terms are the ordinary cubic remainder and
+the positive-index part after removing its constants.
+This bound and the masks apply also on the last grid
+when \(j=0\), by the corresponding entrance estimates.
+
+The proof with either tilt of the final pair in
+Section~\ref{shearflow:section} now applies to these
+quadratics and their products, with the same clipped
+derivative bounds. We record the accuracy needed for
+subtracting the means. The discarded boundary placements
+cost \(O_s(H_0^{-1/2}x^{-\tau/5})\) in the average since
+\(d\ll H_0^{1/2}\). The normalization costs after division
+by \(|u|\) are at most
+\[
+  C_s x^{-1/100}\left[
+        d^3(\mathcal P_x/H_0+x^{1/10})+g^{45}M^3\right].
+\]
+The one- or two-factor tilt has quadratic error at most
+\(C_s |u|x^{-14\tau}\) after this division, including
+the Gaussian exponential estimate. The deletion price
+before the factor \(|u|\) is at most
+\(\mathcal P_x x^{-7\tau}\) per deletion as there, and
+the regularization costs at most
+\(C_s R^3 x^{-7\tau}x H_0^5\) per placement.
+The clipping error is smaller than every power of \(x\).
+The open-to-full replacement by Lemma~\ref{shear:green}
+costs at most \(C_s x^{-2\tau/100}H_0^{-3/4}\) per
+placement. All these errors and the Taylor errors are
+\(O_s(x^{1/200})\). They use absolute coefficient
+bounds and require no cancellation of the mean.
+
+In the full-lattice Gaussian all the placements have the
+same corresponding means by symmetry of the grids and
+the lists. The means are bounded by \(C x^{-\tau/10}\)
+by the coefficient and covariance bounds. Thus the
+comparison of connected pairs costs
+\(O_s(x^{1/200-\tau/10})=o(d^{-6})\).
+In the Gaussian connected pair the two internal
+contractions cancel. Each cross covariance multiplied
+by \(d^3\) is
+\[
+          \frac{\diag(-1,-1,2)}{4\pi s^3}
+                    + O_s(R/d+d^{-1})+O_A(x^A)
+\]
+per color, for arbitrary fixed \(A\). This is uniform on
+the supports of the two forms. As in the proof of
+\eqref{shearflow:pair}, the error remains \(o(1)\)
+after the coefficient costs and one can evaluate the
+forms on constant curls. The undifferentiated test
+coefficient is \(\kappa_{g,n}\), with an \(o(1)\) error from
+path truncation and the normalized lattice sum. Positive
+test derivatives cost \(O(x^{-\tau/100}/R)\) on the
+constant curls. Thus each form is replaced by
+\(\kappa_{g,n}\sum_l |b_l|^2\) in these contractions.
+There are two cross pairings, each with squared component
+sum \(1+1+4=6\) per color. This proves
+\eqref{magpair:pair}, since \(d^6(g^{20}+x)\to0\).
+\end{proof}

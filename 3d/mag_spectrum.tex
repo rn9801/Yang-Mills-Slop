@@ -1,0 +1,119 @@
+\subsection{Weight in the scalar spectral measure}
+\label{magnet:spectrum}
+
+\begin{proof}[Proof of Theorem~\ref{magnetic:main}]
+The coefficient in \eqref{magpair:pair} tends to
+\(c_\lambda\) by \eqref{magnet:total} and the uniform
+source calculation. For fixed \(g,j\) all tests used
+to obtain that pair are smooth on a fixed compact set.
+Hence the cutoff and period limits in that proposition
+give \eqref{magnetic:limit} on each subsequence.
+In particular we have obtained this assertion for
+the original scalar pair, independently of any additional
+observations in the hierarchy.
+
+The scalar representation \eqref{sunlor:rep} gives a
+particularly precise interpretation here. Put
+\[
+ W(t)=\int_{\R^3}\chi(y)
+                \frac{\sinh(t|y|)}{t|y|}\,\dd^3y,\qquad
+ \nu_D(\dd u)=D^5\,\frac{r^6}{g^4}\,\rho_O(\dd u/D),
+ \qquad k_D=D^6\,\frac{r^6}{g^4}\kappa .
+\]
+Use the continuous value at zero. The measure in this
+notation is the pushforward by \(m\mapsto Dm\) times the
+displayed scalar. For \(sD>2BR\), radial smearing of the
+Yukawa kernel multiplies its value at the centers by
+\(W(mBR)^2\) in addition to the two profile integrals.
+Indeed a spherical average at radius \(b\) about a
+point at distance \(a>b\) from the pole has multiplier
+\(\sinh(mb)/(mb)\), by integrating in the cosine of
+the polar angle. Apply this twice. Since \(\int f_z=B^3\)
+and \(R^2=d\), we obtain for every positive integer \(s\)
+\begin{equation}\label{magnet:laplace}
+ k_D+\frac1{4\pi s}
+       \int e^{-su} W(u/R)^2\,\dd\nu_D(u)
+               = A_q s^{-6}+o(1).
+\end{equation}
+The left side is the rescaled pair in \eqref{magnetic:limit}.
+Both terms are nonnegative. First take an upper limit of
+\(k_D\), then let \(s\to\infty\). This proves \(k_D\to0\)
+uniformly as \(x\to0\).
+
+Push \(e^{-u} W(u/R)^2\dd\nu_D(u)\) forward by \(u\mapsto
+e^{-u}\) to the closed unit interval. Its moments of orders
+\(k=0,1,\ldots\) tend to \(4\pi A_q/(k+1)^5\), the moments
+of the image of
+\((4\pi A_q/24)e^{-u}u^4\,\dd u\).
+Polynomial approximation of continuous functions, using
+the bounded total masses, proves weak convergence including
+the endpoints. On each compact subset of the mass half-line
+the weighting function tends uniformly to \(e^{-u}>0\).
+It follows that
+\begin{equation}\label{magnet:nu}
+              \nu_D\ \longrightarrow\
+                     (4\pi A_q/24) u^4\,\dd u
+\end{equation}
+vaguely, also for tests meeting zero. These are uniform
+statements in the sense that every sequence with \(x\to0\)
+has the stated convergence.
+
+For \eqref{magnetic:density}, use the least dyadic
+\(d\ge x^{-\tau}\) in \eqref{shearflow:units}. The
+corresponding \(D\)'s at consecutive \(j\)'s differ
+by factors between \(L^{1-\tau/2}/2\) and
+\(2L^{1-\tau/2}\). If \(D\Lambda\ge1\) already at \(j=0\),
+use this \(j\). Otherwise use the first \(j\) with
+\(D\Lambda\ge1\). Such a \(j\) is available with \(x\to0\),
+since
+\[
+        x^{2-\tau}\le g^2D<2x^{2-\tau}
+            \quad\text{and}\quad g^2/\Lambda\to0 .
+\]
+Equivalently one may first allow any fixed positive small
+upper bound on \(x\), then decrease it. We have
+\(1\le D\Lambda\le C_L'\), with \(C_L'\) also depending
+on the constant in \(\Lambda=O(g^\tau)\).
+Apply \eqref{magnet:nu} along any subsequence where
+\(D\Lambda\to a>0\). Pushing forward by
+\(u\mapsto u/(D\Lambda)\) and dividing by
+\((D\Lambda)^5\) leaves the limiting measure unchanged,
+as claimed.
+
+For the fixed window of \eqref{magnetic:weight} choose
+\(x_0>0\) sufficiently small. At all \(x\le x_0\)
+the \(\nu_D\) mass of \([1,2]\) is bounded below by a
+strictly positive constant and \(k_D\) is bounded above.
+Use the largest \(j\) with \(x\le x_0\). Then
+\(x_0/\sqrt L<x\le x_0\) and
+\(0<a_1\le g^2D\le a_2<\infty\), with fixed endpoints.
+The interval \([1/D,2/D]\) is contained in
+\([g^2/a_2,2g^2/a_1]\). For any fixed \(C\), the
+mass of \([0,C g^2]\) under \(\rho_O\) is at most
+\(C'' g^4 r^{-6}D^{-5}\), using \(s=1\),
+\(W\ge1\) and \(g^2D\le a_2\) in \eqref{magnet:laplace}.
+This last argument uses the uniform boundedness of the
+rescaled pair for \(x\le x_0\), and does not require
+convergence on a window growing with \(1/x_0\).
+The definition of \(\widetilde\rho_O\) gives
+\eqref{magnetic:weight} upon adjusting constants. The
+bound on \(k_D\) gives \eqref{magnetic:constant}.
+
+Finally a positive interval mass away from zero in
+\eqref{sunlor:rep} implies positive energy support in the
+ordinary scalar reflection space. In the Fourier transform
+in the two space coordinates the Yukawa kernel at \(t>0\)
+equals \(e^{-t\sqrt{m^2+|p|^2}}/(2\sqrt{m^2+|p|^2})\).
+A real compact spatial test of nonzero integral and
+a nonnegative nonzero positive-time test detect this
+measure in a neighborhood of zero spatial momentum.
+The spectral theorem and uniqueness of the Laplace
+transform give the assertion, allowing a fixed enlargement
+of \(C\) and using the conversion from terminal units.
+\end{proof}
+
+This calculation shows why concentration near the radial
+tree mass and much lower scalar energies are compatible.
+For \(q>2\) the low interval carries only order
+\((g^2/r)^8\) of the normalized weight. The argument gives
+no positive lower endpoint for the support of the measure.

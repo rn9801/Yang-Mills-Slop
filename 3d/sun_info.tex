@@ -1,0 +1,259 @@
+\subsection{Short separations and bounded local states}
+\label{suninfo:section}
+
+The entropy estimate of Theorem~\ref{sunpatch:split}
+can be sharpened at short distances. It also gives
+an estimate on the number of dimensions needed to
+approximate reflection vectors from bounded local
+observations. Keep the couplings fixed. The constants
+can depend on the limiting spatial periods in the
+cylinder case.
+
+\begin{proposition}\label{suninfo:short}
+There are \(c_0,C,\gamma_0>0\) such that in the
+geometries of Theorem~\ref{sunpatch:split}, for
+\(0<\gamma\le\gamma_0\) and all sufficiently large \(n\)
+depending on \(\gamma\),
+\begin{equation}\label{suninfo:bound}
+ I(X_n;Y_n)\le C(1+|\log\gamma|)^{19}
+                               N_{c_0\gamma}(\partial X_n).
+\end{equation}
+The two sets may have arbitrary size at mutual physical
+distance at least \(\gamma\). In particular the bound
+for the field in a cube of side \(d\ge\gamma\) against
+the exterior at distance \(\gamma\) is
+\(C(d/\gamma)^2(1+|\log\gamma|)^{19}\).
+\end{proposition}
+
+\begin{proof}
+Use \(\rho=c_0\gamma\) with \(c_0<1/100\) and
+\(\delta=c_1\rho\), for a fixed \(c_1>0\) small enough
+for the coloring at the end of the proof of
+Theorem~\ref{sunpatch:split}. The color count is
+bounded independently of \(\gamma\) by packing.
+It suffices to establish \eqref{sunpatch:info} for
+one patch with the added cost
+\(C(1+|\log\rho|)^{19}\). We will pay for a full
+observation of a thin region on a measured mesh by
+its information cost. Filling the region by direct
+comparison will be needed only far in the tail of
+the likelihood ratio.
+
+Choose \(m\) least above a fixed large threshold with
+\(a_m R_m\le c_2\rho\), where \(c_2\) is a sufficiently
+small fixed constant. Thus
+\[
+       \rho/a_m\asymp R_m,\qquad
+       R_m\le C(1+|\log\rho|)^6 .
+\]
+Assume \(n>3m\) and use the partial grid down to \(M=m\)
+in the proof of Lemma~\ref{sunpatch:erase}. For the
+shared cubes use instead
+\[
+ \mathfrak j_l=L\left\lceil L^{-1}\min\left\{
+          g_l^{-1/2+3\eps/32},\ C_3 R_m L^{(l-m)/2}
+                       \right\}\right\rceil,\qquad
+ \Delta_l=a_l\mathfrak j_l,\qquad m\le l\le n .
+\]
+First fix \(C_3\) sufficiently large depending on the
+comparison margins, then take \(c_2\) sufficiently small
+so that \(20\Delta_m<\delta\). This choice still gives
+\(\Delta_l/\Delta_{l-1}\le2 L^{-1/2}\).
+Each \(\mathfrak j_l\) dominates \(R_l\) by the fixed
+large factor needed for the margins, since
+\(R_l/R_m\le C(1+l-m)^6\) and \(m\) is large.
+For \(l\ge3m\) the side rule is exactly the original
+one, since \(g_l^{-1/2}\le C L^{l/4}\).
+Thus the shared sets retain the requisite nesting
+and the old filling argument works at every stopping
+level \(l\ge3m\).
+
+Call the shared data constructed with these widths
+\(\mathcal D_0\). Adjoin to them all remaining mesh-\(m\)
+sites and links with anchors at radii from \(2\rho\)
+to \(7\rho\), denoting the additional data by \(U\)
+and the combined data by \(\mathcal D\). The former
+\(\mathcal D_0\) are still generated from \(x'_n\)
+and independent randomness alone. Consequently
+\begin{equation}\label{suninfo:channel}
+ \begin{split}
+  I(\mathcal D;Y_n)
+      &\le I(X'_n;Y_n)+I(U;Y_n\mid\mathcal D_0)\\
+      &\le I(X'_n;Y_n)+C(\rho/a_m)^3(1+|\log g_m|).
+ \end{split}
+\end{equation}
+To see this, compare the conditional law of \(U\)
+to independent Haar links and standard real Gaussian
+sites. The expected relative entropy given
+\((Y_n,\mathcal D_0)\) bounds the conditional information
+in \eqref{suninfo:channel} from above by the chain rule.
+Conditioning also on all finer fields and all predictor
+choices only increases the expected relative entropy
+by convexity. At that point the noises on \(U\) are
+independent, since \(U\) excludes the other shared
+outputs on this last transition. Each density relative
+to Haar or Lebesgue is bounded by
+\(C g_m^{-C}\) by \eqref{sunenergy:normal}. Each
+scalar output has bounded second moment by the cap.
+This proves the asserted cost.
+
+It remains to bound \(I(X_n;Y_n\mid\mathcal D)\).
+Take the two histories independently given
+\(\mathcal D\), and let \(\lambda_i\) be as in
+the proof of Lemma~\ref{sunpatch:erase} with this
+conditioning. We claim the two estimates
+\begin{align}
+ \lambda_1(E)&\le e^C\lambda_2(E)+C e^{-c g_m^{-\eps/4}},
+                                                   \label{suninfo:near}\\
+ \lambda_1(E)&\le e^{s/2}\lambda_2(E)+C e^{-c s^{\eps/32}},
+                   \qquad s\ge B g_{3m}^{-8},       \label{suninfo:far}
+\end{align}
+for all Borel events, with \(B,C,c\) independent of
+the shrinking radius.
+
+For \eqref{suninfo:near} repeat the integration at
+\(m\) in the proof of \eqref{sunpatch:exchange} with
+the original annulus and freezing rules for
+\(\mathcal D_0\). At \(m\), all fields anywhere near
+the active annulus are now shared and fixed, before
+either copy is integrated. They are output arguments
+of the integration, so this changes neither the active
+calculation nor its constraints. At this stopping level
+there is no further likelihood from coarser shared
+outputs. Exchange just the inner nonshared frozen variables
+and tags. There is no filling. The full constraints
+from that proof are preserved, since the entire
+mesh-\(m\) band is shared. Every individual frozen
+factor is preserved in the pair. The same holds for
+all the short terms at \(m\) formerly estimated in
+item two there. Indeed they now have only shared
+arguments, or nonshared arguments from just one of the
+two sides together with possible shared arguments.
+The comparison boxes have diameter much smaller than
+\(\rho\) by the choice of \(c_2\). The common divisor
+is unchanged pointwise.
+
+The remaining long logarithmic errors in
+\eqref{odd:errors} have total bound
+\[
+           C(\rho/a_m)^3 g_m^{1/2}\le C .
+\]
+Here all their anchors lie within a fixed multiple
+of the patch radius, since they arise from the active
+integration. The upper restriction still fails with
+probability at most \(C e^{-c g_m^{-\eps/4}}\) by
+\eqref{sunpatch:rare}, using the original marginal of
+each history. Its constants are uniform as \(\rho\)
+decreases, by using the same fixed comparison periods
+there. This proves \eqref{suninfo:near}.
+
+For \eqref{suninfo:far} repeat the proof of
+\eqref{sunpatch:cost} at stopping levels \(l\ge3m\).
+At those levels \(U\) consists entirely of coarser
+shared outputs. The upper and lower likelihood bounds
+of that proof already allow every field in the
+patch at every coarser level to be shared. The
+number of sites per such level \(i\) is bounded by
+\(C g_i^{-6}\) uniformly in the radius, and its
+contribution in absolute logarithm and in the
+exponential moment estimate is therefore unchanged.
+At and above \(l\) the original geometry applies.
+The interpolation between radii \(4.2\rho\) and
+\(4.8\rho\) has per-link weight variation at most
+\(C a_l/\rho\le C/\mathfrak j_l\). All volume counts
+in the comparison are bounded by those on a fixed
+physical box and the same is true of the bare
+large-scalar tail estimate. This proves the claim
+with uniform constants.
+
+In particular \(\lambda_1\ll\lambda_2\).
+On the event \(\dd\lambda_1/\dd\lambda_2>e^s\)
+use \(\lambda_2(E)\le e^{-s}\) and integrate the
+two bounds on \(\lambda_1(E)\) over \(s>0\), switching
+at \(B g_{3m}^{-8}\). The first additive error is
+multiplied by at most \(C g_m^{-24}\), since
+\(g_{3m}=g_m^3/g_*^2\). The result is uniformly bounded.
+Thus \(I(X_n;Y_n\mid\mathcal D)\le C\).
+Together with \eqref{suninfo:channel} this gives
+\eqref{sunpatch:info} with the stated logarithmic
+cost, proving \eqref{suninfo:bound}.
+\end{proof}
+
+We give the Hilbert space consequence for fields in
+a positive-time region, with its reflected copy at
+distance at least \(\gamma\). Use all bounded functions
+of the microscopic fields there. For local measurements
+one can use all bounded functions with microscopic
+cones contained there, averaging the extra randomness
+conditionally. The two reflected halves use independent
+randomness. Let \(A f\) denote the reflection vector of
+such an observation and write \(\|\cdot\|_{\rm ref}\)
+for its Hilbert norm.
+
+\begin{corollary}\label{suninfo:rank}
+Let \(\mathcal I\) be the right side of
+\eqref{suninfo:bound} for the region and its reflection.
+For \(0<\eta<1\) there is a subspace \(V\) of dimension
+at most
+\begin{equation}\label{suninfo:dimension}
+        4\eta^{-4}\exp\big(2(\mathcal I+1)/\eta^2\big)
+\end{equation}
+such that
+\[
+             \sup_{|f|\le1}\dist_{\rm ref}(Af,V)\le\eta .
+\]
+This holds uniformly in the cutoff as above. It holds
+also in limiting reflection spaces on any fixed
+collection of measured resolutions with common joint
+law and independent reflected lifts. In particular
+the vectors from uniformly bounded local observations
+with a fixed spatial and temporal box and positive
+reflection margin are relatively compact there.
+\end{corollary}
+
+\begin{proof}
+Write \(\pi\) for the marginal law on the positive
+side and use reflection to identify the two arrays.
+Their joint law has symmetric nonnegative density
+\(k\) relative to \(\pi\otimes\pi\), with unit row
+integrals and \(\int k\log k\le\mathcal I\). This
+also holds for measured arrays by data processing,
+and in joint weak limits by lower semicontinuity as
+after Theorem~\ref{sunpatch:split}. Countably many
+measurements may be handled by increasing finite
+subarrays, or the variational formula applied to
+bounded cylinder functions. Reflection positivity
+gives
+\[
+            \|A f\|_{\rm ref}^2=(f,K f)_{L^2(\pi)}
+\]
+for the integral operator of \(k\).
+
+Set \(b=\exp(2(\mathcal I+1)/\eta^2)\), let \(R\)
+be the integral operator of \(k\one_{\{k\le b\}}\)
+and let \(D\) be multiplication by the row integrals
+of \(k\one_{\{k>b\}}\). Then
+\[
+ \|R\|_{\rm HS}^2\le b,\qquad
+      \int D\,\dd\pi\le(\mathcal I+1)/\log b=\eta^2/2,
+ \qquad K\le R_++D .
+\]
+Here \(R_+\) is the positive spectral part. The middle
+bound uses \(a\log a\ge-1/e\) on \(a\ge0\).
+The last form inequality uses \(2|f(x)f(y)|\le
+|f(x)|^2+|f(y)|^2\) on the omitted kernel.
+It follows that \(Af\) is the image of
+\((R_+^{1/2}f,D^{1/2}f)\) under a contraction.
+Indeed the map so defined on this linear range is
+well defined and contractive by the form inequality.
+Extend it to the closure and by zero on its orthogonal
+complement.
+
+Take the image under that contraction of the first
+summand restricted to the spectral space of \(R\)
+above \(\eta^2/2\). The squared error for \(|f|\le1\)
+is at most \(\eta^2/2+\eta^2/2\) by the two discarded
+terms, and the rank bound follows from the
+Hilbert--Schmidt estimate. Total boundedness follows
+by applying the assertion for arbitrarily small \(\eta\).
+\end{proof}

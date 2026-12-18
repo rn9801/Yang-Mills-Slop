@@ -1,0 +1,256 @@
+\subsection{Gauge fixing in the massive determinant}
+\label{magfp:section}
+
+Use the unmasked classical action \(\mathcal S_\rho\)
+of Section~\ref{sunheavy:section}, with the radius and
+vacuum varied together, \(r=\sqrt\rho\). Keep the path
+cutoffs fixed in this variation. Let \(A_\rho(f)\) be
+its \(X\) Hessian at \eqref{magnet:field}, \(X=0\)
+in \eqref{sunheavy:chart}. We use the magnetic calculus
+of Section~\ref{magnet:calculus}, suppressing the stars
+in operator products. The following change of variables
+is only in the broken directions. In particular there is
+no inverse of a massless residual operator.
+
+Use the real spaces of Section~\ref{sunjet:section} and put
+\[
+ T=e^{\perp_{\R}}\subset E,\qquad
+ J:\mathfrak m\longrightarrow T,\quad Jb=be,\qquad
+ D_i^V b(x)=\Ad_{V_{xi}}b(x+e_i)-b(x).
+\]
+Here \(J\) is an isomorphism by \eqref{sunenergy:orbit}.
+Write \(\mathcal H\) for the Hessian in
+\(Y=(B,\phi)\) using \(U_{xi}=\exp(B_{xi})V_{xi}\)
+and \(h_x=r e+\phi_x\), with \(B\) in \(\mathfrak m\)
+and \(\phi\) in the entire real space \(E\). Define
+\[
+ I(B,u)=(B,ue),\qquad
+ \Gamma b=(-D^V b,rJb),\qquad
+ M=\Gamma^*\Gamma=(D^V)^*D^V+r^2J^*J .
+\]
+Denote by \(s(f)\) the radial first derivative at one
+site on this background. With \(\Pi_T\) the orthogonal
+projection on the tangent scalar variables, set
+\begin{equation}\label{magfp:fixed}
+ Q=\mathcal H-\frac{s(f)}r\Pi_T+\Gamma\Gamma^* .
+\end{equation}
+The subtraction keeps the identity exact even for a
+small stationarity error. It is the correction to the
+Cartesian Hessian from varying the scalar direction
+at fixed length.
+
+\begin{lemma}\label{magfp:det}
+For the unmasked representatives with their gauge and
+signed lattice symmetries and flat vacuum cancellations,
+\begin{equation}\label{magfp:identity}
+ [f^2]\left\{-\tfrac12\tr_0\log A_\rho(f)
+               +\log\operatorname{jac}_\rho(0)\right\}
+     =[f^2]\left\{-\tfrac12\tr_0\log Q+\tr_0\log M\right\}.
+\end{equation}
+The Jacobian is the one in \eqref{sunheavy:jac} per site.
+The identity also holds after \(\partial_\rho\). Both
+traces on the right count real coordinates.
+\end{lemma}
+
+\begin{proof}
+All link derivatives of the full action vanish here.
+For a given link, center the linear potential at its
+midpoint by a gauge change in the commuting subgroup.
+Inversion of all three coordinates about this point fixes
+the background and reverses that link, whose matrix is
+now the identity. Thus its derivative in every Lie
+direction is zero. These arguments on the cover concern
+only the summands meeting the differentiated coordinate.
+Gauge invariance at a site and surjectivity of \(J\) now
+give scalar gradient \(s(f)e\), independent of the site
+by translation up to gauge.
+
+Differentiate the full infinitesimal gauge identity for
+a site function \(b\) in \(\mathfrak m\) in a \(Y\)
+direction. At the background its gauge variation is
+exactly \(\Gamma b\). Changes of the link part of this
+variation pair with zero force, including in the residual
+directions. The change of the scalar part gives
+\(s(f)(e,b\phi)_E=-s(f)(Jb,\phi)_E\) per site. Hence
+\[
+ \mathcal H\Gamma b=(0,s(f)Jb),\qquad
+ \mathcal H^\circ\Gamma=0,\qquad
+ I^*\mathcal H^\circ I=A_\rho(f),\qquad
+ \mathcal H^\circ=\mathcal H-\frac{s(f)}r\Pi_T .
+\]
+At \(f=0\), \(M\ge c r^2\), and \(Q\ge c r^2\) as well.
+Indeed every vector has a unique expression \(IX+\Gamma b\)
+by the scalar decomposition and invertibility of \(rJ\).
+On the orthogonal complement of the range of \(\Gamma\)
+it therefore equals the orthogonal projection of \(IX\)
+onto that complement. Its norm is at most \(\|X\|\)
+and its form is \((X,A_\rho(0) X)\). Apply
+\eqref{sunheavy:coerc}. On the range use \(\Gamma\Gamma^*\).
+
+Now form the invertible change of variables
+\[
+ W=(I,\Gamma)
+      \begin{pmatrix}1&0\\-M^{-1}\Gamma^* I&1\end{pmatrix}.
+\]
+Direct multiplication gives \(W^*QW=\diag(A_\rho(f),M^2)\).
+In the scalar splitting the first factor of \(W\) is also
+triangular with diagonal blocks \(1,rJ\). The congruence
+rule following \eqref{magnet:variation} gives
+\[
+ \tr_0\log A_\rho(f)+2\tr_0\log M
+  =\tr_0\log Q+2(2q-1)\log r+2\log|\det J|.
+\]
+Here the fixed polar isometry of \(J\) identifies the
+two real spaces and commutes with the residual action.
+One can check \(\tr_0\log M^2=2\tr_0\log M\) by
+\eqref{magnet:variation} along \((1-t)1+tM\).
+The Jacobian at the origin is a constant times
+\(r^{2q-1}\), independent of \(f\). This proves
+\eqref{magfp:identity} coefficientwise for positive
+nearby radii, with no variation in the magnetic
+parameter in applying the congruence rule.
+\end{proof}
+
+\begin{lemma}\label{magfp:symbol}
+Give \(p,r\) weight one and \(f\) weight two. For
+\(K=Q,M\) the phase-removed symbols through weight two,
+up to the exponentially small path omissions, are
+\begin{align}
+ M^{(2)}&=|p|^2 1+r^2J^*J,\notag\\
+ Q^{(2)}_{B_i B_j}&=\delta_{ij} M^{(2)}
+                     -2 f\,\operatorname{ad}(F_{ij})|_{\mathfrak m},
+                                                        \label{magfp:low}\\
+ Q^{(2)}_{\phi\phi}&=|p|^2 1+r^2 JJ^*+8\lambda r^2 ee^*,
+       \qquad Q^{(2)}_{B\phi}=Q^{(2)}_{\phi B}=0 .\notag
+\end{align}
+Extend \(J^*\) by zero on the radial direction and
+interpret \(ee^*\) as the real radial projection.
+More precisely, with \(h_p=r+|p|\), \(p\in[-\pi,\pi]^3\),
+\begin{align}
+ c h_p^2 1 &\le K(p,0)\le C h_p^2 1,\notag\\
+ \left|\partial_p^\beta\partial_r^l[f^j]
+                (K-K^{(2)})(p,f)\right|
+   &\le C_\beta h_p^{(3-2j-|\beta|-l)_+},
+ \qquad j=0,1,2,\quad 0\le l\le4 .                     \label{magfp:bounds}
+\end{align}
+Here \(a_+=\max(0,a)\). The constants are uniform
+in the depth and in small \(g\), for the numerical
+\(r=g^\nu\) and comparable radii.
+\end{lemma}
+
+\begin{proof}
+First \(s(0)=0\) by the flat vacuum cancellation.
+Signed reflections of the axes exclude any term linear
+in \(f\), since each \(F_{ki}\) with \(k\ne i\) changes
+sign under reflection of just one of its two axes.
+Also \(s(f)\) is odd in \(r\), by the global scalar
+phase \(-1\) with \(\rho=r^2\). Thus \(s(f)/r\)
+extends regularly to \(r=0\) and starts at magnetic
+order two. In particular it does not affect
+\eqref{magfp:low}.
+
+We explain uniformity of the ordinary Taylor estimates
+used below. For \(j\le2\) any fixed number of momentum
+derivatives and up to four radius derivatives of
+\([f^j]K\) are bounded uniformly. At the origin in
+\(r\), the coefficients through the required orders
+involve only fixed moments of retained translation jets.
+Indeed differentiation in \(f\) based at the initial
+site zero inserts at most two logarithmic link legs
+with linear position factors. Differentiation in \(r\)
+uses scalar legs and the parameter \(\rho=r^2\).
+For \(s(f)/r\) take one additional radius derivative
+of the scalar force. All these legs and parameter
+factors lie within the retained grades of
+Section~\ref{sunjet:section}.
+Theorem~\ref{sunjet:formal} and
+Proposition~\ref{sunjet:reps} give the bounds on
+the Taylor coefficients including the path error
+\(C\operatorname{poly}(b_0)e^{-c b_0}\) with
+\(b_0=\lceil\log^2(1/g)\rceil\). For the passage
+to numerical \(r\) the next derivative on the
+finite stencils costs at most a polynomial in \(1+b_0\)
+by the analytic bounds there, including the indicated
+fixed moments. The error from that derivative is at
+most \(C r\operatorname{poly}(b_0)=o(1)\).
+
+It remains to compute the spatial Taylor coefficients.
+In the tests of Theorem~\ref{sunjet:formal}, take
+link background \(a_i(x)=\tfrac f2\sum_k x_k F_{ki}\),
+scalar \(r e\) and smooth compactly supported variations
+\(B,\phi\). The background can be cut off outside a
+neighborhood of their supports for these local tests.
+Under dilation by \(\theta\) the links of the sampled
+background are \eqref{magnet:field} at \(\theta^2 f\).
+The two variations each carry a factor \(\theta\).
+Replacing a sum of logarithms by the product
+\(\exp(\theta B_i)V_i\) does not change the leading
+test, since its correction to the smooth logarithm
+starts at order \(\theta^2\) and the action has no
+test below weight four. The weight-four identity
+after polarization and integration by parts therefore
+fixes the Hessian as a differential operator through
+weight two. This determines the symbol used here by
+evaluating the output at the origin on a local plane
+wave, where the phase of \eqref{magnet:kernel} is one.
+
+Write \(\nabla_i=\partial_i+a_i\) on scalars and
+\(\partial_i+\operatorname{ad}(a_i)\) on Lie variables.
+The map \(J\) intertwines the two derivatives.
+The Hessian form before fixing is the integral of
+\begin{align*}
+ &\sum_{i<j}\left\{|\nabla_i B_j-\nabla_j B_i|^2
+                   +2(f F_{ij},[B_i,B_j])_{\mathfrak g}\right\}\\
+ &\hspace{15mm}{}+\sum_i|\nabla_i\phi+rJB_i|^2
+                    +8\lambda r^2(e,\phi)_E^2 .
+\end{align*}
+At this order \(\Gamma\Gamma^*\) adds the square
+of \(\sum_i\nabla_i B_i+rJ^*\phi\). Its cross term
+cancels the scalar cross term after integration by
+parts. In the vector row \(i\) the curl and divergence
+give \(-\nabla^2 B_i+\sum_j[\nabla_j,\nabla_i]B_j\).
+The commutator contributes
+\(-f\sum_j[F_{ij},B_j]\), and the explicit curvature
+term gives the same contribution by invariance of the
+Lie inner product. The ghost has leading operator
+\(-\nabla^2+r^2J^*J\). At the origin \(\nabla^2\)
+on a plane wave gives \(-|p|^2\), proving
+\eqref{magfp:low}.
+
+Taylor's formula now gives the second estimate in
+\eqref{magfp:bounds}, absorbing the exponential path
+error into \(r^3\). For small \(h_p\) it gives the
+first as well by positivity of all three mass matrices.
+Away from \(p=0\) one may first set \(r=0\).
+The direct quadratic terms then bound the scalar
+gradient and vector curl with fixed positive coefficients.
+The added divergence controls the complementary link
+directions by the lattice curl and divergence identity,
+whose sum of squares has symbol
+\(4\sum_i\sin^2(p_i/2)\) times the identity.
+The same symbol occurs for the ghost. The uniform
+radius derivative bound finishes the proof.
+\end{proof}
+
+For clarity, by \eqref{sunenergy:orbit} the charged
+part of \(\mathfrak m\) consists of \(B(0,v)\) with
+\(v\in\C^{q-1}\), on which \(J\) is isometric and
+\(\operatorname{ad}(F)\) acts as \(v\mapsto Fv\).
+The tangent scalar has the same charged representation.
+The remaining broken generator has \(J^*J=2(q-1)/q\)
+and is neutral, as is the radial direction. Thus the
+only charged masses in \eqref{magfp:low} are \(r\).
+
+One can also drop the correction in \eqref{magfp:fixed}
+if \(s_2=[f^2]s(f)=O(g^{30})\) uniformly at comparable
+radii. Indeed the change in \([f^2]\tr_0\log Q\) is
+exactly \((s_2/r)\tr_0(Q(0)^{-1}\Pi_T)\), where \(Q(0)\)
+denotes zero magnetic field. The fourth radius derivative
+of \(s_2\) is uniformly bounded by the same moment argument.
+Differentiating the cubic interpolation at
+\(r+j g^7\), \(0\le j\le3\), therefore gives
+\(|\partial_r s_2|\le C(g^{23}+g^{21})\).
+By \eqref{magfp:bounds} the change after
+\(\partial_\rho=(2r)^{-1}\partial_r\) is at most
+\(C g^{21} r^{-6}=O(g^{20})\). Retaining the correction
+avoids even this use of the stationarity estimate.

@@ -120,6 +120,56 @@ all monomials of the square-zero algebra for two tiles, and
 checks both choices of double-tile offset in a positive
 two-state transfer example.
 
+\para{Magnetic response of the scalar density}
+The script \texttt{check\_magclass.py} uses exact series
+through order six to test the phase in the projected frames
+and the cancellation in a small stationary problem. In
+\texttt{check\_magnetic.py}, differentiating the finite
+plaquette and the gauge fixing square separately gives
+$3\mu/2$ and $\mu/2$ in the same off-diagonal entry of
+the charged Hessian. For an independent check on the
+coefficient in \eqref{magnet:total}, write
+\[
+ I_k(r)=r^3\int_{[-\pi,\pi]^3}
+   \frac{(\cos p_1\cos p_2)^k}{(r^2+4\sum_i\sin^2(p_i/2))^3}
+                         \frac{\dd^3p}{(2\pi)^3}.
+\]
+For the model with a nearest-neighbor covariant Laplacian
+and constant spin term, integration by parts in the
+second-order magnetic inverse gives
+$-16 I_0(r)+4 I_1(r)/3$. Indeed if $\ell$ is the
+lattice dispersion and $G=(r^2+\ell)^{-1}$, the orbital
+term per unit squared charge is
+$G(\ell_{11}G_{22}+\ell_{22}G_{11})/8$. Integrating
+$\partial_i(\ell_i G^3)$ against the cosine in the
+other coordinate gives the stated factor. The script
+evaluates the two integrals using a heat parameter and
+modified Bessel functions.
+
+The separate test \texttt{check\_harper.py} uses
+actual flux in the model. In a Landau gauge at fixed
+momenta $p,k$ the tridiagonal matrix in $x$ has
+off-diagonal $-1$ and diagonal
+$6+r^2-2\cos(p+xf)-2\cos k+2f$. Successive elimination
+from both ends gives the central diagonal of its inverse.
+Reversing $f$ accounts for the opposite spin after
+averaging. A centered difference with extrapolation gives
+the following comparison.
+\[
+\begin{array}{c|rr}
+r &\text{open strip}&-16I_0+4I_1/3\\ \hline
+0.7 &-0.1739476317&-0.1739476323\\
+0.35 &-0.1540775206&-0.1540775211\\
+0.2 &-0.1486335848&-0.1486335853\\
+0.125 &-0.1469658350&-0.1469658355
+\end{array}
+\]
+At $r=0.0025$ the heat integral gives $-0.1458924562$,
+to be compared with $-11/(24\pi)\simeq-0.1458920312$.
+These checks concern the model symbol. They do not test
+the uniform estimates on the discarded terms in the
+interacting theory.
+
 \para{The phase current}
 The script \texttt{check\_sun\_current\_twist.py} checks the
 phase signs of Section~\ref{sunpole:section} and the two

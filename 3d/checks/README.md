@@ -34,3 +34,5 @@ These calculations check specific finite identities and sign conventions. The gr
 | `sun_tilt` | Integer enclosures for the rotated two-fifths test conditional on its starting inequality |
 | `sun_shrink`, `sun_rshell` | Small-section heat coefficients and estimates used for the conditional translation-sector count |
 | `pure_aspect`, `pure_aspect_four`, `pure_graph` | Rectangular gauge and scalar filters, and enumeration of bounded-slope separating surfaces on small binary masks |
+| `magclass` | Exact noncommuting frame expansions and stationary response through sixth order |
+| `magnetic`, `harper` | Charged spin from Wilson plaquettes, the scalar source derivative, and an open magnetic strip compared with a heat integral |
