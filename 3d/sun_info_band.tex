@@ -1,0 +1,199 @@
+\subsection{The first multiplicity from two planes}
+\label{suninfo:band}
+
+We can determine even the leading coefficient of the
+information at long times. The power sums alone do not
+control the concentration of the plane eigenfunctions.
+Here we use the local exchanges for that purpose.
+
+\begin{proposition}\label{suninfo:lead}
+Fix \(v,w>0\), write \(m=\log(\eta_0/\eta_1)>0\)
+and let \(d\) be the multiplicity of \(\eta_1\).
+With the conventions of Proposition~\ref{suninfo:planes},
+for every choice of accumulation values one has
+\begin{equation}\label{suninfo:limit}
+               \lim_{t\to\infty} e^{mt} I(t)=2d.
+\end{equation}
+The supremum of the absolute covariance between two
+plane indicators and the total variation distance
+between the joint law and the product of the plane
+marginals are both of order \(e^{-mt/2}\), also for
+any accumulation values. All constants here may
+depend on the fixed section.
+\end{proposition}
+
+\begin{proof}
+\para{A fixed comparison time}
+Use the same spatial lattice as for the observed planes
+and choose an auxiliary period approaching a fixed
+\(t_0>0\), with a multiple of four time steps. For the
+two opposite planes at this period, with joint and
+product laws \(\nu_n,\nu_n^\times\), we first record
+the following consequence of \eqref{sunpatch:change}.
+There are constants \(C,c,\xi>0\), uniform at large
+\(n\), such that
+\begin{equation}\label{suninfo:tails}
+  \nu_n(E)\le e^{-s}\quad\Longrightarrow\quad
+          \nu_n^\times(E)\le C\exp(-c s^\xi)
+                    \qquad(s\ge1).
+\end{equation}
+Indeed Theorem~\ref{sunpatch:split} was stated for
+growing times. Its proof applies at this fixed period
+by taking \(r_0<\min(t_0,v,w)/10\) in \eqref{sunpatch:slab}.
+The transfer bound there needs only a period at least
+\(2r_0\), and the patch exchanges are all internal. The
+plane is covered by boundedly many patches since
+\(v,w\) are fixed. Use the pure changes of
+Corollary~\ref{sunpatch:pure} in the pure case. For
+arbitrary pure bare couplings \(x\to0\) write
+\(x=yL^{-j/2}\), choosing \(y\) in a fixed interval
+\([y_0/\sqrt L,y_0]\) with \(y_0\) sufficiently small.
+Use \(j\) as the depth and \(r_0=h_0 y^2 L^{-l}\)
+with one fixed sufficiently large \(l\). All local
+periods for the comparison are then exact as in that
+corollary. The normalized traces for these periods
+are uniformly bounded by compactness of their range
+and Proposition~\ref{sunentropy:analytic}. The local
+exchanges use only uniform bounds on such a range,
+with the patch radius chosen below the smallest allowed
+\(r_0/100\). In particular the number of removals \(N\)
+is bounded and the power in the exponential error
+of \eqref{sunpatch:change} can be fixed positive.
+Starting with a joint expectation at most \(e^{-s}\)
+use cost parameter \(s\) in the first removal. The new
+expectation is at most \(e^{-s^\beta}\) for all large
+\(s\), where \(0<\beta<1\) is strictly smaller than the
+power of that error. Use \(s^\beta\) at the next step
+and continue in this way. The last expectation is the
+initial product expectation, giving \eqref{suninfo:tails}
+with \(\xi=\beta^N\).
+
+Let \(\psi_{i,n}\) be real orthonormal eigenfunctions
+of the microscopic transfer with positive eigenvalues,
+with \(\psi_{0,n}>0\), taken in the original plane
+measure \(\dd x\). We claim that for every fixed finite
+list of indices,
+\begin{equation}\label{suninfo:overlap}
+  \int_{\{|\psi_{i,n}|>e^s\psi_{0,n}\}}
+        \psi_{i,n}^2\,\dd x \ \le\ C e^{-c s^\xi}
+                      \qquad(s\ge1).
+\end{equation}
+For this claim only, let \(K\) be the normalized
+quarter-period kernel at the auxiliary period. Write
+\(w(x)=\int K(x,y)^2\,\dd y\), \(1\le Z=\int w\le D\)
+with \(D\) independent of \(n\). Take
+\[
+ E=\{|\psi_{i,n}|>e^s\psi_{0,n}\},\qquad
+ H=\{w\le 2D\psi_{0,n}^2\}.
+\]
+Put \(K_2=K^2\) for the half-period kernel.
+Cauchy--Schwarz gives \(K_2(x,y)\le\sqrt{w(x)w(y)}\).
+Its squared row norm is between \(\psi_{0,n}^2\) and
+\(w\) by the relative spectrum. This squared row norm,
+divided by its integral in \([1,D]\), gives the plane
+marginal. Since \(\int_H\psi_{0,n}^2\ge1/2\),
+the marginal mass on \(H\) is at least \(1/(2D)\).
+The joint probability of \(E\times H\) is at most
+\[
+ \sqrt{2D}\int_E\sqrt{w(x)}(K^2\psi_{0,n})(x)\,\dd x
+        \le \sqrt{2}D e^{-s}.
+\]
+Here the first inequality used the pointwise upper bound
+on one copy of the kernel and its nonnegativity for the
+other. Apply \eqref{suninfo:tails} at this fixed time.
+The marginal probability of \(E\) for that law dominates
+a fixed multiple of \(\int_E\psi_{i,n}^2\), by the diagonal
+sum and convergence of the individual relative powers
+to positive values. This proves \eqref{suninfo:overlap}.
+
+\para{Expanding the information}
+Return to the period \(t\) of the assertion, with
+approximating periods \(t_n\). Write \(b_i\) for the
+relative half-period powers, \(b_0=1\),
+\(Z=\sum b_i^2\), and \(a_i=\psi_{i,n}/\sqrt{\pi_n}\)
+using the density of the plane marginal. Thus
+\[
+ Z\pi_n=\sum_i b_i^2\psi_{i,n}^2,\qquad
+    F=Z^{-1/2}\sum_i b_i a_i\otimes a_i .
+\]
+All norms below use the marginal or its product.
+For the limits it suffices to take any \(t\to\infty\)
+and then choose \(n\) sufficiently large at each \(t\)
+that \(I_n=I(t)+o(e^{-mt})\), \(t_n=t+o(1)\), and
+the first \(d\) positive energies differ from \(m\)
+by \(o(1/t)\). These choices are possible by the
+ordered convergence. The next energy exceeds \(m+2\delta\)
+for some \(\delta>0\), and the sums of relative powers
+at time one are bounded. Hence
+\[
+ R=\sum_{1\le i\le d}b_i^2\sim d e^{-mt},\qquad
+                 Z=1+R+O(e^{-(m+\delta)t}).
+\]
+Split \(F-1=A+B+C\), where \(A=Z^{-1/2}a_0\otimes a_0-1\),
+\(B\) uses the terms \(1\le i\le d\), and \(C\)
+the rest. Then \(\|B\|_2^2=R/Z\), and
+\[
+ \|C\|_2^2+\int |C|^{2p}\,\dd\pi_n\,\dd\pi_n=o(R)
+\]
+for \(p>1\) sufficiently close to one.
+Indeed apply the interpolation estimate of
+Proposition~\ref{suninfo:planes} on just the tail
+with \((2-p)(m+\delta)>m\). The row bound used
+there only improves.
+
+For \(A\), set \(h=a_0/\sqrt Z\), so that \(0\le h\le1\)
+and \(1-h^2=\sum_{i>0} b_i^2 a_i^2/Z\). By
+\eqref{suninfo:overlap} and \(\pi_n\ge\psi_{0,n}^2/Z\),
+\[
+        \int_{|a_i|>e^{mt/8}} a_i^2\,\dd\pi_n
+           \le C e^{-c t^\xi},\qquad 1\le i\le d .
+\]
+Consequently \(\int(1-h^2)^2\,\dd\pi_n=o(R)\). Indeed
+in one factor use the sum, dropping the high indices
+with error \(o(R)\) since the other factor is at most one.
+For each low index drop its indicated tail at cost \(o(R)\)
+and use \(a_i^2\le e^{mt/4}\) and \(\int(1-h^2)\,\dd\pi_n=O(R)\).
+Thus \(\|A\|_2^2=o(R)\), and \(A\) is bounded.
+
+Also
+\[
+   \int |B|^2\log(1+|B|)\,\dd\pi_n\,\dd\pi_n=o(R).
+\]
+It suffices to do each of the fixed number of terms
+separately, by bounding the sum by that number times
+its largest term. Each \(b_i a_i\otimes a_i/\sqrt Z\)
+is \(O(e^{-mt/4})\) off the two indicated tails.
+Everywhere its log factor is \(O(1+t)\) since
+\(b_i|a_i|\le\sqrt Z\). The tails thus cost
+\(O((1+t)R e^{-c t^\xi})\). The corresponding log
+estimates for \(A,C\) follow from their norm bounds,
+and hence the estimate holds for \(F-1\).
+For \(u\ge-1\) the elementary Taylor estimate
+\[
+   (1+u)^2\log (1+u)^2-(1+u)^2+1
+                  =2u^2+O\big(u^2\log(1+|u|)\big)
+\]
+uses the continuous value at \(-1\). Since
+\(\int F^2=1\), this proves \(I_n=2R+o(R)\).
+
+\para{Plane events}
+The upper bound on total variation follows by
+Cauchy--Schwarz applied to \(|F^2-1|\). For the
+lower bound use the same plane event
+\(\{\psi_{1,n}\ge0\}\) at both times. In the covariance
+of the sign (taken positive at zero) the diagonal terms of the squared kernel
+after subtraction of the mean square are a variance
+with weights \(b_i^2/Z\). The off-diagonal terms are
+nonnegative squares. The two terms from \(0,1\) give
+the lower bound
+\[
+          \frac{2b_1}Z
+           \left(\int\psi_{0,n}|\psi_{1,n}|\,\dd x\right)^2
+                           \ge c e^{-mt/2}
+\]
+by \eqref{suninfo:overlap} with a fixed large \(s\).
+For the indicator divide by four. The argument applies
+on any sequence realizing the claimed accumulation
+values, choosing \(n\) sufficiently large at each \(t\)
+as above. This proves the remaining assertions.
+\end{proof}

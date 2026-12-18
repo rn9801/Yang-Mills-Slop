@@ -1,11 +1,13 @@
-\section{A transverse bound for nonzero electric flux}
+\section{A linear lower bound for nonzero electric flux}
 \label{pucenter:section}
 
 In the pure theory the exchange method can be localized
 further. A center transformation on a spatial plane
 can be performed with a change of the action confined
-near a line. We obtain a cost depending only on the
-length of that line. We work in the physical, gauge
+near a line. Each such change costs only in the
+transverse period. We apply them on disjoint strips
+to obtain a lower bound linear in the period along
+the electric flux. We work in the physical, gauge
 invariant space throughout this section. The charge
 here is a character of a spatial center transformation,
 distinct from a local gauge charge.
@@ -34,15 +36,16 @@ allowing infinity when the norm is zero.
 If $s\downarrow0$ and $s(V,W)\to(v,w)$ with $v,w\ge1$,
 then for $\omega\ne1$,
 \begin{equation}\label{pucenter:bound}
-          \liminf m_{\omega,s}(V,W)\ \ge\ e^{-C w}.
+          \liminf m_{\omega,s}(V,W)\ \ge\ v\,e^{-C w}.
 \end{equation}
 The constant is independent of $v,w$. For the other
 direction of flux interchange $v,w$.
 \end{theorem}
 
-In particular this lower bound survives increasing the
-first period without bound after the cutoff limit at
-fixed second period. The theorem gives no bound in the
+In particular at fixed transverse period the energy
+in each of these sectors tends to infinity as the first
+period tends to infinity after the cutoff limit.
+The theorem gives no bound in the
 sector invariant under both center transformations.
 
 \subsection{A cut ending on a tube}
@@ -66,12 +69,11 @@ local estimates of Section~\ref{pugraph:section} apply.
 All constants below may use the fixed ranges of $g,J$
 there.
 
-Use time period $T_0$ in retained units, a sufficiently
-large multiple of $4k$, where $k$ is dyadic and large.
-We will let $T_0\to\infty$ at each fixed cutoff. We
-require two separating curves, the first with heights
-in $[k/2,3k/2]$ and the other in
-$[T_0/2-k/2,T_0/2+k/2]$. Use the spatial cut at
+Use time period $4k$ in retained units, where $k$ is
+dyadic and large compared with $J$. We require two
+separating curves in the two reflected slabs, the first
+with heights in $[k/2,3k/2]$ and the other in
+$[5k/2,7k/2]$. Use the spatial cut at
 $x_1=-1/2$ in retained units, writing $x_2$ for
 the second spatial coordinate and $\tau$ for time.
 All distances are in those units. This cut lies between
@@ -83,7 +85,12 @@ at the next subdivision.
 Use a single copy of the chain and run the height
 construction in Section~\ref{pugraph:section} over
 intervals partitioning the $x_2$ circle, with neighbor
-condition along that circle. In a test of a pair
+condition along that circle. Use exactly the reflected
+set of candidate heights and tests in the second interval,
+allowing the corresponding offset of its $J$ grid. Reflect
+the entire read including orientations, so reindexing a
+reversed bond can shift its anchor by one native step.
+In a test of a pair
 $(p,i)$ use only the additional spatial strip
 $|x_1+1/2|\le1000J$, with periodic distance.
 All boxes have sides $O(J)$ and the simultaneous
@@ -96,22 +103,29 @@ be the event of goodness at every selected position.
 Use the piecewise linear heights $u_i(x_2)$ of the two
 curves, with slope at most one, and put
 \[
-        d_i(x,\tau)=
+        d_i(x_1,x_2,\tau)=
              \max\{|x_1+1/2|,|\tau-u_i(x_2)|\},
 \]
 using periodic distances. All lengths are at most
 $c_L W_x$ at their own coupling $x$ on $d_i\le500J$
 including the required margins.
 
-For any bounded nonnegative gauge-invariant function
-$B(X,Y)$ of the two microscopic spatial planes at
-$0,2k$ we have
+Take the strip $|x_1+1/2|\le 1500J$, and denote
+by $Z$ any collection of microscopic links outside
+the strip. Let $X,Y$ be the microscopic spatial planes
+at times $0,2k$. For any bounded nonnegative function
+$B(X,Y,Z)$ we have
 \begin{equation}\label{pucenter:compare}
-   \E\big[\one_{\mathcal H} B(X,\Omega Y)\big]
-                             \le e^{C K_2}\E B(X,Y).
+   \E\big[\one_{\mathcal H} B(X,\Omega Y,Z)\big]
+                             \le e^{C K_2}\E B(X,Y,Z).
 \end{equation}
 The constant has no dependence on the bound for $B$.
-To verify this, use the constrained integration in the
+One may average $B$ over the microscopic site gauges
+first. This does not add any link argument, the central
+change commutes with these gauges, and the measured
+event has gauge-invariant conditional probability.
+Thus it suffices to prove the inequality for gauge-invariant
+functions. Use the constrained integration in the
 proof of \eqref{pugraph:exchange}, taking the active
 regions now to be the tubes $d_i<100J$ before the
 nested reductions of their widths. Use the same strong
@@ -125,14 +139,21 @@ if their time is between the two curves at their
 second coordinate. Other links keep their values.
 This is a product of Haar translations preserving
 the tree gauges and it changes the indicated planes
-to $X,\Omega Y$. Away from the two cores the change
-on any short calculation is a simultaneous gauge change
+to $X,\Omega Y$ while fixing $Z$. Away from the two
+cores the change on any short calculation is a gauge change
 by central elements. In fact either it does not meet
 the spatial cut or it sees a constant prescription
 across that cut. In the latter case use a central
 step function of $x_1$ on the lifted box. Its values
 at the roots give the corresponding gauge change at
-the next level. The fixed maximal short ranges are
+the next level. More explicitly the step can be $z$
+on the left and $1$ on the right. It is constant on
+each tree block, and the coarse multiplier on a link
+is the ratio at its two roots. Both branches of the
+frame and link choices in Section~\ref{sunenergy:section}
+are covariant, with the same likelihood of each tag.
+The noise lengths are unchanged. The fixed maximal
+short ranges are
 smaller than $J/100$, and the graph slope bound ensures
 the constant prescription whenever such a stencil meets
 the cut outside the cores. All retained exterior
@@ -151,6 +172,16 @@ relative coordinates, their comparison predicates and
 the coefficients of the affine calculation are unchanged.
 The local short terms and translated differences on
 frozen arguments are sums of local gauge invariants.
+In particular the translation primitives in the pure
+matching of Section~\ref{sunbridge:exact} can use
+transported faces on their comparison boxes. For the
+algebraic completion on entirely frozen stencils in
+Proposition~\ref{odd:uv}, keep any unavailable predictor
+and its compensation together. Equivalently one may
+use a straight path between roots for a default link
+prediction there and compensate exactly, so that even
+this auxiliary choice is covariant under the step.
+All selected affine rows are on valid charts.
 These observations cover all short factors on frozen
 data described in the proof of Proposition~\ref{odd:uv}.
 The short logarithms involving active retained variables
@@ -196,111 +227,188 @@ this argument. It does not require trivial holonomy
 around the tube.
 The new lengths are $O(W_g+J^{-2})=o(S_g)$,
 so balls of radii $c S_g$ on all core variables
-are admissible in the lower comparison. This has
+are admissible in the lower comparison. Indeed only
+retained strong tests can read the cores, by the
+nested margins at the interfaces. The lower domain
+requires neither the extra retained weak restriction
+nor the original event $\mathcal H$. This filling has
 reference volume at least $e^{-C K_2}$ since $g,J$
 lie in the fixed ranges. The entire upper volume
 is at most one by probability Haar. Integrating first
 over the cores and using the factor estimates proves
 \eqref{pucenter:compare}.
 
+\subsection{A comparison with exterior data fixed}
+
+Use $n_1\ge c K_1$ cuts perpendicular to the first
+coordinate, each at a retained half-integer, at pairwise
+distance at least $4000J$. Such a choice is possible
+since the counts can be taken much larger than $J$
+and $J$ is now in a fixed range. Write $\Omega_i$ for
+the corresponding center changes, all equal as operators
+on physical states. The strips of half-width $1500J$
+are disjoint. In the slab from $0$ to $2k$ let
+$\mathcal G_i$ be the event that there exists an
+admissible good curve at cut $i$. The events use only
+their own strips, strictly inside the slab, including
+the full sampling cones. Indeed the summed physical
+prediction radius over the meshes is $O_L(1)$ by
+\eqref{puasp:shape}, much smaller than the margins
+for large $M_0$. Use the original samplings before
+tree fixing. The strips then use disjoint sets of
+independent randomizers, and their conditional probabilities
+given the microscopic fields multiply. This
+holds also for their reflected copies in the second slab.
+
+Write the nonnegative kernel of
+$\widehat T^{2kP_A}$ before integrating the microscopic
+links $Z$ outside all the strips in the slab, excluding
+the endpoint planes. It has a factorization
+\begin{equation}\label{pucenter:strips}
+      w_0(X,Y,Z)\prod_{i=1}^{n_1} w_i(X,Y,Z)
+\end{equation}
+relative to probability Haar on $Z$. Indeed keep the
+temporal links in the Wilson integral. Assign all
+plaquette factors that read any integrated strip link
+to its strip. Also assign to strip $i$ every remaining
+factor touching a link changed by $\Omega_i$ at $Y$.
+These prescriptions are disjoint by the separation,
+including for the half weights of the endpoint
+plaquettes. Put the remaining factors and scalar
+normalization into $w_0$. Integrate the links in each
+strip separately to get $w_i>0$. In particular
+$Y\mapsto\Omega_i Y$ changes only factor $i$. Write
+$w_i^+$ for the same integral with the conditional
+probability of $\mathcal G_i$ inserted. This replaces
+factor $i$ alone and $0\le w_i^+\le w_i$. The same
+construction holds on the second slab with time
+reflected.
+
+For a constant $A\le Ck e^{C K_2}$, chosen at least
+one, we have almost everywhere
+\begin{equation}\label{pucenter:conditional}
+       w_i^+(X,Y,Z)\le A\, w_i(X,\Omega_iY,Z).
+\end{equation}
+To prove this, sum \eqref{pucenter:compare} over the
+possible pairs of curves at cut $i$. The cost is at
+most $A^2$ after increasing the constants. On the left
+one may keep just the event of success in both slabs.
+Test with arbitrary nonnegative bounded functions of
+$X,Y$ and the exterior links $Z,Z'$ in the two slabs.
+The comparison of the two densities, after translating
+$Y$ by the center change, gives
+\[
+ w_i^+(X,Y,Z)w_i^+(X,Y,Z')
+ \le A^2 w_i(X,\Omega_iY,Z)w_i(X,\Omega_iY,Z').
+\]
+Here all other factors have canceled by positivity and
+invariance under this change of $Y$. The two functions
+are the same in the reflected coordinates, by reflection
+symmetry of the measurement law. At almost every fixed
+$X,Y$, if the single-slab ratio exceeded $A$ on a set
+of positive Haar measure in $Z$, the product inequality
+would fail on its Cartesian square. This proves
+\eqref{pucenter:conditional} without a uniform bound on
+conditional failure probabilities.
+
 \subsection{A norm bound on unsuccessful cuts}
 
-For the first candidate interval let $\mathcal F$ be
-the event that there is no admissible good curve.
-Denote by $K_{\mathcal F}$ the unmarked kernel of
-$\widehat T^{2k P_A}$ with the additional insertion
-of this event on its paths. Equivalently insert the
-conditional probability given the microscopic fields.
-All auxiliary reads of the event are strictly inside
-the slab. We claim
+Write $\mathcal F_i=\mathcal G_i^c$ and let $K_E$
+denote the kernel of $\widehat T^{2kP_A}$ with the event
+$E$ inserted on its paths. For any subset $I$ of the
+strips,
 \begin{equation}\label{pucenter:operator}
-                 \|K_{\mathcal F}\|\le C K_2 e^{-c k}.
+        \left\|K_{\cap_{i\in I}\mathcal F_i}\right\|
+                 \le (C K_2 e^{-c k})^{|I|}.
 \end{equation}
-For any prescribed $d$ distinct bad pairs let $K_D$
-use this simultaneous event instead. Then
+In fact for any prescribed $d$ distinct bad pairs in
+these strips let $K_D$ use this simultaneous event
+instead. Then
 \[
  \|K_D\|^{2l}
  \le \Tr[(K_D^*K_D)^l]
  \le e^{-c g^{-\epsilon/2}2ld}
                            \Tr\widehat T^{4klP_A}.
 \]
-Indeed the trace uses $2l$ copies, alternately
-reflected. Their enlarged reads remain in disjoint
-slabs by the margins and finite sampling radius.
-The joint law of the auxiliary variables is the actual
-one, by independence of those reads given the microscopic
-fields and by covariance in law under reflection.
-The bound \eqref{pugraph:rare} on this longer torus
-therefore applies to all $2ld$ pairs simultaneously.
-The kernels are Hilbert--Schmidt by domination.
-The last unmarked trace tends to one as $l\to\infty$
-at each fixed cutoff, by simplicity of the microscopic
-leading eigenvalue.
-Take the $2l$th root and let $l\to\infty$.
-The obstruction path count in one spatial direction
-then gives \eqref{pucenter:operator} by kernel
-domination and summation of the bounds. This step
-removes the dependence on the thermal trace of the
-full spatial section.
+The trace uses $2l$ copies, alternately reflected.
+All enlarged reads lie strictly inside their respective
+slabs. Their joint law of auxiliary variables is the
+actual one, by conditional independence given the
+microscopic fields and reflection symmetry. The bound
+\eqref{pugraph:rare} applies to the $2ld$ pairs
+simultaneously on this longer torus. The kernels are
+Hilbert--Schmidt by domination. The last unmarked trace
+tends to one at each fixed cutoff by simplicity of the
+microscopic leading eigenvalue.
 
-Let $\psi_0$ be the positive unit vacuum eigenfunction
-and $\psi$ a unit eigenfunction in the character
-space at its largest eigenvalue, assumed nonzero.
-Write $\mu=\|\Pi_\omega\widehat T\|^{P_A}$, and set
-\[
-       b(X)=|\psi(X)|/\psi_0(X),\qquad
-       u(X)=\psi(X)/|\psi(X)|
-\]
-with arbitrary unit phase at zeros. Both functions
-are bounded at each cutoff since the strictly positive
-continuous transfer kernel is on a compact space.
-Use $B(X,Y)=b(X)b(Y)|u(X)-u(Y)|^2$ in
-\eqref{pucenter:compare}. Sending $T_0\to\infty$
-at fixed $k$ gives
-\begin{align*}
- \lim \E b(X)b(Y)
-        &=(|\psi|,\widehat T^{2kP_A}|\psi|)\ge\mu^{2k},\\
- \lim \E B(X,Y)
-        &=2\big((|\psi|,\widehat T^{2kP_A}|\psi|)
-                              -\mu^{2k}\big)\le2(1-\mu^{2k}),\\
- \lim \E B(X,\Omega Y)
-        &=2\big((|\psi|,\widehat T^{2kP_A}|\psi|)
-                     -(\Rea\omega)\mu^{2k}\big)
-                         \ge2(1-\Rea\omega)\mu^{2k}.
-\end{align*}
-These identities follow by closing the complementary
-power on the vacuum. In the last line the phase
-is multiplied by $\omega$.
+Take the $2l$th root and let $l\to\infty$ through
+dyadic integers. In every
+unsuccessful strip the path argument for
+\eqref{pugraph:fail} supplies an obstruction of length
+$d_i\ge c k/J$, with at least $d_i/2$ distinct bad pairs
+and at most $C K_2 9^{d_i}$ possible paths. Pairs in
+distinct strips are distinct. Summing the norm bounds
+for simultaneous obstructions gives
+\eqref{pucenter:operator}, by pointwise domination of
+nonnegative kernels. In this step there is no cost
+for the unmarked thermal trace of the full section.
 
-For the first interval
+\subsection{Cancellation of the center phases}
+
+Take a unit eigenfunction $\psi$ at the largest
+eigenvalue in a nontrivial character sector, assuming
+this eigenvalue nonzero. Put
+$\mu=\|\Pi_\omega\widehat T\|^{P_A}$. In the integral
+for $\mu^{2k}=(\psi,\widehat T^{2kP_A}\psi)$ average
+over the changes
+$Y\mapsto\prod_i\Omega_i^{a_i} Y$, independently and
+uniformly for $a_i=0,\ldots,q-1$. The function $\psi(Y)$
+acquires phase $\omega^{\sum_i a_i}$, with the same
+choice of orientation at every cut. By
+\eqref{pucenter:strips} this replaces each $w_i$ by
 \[
-        \lim \E \one_{\mathcal F} b(X)b(Y)
-                 =(|\psi|,K_{\mathcal F}|\psi|)
-                       \le C K_2 e^{-c k}.
+       \frac1q\sum_{a=0}^{q-1}\omega^a t_a,\qquad
+ t_a=w_i(X,\Omega_i^aY,Z),\qquad
+ t_a^+=w_i^+(X,\Omega_i^aY,Z).
 \]
-For failure in the second interval the same upper
-bound holds. Indeed it recedes to infinite distance
-from both observations as $T_0\to\infty$, so its
-expectation with their product factors in the limit.
-This follows by taking both long intervening powers
-to their vacuum projections at fixed cutoff. The
-unmarked failure estimate then suffices. Since
-$B(X,\Omega Y)\le4 b(X)b(Y)$, summing
-\eqref{pucenter:compare} over possible pairs of
-curves gives
+Subscripts here are cyclic. By \eqref{pucenter:conditional},
+$\min(t_a,t_{a+1})\ge t_a^+/A$. For $t,t'\ge0$ one has
 \[
-       2(1-\Rea\omega)\mu^{2k}
-            \le C K_2 e^{-c k}
-              + C k^2 e^{C K_2}(1-\mu^{2k}).
+      |t+\omega t'|\le t+t'-(2-|1+\omega|)\min(t,t'),
 \]
-For dyadic $k$ comparable to a sufficiently large
-constant times $K_2$ this implies
-$-\log\mu\ge e^{-C K_2}$, using the positive lower
-bound on $1-\Rea\omega$ at fixed $q$ for nontrivial
-characters. Indeed if $\mu^{2k}<1/2$ one can use the
-direct logarithmic bound. Since $sP_A\to a^\circ$
-and $K_2\asymp w$, this proves \eqref{pucenter:bound}
-on the chosen approximations.
+by splitting off the common minimum. Average the sum
+of phases with its one-step cyclic shift and use this
+inequality on each pair. It gives
+\[
+ \left|\frac1q\sum_a\omega^a t_a\right|
+      \le\frac1q\sum_a(t_a-\delta t_a^+),\qquad
+       \delta=\frac{2-|1+\omega|}{2A}>0.
+\]
+Use this bound independently in every factor. Since
+$|\psi|$ is invariant under each change, the remaining
+averages disappear by the inverse changes of $Y$.
+The resulting nonnegative integral is the pairing
+on $|\psi|$ with the kernel weighted by
+$\prod_i(1-\delta\one_{\mathcal G_i})$. This follows
+from the conditional independence used in the strip
+factorization. Expanding each factor as
+$(1-\delta)+\delta\one_{\mathcal F_i}$ and using
+\eqref{pucenter:operator} yields
+\[
+       \mu^{2k}\le
+       (1-\delta+\delta C K_2 e^{-c k})^{n_1}.
+\]
+Choose $k$ dyadic comparable to a sufficiently large
+constant times $K_2$ so that the last failure bound
+is at most $1/2$. Then
+\[
+             -\log\mu\ge\frac{n_1\delta}{4k}
+                         \ge K_1 e^{-C K_2}.
+\]
+We used the fixed nonzero minimum of $2-|1+\omega|$
+for nontrivial characters. Since $sP_A\to a^\circ$
+and $K_1\asymp v$, $K_2\asymp w$, this proves
+\eqref{pucenter:bound} on the chosen approximations.
 
 \subsection{Passing to arbitrary approximations}
 
@@ -374,7 +482,7 @@ original sequence
 \[
    \limsup_{s\to0} \exp\{-s t\,m_{\omega,s}(V,W)\}
          \le \limsup_{s\to0}\Tr(\Pi_\omega\widehat T^t)
-         \le S(1\mid v,w)\exp\{-(u-1)e^{-C w}\}.
+         \le S(1\mid v,w)\exp\{-(u-1)v\,e^{-C w}\}.
 \]
 Here $S$ is the relative trace of
 Section~\ref{sunheat:section}. Letting $u\to\infty$

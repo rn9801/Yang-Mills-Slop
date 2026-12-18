@@ -1,0 +1,592 @@
+\section{Conditional counting between successive multiples of the mass}
+\label{particles:section}
+
+We continue with the pure Wilson transfer list and the
+hypothesis of Theorem~\ref{rshell:count}. There is a
+limiting density of levels per area below twice the mass.
+Its shape and the leading counting functions at higher
+energies can be obtained from rotated traces. All assertions
+in this section concern periodic spectra.
+
+\begin{theorem}\label{particles:theorem}
+Assume \(X_H(h)\to0\) as \(h\to\infty\) and write
+\(m=\mathfrak m_H\). There is a positive measure \(\rho\)
+on \([m,2m)\) supported on a locally finite set,
+with positive integer atom weights and
+\(\rho(\{m\})\ge1\). Define \(\mu\) on \([0,2m)\) by
+\begin{equation}\label{particles:measure}
+       \mu(\dd E)=\frac{E}{2\pi}\rho([m,E])\,\dd E ,
+\end{equation}
+where the density is zero for \(E<m\). For each integer
+\(k\ge1\) and \(0<R<(k+1)m\), as in
+\eqref{sunrate:gap},
+\begin{equation}\label{particles:law}
+     \lim \frac{N(R\mid v,w)}{(v w)^k}
+        =\frac1{k!}\int_{\sum_{i=1}^k E_i\le R}
+                               \prod_{i=1}^k\mu(\dd E_i).
+\end{equation}
+In particular at every \(k m<R<(k+1)m\) the count has
+an equivalent with a strictly positive finite coefficient
+and power \(k\) of the area. For some \(\epsilon>0\),
+\[
+     \lim\frac{N(R\mid v,w)}{v w}
+           =\rho(\{m\})\,\frac{R^2-m^2}{4\pi}
+                      \qquad (m<R<m+\epsilon).
+\]
+\end{theorem}
+
+Only the part of \(\mu\) below \(2m\) is needed on
+the right in \eqref{particles:law}. The theorem does
+not specify a leading equivalent exactly at the thresholds
+\(k m\), or identify the counted levels with states
+in the infinite-volume vacuum sector. The proof uses
+finite sums of power traces.
+We first get a positive measure below \(2m\) without a
+density assertion. Two rotations and an average over
+translations then give a second positive measure, which yields
+\eqref{particles:measure}.
+
+\subsection{Tests built from power traces}
+\label{particles:tests}
+
+Write \(X=(v,w)\), \(A_X=vw\), and
+\[
+    \nu_X=\frac1{A_X}\sum_{i>0}\delta_{E_i(v,w)} .
+\]
+Write \(R_t(X)=S(t\mid X)-1\) and recall that
+\(\Delta\) denotes the excess over bulk pressure.
+Throughout, for a triple with shortest side \(b\)
+and volume \(V\),
+\begin{equation}\label{particles:bounds}
+   0\le \log S(t\mid X)\le\Delta(t,v,w)
+                    \le \frac{V}{b^3}\Delta(b,b,b).
+\end{equation}
+In fact the left comparison in \eqref{sunrate:sandwich}
+uses only the ground term and the right comparison
+applies in the shortest direction. In particular if
+\(b\to\infty\) and \(\log V=o(b)\), the upper bound
+is \(\exp(-(m+o(1))b)\) by \eqref{sunrate:excess}.
+This is the estimate of \eqref{rshell:easy} in the
+form used below.
+
+Let \(D\) tend to infinity through the positive integers.
+We use times \(j\) with \(\eta D\le j\le D\), where
+\(0<\eta<1\) is fixed. Call a sequence of sections suitable
+at \(D\) when
+\begin{equation}\label{particles:suitable}
+      D=o(\min(v,w)),\qquad\log A_X=o(D).
+\end{equation}
+An estimate smaller than \(e^{-M D}\) will always use a
+specified fixed \(M\). When needed it can be applied with
+any larger fixed \(M\).
+
+\begin{lemma}\label{particles:scale}
+For two suitable sections \(X,Y\) and every \(M>0\),
+\begin{equation}\label{particles:compare}
+    \log S(j\mid X)=
+      \frac{A_X}{A_Y}\log S(j\mid Y)+O(e^{-M D}).
+\end{equation}
+The same estimate holds at arbitrary real times in
+\([\eta D,C D]\) for fixed \(C<\infty\).
+\end{lemma}
+
+\begin{proof}
+Write \(t\) for the time. The proof of
+\eqref{rshell:dens} gives this higher precision by moving
+the comparison lengths. First
+\[
+ 0\le\Delta(t,v,w)-\log S(t\mid X)
+                   \le K^{-1}\Delta(Kt,v,w)
+\]
+for every fixed \(K\ge1\). By \eqref{rshell:easy} this
+error is at most \(e^{-(m-o(1))K\eta D}\).
+On doubling a spatial period \(v\) the numerator in
+the pressure comparison is at most \(2R_v(t,w)\), where
+\[
+ R_v(t,w)\le R_t(t,w)^{v/t}
+                    \le \exp(-(m-o(1))v).
+\]
+Start with the square of side equal to the shortest of
+the four spatial lengths, and double until both sections
+are dominated. The pressure per volume for each section
+lies between the two extreme values. All volume factors
+and numbers of comparisons are \(\exp(o(D))\). Choose
+\(K\) sufficiently large.
+\end{proof}
+
+For \(f\) supported in \([0,R_0]\) use its Bernstein
+polynomial in the variable \(x=e^{-E}\),
+\begin{align}
+    P_D f(E)
+       &=\sum_{a=0}^D f(-\log(a/D))\binom Da
+                         x^a(1-x)^{D-a}
+         =\sum_j c_{j,D}e^{-j E}.                \label{particles:test}
+\end{align}
+Use zero at \(a=0\). For \(|f|\le1\),
+\(\sum_j|c_{j,D}|\le3^D\), and the powers start at
+\(j\ge\eta D\) with \(\eta=e^{-R_0}\).
+For the indicators \(f=\one_{[0,R]}\), \(0<R\le R_0\),
+the following estimates hold with \(c>0\) independent
+of \(R\) and \(0<\delta\le1\),
+\begin{align}
+  0&\le P_D f\le1,\notag\\
+  P_D f(E)&\ge 1-e^{-cD\delta^2}
+                                  &&(E\le R-\delta),\notag\\
+  P_D f(E)&\le e^{-cD\delta^2(1+E)}
+                                  &&(E\ge R+\delta).
+                                               \label{particles:step}
+\end{align}
+Indeed these are binomial tails. On a bounded interval
+the separation in \(x\) is at least a fixed multiple of
+\(\delta\), and the exponential Markov bound for the
+binomial gives the result. For large \(E\) use
+\(2^D e^{-\eta D E}\). For smooth compactly supported
+\(f\) on \((0,R_0)\), \(P_D f\) and each fixed derivative
+converge uniformly on bounded energy intervals to \(f\)
+and its corresponding derivative. In \(x\) the derivative
+of order \(a\) is the degree \(D-a\) Bernstein average
+of the \(a\)-th forward differences of the samples
+multiplied by \(D!/(D-a)!\). This gives the convergence
+by uniform continuity and the binomial variance.
+
+For \(0<R_0<(k+1)m\) and two suitable sections, put
+\(b=A_X/A_Y\). We claim
+\begin{equation}\label{particles:binomial}
+   A_X \int P_D f\,\dd\nu_X
+      = \sum_{h=1}^k\binom bh A_Y^h
+                    \int P_D f\,\dd\nu_Y^{*h}+O(e^{-cD})
+\end{equation}
+for any of the above tests with \(|f|\le1\).
+Here \(*\) denotes convolution of measures. To see this,
+write \(S(j\mid Y)=1+R_j(Y)\). The estimate
+\(R_j(Y)\le e^{-(m-o(1))\eta D}\) follows from
+\eqref{rshell:easy}. By Lemma~\ref{particles:scale} one
+can replace \(S(j\mid X)\) by \((1+R_j(Y))^b\) with
+error \(O(e^{-4D})\). Truncate the Taylor series at a
+fixed sufficiently large order \(J\). For example on
+the disk of radius \(1/(2+2b)\) the function
+\((1+z)^b\) is bounded by two, and \(1+b=\exp(o(D))\).
+Thus the remaining tail costs at most \(O(e^{-4D})\).
+Sum with the coefficients in \eqref{particles:test},
+removing the constant. The terms with \(h>k\) have
+total energy at least \(h(m-o(1))>R_0\) by
+\eqref{sunrate:gap}. The last bound of
+\eqref{particles:step} with a fixed separation, applied
+also to the absolute value of the samples, makes their
+total \(O(e^{-cD})\), using \(S(cD\mid Y)=1+o(1)\)
+for every fixed \(c>0\). This proves the claim even
+for nonintegral \(b\).
+
+\subsection{The density of levels on the first interval}
+\label{particles:first}
+
+\begin{lemma}\label{particles:limit}
+On \([0,2m)\) the \(\nu_X\) converge vaguely to a common
+positive measure \(\mu\) as in \eqref{sunrate:gap}.
+This measure is supported in \([m,2m)\).
+\end{lemma}
+
+\begin{proof}
+Fix \(0<R_0<2m\) and write \(F_X(R)=\nu_X([0,R])\).
+Take two suitable sections \(X,Y\) and \(0<\delta\le1\).
+When \(D\delta^2\to\infty\) and
+\(\log(A_X+A_Y)=o(D\delta^2)\), apply
+\eqref{particles:binomial} with \(k=1\) to the indicator
+at \(R+\delta\), taking \(R+2\delta\le R_0\). This gives
+\begin{equation}\label{particles:bracket}
+ F_X(R)\le F_Y(R+2\delta)+O(e^{-cD\delta^2})
+\end{equation}
+and the same with \(X,Y\) interchanged. Indeed
+\(S(cD\delta^2\mid X),S(cD\delta^2\mid Y)\) tend to
+one by \eqref{rshell:easy}. The error in removing the
+factor \(1-e^{-cD\delta^2}\) from \eqref{particles:step}
+is absorbed by decreasing \(c\), since the counts at
+\(R_0\) are at most polynomial in the areas by
+\eqref{sunrate:count}.
+
+Apply \eqref{particles:bracket} to adjacent dyadic
+squares of sides \(l,2l\) with
+\(D=\lfloor l^{1/2}\rfloor,\ \delta=l^{-1/8}\).
+Both the displacements \(2\delta\) and the errors are
+summable with tails tending to zero. On any subinterval
+\([0,R_1]\), \(R_1<R_0\), take the initial side large
+enough that the whole remaining displacement fits
+below \(R_0-R_1\). Comparison back to this side bounds
+all counts per area on the subinterval. The same
+comparison between any two sufficiently large dyadic
+squares with arbitrarily small total displacement and
+error shows uniqueness of the subsequential measure.
+Indeed passing along two sequences at common continuity
+points bounds each limiting distribution function by
+the other, using right continuity. Local boundedness
+gives existence by the selection theorem for monotone
+functions. Exhaust the interval \(R_0<2m\).
+
+For general \(X\) choose \(Y\) a dyadic square of side
+between \(l=\min(v,w)\) and \(2l\), and take
+\[
+        D=\lfloor\sqrt{l\log A_X}\rfloor,\qquad
+                \delta=(\log A_X/l)^{1/8}.
+\]
+Then \(D=o(l)\) and \(D\delta^2/\log A_X\to\infty\).
+The same comparison gives the stated convergence.
+The support follows from \eqref{sunrate:gap}.
+\end{proof}
+
+The next step identifies \(\mu\), before we return
+to the higher convolutions.
+
+\subsection{Short period vectors in the shifted trace}
+\label{particles:filter}
+
+Fix \(m<R_0<2m\) and \(\eta=e^{-R_0}\).
+Use a square \(X\) of integer side \(l=D^8\).
+Take a translation group of order
+\(N=\lceil e^{20D}\rceil\) in each direction.
+As in Section~\ref{rshell:section} use simultaneous
+translation labels \(k(i)\) on the ordered powers.
+These are pairs of integers modulo \(N\). Write
+\[
+   S_j(y)=1+\sum_{i>0} e^{-j E_i}
+                  e^{2\pi\mathrm i k(i)\cdot y/l},
+       \qquad y=(u,d)\in (l/N)\Z^2\pmod{l\Z^2}.
+\]
+For \(h\in\Z_{>0}\), \(a=(a_1,a_2)\in\Z^2\) call
+\((h,a)\) primitive if \(\gcd(h,a_1,a_2)=1\), and set
+\[
+            z_{h,a}=\sqrt{(h j)^2+|h y+l a|^2}.
+\]
+
+\begin{lemma}\label{particles:angle}
+One can choose the labels simultaneously for all
+translations and all integers \(\eta D\le j\le D\)
+to satisfy
+\begin{equation}\label{particles:angleid}
+ \log S_j(y)=
+    \sum_{(h,a)\ {\rm primitive}}
+            \frac{j}{z_{h,a}}\log S(z_{h,a}\mid X)
+                       +O(e^{-6D}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a fixed large \(H>4\) with \(m H>30\).
+Only lengths at most \(H D\) need to be kept on the
+right. Indeed \(R_z(X)\le R_j(X)^{z/j}\le
+e^{-(m-o(1))z}\) for \(z\ge j\) by
+\eqref{rshell:easy}, and the number of vectors of
+length at most \(b\) is \(O((1+b)^3)\), by counting
+first \(h\) and then each \(a_i\). We show that the
+left logarithm equals the contribution from a single
+short vector if present and is small otherwise. The
+logarithm is real for large \(D\) by the bound on the
+relative excited sum and positivity of the microscopic
+shifted integrals.
+
+Use the subtractions and rotated trace comparisons of
+Section~\ref{rshell:rotate}. The difference between
+the logarithm on the left and the shifted excess
+is bounded by \(c^{-1}\Delta(cj,l,l)\) for any
+positive integer \(c\), by the ground term estimate.
+Take \(c\ge2\) fixed with \(c m\eta>30\).
+This error is \(O(e^{-10D})\).
+
+\para{First projection}
+Project the period lattice onto the first two coordinates,
+giving the planar lattice with basis \((j,u),(0,l)\).
+Choose a shortest nonzero vector
+\((b j,b u+n l)\) of length \(r\).
+We have
+\[
+          j\le r\le C\sqrt{j l},\qquad
+           b>0,\qquad\gcd(b,n)=1 ,
+\]
+after a choice of sign. For the upper bound take the
+residues modulo \(l\) of the multiples of \(u\) with
+multipliers from zero through \(\lceil\sqrt{l/j}\rceil\)
+and subtract two close residues. In particular the
+shortest vector cannot be purely in the second axis.
+Choose \(b',n'\) completing this column to an integral
+basis, so \(b n'-b'n=1\). Lift both columns using the
+periods \((j,u,d),(0,l,0)\). After rotation in the
+first two coordinates and a choice of ordering, use
+the periods
+\[
+          (p,w,b'd),\quad (0,r,b d),\quad(0,0,l),
+                \qquad p=j l/r ,
+\]
+where \(w\) is the component of the second lifted column
+along the shortest projected vector. We have
+\(p/D\to\infty\) uniformly.
+
+The cost of dropping the time shift \((w,b'd)\) is
+\(O(e^{-9D})\). Indeed apply the skew spatial transfer
+comparison of Section~\ref{rshell:rotate} at \(p/c\)
+and \(p\). If the excited relative sum at \(p/c\)
+is \(R'\), the ratio of the \(c\)-th power of the first
+unshifted partition function to the second is at least
+\((1+R')^{c-1}\). Taking \(r\) as time in those two
+unshifted integrals gives ordinary rectangular spatial
+sections with time shift \(b d\). Their absolute excesses
+are bounded in the cutoff limit by
+\(\exp(-(m-o(1))j)\), since \(p/c,l\) are much
+larger than \(D\). In this comparison the volume
+terms cancel exactly and the two excess bounds hold
+along the common subsequence, since shifted traces on
+rectangular sections differ from the ground contribution
+by at most the ordinary excited sum after normalization.
+Thus the excited sum at \(p\) is
+bounded in the limit by \(\limsup (R')^c
+\le\exp(-(m-o(1))cj)\), which suffices.
+When \(r>H D\) the unshifted excess is \(O(e^{-9D})\)
+as well. Every vector entering \eqref{particles:angleid}
+has a nonzero projection, so there is no short vector
+in this case.
+
+\para{Second projection}
+If \(r\le H D\), take \(r\) as time after this shift
+removal. In the plane with basis \((r,b d),(0,l)\)
+choose a shortest vector \((e r,e b d+n'' l)\) of length
+\(z\). Again \(e>0,\ \gcd(e,n'')=1,\ r\le z\le C\sqrt{r l}\).
+Complete the planar basis and rotate in this plane
+as above. The new time \(q=r l/z\) satisfies \(q/D\to\infty\),
+and the spatial section is \(z,p\). Dropping the new
+time shift has the same cost by the comparison at
+\(q/c,q\). If \(z>H D\) the resulting excess is
+\(O(e^{-9D})\). For \(z\le H D\) both spatial sides
+\(p,q\) are of order \(l\), with constants depending
+only on \(H,\eta\). The excess is now
+\(\log S(z\mid p,q)+O(e^{-9D})\) by the same ground
+estimate. By Lemma~\ref{particles:scale} and
+\(p q/l^2=j/z\), this is
+\[
+                    \frac{j}{z}\log S(z\mid X)+O(e^{-8D}).
+\]
+
+The selected length is \(z_{eb,(en,n'')}\) with
+primitive indices. To see that all short vectors have
+been accounted for, any projection of length at most
+\(H D\) onto the first plane must be collinear with
+the first shortest vector. Otherwise the determinant
+has absolute value at least \(j l>H^2D^2\).
+Thus the projected indices are a positive integer
+multiple of \((b,n)\). Primitivity of the original
+triple means this multiplier and the third index are
+coprime. In the second plane apply the same determinant
+argument with \(r l>H^2 D^2\). The only possible short
+vector therefore has precisely the chosen indices.
+
+As in Section~\ref{rshell:rotate}, the two rotations
+can be justified using only Theorem~\ref{suntilt:rational}.
+Fix all the chosen integral columns before perturbing
+the times. First perturb \(j\) to a nearby rational
+time for which the length of
+\((b j,b u+n l)\) is rational, possible by the
+rational hyperbola parametrization there. After dropping
+the first shift, perturb the resulting time \(r\)
+on its rectangular section with unchanged shift \(b d\)
+to make the length of \((e r,e b d+n''l)\) rational.
+The chosen columns still form bases and their length
+bounds remain valid up to arbitrarily small errors.
+Take all perturbations small enough for total cost
+below \(e^{-9D}\) for each comparison, by continuity
+at fixed sections and the bound on time differences
+of shifted relative traces by their ordinary counterparts.
+Use divisibility for both short comparison times
+\(p/c,q/c\). There are finitely many comparisons for
+each \(D\). The dilation and divisibility choices
+in Theorem~\ref{suntilt:rational} are allowed to depend
+on this finite family. The ordinary rectangular limits
+are independent of these choices. First take the cutoff
+limit at fixed \(D\), passing to a common subsequence
+for the characters of the original translation group
+at all its shifts. Only then send \(D\) to infinity.
+This proves \eqref{particles:angleid}.
+\end{proof}
+
+\subsection{The zero momentum counts}
+\label{particles:zero}
+
+\begin{proposition}\label{particles:filterid}
+For every real smooth \(f\) compactly supported in
+\((0,R_0)\), with the labels of Lemma~\ref{particles:angle},
+\begin{equation}\label{particles:transform}
+ \lim_{D\to\infty}\sum_{\substack{i>0\\ k(i)=0}} f(E_i)
+       =2\pi\int\mu(\dd E)\int_1^\infty f''(\lambda E)\,\dd\lambda .
+\end{equation}
+The zero label here refers to the chosen finite
+translation group.
+\end{proposition}
+
+\begin{proof}
+Assume \(|f|\le1\). First prove the identity with
+\(P_D f\) on the left. Multiply \eqref{particles:angleid}
+by \(c_{j,D}\), sum in \(j\), and average over the finite
+translation group. The total comparison error tends to
+zero by the coefficient bound. On the left expand the
+logarithm of \(1+(S_j(y)-1)\) to fixed order \(J\)
+large enough that the remainder is \(O(e^{-4D})\),
+possible by \eqref{rshell:easy}. In a power of order
+\(b\ge2\) the sum with Bernstein coefficients gives
+\(P_D f\) evaluated on the total energy of the \(b\)
+levels, times a phase of modulus one. Since
+\(b(m-o(1))>R_0\), the estimate used in
+\eqref{particles:binomial} makes these terms \(o(1)\)
+uniformly in \(y\). Averaging the linear term projects
+onto the zero label. This gives the proposed left side
+with \(P_D f\), up to \(o(1)\).
+
+On the right replace the discrete average by the integral
+over the spatial square with \(\dd^2 y/l^2\).
+The derivative of \(\log S(z\mid X)\) for \(z\ge\eta D\)
+is bounded in absolute value by \(C R_{z/2}(X)\),
+hence by \(C e^{-c z}\). Here use
+\(R_{z/2}\le R_{\eta D/2}^{z/(\eta D)}\).
+Since \(|\nabla_y z_{h,a}|\le h\le z_{h,a}/j\),
+the vector count in the lemma bounds the gradient
+of the sum by a constant. The Riemann error after the
+coefficient sum is \(O(3^D l/N)=o(1)\).
+
+For fixed \(h\), split \(a\) by residues modulo \(h\).
+There are \(J(h)\le h^2\) primitive residue classes,
+with \(J(1)=1\). In each class the translates
+\(y+l a/h\) of the square tile the plane.
+In polar coordinates set
+\(\lambda=\sqrt{1+|y+l a/h|^2/j^2}\).
+Then \(z_{h,a}=hj\lambda\) and the integral of the
+right side of \eqref{particles:angleid}, before
+the Bernstein sum and apart from the error, equals
+\begin{equation}\label{particles:unfold}
+        \frac{2\pi j^2}{l^2}\sum_{h\ge1}\frac{J(h)}h
+                    \int_1^\infty\log S(hj\lambda\mid X)
+                                                     \,\dd\lambda.
+\end{equation}
+All sums converge absolutely. The part with
+\(h\lambda>H/\eta\) costs \(o(1)\) even after summing
+absolutely with the Bernstein coefficients, by
+\(\log S(hj\lambda\mid X)\le e^{-(m-o(1))hj\lambda}\).
+
+On the remaining compact range expand the logarithm
+to the same fixed order \(J\). At order \(b\) and
+total energy \(E\) the Bernstein sum, including \(j^2\),
+gives
+\[
+            \sum_j c_{j,D}j^2 e^{-j h\lambda E}
+                           =(P_D f)''(h\lambda E).
+\]
+For any fixed \(\epsilon>0\), on \(s\ge R_0+\epsilon\)
+we have
+\[
+               |(P_D f)''(s)|\le C D^2 e^{-cD(1+s)} .
+\]
+In fact the two forward difference formulas in \(x\)
+require at least \(\eta D-2\) successes in \(D-2\)
+or \(D-1\) trials. Use the binomial argument of
+\eqref{particles:step} with a fixed separation and
+\(\partial_s^2=x^2\partial_x^2+x\partial_x\).
+Choose \(\epsilon\) with \(R_0+2\epsilon<2m\).
+Every term with \(hb\ge2\) has \(h\lambda E\ge
+2(m-o(1))\), so the derivative estimate and
+\(S(cD\mid X)=1+o(1)\) show that these terms tend
+to zero in sum. For \(h=b=1\), the energy measure
+after division by \(l^2\) is \(\nu_X\). Use the same
+tail estimate, Lemma~\ref{particles:limit}, and the
+uniform convergence of the second derivative on compact
+sets. This gives the claimed right side, since the
+limiting integrand vanishes for \(\lambda>H/\eta\).
+More explicitly one may insert a continuous energy cutoff
+equal to one up to \(R_0+\epsilon\) and zero above
+\(R_0+2\epsilon\). The tail estimate bounds the change
+uniformly in \(\lambda\), and the remaining tests live
+on a common compact subset of \([0,2m)\).
+
+Finally the result for \(P_D f\) gives local boundedness
+of the zero-label counts on \((0,R_0)\). Use a
+nonnegative smooth test equal to one on a slightly
+larger compact interval, for which the Bernstein
+polynomial is at least \(1/2\) on the interval for
+large \(D\). For a given \(f\), choose an interval with
+upper endpoint strictly between its support and \(R_0\)
+and lower endpoint below \(m/2\) and below its support.
+Below the interval there are eventually no excited
+levels. Above it the Bernstein tail is negligible by
+\eqref{particles:step} applied at the actual upper
+support. Uniform convergence on the interval permits
+replacement by \(f\), proving the proposition.
+\end{proof}
+
+\subsection{The mass parameters}
+\label{particles:atomic}
+
+The right side of \eqref{particles:transform} thus
+defines a positive measure \(\rho\) on \((0,2m)\).
+Take \(R_0\) as close to \(2m\) as needed, since the
+formula is independent of \(R_0\). Moreover it is a
+locally finite point measure with positive integer
+atom weights. Indeed on any compact subinterval the
+approximating counting measures have bounded numbers
+of points even on a slightly larger interval. The
+normalization here is the character projection itself,
+with no additional division of the zero count by area.
+Extract a subsequence on which their numbers there are fixed
+and their locations converge. Testing within the
+original interval proves the assertion. The measures
+vanish in the limit below \(m\) by \eqref{sunrate:gap}.
+
+Changing variables in the inner integral gives
+\[
+   \int f\,\dd\rho=2\pi\int_0^{2m} f''(s)G(s)\,\dd s ,
+   \qquad G(s)=\int_{[m,s]} E^{-1}\mu(\dd E).
+\]
+Thus \(G''=\rho/(2\pi)\) as distributions. Since \(G\)
+vanishes below \(m\), it agrees almost everywhere with
+\(\int(s-r)_+\,\rho(\dd r)/(2\pi)\), there being no
+affine ambiguity. Taking one distributional derivative
+proves \eqref{particles:measure}. Finally
+Theorem~\ref{rshell:count} and continuity of the
+distribution function of \(\mu\) imply
+\(\rho(\{m\})\ge1\), by letting \(R\) decrease to
+\(m\) in \eqref{rshell:lower} and using
+\eqref{particles:measure}.
+
+\subsection{The higher counts}
+\label{particles:higher}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{particles:theorem}]
+Fix \(k\ge1\) and \(R_0<(k+1)m\). For a section \(X\)
+as in the theorem let \(A=A_X\), \(l=\min(v,w)\).
+Take a reference square \(Y\) of side
+\[
+   b_0=\min\big((\log A)^2,\sqrt{l\log A}\big),\qquad
+   D=\lfloor\sqrt{b_0\log A}\rfloor .
+\]
+Both sections are suitable and \(A_Y=A^{o(1)}\).
+In \eqref{particles:binomial} divide by \(A^k\).
+For \(h<k\) the terms vanish. Indeed on bounded total
+energy intervals the reference counts are \(A^{o(1)}\)
+by \eqref{sunrate:count}, and the remaining tails are
+negligible by \eqref{particles:step}. The coefficient
+for \(h=k\) tends to \(1/k!\) since \(A/A_Y\to\infty\).
+
+Take the indicator at \(0<R<R_0\). For the surviving
+term with \(k\) levels each energy can be restricted
+to a fixed compact subset of \((0,2m)\). In fact all
+energies are at least \(m-o(1)\) by \eqref{sunrate:gap}.
+For total energy at most \(R_0\), each one is at most
+\(R_0-(k-1)m+o(1)<2m\). Higher totals contribute
+\(o(1)\) by the same tails. On this compact set
+Lemma~\ref{particles:limit} gives product convergence,
+and the limiting product has zero mass on the boundary
+of the total-energy constraint by \eqref{particles:measure}.
+Using \eqref{particles:step} with arbitrarily small fixed
+separation thus gives the right side of
+\eqref{particles:law} for the smoothed count.
+Bracketing the unsmoothed count by tests at \(R\pm\delta\)
+and then letting \(\delta\) decrease yields the same
+limit, using again continuity and \eqref{particles:step}.
+The single ground entry contributes \(A^{-k}\).
+This proves the counting formula. Its strict positivity
+above \(km\) follows by taking each energy just above
+\(m\), and the last assertion follows from the isolated
+atom at \(m\).
+\end{proof}

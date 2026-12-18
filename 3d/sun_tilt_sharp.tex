@@ -1,0 +1,309 @@
+\section{Sharpness of the high momentum bound}
+\label{sunsharpcone:section}
+
+The asymptotic slope in
+Theorem~\ref{suntiltcone:bound} is sharp in every spatial
+direction. We prove this by locating transfer eigenvalues
+with their translation characters, using the local
+observation of Section~\ref{sunband:section}.
+
+\begin{theorem}\label{sunsharpcone:rank}
+Use \(E_i,P_i\) of Theorem~\ref{suntiltcone:bound} on
+a pure Wilson section of periods \(v,w\). Let
+\(K\subset(0,\infty)^2\) be compact. If
+\(\Omega\subset\R\times\R^2\) is open and contains a
+point \((e,p)\) with \(e>|p|\), there is \(c>0\)
+such that for sufficiently large \(M\), uniformly
+over \((v,w)\in K\),
+\begin{equation}\label{sunsharpcone:count}
+     \#\{i:(E_i/M,P_i/M)\in\Omega\}\ \ge\ c\, v w M^2 .
+\end{equation}
+Consequently on every fixed section the set of finite
+limits of such rescaled pairs as \(M\to\infty\) is
+exactly \(e\ge|p|\). For \(t>0\) the series
+\(\sum_i e^{-tE_i+h\cdot P_i}\) converges if
+\(|h|<t\) and diverges if \(|h|>t\).
+\end{theorem}
+
+\begin{proof}
+\para{Spatial sections and their approximations}
+We first describe the choice of scales. Take
+\(x_0=M^{-1/(2-3/256)}\) and a dyadic integer \(H_*\)
+between \(x_0^{-1/20}\) and \(2x_0^{-1/20}\).
+Round \(v/x_0^2,w/x_0^2\) to the nearest multiples
+\(N_1,N_2\) of \(2H_*\). Put
+\[
+ x^2=\sqrt{vw/(N_1 N_2)},\quad
+ c=v/(N_1 x^2),\quad c^{-1}=w/(N_2 x^2).
+\]
+Then \(c=1+o(1)\) and \(x/x_0\to1\) uniformly on
+\(K\). The dyadic \(H_0\) with
+\(x^{-1/20}\le H_0<2x^{-1/20}\) divides both sides for
+large \(M\). Take \(d\) to be the nearest even integer
+to \(1/(x^2 M)\) and put \(\rho=x^2 d\).
+Thus \(x^{-1/128}\le d\le x^{-1/64}\),
+\(\rho M\to1\), and \(N_1 N_2/d^2=vw/\rho^2\).
+
+For each fixed choice first send the bare spacing to
+zero by the pairs of rectangular steps in the proof
+of Theorem~\ref{puasp:theorem}, with final coupling
+\(x\). Denote the products of the dilations by
+\[
+              (A_{1,n},A_{2,n},A_n)
+              =(c_n A_n,c_n^{-1}A_n,A_n)
+\]
+where \(c_n\to c\), \(A_n\to\infty\), and the bare
+Wilson coupling squared is \(x^2/A_n\).
+We may arrange \(|c_n-c|\le x\). The spatial periods
+in microscopic units are \(N_i A_{i,n}\), so the
+scaled periods tend to the desired \(v,w\). The time
+direction has product \(A_n\). Use time periods
+\(N_3 A_n\) with \(H_0\mid N_3\) arbitrarily large.
+All positive ordered relative powers therefore have
+the limits of Section~\ref{sunentropy:section}. In
+addition the limiting characters for translations
+of \(m_1,m_2\) final-grid steps are precisely those in
+\eqref{suntiltcone:joint} at shifts
+\((m_1/N_1,m_2/N_2)\). Indeed the traces at all
+these fractions converge by that formula, using the
+divisibility of the respective spatial sides.
+
+For simultaneous rational shifts \(\theta,\psi\),
+periods \((a,\theta b,\psi c'),(0,b,0),(0,0,c')\)
+require just \(a,b,c'\) integral and
+\(\theta b,\psi c'\) integral. The proof of
+Lemma~\ref{suntiltcone:tube} gives the same limit
+on this grid. In each time direction the integer basis
+operations are determined by the rational row, the
+projected duration is integral on the indicated grid
+and the translation and spatial quotient are independent
+of that duration. The rectangular bound in the proof
+is therefore unchanged. The resulting separate Lipschitz
+bounds permit rounding each length to the subgrid of
+common divisibility without changing the limit.
+This also explains why no approximate control of
+characters of increasing denominators is required
+in the cutoff limit at fixed \(M\).
+
+\para{Displaced pairs and the projection estimate}
+Use \(X_z\) of Section~\ref{sunband:observation} with
+fixed \(\Lambda\ge1\) on the retained grid and the
+translation-covariant conditional lifts to the bare
+lattice. If \(s\ge4\) is an integer and \(m\in\Z^2\)
+has \(m/d\to u\in\R^2\), one has
+\begin{equation}\label{sunsharpcone:pair}
+ \E X_0 X_{(m,sd)}\longrightarrow C_\Lambda(s,u)
+                                  \qquad(M\to\infty).
+\end{equation}
+The estimate is uniform in the cutoff sequence just
+chosen and sufficiently large time period. The right
+side is the same Gaussian expectation as in
+\eqref{sunband:pair} with the cross covariance per
+color replaced by
+\[
+ G(s,u)=\left(\int\chi\right)^2
+               \partial_s^2\frac1{4\pi\sqrt{s^2+|u|^2}}
+       =\frac{(\int\chi)^2}{2(2\pi)^2}
+            \int_{\R^2}|p| e^{-s|p|+i p\cdot u}\,\dd^2p .
+\]
+Indeed the continuum projection calculation of
+Section~\ref{sunlight:gaussian} applies to the spatially
+translated profile as well. The radial averages use
+the harmonic mean-value identity on the separated balls.
+The last integral follows by Fourier transforming the
+Newton kernel in the spatial plane, or by integrating
+the third momentum in its Fourier representation first.
+In particular
+\begin{equation}\label{sunsharpcone:wick}
+    C_\Lambda(s,u)\longrightarrow 2m_H G(s,u)^2
+       \quad(\Lambda\to\infty),\qquad m_H=\dim H .
+\end{equation}
+
+We give the details of the changes to the pressure
+estimates of Section~\ref{sunband:section}. The uniform
+short-term bounds used there hold by
+Lemma~\ref{puasp:step}, with the geometric-mean
+coupling. A retained center has a read margin of at
+most \(C_L A_n\) in bare time beyond its plaquette
+profile by \eqref{puasp:shape}. The orientation choices
+and predictors retain time reflection and grid translation
+symmetry. The retained metric has the same uniform first
+moments, tail bound and lower bound. At zero momentum
+it differs from identity by \(o(1)\) uniformly, by
+\eqref{puasp:metric} and \(c_n=1+o(1)\). Thus
+\eqref{sunlight:metric} still holds, now with the
+additional error \(O(|c_n-1|)\). The variance proof
+there applies to each fixed translate in units of \(d\),
+also to a converging sequence of translates by the
+direct \(L^2\) bound. For the tilted comparison at
+displacement \(m\), leave a margin
+\((s+|u|+10)d\) in each placement cell and space the
+placements by twice that margin rounded up. The cost
+after division by their number is still at most
+\(C_{s,u} d^3(\mathcal P_l/H_0+x^{1/10})=o(1)\).
+All linearization, deletion and regularization bounds
+use only the uniform kernel estimates just given and
+the same open coordinate trees on the retained grid.
+This proves \eqref{sunsharpcone:pair} by the two signs
+of the tilt.
+
+For the list \(\mathcal I\) of
+Lemma~\ref{sunband:projection} use all the spatial
+\(H_0\)-squares of this rectangle. Now its size is
+\(n_{\mathcal I}\asymp N_1 N_2/d^2\). The proof of
+\eqref{sunband:projected} applies literally with
+\(N_1 N_2\) instead of the spatial square count in
+the volume. In fact the covariance bound on the stack
+uses the direct metric, disjointness of the reads on
+the retained grid and the norm of the projection.
+The deletion rank, open Gaussian comparison for the
+diagonal blocks and mean bound are unchanged by the
+same local estimates. Hence the bound holds with this
+\(n_{\mathcal I}\), uniformly in all the stated parameters
+except the fixed \(\Lambda\).
+
+\para{Positive measures in the continuum spectrum}
+Use the vectors of \eqref{sunband:moment}, denoting
+them here by \(z_i\) for spatial centers \(i\) and by
+\(z_0\) for a reference center. The microscopic slab
+scale is \(D=d A_n\). These vectors are spatial
+translates of one another by the corresponding bare
+translations, since the retained grid shifts correspond
+to \(A_{1,n},A_{2,n}\) bare steps and the positive
+vacuum vector is invariant. Thus for each integer
+\(j'\ge0\) the moment with two centers separated by
+\(m\) has the joint spectral expansion of \(z_0\)
+with transfer power \(\widehat T^{j'D}\) and this
+spatial translation. The sign of the translation
+may be fixed by choosing the sign convention on
+the momenta. Taking \(N_3\to\infty\) first is exactly
+\eqref{sunband:moment}. In particular
+\[
+         \|z_0\|^2=C_\Lambda(4,0)+o(1)
+\]
+as \(M\to\infty\), uniformly in the microscopic depth.
+
+At fixed \(M,\Lambda,v,w\) let \(n\to\infty\). Take a
+subsequence on which the squared coefficients of \(z_0\)
+on simultaneous eigenvectors converge at every retained
+positive index. At each such index the two one-grid-step
+phases can also be taken constant on a tail, since they
+belong to finite sets. On a limiting eigenspace the
+multiset of phase pairs is the multiset from
+\eqref{suntiltcone:joint} restricted to these shifts,
+by extracting each distinct transfer power and Fourier
+inversion on the two finite cyclic groups. Hence we
+can assign the limiting squared coefficients \(w_i\)
+to the corresponding \(E_i,P_i\), with any order
+among identical phases and equal energies.
+They satisfy
+\[
+                       \sum_i w_i\le C_\Lambda(4,0)+o(1) .
+\]
+After multiplying by at least one power of
+\(\widehat T^D\) no tail is lost. Indeed the neglected
+sum has absolute value at most the total squared norm
+times the first omitted power, tending uniformly to
+zero as the index cutoff grows at fixed \(M\), by the
+ordinary trace bound.
+
+Put
+\[
+               \nu_{M,\Lambda}
+                 =\sum_i w_i e^{-\rho E_i}
+                            \delta_{(\rho E_i,\rho P_i)} .
+\]
+Here the dependence on the section and on the chosen
+subsequence is allowed. The measures are tight as
+\(M\to\infty\). The energy tails use the factor
+\(e^{-\rho E_i}\), and
+\eqref{suntiltcone:box} bounds \(|\rho P_i|\) by
+\(2\rho E_i+O_K(\rho)\). For integer \(j'\ge0\)
+and real \(u\) take \(m\) with \(m/d\to u\). Then
+\[
+ e^{2\pi i(k_i m_1/N_1+l_i m_2/N_2)}
+  =\exp\{i\rho P_i\cdot(c m_1/d,c^{-1}m_2/d)\}.
+\]
+Thus for each weak limit \(\nu_\Lambda\),
+\[
+          \int e^{-j'e+i p\cdot u}\,\dd\nu_\Lambda(e,p)
+                                = C_\Lambda(5+j',u).
+\]
+Tightness permits replacing the argument on the right
+of the phase identity by \(u\) in the limit.
+
+The masses and tail bounds for these limiting measures
+are uniform as \(\Lambda\to\infty\) by
+\eqref{sunsharpcone:wick} at \((4,0)\). By that same
+formula their only possible limiting measure is the
+image under
+\[
+          (p_1,p_2)\mapsto(|p_1|+|p_2|,p_1+p_2)
+                         \quad(p_1,p_2\in\R^2)
+\]
+of
+\[
+       \frac{2m_H(\int\chi)^4}{4(2\pi)^4}
+       |p_1||p_2| e^{-5(|p_1|+|p_2|)}
+                               \,\dd^2 p_1\,\dd^2 p_2 .
+\]
+Indeed its indicated transforms have those limits.
+They determine the measure by polynomial approximation
+in \(e^{-e}\in[0,1]\) and Fourier uniqueness in \(p\).
+The image measure charges every open ball about a
+strictly timelike point. Such a point is obtained by
+choosing two vectors with the prescribed sum and
+prescribed sum of lengths, both nonzero. Continuity
+of the map then gives an open preimage with positive
+density.
+
+\para{From spectral weight to rank}
+Choose a closed ball \(J\) with positive radius inside
+the strictly timelike part of \(\Omega\), and a smaller
+open concentric ball. By the preceding limits, for
+sufficiently large fixed \(\Lambda\) and then all large
+\(M\) the smaller ball has \(\nu_{M,\Lambda}\)-mass
+bounded below by a positive constant, uniformly for
+the sections and extractions. For example use a
+nonnegative continuous bump in the smaller ball with
+positive integral against the image measure. Failure
+would give successive weak limits contradicting that
+integral.
+
+At a fixed such section and \(M\) only finitely many
+indices contribute to the smaller ball. Take their
+corresponding microscopic eigenvectors along the
+chosen subsequence and project onto their complex
+span and its complex conjugate. Call this projection
+\(R_n\). It is real and commutes with the two grid
+translations, since the vectors were selected in a
+simultaneous eigenbasis. Its rank is at most twice
+the number of limiting indices in the smaller ball.
+The squared projection of \(z_0\) is bounded below
+by a positive constant for sufficiently late \(n\),
+by convergence of the finitely many coefficients
+and \(e^{-\rho E_i}\le1\). All \(z_i\) have this same
+bound by translation. Applying the Gram matrix
+argument of \eqref{sunband:rank} with \(R_n\) gives
+\[
+             \operatorname{rank}R_n\ \ge\
+                  c' n_{\mathcal I}\ \ge\ c'' v w M^2 .
+\]
+In detail the projected Gram matrix has trace at least
+\(c n_{\mathcal I}\), is bounded by the full Gram matrix,
+and its range projection tests the latter with upper
+bound \(C_\Lambda'\operatorname{rank}R_n+o(n_{\mathcal I})\)
+by \eqref{sunband:projected}. This gives the claim.
+Since \(\rho M\to1\), all the selected limiting
+indices lie in \(\Omega\) in the normalization of
+\eqref{sunsharpcone:count}. This proves the count.
+
+Taking a sequence of balls also gives all the boundary
+points of the closed forward cone as limits. The reverse
+inclusion follows from \eqref{suntiltcone:box} by sending
+\(\varepsilon\) to zero. When \(|h|>t\) there is a
+strictly timelike ball where \(h\cdot p-t e>0\) with
+a positive margin. The corresponding terms of the
+series grow without bound. Convergence inside the
+stated domain is Theorem~\ref{suntiltcone:bound}.
+\end{proof}

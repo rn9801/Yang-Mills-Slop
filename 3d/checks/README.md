@@ -36,3 +36,5 @@ These calculations check specific finite identities and sign conventions. The gr
 | `pure_aspect`, `pure_aspect_four`, `pure_graph` | Rectangular gauge and scalar filters, and enumeration of bounded-slope separating surfaces on small binary masks |
 | `magclass` | Exact noncommuting frame expansions and stationary response through sixth order |
 | `magnetic`, `harper` | Charged spin from Wilson plaquettes, the scalar source derivative, and an open magnetic strip compared with a heat integral |
+| `charge_band` | Gauge covariance, global charge, the determinant energy measure and exact Gaussian moments at three ranks |
+| `sun_particles` | Rotated periods, a free Bose sum and Bernstein inversion in the conditional counting argument |

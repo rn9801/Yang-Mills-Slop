@@ -1,0 +1,331 @@
+\section{A mass window in every nonzero global charge}
+\label{chargewin:section}
+
+Corollary~\ref{suncond:baryon} gives a common lower bound
+in the sectors of nonzero phase charge. We now give upper
+bounds at the same physical scale. Unlike a proof of
+nonvanishing at a very fine resolution, these bounds
+distinguish the Higgs scale from the ultraviolet cutoff.
+Write \(d=q-1\) in this section only.
+
+\begin{theorem}\label{chargewin:thm}
+Use \(q>2\) and the small-parameter choices of
+Theorem~\ref{magnetic:main}. Take the enlargement in
+Corollary~\ref{suncond:baryon} including the bounded terminal
+generators. For every fixed integer \(k\ne0\), every open
+interval in \((|k|d,\infty)\) meets the spectrum of
+\(\mathsf H_{\rm ext}/r\) on \(\mathcal H_{kq}\) for
+all sufficiently small \(g\). The choice of smallness
+can depend on the interval and on \(k\). In particular
+in physical units the bottom \(m_{kq}\) in that sector
+satisfies
+\[
+       c\le \liminf_{g\downarrow0} m_{kq}/M
+          \le \limsup_{g\downarrow0} m_{kq}/M \le |k|(q-1)
+\]
+for every choice of the indicated limits.
+\end{theorem}
+
+The space contains observations at a fixed resolution
+for each value of the parameters. The result gives
+no claim of an isolated particle or of a lower bound
+with constant \(|k|(q-1)\).
+
+\subsection{A transported determinant}
+
+Take \(k>0\), using complex conjugation for the other sign.
+Choose real nonnegative smooth compactly supported functions
+\(\phi\) on \(\R^2\) and \(\psi\) on \((1,2)\), both of
+positive integral. Set
+\[
+ f_l(z,t)=\phi(z-l e_1)\psi(t),\quad l=1,\ldots,d .
+\]
+Use the terminal grid. Take a continuous function \(\chi\)
+valued in \([0,1]\), equal to one on \([1/2,2]\) and
+supported in \([1/4,4]\). Write
+\[
+  n_x=\chi(|h_x|/r) h_x/|h_x|,\qquad
+  w_x=(I-n_x n_x^*)U_{x,x+e_1}n_{x+e_1},
+\]
+with \(n_x=0\) at zero. Take a common root \(o\) at a
+time nearest to \(3/(2r)\) and spatial origin. Use fixed
+coordinate paths \(\gamma_x\) from \(o\) to \(x\), staying
+in the coordinate box of their endpoints. Form
+\[
+      Z_l=\frac{r^3}{g\sqrt r}\sum_x
+                 f_l(rx) U(\gamma_x) w_x,\qquad
+      P_g=\det[n_o,\,[Z_1]_R,\ldots,[Z_d]_R]^k ,
+                 \qquad R=g^{-1/(1000dk)} ,
+\]
+where \([v]_R\) denotes Euclidean projection onto the
+closed ball of radius \(R\). Under global multiplication
+of the Higgs field by \(e^{i\theta}\), \(P_g\) transforms
+by \(e^{ikq\theta}\). The columns transform by the gauge
+at the root and \(\det U=1\). The probe is continuous on
+the compactified site spaces and bounded by \(g^{-1/1000}\).
+It qualifies in \eqref{sunlight:word}, since its cone
+is in times above two for small \(g\).
+
+\subsection{Conditional comparison in a finite set of tiles}
+
+Define the following linear complex columns
+\(\widehat Z_l\) in \(\C^d\). Let \((B,u)/g\) be
+the real centered Gaussian with covariance \(A(I)^{-1}\),
+the inverse in \eqref{sunheavy:coerc} at trivial residual
+field, at the given microscopic depth on the infinite
+terminal grid. Use the formula for \(Z_l\), replacing
+\(U(\gamma_x)w_x\) by the last \(d\) components of
+\(B_{x,1}e\). Put \(P_g^0=\det[\widehat Z_1,\ldots,
+\widehat Z_d]^k\), with no projection.
+
+For fixed \(s\ge0\), let \(m_s\) be a nonnegative
+integer with \(r m_s\to s\). The comparison we need is
+\begin{equation}\label{chargewin:pair}
+   \E[(\Theta P_g)\tau_{m_s}P_g]
+      =\E_{\rm Gauss}[(\Theta P_g^0)\tau_{m_s}P_g^0]+o(1).
+\end{equation}
+Here as in \eqref{magpair:pair} take the dyadic
+thermodynamic upper limit of the absolute difference
+uniformly in the microscopic depth. The notation
+\(\Theta\) conjugates the value and reflects all reads.
+Only spatial bonds are used for the linear columns.
+The cone identity \eqref{sunlight:cones} identifies the
+left side with the desired pairing of lifts.
+
+\begin{proof}[Proof of \eqref{chargewin:pair}]
+Apply \eqref{shearflow:lift} to the real or imaginary
+part \(W\) of the product on the left, using a dyadic
+tile side \(M_0\asymp r^{-4}\) and \(u=\pm g^{1/3}\)
+for the tilt. The supports are inside one box of
+diameter \(O_s(1/r)\) in that tile. Use no further
+pure measurements. The proof of the lift only needs
+the cone margin and the divisibility there, here
+with \(B=1\) and \(M_0^3=O(r^{-12})\). Indeed use
+the same \(A\asymp g^{-90}\), divisible by \(4M_0\),
+and \(M_0^3\le C g^{-6}\). We have
+\(\|W\|_\infty\le g^{-1/500}\), so the quadratic
+error divided by the tilt tends to zero.
+
+Condition on \(V\) in \(J\). Use \eqref{sunheavy:M}
+with \(X=gM(V)Z\). On the normalized product of
+Gaussian balls, the tilt \eqref{sunheavy:tilt} and
+the matrix error cost at most \(C g^{9/10}\) per
+site. In the numerator the no-flag indicator may
+be dropped since every tilted factor is positive.
+In the denominator its deletion costs less than
+any power per site by the argument after
+\eqref{sunheavy:tilt}, valid also at this polynomial
+volume. Thus at cost at most \(C g^{9/10} M_0^3\)
+in the logarithm per tile we may upper bound by
+the integral of the product on the independent balls
+alone. Dividing the cost by \(g^{1/3}\) gives \(o(1)\).
+The matrix polynomial has read radius at most
+\(r^{-3}\). The resulting tile factors are independent
+given \(V\). We next show that each expectation of
+\(W\) in this product differs from the corresponding
+Gaussian expectation in \eqref{chargewin:pair} by
+\(o(1)\), uniformly in the conditioning.
+
+Work in the frame \eqref{sunheavy:chart} and on one
+tile put the residual variables in an axial gauge
+on a box of radius \(4r^{-3}\) about the reads.
+All residual links there differ from identity by at
+most \(C r^{-6} t_g\), by expressing each axial link
+by transported plaquettes on its tree rectangle.
+The change of frame on \(Z\) is orthogonal on each
+block and preserves the product of balls. The two
+root determinants need no choice of frame in common
+outside this box.
+
+The marked region of rows of \(M(V)\) can now be
+replaced by the same rows of \(M(I)\) acting on the
+same random inputs. For detail, between these rows
+and all the columns reached by their paths the
+change of \(A\) has operator norm at most
+\(\mathcal P r^{-6}t_g\), by the row and column
+derivative sums from \eqref{sunheavy:coerc}. Localize
+this estimate to the enlarged box by compressing both
+matrices there. All the paths in the required powers
+fit, and both compressed \(I-A/C_0\) have norm at
+most one. Telescope one changed factor at a time.
+There are at most \((n_0+1)^2\) such positions including
+the sum over powers. The Euclidean norm of \(Z\) in
+the box is at most \(C r^{-20-9/2}\). Thus the change
+of any relevant component of \(X/g\) is at most
+\(\mathcal P r^{-36}t_g\).
+
+On the balls \(n_x=e\) and \(|B|\le g r^{-27}\).
+The difference of \(w_x\) from \((I-ee^*)B_{x,1}e\)
+is at most \(C g^2 r^{-54}\). Each path transport
+differs from identity by at most
+\(C_s r^{-1}(g r^{-27}+r^{-6}t_g)\). These assertions
+also hold in the reflected placements using the
+corresponding oriented bonds. The reversal formula
+following \eqref{odd:coset} changes the linear
+reversal at \(I\) only by \(O(r^{-6}t_g |B|)\).
+Since \(r^3\sum|f_l(rx)|\le C\), the error for each
+column padded by an initial zero component is at most
+\[
+               C_s\mathcal P r^{-60}(t_g+g)
+                                    \le C_s g^{1/2}.
+\]
+Projection onto the ball is nonexpanding. Multilinearity
+and the bounds on \(R\) imply an \(o(1)\) error also
+for the product of the two \(k\)-th powers. For the
+linear columns in this product we may now restore
+the unrestricted standard Gaussian inputs. There
+are at most \(C_s r^{-9}\) input blocks, each with
+excluded probability at most \(C\exp(-c r^{-40})\).
+The cost against \(g^{-1/500}\) still tends to zero.
+
+By locality we may realize the inputs on the infinite
+grid. Estimate \eqref{sunheavy:M} there allows replacement
+of the polynomial by \(A(I)^{-1/2}\) in this coupling of
+Gaussian columns. Indeed the coefficient vector testing
+\(B/g\) has squared norm \(O(r^2)\), so the error in
+mean square is \(O(r^2 e^{-c b})\). The column variances
+are bounded by \eqref{sunheavy:coerc}. All fixed higher
+moments are therefore bounded and the clipping at \(R\)
+can be removed in the expectation with \(o(1)\) error
+by Hölder's inequality. The uncut Gaussian calculation
+is the same on every reflected tile by the signed axis
+symmetry of \(A(I)\), using the reflected linear columns.
+This proves the asserted conditional comparison.
+
+The normalized logarithm on the right of
+\eqref{shearflow:lift} is consequently bounded above
+by \(u\) times the corresponding real or imaginary
+part of the Gaussian answer, plus \(o(|u|)\).
+Indeed use \(\log(1+u a)\le u a\) per independent
+tile and then the uniform estimate before integrating
+the residual links. Take both signs of the tilt to
+prove \eqref{chargewin:pair}.
+\end{proof}
+
+\subsection{The invariant determinant and its energy law}
+
+At \(V=I\) the off-diagonal components in the linear
+column form a complex fundamental of the residual group.
+A combined phase transformation preserving the vacuum
+acts on these components by a common complex phase,
+and fixes \(u\) and the diagonal link component.
+Consequently their Gaussian unconjugated covariances
+are zero. Their conjugated covariance is a scalar matrix
+in color by the irreducibility of the fundamental.
+Each complex component has two real coordinates of
+unit metric by the isometry in Lemma~\ref{magfp:symbol}.
+
+In the charged bond components we have on compact
+sets of momenta \(p\in\R^3\)
+\begin{equation}\label{chargewin:symbol}
+        r^2 A(I)^{-1}(r p)
+          \longrightarrow\frac{I+p p^t}{1+|p|^2}
+\end{equation}
+per real color. Indeed restrict the Hessian in the
+proof of Lemma~\ref{magfp:symbol} to the unitary slice
+before adding the gauge fixing square. At zero curvature
+this removes the divergence square and leaves the
+symbol \(r^2[(1+|p|^2)I-p p^t]\) through weight two.
+There is no charged scalar in this slice. The remainder
+is \(o(r^2)\) uniformly in the depth, and
+\eqref{sunheavy:coerc} allows inversion and gives a
+global bound on the rescaled inverse. This argument
+uses the real symbol on complexifying the real
+coordinates, so the complex covariance of a column
+has a further factor two.
+
+Let \(E(p)=\sqrt{1+|p|^2}\) for \(p\in\R^2\) and define
+\begin{align}
+ \dd\beta(p)&=\frac{1+p_1^2}{E(p)}
+           |\widehat\phi(p)|^2
+        \left(\int\psi(t)e^{-tE(p)}\,\dd t\right)^2
+                                 \frac{\dd^2p}{(2\pi)^2},\notag\\
+ C_{ab}(s)&=\int e^{-sE(p)+i(b-a)p_1}\,\dd\beta(p).
+                                             \label{chargewin:matrix}
+\end{align}
+The reflected covariance between columns \(a,b\)
+of one color tends to \(C_{ab}(s)\). In the Fourier
+integral the volume rescaling contributes \(r^3\),
+the two factors \(1/\sqrt r\) give \(r^{-1}\), and
+the inverse contributes \(r^{-2}\). The sampled transforms
+\(r^3\sum_x f_l(rx)e^{-i r p\cdot x}\) converge on
+compacts to the ordinary transforms and are bounded
+by \(C_N(1+|p|)^{-N}\) for every fixed \(N\) on the
+rescaled reciprocal cube by repeated differences.
+Thus \eqref{chargewin:symbol} gives convergence by
+domination. Integrate the third momentum using
+\(e^{-E |t|}/(2E)\) and take the spatial \(11\)
+entry. The two reflection times add, giving
+\eqref{chargewin:matrix} including the factor two.
+
+There is a constant \(c_{d,k}>0\), independent of
+\(s\), such that
+\begin{equation}\label{chargewin:limit}
+     \lim_{g\downarrow0}\E[(\Theta P_g)\tau_{m_s}P_g]
+                       =c_{d,k}\det C(s)^k
+\end{equation}
+on every indicated hierarchy. Indeed only cross
+contractions can survive in the complex Gaussian
+pairing. For a standard complex \(d\) by \(d\) Gaussian
+matrix \(Z\) with independent entries of variance one,
+the matrices \(\bar Z\) and \(Z C(s)\) have exactly
+the required cross contractions. Thus the constant
+is \(\E|\det Z|^{2k}>0\). This calculation uses
+neither factorization of matrix entries in the
+original theory nor any approximation of its operator
+spectrum by Gaussian eigenvalues.
+
+\begin{proof}[Proof of Theorem~\ref{chargewin:thm}]
+By expanding two determinants and permuting the integration
+variables,
+\begin{equation}\label{chargewin:vandermonde}
+ \det C(s)=\frac1{d!}\int
+  \prod_{a<b}|e^{i p_{a,1}}-e^{i p_{b,1}}|^2
+                    \prod_{a=1}^d e^{-s E(p_a)}\,\dd\beta(p_a).
+\end{equation}
+Thus \eqref{chargewin:limit} is the Laplace transform
+of a positive finite measure \(\zeta\) given by \(k\)
+independent copies of this formula, pushing forward
+by the sum of all \(kd\) energies, and multiplying by
+\(c_{d,k}\). Its support is \([kd,\infty)\). Indeed
+the energy sum is continuous with that range, and
+the densities are positive on a dense open set.
+For \(\widehat\phi\) this follows by real analyticity
+and its value at zero. The Vandermonde factors exclude
+only closed sets of empty interior.
+
+Take \(m_s=s\lfloor1/r\rfloor\) for nonnegative
+integers \(s\). The spectral measure of the lifted
+\(P_g\) under \(\exp(-\lfloor1/r\rfloor\mathsf H_{\rm ext})\)
+is a finite positive measure on the unit interval.
+Its moments, including its mass, tend to those of the
+image of \(\zeta\) by \(E\mapsto e^{-E}\) by
+\eqref{chargewin:limit}. Polynomial approximation gives
+weak convergence. Since \(r\lfloor1/r\rfloor\to1\),
+the measures for \(\mathsf H_{\rm ext}/r\) converge
+vaguely to \(\zeta\) on the finite energy half-line.
+Any nonempty open interval above \(kd\) therefore
+has positive mass eventually, uniformly by the same
+argument along arbitrary sequences. This vector has
+charge \(kq\). The lower bound is
+\eqref{suncond:chargedgap}, and \(r/\ell=M\) gives
+the claimed physical units.
+\end{proof}
+
+In fact the limiting measure of these probes satisfies
+\[
+       \zeta([kd,kd+\eta])\sim C_{d,k,\phi,\psi}
+                       \eta^{k d(d+1)/2}\qquad(\eta\downarrow0)
+\]
+with a strictly positive finite coefficient. Set
+\(p_a=\sqrt\eta\,z_a\) in every copy of
+\eqref{chargewin:vandermonde}. The integration region
+is bounded after rescaling and tends up to a null
+boundary to the ball \(\sum |z_a|^2\le2\). The volume
+gives \(\eta^{kd}\) and each pair in a Vandermonde
+factor contributes a power of \(\eta\) times a factor
+tending uniformly there to \((z_{a,1}-z_{b,1})^2\).
+The remaining density at zero is positive. This proves
+the equivalent. It is a statement about the limit of
+these particular spectral measures, allowing additional
+lower states with vanishing weight in these probes.

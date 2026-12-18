@@ -1,0 +1,81 @@
+\begin{corollary}\label{sharpcont:upper}
+With $\alpha$ and $b_n$ as in Proposition~\ref{sharpcont:bound},
+for all $n\ge0$ the complementary upper bound is
+\[
+      \frac{m_n}{M}\le
+       b_n+C_L \delta_g ,
+\]
+with $\delta_g$ as in Theorem~\ref{mass:thm}.
+\end{corollary}
+\begin{proof}
+Write $r=r_*$ and use the channel $i$ with $\alpha_i=\alpha$ in the
+proof of Theorem~\ref{mass:thm}. Put $h=r_n$,
+$\omega=2\operatorname{arsinh}(\alpha_i h/2)$ and
+$j_0=\lceil1/h\rceil$. Take the same real spatial
+profile $w$ and time profile $\chi$, evaluated on
+the bare lattice, at spatial link midpoints in the
+current case. Let $v_{n,i,b}$ be the corresponding
+centered positive-time lattice vector, with the
+same source normalization as in \eqref{setup:operators}.
+For $j=0,j_0$ consider
+\[
+     Q_{n,i,b}(j)=
+       \frac{(v_{n,i,b},T_n^j v_{n,i,b})_n}{D_i b^2}.
+\]
+The supports of the reflected pair are disjoint,
+so contacts have no effect. All translated tests have
+uniformly bounded scaled norms and the combined
+support size is at most $C b^2r^{-3}$. Hence
+\eqref{int:response} bounds the normalized error from
+the bare tree expression by $C_L\delta_g$ uniformly
+in $n,b$.
+
+In the variables $y=rX$ the mesh is $h$. For native
+momentum $p$ put $k_j=2\sin(p_j/2)$ and $\Delta=|k|^2$. After
+division by $D_i$, the tree expression is the pairing
+with volume weight $h^3$ and respective lattice
+multipliers
+\[
+       \frac{1}{\Delta/h^2+\alpha_O^2},
+       \qquad
+       \frac{1+k_1^2/h^2}{\Delta/h^2+1}.
+\]
+Indeed in native variables the two prefactors of
+the bare inverse are $4g_n^{-2}a_n^4 h^2$ and
+$g_n^{-2}a_n^2 h^4$ from the corresponding linear
+forces. Dividing by $D_i$ gives $h^5$ in both cases,
+and the displayed multipliers are $h^2$ times
+the respective bare inverse components.
+
+At each fixed $n$ let $b\to\infty$. The bare inverse
+is absolutely summable. For each spatial displacement
+the product of the two spatial profiles summed with
+factor $(h/b)^2$ tends to $\int w^2=1$ by Riemann
+summation and is bounded uniformly in displacement
+by Cauchy--Schwarz. The common midpoint offset gives
+the same limit. Thus the spatially averaged pairing
+uses just zero spatial momentum. In time the inverse
+kernel at that momentum is
+\[
+             \frac{h^2}{2\sinh\omega}e^{-\omega|l|}
+                      \qquad(l\in\Z),
+\]
+as is checked by the second difference. It follows
+that
+\[
+ Q_{n,i,b}(j)
+  =\frac{h}{2\sinh\omega}
+     \left(h\sum_{l\in\Z}\chi(hl)e^{-\omega l}\right)^2
+          e^{-\omega j}
+             +O_L(\delta_g)+o_{b\to\infty}(1).
+\]
+The coefficient of the exponential tends to
+$A_i>0$ from Theorem~\ref{mass:thm} as $h\downarrow0$.
+It is therefore bounded away from zero uniformly
+over $0<h\le r$ for small $g_*$. The ratio of the
+pairings at $j_0$ and zero is bounded above by
+$e^{-(m_n/M)h j_0}$ and below, in the limit inferior
+as $b\to\infty$, by $e^{-\omega j_0}-C_L\delta_g$.
+Since $1\le h j_0\le 1+h$, taking logarithms gives
+the bound with a uniform constant.
+\end{proof}

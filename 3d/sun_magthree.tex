@@ -1,0 +1,151 @@
+\subsection{A connected scalar triple at the same scale}
+\label{magthree:section}
+
+\begin{corollary}\label{magthree:result}
+For each fixed positive integer \(s\), uniformly as in
+\eqref{magnetic:limit}, the third cumulant satisfies
+\begin{equation}\label{magthree:limit}
+ d^9\big\langle P(0)P(sD e_3)P(2sD e_3)\big\rangle_c
+        \ \longrightarrow\
+           \frac{6 q(q-2)c_\lambda^3}{(4\pi)^3 s^9}.
+\end{equation}
+Thus for \(q>2\) there are nonzero third cumulants
+at separations comparable with \(g^{-2}\) in terminal
+units for every sufficiently small \(g\).
+\end{corollary}
+
+\begin{proof}
+We first improve two error bounds, without changing any
+of the calculated coefficients.
+
+The error in \eqref{sunresp:conditional} is at most
+\(C g^{65}|\Lambda|\) with the same mark weights.
+Indeed in the proof of \eqref{sunheavy:cumulant} take
+the parameter disk \(|z|\le g^{-3/5}\). On the truncated
+balls the weighted exponent per anchor costs at most
+\(C g^{9/10}\) as in Lemma~\ref{shearflow:entrancemark},
+also with scalar marks by Proposition~\ref{sunresp:response}.
+The deletion induction now uses \(C g^{3/10}\) instead
+of \(4g^{2/5}\), still sufficient since its degree
+is at most \(C r^{-9}\). The Cauchy tail after 120 terms
+costs \(O(g^{363/5}|\Lambda|)\). The degree-120 Taylor
+errors cost at most \(C g^{80}\) per anchor by the same
+Cauchy radius and weighted insertion bound. Apply the
+deletion induction with a multiplier of modulus
+\(g^{-70}\) on these differences alone at \(z=1\),
+then use Cauchy's estimate. The changes of Gaussian
+moments and the removals of indicators and \(\Delta\)
+have superpolynomial accuracy as before. The proof
+works for three separated centers per tile, since
+no retained connected tuple can meet two of them.
+
+The regular errors of the pure calculation in
+Lemma~\ref{maggrade:one} and \eqref{shearflow:regular}
+can use exponent 44 in place of 40. Rerun
+Proposition~\ref{sunbridge:step} with \(p_b=44\).
+The prescribed pure entrance law has no regular error,
+and \eqref{shearflow:entrance} stays unchanged.
+The large connected tail exponent \((N_b+1)/4\) still
+exceeds \(p_b+20\), as do the Taylor and discarded-grade
+exponents there and in Lemma~\ref{maggrade:one}. The
+projected singleton bound improves since \(3-p_b/2=-19\).
+Undoing the weight \(y^{-p_b+1/16}\) gives the same
+powers relative to \(y^{p_b}\). The exponentially small
+terms absorb the fixed weight changes. The other errors
+in \eqref{shearflow:regular} cost at most
+\(C(y^{47}+y^{57}+y^{150})\) per unit volume at
+\(H_i\asymp y^{-50}\). Thus the stronger estimate holds
+also for the absolute remainder majorants on the
+restricted domain.
+
+Use the initial replacement of \eqref{magpair:replace}
+in the third cumulant. For any three pieces the offset
+selection avoids at most three intervals of length
+\(h/4\) in each coordinate. The three tiles are distinct
+by separation. Each term of the difference of centered
+moments costs at most \(C g^{68}g^{-6}\) before piece
+counts and scaling, by the product reflection bound
+also on all sublists. The count costs at most \(C_s g^{-18}\)
+and the scaling at most \(g^{-6}\). The regularity
+restrictions have superpolynomial error as before.
+This gives \(O_s(g^{20})\) for the initial replacement.
+
+At the adjacent comparison use \(A_a,H_a\) of
+Section~\ref{magpair:section} with the three centers
+and a larger fixed dyadic \(c_s\). For
+\(W=A_1 A_2 A_3-H_1 H_2 H_3\) use the same cancellation,
+sending just the two full cubic monomials to \(u,-u\),
+besides the constant sent to one. Take
+\[
+\begin{array}{c|c|c|c|c}
+ & y &\|W\|_\infty\ \text{at most}&u&\text{weight}\\ \hline
+ i=0  &g&Cg^{-27-3/10}&\pm g^{56}& g^{12}\\
+ i\ge1&y_{i-1}&C y^{-18-3/10}&\pm y^{37}&y^{10}.
+\end{array}
+\]
+At \(i=0\) apply \eqref{shearflow:lift} to \(g^8W\)
+with tilt \(g^{-8}u\), so the boundedness hypothesis
+holds without changing the product. The functional has
+norm at most one since \(|u|\) is at most the cube of
+the weight. Twice the weight pays the factor of two
+on each touched tile. On untouched tiles the value is
+exactly one. At \(i=0\) the upper bound for the logarithm
+per tile is \(C_s g^{65-6}\). At \(i\ge1\) the restriction
+and positive entrance comparison give
+\[
+      (\log 2)/N+C_s\big(g^{45}M^3+y_i^{44}(M/B_i)^3\big)
+                        \le C_s' y^{38}.
+\]
+After division by \(|u|\) the tilt errors are bounded
+by \(C g^{56-54-6/10}\) and \(C y^{37-36-6/10}\)
+respectively, besides \(C_s g^{75}/|u|\). Thus
+\(\limsup_{T\to\infty}|\langle W\rangle|
+ \le C_s y_i^{2/5}\) uniformly in the cutoff.
+
+By \eqref{magpair:step} each \(\langle A_a\rangle\)
+is \(O_s(y_i)\) in upper limit. Every incoming pair
+covariance is bounded in upper limit by a constant
+independent of \(i\), by summing the remaining pair
+comparisons through the last level and using the Gaussian
+pair bound, also with \(2s\) in place of \(s\). Thus
+replacing \(\langle A_1 A_2 A_3\rangle\) by its third
+cumulant costs at most \(C_s y_i\), by expanding the
+three subtractions. Since the \(H_a\) are centered,
+the total cost through the last step is
+\(O_s(g^{20}+x^{2/5})\).
+
+Finally compare raw moments on every sublist at the
+last level. The argument of Section~\ref{magpair:section}
+gives error \(O_s(x^{1/200})\) also for the triple.
+The supremum in the boundary loss is at most
+\(x^{-3\tau/10}\). The Taylor error for one insertion
+is multiplied by at most \(C x^{-2\tau/10}\) on the
+retained placements by the single-insertion bound and
+its Taylor comparison. The product of up to three clipped
+quadratic forms has gradient and Hessian bounded by
+\(x^{-9\tau}\), using the coefficient sums and clipping
+at \(x^{-\tau}\). Thus the Gaussian tilt error is at most
+\(C_s |u|x^{-18\tau}\) for \(u=\pm x^{1/100}\), and
+the regularization and deletion bounds use \(x^{-9\tau}\)
+in place of \(x^{-7\tau}\). The covariance replacement
+costs at most \(C_s x^{-3\tau/100}H_0^{-3/4}\) by Wick's
+formula. These changes preserve the asserted accuracy.
+The subtractions for the third cumulant consequently cost
+\(O_s(x^{1/200-2\tau/10})=o(d^{-9})\) in the comparison.
+
+In the full Gaussian cumulant the surviving contractions
+are the eight pairings forming a triangle between the
+three quadratics. Each has just one free color. Evaluate
+the three forms on constant curls after rescaling each
+cross covariance by \(d^3\). The coefficient losses are
+at most \(x^{-3\tau/100}\), absorbed by the same \(R/d\)
+and \(1/R\) errors. The component contraction is
+\(\tr(\diag(-1,-1,2)^3)=6\) and the three distances
+give the denominator \(s^3s^3(2s)^3\) in addition to
+\((4\pi)^3\). This proves \eqref{magthree:limit} by
+the limit of \(\kappa_{g,n}\) and
+\(d^9(g^{20}+x^{2/5})\to0\). Choosing the largest
+\(j\) with \(x\le x_0\) for fixed sufficiently small
+\(x_0>0\) gives the last assertion as in the proof
+of \eqref{magnetic:weight}.
+\end{proof}

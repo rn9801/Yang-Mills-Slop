@@ -1,0 +1,40 @@
+\begin{corollary}\label{magnet:point}
+Let \(T=T(g)\) satisfy \(g^\tau T\to\infty\) and
+\(g^2 T\to0\). For the original connected scalar pair of
+Theorem~\ref{sunlor:kl},
+\begin{equation}\label{magnet:pointlimit}
+         T^6\frac{r^6}{g^4}\, C_O(TX)
+                      \longrightarrow A_q |X|^{-6}
+\end{equation}
+locally uniformly with all derivatives on
+\(\R^3\setminus\{0\}\). This holds along every sequence of
+the indicated continuum limits. Moreover, at every sufficiently
+small coupling and every \(X\ne0\),
+\[
+ C_O(X)-\kappa\ \ge\
+       \frac{c g^{14}}{r^6 |X|}\exp(-C g^2 |X|).
+\]
+\end{corollary}
+
+\begin{proof}
+Use \eqref{magnetic:density} at \(\Lambda=T^{-1}\).
+To control the tail of this vague limit, fix \(a>0\).
+Choose \(j\) with \(a/(8L)\le D/T\le a/2\)
+and \(x\to0\), possible by the consecutive ratios
+in the proof of \eqref{magnetic:density} and the two
+scale assumptions. The estimate at \(s=1\) in
+\eqref{magnet:laplace}, with \(W\ge1\), gives
+\[
+ \int e^{-a u/2}\,\dd\nu_T(u)\le C_{a,L},\qquad
+    T^6(r^6/g^4)\kappa=(T/D)^6 k_D\longrightarrow0.
+\]
+Here \(\nu_T\) denotes the measure in \eqref{magnetic:density}
+at this \(\Lambda\). Thus on \(|X|\ge a\) the kernels
+\(e^{-u|X|}/(4\pi|X|)\) and all their fixed derivatives
+have uniformly integrable tails. The first claim follows
+by \eqref{sunlor:rep} and
+\(\int_0^\infty e^{-u|X|}u^4\,\dd u=24 |X|^{-5}\).
+For the lower bound retain the mass interval of
+\eqref{magnetic:weight} in \eqref{sunlor:rep} and undo
+the normalization of \(\widetilde\rho_O\).
+\end{proof}

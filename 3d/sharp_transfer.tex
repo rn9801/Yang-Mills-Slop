@@ -1,0 +1,261 @@
+\subsection{Propagating the free lattice dispersion}
+\label{sharpcont:section}
+
+A further improvement is possible using the stationary comparison
+at the finer meshes. We use only the quadratic form of this
+comparison. In particular no estimate in a nonlinear unitary
+chart on a typical configuration of the fine lattice is needed.
+
+\begin{proposition}\label{sharpcont:bound}
+Write $\alpha=\min(1,\sqrt{8\lambda})$ and define
+\[
+        b_n=\frac{2}{r_n}\operatorname{arsinh}(\alpha r_n/2).
+\]
+For the $SU(2)$ trajectory with sufficiently small $g_*$,
+the masses of Section~\ref{mass:section} satisfy
+\begin{equation}\label{sharpcont:result}
+     \frac{m_n}{M}\ge (1-g_*^{3/4})b_n\quad(n\ge0),
+     \qquad
+     \frac{m_{\rm gap}}{M}\ge (1-g_*^{3/4})\alpha .
+\end{equation}
+\end{proposition}
+
+In particular $b_n=\alpha+O(r_n^2)$ uniformly and the
+remaining loss in the continuum estimate is a power of
+$g_*$ independent of the small exponent $\nu$. We keep
+the exact free lattice dispersion up to the last step.
+
+\begin{proof}
+Write $g=g_*$, $r=r_*$ and $\epsilon'=g^{3/4}$. Use
+the notation of Lemma~\ref{int:stationary}. On level $m$
+write $C_m=H_m^{-1}$ for the covariance of the unscaled
+unmasked classical action in radial and link coordinates at
+the vacuum. For $l=m-1$ write $\widetilde H_l$ for the
+Hessian of the conditional stationary action
+$\widetilde{\mathcal S}_l$ there, and
+$\widetilde C_l=\widetilde H_l^{-1}$. These definitions
+are on tori of admissible period. Use the row norm
+\[
+  \|B\|_{\gamma}
+       =\sup_x\sum_y e^{\gamma\,d(x,y)} |B_{xy}|
+\]
+with scalar coordinate entries and periodic maximum distance
+between their sites in the native units. Set
+$\gamma_m=(1-\epsilon')b_n r_m$.
+Equations~\eqref{int:accuracy} and the exponential kernel
+bounds in its proof give, for $1\le m\le n$,
+\begin{equation}\label{sharpcont:error}
+             \|H_l-\widetilde H_l\|_{\gamma_l}
+                           \le C_L g_m^{150}.
+\end{equation}
+Indeed both Hessians have bounded row norms at a uniform
+positive exponential rate by the rooted tree estimates
+there, with two differentiated dynamical arguments and no
+external tests. The intervening constant Hessian inverse
+is the conditional inverse on the rooted slice. The
+absolute bound with no weight is $C_L g_m^{300}$.
+Use Cauchy--Schwarz between those norms since $\gamma_l$
+is smaller than half the fixed positive rate.
+
+\para{The exact linear marginal at a nonzero vacuum}
+In the order link, radius write $Q=\diag(Q_1,LQ_0)$ as in
+Section~\ref{flat:section}. We claim
+\begin{equation}\label{sharpcont:marginal}
+ \widetilde C_l=L^{-1}Q C_m Q^*
+       +\kappa^{-1}\diag(I+r_l^{-2}d'_0(d'_0)^*,I).
+\end{equation}
+Here $d'_0$ is the coarse gradient on imaginary site
+coordinates. To check the formula take the joint quadratic
+form before taking the stationary value, including its
+multiplier $L$. At this vacuum every discrepancy is
+zero. Give the fine unitary variations the names $A,u$.
+For the coarse variables first retain the unrestricted
+link variation $B$ and scalar variation $v+b$ with $v$
+real and $b$ imaginary. The derivatives of the predictors
+on these fine variables are
+\[
+       Q_1 A+d'_0\psi(A),\qquad LQ_0 u-r_l\psi(A),
+\]
+by \eqref{energy:root} and the scalar prediction
+\eqref{energy:scalar-predictor} at $h=r_m e$.
+In particular the derivative of the frame in the scalar
+row is present. The physical coarse link coordinate is
+$B+d'_0b/r_l$ by rotating the coarse scalar to the
+positive real axis. Thus if the two noise discrepancies
+are written as $N_A$ and $N_v+N_b$, the physical
+coarse variables are
+\[
+       Q_1 A+N_A+d'_0 N_b/r_l,\qquad LQ_0 u+N_v.
+\]
+The two frame derivatives have canceled.
+
+For precision, the joint form is invariant under the
+linear gauge directions of the fine sites, acting at
+the roots on the coarse variables. On the quotient,
+fine unitary coordinates with unrestricted coarse
+variations form one linear slice. The fine rooted tree
+coordinates with coarse scalar real form another.
+For the first, the imaginary variations of each fine
+scalar fix the gauge since $r_m>0$. For the second,
+the imaginary variations of the coarse scalar fix
+the root gauges since $r_l>0$, and vanishing tree
+links then fix the other gauges. The physical coarse
+coordinates just computed agree on both slices.
+The two coordinate systems are related by a linear
+isomorphism with constant Jacobian. In the first,
+the normalized joint Gaussian is the independent
+product of fine covariance $C_m/L$ and discrepancies
+of covariance $I/\kappa$. In the second, eliminating
+the fine tree variables gives the Schur complement
+$\widetilde H_l$, since the Hessian of a conditional
+stationary value is that complement. Both computations
+therefore give \eqref{sharpcont:marginal}.
+
+\para{Summing the linear maps}
+For \(0\le l\le m\le n\), let \(Q_{lm}\) be the composed
+map from \(m\) down to \(l\), with the identity if \(l=m\).
+Write \(Q_{lm}^0\) for the corresponding composition of
+scalar averages \(Q_0\) without the factors \(L\), and put
+\[
+          \mathcal R_{lm}(C)=L^{-(m-l)}Q_{lm} C Q_{lm}^* .
+\]
+These maps compose with matching indices. Set \(D=L^{m-l}\).
+In each component the absolute row and column sums of
+\(Q_{lm}\) are \(D,D^{-2}\). Indeed each elementary
+scalar averaging filter has mass \(L^{-3}\) in each
+residue class modulo \(L\). One centered box already
+has this property and convolution preserves it. On links
+one sums the \(L\) offsets in the positive straight path,
+and on the radial component one multiplies by \(L\).
+All coefficients are nonnegative. For \(Q^0_{lm}\) the
+sums are \(1,D^{-3}\). Also
+\[
+             Q_{lm}^{1} d_m=d_l Q^0_{lm},
+\]
+where \(Q^1_{lm}\) is the link block and \(d_m\)
+the native forward gradient on level \(m\), with three
+independent color copies as necessary. This follows by
+telescoping on each straight path. Entries have range
+at most \(C_J\) in output units, by a geometric sum.
+
+Use these facts twice, with the row on one side and
+column on the other. The weights cost only \(e^{2 C_J\gamma_l}\)
+since \(\gamma_m=\gamma_l/D\). Thus, with a constant
+independent of the number of steps,
+\begin{align}
+ \|\mathcal R_{lm}(C)\|_{\gamma_l}
+     &\le C_J' D^{-2}\|C\|_{\gamma_m},\notag\\
+ \|\mathcal R_{lm}(d_m G d_m^*)\|_{\gamma_l}
+     &\le C_J' D^{-4}\|G\|_{\gamma_m}. \label{sharpcont:maps}
+\end{align}
+In the second line embed the matrix in the link block.
+Indeed the gradients may be taken on the outer coarse
+grid where their weighted row and column norms are
+bounded. Keeping the gradients inside the fine norm
+would lose the two extra powers of \(D^{-1}\).
+
+\para{Starting at the microscopic mesh}
+Write \(G_\beta=(-\Delta_n+\beta^2)^{-1}\) on scalar
+sites, using unit steps in the native lattice. At the
+bare vacuum the radial covariance is
+\(G_{\sqrt{8\lambda}\,r_n}\), and the link covariance
+in each color is
+\[
+         G_{r_n} I+r_n^{-2} d_n G_{r_n} d_n^* .
+\]
+In fact the scalar and gauge variations of the bond
+mismatch are orthogonal. Inverting the curl square
+plus \(r_n^2 I\) gives this expression by the lattice
+gradient and curl identity. Here the one- and two-loop
+mass terms are outside the classical Hessian.
+
+For either scalar inverse the positive random walk
+series gives
+\begin{equation}\label{sharpcont:walk}
+   \|G_\beta\|_{\gamma_n}
+       \le \frac6{\beta^2-4\sinh^2(\gamma_n/2)}
+       \le \frac{C}{\epsilon' r_n^2}.
+\end{equation}
+Indeed lift to the cover, bound the exponential of
+the maximum distance by the sum of the six signed
+coordinate exponentials and use the adjacency series
+with denominator \(6+\beta^2\). Each signed exponential
+has adjacency multiplier \(4+2\cosh\gamma_n\). Periodizing
+only decreases the distance. The last comparison follows
+from convexity of \(\sinh\) on the positive half-line,
+since \(2\sinh(b_n r_n/2)=\alpha r_n\).
+By \eqref{sharpcont:maps},
+\[
+       \|\mathcal R_{ln}(C_n)\|_{\gamma_l}
+                 \le C(\epsilon')^{-1} r_l^{-4}.
+\]
+Here both \(D^{-2}r_n^{-2}=r_l^{-2}\) and
+\(D^{-4}r_n^{-4}=r_l^{-4}\) have been used.
+
+\para{Noise and matching errors}
+Denote the second term of \eqref{sharpcont:marginal} on
+level \(j\) by \(N_j\). The same estimates give
+\[
+ \sum_{j=l}^{n-1}\|\mathcal R_{lj}(N_j)\|_{\gamma_l}
+ \le C\sum_{j=l}^{n-1}
+      \left(L^{-2(j-l)}+L^{-4(j-l)}r_j^{-2}\right)
+ \le C' r_l^{-2}.
+\]
+We claim
+\(\|C_l\|_{\gamma_l}\le A(\epsilon')^{-1}r_l^{-4}\)
+with fixed \(A\) larger than twice the combined constants
+for the bare covariance and noise terms. Suppose the
+claim holds at every \(m>l\), with the initial case \(l=n\)
+already established. For \(l\le j<n\) the single step
+and \eqref{sharpcont:maps} imply
+\[
+       \|\widetilde C_j\|_{\gamma_j}
+                       \le C_L A(\epsilon')^{-1} r_j^{-4}.
+\]
+The weighted row norm is submultiplicative. Since
+\(g_{j+1}=g L^{-(j+1)/2}\) and \(r_j=r L^{-j}\),
+the product of this bound with the right side of
+\eqref{sharpcont:error} is \(o(1)\) uniformly in \(j\).
+Neumann expansion yields
+\[
+ \|C_j-\widetilde C_j\|_{\gamma_j}
+  \le C_L A^2(\epsilon')^{-2} r_j^{-8}g_{j+1}^{150}.
+\]
+Iterating the exact identity
+\[
+ C_j=\mathcal R_{j,j+1}(C_{j+1})+N_j+(C_j-\widetilde C_j)
+\]
+shows that the extra cost on level \(l\) is bounded by
+\[
+ C_L A^2(\epsilon')^{-2} \sum_{j=l}^{n-1}
+       L^{-2(j-l)} r_j^{-8}g_{j+1}^{150}
+             \le C_L' A^2(\epsilon')^{-2} r^{-8}g^{150}
+                 =o(1).
+\]
+This proves the induction without accumulating a constant
+per scale. In particular the terminal weighted row sum is
+at most \(A g^{-3/4} r^{-4}\).
+
+\para{Returning to the nonlinear integral}
+Use \(\mu=\gamma_0\) in Theorem~\ref{pins:thm}.
+The first bound in \eqref{pins:rows} still holds since
+\(\mu d_0/2\ge400\log(1/g)\) for small \(g\) uniformly
+in \(n\). The second uses the new row bound just proved.
+The conditional estimates of Section~\ref{pins:bounds}
+use only the first bound and real coercivity. The
+diameter weights in \eqref{pins:hit} are still admissible
+since \(\mu\le\alpha r\). In the weighted tree induction
+the edge sum is at most \(C A g^{-3/4}r^{-8}\), so the cost
+for one child is at most
+\[
+       C A g^{4/5-3/4}r^{-8}=o(r^{10}).
+\]
+This is sufficient for \eqref{pins:induction} since
+\(0<\nu\le10^{-6}\). All further estimates use the
+resulting mixed bound with its stated rate. The proof
+of Theorem~\ref{latticegap:theorem} thus gives
+\eqref{sharpcont:result} at the cutoff. For the continuum
+use \(b_n\to\alpha\) at fixed \(g\) and the same uniform
+prefactor, or first retain any strictly smaller limiting
+rate for all large \(n\) in Theorem~\ref{phys:gap}.
+\end{proof}

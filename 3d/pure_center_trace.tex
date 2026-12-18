@@ -1,0 +1,144 @@
+\subsection{A finite-period bound on electric flux weights}
+\label{pucenter:weights}
+
+The same cancellations hold for a normalized trace.
+This form removes the unmarked thermal factor in a
+finite-period estimate. Use positive weights before
+taking any cutoff limit.
+
+\begin{proposition}\label{pucenter:thermal}
+Suppose $s(t,V,W)\to(u,v,w)$ with $u,v,w\ge1$.
+For the nontrivial characters
+in Theorem~\ref{pucenter:thm},
+\[
+ \limsup_{s\to0}
+   \frac{\Tr(\Pi_\omega T^t)}{\Tr T^t}
+             \le \exp\{-uv\,e^{-C w}\}.
+\]
+The constant is independent of $u,v,w$.
+\end{proposition}
+
+In particular the central twists used above satisfy
+\[
+  \limsup_{s\to0}\left|1-\frac{Z_{j,s}(t,V,W)}{Z_{0,s}(t,V,W)}\right|
+              \le 2(q-1)\exp\{-uv\,e^{-Cw}\}.
+\]
+Indeed the trivial character cancels in the difference
+and each other coefficient has modulus at most two.
+The exponent is proportional to the area at fixed
+transverse period. Its coefficient deteriorates as
+that period grows.
+
+\begin{proof}
+We first use sections as in the strip calculation, with
+time count $4k l P_{A,3}$ for a positive integer $l$.
+Here we allow the third dilation product $P_{A,3}$ to
+differ from $P_A$ within \eqref{puasp:shape}. The slab
+length in retained units is still $2k$. The argument
+for \eqref{pucenter:conditional} takes place on its
+double and uses only that geometry and the uniform
+local estimates. In particular one can use the same
+$A\le C k e^{C K_2}$.
+
+Take $S=\widehat T^{2kP_{A,3}}$, and write $K_h$ for
+this same kernel with the weight
+\[
+               h=\prod_i(1-\delta\one_{\mathcal G_i})
+\]
+of the phase cancellation inserted. The subscript $1$
+on a projection denotes the trivial character.
+Pointwise almost everywhere,
+\begin{equation}\label{pucenter:dominate}
+       |(S\Pi_\omega)(X,Y)|\ \le\ (K_h\Pi_1)(X,Y) .
+\end{equation}
+Indeed both kernels act through the gauge-invariant
+space because of the temporal link integrations and
+gauge invariance of the conditional probability of
+each event. Projecting on the right can therefore use
+independent averages of center changes on the second
+plane at all the chosen cuts. Their product projection
+is the same as any single one on physical states.
+For each fixed exterior the phase estimate on $t_a$
+then gives exactly \eqref{pucenter:dominate}. No
+absolute value of a character projection alone is
+needed.
+
+Use alternating kernels and their adjoints in the trace.
+Since $S$ commutes with $\Pi_\omega$,
+\begin{align*}
+ \Tr(\Pi_\omega S^{2l})
+ &=\Tr\left[((S\Pi_\omega)^*S\Pi_\omega)^l\right]\\
+ &\le\Tr\left[(\Pi_1 K_h^*K_h\Pi_1)^l\right]
+ \le\Tr\left[(K_h^*K_h)^l\right].
+\end{align*}
+The first bound is the pointwise product bound around
+the closed sequence. The second uses the min--max
+principle for the compression of a positive compact
+operator. Dividing the last trace by $\Tr S^{2l}$
+gives the expectation of the product of $h$ in $2l$
+alternately reflected slabs. The disjoint sampling
+cones and the fact that all slab endpoints are sites
+at every retained scale give this identity as in
+\eqref{pucenter:operator}. For any $b$ specified
+strip and slab pairs the probability of simultaneous
+failure is at most $(C K_2 e^{-c k})^b$ by the same
+obstruction count with \eqref{pugraph:rare}. The time
+period here only needs an even multiple of the dyadic
+tile sizes for that estimate, which holds for all
+$l$. Thus the expansion in failures gives
+\[
+    \frac{\Tr(\Pi_\omega S^{2l})}{\Tr S^{2l}}
+      \le (1-\delta+\delta C K_2 e^{-c k})^{2l n_1}
+      \le \exp\{-l n_1\delta\}
+\]
+when $k$ is dyadic comparable to a sufficiently large
+constant times $\log(2+K_2)$. The constant can include
+all fixed lower bounds on $k$ from the tube construction.
+
+We check the periods for this calculation. Suppose first
+that $u\ge C_0\log(2+w)$. Use the same
+small $a_0$ and spatial counts $K_1,K_2$ as in the proof
+of Theorem~\ref{pucenter:thm}. Take $K_3=4kl$ nearest
+to $u/a_0$ among these multiples of $4k$. By choosing
+$C_0$ sufficiently large the relative error in this
+rounding can be made at most $1/(10L)$. The spatial
+roundings obey the same bound by the original choice
+of $M_0$. Set
+\[
+ a'=\left(\frac{uvw}{K_1K_2K_3}\right)^{1/3},\qquad
+       (c_1,c_2,c_3)=
+       \left(\frac{v}{K_1a'},\frac{w}{K_2a'},
+                                   \frac{u}{K_3a'}\right).
+\]
+The product of the $c_i$ is one and their logarithms
+have size less than $1/L$. Apply the pairs of
+Section~\ref{puasp:section} first to approximate
+$(c_1,1,c_1^{-1})$, then to approximate
+$(1,c_2,c_2^{-1})$, permuting the axes in those pairs.
+The prefix shape bound still holds since both partial
+logarithmic errors are $O(1/L)$. Append cubic steps
+as above to reach $sP_A\to a'$ at the prescribed
+bare parameters. All fixed ranges of $g,J$ and all
+local tests remain valid. In particular $k$ may be
+chosen with the uniform constants in those ranges.
+
+On these approximating tori the exponent $l n_1\delta$
+is at least $uv\,e^{-Cw}$ since $K_3\asymp u$,
+$n_1\ge c v$, $K_2\asymp w$ and
+$\delta\ge c k^{-1}e^{-C K_2}$. The local Lipschitz
+bounds on all the $Z_{j,s}$ give the same assertion
+on the original tori, since the unmarked normalized
+trace tends to a strictly positive number. Also,
+interchanging the two periods of the twisted plaquettes
+sends a character to itself or its conjugate, proving
+the bound when $v\ge C_0\log(2+w)$.
+
+For the remaining periods use that every twisted partition
+function $Z_{j,s}$ is nonnegative by its plaquette
+representation. The character combinations therefore give
+$\Tr(\Pi_\omega T^t)\le\Tr(\Pi_1 T^t)$. For a nontrivial
+character the ratio in the proposition is consequently
+at most $1/2$. Since $uv<C_0^2\log^2(2+w)$ in this case,
+increasing $C$ makes $uv\,e^{-Cw}\le\log 2$ and proves
+the claim.
+\end{proof}

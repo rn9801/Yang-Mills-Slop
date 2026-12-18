@@ -1,0 +1,162 @@
+\subsection{A criterion from two opposite planes}
+\label{suninfo:thermal}
+
+For two planes we can remove the logarithmic loss in
+\eqref{suninfo:bound} and obtain a converse bound. We
+use only the positive microscopic transfer and its limiting
+power sums. This applies to the theory with one fundamental
+at fixed parameters and to the pure Wilson theory. Use
+the units of Theorem~\ref{higgsheat:theorem} and
+Proposition~\ref{sunentropy:analytic}, respectively.
+
+Fix periods \(t,v,w>0\). Approximate these by microscopic
+periods with an even number of time steps. Observe the fields
+on two time planes \(t/2\) apart, using the exact half period
+at each cutoff. Include the spatial links and all the scalar
+coordinates of a plane when present. Let \(\mu_n\) be the
+joint law on the two planes, \(\pi_n\) their common marginal,
+and \(I_n\) their mutual information. Write \(S(t)\) for
+the limiting relative transfer sum at section \((v,w)\) in
+the respective theory. For probability laws \(\lambda,\mu\)
+denote their affinity by
+\[
+                A(\lambda,\mu)=\int\sqrt{\dd\lambda\,\dd\mu},
+\]
+using any common dominating measure. Define
+\(\mathcal A_n=\sup_{\lambda,\lambda'} A(\mu_n,\lambda\otimes\lambda')\),
+where the supremum runs over all laws on a plane. In this
+subsection the subscript \(n\) indexes the cutoff sequence.
+
+\begin{proposition}\label{suninfo:planes}
+Along any such sequence,
+\begin{align}
+ \mathcal A_n&\longrightarrow S(t)^{-1/2},\notag\\
+ \log S(t)&\le\liminf I_n\le\limsup I_n
+                     \le (1-t\partial_t)\log S(t).
+                                          \label{suninfo:two}
+\end{align}
+Both the affinity supremum and the information are unchanged
+by observing just the gauge orbits of the two planes.
+For any accumulation value \(I(t)\) of the information,
+\begin{equation}\label{suninfo:mass}
+ \lim_{t\to\infty}-t^{-1}\log I(t)=
+                        \log(\eta_0(v,w)/\eta_1(v,w)).
+\end{equation}
+As \(t\downarrow0\), with \(a=a_{\rm H}\) or \(a_p\)
+as appropriate,
+\begin{equation}\label{suninfo:area}
+        a-o(1)\le\frac{t^2}{vw} I(t)\le 3a+o(1)
+                      \qquad (v,w\ge t^{31/32}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Work first at finite cutoff. Use the positive symmetric
+kernel \(K\) of the half-period transfer, divided by its
+top eigenvalue. Let \(Z=\Tr K^2\). With respect to the
+reference plane measures its joint density is \(K(x,y)^2/Z\),
+by gluing the two halves. Thus the maximal affinity is
+\(Z^{-1/2}\). Indeed only the absolutely continuous parts
+of the two candidate laws matter. Their square roots have
+norm at most one and a nonnegative unit top eigenfunction
+attains the operator norm. The joint density and each marginal
+density are invariant under independent plane gauges by
+the integration of temporal links. Hence the joint-to-product
+density depends only on the orbits. This preserves the
+information. For the affinity, averaging candidate densities
+over the gauges can only improve it by concavity, and every
+orbit density with respect to the marginal orbit law lifts
+to such an invariant density. Singular parts on orbit space
+are again immaterial. Jensen's inequality for the logarithm
+applied to the affinity with the product of marginals now
+gives \(I_n\ge\log Z\).
+
+We include the upper estimate. Conjugate to the space
+\(L^2(\pi_n)\) by the square root of the marginal density,
+and divide \(K\) by \(\sqrt Z\). The resulting kernel \(F\)
+has \(F^2=\dd\mu_n/\dd(\pi_n\otimes\pi_n)\) pointwise.
+Write \(F(x,y)=\sum_j s_j u_j(x)u_j(y)\) with orthonormal
+real eigenfunctions at the positive eigenvalues. Thus
+\[
+      \sum_j s_j^2=1,\qquad
+      \sum_j s_j^2 u_j(x)^2=1\quad\text{almost everywhere}
+\]
+by the unit row integrals of \(F^2\). For \(1<p<2\),
+\[
+               \int F^{2p}\,\dd\pi_n\,\dd\pi_n
+                                \le\sum_j s_j^{4-2p}.
+\]
+Indeed interpolate the finite sums
+\[
+       F_z(x,y)=\sum_{j\le N}
+        s_j^{(1-z)(2-p)+2z}u_j(x)u_j(y)
+\]
+at \(z=1-1/p\). On the left boundary of the unit strip
+the squared \(L^2\) norm is at most \(\sum_j s_j^{4-2p}\).
+On the right boundary the supremum norm is at most one
+by Cauchy--Schwarz and the row identity. To see the
+interpolation directly, pair with
+\(\operatorname{sgn}(h)|h|^{p'((1-z)/2+z)}\)
+for simple real \(h\) of norm one in \(L^{p'}\),
+\(p'=2p/(2p-1)\), and use the three-lines inequality.
+The paired factor equals \(h\) at the specified point.
+Use duality and then Fatou along an almost everywhere
+convergent subsequence of the \(L^2\) expansion.
+
+Consequently
+\[
+ I_n\le\frac1{p-1}\log\sum_j s_j^{4-2p}
+   =\frac{\log\Tr K^{2(2-p)}-(2-p)\log Z}{p-1},
+\]
+by Jensen under the joint law. Relative transfer sums
+at every fixed positive power converge by
+Proposition~\ref{sunentropy:analytic} and
+Theorem~\ref{higgsheat:theorem}, including nonintegral
+powers by interpolation and the uniform tails there.
+Thus \(Z\to S(t)\), and \(\Tr K^{2(2-p)}\to S((2-p)t)\).
+Letting \(p\downarrow1\) proves \eqref{suninfo:two}.
+For \eqref{suninfo:area}, first use
+\eqref{sunheat:thermal} or \eqref{higgsheat:thermal} at
+the two arguments and then let \(p\downarrow1\).
+The lower bound uses just \(S(t)\).
+The gap and simplicity of
+Theorem~\ref{pugraph:gap} give upper and lower bounds of
+orders \(O((1+t)e^{-mt})\) and at least \(c e^{-mt}\)
+in \eqref{suninfo:two}, where \(m=\log(\eta_0/\eta_1)>0\).
+Indeed the differentiated tail is controlled by the
+finite power sum at any smaller positive fixed time.
+This proves \eqref{suninfo:mass}.
+\end{proof}
+
+For example, in the pure theory it suffices to have
+\[
+                 \liminf I_n\le \tfrac12\log(7/5)
+\]
+on one torus of periods \((h,2h,2h)\) to obtain the
+smallness conclusion of Theorem~\ref{suntilttest:criterion}.
+The same conclusion follows if any products of plane laws
+have limiting upper affinity at least \((7/5)^{-1/4}\).
+Indeed \(1+X_H(h)=S(h)^2/S(2h)\le S(h)^2\) at this section.
+Conversely if \(X_H(h)\to0\), then
+\(-h^{-1}\log I(h)\to\mathfrak m_H\) along these growing
+tori by \eqref{sunrate:thermal}, using the bound before
+\(p\downarrow1\) and then taking that limit in the rate.
+One can also use total variation, with convention
+\(\|\mu-\nu\|_{\rm TV}=\sup_E|\mu(E)-\nu(E)|\).
+If \(V_n=\|\mu_n-\pi_n\otimes\pi_n\|_{\rm TV}\), then
+\[
+ 1-Z^{-1/2}\le V_n\le
+          \sqrt{1-Z^{-1}}+2(1-Z^{-1})
+\]
+with \(Z\) as in the proof. The first inequality uses
+\(1-A\le\|\mu-\nu\|_{\rm TV}\) for affinity \(A\).
+For the second compare first to the optimal product
+of ground-state densities by
+\(\|\mu-\nu\|_{\rm TV}\le\sqrt{1-A^2}\), from
+Cauchy--Schwarz on the square roots. Each marginal
+dominates \(1/Z\) times the ground-state density by
+the diagonal sum. Thus it suffices to have
+\(\liminf V_n\le1-(7/5)^{-1/4}\) on one such torus.
+Conversely \(X_H(h)\to0\) gives \(\limsup_n V_n\to0\)
+by \eqref{sunrate:relative}.
+These bounds do not establish the smallness condition.

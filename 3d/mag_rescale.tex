@@ -1,0 +1,170 @@
+\subsection{A limit of the ordinary scalar pair in gauge units}
+\label{maglow:section}
+
+There are two distinct limiting operations. First take one of
+the infinite-volume continuum hierarchies with \emph{fixed}
+couplings and well parameter. Now increase \(M/g_{\rm ph}^2\)
+at fixed \(\lambda\), taking a hierarchy at each parameter.
+The next result treats the second operation only at the level
+of the scalar pair. The high mass peak makes a calculable
+local contribution in this limit.
+
+Set \(b_0=g^2/r=g_{\rm ph}^2/M,\ \alpha=\sqrt{8\lambda}\)
+and \(Y=g^2 X\) in terminal coordinates. Define
+\begin{align}
+ \sigma_g(E)&=b_0^{-8}\widetilde\rho_O(b_0 E),\qquad
+          K_g=r^6g^{-16}\kappa , \notag\\
+ D_g(Y)&=r^6g^{-16} C_O(Y/g^2)
+        =K_g+\int G_u(Y)\,\dd\sigma_g(u).
+                                                       \label{maglow:pair}
+\end{align}
+Use \eqref{sundisp:pair} for the full distribution in
+this identity, prior to any further local subtraction.
+
+\begin{theorem}\label{maglow:thm}
+Suppose \(q>2\) and use the hypotheses of
+Theorem~\ref{magnetic:main}. Every sequence \(g\downarrow0\)
+admits a further sequence with \(K_g\to K\ge0\) and
+\(\sigma_g\to\sigma\) vaguely on \([0,\infty)\).
+For every such limit,
+\begin{equation}\label{maglow:tail}
+         \sigma([0,T])\sim \frac{4\pi A_q}{120}T^5
+                                      \qquad(T\to\infty),
+\end{equation}
+and \(\sigma([c,C])\ge c'>0\) for a fixed compact interval
+away from zero. On the one-point compactification
+\([0,\infty]\) one has the weak convergence
+\begin{equation}\label{maglow:infty}
+  \frac{\dd\sigma_g(u)}{(1+u^2)^4}
+     \ \longrightarrow\
+  \frac{\dd\sigma(u)}{(1+u^2)^4}+\frac4{\alpha^8}\,\delta_\infty .
+\end{equation}
+Away from \(Y=0\) one has convergence with all derivatives
+on compact sets to
+\[
+ D(Y)=K+\int G_u(Y)\,\dd\sigma(u),\qquad
+        D(Y)\sim A_q |Y|^{-6}\qquad(|Y|\downarrow0).
+\]
+
+More precisely put \(H_g(t)=\int(t+u^2)^{-1}\,\dd\sigma_g(u)\)
+for \(t>0\), and let \(P_g\) be its Taylor polynomial
+of degree two at \(t=1\). With \(t=|p|^2\), one has
+convergence as tempered distributions
+\begin{align}
+ \widehat D_g(p)-P_g(t)
+    \ \longrightarrow\ &(2\pi)^3 K\delta_0(p) \notag\\
+        &-(t-1)^3\left[
+         \frac4{\alpha^8}+
+         \int\frac{\dd\sigma(u)}{(1+u^2)^3(t+u^2)}
+                      \right].
+                                                       \label{maglow:contact}
+\end{align}
+Adding the finite contact polynomial
+\[
+          4(t-1)^3/\alpha^8+
+             (t-1)^2\int(1+u^2)^{-3}\,\dd\sigma(u)
+\]
+to the right side leaves an ordinary function off \(p=0\)
+asymptotic at large momentum to
+\((\pi^2 A_q/12)|p|^3\).
+\end{theorem}
+
+\begin{proof}
+The bounds on \(K_g\) and local masses of \(\sigma_g\)
+follow from \eqref{magnet:laplace} at the last \(j\) used
+in proving \eqref{magnetic:weight}. They give the stated
+extractions, with the lower bound by the compact interval
+inequality for vague convergence. Write
+\(T_g=g^{-2+\tau}\). Theorem~\ref{magnetic:main} gives
+for every \(T=T(g)\to\infty,\ T\le T_g\),
+\begin{equation}\label{maglow:window}
+      T^{-5}\sigma_g(T\,\dd v)\longrightarrow
+                        (4\pi A_q/24)v^4\,\dd v .
+\end{equation}
+Indeed take \(\Lambda=g^2T\). Thus
+\(\sigma_g([0,T])\le C(1+T)^5\) uniformly up to \(T_g\),
+by contradiction using the local bound if \(T\) stays
+bounded. To derive \eqref{maglow:tail} first take any
+sequence of continuity points \(T_i\to\infty\) for
+\(\sigma([0,T])\). Select \(g_i\) from its defining
+sequence so that \(T_i\le T_{g_i}\) and the two masses
+on \([0,T_i]\) differ by less than one. Now use
+\eqref{maglow:window} on \([0,1]\). Monotonicity and
+density of continuity points extend the result to all \(T\).
+
+To check the endpoint at infinity, consider the following
+three ranges.
+\begin{enumerate}
+\item Between any fixed \(R>1\) and \(T_g\), dyadic
+summation with the uniform fifth-power bound gives
+at most \(C R^{-3}\) in the measure of
+\eqref{maglow:infty}.
+\item Take \(0<a<\min(a_0,\alpha)\) as in
+Theorem~\ref{sunnear:thm}. From \(T_g\) to \(a/b_0\)
+the weighted mass is at most
+\[
+          C (b_0T_g)^{-8}g^{1/5}
+                        = C g^{1/5-8(\tau-\nu)}=o(1).
+\]
+Here \(0<\nu<\tau\) and the smallness of \(\tau\)
+is used.
+\item At \(u\ge a/b_0\) the mass is
+\[
+          \int_{[a,\infty)}(b_0^2+m^2)^{-4}
+                                     \,\dd\widetilde\rho_O(m)
+                             \longrightarrow 4/\alpha^8 .
+\]
+This follows on every fixed interval \([a,M']\)
+with \(M'>\alpha\) from \eqref{sunlor:mass}, and above
+\(M'\) from \eqref{sunweight:tail}. The entire interval
+of integration escapes to infinity in \(u\).
+\end{enumerate}
+The three estimates prove \eqref{maglow:infty}, including
+convergence on all continuous functions there. For \(Y\)
+away from zero the kernels \(G_u(Y)\) times \((1+u^2)^4\)
+and all their spatial derivatives vanish at infinity
+uniformly on compact sets. This gives the claimed
+convergence of functions. Integration by parts with the
+cumulative mass in \eqref{maglow:tail}, or a rescaling
+with an exponential test, gives the short-distance
+asymptotic.
+
+The exact remainder of the second-order Taylor polynomial
+of \((t+u^2)^{-1}\) at \(1\) is
+\(-(t-1)^3/[(1+u^2)^3(t+u^2)]\). Against the weighted
+measure in \eqref{maglow:infty} the additional multiplier
+\((1+u^2)/(t+u^2)\) tends to one at infinity for \(t>0\)
+and is bounded by \(1+t^{-1}\). This last bound is
+locally integrable in three momentum dimensions.
+Dominated convergence gives \eqref{maglow:contact}.
+
+For the last assertion use the identity
+\[
+ -\frac{(t-1)^3}{(1+u^2)^3(t+u^2)}
+ =-\frac{(t-1)^2}{(1+u^2)^3}
+   +\frac{(t-1)^2}{(1+u^2)^2(t+u^2)} .
+\]
+Here the first term is a polynomial of degree two
+with finite integral against \(\sigma\). The nonpolynomial
+part is the second term. For \(P=\sqrt t\to\infty\)
+put \(u=Pv\). The measures \(P^{-5}\sigma(P\,\dd v)\)
+tend vaguely to \((4\pi A_q/24)v^4\,\dd v\)
+by \eqref{maglow:tail}. After dividing the second term
+by \(P^3\) the rescaled multiplier tends to
+\(v^{-4}/(1+v^2)\). Its integral over \(v<\epsilon\)
+is at most \(C(\epsilon+P^{-1})\) and that over \(v>R\)
+is at most \(C/R\), by dyadic summation using
+\(\sigma([0,T])\le C(1+T)^5\) and the original denominator
+for \(u<1\). This gives
+\[
+     \frac{4\pi A_q}{24}\int_0^\infty\frac{\dd v}{1+v^2}
+                              =\frac{\pi^2 A_q}{12}.
+\]
+\end{proof}
+
+Thus the dominant radial weight leaves a finite polynomial
+in addition to the divergent lower contacts. Contact
+changes do not affect the separated reflection form.
+The calculation does not identify the limiting measure
+with a pure gauge correlation, prove uniqueness of
+\(\sigma\), or exclude measure arbitrarily close to zero.

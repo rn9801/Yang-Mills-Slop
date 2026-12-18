@@ -184,6 +184,17 @@ length has positive measure. For $p>0$ one has
 The example illustrates the distinction between exclusion
 of a pole and the existence of a gap.
 
+\para{Charged determinant probes}
+The program \texttt{check\_charge\_band.py} tests the
+local gauge invariance, global phase and first variation
+of the transported columns of Section~\ref{chargewin:section}
+at ranks three through five. It compares the positive sum
+in \eqref{chargewin:vandermonde} with a direct determinant
+for a discrete momentum measure. It also enumerates
+the monomials of the first three powers of a complex
+Gaussian determinant in sizes two through four. For
+instance \(c_{3,2}=144\) with unit complex variance.
+
 \para{Shape and spectrum}
 The integer enclosures in \texttt{check\_sun\_tilt.py}
 test the implication of Theorem~\ref{suntilttest:criterion}
@@ -195,3 +206,8 @@ sums in the three gauge directions and then include the
 scalar component. The surface test in
 \texttt{check\_pure\_graph.py} compares the graph rule
 with direct enumeration on small sections.
+The program \texttt{check\_sun\_particles.py} tests the
+rotations and inversion formulas of
+Section~\ref{particles:section} on finite examples and
+a free Bose sum. It supplies no input on the decay of
+the interacting partition function.

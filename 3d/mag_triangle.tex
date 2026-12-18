@@ -1,0 +1,198 @@
+\subsection{A separated limit for the third cumulant in gauge units}
+\label{magtri:section}
+
+For a smooth compact test \(F\) in gauge units put
+\(S_g(F)=r^3g^{-2}O(F(g^2\,\cdot))\).
+Its connected pair is \eqref{maglow:pair} in displacement.
+Let \(\mathcal U\) be the open subset of \((\R^3)^3\)
+where the three coordinates are pairwise distinct.
+Write \(T_g\) for the third cumulant of \(S_g\) on
+\(\mathcal U\) and
+\[
+        K(z)=\frac{3 zz^t-|z|^2 I}{4\pi |z|^5}
+                \qquad (z\in\R^3\setminus\{0\}).
+\]
+The matrix kernel here is separate from the constant
+in Theorem~\ref{maglow:thm}.
+
+\begin{theorem}\label{magtri:thm}
+In the second limit of Theorem~\ref{maglow:thm} a further
+subsequence may be taken on which \(T_g\to T\) in
+distributions on \(\mathcal U\). Every such limit satisfies
+\begin{equation}\label{magtri:result}
+ h^9 T(hY_1,hY_2,hY_3)
+   \ \longrightarrow\ 8q(q-2)c_\lambda^3
+    \tr[K(Y_1-Y_2)K(Y_2-Y_3)K(Y_3-Y_1)]
+\end{equation}
+in distributions there as \(h\downarrow0\). In particular
+the limiting third cumulant on separated tests is nonzero.
+\end{theorem}
+
+In distribution notation the left side on the product
+of three \(F_i\) is simply \(T\) tested with the three
+\(F_i(\,\cdot\,/h)\). No assertion about contacts is needed.
+
+\begin{proof}
+Initially use three fixed mutually separated compact
+boxes in a common bounded region and functions \(F_i\)
+supported there with derivatives through a sufficiently
+large fixed order bounded by one. Take this order above
+the finitely many original and marked test orders, including
+the Taylor remainders. Let \(\delta>0\) be a lower bound
+on box separations in maximum norm.
+
+\para{Uniform bounds on fixed boxes}
+Use the largest \(j\) with \(x\le x_0\) in
+\eqref{shearflow:units}. Choose \(x_0\) sufficiently small
+for the boxes and \(\delta\), and \(g\) small enough
+that \(x_0/\sqrt L<x\le x_0\). Use profiles
+\(F_a(g^2 X)\) in terminal units, with common placement
+in a tile of side \(M\asymp g^{-2}\). Round this side
+up to a dyadic multiple of \(B\) and place the origin
+on the level \(j\) grid well inside the tile. A common
+integer translation of all the original tests has no
+effect. In reflected copies transform the entire triple
+by the same affine reflection.
+
+At level \(i\) the derivative bound of order \(k\) is
+\(C_k y_i^{2k}\) and the support contains at most
+\(C y_i^{-6}\) grid sites including the read margins.
+The separation is at least \(\delta y_i^{-2}\), which
+exceeds \(y_i^{-\tau}\) by decreasing \(x_0\).
+These are the bounds needed at the entrance and the pure
+steps of Sections~\ref{maggrade:section}--\ref{magthree:section}.
+Indeed use radius \(y_i^{-2}\), amplitude one and inverse
+radius at most \(y_i^{\tau/2}\). Profile size enters
+through these bounds, the absolute sums of the profile
+derivatives and the separation of distinct marks.
+In the initial replacement the pieces number at most
+\(C g^{-6}\) per test as before. In the positive
+comparisons \(M^3\le Cg^{-6}\) and
+\((M/B_i)^3\le C y_i^{-6}\). The single-profile means
+and deterministic terms are taken separately for
+each profile and agree between reflected tiles by
+symmetry, also for profiles with no internal symmetry.
+These are the only equalities of such terms used in the
+mark algebra. Use separate local masks on the enlarged
+supports. On the domain of \(J\) each is one.
+
+Stop at level \(j\) before the Gaussian comparison.
+Here \(\|P_{j,a}\|_\infty\le C x^{-6-1/10}\) by the
+first bound of \eqref{maggrade:size}, bounded independently
+of \(g\) for this fixed \(x_0\). All pair covariances along
+the preceding steps are thus uniformly bounded by the
+pair telescope. Use these bounds in the correction from
+shifted third moments to third cumulants in the proof
+of Corollary~\ref{magthree:result}. The errors have sum
+bounded by \(C\sum_{i=0}^j y_i^{2/5}\le C' x^{2/5}\),
+with constants allowed to depend on \(x_0\).
+This gives the uniform bound on the tested third cumulant
+in the infinite-volume hierarchies.
+
+\para{The short-distance calculation}
+Now take \(F_a(g^2 X/h)\) with \(h\) small and fixed
+until the continuum hierarchies at \(g\downarrow0\)
+have been compared. Take the last \(j\) with
+\(g^2D=x^2 d\le h\), using the least dyadic
+\(d\ge x^{-\tau}\). For sufficiently small \(g\)
+such an index exists, and
+\[
+      h/(2L)\le x^2d\le h,\qquad
+             1\le a=h/(x^2d)\le 2L .
+\]
+Thus \(x\to0\) uniformly in this choice as \(h\to0\).
+Use the profiles \(f_{l,0}(X)=d^{-3}F_l(X/(aD))\)
+for \(l=1,2,3\). This requires a factor \(d^9\) on
+the resulting cumulant. Each support has size \(O_L(d)\)
+on the last grid and they are separated by at least
+\(\delta d\). Take the common tile of side \(M=c B d\)
+with \(c\) a fixed large dyadic integer depending on
+the boxes and \(L\), with the same origin convention.
+
+Use \(R_i'=(B/B_i)d\) and amplitude \(d^{-3}\).
+Then \((R_i')^{-1}\le y_i^\tau\) and
+\((R_i')^3d^{-3}\le y_i^{-6}\). The separations
+are at least \(\delta(B/B_i)d\ge\delta y_i^{-\tau}\).
+This still exceeds the matching ranges. In the first
+replacement take the small reflection tile side a
+fixed smaller dyadic multiple of the one there if
+needed for \(\delta\), so every triple of pieces fits
+distinct tiles. The tilt estimates and adjacent
+comparisons are unchanged, with constants depending
+only on the fixed boxes, \(\delta,L\) and the indicated
+orders. The sums of the absolute profile weights at
+the last level are bounded. The suprema and derivative
+bounds in the final Gaussian calculation use only these
+sums and the inverse radius. The boundary deletion
+already uses a margin of order \(d\) besides \(H_0^{1/2}\).
+Replacing \(R^3\) in the regularization cost by \(C d^3\)
+preserves its \(O(x^{1/200})\) bound since \(3\tau<1/1000\).
+Thus the comparison with the Gaussian connected
+triple has error \(o(1)\) after multiplication by
+\(d^9\), uniformly on the indicated test sets.
+
+In this contraction the position inside each profile
+must be kept. At fixed anchors \(z_i\) on the last
+grid one may replace the positions of the two curls
+in each quadratic by their anchor in the rescaled
+cross covariances. Indeed by Lemma~\ref{shear:green}
+the entry times \(d^3\) is \(K((z_i-z_j)/d)\) with
+error bounded by
+\[
+ C_\delta d^{-1}(1+\text{sum of the offsets})
+                                      +O_A(x^A)
+\]
+for each fixed \(A\), since the stencil radii are
+\(o(d)\). The fixed position moments in
+Lemma~\ref{maggrade:one} pay the offsets. After
+the three coefficient losses \(x^{-3\tau/100}\)
+this error tends to zero. Sum the quadratic tensors
+locally on constant curl arguments. Terms with test
+derivatives gain at least one further \(d^{-1}\)
+in the absolute sums. For the undifferentiated
+profile the summed tensor per translate gives
+\(\kappa_{g,n} I\) in each color with the negligible
+path errors of Proposition~\ref{magpair:result}.
+Shifting profile evaluations to their anchors costs
+the same derivative error. The lattice sums with
+\(d^{-3}\) per anchor are Riemann sums with uniform
+error \(o(1)\) by separation and the derivative
+bounds. The eight contractions give
+\[
+ 8q(q-2)c_\lambda^3
+       \int\prod_{i=1}^3 F_i(Z_i/a)\,
+         \tr[K(Z_1-Z_2)K(Z_2-Z_3)K(Z_3-Z_1)]\,\dd^9 Z
+                       +o(1).
+\]
+Substituting \(Z_i=aY_i\) cancels the common dilation
+exactly. The error tends to zero uniformly in the
+successive upper limits \(g\downarrow0\) then \(h\downarrow0\).
+
+\para{Passing to distributions}
+The bounds on products extend to each compact subset
+of \(\mathcal U\) by a partition in finitely many products
+of separated boxes. Use periodic Fourier expansion on
+slightly enlarged boxes, multiplied by separate smooth
+cutoffs equal to one on the original boxes. The product
+bounds grow at most polynomially in the frequencies
+by the finite test orders. Taking sufficiently many
+more derivatives on the joint test gives a summable
+majorant by integration by parts. The same argument
+with the uniform small errors gives convergence of
+the rescaled differences. A diagonal extraction on
+countably many exhaustion boxes and Fourier modes gives
+the distributional limit, and the second comparison gives
+\eqref{magtri:result}. On three collinear points with
+successive spacings one the matrix trace equals
+\(6/(8(4\pi)^3)\). Smooth nonnegative functions with
+integral one in sufficiently small disjoint neighborhoods
+therefore give a nonzero value in the limiting formula.
+\end{proof}
+
+The leading tensor is the connected contraction of
+three quadratic readings of a free curl. This is a
+non-Gaussian test of the scalar density. A cubic
+interaction in the underlying action is tested separately
+in Theorem~\ref{suncur:theorem}. We have proved no
+extension of the second scaling limit to an entire
+hierarchy by this argument.

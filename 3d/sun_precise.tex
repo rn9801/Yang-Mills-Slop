@@ -1,0 +1,285 @@
+\section{Conditional exponential accuracy below twice the mass}
+\label{precise:section}
+
+The preceding counting argument also controls the errors of
+individual ordered energies on a fixed interval below \(2m\).
+Keep the hypothesis of Theorem~\ref{particles:theorem} and
+write \(M_j\) for the distinct atoms of \(\rho\) with
+positive integer weights \(a_j\). Thus \(M_1=m\). All
+assertions are for the pure Wilson spectrum.
+
+\begin{theorem}\label{precise:theorem}
+For every \(m<R<2m\), on sections \(X=(v,w)\) as in
+\eqref{sunrate:gap}, form a list of the numbers
+\[
+        \sqrt{M_j^2+4\pi^2(k_1^2/v^2+k_2^2/w^2)},
+        \qquad M_j<R,\qquad k\in\Z^2 ,
+\]
+each repeated \(a_j\) times. Order it increasingly as
+\(\omega_1,\omega_2,\ldots\). There is \(c_R>0\) such that
+\begin{equation}\label{precise:ordered}
+       \sup_{i\ge1}
+       |\min(E_i(v,w),R)-\min(\omega_i,R)|
+                    =O(e^{-c_R\min(v,w)}).
+\end{equation}
+In particular \(E_1(v,w)=m+O(e^{-c_R\min(v,w)})\).
+
+For each \(m<\beta<2m\) which is not an atom,
+\begin{equation}\label{precise:ratio}
+       X_H(t)=
+          \frac4\pi\sum_{M_j<\beta}a_j(1+tM_j)e^{-t M_j}
+                                       +O(e^{-\beta t}).
+\end{equation}
+\end{theorem}
+
+The proof first uses the pressure at two different sizes
+of square. This requires accuracy beyond vague convergence
+of the normalized counts. We then extract individual energies
+by taking finitely many time powers within each sector.
+
+\subsection{The trace on a wide section}
+\label{precise:wide}
+
+For clarity use \(\beta\in(m,2m)\) for a fixed non-atomic
+threshold and \(A=vw\). We claim
+\begin{equation}\label{precise:wideformula}
+      \frac{R_t(v,w)}{A}
+        =\sum_{M_j<\beta} a_j
+            \frac{(1+t M_j)e^{-t M_j}}{2\pi t^2}
+                           +O(e^{-\beta t})
+\end{equation}
+as \(t\to\infty\), whenever \(v,w\ge 2t\) and
+\(\log(vw)=o(t)\).
+First compare to \(Y\), a square of side \(t^4\).
+For both sections
+\[
+       R_t(v,w)=\Delta(t,v,w)+O(e^{-(2m-o(1))t})
+\]
+by the ground term bound with time \(2t\) and
+\eqref{rshell:easy}. On doubling either spatial side
+the numerator in the comparison of normalized excesses
+is bounded by \(2R_b(t,d)\) for \(b,d\ge2t\), the two
+sides before doubling. This is bounded by
+\(2R_t(t,d)^{b/t}\le e^{-(2m-o(1))t}\).
+Compare both sections by increasing the sides of the
+square of side \(2t\) until they dominate both. By
+pressure monotonicity the two traces divided by their
+respective areas therefore agree up to
+\(O(e^{-(2m-o(1))t})\).
+
+Choose \(R_1,R_2\) with
+\(\beta<R_1<R_2<2m\) and with no atom in
+\([\beta,R_2]\). Put \(D=\lfloor t^2\rfloor\) and take
+\(Z\) a dyadic square of side \(l\) between \(e^{C t}\)
+and \(2e^{C t}\), with \(C>16(1+m)\).
+Both \(Y,Z\) are suitable at \(D\) in
+\eqref{particles:suitable}. Use the test
+\[
+                  L_t(E)= e^{-t E} P_D\one_{[0,R_1]}(E).
+\]
+For some \(c>0\),
+\begin{equation}\label{precise:matching}
+       \int L_t\,\dd\nu_Y=\int L_t\,\dd\nu_Z+O(e^{-cD}).
+\end{equation}
+Indeed \eqref{particles:binomial} with \(k=1\) applies
+with the Bernstein coefficients shifted in time from \(j\)
+to \(j+t\). These times are still between
+\(e^{-R_1}D\) and \(2D\). The proof is unchanged since
+Lemma~\ref{particles:scale} holds there, the sum of the
+absolute coefficients is unchanged and \(e^{-t E}\le1\)
+on all excited sums.
+
+On \(Y\) this test can be replaced by \(e^{-t E}\)
+at cost \(O(e^{-\beta t})\). Below some
+\(\beta'\in(\beta,R_1)\) the error is exponentially
+small in \(D\) by \eqref{particles:step}. Above
+\(\beta'\) the tail is bounded for fixed small
+\(\epsilon>0\) by
+\[
+         e^{-(1-\epsilon)t\beta'} R_{\epsilon t}(Y)/A_Y
+                \le e^{-((1-\epsilon)\beta'+\epsilon m-o(1))t},
+\]
+where \((1-\epsilon)\beta'+\epsilon m>\beta\).
+On \(Z\) use first the exponential Bernstein tail
+above \(R_2\), which costs \(O(e^{-cD})\) by the power
+sum at \(cD\). On \([\beta',R_2]\) use the bounded
+counts per area of Lemma~\ref{particles:limit}, at
+cost \(O(e^{-t\beta'})\). Thus on the right side of
+\eqref{precise:matching} we may use
+\(\int_{[0,\beta']}e^{-t E}\nu_Z(\dd E)\) to the
+same accuracy.
+
+Now sum the dyadic comparisons \eqref{particles:bracket}
+from \(l\) to infinity with \(\delta=l^{-1/8}\) at the
+first comparison and the corresponding parameter at
+each subsequent side. On \(0\le E\le\beta'\) this
+bounds \(F_Z(E)\) between \(\mu([0,E\pm C' l^{-1/8}])\)
+up to errors \(O(e^{-c' l^{1/4}})\), interpreting a
+negative upper endpoint by zero. The limiting
+distribution function is continuous with bounded
+density there by \eqref{particles:measure}. Thus the
+uniform error is \(O(l^{-1/8})=O(e^{-\beta t})\).
+Integrating by parts, we may replace \(\nu_Z\) by
+\(\mu\) in that last integral. Each atomic contribution
+from \eqref{particles:measure} can be extended from
+\(\beta'\) to infinity at exponentially smaller cost.
+The formula
+\[
+        \int_M^\infty E e^{-t E}\,\dd E
+                        =(1+tM)e^{-tM}/t^2
+\]
+now proves \eqref{precise:wideformula}.
+
+Since \(\beta\) can be increased slightly without
+encountering another atom, the error in
+\eqref{precise:wideformula} can absorb any fixed
+polynomial in \(t\). Use
+\(1+X_H(t)=S(t\mid2t,2t)^2/S(2t\mid2t,2t)\)
+and \(R_{2t}\le R_t^2\) to obtain
+\eqref{precise:ratio}.
+
+\subsection{Character traces}
+\label{precise:character}
+
+Fix non-atomic thresholds \(R<\gamma<\beta<2m\) with
+no atom between \(\gamma,\beta\). Let \(d_0\) count
+the distinct atoms less than \(\beta\).
+Take rational sides first and use
+\[
+     T=\frac{\min(v,w)}{K(2d_0+1)},\qquad
+                t=T,2T,\ldots,(2d_0+1)T
+\]
+with \(K\) a sufficiently large constant.
+Use the same finite translation groups as for
+\eqref{rshell:shell}, of orders \(\lceil T v_i\rceil\).
+There is a common realization for which, at all these
+times and uniformly in the characters,
+\begin{equation}\label{precise:powers}
+    M_t(k)=\sum_{M_j<\beta}a_j e^{-t\Omega_j(k)}
+                         +O(e^{-\gamma t}),
+         \qquad \Omega_j(k)=\sqrt{M_j^2+|p_k|^2}.
+\end{equation}
+
+We give the error estimates in passing from
+\eqref{rshell:twist} to this formula, since
+\(T/\min(v,w)\) is fixed here. Put \(y=(u,d)\)
+for the translation and \(z=\sqrt{t^2+|y|^2}\).
+Choose \(1<\theta<2\) with \(\theta m>\beta\).
+In the first rotation of Section~\ref{rshell:rotate}
+one has
+\[
+       p\ge \frac{2t}{\sqrt{1+4/K^2}}\ge\theta t .
+\]
+The cost of dropping the time shift is now at most
+\(\exp(-(\theta m-o(1))t)\), by the same half-time
+comparison since all lengths at time \(p/2\) are at
+least \(\theta t/2\), so \eqref{particles:bounds}
+applies with that lower bound on the shortest side.
+When \(r=\sqrt{t^2+u^2}\ge\theta t\)
+the entire remaining excess is bounded by this amount.
+Otherwise \(p\ge v/2\), and in the second rotation
+\[
+      q\ge \frac{2r}{\sqrt{1+16/K^2}}\ge\theta t
+\]
+after increasing \(K\). Again the shift removal has
+the stated cost. If \(z\ge\theta t\) the remaining
+excess has that bound as well. For \(z<\theta t\)
+the new spatial sides \(p,q\) are at least \(2z\)
+and \(p q=A t/z\). Use \eqref{precise:wideformula}
+and the ground estimate at time \(2z\). With the
+same finite simultaneous rational comparisons as in
+Section~\ref{rshell:rotate}, the excited shifted trace
+at time \(t\) therefore equals
+\[
+       A\sum_{M_j<\beta} a_j
+          \frac{t(1+M_j z)e^{-M_j z}}{2\pi z^3}
+                           + O(e^{-(\beta-o(1))t}).
+\]
+This form also holds when \(z\ge\theta t\), since
+the displayed terms themselves then have the requisite
+bound. All factors \(A\) are \(\exp(o(t))\).
+
+Apply finite Fourier inversion. In extending the sum
+to the full translation grid as in
+Section~\ref{rshell:invert}, the tail beginning at
+distance at least \(K t/2\) is exponentially smaller
+than \(e^{-\beta t}\) for \(K\) sufficiently large.
+The Fourier transform in the plane of
+\(t(1+M z)e^{-M z}/(2\pi z^3)\) is
+\(e^{-t\sqrt{M^2+|p|^2}}\), by taking minus the time
+derivative of the transform of \(e^{-M z}/(2\pi z)\).
+All nonprincipal frequency images have norm at least
+\(c T\) times the nonzero integer image index in norm.
+Their sum is again exponentially smaller. This proves
+\eqref{precise:powers}.
+
+\subsection{Resolving a finite list}
+\label{precise:resolve}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{precise:theorem}]
+In one sector let \(x_i=e^{-T E_i}\) for its excited
+levels. Keep only the indices \(j\) for which
+\(\Omega_j(k)\le\gamma\), and write \(b_j=e^{-T\Omega_j(k)}\).
+By \eqref{precise:powers}
+\[
+        \sum_i x_i^n=\sum_j a_j b_j^n+O(e^{-n\gamma T})
+                            \qquad (1\le n\le2d_0+1).
+\]
+The errors are uniform over all sectors. Distinct
+\(\Omega_j(k)\)'s in this range are separated by a fixed
+positive constant, since their squares differ by
+\(M_j^2-M_{j'}^2\). Consider the nonnegative polynomial
+\[
+                      P(x)=x\prod_j(1-x/b_j)^2 .
+\]
+Its degree is at most \(2d_0+1\) and its coefficient
+of \(x^n\) is at most \(C e^{(n-1)\gamma T}\) in absolute
+value. Therefore \(\sum_i P(x_i)\le C e^{-\gamma T}\).
+If \(E_i\le R\), the product of squared differences
+in \(P(x_i)/x_i\) is at most \(C e^{-(\gamma-R)T}\).
+Consequently \(x_i/b_j\) is exponentially close to one
+for some \(j\), or there are no such levels when the
+product is empty.
+
+For the reverse count let \(R'=(R+\gamma)/2\) and
+choose \(0<c<(\gamma-R')/(4d_0+4)\). About each \(b_j\)
+with \(\Omega_j(k)\le R'\) take the disjoint neighborhoods
+\(|x/b_j-1|\le e^{-c T}\). They cover all levels of
+energy at most \(R\) for large \(T\). For each such \(j\)
+the polynomial
+\[
+     P_j(x)=\frac{x}{b_j}
+                 \prod_{h\ne j}
+                       \left(\frac{1-x/b_h}{1-b_j/b_h}\right)^2
+\]
+has sum over the \(x_i\) equal to \(a_j+o(1)\).
+Indeed the denominators in the product are at least
+\(1/2\) in absolute value, so the error is
+\(O(e^{-(\gamma-R')T})\) by the moments. Outside
+the indicated neighborhood of \(b_j\) its contribution
+is at most \(C e^{(R'+2c)T}\sum_i P(x_i)=o(1)\).
+Inside, each \(P_j(x_i)=1+O(e^{-cT})\) uniformly, using
+\(|b_j/b_h|/|1-b_j/b_h|\le2\).
+Thus exactly \(a_j\) entries occur there. Their energy
+errors are \(O(e^{-cT}/T)\).
+
+Each integer momentum with \(\Omega_j(k)\le R'\)
+is represented in the chosen finite translation group
+for large sections, since the first omitted frequency
+in either axis is of order \(T\). The matching just
+proved includes every actual and every proposed energy
+below \(R\), allowing a matched partner slightly above
+\(R\). Cap both lists at \(R\) and fill unused entries
+by \(R\). Sorting cannot increase the maximum discrepancy.
+This proves \eqref{precise:ordered} on the rational
+sections, with constants independent of the sides.
+For real sections approximate by rational ones. For
+each fixed index the ordered actual energies are continuous
+by the convergence of the power sums, and the capped
+model entries are continuous by local finiteness below
+the threshold. If the asserted estimate failed along
+a sequence, choose one offending index at each pair of
+sides and approximate closely enough to preserve failure
+with half the discrepancy and the same asymptotic conditions.
+This proves the result.
+\end{proof}
