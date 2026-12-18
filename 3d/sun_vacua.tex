@@ -1,0 +1,474 @@
+\section{Selecting a single vacuum}
+\label{vacua:section}
+
+Two effects can keep a connected correlation from decaying
+exponentially. The periodic construction may mix vacua with
+different expectations of local words. Even in a single
+vacuum, positive energies might accumulate at zero.
+We separate these questions for the ordinary hierarchy of
+the density and the current. In particular we can obtain
+a clustering continuum limit without first proving a
+positive lower bound on energies.
+
+A local word below is a coefficient derivative in
+\eqref{sunloc:G}, or a finite linear combination of such
+derivatives including constants. A joint word takes the
+derivatives in one generating function, including all
+contacts. In a product written at separated supports
+the contacts between factors vanish. Write \(\vartheta\)
+for the real time reflection with the vector sign and
+\(\Theta\) for its antilinear version.
+
+\begin{theorem}[Vacuum components]\label{vacua:thm}
+At fixed admissible parameters let \(S\) be any ordinary
+moment hierarchy of Theorem~\ref{sunloc:theorem}. There is
+a probability law of normalized hierarchies \(S_\alpha\)
+with
+\[
+                  S(F)=\int S_\alpha(F)\,\dd\pi(\alpha)
+\]
+for all local words. Almost surely the following hold.
+\begin{enumerate}
+\item \(S_\alpha\) is Euclidean covariant and reflection
+positive. It obeys the test bounds
+\eqref{sunloc:product}, \eqref{sunloc:growth}, has local
+analytic generating functions near zero and satisfies
+the phase identity \eqref{sunrot:contact}.
+\item The reflection space has a single time-invariant
+vector up to scalars. In particular, for any local words
+\(F,G\),
+\begin{equation}\label{vacua:cluster}
+ \lim_{|x|\to\infty} S_\alpha(F\,\tau_x G)
+                      =S_\alpha(F)S_\alpha(G).
+\end{equation}
+\item The positive spectrum in this space is contained
+in the positive spectrum for \(S\). For each positive-time
+word the spectral measure for \(S\) is the average of
+the corresponding measures for \(S_\alpha\).
+\item Both separated tests in
+Theorems~\ref{sunng:theorem} and~\ref{suncur:theorem}
+hold with the same orders of error. In particular
+each component is non-Gaussian for sufficiently small
+\(g>0\), with the two nonzero cubic signals of those
+theorems.
+\end{enumerate}
+The components can be obtained as limits of the same
+finite lattices with additional bounded nonnegative
+weights supported at distances tending to infinity,
+as specified in Proposition~\ref{vacua:select} below.
+\end{theorem}
+
+Here and below a positive spectral restriction concerns
+energies strictly greater than zero. The theorem makes
+no assertion that the original periodic law is already
+a single component. It does not assume that charge
+conjugation is unbroken in every component. At \(q=3\)
+this invariance follows from \eqref{suncond:odd} since
+the zero-energy projections of odd words vanish.
+
+\subsection{Why the limiting vacuum expectations are classical}
+
+Use the joint sampling down to the terminal grid and
+the residual links \(V\) of
+Theorem~\ref{suncond:theorem}. For real words define
+\[
+                    B_{F;n,T}=\E(F_{n,T}\mid V).
+\]
+For fixed order and bounded test norms on a fixed
+number of boxes of bounded size, the \(L^p\) norms of
+these variables are bounded for every finite \(p\),
+uniformly in the centers. Indeed take \(m=0\) in
+\eqref{suncond:moment} and use conditional Jensen.
+This also applies to joint words with repeated or
+overlapping arguments. Taking absolute moments before
+the conditioning can lose the bounds on current insertions.
+
+Take a countable dense real test family and its words,
+including integer time translates and reflections.
+We may enlarge the family by any countable collection,
+using density in each fixed support box in the smooth
+topology. On a further subsequence take a joint limit
+in law of all \(B_{F;n,T}\), denoted by \(B_F\).
+For limits taken first at fixed period use a diagonal
+sequence of the original tori. Tightness and convergence
+of all fixed joint moments follow from the bounds just
+given. Linearity and the real structures are preserved.
+The bounds extend \(B_F\) by continuity in every finite
+\(L^p\) to arbitrary tests. Integer time shifts give a
+measure-preserving shift \(U\) on the joint law, since
+these translations preserve the grid and the kernels.
+Write \(Q_0\) for expectation onto its invariant sigma
+field. Define
+\[
+                S_\alpha(F)=(Q_0 B_F)(\alpha)
+\]
+initially for the countable family. This already gives
+the stated barycenter for moments.
+
+For two fixed words we have
+\begin{equation}\label{vacua:factor}
+ \|B_{F\,\tau_j G}-B_F U^j B_G\|_p\longrightarrow0
+                                    \quad(|j|\to\infty).
+\end{equation}
+Indeed \eqref{suncond:cov} gives the assertion in first
+norm and interpolation gives the others. When \(F\)
+itself involves several boxes we can here fix all
+their positions before sending \(j\) to infinity.
+
+For real words let
+\[
+                  L(F,G)=\lim_{t\to\infty}S(F\,\tau_t G)
+\]
+with translation in time. This limit exists by cutting
+between the supports and using the projection onto
+energy zero in the original reflection space.
+More generally it is the same for a translation with
+time component tending to positive infinity and
+arbitrary spatial component. Indeed spatial translations
+act trivially on that projection by
+Proposition~\ref{sunlor:cone} and act unitarily on its
+complement. Equation~\eqref{vacua:factor} and the
+mean ergodic theorem give
+\begin{equation}\label{vacua:L}
+ L(F,G)=\E (Q_0 B_F)(Q_0 B_G).
+\end{equation}
+They also give \(Q_0 B_F=Q_a B_F\) for the invariant
+projection \(Q_a\) of \(U^a\), for every positive
+integer \(a\). Indeed the squared norms of the two
+projections both equal \(L(F,F)\) and the first range
+is contained in the second.
+
+In particular \(L\) is symmetric and positive
+semidefinite on the real words. It is invariant under
+translation in each argument separately. It is invariant
+under simultaneous orthogonal transformations. To see
+the latter assertion, choose a direction whose time
+component is strictly positive before and after the
+transformation and use covariance of \(S\) in the
+two limits. Such a direction exists unless the time
+axis is reversed, in which case symmetry of \(L\)
+gives the assertion as well. By reflection positivity
+\(L(\vartheta F,F)\ge0\), since one can first translate
+\(F\) into positive time. Applying this to
+\(F-\vartheta F\) and using \eqref{vacua:L} proves
+\(Q_0 B_{\vartheta F}=Q_0 B_F\). Invariance of \(L\)
+gives the same result for every conjugate reflection.
+The reflections generate the orthogonal group. Thus
+the random functionals are invariant under each fixed
+Euclidean motion as equalities in second norm. Below
+we obtain simultaneous versions by continuity.
+
+\subsection{Distant copies and bounds within each component}
+
+We use a consequence of \eqref{vacua:factor} that
+does not require any uniform mixing estimate for
+products with growing diameters. For a finite list
+of real words \(F,G_1,\ldots,G_b\), average the copies
+of the \(G_i\) at widely separated times, with
+either prescribed sign for each time. The averages
+can be chosen to give
+\begin{equation}\label{vacua:far}
+ \operatorname{Av} S\left(F\prod_i\tau_{j_i} G_i\right)
+      \ \longrightarrow\ \E S_\alpha(F)
+                                \prod_i S_\alpha(G_i).
+\end{equation}
+The shifts can be taken in any fixed integer sublattice
+of times. For estimates using disjoint copies alone,
+take successive averages with the last shift tending
+to infinity first. Indeed in the conditional moment
+of the full word, \eqref{vacua:factor} separates this
+last copy in every finite norm. Its average converges
+to \(Q_0 B_{G_b}\) in each such norm by the mean
+ergodic theorem and interpolation. Repeat for the
+preceding copies and condition the last \(B_F\) on
+the invariant sigma field. All insertions being
+separated here refer to actual joint derivatives.
+
+For use with a reflected square, there is also a
+version with independent shifts drawn from a
+\emph{common} positive distribution, with signs
+subsequently applied. For integers \(N\to\infty\)
+take the equal mixture of the uniform averages on
+\(N\) intervals \([l_i,2l_i]\) in the chosen sublattice.
+Choose the \(l_i\) inductively, larger than four times
+the preceding endpoint and large compared with the
+support diameters. For the finitely many words and
+signs in use require the ergodic approximation on
+each interval to have error at most \(1/N\) in
+\(L^{2b+2}\). Also require the factorization error
+in \eqref{vacua:factor} to be at most \(1/N\) in
+that norm for the outer shift and all earlier choices
+from distinct preceding intervals. This is possible
+at each stage since all preceding choices are finite.
+Conditional on distinct interval indices, perform
+the averages in descending order of these indices.
+The error is \(O(1/N)\) by H\"older and the uniform
+moment bounds. Repeated indices have probability
+\(O(1/N)\), with uniformly bounded joint moments
+even when test supports overlap. In these terms
+use the joint derivative in each half, preserving
+the contacts and reflection positivity. This proves
+the second version for any finite family of expressions
+simultaneously.
+
+In particular, if \(G\) is real and every product of
+\(b\) sufficiently separated copies in a fixed sublattice
+has expectation bounded in absolute value by \(C_G^b\),
+for all even \(b\), then
+\begin{equation}\label{vacua:bound}
+                     |S_\alpha(G)|\le C_G
+                               \quad\text{almost surely}.
+\end{equation}
+Use \eqref{vacua:far} with \(F=1\) and let \(b\) tend
+to infinity. The lower separation can depend on \(b\).
+For complex words one can equally use conjugate copies.
+
+Apply this observation to a derivative word of order
+\(k\) with tests in arbitrary unit-size boxes. In the
+proof of \eqref{sunloc:product} first fix the tuple of
+pieces of the tests and an allowed unit tiling. Use
+integer translates of this tuple in disjoint sets
+of tiles, giving every copy its own \(k\) amplitudes.
+The same radii \(c_* k^{-M-1}\) apply for every
+number of copies. Lemma~\ref{sunloc:tile} costs
+\(e^{C k b}\) for \(b\) copies. Thus Cauchy's
+estimate followed by \eqref{vacua:bound} costs
+\(e^{Ck}(c_*^{-1}k^{M+1})^k\) within each component.
+Summing over the pieces gives
+\eqref{sunloc:product}, including the connected bound
+by the same partition formula. The localized Fourier
+argument gives \eqref{sunloc:growth}. On a fixed
+compact set one can instead put each entire copy
+in one large tile and separate by multiples of
+twice its side. The same reasoning gives the ordinary
+analytic bound \(e^{C h^3} k! b_*^{-k}\) on the
+\(k\)-th repeated derivative in a direction of norm
+at most one fitting in such a tile of side \(h\).
+All these assertions can first be made on countable
+families, retaining their decompositions into pieces.
+The product bounds give continuous multilinear versions
+on the test spaces simultaneously off one null set.
+We obtain full Euclidean covariance using a countable
+dense subgroup and continuity. The analytic bounds
+give the generating functions and their logarithms
+near zero.
+
+For the phase identity multiply \eqref{sunrot:contact}
+by the generating function before differentiating.
+The result for each coefficient is a linear relation
+on local words. The relation is unchanged on inserting
+further words far from the support of the phase test,
+since the coefficients multiplying the other arguments
+involve its gradient. Test with such copies as in
+\eqref{vacua:far}. The resulting random linear
+combination has zero product expectation with every
+polynomial in the component values, hence vanishes
+in second norm. Use countability and continuity again.
+
+For the interaction estimates apply \eqref{vacua:bound}
+to the actual polynomials \eqref{sunng:Q}, including
+the mixed ones in Section~\ref{suncur:section}.
+The proof of \eqref{sunng:chess} bounds \emph{any}
+assignment of these reflected copies of a given
+polynomial and empty tiles by the disseminated bound
+to the number of occupied tiles. Use time shifts
+by multiples of \(2h_{\rm tile}\) so the copies
+have identical orientation. The constants in the
+polynomials can be taken along further subsequences
+at fixed \(g\). They are bounded there by the
+vacuum derivative estimates and the subtracted
+pure term bound, or successively by
+\eqref{sunng:target} and the ordinary moment bounds.
+Products of finitely many copies therefore converge
+to the corresponding words with the limiting
+constants. This proves \eqref{sunng:target}
+within each component. The algebraic cumulant
+calculation, including cancellation of all deterministic
+shifts, gives the two claimed tests with uniform errors.
+For the simultaneous assertion use countable profiles
+and the same bounds on bounded sets of smooth profiles
+with a fixed separation and support bound. In particular
+the explicit sign choices are available in every
+component outside the exceptional set.
+
+\subsection{Positivity, clustering and spectral measures}
+
+Let \(Y\) be a positive-time word and \(P\) a polynomial
+in the values on real words \(G_1,\ldots,G_b\). In
+the positive half multiply \(Y\) by the polynomial in
+distant time averages of these words, taking joint
+derivatives for a monomial when supports overlap.
+Use the common averaging law above, with independent
+draws for each occurrence. Reflect this entire linear
+combination on the other side of the pairing. Applying
+\eqref{vacua:far} to its expansion and using
+\(S_\alpha(\vartheta G_i)=S_\alpha(G_i)\) gives
+\[
+      \E\,|P(S_\alpha(G_1),\ldots,S_\alpha(G_b))|^2
+                            S_\alpha((\Theta Y)Y)\ge0.
+\]
+Include the real and imaginary parts of the last
+word among the arguments. Its expectation within
+each component is real by reflection and reality,
+and bounded by the test bounds. Polynomial
+approximation on a compact interval gives
+\(S_\alpha((\Theta Y)Y)\ge0\) almost surely.
+Countability and continuity give the full assertion.
+As in Section~\ref{sunsp:section}, time translations
+therefore induce a strongly continuous semigroup of
+positive contractions in each component.
+
+Equation~\eqref{vacua:factor} gives
+\begin{equation}\label{vacua:erg}
+ \frac1N\sum_{j=1}^N S_\alpha(F\,\tau_jG)
+          \longrightarrow S_\alpha(F)S_\alpha(G)
+                                   \quad\text{in }L^1(\pi).
+\end{equation}
+Indeed average \(B_F U^j B_G\) and then condition on
+the invariant sigma field. On the other hand the
+individual terms on the left have a pointwise limit
+by the component semigroup after cutting between
+supports. Hence this pointwise limit is the product
+on the right. Applying this to a countable dense set
+of reflected pairs proves that the zero projection
+has rank one. The same conclusion gives
+\eqref{vacua:cluster} with arbitrary spatial parts
+when the time component tends to infinity, since
+spatial translations preserve the constant vector.
+A fixed orthogonal change of axes on each of finitely
+many cones gives the assertion for all directions.
+
+Finally the spectral measures for \(e^{-\mathsf H}\)
+are on \([0,1]\). For a fixed vector represented by
+a word, their component average gives the original
+measure by equality of all integer moments. Taking
+a countable dense set of words and a countable basis
+of open intervals proves the spectral inclusion.
+This finishes the proof of Theorem~\ref{vacua:thm}
+apart from the selection statement.
+\hfill\(\square\)
+
+In particular, for a centered positive-time word the
+zero atom is exactly the variance of \(S_\alpha(F)\).
+This identifies the origin of any constant term such
+as \(\kappa\) in \eqref{sunlor:rep}. Even a proof
+that all such variances vanish would still leave the
+question about positive energies.
+
+\subsection{Realization by weights outside the observation region}
+
+\begin{proposition}\label{vacua:select}
+For almost every component one can take a subsequence
+of the finite lattices above and Borel weights
+\(0\le W_{n,T}\le1\) of positive mean such that
+\[
+       \frac{\E[W_{n,T} F_{n,T}]}{\E W_{n,T}}
+                               \ \longrightarrow\ S_\alpha(F).
+\]
+The weights can be chosen gauge invariant, supported
+at times tending to positive infinity and at distance
+tending to infinity from the opposite cut. The same
+subsequence works for all moment distributions and
+for the generating functions locally near zero on
+finite test families. There is no lower bound required
+on the mean of the weight as the selection is refined.
+\end{proposition}
+
+\begin{proof}
+Fix a determining sequence of real words \(F_i\).
+The component law on their values lives in a countable
+product of compact intervals by the estimates above.
+Almost surely its value \(s\) belongs to the support.
+Take bounded Lipschitz functions \(w_l\), between zero
+and one, of the first \(l\) entries, supported within
+\(1/l\) of the corresponding entries of \(s\) and
+of positive expectation \(p_l\). Write \(D\) for the
+random sequence \((Q_0 B_{F_i})_i\). For fixed \(l\)
+the desired intermediate functional is
+\[
+                p_l^{-1}\E[w_l(D)\,S_\alpha(F)] .
+\]
+These functionals converge to the chosen component
+on the determining sequence and then on all tests
+by the uniform bounds.
+
+At fixed \(l\) replace the entries of \(D\) by
+\[
+                 R^{-1}\sum_{j=R}^{2R-1} U^j B_{F_i}.
+\]
+The weights converge to \(w_l(D)\) in second norm.
+With the new weight take the expectation against
+\(B_F\). This tends to the same numerator, since
+\(w_l(D)\) is invariant. At fixed \(R\) these
+expectations are limits of the corresponding
+finite-lattice expressions using \(B_{F;n,T}\)
+by joint convergence and uniform integrability.
+There, replace the conditional means inside the
+weight by conditioning only on the residual links
+within distance \(R/4\) of the shifted boxes.
+The error tends to zero as \(R\to\infty\) uniformly
+for sufficiently large lattices by \eqref{suncond:local}
+and the fixed Lipschitz constant. The resulting weight
+is still a function of \(V\), so in its product with
+\(B_{F;n,T}\) we may put back the original \(F_{n,T}\).
+Average the weight over the conditional sampling of
+the measured fields given the microscopic ones.
+The lift enlarges its support by a bounded amount in
+terminal units by the finite read ranges and their
+geometric sum. Choose \(T\) large compared with \(R\)
+and all boxes in use. Finally average over microscopic
+gauge changes. This preserves support and all the
+expectations since the words are invariant. The same
+argument with \(F=1\) gives convergence of the denominator.
+
+We give details for a common diagonal, since \(p_l\)
+may decrease. For each fixed \(l\) the normalized
+finite-lattice moments at each order \(k\) are bounded
+on the localized product tests by \(C_{k,g}/p_l\)
+times a product of a fixed finite number of derivative
+norms per argument. Use \eqref{suncond:moment} before
+the lift, with the bounded weight on \(V\), and take
+the denominator at least \(p_l/2\). These bounds are
+independent of the translation centers. In the localized
+Fourier expansion used in \eqref{sunloc:growth} they
+give summable majorants at each order upon increasing
+the number of derivatives and the position weight
+by a fixed amount sufficient for the moment estimate.
+In particular convergence for all the individual
+cutoff waves implies convergence in the dual of a
+fixed weighted test seminorm at order \(k\) by dominated
+summation. Equivalently, truncate those sums with
+tails below \(1/l\) for \(k\le l\), using the current
+\(p_l\), and approximate the finitely many remaining
+entries to the same total accuracy. The intermediate
+functionals themselves satisfy the component bounds
+independently of \(l\).
+
+For generating functions on each fixed compact support
+take the source norm strictly below \(b_*\). The
+unnormalized expectation with the lifted weight is
+locally uniformly bounded for all sufficiently large
+\(R\) and lattices. Indeed reflect between the support
+and the weight, using \eqref{sunloc:CS}. The reflected
+weight pairing is at most one and the reflected source
+pair is bounded by Lemma~\ref{sunloc:tile} on a fixed
+large tile containing both source supports. The plane
+of reflection can be fixed once the compact support
+is fixed. The contacts add across its two halves.
+For fixed \(l\) the normalized bound therefore costs
+at most a factor \(2/p_l\). The moment convergence
+and Cauchy estimates give convergence to the
+intermediate analytic functional on every smaller
+source ball restricted to compact sets in the test
+norm. For instance, first truncate the Taylor series
+there and then use finite nets and the derivative
+bounds on a slightly larger ball. Use compact closures
+of smoothly supported sets with one additional bounded
+derivative on growing cubes, on balls increasing to
+the stated radius. These suffice for every finite
+smooth test family. The intermediate analytic
+functionals have the common component bounds.
+Selecting the approximations for the first \(l\)
+sets with error tending to zero and taking \(R\)
+sufficiently large at each stage proves the proposition.
+\end{proof}

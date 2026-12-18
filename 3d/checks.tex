@@ -167,3 +167,18 @@ rotations and inversion formulas of
 Section~\ref{particles:section} on finite examples and
 a free Bose sum. It supplies no input on the decay of
 the interacting partition function.
+
+\para{Magnetic flux and the pressure test}
+The script \texttt{check\_pure\_flux.py} constructs the
+covariant nearest-neighbor Laplacian on traceless
+matrices with prescribed projective holonomies. At
+ranks two through six it compares determinants with
+the temporal product used for \eqref{flux:prod} and
+computes all the electric coefficients by discrete
+Fourier inversion. The script \texttt{check\_sun\_area.py}
+uses a six-state kernel with a gauge projection.
+It tests the conditional cancellation, the mutual
+information bound \eqref{arealocal:info} and the
+trace identity \eqref{arealocal:skew} for both
+parities of the time count. Neither computation
+estimates the decay of the interacting pressure.

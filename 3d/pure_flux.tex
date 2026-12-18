@@ -1,0 +1,491 @@
+\section{Small tori with prescribed magnetic flux}
+\label{flux:section}
+
+The divergence of the periodic test at small sides comes
+from the integration over nearly flat fields. We can remove
+that divergence by fixing a suitable magnetic flux through
+the spatial torus. This gives a comparison spectrum for the
+\emph{pure} residual group. We also determine how much of the
+ordinary divergence survives projection onto zero electric
+flux. All three periods are finite in this calculation.
+
+Use \(H=SU(p)\), \(z=e^{2\pi i/p}I\) and indices \(0,1,2\),
+with \(0\) denoting time. A flux \(B=(b,a_1,a_2)\) specifies
+\(B_{12}=b,\ B_{0i}=a_i\) in \(\Z/p\), with \(B_{ji}=-B_{ij}\).
+On the periodic lattice put the value \(B_{ij}\) on the
+positively oriented \(ij\) faces on which both directions
+wrap, and zero on all other \(ij\) faces. Denote this closed
+cochain by \(B_P\). Use the Wilson density with
+\(U_P\) replaced by \(z^{-B_P}U_P\). In the continuum
+write \(\mathcal Z_{b,\mathbf a}\) for its partition function
+with the \emph{same} volume normalization as
+\(e^Q=\mathcal Z_{0,\mathbf0}\) in
+Proposition~\ref{sunentropy:analytic}. Use the convention
+\begin{equation}\label{flux:electric}
+ \mathcal Z_{b,\mathbf a}(t,v,w)=
+   \sum_{e\in(\Z/p)^2} e^{2\pi i e\cdot\mathbf a/p}
+                          \mathcal Z_b^{[e]}(t,v,w)
+\end{equation}
+to label the electric characters. Define
+\[
+ d=\gcd(p,b,a_1,a_2),\qquad
+ \gamma_j=\max\{j-1,(j^2-1)/4\},\qquad m=p^2-1 .
+\]
+In particular \(\gamma_1=0\).
+
+\begin{theorem}\label{flux:thm}
+The normalized limits exist for arbitrary positive real
+periods. The coefficients \(\mathcal Z_b^{[e]}\) in
+\eqref{flux:electric} are sums of positive transfer powers,
+possibly empty. For every fixed triple of positive integers
+\(\mathbf c\), as \(h\downarrow0\),
+\begin{equation}\label{flux:size}
+ \log\frac{\mathcal Z_{b,\mathbf a}(h\mathbf c)}
+                 {\mathcal Z_{0,\mathbf0}(h\mathbf c)}
+    =-(\gamma_p-\gamma_d)\log(1/h)
+                         +O(1+\log\log(1/h)).
+\end{equation}
+Consequently on the ordinary spatial torus every electric
+character has limiting probability \(p^{-2}\) at these
+aspect ratios.
+
+Suppose now that \(b\) is a unit modulo \(p\). On the
+section \(h(v,w)\), \(v,w\) fixed positive integers, measure
+energies from the lowest level for this \(b\) and multiply
+them by \(h\). In every electric character the ordered
+levels converge, with multiplicities, to the following list.
+Take all finitely supported occupations
+\(l_n\in\{0,1,\ldots\}\) on \(\mathcal N=\Z^2\setminus p\Z^2\).
+Use the energy and character
+\begin{equation}\label{flux:levels}
+ \sum_{n\in\mathcal N} l_n\omega_n,\qquad
+ \omega_n=\frac{2\pi}p
+    \left(\frac{n_1^2}{v^2}+\frac{n_2^2}{w^2}\right)^{1/2},
+ \qquad
+ e=b^{-1}\sum_{n\in\mathcal N}l_n(-n_2,n_1)\pmod p .
+\end{equation}
+In particular the gap multiplied by \(h\) tends to
+\(2\pi/(p\max(v,w))\). In the trivial electric character
+it tends to \(4\pi/(p\max(v,w))\).
+\end{theorem}
+
+\subsection{Transfer and the volume subtraction}
+
+For a spatial twist \(b\) only, use the two halves of the
+modified spatial Wilson action on the two ends of the time
+step. The temporal convolution and gauge projection are
+unchanged. Hence this is again a positive transfer operator
+and commutes with both spatial center changes of
+Section~\ref{pucenter:section}. The temporal twists insert
+the powers of those two center changes at the last time
+step, as is seen by multiplying the links of the closing
+plane on the two cuts. We choose the signs of the two
+generators by this insertion. Thus \eqref{flux:electric}
+holds at finite mesh. The largest eigenvalue is in the
+trivial character by positivity of the kernel. Taking
+absolute values first in time and then on a perpendicular
+axis gives, for the original integrals,
+\begin{equation}\label{flux:bound}
+                 0<Z_{b,\mathbf a}\le Z_{b,\mathbf0}
+                                 \le Z_{0,\mathbf0}.
+\end{equation}
+The change of time axis simply permutes the cochain
+entries with the orientation signs.
+
+We detail why the pure calculation of
+Section~\ref{sunbridge:exact} applies here. On each
+rectangular lift of a short support choose a central
+one-cochain \(u\) with \(\dd u=B\) and apply the ordinary
+rules to \(z^{-u_e}U_e\). Such a choice is obtained, for
+example, by filling coordinate rectangles from a tree.
+On a common box two choices differ by a vertex coboundary,
+so the short invariant functions agree and adjoint
+transports agree. For a coarse open link restore the
+central factor given by the sum of \(u\) along its
+straight fine segment. The change at the two endpoints
+cancels by gauge covariance of the block law. This
+defines the same normalized law on every overlap, including
+when different auxiliary variables are read at the same
+site, since vertex center changes act trivially in the
+algebra. The new face cochain is the sum over the tiled
+fine face, by cancellation on internal edges. Moving a
+seam or replacing this cochain by a cohomologous one is
+a translation of link Haar variables by center elements.
+
+In particular the local coefficients, thresholds, scalar
+extractions and Taylor comparisons are exactly the pure
+ones in those frames. All lifts used for the prescribed
+coefficients fit in boxes by the range condition of
+Proposition~\ref{sunbridge:step}. For the remaining lists
+one retains the actual factors in the common link variables,
+including on supports that wind. Their absolute bounds,
+independence on disjoint reads and the comparison of two
+lists with the same cochain are unchanged. No trivialization
+on a winding support is used. This last distinction is
+necessary to apply the contraction with a common extensive
+term in different fluxes.
+
+There are exact fields with every corrected face equal
+to the identity. Indeed a change of integral generators
+puts the alternating form into a single block of order
+\(D=p/d\). To see this, apply the integer Euclidean
+algorithm to the three entries of an integral lift,
+identified with its axial vector, using determinant-one
+basis changes. The remaining entry has greatest common
+divisor \(d\) with \(p\). For the block use a clock and
+cyclic shift of size \(D\) with the prescribed primitive
+\(D\)-th root as commutator, repeated \(d\) times. Take
+the third generator scalar and undo the integral change
+by ordered products. Central commutators ensure the
+correct relations. Scalar adjustments make all determinants
+one. Use the three resulting matrices on all corresponding
+wraps and the identity elsewhere.
+
+Consequently the link-ball lower bound for
+\eqref{sunbridge:reset} holds with balls about this field,
+including after a reset. On common products of dilations
+the volume-subtracted limits at commensurate periods
+follow exactly as in Proposition~\ref{sunentropy:analytic},
+using the ordinary cube for the subtraction. To cover
+arbitrary grids work with normalized \emph{integrals}.
+At fixed other periods the sums of absolute transfer
+powers at grid times are bounded by the ordinary normalized
+integrals by \eqref{flux:bound}. They are locally uniformly
+bounded between grid times by interpolation. For a
+positive normalized eigenvalue \(\eta\), use
+\[
+       |\log\eta|\,\eta^t\le
+          \delta^{-1}(\eta^{t-\delta}+\eta^{t+\delta})
+                   \qquad(0<\delta<t).
+\]
+This gives local equicontinuity in each direction,
+also for the signed character sums. Density gives the
+limits. For fixed spatial shape, extract the eigenvalue
+lists separately in each character. The tail bound of
+Proposition~\ref{sunentropy:analytic} applies to their
+union. This proves \eqref{flux:electric} in the limit.
+Each list is determined by the integer powers, for
+example by taking moments of the measure putting mass
+\(\eta\) at each entry \(\eta>0\) on a bounded interval.
+
+
+\subsection{Almost projective triples}
+
+Write
+\[
+ R(G)=\max_{i<j}\|G_i G_j-z^{B_{ij}}G_j G_i\|_{\rm F},
+       \qquad G\in H^3 .
+\]
+We will use the following bounds for product probability
+Haar measure, with constants allowed to depend on \(p\).
+\begin{lemma}\label{flux:tube}
+For small \(\delta>0\),
+\[
+ c\,\delta^{2(m-\gamma_d)}
+     \le \Prb\{R(G)\le\delta\}
+     \le C\,\delta^{2(m-\gamma_d)}
+                  (1+|\log\delta|)^p .
+\]
+Every triple in this event lies within \(C\sqrt\delta\)
+of the zero set of \(R\). For \(d=1\) the distance is
+at most \(C\delta\).
+\end{lemma}
+\begin{proof}
+At a zero \(\Gamma\) the common centralizer has algebra
+\(\mathfrak c\) of dimension
+\(c_0=\sum_\alpha k_\alpha^2-1\), with
+\(\sum_\alpha k_\alpha=d\). In fact after the integral
+change of generators above, the \(D\)-th powers of the
+first two and the third generator are commuting central
+operators in the generated algebra. In each joint
+eigenspace the second generator cycles the \(D\)
+distinct eigenspaces of the first, with scalar \(D\)-th
+power. Starting with an orthonormal basis in one of the
+eigenspaces gives \(k_\alpha\) identical clock and shift
+copies. The commutant is the full multiplicity algebra
+there, subject to total trace zero on the Lie algebra.
+Changing the generators back preserves the commutant.
+
+Use left exponential coordinates at \(\Gamma\). The three
+adjoint actions commute. In a joint color with multipliers
+\(e^{i\phi_i}\), put \(\sigma_i=e^{i\phi_i}-1\).
+The differential of the corrected commutators in
+logarithmic coordinates is
+\[
+                 X\longmapsto
+                  (\sigma_i X_j-\sigma_j X_i)_{i<j}.
+\]
+For \(\sigma\ne0\) the kernel is precisely the infinitesimal
+conjugations in that color. For \(\sigma=0\) the entire
+triple lies in the kernel. Thus a neighborhood is
+parametrized by a local conjugating element modulo the
+centralizer, three \(C_i\in\mathfrak c\) and a normal
+coordinate \(Y\) of dimension \(2(m-c_0)\). Before
+conjugation use
+\(\exp(Y_i)\exp(C_i)\Gamma_i\), with \(Y\) orthogonal to
+both \(\mathfrak c^3\) and the conjugating directions.
+This is a smooth chart with bounded Jacobian and inverse
+Jacobian after shrinking the neighborhood.
+
+At \(Y=0\) the three logarithms of corrected commutators
+are in \(\mathfrak c\). The projection onto
+\((\mathfrak c^\perp)^3\) has differential injective in
+\(Y\) at the origin. Subtracting its value at \(Y=0\)
+and comparing derivatives with that at the origin gives
+\(\|Y\|\le C R(G)\) throughout the smaller chart.
+The remaining condition implies ordinary commutators
+of size \(O(\delta)\) among the three \(\exp(C_i)\).
+In the multiplicity factors one can remove scalar phases
+and apply Lemma~\ref{sunsmall:triple} separately to the
+\(SU(k_\alpha)\) factors, leaving the trace-constrained
+scalar directions free. The commuting replacements may
+be chosen within \(C\sqrt\delta\), proving the distance
+bound. When \(d=1\) there are no \(C_i\).
+
+The resulting power of \(\delta\) in the volume upper
+bound is
+\[
+ 2(m-c_0)+\sum_\alpha \beta_{k_\alpha}
+ =2\left(m-(a-1)-\sum_\alpha\gamma_{k_\alpha}\right)
+ \ge 2(m-\gamma_d),
+\]
+where \(a\) is the number of factors. Indeed
+\(\gamma_j-(j-1)=[(j-1)(j-3)]_+/4\) is superadditive
+on positive integers, as follows by expanding the
+quadratic when both arguments are at least three
+and using monotonicity otherwise. A finite cover
+suffices by compactness. For the lower bound take the
+triple with identical copies, so \(a=1,\ k_1=d\).
+Use \(\|Y\|\le c\delta\) and the lower-bound sets of
+Lemma~\ref{sunsmall:triple} in a fixed small centralizer
+chart. For \(d=2\) the two diagonal angles and the
+first matrix can be kept in that chart at a fixed
+factor in volume. For \(d\ge3\) use three balls of radii
+\(c\sqrt\delta\). The conjugating patch has fixed volume.
+This proves the lemma.
+\end{proof}
+
+Apply the pure stopping argument of
+\eqref{sunsmall:scales} with periods \(M\mathbf c\) at
+the last mesh. All geometric constants may depend on
+\(\mathbf c\). Write \(V=M^3\prod_i c_i\), \(l=1+\log(1/x)\).
+A reflection estimate in the presence of flux can be
+avoided. Use the event that every corrected plaquette
+has chord at most \(x l^{20}\). Its complement costs at
+least \(c l^{40}\) in the exponent by the direct bound,
+including the clipped branch for small \(x\).
+The remaining majorants cost \(O(V)\), and the integral
+after scalar extraction is at least \(\exp(-C V l)\)
+by link balls of radius \(c x\) about the exact field.
+Since \(V=O(l^{24})\), the relative loss is \(o(1)\).
+On the event no flags occur, and the short and error
+terms cost \(O(V x^{3/4})=o(1)\). Denote by \(Z_{\rm reg}^B\)
+the resulting version of \eqref{sunsmall:integral}.
+
+The tree argument of \eqref{sunsmall:slide} applies with
+corrected plaquettes. In reordering the path for a single
+edge, at most one direction wraps, so no central factor
+occurs. Two full runs produce exactly the prescribed
+factor. Thus the remaining link displacements and \(R(G)\)
+are at most \(\delta_+=C M^2 x l^{20}\). At fixed \(G\)
+use Lemma~\ref{flux:tube} to replace the reference in
+the linear term of \eqref{sunsmall:affine} by an exact
+one. The same error \(C V x^{-2}\delta_+^{5/2}=o(1)\)
+applies, with the constant term retained at \(G\).
+The determinant estimate \eqref{sunsmall:detest} needs
+only commuting \emph{adjoint} actions and so still holds.
+The affine Gaussian upper bound in \eqref{sunsmall:center}
+and Lemma~\ref{flux:tube} now give
+\[
+ e^{-V a_u(x)} Z_{\rm reg}^B
+    \le x^{-2m}\exp(O(1+\log M))\,
+           \delta_+^{2(m-\gamma_d)}(1+|\log\delta_+|)^p .
+\]
+Here \(a_u(x)\) is as in \eqref{sunasym:one}. For the
+reverse bound restrict to \(R(G)\le x M^{-3}\).
+The constant costs \(O(V M^{-6})\) after squaring and
+scaling. Restrict the centered curl to supremum norm
+at most \(x l/4\), a symmetric set of probability
+\(1-o(1)\) by the direct coefficient and the Gaussian
+tail bound. The tree bound puts it in the displacement
+chart and the actual plaquettes satisfy the enlarged
+cutoff. Average over the two signs of the displacement
+to drop the linear cross term by convexity. The lower
+bound in Lemma~\ref{flux:tube} gives the required
+reverse logarithmic estimate. Thus
+\[
+ \log Z_{\rm reg}^B-Va_u(x)=
+       \gamma_d\log(1/h)+O(1+\log\log(1/h))
+\]
+uniformly in depth \(u\). Taking ratios and passing to
+the continuum proves \eqref{flux:size}. With \(b=0\)
+every nonidentity temporal insertion has \(d<p\).
+Fourier inversion proves the assertion on electric
+probabilities.
+
+\subsection{The limiting levels for primitive spatial flux}
+
+Take \(\gcd(b,p)=1\) and \(\mathbf c=(k,v,w)\).
+Choose \(P,Q\in H\) with \(PQ=z^b QP\). The pair is
+unique up to conjugation by the cyclic eigenbasis
+argument and the determinant constraints. In particular
+multiplying either matrix by a center element gives a
+conjugate pair. The exact triples have representatives
+\[
+    \Gamma_1=P,\qquad \Gamma_2=Q,\qquad
+    \Gamma_0=z^j P^A Q^F,\qquad
+    A=b^{-1}a_2,\quad F=-b^{-1}a_1\pmod p.
+\]
+There are \(p\) distinct orbits since the pair has
+centralizer \(Z(H)\). In the complexified algebra
+the spatial characters run once through
+\(r\in(\Z/p)^2\setminus\{0\}\), by taking the nonconstant
+monomials in \(P,Q\). The phase vector in such a color is
+\[
+                   \phi_r=\frac{2\pi}p
+                       (A r_1+F r_2,r_1,r_2)
+                                  \pmod{2\pi}.
+\]
+
+With \(J_{\mathbf c}\) as in
+Section~\ref{sunasym:det}, we claim the sharper formula
+\begin{equation}\label{flux:det}
+ e^{-V a_u(x)} Z_{\rm reg}^B =
+     \exp\left(-\frac12\sum_{r\ne0}J_{\mathbf c}(\phi_r)\right)
+                                                        (1+o(1)).
+\end{equation}
+For general fixed integers \(c_i\) the proof of
+Lemma~\ref{sunasym:finite} uses a cutoff \(\chi_0\)
+supported inside a ball of radius less than
+\(\min(1,\pi/\max_i c_i)\), keeping the nonprincipal
+summands unchanged. All other size estimates there
+are unchanged up to constants depending on \(\mathbf c\).
+
+Indeed take normal coordinates to the triple orbits as
+in Lemma~\ref{flux:tube}. For each color use the isometry
+onto \(\sigma^\perp\) of \eqref{sunasym:twist}, in
+conjugate bases on conjugate colors and real bases on
+real ones. Write \(j_H(0)=1/{\rm Vol}_p\).
+The volume factor for conjugation on each orbit is
+\[
+             \frac{{\rm Vol}_p}{p}
+                 \prod_{r\ne0}|\sigma_r|,\qquad
+       (\sigma_r)_i=e^{i\phi_{r,i}}-1 .
+\]
+Here the orbit differential has singular value
+\(|\sigma_r|\) in each color. The normal exponential
+density differs from its value on the orbit by \(1+o(1)\)
+uniformly by the linear distance bound. The tree leaves
+\(2V+1\) Haar factors. Summing the \(p\) orbits leaves
+\(j_H(0)^{2V}\prod_{r\ne0}|\sigma_r|\) in the joint
+integral, up to a relative \(o(1)\).
+
+There are \(2mV\) real integration coordinates after
+conjugation. Varying the triple varies all its wraps,
+so the linearized column matrix is exactly \(S_B\)
+of \eqref{sunasym:twist} in each color (there \(B\)
+denotes the normal isometry). All displacements on
+the event are \(O(\delta_+)\). Taylor expansion about
+the exact field now costs \(O(V x^{-2}\delta_+^3)=o(1)\).
+For a lower bound the full centered Gaussian again has
+curl bounded by \(x l/4\) with probability \(1-o(1)\).
+Differentiating the two tree bounds at the exact field,
+the circle commutator bound controls the normal triple
+displacement by \(C M^2 x l\) since its differential is
+injective there. The first tree bound then controls
+the remaining displacements relative to those wraps by
+the same quantity. This set therefore lies inside the
+charts and satisfies the cutoff for the actual corrected
+plaquettes. For the upper bound extend to all coordinates.
+In the Gaussian integral the square root determinant
+cancels \(\prod_{r\ne0}|\sigma_r|\) by
+\eqref{sunasym:twist}. The remaining extensive terms give
+\(V a_u(x)\) and \eqref{sunasym:finitepart} proves
+\eqref{flux:det}. In particular there is no residual
+constant multiplier from the center.
+
+To recover the spectrum put
+\[
+ \mathcal P_{\mathbf a}(k)=
+  \prod_{n\in\mathcal N}
+  \left(1-e^{-k\omega_n+2\pi i(A n_1+F n_2)/p}\right)^{-1}.
+\]
+The product is absolutely convergent after taking the
+power-series logarithms. We have
+\begin{equation}\label{flux:prod}
+ \lim_{h\downarrow0}
+ \frac{\mathcal Z_{b,\mathbf a}(kh,vh,wh)}
+      {\mathcal Z_{b,\mathbf0}(h,vh,wh)^k}
+       =\frac{\mathcal P_{\mathbf a}(k)}
+                    {\mathcal P_{\mathbf0}(1)^k}.
+\end{equation}
+To verify it, the ratios of \eqref{flux:det} may be
+computed with the ordinary nearest-neighbor Laplacian
+since its finite parts are the same. At fixed spatial
+momentum let \(\lambda\) be its spatial symbol and
+\(\alpha=2\operatorname{arsinh}(\sqrt{\lambda}/2)\).
+The product over the \(kM\) temporal frequencies is
+\[
+ \prod_{j=0}^{kM-1}\left(
+   \lambda+4\sin^2\frac{2\pi j+\phi_0}{2kM}\right)
+      = e^{kM\alpha}|1-e^{-kM\alpha+i\phi_0}|^2 ,
+\]
+by factoring over the roots of \(z^{kM}=e^{i\phi_0}\).
+The first factors cancel. The spatial momenta are
+\(2\pi(n_1/v,n_2/w)/(p M)\) in the momentum cube,
+\(n\in\mathcal N\). Thus \(M\alpha\to\omega_n\)
+and \(M\alpha\ge c|n|\) on the cube. Dominated
+convergence and pairing \(n,-n\) give the product above.
+All bulk terms cancel before the cutoff limit.
+
+Finally normalize the eigenvalues at time \(h\) by
+their sum. Fourier inversion in \eqref{flux:prod} gives
+every positive integer power sum of each character in
+the limit. Expanding the product gives just the list
+\(e^{-\sum_n l_n\omega_n}/\mathcal P_{\mathbf0}(1)\)
+with the labels in \eqref{flux:levels}. The finite
+measures with each entry as both atom location and
+atom weight converge weakly on \([0,1]\) by moments.
+Away from zero division by the location recovers
+convergence of counting measures at all continuity
+endpoints. This proves ordered convergence and allows
+division by the largest eigenvalue, whose limit is
+simple. Every single excitation carries nonzero
+electric character. Two opposite shortest modes attain
+the minimum in the trivial excited sector. This proves
+Theorem~\ref{flux:thm}.
+
+\subsection{What the boundary condition can change}
+
+In the ordinary magnetic sector let \(D^{[0]}(h)\) be
+the ratio in Theorem~\ref{sunasym:theorem} formed using
+only \(\mathcal Z_0^{[0]}\). Directly from
+Theorem~\ref{flux:thm},
+\[
+                 D^{[0]}(h)\sim
+                     p^{-2}\big(1+X_H(h)\big).
+\]
+Thus the ordinary small-side obstruction persists even
+inside the neutral sector. There is a further restriction
+on using magnetic sectors in a three-direction trace
+argument. Suppose the fixed weights \(c(B)\) of a
+linear combination of partition functions give
+nonnegative coefficients of \emph{every} electric
+character for each fixed spatial flux in each of
+the three choices of time. Then
+\[
+                     |c(B)|\le c(0).
+\]
+Indeed Fourier inversion at fixed magnetic flux bounds
+\(|c(b,\mathbf a)|\) by the value at \((b,\mathbf0)\),
+which is nonnegative. Choosing a perpendicular time
+axis bounds this last value by \(c(0)\). In particular
+any nonzero such combination retains the identity
+term, which dominates all the other terms at small
+sides by \eqref{flux:size}. This statement concerns
+the specified linear trace argument. It does not rule
+out different ways of using a twisted section, or
+control the large-side behavior. Also the spatial
+center transformations used in the proof act on the
+pure gauge problem. The fundamental field prevents
+assuming the same symmetry of the coupled transfer.

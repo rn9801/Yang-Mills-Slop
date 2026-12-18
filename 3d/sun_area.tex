@@ -1,0 +1,639 @@
+\section{What an infinite-volume local excitation costs in pressure}
+\label{arealocal:section}
+
+This section gives a different test. It uses the part of the
+logarithm of the relative trace proportional to spatial
+\emph{area}, even if there are additional states whose total
+contribution to this logarithm is subextensive. We first take
+the spatial limit at \emph{fixed} temperature and cutoff.
+The distinction between positive energies approaching zero
+and an atom at zero is important here.
+
+Fix a bare Wilson lattice in three dimensions, with or
+without the fundamental scalar, at any fixed finite couplings
+with positive gauge and kinetic coefficients and positive
+quartic coefficient when the scalar is present. Write \(a\)
+for the spacing, \(A\) for the spatial area in physical
+units and \(S_{\mathcal X}(t)\) for the relative transfer sum at spatial
+section \(\mathcal X\), including only gauge-invariant states as usual.
+Put
+\begin{equation}\label{arealocal:pressure}
+ f_a(t)=\lim_{\min\mathcal X\to\infty}\frac{\log S_{\mathcal X}(t)}{A},
+ \qquad
+ m_a^{\rm th}=\limsup_{j\to\infty}
+                       \frac{-\log f_a(ja)}{ja}
+\end{equation}
+for \(t\) a positive multiple of \(a\) with \(t\ge2a\).
+Use \(+\infty\) for the negative logarithm of zero.
+The limit exists and is nonnegative. In fact, for
+\(Z(t,\mathcal X)\) the partition function, the normalized log
+\(\log Z(t,\mathcal X)/(t A)\) decreases in each length by
+Section~\ref{sunpr:section}. It is bounded below by
+restriction to bounded fields. At fixed \(\mathcal X\) its infimum
+over \(t\) is \(\log\lambda_0(\mathcal X)/(a A)\), so this last
+quantity tends to the infimum over all three lengths.
+Subtracting gives the assertion. In particular \(f_a\)
+is decreasing in the non-strict sense, and even \(j\)
+suffice in the limsup.
+
+\begin{theorem}\label{arealocal:theorem}
+Take any local limit along periodic rectangles with all
+three sides tending to infinity in arbitrary proportions.
+On the full local gauge-invariant reflection space, the
+one-step translation \(T\) satisfies
+\begin{equation}\label{arealocal:exclude}
+       \operatorname{spec} T
+                \ \subset\ [0,e^{-a m_a^{\rm th}}]\cup\{1\}.
+\end{equation}
+In particular, if the local spectrum contains a positive
+finite energy strictly below \(E\), then
+\[
+                    f_a(t)\ \ge\ c_{a,E}\, e^{-Et}
+\]
+at every sufficiently large allowed time. When positive
+energies approach zero this holds for \emph{every} \(E>0\).
+The assertion also applies if infinite time is taken first
+at each fixed section.
+\end{theorem}
+
+This test neither bounds the multiplicity at zero energy
+nor proves \(m_a^{\rm th}>0\). For instance, a fixed number
+of nearly degenerate levels need not contribute to
+\eqref{arealocal:pressure}. If the eigenspace at one consists
+only of constants, \eqref{arealocal:exclude} is the usual
+vacuum gap bound. A lower bound on the rates uniform in
+a family of cutoffs passes to spectral exclusion in
+subsequent local scaling limits by the spectral theorem.
+The constants in the lower estimate for \(f_a\) need not
+be uniform for this implication.
+
+\subsection{One-step kernels and local operations}
+
+All estimates until the end of the proof are at fixed
+cutoff. Write \(N\) for the number of time steps in the
+torus. On a spatial plane use the reference product of
+Haar and Lebesgue measures. Use real operators for now.
+Before the Gauss projection the symmetric one-step kernel
+has the form
+\begin{equation}\label{arealocal:raw}
+       K(x,y)=D(x)\prod_i k_i(x_i,y_i)D(y).
+\end{equation}
+Here \(D\) is the square root of the in-plane weight.
+On a link, \(k_i\) is a positive constant times the
+exponential of a positive multiple of the real matrix
+inner product. On a scalar site it is a Gaussian in
+the difference. Let \(\Pi\) denote gauge averaging on
+a plane. It commutes with \(K\) and
+\[
+           K_0=\Pi K,\qquad
+           Z_N=\Tr K_0^N=\Tr(\Pi K^N).
+\]
+The raw operator is compact, positive and injective.
+For the last property the Gaussian convolution is
+injective by Fourier transformation. For the group
+kernel its quadratic form is a sum of positive multiples
+of squares of all polynomial moments by the exponential
+series. The matrix entries in real coordinates separate
+points, giving density by Stone--Weierstrass. This proves
+injectivity of the finite tensor product, and multiplication
+by \(D\) is bounded and strictly positive almost everywhere.
+
+Integrals in the trace with a single \(\Pi\) can be
+computed in temporal gauge with the remaining gauge
+integration at the closing edge. On any finite time
+interval away from that edge this is the ordinary path
+law with the planes transported to a common frame using
+the intervening temporal links. This follows by making
+the successive site gauge changes of variables, retaining
+the product of the temporal gauges round the circle at
+each spatial site. The location of the closing edge
+can be chosen outside a specified interval when using
+gauge-invariant observations.
+
+We use a simple local domination, uniform in large
+periods. On any fixed finite set of microscopic variables
+the density in the product reference measure is at most
+\begin{equation}\label{arealocal:dom}
+                    C\exp\{-c\sum |h_i|^4\},
+\end{equation}
+summing over the scalars in the set. The same estimate
+holds on fixed consecutive plane patches in the common
+frame. To verify it, condition first on the exterior of
+one scalar site. The quartic and the linear dependence
+on its at most six scalar neighbors give, for fixed small
+\(c_0>0\) and every \(\delta>0\),
+\[
+ \E(e^{c_0|h_i|^4}\mid\text{exterior})
+          \le C_\delta\exp\{\delta\sum_{j\sim i}|h_j|^4\}.
+\]
+Indeed one can restrict the denominator to a unit ball
+and use Young's inequality in the numerator and denominator.
+Taking expectations and using H\"older with
+\(6\delta<c_0\) bounds the maximum of the single-site
+exponential moments uniformly. These moments are finite
+at fixed volume by the quartic. For a fixed set, restriction
+to unit balls in the conditional denominator costs at most
+\(C\exp(C\sum_{\partial}|h_j|^2)\) at its exterior neighbors.
+The numerator is bounded by the displayed quartic envelope
+up to constants, using the nonnegative kinetic action.
+This proves \eqref{arealocal:dom} after averaging. Include
+the finitely many transporting links in the set before
+changing frames, which preserves all norms and reference
+measures. This proves the version on consecutive patches.
+
+A local plane operator \(B\) will mean a finite sum of
+bounded local multipliers and operators with a bounded
+kernel in a finite set \(W\) of plane coordinates, acting
+as the identity outside \(W\), with possible bounded
+dependence on finitely many other coordinates. In this
+description the kernel has compact support in both the
+input and output scalar coordinates of \(W\). Write
+\[
+            b_B(x,y)=\frac{(B K)(x,y)}{K(x,y)} .
+\]
+This is a local function. For a kernel on \(W\) it is
+the integral of the kernel against the ratio obtained
+by replacing \(x_W\) by the integration variables in
+\eqref{arealocal:raw}. It has the bound
+\begin{equation}\label{arealocal:b}
+             |b_B(x,y)|\le C_B
+                 \exp\{C_B\sum |h_i|^2\}
+\end{equation}
+on a fixed finite support. For each kernel term one can
+omit from the sum the scalars of \(x_W\), since these
+have compact support. These statements apply to adjoints
+as well. All the classes just described are preserved
+by simultaneous plane gauge averaging of the operator,
+meaning the average of its conjugates.
+
+\begin{lemma}\label{arealocal:intertwine}
+For each such \(B\) and each \(\epsilon>0\) there is a
+local plane operator \(C\), independent of the large
+periods, such that
+\[
+            d(x,y)=\frac{(K B-C K)(x,y)}{K(x,y)}
+\]
+has second norm at most \(\epsilon\) in the law on two
+consecutive planes in the common frame, also with
+\(x,y\) interchanged. If \(B\) is gauge invariant we can
+take \(C\) gauge invariant.
+\end{lemma}
+
+\begin{proof}
+The target \(b_{B^*}(y,x)\) depends on a finite set
+of \(y\) coordinates, say \(W\), and finitely many
+\(x\) coordinates. For any bounded function \(u\) of
+these \(x\) coordinates, enlarged to include \(W\)
+and its interaction neighbors, with compact scalar
+support there, and any bounded compactly supported
+function \(v\) on \(W\), we can realize
+\[
+ u(x)\frac{\int v(z)\prod_{i\in W} k_i(z_i,y_i)\,\dd z}
+                  {\prod_{i\in W} k_i(x_i,y_i)}
+\]
+as \(b_C(x,y)\). In the kernel of \(C\) use
+\(u(x)v(z)D(x)/D(x^{W,z})\), with \(x^{W,z}\)
+the replaced plane. The ratio is bounded on the
+stated supports by locality.
+
+The numerator factors in the \(y\) variables have
+dense span in \(L^2\) of a product quartic envelope
+with any fixed positive exponent. Indeed the tensor
+convolution has dense range in unweighted second norm
+by injectivity and self-adjointness. Bounded compact
+inputs suffice by continuity, and unweighted \(L^2\)
+is dense in the indicated weighted space. The reciprocal
+of the denominator is bounded by an exponential of a
+constant times one plus the scalar squares on these
+patches. Multiply the target by the denominator, use
+product approximation in the quartic envelope of
+\eqref{arealocal:dom} with exponent halved, and then
+divide. Equations~\eqref{arealocal:dom} and
+\eqref{arealocal:b} give the desired errors. The
+envelope is invariant under simultaneous gauges, so
+averaging preserves the estimate.
+\end{proof}
+
+\subsection{Antisymmetric operations and the pressure}
+
+Write \(N=2m+\delta\) with \(\delta=0,1\). If \(\delta=1\),
+split a closing step by \(K_0=J J^*\) with nonnegative
+kernel \(J\). For this use the Gaussian identity
+\[
+ e^{b\cdot c}=\int
+    e^{z\cdot b-|b|^2/2} e^{z\cdot c-|c|^2/2}
+                                     \,\dd\gamma(z)
+\]
+with standard normal law. Apply it to the cross terms
+of \eqref{arealocal:raw}, include the remaining end
+factors and project the plane argument by \(\Pi\).
+For \(\delta=0\) use \(J=I\). Let \(X=(x,z)\) consist
+of the time-zero plane and the opposite cut variable.
+The latter is an ordinary plane if \(\delta=0\) and
+the auxiliary Gaussian coordinate otherwise. Put
+\(L_m=K_0^m J\). The density of \(X\) is
+\(L_m(x,z)^2/Z_N\). The two halves are independent given
+\(X\) and have identical kernels when run from \(x\)
+to \(z\).
+
+Let \(B\) be a real gauge-invariant local plane operator
+and \(U=B-B^*\). On the two adjacent planes \(y_-,y_+\)
+transported to the frame of \(x\) use the observation
+\[
+           \xi=b_B(x,y_-)-b_{B^*}(x,y_+).
+\]
+For a kernel term supported on \(W\), it has mean zero
+on integrating just \(x_W\) conditionally on all other
+microscopic variables. Indeed multiply by the two
+incident kernels \(K(y_-,x)K(x,y_+)\). The two integrals
+are equal by exchanging \(x_W\) with the integration
+variable of the kernel term. The other spatial coordinates
+are kept fixed. This identity also holds before integrating
+the temporal links, using the transported neighbors.
+A multiplier contributes zero. We may gauge-average each
+term first. Conditional on the opposite cuts one gets
+\begin{equation}\label{arealocal:cut}
+              \phi(X)=\E(\xi\mid X)
+                       =\frac{(U L_m)(x,z)}{L_m(x,z)} .
+\end{equation}
+In fact averaging the ratio on the first step of a
+bridge inserts the indicated operator on its left.
+In the temporal gauge integral this uses the identity
+\(\int K(x,y)b_B(x,y)\,\dd\text{gauges}
+=(B K_0)(x,y)\), where the averaging is on the
+neighboring plane. The same identity holds on the
+other half.
+
+In each kernel term multiply \(\xi\) by the indicator
+that the exterior scalars in \eqref{arealocal:b} for
+both terms have norm at most \(R\). This restriction
+does not involve \(x_W\). Denote the resulting sum by
+\(\xi_R\) and let \(\phi_R=\E(\xi_R\mid X)\). For \(R\ge1\),
+\[
+   \|\xi_R\|_\infty\le C e^{C R^2},\qquad
+   \|\phi_R-\phi\|_2\le\|\xi_R-\xi\|_2\le C e^{-cR^4}
+\]
+by \eqref{arealocal:dom}. Take \(M\ge c_B A\) spatial
+translates of the supports mutually separated by at
+least the interaction range plus two. For arbitrary
+real coefficients \(s_i\) the corresponding translates
+obey
+\begin{equation}\label{arealocal:mgf}
+     \E \exp\left(\sum_{i=1}^M s_i\phi_{R,i}(X)\right)
+                 \le \exp\left(C e^{C R^2}\sum_i s_i^2\right).
+\end{equation}
+Indeed the analogous bound for \(\xi_{R,i}\) follows
+by conditioning on the exterior of the disjoint
+time-zero patches. The patches then have a product law,
+and each sum has conditional mean zero by the individual
+integrations above. Use the exponential moment bound for
+a centered bounded variable, obtained by comparison to
+the two endpoints of its symmetric bounding interval.
+Conditional Jensen gives \eqref{arealocal:mgf}.
+
+For an integer \(k\ge1\) with \(m>2k+2\), put \(p=m-2k\).
+In one half take \(Y=(y,y')\) at the two ordinary planes
+\(k,p+k\) steps from the zero plane. The joint density is
+\[
+   Z_N^{-1} L_m(x,z)
+       K_0^k(x,y) K_0^p(y,y') (K_0^k J)(y',z).
+\]
+Write \(I(X;Y)\) for the relative entropy of this law
+against the product of its marginals. In the product
+comparison we may instead use the density \(K_0^p(y,y')^2/Z_{2p}\)
+for \(Y\), which can only increase the relative entropy.
+Jensen applied to the logarithm and cancellation of
+the squared factors give
+\begin{align}
+ I(X;Y)
+ &\le \log\frac{Z_{2k}Z_{2k+\delta}Z_{2p}}{Z_N},
+                                             \label{arealocal:info}\\
+ \limsup\frac{I(X;Y)}{A}&\le 2 f_a(2ka).       \label{arealocal:info2}
+\end{align}
+For the second line first cancel the largest transfer
+powers. The term
+\((\log S_{\mathcal X}(2pa)-\log S_{\mathcal X}(Na))/A\) tends to zero,
+using the spatial section as subscript here. In fact
+\(A^{-1}\log S_{\mathcal X}(ja)\) is nonnegative, decreasing
+and convex in \(j\), and bounded uniformly at \(j=2\).
+The difference over \(4k+\delta\) steps therefore tends
+to zero for fixed \(k\) as \(m\to\infty\), without any
+comparison of the three side lengths.
+
+Set
+\[
+           G(Y)=\frac{(U K_0^p)(y,y')}{K_0^p(y,y')}.
+\]
+This is the conditional mean of \(b_U\) on the first edge
+of the intervening bridge. Restricting its scalars to
+norm \(R\) gives \(G_R\) with the same supremum and
+second-norm error bounds as for \(\phi_R\). These
+estimates use the actual \(Y\) law. Apply the entropy
+inequality to
+\(s\sum_i\phi_{R,i}(X)G_{R,i}(Y)\), with identical
+translates of the two observations. Under the product
+of the marginals, \eqref{arealocal:mgf} gives a log
+moment bound \(C e^{C R^2}s^2 M\) by holding \(Y\)
+fixed. Optimizing in \(s\) and using translation
+invariance gives
+\[
+ |\E\phi_R G_R|\le C e^{C R^2}\sqrt{I(X;Y)/M}.
+\]
+Here the entropy inequality follows by dividing the
+exponentiated test by its product-law mean and using
+nonnegativity of relative entropy against the resulting law.
+
+By \eqref{arealocal:cut}, gluing the kernels now gives
+\begin{align}
+ 0\le\frac{\Tr(U^* K_0^k U K_0^{N-k})}{Z_N}
+   &=\E\phi(X)G(Y), \notag\\
+ \limsup\frac{\Tr(U^* K_0^k U K_0^{N-k})}{Z_N}
+   &\le C e^{C R^2}\sqrt{f_a(2ka)}+C e^{-cR^4}.
+                                           \label{arealocal:skew}
+\end{align}
+Positivity follows by the eigenbasis expansion.
+Cauchy--Schwarz and the uniform second norm bounds
+pay for removal of both restrictions. Crucially, the
+constants can depend on \(B,a\) but are independent of
+\(k,R\) and of the growing torus.
+
+\subsection{Passing from the antisymmetric operations to all local vectors}
+
+Choose a real eigenbasis of the raw \(K\) diagonalizing
+\(\Pi\), and write \(\lambda_i>0\) for the eigenvalues
+of \(K\). In the following arrays \(i\) runs over the
+whole basis and \(j\) over the physical basis, with
+\(\Pi e_j=e_j\). For a local operator \(B\) put
+\[
+      (v_B)_{ij}=B_{ij}\lambda_j^{N/2}/\sqrt{Z_N},
+      \qquad (\mathcal R v)_{ij}=(\lambda_i/\lambda_j)v_{ij}.
+\]
+All norms on arrays are ordinary square sums. Although
+\(\mathcal R\) need not be bounded, the uses below involve
+only powers of fixed order at sufficiently large \(N\).
+
+Fix \(0<E<m_a^{\rm th}\) and \(0<\delta_0<1\).
+Write \(P\) for restriction to ratios in
+\(I=[e^{-aE},1-\delta_0]\). By \eqref{arealocal:skew},
+\begin{equation}\label{arealocal:skewvanish}
+              \lim\|P(v_B-v_{B^*})\|=0
+\end{equation}
+for every gauge-invariant local \(B\). Indeed the trace
+there is the \(k\)-th moment of \(\mathcal R\) on this
+difference, since its left index also lies in the physical
+basis. Choose \(E'>E\) strictly below \(m_a^{\rm th}\)
+and take \(k\to\infty\) on a sequence with
+\(f_a(2ka)\le e^{-2kaE'}\). Use \(R=k^{1/3}\) and
+multiply the second line of \eqref{arealocal:skew}
+by \(e^{kaE}\), taking the torus limits first.
+
+The kernel approximation in Lemma~\ref{arealocal:intertwine}
+gives
+\begin{equation}\label{arealocal:mover}
+     \|\mathcal R v_B-v_C\|\le\epsilon,\qquad
+     \|v_{B^*}-\mathcal R v_{C^*}\|\le\epsilon .
+\end{equation}
+Indeed, putting \(D_1=K B-C K\), the first squared
+norm is
+\[
+     Z_N^{-1}\Tr(\Pi K^{N-2}D_1^*D_1).
+\]
+In the path integral with the closing projection away
+from these edges, this is an expectation of two ratios
+\(d\) on consecutive edges with one edge reversed.
+Use Cauchy--Schwarz. The second squared norm interchanges
+\(D_1,D_1^*\) in the trace, giving the same bound.
+In particular this comparison has no factor depending on
+how small the weight of the top state is at period \(N\).
+
+For gauge-invariant \(B\) take gauge-invariant \(C\).
+Use \eqref{arealocal:skewvanish} for both, together
+with \eqref{arealocal:mover}, in the identity
+\[
+ \begin{split}
+   (1-\mathcal R^2)v_B
+   ={}&(v_B-v_{B^*})+(v_{B^*}-\mathcal R v_{C^*})\\
+     &+\mathcal R(v_{C^*}-v_C)
+          +\mathcal R(v_C-\mathcal R v_B).
+ \end{split}
+\]
+After restriction to \(I\) the limsup of the norm is
+at most \(2\epsilon\). Since \(1-r^2\) is bounded below
+by a positive number on \(I\), this proves
+\begin{equation}\label{arealocal:allops}
+                   \lim\|P v_B\|=0
+\end{equation}
+for every gauge-invariant local operator.
+
+We check carefully that ordinary positive-time observations
+are included. In temporal gauge let \(F\) be a bounded
+local observation of \(s+1\) consecutive planes, including
+the plane at time zero, and put \(K_F\) equal to the
+kernel of the \(s\) intervening raw steps with this
+insertion. For \(s=0\) use multiplication. Define
+\[
+          (w_F)_{ij}=(K_F)_{ij}
+                 \lambda_j^{N/2-s}/\sqrt{Z_N}.
+\]
+For fixed \(l\ge0\) and sufficiently large \(N\)
+\[
+       \|\mathcal R^l w_F\|^2
+        =Z_N^{-1}\Tr(\Pi K^{N-2s-2l}
+                                K_F^* K^{2l} K_F)
+        \le \|F\|_\infty^2.
+\]
+This follows by the positive path integral, without
+requiring \(F\) gauge invariant. For \(v_B\), likewise
+\[
+       \|\mathcal R^l v_B\|^2
+       =Z_N^{-1}\Tr(\Pi K^{N-2l}B^* K^{2l} B)
+       \le C_B
+\]
+with \(C_B\) independent of \(l\). For \(l=0\) use the
+operator norm of \(B\). For \(l\ge1\) represent \(K B\)
+and \(B^* K\) by ratios on the two edges, and use
+\eqref{arealocal:b} and \eqref{arealocal:dom}. Hence for
+any fixed difference \(w=w_F-v_B\),
+\begin{equation}\label{arealocal:contract}
+                 \limsup\|\mathcal R w\|\le\limsup\|w\|.
+\end{equation}
+Indeed on ratios above \(1+\epsilon\) the squared norm
+after one application is at most
+\((1+\epsilon)^{2-2l}\|\mathcal R^l w\|^2\). Take the
+torus limit, then \(l\to\infty\), then \(\epsilon\downarrow0\).
+
+It follows that \(w_F\) is approximable to arbitrary
+accuracy in norm limsup by vectors \(v_B\) with fixed
+local \(B\). First take a product of bounded local
+multipliers on the successive planes. Starting at the
+last multiplier, the formula for \(w_F\) consists of
+alternately applying \(\mathcal R\) and multiplying
+on the left by the preceding multiplier. Use
+\eqref{arealocal:contract} on each previous approximation
+and \eqref{arealocal:mover} on its approximating local
+operator. Left multiplication preserves the class of
+local operators. The assertion follows by induction
+over the fixed number of steps. For general bounded
+local \(F\) approximate by sums of such products in
+second norm in a fixed quartic envelope. This suffices
+by \eqref{arealocal:dom} and Cauchy--Schwarz on the two
+reflected insertions in the path integral at \(l=0\).
+An observation initially reading temporal links and
+invariant under site gauges becomes just such an \(F\)
+after setting the links to the identity in the finite
+interval. In this case \(w_F\) has physical left index.
+Averaging the approximating operators over conjugation
+by plane gauges then only improves the error, since the
+right index is physical. Thus \eqref{arealocal:allops}
+gives \(\lim\|P w_F\|=0\) for these \(F\).
+
+Finally, for such a gauge-invariant observation the
+\(k\)-th moment on \(w_F\) is precisely
+\(\E((\Theta F)\tau^k F)\) with one-step shifts.
+This follows by the same gluing with \(k\) intervening
+steps. All the moments pass to the local limit. The
+array measures on nonnegative ratios are tight and
+uniformly integrable at each fixed moment order by the
+higher moment bounds. Every limiting measure is
+supported in \([0,1]\) by the common moment bound,
+so its moments determine it. They identify the spectral
+measure in the reflection space as in
+Section~\ref{latticegap:section}. The preceding vanishing
+for arbitrary \(E,\delta_0\) excludes the open interval
+\((e^{-a m_a^{\rm th}},1)\). Bounded local observations
+are total, also if one permits polynomial growth by
+\eqref{arealocal:dom}. Complexification gives the same
+conclusion. Infinite-time limits before the spatial limit
+may equally be taken by diagonal sequences of periodic
+boxes. This proves \eqref{arealocal:exclude}. The stated
+lower bound on \(f_a(t)\) now follows from the limsup
+definition, choosing an energy strictly below \(E\).
+\hfill\(\square\)
+
+\subsection{A criterion by entropy at low energy density}
+\label{arealocal:entropy}
+
+One can phrase the condition using an upper bound at
+arbitrarily small \emph{mean energy densities}. On a finite
+section let \(E_i\) be the energies relative to its ground
+state. In fixed units put
+\[
+ s_a(e)=\limsup_{\min\mathcal X\to\infty}\frac1A
+      \sup_{\substack{p_i\ge0,\ \sum_i p_i=1\\
+                      \sum_i p_i E_i\le A e}}
+                \sum_i -p_i\log p_i,\qquad e>0 .
+\]
+The supremum refers to probability vectors on the individual
+levels with multiplicity. In particular it counts entropy
+in all the levels, even if the chosen local fields do not
+see some of them.
+
+\begin{proposition}\label{arealocal:rate}
+With the usual extended reciprocal conventions,
+\begin{equation}\label{arealocal:dual}
+     m_a^{\rm th}=
+       \left(\liminf_{e\downarrow0}
+                    \frac{s_a(e)}{e\log(1/e)}\right)^{-1}.
+\end{equation}
+The same rate in \eqref{arealocal:pressure} is obtained
+on replacing \(f_a(t)\) by
+\[
+     \lim_{\min\mathcal X\to\infty}
+            \frac1A\log\frac{Z(t,\mathcal X)^2}
+                                  {Z(2t,\mathcal X)}.
+\]
+One can also change the Wilson action by any fixed
+spatial center flux as in Section~\ref{flux:section}
+in this last expression, even in the presence of the
+fundamental scalar.
+\end{proposition}
+
+\begin{proof}
+Write \(F_{\mathcal X}(t)=A^{-1}\log S_{\mathcal X}(t)\).
+At finite section the entropy supremum divided by \(A\)
+is \(\inf_{t>0}(te+F_{\mathcal X}(t))\), allowing infinite
+trace values. The upper bound follows by relative entropy
+against the Gibbs probabilities. For equality one may
+truncate to the first \(n\) levels. In the finite list
+use Gibbs probabilities of the prescribed mean, or the
+uniform distribution if its mean is smaller. The infima
+for the increasing lists tend to the full infimum,
+since the minimizers lie in a compact interval
+\(0\le t\le 2a+F_{\mathcal X}(2a)/e\), and one can
+test any limit point against each fixed partial sum.
+At \(t=0\) use the actual number of levels.
+Rounding up to a multiple of \(a\) at least \(2a\)
+costs at most \(2ae\) by monotonicity. At fixed \(e\)
+only boundedly many grid times are needed, uniformly
+on large sections, using the value at \(2a\). Thus
+\[
+  H_a(e)-2ae\le s_a(e)\le H_a(e),
+  \qquad H_a(e)=\inf_{j\ge2}(jae+f_a(ja)).
+\]
+
+For \(0<\mu<m_a^{\rm th}\), take \(t_j\to\infty\)
+on the time grid with \(f_a(t_j)\le e^{-\mu t_j}\).
+At density \(e_j=e^{-\mu t_j}\) this gives
+\(H_a(e_j)\le(t_j+1)e_j\). Conversely for any finite
+\(\mu>m_a^{\rm th}\), \(f_a(t)\ge e^{-\mu t}\) for
+all sufficiently large grid times and is bounded
+strictly away from zero on the remaining finite set.
+Minimizing \(te+e^{-\mu t}\) gives the lower bound
+\((1/\mu+o(1))e\log(1/e)\) for \(H_a(e)\).
+These inequalities include the endpoint cases and
+give \eqref{arealocal:dual}.
+
+The second displayed limit in the proposition is
+\(2f_a(t)-f_a(2t)\), between \(f_a(t)\) and \(2f_a(t)\).
+A spatial twist changes at most \(t/a\) plaquettes, by
+a bounded cost per plaquette at this fixed cutoff.
+This disappears in the spatial limit at each \(t\).
+No center invariance of the matter action is needed.
+\end{proof}
+
+
+\begin{corollary}\label{arealocal:continuum}
+On the trajectory of Theorem~\ref{sunloc:theorem} in
+terminal units put
+\[
+        m_*=\limsup_{n\to\infty}m_{a_n}^{\rm th},
+\]
+using the actual bare action at each cutoff.
+There exist clustering continuum limits of
+Theorem~\ref{vacua:thm} for which the energy on the
+vacuum complement is at least \(m_*\).
+For \(q>2\) under the hypotheses of
+Theorem~\ref{magnetic:main} one has \(m_*\le Cg^2\).
+A bound \(s_{a_n}(e)\le C_g e\log(1/e)\) along
+arbitrarily small densities at each of an unbounded
+sequence of depths, with \(C_g\) independent of depth,
+would give a strictly positive gap in the selected
+limits. This upper bound on the entropy is open.
+\end{corollary}
+\begin{proof}
+Take a subsequence attaining the limsup and first
+take local periodic infinite-volume limits at each
+fixed cutoff. These exist subsequentially by the
+quartic bound and compactness of the links. Then take
+a common further continuum subsequence, permitted
+by the uniform bounds of Theorem~\ref{sunloc:theorem}
+and diagonal approximation by the original tori.
+On this ordinary hierarchy the positive spectrum is
+bounded below by \(m_*\). Indeed each positive-time
+word has one-unit translation measures with integer
+moments equal to its reflected pairs. At fixed
+cutoff the local polynomials belong to the reflection
+space by the quartic envelope. Their measures are
+supported on
+\([0,\exp(-m_{a_n}^{\rm th})]\cup\{1\}\) by
+Theorem~\ref{arealocal:theorem}, since one terminal
+unit is an integer number of steps. The moments
+converge, including the zeroth. Compactness of the
+interval and moment uniqueness pass the support
+bound to the limit. Theorem~\ref{magnetic:main}
+exhibits positive spectral weight at energies at
+most \(C g^2\) in this ordinary hierarchy.
+The component assertion follows from
+Theorem~\ref{vacua:thm}, and the sufficient
+entropy condition from \eqref{arealocal:dual}.
+\end{proof}

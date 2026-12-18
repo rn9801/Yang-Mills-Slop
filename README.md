@@ -41,6 +41,9 @@ Here M is the tree vector scale, g_ph² is the squared physical gauge coupling a
 | A lower bound of order M in every nonzero global charge sector and in the conjugation-odd sector of SU(3) | [Conditional correlations](3d/su3_odd.tex) and [continuum extension](3d/sun_conditional.tex). The charged space includes [fixed-resolution probes](3d/sun_baryon.tex). [Transported determinants](3d/sun_charge_band.tex) also give an upper bound of order M at each fixed nonzero charge kN for N greater than two. |
 | Positive spectral weight at energies of order g_ph² for N greater than two | [Local stress](3d/sun_shear_deep.tex), [ordinary Higgs density](3d/sun_magnetic.tex) and [spectral inversion](3d/mag_spectrum.tex). The proposed normalized scalar weight in this window has order (g_ph²/M)⁸. This gives an upper bound on the gap. |
 | Further scaling as M increases, with nonzero separated third cumulant | [Scalar pair and local subtractions](3d/mag_rescale.tex) and [third cumulant](3d/mag_triangle.tex). These results cover selected correlations. |
+| Clustering limits selected by distant weights | [Vacuum components](3d/sun_vacua.tex). The selection preserves Euclidean covariance, reflection positivity and the two cubic tests. The proof gives no decay rate. |
+| A test using entropy per unit area | [Thermal pressure and positive energies](3d/sun_area.tex). This route allows a subextensive contribution to the logarithm of a trace. The required entropy bound is open. |
+| Small tori in sectors of prescribed magnetic flux | [Twists and electric characters](3d/pure_flux.tex). A primitive twist removes the flat directions. In the ordinary problem projecting onto the neutral electric character leaves the small-side divergence. |
 | Positive gap on fixed finite spatial sections | [Cylinders](3d/sun_cylinder.tex) and [arbitrary rectangles](3d/pure_graph.tex). The lower bound can deteriorate exponentially with area. |
 
 ### The unresolved estimate

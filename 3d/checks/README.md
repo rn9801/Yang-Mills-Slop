@@ -41,3 +41,5 @@ These calculations check specific finite identities and sign conventions. The gr
 | `sharp_transfer` | Massive gauge-frame cancellation, gradient transport and the exponential walk bound in the doublet argument |
 | `magnetic_spectrum` | Two and three curl contractions, the Laplace moment, and the heavy mass contact polynomial |
 | `long_sections` | Pressure subtraction with a fixed side in a Gaussian determinant, dyadic rounding and Bernstein coefficients for the time grid |
+| `pure_flux` | Twisted determinant computed on traceless matrices and by temporal products at ranks two through six, with all electric weights |
+| `sun_area` | Conditional cancellation, information bound and trace identity on an even or odd periodic chain with gauge projection |
