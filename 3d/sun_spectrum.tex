@@ -1,0 +1,202 @@
+\section{Positive spectral weight for one fundamental of \texorpdfstring{$SU(q)$}{SU(q)}}
+\label{sunsp:section}
+
+The reflected pairs determine more than the nonvanishing of
+the two fields. We exhibit positive energies in small windows at
+each fixed rescaled spatial momentum. This is an upper estimate
+on the infimum of the positive spectrum. It allows other states
+at arbitrarily low energies.
+
+Use the reflection Hilbert space construction of
+Section~\ref{phys:section} for a subsequential hierarchy of
+Theorem~\ref{sunloc:theorem}. Take the third coordinate for
+time and denote the time and spatial translations on this space
+by \(e^{-s\mathsf H}\), \(s\ge0\), and
+\(e^{-i b\cdot\mathbf P}\), \(b\in\R^2\), respectively.
+These operators exist without an assumption of clustering.
+Indeed the polynomial pairing \(q_F(s)\) in the construction
+there is bounded on \(s\ge0\) by \eqref{sunloc:product}
+after subdividing the fixed test supports. The same
+Cauchy--Schwarz iteration gives a strongly continuous
+contractive symmetric semigroup with \(\mathsf H\ge0\).
+Spatial translations give a strongly continuous unitary
+representation by translation invariance and the test bounds.
+They commute with the semigroup and hence give a joint
+spectral measure. Charge conjugation is unitary and commutes
+with all these translations. Write \(O\) and \(J\) for the
+even and odd sectors under this symmetry in the estimates
+below.
+
+\begin{theorem}\label{sunsp:theorem}
+In terminal units let
+\[
+     \alpha_O=\sqrt{8\lambda},\qquad
+     \alpha_J=\alpha_q^{-1/2}=\sqrt{2(q-1)/q},\qquad
+     \omega_i(k)=\sqrt{\alpha_i^2+|k|^2}
+\]
+with \(\alpha_q\) as in Theorem~\ref{suncur:theorem}.
+Fix \(k\in\R^2\). In each sector \(i=O,J\) the joint
+spectral support contains a point \((E_i,p_i)\) with
+\begin{equation}\label{sunsp:window}
+      E_i>0,\qquad |E_i-r\omega_i(k)|+|p_i-r k|
+                                \le C_k r^2 .
+\end{equation}
+This holds uniformly over the subsequences for all sufficiently
+small \(g>0\), with \(r=g^\nu\). In particular
+\[
+     \inf\big(\operatorname{spec}(\mathsf H)\cap(0,\infty)\big)
+                \le r\min(\alpha_O,\alpha_J)+C r^2 .
+\]
+\end{theorem}
+
+\subsection{Broad profiles}
+
+In \(y=rX=(\mathbf y,t)\) coordinates fix real smooth
+\(\chi\) compactly supported in \(\R^2\), of \(L^2\) norm
+one, and a smooth nonnegative nonzero \(\varphi\) supported
+in \((1,2)\). Write
+\[
+ R_0=r^{-1},\qquad
+ F_k(\mathbf y,t)=R_0^{-1}\chi(\mathbf y/R_0)
+                         e^{i k\cdot\mathbf y}\varphi(t).
+\]
+Let \(v_O\) and \(v_J\) denote the centered positive-time
+classes corresponding respectively to
+\[
+     g r^{3/2} O(F_k(r\,\cdot\,)),\qquad
+     g r^{1/2} J(e_1 F_k(r\,\cdot\,)).
+\]
+Here \(e_1\) is the first spatial direction. The vectors have
+the indicated parities. For \(0\le s\le2\), \(|b|\le1\),
+put
+\[
+ Q_i(b,s)=(v_i,e^{-i b\cdot\mathbf P/r}e^{-s\mathsf H/r}v_i).
+\]
+We claim
+\begin{align}
+ Q_i(b,s)&=\int_{\R^2}\frac{\dd^2p}{(2\pi)^2}
+     R_0^2|\widehat\chi(R_0(p-k))|^2\, A_i(p)
+                  e^{-i b\cdot p-s\omega_i(p)}+O_k(r^2),
+                                                    \label{sunsp:pair}\\
+ A_i(p)&=\frac{B_i(p)}{2\omega_i(p)}
+      \left(\int\varphi(t)e^{-\omega_i(p)t}\,\dd t\right)^2,\qquad
+ B_O(p)=4,\qquad B_J(p)=\alpha_q^{-1}+p_1^2 .             \notag
+\end{align}
+The Fourier convention has negative sign in the forward transform.
+The integral is exactly the prediction of \eqref{sunng:pair}
+and \eqref{suncur:two} for the reflected profile and the
+translated profile. The time transform of the scalar multiplier
+\(4/(p_t^2+|p|^2+8\lambda)\) and the spatial component of the
+vector multiplier
+\((1+\alpha_q p_1^2)/(1+\alpha_q(p_t^2+|p|^2))\)
+give the two functions \(A_i\). The time difference in the
+pairing is the sum of two positive times and \(s\).
+
+Here are the uniformity and precision details for this use
+of profiles of increasing size. The supports have diameter
+\(O(r^{-2})\) in terminal coordinates. All shifted and
+reflected profiles still fit in the interior of the box of
+radius \(h_{\rm tile}/4\), including the response ranges
+in \eqref{sunng:U} and \eqref{suncur:local}. Each pair is
+separated by at least \(2/r\) in time. In \(y\) coordinates
+all fixed derivatives have bounded suprema and \(L^2\)
+norms, uniformly in \(R_0\ge1\). The same is true for the
+continuum scalar and vector responses by the Yukawa convolution
+formulas, with derivatives in the vector numerator put on
+the test. Their periodization errors and all fixed derivatives
+on one centered period are negligible since \(rT\gg R_0\)
+in \eqref{sunng:lengths}. For example the response outside
+a ball containing a doubled support box is bounded by a
+polynomial in \(R_0\) times an exponentially decreasing
+function of distance from the box. The corresponding bounds
+hold in \(L^2\) by integrating the tail. For any real
+shift of the sampling lattice the discrete Euclidean norms
+of each fixed derivative profile are at most \(C_k r^{-3/2}\).
+This follows by the \(H^2\) point evaluation bound in a unit
+cube rescaled to side \(r\) and summed over the sampling cells.
+
+The two first residual estimates in \eqref{sunng:comp} and
+\eqref{suncur:comp} for the smooth responses improve to
+\(C_k r^{7/2}\) in Euclidean norm here. More explicitly the
+kinetic Hessian independent of \(r\) is even at zero momentum
+in midpoint coordinates by inversion of all axes. Both link
+slots change sign, and both site slots have positive sign.
+Use its fourth position remainder instead of the third.
+The \(r^2\) part is also even and its second position remainder
+suffices. All higher terms carry at least \(r^4\) by the
+scalar sign. For the mixed rows the leading terms for these
+profiles are \(-2r^3 F_k\) and \(-r^3 e_1 F_k\), sampled
+respectively at sites and midpoints, with the corresponding
+reflections or translations for the chosen direction.
+The first possible error in position or source derivatives
+is again of total order two in derivatives. Indeed for
+a coefficient with source derivative \(\beta\), the
+displacement kernel has inversion sign \((-1)^{|\beta|}\),
+since the field and probe signs agree. The remaining
+constant-field coefficients cost at least two extra powers
+of \(r\), by the scalar parity arguments of
+Sections~\ref{sunng:response} and~\ref{suncur:section}.
+Thus every residual costs \(O_k(r^5)\) before the sampling
+norm factor. These estimates use the uniform fixed position
+moments established there and absorb the exponentially small
+cutoff errors.
+
+Consequently the errors of the two field responses in
+Euclidean norm improve to \(O_k(r^{3/2})\) by the same
+\(C r^{-2}\) inverse bounds. Their norms are at most
+\(C_k r^{-1/2}\), with bounded suprema. The mixed rows
+have Euclidean norms \(O_k(r^{3/2})\) and errors
+\(O_k(r^{7/2})\). Contracting as in \eqref{sunng:tree2}
+and \eqref{suncur:treepair} therefore gives errors
+\(O_k(r^2)\) after division by \(r\). The Riemann sums
+with cell volume \(r^3\) have at most this error as well.
+For instance the \(L^1\) norms through four derivatives
+of each product of profiles are uniformly bounded by the
+two \(L^2\) bounds. Fourier summation on the translated
+grids gives an error \(O_k(r^4)\) by integration by parts
+in one largest frequency component.
+
+The proof of \eqref{sunng:target} for pairs, including the
+link changes of \eqref{suncur:shift}, now applies with
+uniform constants. It used only the above support margins,
+the response norm and stationarity estimates and the
+bounded test norms, with the full volume of a tile allowed
+in \eqref{sunng:point}. Apply it by real and imaginary
+parts for the complex profiles. Its error in \(Q_i\) is
+\(O_k(g^{4/5}/r)=o(r^2)\). This proves \eqref{sunsp:pair}.
+
+\begin{proof}[Proof of Theorem~\ref{sunsp:theorem}]
+By realness of \(\chi\), the normalized spatial frequency
+weight in \eqref{sunsp:pair} has mean \(k\) and second
+central moment \(O(R_0^{-2})\). The other factors have
+bounded second derivatives uniformly in the displayed
+ranges of \(b,s\). Hence
+\[
+               Q_i(b,s)=A_i(k)e^{-i b\cdot k-s\omega_i(k)}
+                                      +O_k(r^2).
+\]
+In particular \(\|v_i\|^2\) is bounded away from zero
+since \(A_i(k)>0\). For the joint spectral probability law
+of \((u,p)=(\mathsf H/r,\mathbf P/r)\) in the normalized
+vector, the three values \(s=0,1,2\) at \(b=0\) give
+\[
+   \mathbb E\,|e^{-u}-e^{-\omega_i(k)}|^2\le C_k r^2 .
+\]
+This controls \(\mathbb E\min(1,|u-\omega_i(k)|^2)\).
+Similarly at \(s=0\) we get
+\[
+  \mathbb E\int_{|b|\le1}
+            |e^{-i b\cdot p}-e^{-i b\cdot k}|^2\,\dd^2 b
+                                      \le C_k r^2.
+\]
+The inner integral is bounded below by
+\(c\min(1,|p-k|^2)\), by Taylor expansion at zero,
+strict positivity elsewhere and Fourier decay at infinity.
+Markov's inequality leaves positive probability in
+\(|u-\omega_i(k)|+|p-k|\le C'_k r\), which is separated
+from zero energy for small \(g\). A point of joint
+spectral support in this window gives \eqref{sunsp:window}.
+\end{proof}
+
+No assertion that such a point is isolated, or that zero
+is a simple eigenvalue, follows from this estimate.

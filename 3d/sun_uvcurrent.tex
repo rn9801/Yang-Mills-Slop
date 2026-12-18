@@ -1,0 +1,288 @@
+\section{A separated test including the phase current}
+\label{suncurrent:section}
+
+The scalar comparison has a variant which detects the current
+on three mutually separated regions. A microscopic current tested
+twice in the same region has a large contact at the cutoff. We
+will use reflection across two different planes so that every
+moment of current errors to be estimated involves only separated
+tests.
+
+Use the notation of Section~\ref{sunscale:section}, with the finer
+observation level \(m\) there, \(a=a_m\) and \(R=\eta/a\). Let
+\(f_1,f_2,f_3\) be real smooth tests supported respectively in
+the balls of radius \(1/10\) about \(e_1,e_2,e_3\).
+Use the same dilation \(f_i^\eta(X)=f_i(X/\eta)\).
+Write \(G_{xy}=G(x-y)\), and let the subscripts on
+\(\partial_{x,i}\) denote the variable and coordinate.
+Put
+\begin{align}
+ P_{ij}(x,y)&=G_{xy}\,\partial_{x,i}\partial_{y,j}G_{xy}
+                   -(\partial_{x,i}G_{xy})(\partial_{y,j}G_{xy}),
+                                                        \notag\\
+ B_{ij}(x,y,z)&=G_{xy}(\partial_{x,i}G_{xz})(\partial_{y,j}G_{yz})
+             +(\partial_{x,i}\partial_{y,j}G_{xy})G_{xz}G_{yz}\notag\\
+ &\quad -(\partial_{y,j}G_{xy})(\partial_{x,i}G_{xz})G_{yz}
+           -(\partial_{x,i}G_{xy})G_{xz}(\partial_{y,j}G_{yz}).
+                                                 \label{suncurrent:kernels}
+\end{align}
+
+\begin{theorem}\label{suncurrent:thm}
+Under the same conditions on the continuum limits as in
+Theorem~\ref{sunscale:theorem}, for any fixed spatial indices \(i,j\),
+\begin{align}
+ \lim_{\eta\downarrow0}\eta^{-2}
+   \langle J_i(f_1^\eta)J_j(f_2^\eta)\rangle_c
+   &=2q\int f_1(x)f_2(y)P_{ij}(x,y)\,\dd x\,\dd y ,
+                                                    \label{suncurrent:pair}\\
+ \lim_{\eta\downarrow0}\eta^{-4}
+  \langle J_i(f_1^\eta)J_j(f_2^\eta)O(f_3^\eta)\rangle_c
+  &=4q\int f_1(x)f_2(y)f_3(z)B_{ij}(x,y,z)\,
+                          \dd x\,\dd y\,\dd z .        \label{suncurrent:triple}
+\end{align}
+In particular both functions are nonzero on separated tests.
+\end{theorem}
+
+\subsection{A comparison using two reflections}
+
+Use \(F\) to denote a test with its field label, either one
+component of the current or the scalar. Replace the scalar
+source direction in \(U_m,C_m,A_m\) of
+Section~\ref{sunscale:source} by the indicated direction, with
+the same sign convention. Write \(\mathcal O_n(F)\) for its
+microscopic measurement including the factor \(a_n^3\) in the
+pairing. Define
+\[
+    A(F)=A_m(F)^\circ,\qquad
+    E(F)=\mathcal O_n(F)^\circ-A(F),\qquad
+    w(F)=\begin{cases}1&\text{current},\\ 2&\text{scalar}.\end{cases}
+\]
+The letter \(E(F)\) here denotes a random variable. All measured
+products in the theorem have their different arguments on disjoint
+supports. Thus the quadratic current subtraction changes none
+of these connected moments.
+
+For the scalar use \(s_0(F)=a^{-\beta}\) with
+\(\beta=1-d/8\) as before. For the current use a fixed
+\(s_0(F)=c_*>0\) sufficiently small for the finite list of
+profiles and \(g_*\). At all levels \(l\ge m\) the native
+current test then satisfies
+\[
+  \|\partial^\gamma \xi_l\|_\infty
+       \le c_* C_f a_l (a_l/\eta)^{|\gamma|}
+       \le g_l^2(g_l^\nu)^{|\gamma|}
+              \qquad (|\gamma|\le K+10).
+\]
+These are the ordinary matching bounds. The choice of
+representatives in Section~\ref{sunscale:source} can keep at
+least two scalar entries also for the tree current terms. The
+same zero-prescribed-scalar proof applies since the tested
+current is quadratic in the scalar.
+
+For two to four tests whose enlarged supports have pairwise
+distances at least \(c\eta\), contained in a ball of radius
+\(C\eta\), the proof of \eqref{sunscale:schwarz} gives
+\[
+ \left|\E\exp\sum_\ell\left\{s_\ell\mathcal O_n(F_\ell)
+         -C_m(s_\ell,F_\ell)-U_m(s_\ell,F_\ell)\right\}\right|
+                \le e^{C'\eta^3},\qquad
+                 |s_\ell|\le s_0(F_\ell).
+\]
+Only one stopping level is involved. When making the reflected
+copies, change sign on a current tested on the reversed axis.
+The midpoint convention ensures the exact reflection of its
+pairing. The subtractions use the corresponding reflected
+sources. The same proof applies when the profile centers have
+\(O(a)\) changes in physical coordinates since the derivative
+bounds and separation margins are uniform. The disk argument
+following \eqref{sunscale:schwarz} and mixed differentiation
+therefore give
+\begin{equation}\label{suncurrent:disjoint}
+       \left|\E\prod_\ell E(F_\ell)\right|
+               \le C\eta^3\prod_\ell s_0(F_\ell)^{-1}.
+\end{equation}
+Indeed each mixed derivative uses each of its arguments only
+once, so no \(C_m''\) or \(U_m''\) enters. For a fourth
+centered product the extra pairings cost a further factor
+\(\eta^3\). This estimate is only used for distinct separated
+arguments.
+
+The two scalar factors on a regular patch, with the estimate
+following \eqref{sunscale:rare}, also give
+\begin{equation}\label{suncurrent:rough}
+        \|A(F)\|_4
+           \le C\mathcal P_m a^{w(F)} R^3 g_m^{-4\eps}
+           \le C\eta^{w(F)-4d}.
+\end{equation}
+The exceptional-event cost is smaller than every power from
+the polynomial masked bounds. At positive loop order even the
+bound without a dynamical factor suffices.
+
+Consider a product from the theorem after the substitution
+\(\mathcal O_n(F)^\circ=A(F)+E(F)\).
+All-error terms satisfy \eqref{suncurrent:disjoint}, giving
+\(O(\eta^3)=o(\eta^2)\) for the pair and
+\(O(\eta^3a^\beta)=o(\eta^4)\) for the triple. For a single
+error at the center \(e_k\eta\), let \(\Theta_k\) reflect
+through the site plane of the level-\(m\) lattice nearest
+\(X_k=\eta/2\), with the other plane half a period away.
+The enlarged error support is on one side and the remaining
+factors, with product \(H\), on the other. After conditional
+averaging over the block transitions the microscopic reflection
+inequality gives
+\[
+      |\E[E(F)H]|
+        \le \big(\E[E(F)\Theta_k E(F)]\big)^{1/2}
+                \big(\E[H\Theta_k H]\big)^{1/2}
+        \le C\eta^{3/2}s_0(F)^{-1}\|H\|_2 .
+\]
+The first factor uses \eqref{suncurrent:disjoint}, and the
+second uses ordinary Cauchy--Schwarz and reflection symmetry.
+The same reflection argument as for \eqref{sunscale:reflect}
+is legitimate for both products, since the two halves read
+disjoint auxiliary randomness away from their cutting planes.
+By \eqref{suncurrent:rough} the result is of smaller order than
+\(\eta^{\sum w(F)}\).
+
+For exactly two errors in the triple, label their axes by
+\(k,l\), the remaining one by \(p\), and the corresponding
+variables by \(E_k,E_l,A_p\). Reflect first in the \(k\)
+direction. The second factor before its square root is now
+\[
+          \E[(E_l\Theta_k E_l)(A_p\Theta_k A_p)] .
+\]
+Reflect in the \(l\) direction to separate these two products.
+The four error copies constituting the new first norm lie
+in four different regions, since reflection in one direction
+does not change the other coordinate. The distance between
+any two regions is at least \(c\eta\) including the enlarged
+reads. By \eqref{suncurrent:disjoint} and ordinary Hölder
+for the four \(A\)'s, this gives
+\[
+   |\E[E_k E_l A_p]|
+       \le C\eta^{3/2+3/4}
+                 s_0(F_k)^{-1}s_0(F_l)^{-1}\|A_p\|_4
+       =o(\eta^4).
+\]
+In fact each scalar inverse radius is \(O(\eta^{(1+d)\beta})\)
+with exponent greater than one, and \(4d<1/4\).
+This proves the comparison to the centered products of the
+\(A\)'s without a coincident microscopic current estimate.
+
+\subsection{The leading current quadratic}
+
+For the test of current component \(i\) with profile \(f\),
+the leading quadratic before centering is
+\begin{equation}\label{suncurrent:form}
+  a\sum_{x,u,v} c^i_{x;u,v}\,
+              \operatorname{Im}(Y_m(x+u)^*Y_m(x+v)).
+\end{equation}
+The real components in the path frame are here assembled into
+their \(q\) complex components. The same argument as for
+\eqref{sunscale:bilinear} gives an \(L^4\) error before
+centering, up to constants, of
+\(\mathcal P_m a R^3 g_m^{1/2}\). Conjugation now selects
+the imaginary Hermitian form. We may antisymmetrize the
+coefficients in \(u,v\). The displacement and absolute-sum
+bounds of \eqref{sunscale:massone} still hold, while the
+leading moment is
+\begin{equation}\label{suncurrent:moment}
+   \sum_{u,v} c^i_{x;u,v}(v-u)_j
+                =\delta_{ij} f(x/R)+O(\mathcal P_m/R).
+\end{equation}
+Indeed the constant field evaluation is zero by antisymmetry.
+Using \(H(X+u)=H(X)+u_j\partial_j H(X)+\cdots\) in native
+Taylor notation, the coefficient of
+\(\operatorname{Im}(H^*\partial_j H)\) is precisely the
+displayed difference moment. A term with the derivative
+on the test and no derivative on its Higgs pair vanishes
+since \(\operatorname{Im}(H^*H)=0\).
+Thus the integrated classical test through weight four
+determines this coefficient uniquely. For example one may
+use \(H=e^{i k\cdot X}H_0\) with real compact \(H_0\)
+and arbitrary \(k\). The bare tested current has coefficient
+\(+\delta_{ij}\) in the logarithmic density. The truncation
+and the test displacements give the stated errors.
+
+For a product of \(k=2,3\) quadratics with total observation
+weight \(w=\sum_\ell w(F_\ell)\), the Gaussian replacement
+of Lemma~\ref{sunscale:wick} costs at most
+\(\mathcal P_m a^w R^{3k} a^{1/12}\). Its ratio to
+\(\eta^w\) tends to zero, since \(3k-w\le 5\).
+The analytic remainders in the quadratics also suffice by
+\eqref{suncurrent:rough} and their preceding \(L^4\) estimates.
+
+We justify replacing cross lines by continuum derivatives.
+For \(|x-y|\ge c R\) and \(s=0,1,2\) finite differences of
+the displacements with step vectors \(u_1,\ldots,u_s\) of
+length at most \(\mathcal P_m\), one has
+\begin{equation}\label{suncurrent:difference}
+ \Delta_{u_1}\cdots\Delta_{u_s} C_{n-m}(x,y)
+   =(u_1\cdot\nabla)\cdots(u_s\cdot\nabla)G(x-y)
+                     +O(\mathcal P_m R^{-2-s}).
+\end{equation}
+Here \(\Delta_u\) translates \(x-y\) by \(u\) and subtracts
+the original value. In the proof of \eqref{sunscale:free},
+multiply the bounded Fourier remainder by
+\(\prod_\ell(e^{i p\cdot u_\ell}-1)\).
+Its derivatives of order \(j\le s+2\) are bounded near zero
+by \(\mathcal P_m |p|^{s-j}\). Integrating by parts \(s+2\)
+times is valid, since the last power is integrable and the
+boundary terms on shrinking spheres vanish. The cutoff
+Coulomb kernel differs from \(G\) by a rapidly decreasing
+error away from zero, by the same radial integration by parts
+to arbitrary order. Taylor expansion of its finite differences
+proves \eqref{suncurrent:difference}.
+
+In a connected Gaussian contraction attach displacement variables
+to the two ends at each vertex. At a current vertex antisymmetry
+permits replacing the product of its incident line values by
+half its difference under exchanging the two end displacements.
+For two currents make this replacement at both vertices.
+The finite-difference product rule and
+\eqref{suncurrent:difference} then replace each difference by
+its first-order derivative in those displacements. When the
+same line is changed twice use \(s=2\) in that equation.
+Moving evaluation points by the remaining \(O(\mathcal P_m)\)
+displacements in these derivatives costs a further factor
+\(O(\mathcal P_m/R)\). Thus the leading rule is to evaluate
+all lines at their anchors, replace each current quadratic by
+\(\operatorname{Im}(Y^*\partial_iY)\) with the coefficient
+in \eqref{suncurrent:moment}, and contract with \(G\).
+More explicitly, if the two incident legs carry functions
+\(g_1,g_2\) before their color contraction, the leading
+difference at this vertex is
+\[
+  \tfrac12 f(x/R)
+                  (g_1\partial_i g_2-(\partial_i g_1)g_2).
+\]
+Summing the two labeled leg placements with the skew color
+matrix gives the usual derivative on the second leg.
+With \(s_0\) current vertices and \(k\) lines the absolute
+error per choice of anchors, before the common \(a^w\), is
+\(O(\mathcal P_m R^{-k-s_0-1})\) including the short coefficient
+sums. This is negligible since \(3k-k-s_0=w\).
+All estimates are off the diagonals of the original supports.
+
+\begin{proof}[Proof of Theorem~\ref{suncurrent:thm}]
+Write \(\operatorname{Im}(Y^*Z)=Y^t I_0 Z\) in real coordinates
+with \(I_0\) skew and orthogonal. In the pair, the two cross
+pairings have respective color sums
+\(\Tr(I_0^t I_0)=2q\) and \(\Tr I_0^2=-2q\).
+They put the derivatives on a single common line and on two
+different lines, respectively. This gives \(2qP_{ij}\).
+In the triangle the scalar vertex permits two choices for
+the ends reaching the currents. The line between currents
+can meet the two undifferentiated legs, the two differentiated
+legs, or one of each. The equal choices have color sum \(2q\)
+and the unequal choices have color sum \(-2q\). Their sum
+including the scalar multiplicity gives \(4qB_{ij}\).
+The resulting Riemann sums give \eqref{suncurrent:pair}
+and \eqref{suncurrent:triple} by the preceding comparisons.
+At \(x=e_1,y=e_2,z=e_3\) and \(i=j=3\) both kernels are
+positive. In fact if \(b=1/(4\pi\sqrt2)\), they have values
+\(b^2/2\) and \(3b^3/4\). Smooth nonnegative nonzero profiles
+in sufficiently small balls about those centers give the last
+claim. Permuting the axes gives the same example with a
+specified spatial component.
+\end{proof}

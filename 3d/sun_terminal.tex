@@ -1,0 +1,513 @@
+\section{A sufficient box condition at one physical scale}
+\label{sunir:section}
+
+This section gives a conditional implication. The condition below
+is \emph{unverified} for the residual gauge fields of $SU(q)$,
+$q>2$. It involves one fixed physical mesh and one finite box.
+In particular it does not ask for estimates on an infinite
+collection of increasingly fine lattices or on a previously
+constructed infinite-volume state. We give the reduction in detail
+because the forced terms of \eqref{sungas:density} may have signs.
+Discarding them, or assuming positivity of their individual
+activities, would not justify this implication.
+
+Set $g=g_*$ and group each terminal Higgs field and the three
+positive links leaving its site into a single spin. At this mesh
+take the zero-test reference probability law $\pi$ with density
+proportional to
+\begin{equation}\label{sunir:reference}
+ \exp\left\{-g^{-2}\mathcal B_\infty
+       +\sum_i\one_{G_{X_i}}\Phi_{i,\infty}(0)\right\}.
+\end{equation}
+Here use the limiting depth in the base and short terms of
+\eqref{sungas:density}, with their actual clipped costs, selectors
+and masks. In particular this reference allows flags. It has no
+$E$ or $K$ factors. Its exponent is real, its spin density is
+strictly positive, and its interaction has finite range. These
+facts follow from the construction of the short real coefficients
+at zero sources, \eqref{energy:clipped-base} and
+Proposition~\ref{sunjet:reps}. The positive potential cost for
+large fields gives finite normalizations for every fixed exterior.
+All exterior data used below lie in a finite collar.
+
+Take an integer $s\ge4$ bounding the maximum-norm diameter of
+each interaction in \eqref{sunir:reference}, including the
+incident halos of predicates. Increase it to cover the terminal
+short supports and $R$ of \eqref{sungas:weights}. One can take
+$s$ polynomial in $1+\log(1/g)$. Fix $M_0=65536$.
+For an integer $h\ge s$ set $l=M_0 h$ and
+\[
+ B=\{0,\ldots,l-1\}^3,\qquad
+ \partial B=\{x\notin B:\dist_\infty(x,B)\le s\}.
+\]
+Write $\pi_B^\chi$ for the conditional law obtained from
+\eqref{sunir:reference} with exterior $\chi$ on $\partial B$.
+Choose any fixed vacuum exterior $\chi_0$.
+
+\begin{definition}[Box condition]\label{sunir:box}
+Use a sufficiently small numerical $p>0$ independent of $g$.
+Require the following inequalities for some $h\ge s$ with
+$l\le g^{-P/5}$.
+\begin{enumerate}[label=(\roman*)]
+\item For every nonempty $J\subset\partial B$ let
+$I_J=\{x\in B:\dist_\infty(x,J)>h\}$. At every assignment
+$\eta$ on $\partial B\setminus J$, the $I_J$-marginals of
+$\pi_B^{(\eta,\zeta)}$, for \emph{all} assignments $\zeta$ on
+$J$, dominate a common positive measure of mass $1-p$,
+depending measurably on $\eta$. A sufficient version is the
+finite-volume density comparison
+\[
+  (\pi_B^{(\eta,\zeta)})_{I_J}
+   \ \ge\ (1-p)(\pi_B^{(\eta,\chi_0|_J)})_{I_J}.
+\]
+One can also use any measurable common lower envelope of
+the densities with integral at least $1-p$.
+\item For a central cube $W$ of side $h$ in $B$,
+$\pi_B^{\chi_0}\{W\cap\mathcal D\ne\varnothing\}\le p$.
+\end{enumerate}
+\end{definition}
+
+Condition (i) compares the whole indicated
+marginal. Pairwise bounds on individual expectations would be
+a different and generally weaker condition. The flag tests
+in (ii) read only $I_{\partial B}$. Both the distance $h$ and
+the size of the central cube are a fixed fraction of $l$.
+One sufficient test for (i) compares just one patch at a time.
+Partition the collar into $m_0\le (2M_0+6)^3$ patches of
+maximum-norm diameter at most $h/2$. For each patch require
+the displayed density comparison with $p/m_0$ in place of $p$
+on the region of $B$ beyond distance $h/2$ from that patch,
+for any two fillings of the patch at a common remaining
+exterior. Indeed, to replace the data in $J$ change one
+intersecting patch at a time, keeping its entries outside
+$J$ fixed. The region of each comparison contains $I_J$.
+Restriction and multiplication give the factor
+$(1-p/m_0)^{m_0}\ge1-p$.
+
+\begin{theorem}[Conditional terminal estimate]\label{sunir:theorem}
+Assume Definition~\ref{sunir:box}, with $g$ sufficiently small
+in the ultraviolet estimates. For all sufficiently large
+$n,T$ there is a
+radius $a>0$ independent of $n,T$ on which the terminal logarithm
+\[
+ F_{n,T}(\tau)
+  =\log\bigl(Z^{[0]}_{n,T}(\tau)/Z^{[0]}_{n,T}(0)\bigr)
+\]
+has a locally absolutely convergent expansion analytic in finite
+families of test amplitudes. Use the probe norm of
+Section~\ref{sunloc:section}. For $\|f\|_*+\|j\|_*<a$ and
+supports $S_f,S_j$ measured in unit physical cubes,
+\begin{align}
+ |F_{n,T}(f)|&\le C_g |S_f|,\label{sunir:one}\\
+ |F_{n,T}(f+j)-F_{n,T}(f)-F_{n,T}(j)|
+ &\le C_g\min(|S_f|,|S_j|)
+           e^{-c\,\dist_\infty(S_f,S_j)/l}.
+                                               \label{sunir:two}
+\end{align}
+The local logarithms have a joint limit as $n,T\to\infty$,
+including either iterated limit. For one lifted insertion in
+\eqref{sungas:dual}, the difference between its evaluations
+with and without compact tests is absolutely summable on the
+cover, also with the indicated affine weight.
+\end{theorem}
+
+\subsection{A finite sequence of coupled resamplings}
+
+We work first on the torus with $T$ much larger than
+$H=20kl$, where $k$ will be a fixed numerical integer.
+All updates act only on the reference \eqref{sunir:reference}.
+We construct a random map preserving this law, using fresh
+independent random numbers at every site and sweep. In addition
+to its spin output the map reports which spins are determined
+by those numbers for every possible input. A report of uncertainty
+is allowed even when further inspection could determine a spin.
+
+Initially report every spin uncertain. At one sweep give each
+possible origin $x$ of $x+B$ an independent continuous priority.
+Use the blocks whose origins have highest priority in the
+maximum-norm ball of radius $l+s$ about that origin. The chosen
+blocks are disjoint and no interaction meets two of them. Their
+conditional laws therefore factor. The probability of using each
+origin is
+\[
+ u=(2(l+s)+1)^{-3}.
+\]
+At an active block let $J$ be the uncertain part of its exterior
+collar. For $J=\varnothing$ use a common sample from its full
+conditional law and report the whole block determined. Otherwise
+the remaining collar values $\eta$ are already determined.
+With probability $1-p$ draw the $I_J$ coordinates from the
+common measure of (i), normalized, and report them determined.
+With probability $p$ draw them from the normalized difference
+of the actual marginal and that common measure, reporting the
+whole block uncertain. In either case complete the draw by the
+actual conditional on $B\setminus I_J$, reporting those coordinates
+uncertain. The standard Borel coordinate spaces permit sampling by
+uniform random numbers, using the fixed measurable kernels and
+the conditional densities. Use a separate set of random numbers
+for each origin. Conditional on the past and priorities the
+new spin law in each active block is precisely its heat bath
+for each actual input, even though the rule for realizing that
+law uses the reports. Thus each sweep preserves $\pi$. Outside
+the updated blocks leave the spin and its report unchanged.
+
+The reports of determination and the values so reported are
+functions of the fresh numbers and previous determined data
+alone. To measure uncertainty count all translates of the
+window $W_y=y+\{0,\ldots,h-1\}^3$ containing an uncertain site.
+Call such windows occupied and write $U$ for their number.
+An active block $x+B$ removes the old contributions from all
+windows contained in it. For an upper bound add back every
+window meeting a newly reported uncertain site of this block,
+even if it already contains an uncertain site outside.
+
+Let $N_x$ count the old occupied windows meeting $x+\partial B$.
+For $J=\varnothing$ no window is added. For $J\ne\varnothing$
+and the common draw of probability $1-p$, each added window
+contains a site at distance at most $h$ from some $j\in J$.
+All $h^3$ old windows containing that $j$ are counted by $N_x$
+and their origins are within $3h$ of the added window's origin.
+Double counting therefore bounds the added number by
+$(6h+1)^3 N_x/h^3\le343 N_x$. On the complementary draw the
+added number is at most $(l+h)^3\le(M_0+1)^3 N_x$, since a
+nonempty $J$ gives $N_x\ge h^3$. A fixed occupied window is
+contained in at least $(l-h)^3$ translated blocks and meets at
+most $(l+2s+h)^3-(l-h)^3$ translated collars. The latter bound
+counts windows meeting the enlarged block and omits windows
+entirely within the block. Hence, conditionally on the past,
+\[
+ \E U_{\rm new}\le
+ U\left[1-u\left((l-h)^3
+  -[343+p(M_0+1)^3]\big((l+2s+h)^3-(l-h)^3\big)\right)\right].
+\]
+For $p\le(M_0+1)^{-3}$ the subtracted collar term is at most
+$(l-h)^3/2$, using $s\le h$ and the stated $M_0$. Thus
+$\E U_{\rm new}\le(1-c_0)U$ for a numerical $c_0>0$.
+Translation invariance gives the same contraction of the
+one-window occupation probability. After $k$ sweeps this is
+at most $(1-c_0)^k$. Each sweep has dependence radius at most
+$5l$, including the priority comparisons. The map consisting
+of these $k$ sweeps therefore has radius at most $H/4$.
+Every repetition starts with all sites reported uncertain,
+using independent new numbers.
+
+Partition the torus into rectangular cells with integer side
+lengths between $H$ and $2H$, by partitioning each axis.
+Use intervals of length $H$ in the bulk and put any adjustment
+far from a chosen origin. On the cover take the regular partition.
+Two cells are neighbors when their cell indices have maximum
+distance at most one. Write $\mathcal N(C)$ for these neighbors
+including $C$. Declare a failure for $C$ if some spin in $C$
+or its two-site halo is uncertain after the map, or if all
+these spins are determined and $C$ has a flag. This is an event
+of the random numbers in $\mathcal N(C)$ alone. On success the
+output on $C$ is independent of every input and $C$ has no flag.
+On failure the same output uses at most the input and numbers
+in $\mathcal N(C)$.
+
+By applying (i) to the full collar and then (ii), the conditional
+probability of a flag in the central window under any exterior
+is at most $2p$. Consequently a spin output sampled from
+stationarity has this bound at every window. When the reports
+in the halo are determined the flags are the same for all
+inputs including a stationary one. Covering the cell and
+its halo by windows gives the failure probability bound
+\begin{equation}\label{sunir:failure}
+ \eta\le C(H/h)^3((1-c_0)^k+2p)
+       = C(20k M_0)^3((1-c_0)^k+2p).
+\end{equation}
+Only a numerical smallness requirement on $\eta$ will be used.
+First choose $k$ large enough and then $p$ sufficiently small.
+These choices are independent of the coupling and cutoff.
+In particular $H\le g^{-P/4}$ for sufficiently small $g$
+by $l\le g^{-P/5}$.
+
+\subsection{Exact perturbations of the reference}
+
+Divide the terminal integrand by the unnormalized reference
+density. The difference of the clipped base exponents is a sum
+of bounded short functions tending uniformly to zero through
+each site as $n\to\infty$. Indeed the direct costs at positive
+depth have the same coefficients. The other rows have the same
+selectors at all depths. On a selected row every input is bounded
+by $t\exp(\sigma_{\rm sel}(b+4))$ at this fixed mesh. Convergence
+of the finitely truncated kernels proves the assertion, even
+with the unbounded fields off the selected sets. Likewise
+$\one_G(\Phi_i(\tau)-\Phi_{i,\infty}(0))$ summed in absolute
+suprema through any site tends to zero as $n\to\infty$ and
+$\|\tau\|_*\to0$, using Proposition~\ref{sunjet:reps} and
+holomorphy on the fixed terminal ball. The short lists can be
+grouped on common stencils in taking the difference.
+
+Write every such exponential and each $\exp(\one_G E_i)$
+as $1+f_i$. A choice of its second term is an ordinary label.
+A choice of $K_\beta$, including its exact predicate and with
+its original exclusions, is a forced label. The union condition
+on recorded flags is accounted for as follows. For a chosen
+disjoint family $\mathcal I$ of forced labels insert
+\begin{equation}\label{sunir:flags}
+ \prod_C(1+b_C(\mathcal I)),\qquad
+ b_C(\mathcal I)
+ =-\one\left\{\mathcal D\cap
+       \left(C\setminus\bigcup_{\beta\in\mathcal I}
+                        D_\beta\right)\ne\varnothing\right\}.
+\end{equation}
+Each $K_\beta$ already vanishes unless its recorded set is the
+actual flag set on its support. Thus \eqref{sunir:flags} imposes
+exactly the remaining coverage. Expand this last product as
+well. A selected $b_C$ is a third kind of label, of modulus
+at most one. Whenever it is nonzero the map producing the
+spin output must have a failure at $C$. This is true regardless
+of the other forced choices. The indicator reads the halo of
+$C$ and the identities of the selected forced labels having a
+recorded site there.
+
+Give each ordinary or forced label $i$ a connected set $S_i$
+of cells containing its support, all source reads and its
+predicate halos. For a short term this requires only a bounded
+number of cells. For a longer support $X_i$ use a covering
+realizing $d_R(X_i)$, filling its balls and adding the fixed
+halo. Since $H\ge R$, one can take
+\[
+ |S_i|\le C_1 d_R(X_i)
+\]
+with a numerical $C_1$. Make the covering choices consistently
+on bounded lifts when $T$ grows, for example by ordering
+displacements from the anchor. These enlargements are for
+estimates and dependence only. The forced exclusions still
+use their original $X_\beta$. For a cell label $b_C$ take
+$S_i=\mathcal N(C)$.
+
+For a small fixed numerical $a_1>0$ the ordinary and forced
+majorants $v_i=\|f_i\|_\infty$ or $\|K_i\|_\infty$ satisfy
+\begin{equation}\label{sunir:hit}
+ \sup_C\sum_{i:\ C\in S_i} e^{a_1 |S_i|}v_i \le \epsilon_1,
+\end{equation}
+where $\epsilon_1$ can be made as small as a prescribed
+numerical constant. Here the sum excludes $b_C$ labels.
+For the long labels take $C_1 a_1<1/4$. A covering of size
+$j$ reaching $C$ has anchor at distance at most $C_2 Rj+C_2$
+from $C$. Thus by \eqref{sungas:weights} their contribution is
+bounded by
+\[
+ C_3 \sum_{j\ge1}(H+Rj+1)^3 e^{-j/2}(g^P+w_g)
+ \ \le\ C_4 H^3(g^P+w_g).
+\]
+For a forced term use any anchor in its support. For a regular
+term use $|e^x-1|\le |x|e^{|x|}$. Since $H\le g^{-P/4}$ this
+is small for sufficiently small $g$. For the bounded short
+supports use the convergence just proved, first taking $n$
+sufficiently large and then reducing the common test radius
+$a$ if necessary. At fixed $g,l$ this costs only a fixed factor
+for the number of sites per cell. The constants in the
+smallness requirements on \eqref{sunir:failure} and
+\eqref{sunir:hit} below do not depend on $H$.
+
+\subsection{Resolving the reference expectation by local histories}
+
+Consider a term with a nonempty set of selected labels and
+let $A_0$ be the union of their $S_i$. Start by exposing the
+last random map at these cells. Given the visited set $A_j$
+at backward time $j$, let $D_j\subset A_j$ consist of the
+cells where that map fails, and put
+\[
+ A_{j+1}=\bigcup_{C\in D_j}\mathcal N(C).
+\]
+Expose a fresh earlier map there, continuing until the
+visited set is empty. Decisions at a given time are read
+from the random numbers, with the precise success or failure
+required at each visit. Once the procedure stops all the label
+values are determined. Indeed a successful cell gives its
+output with no input, and at a failed cell all necessary
+inputs are supplied at the next backward time. This procedure
+computes the expectation under $\pi$ exactly. For a finite
+number of backward steps one can start the earliest map
+with a stationary input. Stationarity keeps the correct output
+law, while the probability that unresolved cells remain after
+$j$ steps is at most $|A_0|(27\eta)^j$, by independence of
+different time layers and \eqref{sunir:failure}.
+
+A finite history with $f=\sum_j|D_j|$ failures has at most
+$|A_0|+27f$ visits. Its probability is bounded by
+$\eta^{f/125}$. In each time layer one may select at least
+$|D_j|/125$ failed cells with disjoint neighborhoods, by greedy
+selection deleting at most $5^3$ cells each time. These selected
+events are independent. This bound does not require conditional
+independence between the reports of adjacent cells. For fixed
+$A_0$ the number of possible histories having $f$ failures is
+at most
+\begin{equation}\label{sunir:count}
+ \binom{|A_0|+27f}{f}
+ \ \le\ (1+u_0)^{|A_0|+27 f} u_0^{-f}\qquad (u_0>0).
+\end{equation}
+Read the binary outcomes in fixed order in each visited set
+and pad with successes after termination. The recursion recovers
+the history from the string. Fix $u_0$ small enough that
+$\log(1+u_0)<a_1/4$.
+
+For grouping histories let $Q_i=\mathcal N(S_i)$ for each
+selected label, with $\mathcal N$ extended by union. For each
+distinct cell $C$ failed at any backward time add one extra
+vertex of support $Q'_C=\mathcal N(\mathcal N(C))$. Join
+vertices when their supports intersect. The union of all
+these supports is precisely the set of spatial cells whose
+random numbers were allowed in the procedure. A failure has
+all its predecessor visits within $Q'_C$, and itself belongs
+to a visited set arising from an initial label or a later
+failure. Consequently each component contains an initial
+label and its entire separate history. This follows also by
+induction over time, starting with its own root sets $S_i$.
+
+Distinct components use disjoint spatial cells at every time.
+Their probabilities and integrations over the random numbers
+factor, even after retaining all success requirements. A forced
+exclusion, or the use of a recorded set in \eqref{sunir:flags},
+joins only labels in the same component. Conversely separate
+histories with disjoint spatial supports combine uniquely,
+padding shorter histories by empty layers. This proves an
+exact hard-core gas identity after grouping a connected
+component of labels and its history into a polymer. Its support
+$Y$ is the union of the $Q_i,Q'_C$ in that component.
+Compatibility means disjointness of these supports.
+In particular time-separated histories with a common spatial
+cell have been grouped together, even if the random numbers
+they actually read are disjoint.
+
+\subsection{Convergence and the implication for the spectrum}
+
+For fixed selected labels and fixed set of distinct failed
+cells, the sum of absolute contributions over their histories
+is at most
+\begin{equation}\label{sunir:majorant}
+ 2\prod_{i\ {\rm ordinary\ or\ forced}}
+                (1+u_0)^{|S_i|}v_i
+  \prod_{i\ {\rm cell\ label}}
+                (1+u_0)^{|S_i|}\eta^{1/250}
+  \prod_{C\ {\rm distinct\ failure}}\alpha_0,
+\end{equation}
+where $\alpha_0=(1+u_0)^{27}u_0^{-1}\eta^{1/250}$.
+Indeed a nonzero term has at least as many failures at time
+zero as selected cell labels. Reserve half the failure power
+for these labels. Apply \eqref{sunir:count} and sum the
+remaining geometric series over $f$ at least the number of
+distinct failed cells. Take $\eta$ small enough that
+$\alpha_0<1/2$. The estimate includes the absolute values
+of integrations over the random numbers.
+
+Call the factors on the right of \eqref{sunir:majorant},
+excluding the initial 2, $w_\gamma$ with supports $Q_\gamma$.
+For sufficiently small fixed $\sigma_0>0$, then sufficiently
+large $l$ and small $\epsilon_1$, one has
+\[
+ \sup_C\sum_{\gamma:C\in Q_\gamma}
+             w_\gamma e^{3\sigma_0|Q_\gamma|}
+       \le \sigma_0/8 .
+\]
+Use \eqref{sunir:hit}, $|Q_i|\le27|S_i|$ and
+$81\sigma_0+\log(1+u_0)<a_1$. The cell and failure supports
+have bounded size and bounded multiplicity through each cell.
+The connected-subset estimate therefore gives, for polymer
+activities $z(P)$ and supports $Y(P)$,
+\begin{equation}\label{sunir:kp}
+ \sup_C\sum_{P:C\in Y(P)}
+     |z(P)|e^{2\sigma_0 |Y(P)|}\le \sigma_0/4 .
+\end{equation}
+Indeed, sum rooted spanning trees of the connected vertex sets
+with root meeting $C$. After reserving $2\sigma_0$ in each
+vertex exponent, unordered children at a support $Q$ cost
+at most $\exp(\sigma_0 |Q|/8)$ by induction over tree height.
+The remaining exponent pays this cost. Restore the factor
+2 in \eqref{sunir:majorant}. This argument bounds all
+absolute component sums before signs or different histories
+are combined.
+
+Apply the hard-core logarithm expansion with size
+$\sigma_0|Y(P)|$ to the activities weighted by
+$e^{\sigma_0|Y(P)|}$. Its criterion follows by summing
+\eqref{sunir:kp} over the cells of any polymer.
+For clarity, the hard-core connected graph coefficient is
+bounded by the number of spanning trees of the incompatibility
+graph. Order its edges and group the connected subgraphs
+according to their minimum spanning tree. For a fixed tree
+the optional edges are exactly those heavier than all edges
+of their tree path. The alternating sum therefore has modulus
+at most one for each tree. The factorial in the logarithm
+permits summing the rooted trees with unordered children as
+above, using the incompatibility bound
+$\sigma_0 |Y(P)|$ for the children of $P$. Thus the
+absolute sum of connected log terms meeting any fixed cell
+is bounded with an exponential weight on the total cell size.
+These identities may first be used for finite label lists.
+The same bounds give the limit for countable lists by absolute
+summability. The empty selection gives one. In particular
+the reference normalization, independent of all probes,
+cancels from the tested logarithm.
+
+A term surviving subtraction at zero must meet the test
+support. The two-support difference requires a term meeting
+both supports, since every dependence on tests was included
+in the initial cells of its labels. The union of cells of
+a connected term is connected and each cell has diameter at
+most $2H$ in the maximum norm. The spare exponential weight
+therefore proves \eqref{sunir:one}--\eqref{sunir:two}.
+Holomorphy follows by locally uniform convergence.
+For the infinite-volume and depth limits, first truncate at
+bounded total cell size near a fixed test. Histories of
+arbitrarily large time depth within bounded cells can be
+truncated uniformly by the geometric series in
+\eqref{sunir:majorant}, retaining, for example, half of the
+smallness of $\alpha_0$ as a geometric weight. More explicitly
+one may multiply each failure by 2 in the proof, choosing
+$\eta$ correspondingly smaller. Likewise a fixed positive
+fraction of the original $d_R$ exponent remains available.
+After truncation the map uses only local numbers, with the
+same rule on all sufficiently large tori, and the local
+ultraviolet coefficient lists converge in their absolute sums
+by Theorem~\ref{sungas:theorem}. Uniform majorants remove the
+truncations and prove the asserted joint convergence.
+
+For the optional dual term use \eqref{sungas:dual} throughout,
+multiplying its derivative weight by a sufficiently small
+fixed positive factor depending on $g,l$ if needed in
+\eqref{sunir:hit}. There is only one marked input to any
+product derivative. Undoing the weight on a lifted term
+that survives subtraction with compact tests costs at most
+$C_g(1+\sup_{x\in S_f}|x|+H\sum_P |Y(P)|)$, summing over
+polymers of the term with multiplicity. The spare exponential
+absorbs this factor. No affine data across a periodic seam
+are required. This completes the proof of
+Theorem~\ref{sunir:theorem}.
+
+\para{Spectral implication}
+The extracted pure terms of \eqref{sungas:identity} are local
+on bounded physical ranges with the summability after
+subtraction of Corollary~\ref{sungas:contacts}. They do not
+change the large-separation exponent. The estimates above
+therefore give the unique limit along the prescribed cutoffs
+of the compact-test hierarchy, and exponential clustering of
+its connected functions by Cauchy's formula. This uniqueness
+concerns those limits, with no assumption on other boundary
+conditions. In particular if the reflection-positive reconstruction
+is made on the sector generated by these fields, a centered
+vector made from positive-time compact probes has translated
+matrix element bounded by $C_F e^{-ct/l}$ for all sufficiently
+large $t$. For products of probes expand into connected
+functions. In the centered matrix element every surviving
+partition has a part meeting both translated groups. The
+Laplace representation of the positive-time contraction
+implies spectral support in $[c/l,\infty)$ on these centered
+vectors, and density gives the same exclusion on the vacuum
+complement. Nonzero excited vectors require an independent
+nontriviality argument. In particular a box condition at
+$l\le C g^{-2}$ would give a lower bound of order $g^2$ in
+terminal units, with a constant independent of small $g$.
+
+The unresolved part of this approach for $q>2$ is
+Definition~\ref{sunir:box}, in particular the common marginal
+bound (i) at weak gauge coupling. The ultraviolet estimates
+do not prove it. At a vacuum $h=r e_q$ the link mass form
+$r^2|A e_q|^2$ vanishes on $\mathfrak{su}(q-1)$.
+The curvature Hessian in these directions is of order
+$|p|^2$ on transverse modes. Consequently the massive
+quadratic estimate in unitary gauge does not furnish this
+finite-box condition for the residual group.

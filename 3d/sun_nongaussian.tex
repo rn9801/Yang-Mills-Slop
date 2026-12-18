@@ -1,0 +1,901 @@
+\section{Separated scalar correlations in the \texorpdfstring{$SU(q)$}{SU(q)} subsequences}
+\label{sunng:section}
+
+We show that the subsequences of Theorem~\ref{sunloc:theorem}
+detect a non-Gaussian scalar field. We use a sharper estimate
+on the cost per site in a comparison of integrals, and then
+apply the reflection argument to a polynomial in scalar
+observations. The changes of variables in this comparison
+move only scalar radii. We will need the inverse of the
+\emph{radial} Hessian, for which the well gives a positive mass.
+
+Continue to write \(g=g_*\), \(r=g^\nu\), with the exponents
+of Section~\ref{sungas:section}. In this section smallness
+estimates are as \(g\downarrow0\). They hold uniformly in
+the cutoff \(n\) and all sufficiently large dyadic periods
+at the chosen \(g\). A fixed polynomial in \(1+\log(1/g)\)
+is denoted by \(\mathcal P\). Its powers may increase in a
+finite number of estimates. In particular
+\(\mathcal P r^c\to0\) for every fixed \(c>0\).
+
+\begin{theorem}[Nonzero separated scalar cumulants]\label{sunng:theorem}
+Choose three smooth real compactly supported functions \(F_i\)
+with mutually separated supports in \(\R^3\). Define
+\[
+ f_i(X)=r^2 F_i(rX),\qquad
+ w_i=2(-\Delta+8\lambda)^{-1}F_i
+\]
+where the inverse acts on \(\R^3\). For any subsequential
+hierarchy of Theorem~\ref{sunloc:theorem}, on the scalar
+arguments alone,
+\begin{align}
+ \frac{g^2}{r} S^c_2(f_1,f_2)
+   &= 2\int F_1 w_2 + o(1), \label{sunng:pair}\\
+ \frac{g^2}{r} S^c_3(f_1,f_2,f_3)
+   &=\int\Big(2\sum_{\rm cyc}F_i w_j w_k
+                         -24\lambda w_1w_2w_3\Big)+o(1).
+                                                   \label{sunng:cubic}
+\end{align}
+The errors are uniform over the subsequences. One can choose
+the functions with \(F_2\) the time reflection of a positive-time
+\(F_1\), so that both leading values are strictly positive.
+\end{theorem}
+
+The proof first compares the terminal mass with a product of
+integrals in large cubes. In the final reflection argument a
+single observable occupies a much smaller cube. The use of
+two lengths permits an estimate by absolute values even when
+there is no information about correlations of the unbroken
+connection.
+
+\subsection{An absolute integral at zero test}\label{sunng:absolute}
+
+Write the signed short correction to \(-g^{-2}\mathcal B\)
+at the terminal level as \(\sum_i\one_{G_{X_i}}\Phi_i\).
+Let
+\[
+ D_0(U,h)=-g^{-2}\mathcal B(U,h)+
+                   \sum_i\one_{G_{X_i}}\Phi_i(U,h,0),
+ \qquad N_t=\#\{d:s_d>t/8\}.
+\]
+Here \(d\) enumerates the three types of physical lengths
+before any orientation averages. Product probability Haar
+and scalar Lebesgue measure is denoted by \(\dd\lambda_0\).
+Let \(H\) and \(h_{\rm tile}\) be dyadic lengths satisfying
+\begin{equation}\label{sunng:lengths}
+ r^{-14}\le H<2r^{-14},\qquad
+ r^{-3}\le h_{\rm tile}<2r^{-3},\qquad T\ge 2H .
+\end{equation}
+We take \(g\) sufficiently small and use a fixed
+\(B=\mathcal P\), rounded up to an integer, larger than the
+diameters of all short supports, including selectors, paths,
+tests and their incident defects. We may enlarge \(B\) by any
+fixed factor.
+
+\begin{lemma}\label{sunng:pressure}
+There are \(c>0\) and \(\zeta_g\ge0\) such that
+\begin{equation}\label{sunng:abs}
+ \frac{\int \exp\{D_0+c g^{-2\eps}N_t\}\,\dd\lambda_0}
+                  {Z^{[0]}_{n,T}(0)}
+          \le e^{\zeta_g T^3},\qquad
+ \zeta_g\le \mathcal P/H+C g^{1/10}.
+\end{equation}
+In particular \(h_{\rm tile}^3\zeta_g\to0\).
+\end{lemma}
+
+\begin{proof}
+On their regular branches write the short action with its sign
+in the exponent as
+\[
+             -g^{-2}\mathcal S(X,z)+\mathcal L(X,z),
+\]
+using only scalar probes. Here \(\mathcal S\) consists of the
+regular base and classical corrections, and \(\mathcal L\)
+contains the signed positive loop terms with their actual
+coupling powers. Use \(X=(A,\eta)\) for a link logarithm and
+the Cartesian displacement from the scalar \(r e\), where
+\(e=(1,0,\ldots,0)^t\). We will use two properties of these
+functions. Each classical summand at zero source vanishes
+through first order at \(X=0\). In sums through a site, their
+derivatives and those of \(\mathcal L\) through any fixed order
+needed below have bounds \(\mathcal P\) on
+\(\|X\|_\infty\le r^2\). This includes probe directions with
+\(\|z\|_*\le C\). Indeed the inverse polynomial charts and path
+bounds of Proposition~\ref{sunjet:reps} apply since the vacuum
+and these field displacements are smaller than every fixed
+inverse power of \(1+b\) at sufficiently small \(g\). For
+the probe derivatives one uses polynomial dependence on the
+finitely many native evaluations and their jets. Equivalently,
+bound the transport products on slightly enlarged inverse
+polynomial charts and apply Cauchy's formula at fixed order.
+The number of variables on a box costs a further polynomial.
+The cancellation is that of the local representatives and
+the base squares.
+
+\para{The reference integral in one cube}
+Partition the terminal torus into cubes of side \(H\) in sites.
+Include every direct term of a cell lying in the cube. Include
+secondary base rows and correction terms whose entire indicated
+boxes are in the cube, using a fixed convention which contains
+all defects in \eqref{sunjet:localH} for an included correction.
+Enlarge the boxes for this assignment if necessary. Omitted
+secondary rows and corrections are within \(B\) of a face of
+the partition. The omitted corrections have total exponent
+bounded by \(\mathcal P H^2\) per cube on their actual domains,
+by Proposition~\ref{sunjet:reps}. The other omitted base
+terms are nonnegative in the action.
+
+Fix the links of a coordinate tree in each cube to the identity
+by successive site gauges. The root is a corner. The remaining
+link variables, including those crossing between cubes, keep
+product Haar measure. At the root write the scalar as \(s v\)
+with \(s\ge0\) and \(v\) a unit vector. For the internal integral
+rotate the fields in the cube by a common \(SU(q)\) element so
+that \(v\) becomes \(e\). The group acts transitively, and the
+change can be made measurably by using local sections on a
+finite cover of the sphere. Near \(e\) take a smooth section
+equal to the identity at \(e\). The internal terms are invariant.
+The conditional changes on crossing links preserve their Haar
+measures. The root displacement now has just one coordinate,
+\(\eta_o=(s-r)e\), with radial measure
+\(\omega_{2q-1}s^{2q-1}\,\dd s\) and normalized direction
+measure, where \(\omega_{2q-1}\) is the sphere area.
+All other site displacements are unrestricted Cartesian vectors.
+
+Let \(K_H\) be the Hessian of the included regular classical
+terms at zero sources and \(X=0\) in these coordinates. Tree
+entries of \(A\) are zero. Write \(Y_d X\) for the linearized
+internal defects
+\[
+       d_1 A,\qquad d\eta+r A e,\qquad
+                   2\sqrt{2\lambda}\,r(e,\eta)_E .
+\]
+The direct terms bound the sum of their squares below up
+to a constant, and the secondary terms are squares. The
+classical corrections cost at most \(r\mathcal P\) times
+that sum by \eqref{sunjet:localH}. The upper bound follows
+by the same argument and the absolute row and column estimates
+on the positive rows. Hence
+\begin{equation}\label{sunng:boxH}
+ c\sum_d |Y_dX|^2\le X^t K_H X\le C\|X\|_2^2,\qquad
+                      K_H\ge c H^{-5} I .
+\end{equation}
+Indeed tree paths from the corner and elementary plaquette
+slides give
+\(\|A\|_\infty\le C H\|d_1A\|_\infty\).
+The root scalar displacement is bounded by \(C r^{-1}\)
+times the largest linearized defect, and the scalar differences
+along tree paths are exactly the corresponding linearized
+gradients. Since \(H\ge r^{-1}\), we get
+\(\|X\|_\infty\le C H\max_d |Y_d X|\).
+The number of coordinates is \(O(H^3)\), proving the last
+inequality in \eqref{sunng:boxH}.
+
+The number of internal non-tree links and the real dimension
+of the coordinate space are respectively
+\[
+ l=3H^2(H-1)-H^3+1,\qquad
+ p=(q^2-1)l+2q(H^3-1)+1 .
+\]
+Set
+\begin{equation}\label{sunng:reference}
+ J_H=j_{\rm H}(0)^l\omega_{2q-1}r^{2q-1}
+      (2\pi g^2)^{p/2}(\det K_H)^{-1/2}
+                       \exp\{\mathcal L_H(0,0)\}.
+\end{equation}
+Here \(j_{\rm H}\) is the exponential-coordinate Haar density
+and the subscript \(H\) denotes the included terms. The same
+reference is used for the upper and lower estimates. In
+particular the positive loop constants at the vacuum are kept.
+By \eqref{sunng:boxH} and the local bounds,
+\(J_H\ge \exp(-\mathcal P H^3)\).
+
+
+\para{Upper comparison}
+For every length greater than \(t/8\) its clipped direct
+action is at least \(c_1 t^2\). Reserve a fraction for
+\(c g^{-2\eps} N_t\) with \(c\) small enough, also at crossing
+cells. These crossing costs can then be dropped.
+For internal cells set
+\[
+     t_{\rm big}=g^{1-\beta},\qquad \beta=10^{-3}.
+\]
+If an internal length exceeds \(t_{\rm big}\), a remaining
+fraction of its cost divided by \(g^2\) is at least
+\(c_2 g^{-\beta-\eps}\). Keep another fraction of all site
+costs for integration. Bounding all correction exponents by
+their actual masks and dropping the other nonnegative action
+terms bounds this part of the internal integral by
+\[
+ \exp\{-c_2 g^{-\beta-\eps}+C H^3\}
+          \le J_H\exp\{-c_3 g^{-\beta-\eps}\}.
+\]
+The site integral with a fixed fraction of the clipped cost
+is bounded uniformly for small \(g\), by a constant inside a
+fixed ball and a Gaussian tail outside it. The comparison uses
+\(42\nu<\beta\), so even \(\mathcal P H^3\) is negligible in
+this exponent.
+
+Otherwise all internal lengths are at most \(t_{\rm big}\).
+Axial slides, the tree scalar differences and the potential
+at the root imply
+\begin{equation}\label{sunng:boxchart}
+            \|X\|_\infty\le C H^2 t_{\rm big}.
+\end{equation}
+Here the nonlinear root estimate is
+\(|s-r|\le C t_{\rm big}/r\).
+The links in the tree gauge are inside a fixed logarithm
+chart by the slide bound on their distances from one. In
+particular the right side of \eqref{sunng:boxchart} is smaller
+than \(r^2\). Record the set \(D\) of internal lengths exceeding
+\(t/8\). Delete their direct rows from the comparison quadratic,
+retaining at least \(c_4 g^{-2\eps}|D|\) from their actual
+cost after the reserve for \(N_t\). Also delete every included
+secondary row and correction whose box contains one of the
+lengths in \(D\), including all possible selector reads and
+all defects of its local quadratic estimate. Use a fixed
+enlargement of the boxes for this decision. All remaining
+formulas are on their regular branches.
+
+Write \(K_{H,D}\) for the sum of the retained classical Hessians.
+It is positive semidefinite. Indeed each retained correction
+uses in \eqref{sunjet:localH} only internal defects with retained
+direct costs. These absorb the same \(r\mathcal P\) loss as
+before. The change of the matrix has rank at most
+\(\mathcal P |D|\), since every changed entry uses variables
+in the \(O(B)\)-neighborhoods of \(D\). This is true even
+with many terms on such a box. The deleted positive rows have
+nonnegative actual cost. Deleted masked corrections and the
+corresponding loop constants in \eqref{sunng:reference}
+cost at most \(\mathcal P |D|\) in the exponent.
+
+For the retained terms, Taylor comparison with their quadratic
+and loop constant costs at most
+\[
+   \mathcal P H^3
+   \big(g^{-2}(H^2 t_{\rm big})^3+H^2 t_{\rm big}\big)
+\]
+in the exponent. The link Haar ratios and the root radial
+factor relative to its value at \(r\) cost at most
+\(\mathcal P H^3 H^2 t_{\rm big}/r\).
+Add \(g^{1/4}I\) to \(K_{H,D}\) for the Gaussian upper
+integration. The compensation on \eqref{sunng:boxchart}
+is at most \(C H^3 g^{1/4}H^4 g^{-2\beta}\).
+Together these costs are bounded by \(C H^3g^{1/10}\),
+using \(0<\nu\le 10^{-6}\). We may now integrate over the
+entire linear space. The determinant ratio obeys
+\[
+ \frac{(\det K_H)^{1/2}}
+      {(\det(K_{H,D}+g^{1/4}I))^{1/2}}
+              \le \exp(\mathcal P |D|).
+\]
+In fact compare first with \(K_H+g^{1/4}I\) in the numerator.
+After conjugating by the inverse square root of the denominator
+matrix, all but at most \(\mathcal P |D|\) eigenvalues are one
+and the rest are bounded above by \(C g^{-1/4}\).
+This argument avoids charging a large-field loss to the volume
+of an entire \(H\)-cube.
+
+There are at most \(C H^3\) possible elements of \(D\).
+The sum over the choices costs at most
+\((1+e^{-c_5 g^{-2\eps}})^{C H^3}\) after the losses
+\(\mathcal P |D|\) are absorbed. Thus the numerator in
+\eqref{sunng:abs} is bounded above by
+\begin{equation}\label{sunng:upper}
+      J_H^{V/H^3}\exp\{(\mathcal P/H+C g^{1/10})V\},
+                 \qquad V=T^3 .
+\end{equation}
+The \(H^{-1}\) term includes all omitted short corrections
+at the faces. The crossing Haar integrations have mass one.
+
+\para{Lower comparison}
+For the lower bound use the positive zero-test terminal
+density, restricting it to configurations without any flags.
+Under the normalized Gaussian with precision \(K_H/g^2\),
+restrict the coordinates in a strip of width \(3B+3\) along
+each cube face to absolute value at most \(g H^{-30}\).
+There are at most \(\mathcal P H^2\) such real coordinates.
+The probability is at least \(\exp(-\mathcal P H^2)\).
+Indeed after division of the coordinates by \(g\) their
+marginal covariance has spectrum in \([c,C H^5]\) by
+\eqref{sunng:boxH}. Its density on this small box gives the
+bound by direct integration. The same estimate holds if the
+root is included explicitly.
+
+Conditioning on these coordinates, every linearized defect
+has variance at most \(C g^2\) in each component by the first
+bound of \eqref{sunng:boxH}. The conditional mean of the
+whole vector has Euclidean norm at most
+\[
+ C H^5 (\mathcal P H^2)^{1/2} g H^{-30}=o(g).
+\]
+This follows from the Gaussian conditional mean formula and
+the lower bound on the marginal covariance after division by
+\(g^2\). Thus with conditional probability at least \(1/2\)
+all the linearized defects have norm at most \(t/8\), by
+a Gaussian tail estimate and a union bound over \(C H^3\)
+defects. This event implies \(\|X\|_\infty\le C H t\)
+by the deterministic inequalities in \eqref{sunng:boxH}.
+The nonlinear defect errors are \(O(H^2 t^2)=o(t)\).
+Hence all internal lengths are less than \(t\).
+The root radius is positive and the link coordinates lie
+in their charts.
+
+Restrict each original root direction to a cap about \(e\)
+of radius \(g H^{-30}\) and each crossing link in the tree
+gauges to distance at most \(g H^{-30}\) from one. These
+restrictions cost at most \(\mathcal P H^2\) per cube in
+the negative logarithm, by the smooth positive local volume
+densities. In the original tree gauges before the constant
+root rotations the boundary-strip scalar displacements and
+link logarithms are now \(O(g H^{-30})\) by the choice of the
+smooth section. Thus every crossing length is \(O(g)\).
+All secondary rows omitted at faces have input defects
+\(O(g)\) in the strip, so their total cost in the exponent,
+including the omitted direct terms, is at most
+\(\mathcal P H^2\) per cube. We used the width of the strip
+to cover the entire stencils. All fields have no flags.
+The omitted corrections have the previous face bound.
+Taylor comparison for the internal terms and comparison of
+the coordinate Jacobians have the same errors as for
+\eqref{sunng:upper}, now without deletions. In
+\eqref{sungas:density} the forced sum is one and the regular
+errors cost at most \(g^P V\). These restrictions can be
+imposed on the preimage of the chart event in the full
+product space with the tree variables included. Thus
+almost-everywhere positivity suffices. We obtain
+\[
+ Z^{[0]}_{n,T}(0)\ge
+       J_H^{V/H^3}\exp\{-(\mathcal P/H+Cg^{1/10})V\}.
+\]
+Together with \eqref{sunng:upper} this proves the lemma.
+\end{proof}
+
+
+\subsection{Local radial responses}\label{sunng:response}
+
+In the unmasked terminal classical action \(\mathcal S\), take
+all derivatives in this subsection at the constant vacuum
+and zero sources. For an ordinary real scalar sequence \(u\)
+let \(\iota u\) denote the variation of the site fields by
+\(u_x e\), with the links fixed. Define the radial Hessian \(K_r\)
+and the mixed derivatives \(b_i\) by
+\[
+ (v,K_r u)=\mathcal S''[(\iota v,0),(\iota u,0)],\qquad
+ (v,b_i)=\mathcal S''[(\iota v,0),(0,f_i)] .
+\]
+The scalar probes \(f_i\) are those of Theorem~\ref{sunng:theorem}.
+For a general field variation, the pairings in either formula
+see only its radial component. Indeed the subgroup of
+\(SU(q)\) and global phases fixing \(e\), together with charge
+conjugation, acts on the fields with fixed real space the
+radial line on each site and zero on each link Lie algebra.
+This is the fixed-space argument of Lemma~\ref{sunenergy:face}.
+All scalar probes and all radial directions are fixed by this
+group.
+
+The Hessian \(K_r\) has range at most \(B\), and
+\[
+                c r^2 I\le K_r\le C I.
+\]
+This follows from the radial direct gradient and potential
+terms, the positive secondary rows, and
+\eqref{sunjet:localH}. In particular this estimate uses no
+inverse in the other directions. Fix \(C_0>C\) and set
+\begin{align}
+ N_r&=\lceil r^{-2}\log^2(1/g)\rceil,\qquad
+ U_i=-C_0^{-1}\sum_{j=0}^{N_r}(I-K_r/C_0)^j b_i,\qquad
+ V_i=(\iota U_i,f_i).                              \label{sunng:U}
+\end{align}
+The support is within \(C(N_r+1)B\) of the respective test.
+This is \(o(h_{\rm tile})\). The mixed rows \(b_i\) have at
+most polynomial growth in \(1/r\) in Euclidean norm by their
+supports and the local bounds. The spectral estimate gives
+\begin{equation}\label{sunng:stationary}
+ \|K_r U_i+b_i\|_2\le C e^{-c b},\qquad
+ \big|\mathcal S''[V_i,(X,0)]\big|
+       \le C e^{-c b}\|X\|_2 .
+\end{equation}
+Here \(b=\lceil\log^2(1/g)\rceil\), and in the second estimate
+only the local coordinates read in the pairing are needed.
+
+We give the leading values of the two deterministic derivatives
+needed below,
+\begin{align}
+ -\mathcal S''[V_i,V_j]
+      &= 2r\int F_i w_j+o(r),                     \label{sunng:tree2}\\
+ -\mathcal S'''[V_1,V_2,V_3]
+      &= r\int\Big(2\sum_{\rm cyc}F_i w_jw_k
+                          -24\lambda w_1w_2w_3\Big)+o(r).
+                                                     \label{sunng:tree3}
+\end{align}
+We include the argument to keep the spatial test accuracy
+independent of the high grade cutoff. All the tests have
+\(\|f_i\|_*\le C_F r^2\) with a constant determined by the
+fixed profiles, even for \(M=K+10\). The fields vary on the
+same long scale.
+
+\para{Radial Taylor kernels}
+On \(U=I\) and \(h=(r+u)e\) the unmasked short action
+consists of a quadratic gradient form, the site well and
+polynomials in \(r+u,\rho,z\) and source derivatives. In
+particular the paths act trivially on scalar directions.
+At \(m=0\) the coefficient sums with any fixed position
+moments are uniformly bounded by Theorem~\ref{sunjet:formal}
+and Proposition~\ref{sunjet:reps}. One can use the same
+bounds on the constituent kernels with one position fixed
+and all others summed. This follows by reindexing translation
+kernels and using the exponential moments before the path
+cutoff in Proposition~\ref{sunjet:reps}. In the source
+variables a spatial derivative acts on its test. The scalar
+sign requires even total scalar degree. With \(\rho\) and
+\(z\) of weight two, the only source-free terms of spatial
+weight at most four that contribute to the radial derivatives
+are the quadratic kinetic term and the well. The only term
+with a scalar source at these weights that contributes is
+\(-z|h|^2\). The coefficients have the stated normalizations
+by the classical tests of Theorem~\ref{sunjet:formal}, up to
+\(C_L\mathcal P e^{-c_L b}\) in the indicated jets.
+For example the kinetic term at leading momentum has
+quadratic form \(\int|\nabla u|^2/2\), and the full
+degree-four constant scalar polynomial is
+\(\lambda(|h|^2-\rho)^2\). There is no additional classical
+pure probe term.
+
+Let \(\widetilde U_i(x)=r w_i(r x)\) on the cover, and
+periodize on the torus. All profiles \(w_i\) and their fixed
+derivatives are exponentially decreasing, by convolution
+with the three-dimensional Yukawa kernel. Their periodizations
+can be used with the same bounds, with errors at the centered
+box boundaries smaller than any fixed power of \(r\) by
+\eqref{sunng:lengths}. Then
+\begin{align}
+  \|K_r \widetilde U_i+b_i\|_2&\le C r^{5/2},\qquad
+  \|U_i-\widetilde U_i\|_2\le C r^{1/2},               \label{sunng:comp}\\
+  \|U_i\|_2&\le C r^{-1/2},\qquad \|U_i\|_\infty\le C r^{1/2}.
+                                                        \notag
+\end{align}
+To check the first estimate, the radial Hessian is a translation
+kernel. Its free kinetic part has zero constant and linear
+moments and the normalized second moment of \(-\Delta\),
+up to the exponentially small cutoff error. This also follows
+directly from its gradient form and the free metric at zero
+momentum. The radial Hessian of the quartic constant-field
+part has constant moment \(8\lambda r^2\). The mixed derivative
+has leading term \(-2 r f_i\). Taylor expansion in position thus
+gives the leading vector
+\[
+ r^3\big((-\Delta+8\lambda)w_i-2F_i\big)(r x)=0
+\]
+and remainder of order \(r^4\) on the profile, in addition
+to negligible path tails. More explicitly, for each displacement
+\(z\) the third-order remainder on \(r w_i(r(x+z))\) has
+\(\ell^2\) norm at most \(C r^{4-3/2}|z|^3\), by integrating
+third derivatives along the displaced segment. The same
+proof for a kernel already of weight four needs only the
+first-order remainder and its first moment. The translated
+derivative profiles have lattice \(\ell^2\) norm \(O(r^{-3/2})\)
+before their explicit powers of \(r\), uniformly in the shift
+by exponential decay. Higher-weight terms give at least this
+same gain, including every source derivative. These estimates
+prove the first assertion of \eqref{sunng:comp}. The others
+follow from the inverse bound, \eqref{sunng:stationary}, and
+the sup and Euclidean bounds on \(\widetilde U_i\).
+
+\para{Evaluation}
+For \eqref{sunng:tree2} discard the pairing with \(\iota U_j\)
+by \eqref{sunng:stationary}. The radial mixed vector in the
+remaining term is \(b_j=-2 r f_j+O_{\ell^2}(r^{5/2})\)
+by the same expansion. The pure second probe derivative
+is zero for disjoint supports, or is \(o(r)\) by the higher
+weights. Thus \eqref{sunng:comp} and a Riemann sum give
+\eqref{sunng:tree2}.
+
+For the third derivative we can replace each \(U_i\) by
+\(\widetilde U_i\) at cost \(o(r)\). A translation trilinear
+kernel with bounded absolute coefficient sums acts with
+bound \(C\|a\|_2\|b\|_2\|c\|_\infty\) for any assignment of
+the three arguments. Indeed fix the relative displacements,
+use Cauchy--Schwarz in the common translation, then sum the
+absolute coefficients. Three radial derivatives have a
+further factor \(r\) by even scalar degree at the vacuum.
+With one difference from \eqref{sunng:comp} this costs at
+most \(C r^{3/2}\). A probe or any of its derivatives has
+supremum \(O(r^2)\) and Euclidean norm \(O(r^{1/2})\), so the
+other replacements also cost \(o(r)\).
+For the smooth samples only the weight-four cubic derivatives
+contribute at order \(r\). A displacement error costs an
+additional \(O(r)\) after summing the first moments, as in
+\eqref{sunng:comp}. A higher weight costs at least one more
+power of \(r\) before summation over \(O(r^{-3})\) effective
+positions, using exponential decay of the profiles. The
+third derivative of the well is \(24\lambda r\) in the
+scalar radial variable and the second radial derivative of
+the linear source term is \(-2 f_i\). The resulting Riemann
+sums give exactly \eqref{sunng:tree3}.
+
+
+\subsection{Local changes of radial coordinates in a reflected product}
+\label{sunng:tiles}
+
+Use a translated tiling of side \(h_{\rm tile}\) as in
+\eqref{sunng:lengths}, with one tile centered at the physical
+origin. For sufficiently small \(g\), all tests lie within the
+central quarter of this tile. All faces lie on integer planes.
+Use the deterministic numbers
+\begin{align*}
+ \ell_i&=g\,D R_{n,T}(0)[f_i]-g^{-1}\mathcal S'[V_i],
+       &c_{ij}&=-\mathcal S''[V_i,V_j],\\
+ c_{123}&=-g\mathcal S'''[V_1,V_2,V_3],
+       &Y_i&=g\big(O_n(f_i)-d_{1,n}\textstyle\int f_i\big)-\ell_i .
+\end{align*}
+In \(\ell_i\) the first derivative in the field is zero
+at the vacuum. The signed number \(D R_{n,T}(0)[f_i]\)
+includes the scalar contact subtraction. Disjointness of the
+tests implies that all mixed derivatives of \(R\) on distinct
+directions vanish. For one, two and three distinct indices
+define the real local polynomials
+\begin{align}
+ Q_i&=Y_i,\qquad Q_{ij}=Y_i Y_j-c_{ij},\notag\\
+ Q_{123}&=Y_1Y_2Y_3-c_{12}Y_3-c_{13}Y_2-c_{23}Y_1-c_{123}.
+                                                       \label{sunng:Q}
+\end{align}
+These are microscopic observables. Their constants are the same
+for every reflected placement of the tests in the tiling.
+Indeed the prescribed unmasked coefficients and the contact
+quadratures respect integer translations and signed coordinate
+symmetry. In choosing the short representatives we use the
+signed-axis averages, acting on all path cutoffs as well.
+This choice is permitted by Proposition~\ref{sunjet:reps}.
+The radial polynomial inverse in \eqref{sunng:U} commutes with
+these symmetries.
+
+We show
+\begin{align}
+   |\langle Q_i\rangle|+|\langle Q_{ij}\rangle|&\le C g^{4/5},
+     &|\langle Q_{123}\rangle|&\le C g^{8/5}.
+                                                      \label{sunng:target}
+\end{align}
+For a fixed one of these three choices, write \(Q\) for the
+polynomial and \(a=4/5,4/5,8/5\), respectively. Let
+\(m=V/h_{\rm tile}^3\) be the number of tiles, and \(Q_\gamma\)
+the reflected copies in all tiles, using \(\gamma\) as a
+tile index. The same argument as Lemma~\ref{sunloc:tile}
+gives
+\begin{equation}\label{sunng:chess}
+       |\langle Q\rangle|
+            \le \left|\left\langle\prod_\gamma Q_\gamma\right\rangle
+                                                   \right|^{1/m}.
+\end{equation}
+For precision use the alphabet consisting of \(Q\) and the
+constant \(1\), with the former counted as occupied. In that
+proof replace the factor \(e^{C h^3}\) per occupied tile by
+the maximum of an arbitrary positive number and the right
+side of \eqref{sunng:chess}. Both constant assignments obey
+the resulting bound. Let the arbitrary number decrease to zero.
+This applies to signed polynomials by \eqref{sunloc:CS}.
+
+\para{Derivative convention}
+To evaluate the product on the right introduce a separate
+variable \(s_{\gamma,i}\) for each tested direction and set
+\(z_*=g\sum_{\gamma,i}s_{\gamma,i} f_{\gamma,i}\).
+All these test supports are mutually separated. In each tile
+use the differential operator specified in \eqref{sunng:Q}
+by replacing \(Y_i\) by \(\partial_{s_{\gamma,i}}\), and evaluate
+at zero after all operations. Apply these operators to
+\[
+                  \exp\Big(-\sum_{\gamma,i} s_{\gamma,i}\ell_i\Big)
+                                      G_{n,T}(z_*,0) .
+\]
+This gives the desired product exactly. Equivalently take
+coefficients in the commuting indeterminates \(s_{\gamma,i}\)
+with each \(s_{\gamma,i}^2=0\). In particular ordinary products
+of coefficients account for every product rule and there are
+no extra ordering factorials. After factoring \(G_{n,T}\)
+as in the proof of \eqref{sunloc:pressure}, the pure factor
+left over in this algebra is precisely
+\begin{equation}\label{sunng:pure}
+            \exp\Big(g^{-1}\sum_{\gamma,i}s_{\gamma,i}\mathcal S'[V_i]\Big).
+\end{equation}
+This uses the exact \(R\), including the quadrature errors.
+
+At the terminal level we keep \(D_0\) in the reference
+exponent. Dependence on the tests from the short terms is
+inside their \(O(B)\)-neighborhoods, one tile per such
+term. The terms \(E\) and \(K\) will be expanded separately
+and left as Borel functions. First we prove the bounds on
+a tile where no selected Borel term can depend on a coordinate
+to be shifted or a source to be differentiated in that tile.
+
+\para{Smooth localization}
+For each tile take a box about its center of radius
+\(h_{\rm tile}/4\). It contains the tests, the \(U_i\) of
+\eqref{sunng:U}, and all short formulas affected by these
+arguments together with their \(2B\) environments. Use a
+smooth product cutoff \(\chi_\gamma\) on the lengths in this box.
+Each factor is a smooth function of \(s_d^2/t^2\) in
+\([0,1]\), equal to one for \(s_d\le t/4\) and zero for
+\(s_d\ge t/2\). Include the incident cells at the boundary.
+The boxes with these margins are disjoint. Insert the two
+terms \(\chi_\gamma+(1-\chi_\gamma)\) into the integral for a tile
+free of the specified Borel dependences.
+
+In the part with \(\chi_\gamma\), use site polar coordinates
+\(h_x=(r+u_x)v_x\) at the shifted sites, with \(|v_x|=1\).
+For real parameters translate the radial variables there
+by the change
+\begin{equation}\label{sunng:shift}
+             u_x\longmapsto u_x+g\sum_i s_{\gamma,i}U_i(x).
+\end{equation}
+All radii on the localized support are bounded away from
+zero, since \(t\ll r^2\). For each fixed \(g\) a neighborhood
+of zero suffices. The translated factor includes the radial
+Jacobian ratio
+\[
+       \prod_x\left(1+
+                 \frac{g\sum_i s_{\gamma,i} U_i(x)}{r+u_x}\right)^{2q-1}.
+\]
+One may extend the localized integrand by zero near the boundary
+of the radial domain before translation. Every affected
+short term is on the regular branch with a fixed margin.
+There is no possible change of an actual flag on the affected
+sites, so any remaining coverage condition is independent of
+these radial variables on the localized support. The same
+is true on the support of every cutoff derivative. Thus all
+differentiations are of smooth functions there. For fixed
+finite volume they can be performed after translation by
+the bounded local derivatives and the integrable tails on
+the other fields. The operation uses real derivatives at
+zero of an analytic integral. It does not apply a complex
+change of contour to a measurable function.
+
+At zero parameters the only extra factor from undifferentiated
+localization is \(\chi_\gamma\) itself. Terms where a derivative
+acts on this cutoff have some length exceeding \(t/8\) in
+the same box. The part \(1-\chi_\gamma\), in which no radial
+translation is made, also requires such a length. We first
+consider terms where no derivative hits the localized cutoff.
+
+
+\para{The localized coefficients}
+Let \(\Gamma_\gamma(s)\) denote the change of the signed short
+exponent on this tile under the source and coordinate changes,
+including \eqref{sunng:pure} and the logarithm of the radial
+Jacobian ratio. Thus \(\Gamma_\gamma(0)=0\). Denote its first
+three derivatives at zero by \(L_i,L_{ij},L_{ijk}\), with
+tile indices suppressed. Pointwise on the localized domain,
+\begin{align}
+  |L_i|+|L_{ij}-c_{ij}|&\le C g^{19/20},&
+        |L_{123}-c_{123}|&\le C g^{19/10}.            \label{sunng:point}
+\end{align}
+To check this, use one axial gauge on the entire box and a
+constant rotation of the root direction to \(e\). Hold this
+choice fixed in the differentiation. The estimates are
+covariant, and this choice is needed only to bound the
+local derivatives. The actual logarithms and Cartesian
+displacements there obey
+\[
+  \|X\|_\infty\le d_*=C h_{\rm tile}^2 t,\qquad
+       |v_x-e|\le C d_*/r .
+\]
+These follow from exactly the tree estimates used for
+\eqref{sunng:boxchart}. Define \(W_i\) to have field variation
+\(U_i(x)v_x\) on the scalars, zero on links, and probe
+variation \(f_i\). The \(W_i\) are bounded directions in the
+supremum and probe norms, with difference \(O(d_*/r)\) from
+\(V_i\). Hold these directions fixed in differentiating the
+translation.
+
+The first classical contribution is
+\[
+  g^{-1}\big(\mathcal S'(0,0)[V_i]
+                       -\mathcal S'(X,0)[W_i]\big).
+\]
+At zero the field derivative vanishes. In its linear variation
+in \(X\) use \eqref{sunng:stationary} with the direction \(V_i\).
+The loss from changing the direction on this linear term
+is at most \(\mathcal P h_{\rm tile}^3 d_*^2/r\) before the
+factor \(g^{-1}\). The same bound handles the Taylor remainder.
+All the field arguments in this calculation can be restricted
+to the box since the shift, the test and the affected terms
+are in its interior. Consequently the first bound needed for
+\(L_i\) is
+\[
+ C g^{-1}e^{-c b}
+    +\mathcal P h_{\rm tile}^3
+                   \big(g^{-1} d_*^2/r+g/r\big).
+\]
+The \(g/r\) includes the Jacobian and the positive loop
+derivatives. At the next two orders the classical contributions
+are \(-\mathcal S''(X,0)[W_i,W_j]\) and
+\(-g\mathcal S'''(X,0)[W_1,W_2,W_3]\). After subtraction of
+the indicated constants, the bounds for \(k=2,3\) are
+\[
+          \mathcal P h_{\rm tile}^3
+                 \big(g^{k-2}d_*/r+(g/r)^k\big).
+\]
+These imply \eqref{sunng:point} by \eqref{sunng:lengths}
+and the small exponents fixed above.
+
+Applying the tile differential operator to \(e^{\Gamma_\gamma}\)
+at zero gives respectively
+\[
+ L_i,\qquad L_iL_j+L_{ij}-c_{ij},\qquad
+ L_1L_2L_3+\sum_{\rm cyc}(L_{ij}-c_{ij})L_k+L_{123}-c_{123}.
+\]
+Their absolute values are bounded by \(C g^a\).
+The last formula is the reason for centering the cubic using
+all three pairs.
+
+We record also a crude bound \(g^{-16}\) per tile, valid for
+all coefficients through its required orders, including when
+some derivatives are assigned elsewhere. For a tile without
+a radial shift this follows from Cauchy's formula in
+\(|s_{\gamma,i}|\le c_F g^4\). Indeed the test is then in the
+permitted ball, also for simultaneous disjoint tiles.
+The short terms reading that tile have total absolute bound
+\(C h_{\rm tile}^3g^{4\delta}\) there. Derivatives of the
+logarithmic change through order \(k\) are therefore bounded
+by \(C h_{\rm tile}^3 g^{-4k}\), and the linear term of
+\eqref{sunng:pure} obeys this as well by the local analytic
+bounds. The exponential at zero is one after extracting
+\(D_0\). Products of at most three such derivatives, of
+total order at most three, cost at most
+\(C h_{\rm tile}^9g^{-12}\). The numbers \(c_{ij},c_{123}\)
+are bounded by \eqref{sunng:tree2}--\eqref{sunng:tree3}.
+For a localized term with a cutoff derivative use
+\eqref{sunng:point} and the derivatives of the smooth
+profiles. On their support each differentiated length squared
+divided by \(t^2\) costs at most a fixed constant through
+order three, since the radial variations are \(O(g)\),
+\(g/t\le1\) and the undifferentiated defects there are \(O(t)\).
+At most \(C h_{\rm tile}^9\) placements occur. These costs
+are within the same crude bound. A nonlocalized term or a
+cutoff derivative in the splitting with \(\chi_\gamma\) requires
+a defect counted by \(N_t\). The distinct boxes for these
+tiles allow a separate charge per such tile.
+
+\subsection{Terms that prevent a shift}
+
+Here we justify the use of the preceding estimates in the full
+integral with the Borel factors of \eqref{sungas:density}.
+For each \(E_i\) use the optional factor
+\(e^{\one_{G_{X_i}}E_i}-1\), included at most once. Keep the
+forced choices, their exclusions and their exact coverage
+condition. With each selected factor of either sort, mark
+every tile whose central box of radius \(h_{\rm tile}/4\)
+it meets, including the small halo for its actual predicates
+and its projected source reads. Perform no translation on a
+marked tile. On every other tile perform the preceding cutoff
+split and the indicated change of variables on the localized
+part. The longer label supports are retained for this decision
+whether or not their coefficients happen to vanish. In
+particular these choices are independent of the values of the
+parameters. Every Borel factor, including any of its source
+coefficients, is unchanged by the selected translations.
+In the global coverage condition all affected vertices are
+good on the localized support, as checked above. A derivative
+of a short term in one tile cannot read translated arguments
+in another by the support margins.
+
+In the algebra of the square-zero variables, let \(m_i\) be
+the number of tiles marked by a selected factor of support
+\(X_i\), and \(d_i=d_R(X_i)\), \(R=b^3\) as in the terminal
+error norms. We have
+\begin{equation}\label{sunng:marks}
+           m_i\le 1+C R d_i/h_{\rm tile}.
+\end{equation}
+Indeed visit the centers of a connected radius-\(R\) cover
+by a walk of length at most \(C R d_i\). Subdivide into
+pieces of length at most \(h_{\rm tile}/8\).
+The points of the old support within \(R\) of each such
+piece, including the predicate halo and the bounded projection
+error in the source locations, can meet at most one of the
+central boxes. Distinct central boxes are separated by
+\(h_{\rm tile}/2\) and \(R=o(h_{\rm tile})\).
+The same proof uses periodic distance on the torus.
+The additive one in \eqref{sunng:marks} keeps the cost
+for a short factor independent of the number of tiles.
+
+Let \(p_i=\|E_i\|_\infty\) or \(\|K_i\|_\infty\) on the
+specified complex domain. The sum of the absolute coefficients
+of a selected factor, with each variable used at most once,
+is bounded by
+\[
+                  2p_i(1+C_F g^{-4})^{3m_i}.
+\]
+This follows from Cauchy's formula on the simultaneous discs
+of radius \(c_Fg^4\) and the estimate for the exponential minus
+one. There are at most three variables per marked tile.
+Multiply by \(g^{-20m_i}\) to allow for the crude bound
+on its marked tiles in place of \(g^a\), including a fixed
+number of choices for each differential operator.
+By \eqref{sunng:marks}, for sufficiently small \(g\),
+\[
+   2 p_i g^{-20m_i}(1+C_F g^{-4})^{3m_i}
+                         \le p_i g^{-36}e^{d_i/2}.
+\]
+Here \(R\log(1/g)/h_{\rm tile}\to0\).
+Thus the sum over all selected families, allowing every
+such enlargement of their weights, costs at most
+\begin{equation}\label{sunng:errorprice}
+        \exp\{C g^{-36}(g^P+w_g)V\}.
+\end{equation}
+For this bound drop the restrictions after taking absolute
+values, use \(1+x\le e^x\), and sum the two original norms
+by their anchors or hits. A tile marked more than once is
+overpaid. The coefficient sum counts all assignments of
+the derivatives to the Borel factors. For each such monomial
+the remaining derivatives act on the independent short changes
+of the appropriate tiles. An unmarked tile still receives its
+entire polynomial operator. Thus this estimate introduces
+no factorial of the total number of tiles. Countably many
+labels follow by truncation using the absolute majorants,
+or by normal convergence on the smaller amplitude polydiscs.
+
+For an unmarked tile with a nonlocalized term or a cutoff
+derivative, charge the crude-to-small ratio to
+\(e^{c g^{-2\eps}N_t}\) from Lemma~\ref{sunng:pressure}.
+The same \(c\) suffices since \(g^{-2\eps}\) grows faster
+than \(\log(1/g)\). There are at most a fixed number of
+choices per tile apart from the already counted placements
+of cutoff derivatives. Summing the absolute estimates gives
+\[
+ \left|\left\langle\prod_\gamma Q_\gamma\right\rangle\right|
+   \le (C g^a)^m
+     \exp\{(\zeta_g+C g^{-36}(g^P+w_g))V\}.
+\]
+Indeed after removing the inserted factors the remaining
+integral is bounded by the numerator of \eqref{sunng:abs},
+divided by the actual zero-source integral. Taking the \(m\)-th
+root costs a bounded factor since \(V/m=h_{\rm tile}^3\).
+This proves \eqref{sunng:target} by \eqref{sunng:chess}.
+
+
+\subsection{Connected moments and a choice of tests}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{sunng:theorem}]
+Let \(q_i,q_{ij},q_{123}\) denote the expectations of the
+polynomials of \eqref{sunng:Q}. The ordinary cumulant identities
+give
+\begin{align*}
+ \langle Y_iY_j\rangle_c
+      &=c_{ij}+q_{ij}-q_i q_j,\\
+ \langle Y_1Y_2Y_3\rangle_c
+      &=c_{123}+q_{123}-\sum_{\rm cyc}q_{ij}q_k+2q_1q_2q_3.
+\end{align*}
+Connected moments of orders two and three are independent
+of the deterministic shifts. They equal \(g^2 S^c_{n,T;2}\)
+and \(g^3 S^c_{n,T;3}\), respectively, on these scalar tests.
+The errors after extracting \(c_{ij},c_{123}\) are
+\(O(g^{4/5})=o(r)\) and \(O(g^{8/5})=o(gr)\) by
+\eqref{sunng:target}. Applying \eqref{sunng:tree2} and
+\eqref{sunng:tree3} and passing to the subsequences proves
+\eqref{sunng:pair} and \eqref{sunng:cubic}.
+
+For explicit signs use three nonnegative smooth bumps of
+integral one supported in balls of radius \(d/10\), centered
+at \(d e_3,-d e_3,0\) respectively, obtained by dilation and
+translation of one fixed radial bump. Take \(d>0\) small at
+fixed \(\lambda\), then keep it fixed as \(g\) decreases.
+The kernel for \(w_i\) is
+\(e^{-\sqrt{8\lambda}|x|}/(2\pi|x|)\).
+It gives \(w_j\ge c_\lambda/d\) on the supports of \(F_i\)
+for \(i\ne j\). Thus the pair is strictly positive and
+the positive part of the cubic coefficient is at least
+\(c_\lambda d^{-2}\). On \(|x|\le3d\) the functions \(w_i\)
+are bounded by \(C/d\), by scaling the locally integrable
+kernel. Outside this ball they are bounded by
+\(C_\lambda e^{-c_\lambda |x|}/|x|\). Consequently
+\(\int w_1w_2w_3\le C_\lambda(1+|\log d|)\).
+The cubic coefficient is strictly positive for sufficiently
+small \(d\). The reflected pair gives a nonzero centered
+positive-time vector and the separated cubic excludes
+Gaussian scalar correlations.
+\end{proof}
+
+These tests use one fundamental scalar for every \(q\).
+All inverse operations above either have fixed boundary gauges
+in a finite comparison cube or act on the scalar radial
+subspace. The proof yields no estimate on the smallest positive
+energy of states carried by the unbroken gauge directions.

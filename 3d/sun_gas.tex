@@ -1,0 +1,1388 @@
+\section{Exact ultraviolet marginals for one fundamental of \texorpdfstring{$SU(q)$}{SU(q)}}
+\label{sungas:section}
+
+This section stops at a fixed positive physical mesh. It proves
+bounds on the density left to integrate and convergence of its local
+coefficients, including at mesh one. It also gives a continuum limit
+of the tested logarithm at \emph{fixed} large physical period. We use
+Proposition~\ref{sunenergy:prop} and the coefficient and realization
+results of Section~\ref{sunjet:section}. The proof adapts the two
+connected expansions of \cite[\S\S7.4, 10.4--12]{OAI}. The Gaussian
+bounds used in these expansions concern the conditional integral at a
+single step. We follow the support conventions of
+Section~\ref{gas:section}.
+
+\subsection{Densities and the assertion}
+
+Fix $q\ge2$. The two integration blocks are real spaces
+\[
+ \mathfrak{su}(q),\quad (A,B)=\tfrac12\Rea\Tr(A^* B),
+     \quad d_A=q^2-1,\qquad
+ \C^q,\quad (h,k)=\Rea(h^*k),\quad d_h=2q.
+\]
+We use real orthonormal coordinates, including in every Gaussian
+contraction. The link distance is
+$c(U)^2=\tfrac12\Tr((U-I)^*(U-I))$, with real tangent projection
+$k(U)=\Pi_{\mathfrak{su}(q)}(U-I)$. Write $D_{xy}h=U_{xy}h_y-h_x$,
+$W_x=\sqrt{2\lambda}(|h_x|^2-\rho)$ and
+$J_{xy}=\operatorname{Im}(h_x^*U_{xy}h_y)$. The three lengths $s_i$
+are $c(U_p),|D_{xy}h|,|W_x|$. At the initial level $n$ the exponent is
+\begin{align}
+ -\frac{1}{2g_n^2}\sum_i s_i^2
+ &-(c_{1,n}+g_n^2c_{2,n})\sum_x |h_x|^2 \notag\\
+ &+g_n^{-2}\left(\sum_x z(x)|h_x|^2+
+       \sum_{x,i}\xi_i(x+e_i/2)J_{x,x+e_i}\right).
+                                                        \label{sungas:bare}
+\end{align}
+The measure is probability Haar on positive links and Lebesgue
+on sites. Global phase acts on $h$ alone. Charge conjugation acts by
+$(U,h,z,\xi)\mapsto(\overline U,\overline h,z,-\xi)$, since
+$J_{xy}$ changes sign. For complex amplitudes this operation keeps
+the same signs and is complex linear on the tests. Conjugation of
+fields on the real integration spaces extends by complex linearity
+in their real coordinates. Each $\xi_i$ has one component.
+
+Take $a_m=L^{-m}$, $g_m^2=a_mg_*^2$, $r_m=a_m g_*^\nu$,
+$\rho_m=r_m^2$ and use
+$z(x)=a_m^2 z_*(a_m x)$, $\xi_i(x)=a_m\xi_{*,i}(a_m x)$.
+The step $m\to m-1$ uses unprimed and primed quantities respectively.
+Use $0<\nu\le10^{-6}$, $0<\eps<\nu/100$, $\delta=\nu/16$ and
+\[
+ t=g^{1-\eps},\qquad b=\lceil\log^2(1/g)\rceil,\qquad R=b^3.
+\]
+Choose the error power $P\ge100$, a grade $K>100(P+100)/\delta$
+and the connected moment order $N_0>\max(K+4,(P+30)/\delta)$.
+Choose $L$ odd and sufficiently large and finally $g_*$ sufficiently
+small, with constants allowed to depend on $q$ throughout.
+We use smooth tests with
+$\|\partial^\alpha(z_*,\xi_*)\|_\infty\le g_*^5(g_*^\nu)^{|\alpha|}$
+through order $K+10$. An integer physical period $T$ is taken sufficiently large
+to embed all fixed local comparison boxes on the lattice of side
+$T L^m$. A single lower bound on $T$ suffices for all levels,
+since $b$ grows at most quadratically in $m$ at fixed $g_*,L$.
+
+Flag every vertex incident to some $s_i>t$. Write $\mathcal D$
+for the set of flags, $G_X$ for $\mathcal D\cap X=\varnothing$.
+Use the clipped base $\mathcal B$ of Proposition~\ref{sunenergy:prop},
+including its actual row selectors. The signed short perturbations
+$\Phi$ are those of Proposition~\ref{sunjet:reps}. The density
+relative to the same product of reference measures, with scalars
+set aside, will have the form
+\begin{equation}\label{sungas:density}
+ \mathcal P=
+ e^{-\mathcal B/g^2+\sum_i\one_{G_{X_i}}\Phi_i+
+                         \sum_j\one_{G_{X_j}} E_j}
+ \sum_{\mathcal I}\prod_{\alpha\in\mathcal I}K_\alpha .
+\end{equation}
+Here $K_\alpha$ has support $X_\alpha$ and a nonempty recorded
+$D_\alpha\subset X_\alpha$. It is zero unless
+$\mathcal D\cap X_\alpha=D_\alpha$. The family $\mathcal I$ has
+disjoint supports with $\bigcup_{\alpha\in\mathcal I}D_\alpha=\mathcal D$.
+Its empty term occurs precisely on a field with no flags.
+The letter $K$ in a grade denotes the truncation order. The
+support $X_i$ of a prescribed short term tests a filled box
+containing its numerical stencil, with the original tested
+sites and bonds sufficient at the bare level.
+
+For a finite set $X$, let $d_R(X)$ be the least number of closed
+maximum-norm balls of radius $R$ covering it with connected union,
+allowing extra centers and nearest-neighbor connectivity. Use periodic
+distance on the torus. For anchors $o_i\in X_i$ put
+\[
+ \|F\|_{\mathrm a,s}=\sup_x\sum_{o_i=x}e^{s d_R(X_i)}\|F_i\|_\infty,
+ \qquad
+ \|F\|_{\mathrm h,s}=\sup_x\sum_{X_i\ni x}e^{s d_R(X_i)}\|F_i\|_\infty.
+\]
+Omit $s$ at $s=1$. The supremum for a regular term is on its
+good domain, and for a forced term includes its predicate. The
+support includes all field and test arguments, paths, and sites of
+external evaluations, including Taylor segments. A final flag
+predicate at a site may read its incident cells. Include the extra
+neighboring vertices of these cells at the next integration.
+Keep the physical points of all original reads under projection.
+All family estimates sum separate absolute bounds, including
+distinct placement and history labels. The error coefficients are
+bounded Borel functions on these domains, with the same gauge and
+color symmetries term by term. Test dependence is holomorphic on
+the indicated balls with these bounds, and all geometric predicates
+are independent of the tests. We use
+\begin{equation}\label{sungas:weights}
+ \|E\|_{\mathrm a}\le g^P,\qquad
+ \|K\|_{\mathrm h}\le w_g=\exp(-g^{-\eps}).
+\end{equation}
+
+We will also allow one linear insertion with parameter $\theta^2=0$.
+On a label retaining physical points $D$ including the physical
+locations of its sites, put
+\begin{equation}\label{sungas:dual}
+ |x+\theta y|_{m,D}=|x|+g_m^{20}|y|/M(D),\qquad
+ M(D)=1+\sup_{X\in D}|X|.
+\end{equation}
+One may use $M=1$ for a bounded test. The norm is submultiplicative
+on unions since only one factor can be marked. We use
+Proposition~\ref{sunjet:mark} for the microscopic rotation
+insertion of Lemma~\ref{sunrot:tests} and for the separate
+kinetic insertion
+\[
+ \frac{\theta}{2g_n^2}\sum_{x,i}
+ b_i(x+e_i/2)|D_{x,x+e_i}h|^2,\qquad
+ b_i(y)=a_n^2 b_{*,i}(a_n y)
+\]
+in the exponent. As in \eqref{sunjet:kinetic}, we allow
+$\|\partial^\alpha b_*\|_\infty\le(g_*^\nu)^{|\alpha|}$
+through order $K+10$. This $b_i$ is even under conjugation and
+bond reversal. Give $b_i$ weight two and add one per derivative.
+An affine insertion uses $w(y)=a_m^{-1}v(a_m y)$,
+$v(X)=c+\Omega X$, $\Omega^t=-\Omega$, with $|c|+\|\Omega\|\le1$.
+All estimates for a nonconstant affine insertion concern lifted
+local coefficients. A sum of translated differences involving that
+insertion requires an independent justification of summability.
+No affine function with nonzero slope is periodized across a seam.
+
+\begin{theorem}[Ultraviolet marginals]\label{sungas:theorem}
+Use the mass coefficients of Theorem~\ref{sunjet:formal}. At every
+$0\le m\le n$ the actual blocked density on any admitted torus is
+\eqref{sungas:density} up to a scalar, with \eqref{sungas:weights}.
+If $Z^{[m]}_{n,T}$ is its integral after setting aside the scalars
+from earlier steps, then $Z^{[n]}_{n,T}=Z_{n,T}$ and
+\begin{equation}\label{sungas:identity}
+ Z^{[m]}_{n,T}(\tau)=
+ A_{n,m,T}\exp(\mathcal C_{n,m-1}(\tau)) Z^{[m-1]}_{n,T}(\tau).
+\end{equation}
+Here $\tau=(z_*,\xi_*)$, $A_{n,m,T}>0$ is independent of the tests,
+and $\mathcal C_{n,m-1}$ is the sum of the signed pure coefficients
+of the step after the flat scalar is removed.
+
+At fixed $m$, local coefficient lists converge in absolute sums of
+supremums as $n\to\infty$ on a fixed admitted torus and on the cover.
+The cover lists are also the local limits of the torus lists as
+$T\to\infty$ at fixed cutoff, followed by $n\to\infty$. The two
+limits commute for these lists. Source dependence is local in the
+retained supports and holomorphic in finite collections of amplitudes.
+The estimates apply also in \eqref{sungas:dual} with the lifted
+qualification above. For the cover limit of test-dependent coefficients use fixed
+external data on each bounded region, for example compact tests
+extended periodically once they fit in the interior. On the
+cover the conclusion concerns local interactions. There is no product of all normalization factors over
+the infinite lattice.
+\end{theorem}
+
+\subsection{Initialization and the one-step bounds}
+
+Write $\pi x$ for the coarse projection of a fine vertex
+to its central block. All mixed neighborhoods use the projected
+incident vertices. Use $R'\le R\le 2R'$ throughout a step.
+At depth zero take $E=0$ and keep each mass and source term on
+its tested stencil. Compare the original density with its clipped
+version. Each length $s_i>t$ contributes the extra cost
+$\tfrac12s_i^2-b_0ts_i\ge 7s_i^2/16$ before division by $g^2$.
+A removed mass or source term has modulus at most
+$C_L\sum_{x\text{ in its stencil}} |h_x|^2$ by the mass bounds,
+the native source sizes, and $|J_{xy}|\le |h_x||h_y|$.
+At a regular potential test $|h_x|^2\le r^2+C_\lambda t$.
+Above threshold, use $r^2+C_\lambda |W_x|$ and absorb the last
+term in an arbitrarily small fraction of $g^{-2}|W_x|^2$
+since $g^2/t\to0$.
+
+Join flagged sites when fixed-radius balls about them intersect,
+taking this radius larger than all bare stencil diameters including
+incident cells. For a connected flag set $D$ let $X_D$ be the union
+of its balls. On $\mathcal D\cap X_D=D$ take $K_D$ to be the
+exponential of the removed signed terms meeting $D$ and the negative
+extra costs there. Each occurrence is counted once. Two components
+cannot meet the same failed stencil. Disjointness and full coverage
+therefore give the original density exactly. Each flag has a
+witnessing length and each length witnesses at most four flags.
+The removed stencils number $O(|D|)$. The resulting bound is
+\[
+ |K_D|\le
+ \exp\left[-c_L g^{-2\eps}|D|-
+  c_Lg^{-2}\sum_{x\in D:\,|W_x|>t}|W_x|^2\right].
+\]
+The number of choices with $|D|=k$ hitting a given site is at most
+$C^k$ by a tour of a spanning tree. The cover cost is $O(k)$.
+For a single microscopic mark its local bound is
+$C_Lg^{-4}M(X)(1+\sum_{x\in X}|h_x|^4)$, where $M$ uses physical
+points. Indeed the scalar variation is linear in the neighboring
+fields, the varied potential is quartic, $|w|\le g^{-2}M(X)$ and
+the link derivatives act on compact matrices. This also bounds
+the kinetic insertion. On a failed stencil spend half the extra
+potential reserve above on this polynomial for $|h|>2$. On a
+regular one the marked norm costs $O_L(g^{16})$. At most one
+mark is present and there are $O(k)$ placements at a component.
+Thus \eqref{sungas:weights} holds initially, also for the mark.
+
+For output flags $D$ define
+\[
+ \mathcal W(D)=g^{-2\eps}|D|+
+ \frac{t'}{(g')^2}\sum_{y\in D}
+        \sum_{i\text{ incident to }y:\,s'_i>t'}s'_i .
+\]
+For pairs $\mathcal R=(E,K)$ use the maximum of the two norms
+in \eqref{sungas:weights} divided by their respective right sides
+and denote it by $\|\mathcal R\|_m$. Differences are on common
+label lists with zero entries allowed.
+
+\begin{proposition}[Integration and matching]\label{sungas:step}
+At fixed prescribed data a step maps the unit ball to itself.
+Before restoring the prescribed output exponents, its short part
+consists of the connected moments \eqref{sungas:bulk} below and has
+hit norm at most $g^\delta$. These moments are independent of the
+incoming remainders. After matching, the map $\mathcal F$ on
+remainders satisfies
+\begin{align}
+ \|\mathcal F(0)\|_{m-1}&\le \tfrac14,\notag\\
+ \|\mathcal F(\mathcal R)-\mathcal F(\widetilde{\mathcal R})\|_{m-1}
+ &\le (C_0 L^{3-(P-C_{\rm ins})/2}+o(1))
+          \|\mathcal R-\widetilde{\mathcal R}\|_m
+ \le \tfrac14\|\mathcal R-\widetilde{\mathcal R}\|_m ,
+                                                       \label{sungas:contract}\\
+ \left\|\{e^{c_L\mathcal W(D_\alpha)}
+                      K'_\alpha\}\right\|_{\mathrm h}
+ &\le e^{-c_Lg^{-2\eps}}.                               \label{sungas:charge}
+\end{align}
+Here $C_{\rm ins}=0$ without the mark and $20$ with it,
+$C_0$ is independent of $P,N_0,L$, and $o(1)$ tends to zero at
+fixed $L$ as $g_*\to0$. The weighted bound also holds for an output
+forced difference divided by the nonzero input distance, at a
+reduced $c_L$. All statements are uniform in depth and period.
+\end{proposition}
+
+\subsection{The affine substitution and its scalar}
+
+We prove the proposition in stages. For a disjoint choice of incoming
+forced labels retain $q_x=\one_{\{x\notin\mathcal D\}}$ at all
+fine vertices outside their union. This is exact coverage.
+Fix the internal trees at fixed output, which is legitimate by
+root-preserving gauge invariance before introducing the mixed row maps.
+The missing tree integrals are one by Haar invariance and the real
+orthogonality of the scalar transformations. Use the common reference
+law of the predictor tags and their likelihoods once per physical
+choice. Retain the defect and noise partitions and the full seed list
+$\Sigma$ of Proposition~\ref{sunenergy:prop}, including every actual
+output flag. Discard a choice unless each incoming forced flag
+touches a fine defect seed. This follows on the intact sector from
+the small default and is retained even when defaults are expanded.
+Outside distance $R'$ from the seeds the actual predictor formulas
+are analytic with likelihood one on this sector.
+
+Freeze the variables through $10R'$ from the seeds as in the energy
+estimate. Write $\bar V,\bar H$ for the copies used there.
+In the active coordinates $U=e^\alpha\bar V,\ h=\bar H+\beta$
+write $a=(\alpha,\beta)$. The selected affine squares are
+$\frac12\|\mathscr L a+f\|^2$ and
+\[
+ A=\mathscr L^*\mathscr L+I_{\rm inact},\qquad j_{\rm aff}=\mathscr L^*f.
+\]
+The zero inactive columns, the bounded frozen extensions, the gap
+$c_L I\le A\le C_L I$, the absolute exponential row and column
+sums and $\|f\|_\infty+\|j_{\rm aff}\|_\infty\le C_Lt$
+are precisely the affine estimates of Proposition~\ref{sunenergy:prop}.
+They hold for arbitrary frozen arguments at fixed geometry with the
+true output flags. Only this conditional gap is used here.
+
+Choose $\mu>\max(1,\sup\|A\|_2)$ once, including the full
+flat kernels in the supremum, and write $T_0=I-A/\mu$.
+For fixed $\gamma>0$ sufficiently small and $p<1$ the absolute row
+and column sums of $T_0^k$ weighted by $e^{\gamma d(i,j)}$
+are bounded by $C_Lp^k$. Here $d$ measures the distance of the
+projected initial vertices. Indeed conjugation by the diagonal weight
+$e^{2\gamma d(\cdot,j)}$ changes the operator norm by $O_L(\gamma)$
+by the row and column test. The resulting norm is strictly below one.
+Apply the power to a vector supported at $j$ and sum the remaining
+exponential, allowing the finitely many blocks per projected vertex.
+
+Put
+\begin{align*}
+ G_b&=\mu^{-1}\sum_{k=0}^{b-1}T_0^k,\qquad
+ d_b(A)=\mu^{-1/2}\sum_{k=0}^{b-1}4^{-k}\binom{2k}{k}T_0^k,\\
+ D_b&=d_b(A)/d_b(1),\qquad u=-G_b j_{\rm aff},\qquad
+ \mathcal T=I-D_b A D_b .
+\end{align*}
+These approximate $A^{-1}$ and $A^{-1/2}$ in $G_b,D_b$
+respectively with error $O_L(e^{-c_L b})$ in the weighted sums.
+The positive $D_b$ equals $I$ on inactive blocks. Its inverse
+has bounded absolute rows, by expanding about $A^{1/2}=AA^{-1/2}$.
+The intact sector has $|a_i|\le C_Lt$. Insert indicators of slightly
+larger such bounds in the injective chart. Substitute on active blocks
+\[
+                     a=u+gD_b Z .
+\]
+Since $\|u\|_\infty\le C_L t$, the inverse bound allows restriction
+to $|Z_i|\le C_Zt/g$ for a
+fixed sufficiently large $C_Z$. Conversely the entire product
+satisfies $|a_i|\le C'_Lt$ even without the indicators. Use the
+product law $\gamma_b$ of independent standard real Gaussians of the
+two stated dimensions conditioned on these balls, including independent
+unused blocks. The remaining affine exponent relative to these Gaussians
+is exactly
+\[
+ -\frac{\|\mathscr L u+f\|^2}{2g^2}
+ -g^{-1} Z^*D_b(Au+j_{\rm aff})+\tfrac12 Z^*\mathcal T Z .
+\]
+Its last two sums cost $C_L(t/g)^2e^{-c_Lb}$ per initial coordinate
+block, by $Au+j_{\rm aff}=T_0^b j_{\rm aff}$ and the bound on $D_b$.
+The polynomials have numerical range $C_L b^2<R'/100$ after reducing
+$g_*$.
+
+For $p_d=\Prb\{|Z^{(d)}|\le C_Zt/g\}$ under the ordinary normal, let
+\[
+ s_A=(2\pi g^2)^{d_A/2}p_{d_A}j_{\rm H}(0),\qquad
+ s_h=(2\pi g^2)^{d_h/2}p_{d_h},\qquad
+ P_b(A)=-\tfrac12\log\mu\, I+\tfrac12\sum_{k=1}^{b-1}T_0^k/k .
+\]
+Here $j_{\rm H}$ is the exponential-chart density of probability
+Haar in \eqref{sunenergy:haar}. Locally $j_{\rm H}/j_{\rm H}(0)$
+is the determinant of $(1-e^{-\operatorname{ad}\alpha})/
+\operatorname{ad}\alpha$ with its removable value. It is analytic
+and even by inversion, so its logarithm costs $O_q(|\alpha|^2)$.
+Let $A_{\rm fl}$ use empty seed geometry and trivial output.
+If $n_A,n_h$ count all non-tree links and sites respectively,
+and $Z_{\rm bl}$ is the integral \eqref{sunenergy:normal},
+then the scalar is
+\begin{equation}\label{sungas:scalar}
+ A_{n,m,T}= Z_{\rm bl}^{-1}s_A^{n_A}s_h^{n_h}
+                         \exp(\Tr P_b(A_{\rm fl})).
+\end{equation}
+Each frozen block retains the reciprocal of its $s$ factor.
+At each frozen scalar use probability density
+$c_f^{-1}e^{-(|h|^2-1)_+}$ on $\R^{2q}$ and retain its reciprocal.
+
+The remaining logarithm of the determinant is
+\[
+ \Tr(P_b(A)-P_b(A_{\rm fl}))
+   +\tfrac12\sum_{n\ge b}\Tr(T_0^n)/n
+   -\tfrac12\sum_{k\ge1}\Tr(\mathcal T^k)/k .
+\]
+This follows by taking determinants in $AD_b^2=I-\mathcal T$.
+Pair diagonal block traces in the first term. Each is bounded by
+$C_L$. In the infinite sums write $n=kb+j,\ 0\le j<b$, and use
+$k-1$ copies of $T_0^b$ and one of $T_0^{b+j}$. Expand a product
+trace in cyclic lists of $k$ blocks. Each step of either list has
+size $C_L e^{-c_Lb}$ and numerical radius $C_L b^2$.
+Include $20R'$ around each initial position for all geometry
+decisions. The cover cost is at most $Ck$ and the number of lists
+hitting a site is at most $bk(C_L(1+R)^3)^k$, by following the
+ordered positions from a hit. Thus at any fixed support exponent
+the tails have hit norm $O_L(e^{-c_L b})$, also with each logarithm
+$v$ replaced separately by $e^v-1$.
+
+\subsection{Prediction and the regular logarithms}
+
+Consider a numerical stencil whose $100R'$ neighborhood is free of
+seeds. In a coarse axial gauge on a filled $5R'$ box, extended
+constantly on each fine block, one has
+\[
+ V=e^B,\qquad |B|\le C_L R t,\qquad
+ |H_y|\le r'+C_L\sqrt t,\qquad |H_y-H_o|\le C_LR^2t.
+\]
+The first estimate is the axial slide bound for the coarse
+plaquettes. The last inequality follows by summing the gradients and link
+errors to a central vertex $o$. Extend $v=(B,H-H_o)$ by zero
+outside the box. Let $T_{\rm cp}$ be the linear copy and
+$a_{\rm lin}=(A_{\rm tr}-T_{\rm cp})v$, using the stationary
+tree column of the free problem. With full flat kernels, the
+linearized affine rows vanish separately at $a_{\rm lin}$.
+Indeed $D A_{\rm tr}=D A_0=\Psi D'$,
+$v-Q_{\rm r}A_{\rm tr}v=\kappa^{-1}K'v$ and
+\[
+ M\mathcal J'D'v/\sqrt L=
+   \binom{\mathcal J D A_0v}{(\kappa L)^{-1/2}K'v}.
+\]
+The constant scalar $H_o$ copies exactly with zero displacement.
+
+On the $2R'$ box one consequently has the row estimate
+\begin{equation}\label{sungas:mean}
+ |(\mathscr L a_{\rm lin}+f)_i|
+ \le C_L(1+R)^C t(r+\sqrt t+e^{-c_Lb}).
+\end{equation}
+To see this, the full flat arguments are of size $O_L(R^2t)$.
+Removing long kernels costs the exponential tail on these arguments.
+Changing a transported coefficient costs $O_L(Rt)$ per unit length
+and all fixed moments are summable. The analytic sources at zero
+displacement vanish for $B=0$ and constant $H_o$, so their difference
+from the linear sources has at least one factor from $v$ and another
+bounded by $C_L(R^2t+|H_o|)$. There is no term of order $|H_o|^2$
+alone. Multiplication by $\mathscr L^*$ gives the analogous estimate
+on $Aa_{\rm lin}+j_{\rm aff}$. Now
+\[
+ u-a_{\rm lin}=-G_b(Aa_{\rm lin}+j_{\rm aff})-T_0^b a_{\rm lin}
+\]
+gives the same bound on the stencil. By \eqref{sungas:mean} the
+bound holds there also for $\mathscr L u+f$.
+
+The row bounds $CL^{-2}$ for $\Psi$ and $C$ for the map from
+$D'v$ to $K'v$ give fine curvature and gradient
+$\le CL^{-2}t'+o_L(t)$ at the mean, and noise $\le Ct'+o_L(t)$.
+Here $D'v$ differs on the inner patch from the coarse defects by
+$O_L((1+R)^C t(r+\sqrt t))$, by expanding the link and scalar
+transport. The outer seam costs an exponential tail. Passing from
+the relative chart to ordinary logarithms costs
+$O_L((1+R)^C t^2)$. For the potential use the exact identity
+\[
+ W_x=L^{-2}W'_{\pi x}
+       +\sqrt{2\lambda}\big(2(\bar H_x,\beta_x)+|\beta_x|^2\big).
+\]
+This gives $L^{-2}t'+o_L(t)$ at the mean. Since $t'/t\le\sqrt L$,
+choose $L$ large for the fine lengths, then the noise threshold
+constant large and the chart bound large. Thus there is $\alpha_L>0$
+such that if $|Z_i|\le\alpha_Lt/g$ on the read blocks the corresponding
+fine lengths, noises and chart tests are strictly inside their default
+plateaus. This uses the bounded derivatives of the local predictors
+and the uniform perturbation $C_L\alpha_Lt$ in the displacements.
+Throughout the full product domain all these lengths and noises
+are $O_L(t)$, $|h_x|\le r+C_L\sqrt t$, and the projections are on
+their analytic branches with a strict margin. These bounds involve
+no division by $|H|$ or $|h|$.
+
+Define the short list $\psi_i$ with empty geometry by the following
+signed terms after substitution. Use the regular analytic formulas
+on the numerical boxes, even where an expanded fine default may fail.
+\begin{itemize}
+\item Take $-g^{-2}$ times every energy row after its affine subtraction
+and $-(2g^2)^{-1}$ times each row square of $\mathscr L u+f$.
+Group the site potential contribution of a central block with its
+coarse mismatch at that root.
+\item Include each paired diagonal block trace, the active Haar
+logarithms and the signed $\Phi_i$ using their analytic formulas.
+Use as anchor a site in the numerical stencil of each short
+term. This costs only a polynomial in $1+R$ for the prescribed
+terms. Retain the previous anchors under projection for the
+inherited errors.
+\end{itemize}
+For each label retain $400R'$ about the projected anchor. Its
+numerical radius is $C_Lb^2$, with a filled regular comparison box
+as above. When only the numerical stencil is relevant one can
+use a sufficiently large multiple of $b^2$ for this comparison,
+leaving a margin of order $b^2$ for the extension error.
+
+The first group costs at most
+\[
+ C_L(1+R)^C g^{-2}\left(t^2(r+\sqrt t)+e^{-c_Lb}\right)
+\]
+per projected anchor by the analytic remainder estimates of
+Proposition~\ref{sunenergy:prop} and \eqref{sungas:mean}. In
+particular the tangent and chord discrepancy in the gauge rows
+is $O_L(t^4)$ by \eqref{sunenergy:chord}. For the paired logarithm
+extend the weak axial logarithms by zero, using the analytic
+no-hole formula in this auxiliary computation. The difference from
+the flat stiffness is $O_L((1+R)^Ct)$ in row and column norms
+by the path moments. Both power series have a strict contraction
+bound by perturbation, even if this extension has a seam. Expanding
+the difference of two powers at one matrix place proves the same
+bound on each paired trace. The trace is unchanged by rotating the
+coordinate block. Proposition~\ref{sunjet:reps} bounds the prescribed
+terms on the entire enlarged tube. As $|X|\le C R^3 d_R(X)$ and
+the short overlap boxes have bounded cover cost, this proves
+\begin{equation}\label{sungas:short}
+                  \|\psi\|_{\mathrm h,s}\le g^{3\delta}
+\end{equation}
+for any fixed $s$ used below, with the supremum also in the bounded
+fluctuations. The powers used here are $\nu-2\eps$ and $4\delta$,
+both strictly greater than $3\delta$.
+
+The same formulas are analytic near the identity in the coarse
+logarithms, $H,\rho$ and $Y=gZ$ on complex polydiscs of radius
+$c_L(1+R)^{-C}$, with polynomial bounds after removing the explicit
+coupling powers and external factors. Indeed the norms of path
+products are at most $(1+C_q\varrho)^{C_L b}$ for coordinate
+radius $\varrho$. Take a sufficiently high inverse power to make the
+matrix perturbation small in both Schur sums, and use the conjugation
+estimate on powers with the analytic transpose in place of the
+real adjoint. The local analytic projections have bounded derivatives
+on a fixed smaller chart at each $q,L$. On real fields a residual
+gauge change rotates each shared $Z$ by the same orthogonal matrix
+on every occurrence. The same holds for the global phase and for
+charge conjugation, so all integrated contractions preserve these
+symmetries. This also explains why no extra complex scalar covariance
+or determinant power occurs.
+
+\subsection{Local products and the two connected expansions}
+
+For seeds $S$ write $H_j(S)$ for their $jR'$ neighborhood in
+output units using projected incident sets. Join seeds when their
+$H_{500}$ neighborhoods overlap. For each resulting component $S$
+make one required product $B_S$ on $H_{500}(S)$.
+\begin{enumerate}
+\item Through $H_{200}$ take the exponentials of the energy rows
+after affine subtraction, the mean row squares, paired traces
+and incoming short terms, with their true formulas, predicates
+and signs. In particular use the original $\Phi_i$ masks here.
+Use a single anchor and assignment rule for an entire group
+of rows when grouping.
+\item Include all frozen normalizations and the retained predictor
+likelihoods through $H_1$. Include all designated fine and noise
+profiles through $H_{300}$ and the $q_x$ there outside incoming
+forced supports. Query each covered site as well, to determine the
+suppression of $q_x$. Include chart indicators and Haar ratios
+through $H_{304}$.
+\end{enumerate}
+These rules read in $H_{310}$ with the additional decisions in
+$H_{340}$. Test the retained fine profiles first. Set the product
+to zero on a failed required factor, including a zero likelihood
+before using a sampled choice. Outside $H_1$ the retained fine
+profiles and, near their outer boundary, the enlarged active tube
+give the analytic predictor margin. Then test the noise profiles.
+This ordering avoids evaluating a singular projection on a product
+that must vanish.
+
+The local seed reserves through $H_2$ for the smaller components
+of Proposition~\ref{sunenergy:prop} all occur in $B_S$. The tree
+slice is still imposed. No selected affine square has been removed
+from those regions. The other lower errors through $H_{200}$ cost
+$o_L(t^2)|S|$ before division by $g^2$. The mean squares have
+nonpositive signed exponent. A frozen site with $|h|>1$ is a
+potential seed and has $|W|\ge\sqrt{2\lambda}(|h|^2-1)$.
+A fraction of its $c_Ltg^{-2}|W|$ reserve covers the change of
+measure on $\R^{2q}$. The remaining log costs including frozen
+normalizations and likelihoods are at most
+$C_L(1+R)^3(1+|\log g|)|S|=o_L(g^{-2\eps})|S|$.
+Each output length is incident to at most four vertices. For the
+flags $D_S$ recorded in $S$ this gives
+\begin{equation}\label{sungas:seed}
+       |B_S|\le \exp[-c_Lg^{-2\eps}|S|-c_L\mathcal W(D_S)] .
+\end{equation}
+The proof uses only retained conditions, so this bound survives
+all the following omissions.
+
+Keep the selected incoming $K$ factors compulsory. Write each
+remaining factor as $1+h$. Use $h=e^{\psi_i}-1$ for short terms
+outside their required regions, $e^v-1$ for the two tiny coordinate
+sums and determinant lists at all sites, and
+$e^{\one_{G_X}E_i}-1$ for the incoming errors on the actual fine
+fields. Each remaining profile, eligible $q_x$ and chart indicator
+gives its value minus one. These last factors are called rare.
+Use $400R'$ overlap balls for all short and rare labels. Short
+formulas in a component meeting flags require regularity on their
+numerical comparison boxes only, since a label just outside
+$H_{200}$ may have a larger support meeting a flag. Tiny terms
+use the $20R'$ neighborhoods above. For $E,K$, enlarge their
+entire projected supports by $20R'$, including the additional fine
+predicate reads. The original disjointness of selected $K$ still
+uses their original supports.
+
+For $k$ distinct rare labels at least $k/[C_L(1+R)^3]$ of their
+Gaussian test sets can be chosen disjointly by successive deletion
+of intersecting sets. Each numerical set has radius $C_L b^2$ with
+at most $C_L$ physical labels per projected anchor. Failure of a
+test requires $|Z_i|>\alpha_Lt/g$ at some read block. Its probability
+is at most $C_L(1+R)^3e^{-c_L g^{-2\eps}}$ under $\gamma_b$.
+Taking suprema of the other factors gives a weight
+$\exp(-c_L g^{-2\eps}/(1+R)^3)$ per rare occurrence jointly in the
+integrated product.
+
+Select optional labels at most once and join all retained labels
+by intersection of these integration supports. In each connected
+component $\Gamma$ integrate against the independent Gaussian,
+frozen and tag laws. At its union $X_\Gamma$ enforce the actual
+output predicate $\mathcal D'\cap X_\Gamma=D_\Gamma$ for its
+recorded flags. Denote the coefficient by $u_\Gamma$ for empty
+$D_\Gamma$ and $v_\Gamma$ otherwise. The exact residual integral
+after \eqref{sungas:scalar} and the output base is the sum of their
+products over disjoint $X_\Gamma$ covering all output flags with
+their $D_\Gamma$.
+
+Indeed each component records the seeds, the incoming forced
+labels and the selected optional labels with their physical
+indices. Every change to a queried decision by another seed or
+covered site would entail overlap. For a polynomial entry one may
+fill in the exterior actual output flags and no extra fine or
+noise seeds. This completion is only for the retained numerical
+reads. Potential supports stay fixed and the seed components are
+determined from the listed seeds. Two seed products that should
+have merged have overlapping supports and cannot both appear in a
+disjoint family. An output flag in an overlap union must occur in
+the same component by full coverage. Thus disjoint components
+integrate independently. Conversely a compatible family reconstructs
+a unique selection, since duplicates and conflicting choices would
+intersect. The factors omitted in a selection impose no tests.
+Summing back the optional terms restores the intact sector on which
+the analytic replacements are exact. There is no multiplicity for
+different answers to a query on a fixed physical label.
+
+For nonnegative weights $p_i$ on supports $Y_i$ at the output
+put $d_i=d_{R'}(Y_i)$. If
+\[
+ C(1+R')^3\sup_y\sum_{i:\,Y_i\ni y}p_i e^{(s+1)d_i}\le\tfrac12 ,
+\]
+the sum of weighted connected families hitting a site, with
+spanning trees and support exponent $s$, is at most the hit sum
+at exponent $s+1$. Indeed descendant sums start at one and iterate
+\[
+ F(Y)\longmapsto \exp\left(
+      \sum_{Y_i\cap Y\ne\varnothing}p_i e^{s d_i}F(Y_i)\right).
+\]
+They are bounded by $e^{d_{R'}(Y)}$ by $|Y|\le C(R')^3d_{R'}(Y)$.
+Rooting at a hit and expanding the exponential counts unordered
+children. For repeated occurrences with the inverse factorial on
+ordered tuples, marking the root cancels one factor of the length
+and distributing the other positions among child trees gives the
+same recursion. The cover cost is subadditive on connected unions.
+
+A product of $k$ seeds hitting a site has cover cost $O(k)$ and
+at most $(C_L(1+R)^3)^{2k+1}$ lists by a tour of a connecting
+tree. Thus \eqref{sungas:seed} is summable with hit bound
+$e^{-c_L g^{-2\eps}}$ even after reserving
+$\exp(\chi_0 g^{-2\eps}|S|+\chi_0\mathcal W(D_S))$
+for small $\chi_0>0$.
+The trace, coordinate and rare weights have total hit
+$O_L(e^{-c_L b})$. For the enlarged support $\widehat X$ of
+an inherited term we have
+\begin{equation}\label{sungas:projection}
+ d_{R'}(\widehat X)\le C_{\rm p}(1+d_R(X)/L).
+\end{equation}
+A tour of a connected covering has length at most $CR d_R(X)$.
+Break it into pieces of length $LR'$ or less. Since $R\le2R'$,
+after projection each piece and its neighborhoods fit in a box
+of radius $CR'$ with successive boxes meeting. This proves the
+claim also on the torus. At fixed $d=d_R(X)$ the old anchor of
+a hit is within $C R'(1+d/L)$ of that hit after projection.
+Consequently the hit of the projected weights at any needed
+fixed exponent is bounded by
+$C_L(1+R)^C\|E\|_{\mathrm a}$ or
+$C_L(1+R)^C\|K\|_{\mathrm h}$.
+Indeed choose $L$ so the coefficient of $d$ in the new exponent
+is at most $1/2$, then sum the polynomial count of old anchors
+against $e^{-d/2}$.
+
+Expand the short and regular optional exponentials in powers,
+using extra weights $g^{-\delta}$ per $\psi$ and $g^{-P+\delta/4}$
+per $E$. Multiply the rare and tiny weights by $g^{-P-20}$ and
+keep the seed reserves. By \eqref{sungas:short} and the preceding
+bounds, the largest hit is $C_L(1+R)^C g^{\delta/4}$.
+Thus the tree estimate applies repeatedly, allowing a factor two
+per elementary occurrence and any fixed finite reserve of
+support exponents. It first bounds the components $u,v$.
+At finite volume the sum over disjoint families is dominated by
+the exponential of the sum of component majorants. This justifies
+use of countable lists by truncation.
+
+Form the unrestricted regular logarithm
+\[
+ \mathcal U_{\rm all}
+ =\sum_{k\ge1}\frac{1}{k!}\sum_{\Gamma_1,\ldots,\Gamma_k}
+ \left(\sum_{G\ {\rm connected}}
+    \prod_{\{i,j\}\in G}(-\one_{X_{\Gamma_i}\cap X_{\Gamma_j}
+                       \ne\varnothing})\right)\prod_i u_{\Gamma_i}.
+\]
+The graph sum in parentheses is bounded in modulus by the
+number of spanning trees of the intersection graph. Root at the
+first position and choose the least preceding-layer neighbor as
+parent in the distance layers. For a fixed tree all possible extra
+edges within layers, or to the previous layer at an index above
+the parent, can be added independently. Inclusion and exclusion
+on them gives at most one in modulus. Thus the repeated tree bound
+applies. Exponentiation gives the regular disjoint sum by grouping
+graphs by connected components, first formally and then by absolute
+convergence. Each logarithm term retains the good predicate on its
+full union.
+
+For a disjoint family of flagged components the actual regular
+logarithm omits every term touching that family. Extract
+$e^{\mathcal U_{\rm all}}$, expand the negatives of the omitted
+terms with factorials and merge these corrections with the
+flagged components by all overlaps. Require each correction to
+meet an original flagged component, counting it once even if it
+meets several. Retain the old exclusions and impose the actual
+set of flags in the union. Disjoint merged collections recover
+the previous family and correction multiset uniquely, since
+identical corrections always overlap. This produces the forced
+form of \eqref{sungas:density}. The third tree estimate applies.
+Flag charges add across the original disjoint sets and every
+such collection contains a seed, giving \eqref{sungas:charge}
+before matching.
+
+The part of $\mathcal U_{\rm all}$ containing only short factors
+is the logarithm of the expectation under $\gamma_b$ of the
+exponential of the short list with its indicators. This follows
+by the same overlap decomposition without any seeds. Keep the
+terms through order $N_0$ in a common multiplier of that list,
+\begin{equation}\label{sungas:bulk}
+ \mathcal U=\sum_{k=1}^{N_0}\frac{1}{k!}
+ \sum_{i_1,\ldots,i_k}\one_{G_{\cup_\ell X_{i_\ell}}}
+     \langle\psi_{i_1},\ldots,\psi_{i_k}\rangle_{\gamma_b}^{\rm T},
+\end{equation}
+where the bracket denotes the joint cumulant. The tail has hit
+at most $g^{\delta(N_0+1)}$ by the extra weight. A cumulant is
+zero if the read Gaussian variables split into two independent
+groups. Each nonzero term thus has numerical radius
+$C_{L,N_0}b^2$ and indicator radius $C_{N_0}R'$.
+The partition formula for the cumulant bounds it by
+$C_k\prod_i\|\psi_i\|_\infty$. Summing along a tree at each fixed
+$k$ costs $C_{L,k}(1+R)^{C_k} g^{3k\delta}$, proving the stated
+hit bound. At zero input remainders the remaining regular terms
+outside this tail have a tiny, rare or seed factor and give total
+anchored norm at most $g^{P+10}$.
+
+Interpolate two inputs on common labels. Differentiating one
+occurrence of $E$ or $K$ and dividing by the input distance
+gives its original majorant in norm. One can take the sum of
+the two endpoint majorants and the normalized difference majorant,
+costing a factor at most three in these two input bounds. The
+number of choices of the differentiated occurrence is absorbed by
+the spare factors of two. The same weighted estimate follows for
+the forced difference. In a regular term a $K$ requires a fine
+seed by incidence. A differentiated $E$ accompanied by any other
+occurrence costs at most $C g^{P+3\delta/4}$ by undoing its own
+weight $g^{-P+\delta/4}$ and at least one further weight
+$g^{-\delta}$ or stronger. The unique remaining contribution is
+\[
+ \one_{G_{\widehat X_i}}
+        \int \one_{G_{X_i}} E_i(U,h)\,d\gamma_b .
+\]
+It has anchor $\pi o_i$ with $\pi$ the central block projection,
+and its supremum does not increase. At exponent one,
+\eqref{sungas:projection} costs at most $e^{C_{\rm p}}$ times
+the old weight. Exactly $L^3$ fine anchors project to one output
+anchor. This gives the coefficient $C_0L^{3-P/2}$, with no
+factor growing in $b$. Carrying \eqref{sungas:dual} at its
+input weight and changing to the output weight once costs at
+most $L^{10}$ on a mark. This proves the claimed difference
+bounds prior to matching.
+
+\subsection{The color constraint in the local matching}
+\label{sungas:color}
+
+We explain how Lemma~\ref{sunenergy:face} applies to the
+\emph{individual} contracted short formulas. At zero ordinary sources take the unmarked
+coefficients. A simultaneous change of color and global phase
+gives the action of $U(q)$ on all transported site variables
+and its conjugation action on all transported faces. Indeed
+$U(q)=U(1)SU(q)$ and the scalar phase is central in the latter
+action. Include complex conjugation on both spaces. At a
+constant vector $H\ne0$ choose coordinates in which $H=|H|e_1$.
+The stabilizer includes $1\oplus U(q-1)$ and complex
+conjugation. The unitary subgroup leaves a real two-plane of
+site vectors, $\C e_1$, and a real line in the adjoint,
+\[
+  \left\{\mathrm i\,\diag(c,d,\ldots,d):
+            c,d\in\R,\ c+(q-1)d=0\right\}.
+\]
+Indeed the off-diagonal blocks are killed by phase rotations of
+the complementary space and its unitary commutant is scalar.
+Conjugation fixes only $\R e_1$ in the first space and negates
+the entire adjoint line. At $H=0$ the site and adjoint invariant
+subspaces are both zero. These conclusions apply also to
+covectors by the real inner products. In particular an invariant
+face derivative at zero faces and constant sites vanishes for
+\emph{all} $H,\rho$, and a site derivative there is radial.
+The unitary symmetries alone would allow the single-face polynomial
+$\operatorname{Im}(H^*F H)$, which is odd under charge conjugation.
+
+These symmetries hold before summation over the spatial placements
+of the integrated vertices. One retains whole color contractions,
+including all components at each paired Gaussian block. The real
+Gaussian and the product of the two real orthogonal ball laws
+commute with all these transformations. A change of frame from
+a common root transports every appearance of a shared block
+identically. One can project a group of coefficients onto the
+invariants by averaging over the compact color group with
+conjugation, at bounded cost in every fixed degree. A coefficient
+with an odd number of $\xi$ slots may instead be odd under
+conjugation. Such a coefficient is estimated with its external
+factors below.
+
+Here is the quantitative consequence. Work in independent transported
+face and site coordinates $F,h$ and assign weights $1,1,2$ to
+$F,h,\rho$. Let a homogeneous invariant of degree $d\ge3$ vanish
+with its first variations at every flat constant vacuum, and at
+$d=4$ suppose it also has zero value on all constant scalars for
+arbitrary $\rho$. Use $H=h_o$, $u_x=h_x-h_o$ in the common
+frame and $w_o=|h_o|^2-\rho$. The constant and linear terms in
+$F,u,w_o$ vanish. For the linear $w_o$ coefficient differentiate
+the identity along the shell in the radial direction and use the
+site derivatives, then continue to $H=0$ by polynomiality.
+On a regular box all of $F,u,w_o$ are bounded by
+$C_L(1+b)^C t$ by summing the covariant differences on the paths.
+If only two such factors occur, a power of $H$ is left except
+possibly for $F w_o,u w_o$ and $w_o^2$. The first two have no
+invariant coefficient, and the last is excluded by the degree-four
+condition. Consequently the bound before division by $g^2$ is
+$C_L(1+b)^C g^\nu t^2$ times the absolute coefficient sum.
+This argument uses neither a unitary gauge for $h$ nor a lower
+bound for its norm.
+
+\subsection{Identification of the regular exponents}
+
+We compare \eqref{sungas:bulk} with the next prescribed short
+corrections $\Phi'$ and with the signed pure coefficients
+$\mathcal C$ of the formal step. The flat scalar
+\eqref{sungas:scalar} has been removed, including its flat
+determinant contribution at loop index one. Classical constants
+completing vacuum polynomials are kept with those polynomials.
+
+\paragraph{Analytic truncations.}
+Use one filled good box for each connected list, in a common
+path gauge from the anchor. The rule for changes of indicators
+is proved below. The coarse logarithms cost $C_L(1+b)^Ct'$,
+the site arguments cost $O_L((g')^\nu)$ and the independent
+$Y=gZ$ are $O_L(t)$. Expand just the dynamical arguments,
+$\rho$ and $Y$ through an order $D_0$ with
+$\nu D_0>2N_0+P+K+100$. Keep external evaluations at their
+actual positions for now. Cauchy's estimate on a common dilation
+gives an error of at most
+$C_L(1+b)^C g^{\nu(D_0+1)-2N_0}$ in absolute sums per anchor,
+using the analytic bounds above. A mark can cost an additional
+$g^{-2}M(D)$, paid by its norm. The number of variables through
+each fixed degree costs a polynomial in $1+b$. Remove any
+unmarked source-free classical jets below degree three before
+pairing. Their coefficients are $O_L(e^{-c_Lb})$ by
+Proposition~\ref{sunenergy:prop} and the full flat row identity
+for the mean squares. Delete complete homogeneous polynomials,
+including their $Y$ arguments. This costs at most
+$C_L(1+b)^C g^{-2N_0}e^{-c_Lb}$.
+
+Changing the moments of the bounded product to the ordinary
+Gaussian ones for these polynomials costs
+$C_L(1+b)^C g^{-2N_0}e^{-c_L(t/g)^2}$ by the tail of each fixed
+real block moment. In the joint cumulant only Wick pairings
+connecting the vertex list remain, by grouping all pairings
+according to their connected components in the moment identity.
+For $k$ vertices with input powers $g^{2j_i-2}$ and $e$ pairs
+the remaining power is $g^{2j-2}$ with
+\[
+               j=\sum_i j_i+e-k+1\ge0.
+\]
+This recovers a worst loss of just $g^{-2}$ before expanding
+external evaluations.
+
+Now translate each source by Taylor's formula to the output
+anchor. A native source $f$ of weight $d_f$ uses the coefficients
+$L^{-d_f-|\alpha|}(x/L-y)^\beta/\beta!$ on
+$\partial^{\alpha+\beta}f'(y)$ for $\partial^\alpha f(x)$.
+Only polarizations within the remaining grade are needed. If
+the grade is already excessive, estimate at the original locations.
+The identities
+\[
+ \|\partial^\alpha z\|_\infty\le g^4g^{\nu|\alpha|},
+ \qquad \|\partial^\alpha\xi\|_\infty\le g^2g^{\nu|\alpha|}
+\]
+give the bound $C_L(1+b)^C g^{\nu(d+2j)-2}$ for grade $d+2j$
+and the corresponding bound with the first omitted grade for
+the integral Taylor remainders. Here $d$ counts the dynamical
+variables, the parameter of weight two, all source weights and
+one per external derivative. Stop at $K$ or, for one insertion,
+$K-1$. The affine translation is exact with its one first derivative.
+The mark weight pays $a_m^{-1}\le g_m^{-2}$ and also permits
+the kinetic test to have
+$\|\partial^\alpha b_*\|_\infty\le (g_*^\nu)^{|\alpha|}$
+without the small common amplitude. These estimates require
+at most $K+3$ derivatives of any original test. In particular
+the number of vertices does not require additional smoothness.
+All omitted terms so far are $O(g^{P+20})$ in the local sums.
+Retain every Taylor segment in the associated support.
+
+For a source-free unmarked tree contraction, group the whole
+homogeneous term with all its powers of $\rho$. It has the
+vacuum cancellation of Section~\ref{sungas:color}. At a single
+vertex $V=1$, $H$ constant, $u=0$ and $Y=0$ make the gauge,
+gradient and noise vectors zero. The site square vanishes and
+the mismatch is
+\[
+ \frac{W'_y}{L}\left(L^{-1}\sum_{\pi x=y}W_x-W'_y\right).
+\]
+Its first displacement derivative is proportional to $W'_yH$,
+of degree three, and vanishes on the vacuum. The prescribed
+corrections have the same cancellation by
+Proposition~\ref{sunjet:reps}. Scaling $H,r$ together gives
+it in each homogeneous degree, including after the low-degree
+deletion. A tree with at least two vertices has two leaves whose
+first displacement derivatives vanish on the vacuum. Hence the
+product and its first variation vanish there. The remaining
+degree is at least $3k-2(k-1)=k+2$. At degree four a pair of
+cubic vertices has zero value on every constant scalar background.
+In fact an odd purely scalar cubic is excluded by phase, and a
+single gauge derivative on two constant scalars is excluded by
+Section~\ref{sungas:color}. A single classical degree-four vertex
+has the same zero value. These properties persist in the independent
+face coordinates, since site derivatives can be checked at trivial
+links and the face derivative vanishes by color. Thus the small
+classical bound holds before any shift of the individual indicators.
+
+\paragraph{Translation coefficients.}
+With indicators removed solely for this calculation, the translation
+coefficients through the retained grades of
+\begin{equation}\label{sungas:difference}
+                  \mathcal U-\sum_i\Phi'_i-\mathcal C
+\end{equation}
+are $O_L(e^{-c_L b})$ in absolute sums including any fixed moments,
+after removal of the factor $(g')^{2j-2}$. We give the comparison
+since pointwise smallness of \eqref{sungas:bulk} at a single
+step would not suffice for iteration.
+
+For a fixed derivative order anchor any argument of a row kernel
+and sum the absolute coefficients over the other arguments with
+weight $e^{c\ell}$, where $\ell$ is the shortest tree length through
+the arguments in output units. Products joined by contracted
+positions satisfy the product bound by visiting a spanning tree
+of factors, anchoring each new one at a shared position and
+dropping redundant coincidence constraints. A derivative of a
+transport chooses a position on the path. Fixed path moments and
+the losses of taking any fixed array of derivatives are absorbed
+by a decrease of exponential rate. Hence the cut paths differ
+from the full jets by $O_L(e^{-c_L b})$. For an order $l$ derivative
+in $T_0^k$ at most $l$ matrix factors are differentiated. Between
+them sum entire flat powers using the exponential estimate above.
+The bound is $C_{L,l}(1+k)^l p^{\max(0,k-l)}$. One changed factor
+costs one extra polynomial and the norm of its difference. This
+proves the same replacement estimate for the mean, inverse square
+root and diagonal logarithm, including the scalar $d_b(1)$.
+Gaussian pairings connect the retained products. The same tree
+argument gives the estimate after their contractions. On a torus,
+lift along a spanning tree. Any extra constraint causing a
+discrepancy with the periodized translation kernel requires a
+closed chain winding at least one period, paid by a fraction
+of the exponential. The prescribed short kernels have the
+required comparison by Proposition~\ref{sunjet:reps}.
+
+With the full formulas the substitution
+$a=-A^{-1}j_{\rm aff}+gA^{-1/2}Z$ contributes
+$-\tfrac12\log\det A$ and the shifted square. Both tiny coordinate
+sums vanish. The linear response is the stationary one in relative
+coordinates by the full flat row identity. This computes the same
+finite derivatives as the stationary prescription of
+Theorem~\ref{sunjet:formal}. To verify the equality one may fix
+the period and replace the input germs by sufficiently high finite
+Taylor polynomials in an interior chart, with a smooth cutoff equal
+to one near zero. At zero prescribed fields the quadratic form
+is positive in the slice. For the expansion scale the external and
+dynamical variables by a common small parameter according to their
+weights, and scale $g$ by the same parameter. Completing around
+the stationary series or making the displayed affine substitution
+in this same integral gives identical Taylor coefficients.
+Indeed the two centers agree to first order, and after scaling
+the fluctuations each fixed derivative is bounded by a polynomial
+times a decaying Gaussian on a sufficiently small chart. This
+follows by the lower bound on the real quadratic form, absorbing
+the higher Taylor remainder there, with the scaled external
+variables in a fixed bounded set. Derivatives of the cutoff at
+its boundary have Gaussian tail smaller than every power.
+Only finitely many derivatives of the input germs contribute at
+each grade. The preceding absolute estimates pass these identities
+to the full kernels without a common analytic domain for infinite
+path lengths.
+
+After the flat normalization, each ordinary vertex has grade
+minus two at least one, since the classical quadratic terms
+have been extracted. A vertex carrying an affine factor of
+weight $-1$ has grade minus two at least $-1$ since each
+dynamical invariant has at least two fields. Pure inserted
+constants are recorded separately. Grades minus two add under
+the Gaussian contractions. Thus $N_0$ suffices for the stated
+coefficients, and the ordinary input through $K$ suffices for
+the marked step through $K-1$. If a negative weight occurs the
+comparison just made is coefficientwise after clearing the one
+negative power. The factor converting $g^{2j-2}$ to
+$(g')^{2j-2}$ is $L^{1-j}$. The extracted regular output base
+is common to the two calculations. The remaining coefficients
+are precisely the new corrections and the recorded pure terms,
+with translations of external jets composing by the binomial
+identity even when an intermediate anchoring leg was contracted.
+This proves the assertion about \eqref{sungas:difference}.
+
+\paragraph{Restoring the indicators.}
+For $X\subset Y$ the exponent correction
+$(\one_{G_X}-\one_{G_Y})F$ uses the original domain of $F$ and
+requires a flag in $Y$. The same support rule applies when separating a pure term
+by $\one_{G_X}F=F-\one_{G_X^c}F$. If the hit sum of the
+corrections at a reserved exponent is a positive power of $g$,
+expand their exponential with repetition factorials and join by
+all overlaps to the forced factors. Each occurrence must meet
+a witnessing flag. With the old exclusions, disjoint merged
+collections recover the original expansion exactly. The tree
+bound gives \eqref{sungas:charge} at a reduced rate, and the
+same for differences when the corrections are independent of
+the incoming errors.
+
+First enlarge the original short boxes to contain all paths to
+their anchors. Their small bounds are available on their old
+domains. Keep the Taylor errors on the domains where they were
+estimated. For the remaining finite lists of \eqref{sungas:difference}
+at a lattice translate use a common enclosing good box. At tree
+order and zero sources use the grouped bound just proved. At
+positive loop order a dynamical argument or a positive power
+of the small parameters suffices. A tree term with ordinary
+sources has at least a factor $g^2$ from them and at least one
+dynamical argument. There is no ordinary source-only classical
+contact since the zero field is stationary at arbitrary sources.
+The other pure terms are small after the flat normalization,
+retaining any classical vacuum constant in its polynomial.
+Marked terms use the surplus in \eqref{sungas:dual}.
+
+Expand the aggregate in independent transported faces and sites
+in that box. Work in increasing dynamical degree with the
+remaining external derivative budget, using increasing homogeneous
+degree including $\rho$ at source-free unmarked tree order.
+At the first remaining degree its translation kernel on curls
+belongs to the image of the lift of Lemma~\ref{sunjet:lift},
+since the present polynomial supplies a preimage. It has the
+exponentially small bound just proved. Lift that small array
+with the finite-range bound, realize on paths, subtract and put
+it in the regular error on its good set. For the unmarked
+source-free tree terms use the vacuum-preserving choice in
+Proposition~\ref{sunjet:reps}, combining the powers of $\rho$
+at this degree. The summed value and first variation on the
+constant shell and the degree-four test are unchanged by the
+lift. For pure source jets use the complement to total derivatives
+in the same translation quotient.
+
+The residual leading polynomial has zero translation sum on curls.
+By Lemma~\ref{sunjet:lift} and Proposition~\ref{sunjet:reps}
+it is a sum of unit translated differences and terms containing
+the alternating face sum on a cube. Realize each difference with
+translated paths and actual external evaluations. The integral
+Taylor remainders are kept as above. Enlarge the two masks to
+the same box in the two \emph{primitive} coordinates so that the
+translated differences sum to zero with their masks. The corrections
+use only the old domains. For a nonconstant affine insertion this is
+an equality of local expressions modulo translated differences.
+At unmarked source-free tree order the primitives have the
+vacuum cancellation, and the coefficient of a cube relation
+vanishes on constant fields by the open adjoint test in
+Section~\ref{sungas:color}. The only exceptional primitive at
+degree four is a multiple of $w_o^2$.
+
+Keep this exceptional difference paired on its old common mask.
+Use the globally defined
+\[
+ P_{t'}(H)=\min\{(|H|^2-\rho')^2,(t')^2/(2\lambda)\}.
+\]
+It agrees with the primitive on good sites. Its varying part
+has derivative bounded by $C_\lambda t'(r'+\sqrt{t'})$, and
+continuity gives the same global Lipschitz bound. Thus
+\[
+ |P_{t'}(H_y)-P_{t'}(H_z)|
+ \le C_\lambda t'(r'+\sqrt{t'})|D_{yz}H|.
+\]
+The unmasked difference sums to zero exactly. The correction on
+a failed mask with $|D H|\le t'$ costs at most
+$C_L(1+b)^C(g')^{\nu-2\eps}$ including its coupling multiplier.
+Otherwise the initial vertex of the edge is flagged. Assign the
+correction there, at a total absolute cost per vertex bounded by
+$C_L(1+b)^C(g')^\nu\mathcal W(\{y\})$. Sum these corrections
+before exponentiating at the unique owner of that flag. Enlarge
+its support by a fixed multiple of $R'$ at every owned flag,
+including all assignment tests. The increase of cover cost is
+$O(|D_\alpha|)$ and a newly hit site has $O((1+R')^3)$ choices
+of a neighboring old hit. Both are paid by a fraction of
+\eqref{sungas:charge}. Merge the enlarged supports by intersection
+with the old exclusions. This is an exact regrouping by unique
+ownership, with a further tree estimate giving the same weighted
+bound at a smaller rate.
+
+Realizing a cube sum gains at least one degree by the ordered
+plaquette product on the cube. Changing transport paths also
+gains a degree. Keep these higher terms together in the remaining
+analytic expression. A subtracted unit difference has zero
+translation kernel at every order and the lifted small term
+has exponentially small higher coefficients. The vacuum and
+degree-four tests persist, since the subtracted primitives have
+those tests individually or occur in the paired exception just
+handled. Therefore the degree increases while the required
+vanishing and translation bounds persist. Whenever new paths
+are required enlarge the box on the still grouped old expression
+before introducing them. There are finitely many degrees. All
+range and coefficient losses are polynomial in $1+b$ and the
+resulting boxes have radius bounded by a fixed multiple of $R'$.
+The final analytic tails obey the previous high-grade estimate
+on these boxes. This produces a regular change of norm at most
+$g^{P+5}$ independent of the incoming errors. The forced changes
+are also made with fixed corrections, so marking one inherited
+difference gives their difference bound. Together with the
+unmatched estimates and $w_{g'}^{-1}e^{-c_Lg^{-2\eps}}=o(1)$
+this proves Proposition~\ref{sungas:step}, choosing $L$ first
+for \eqref{sungas:contract}. \hfill$\square$
+
+\subsection{Iteration and continuity of the local lists}
+
+\begin{proof}[Proof of Theorem~\ref{sungas:theorem}]
+Initialization and Proposition~\ref{sungas:step} prove the
+representation and propagate the unit ball. The block noise law
+has integral one for every fine field and each choice of predictors.
+The two scalar factors removed are exactly \eqref{sungas:scalar}
+and $\exp(\mathcal C_{n,m-1})$. This proves \eqref{sungas:identity}.
+All cutoffs, active decisions at fixed geometry, predictors and
+Gaussian reference laws are independent of the tests. The uniform
+integrable bounds and normal convergence on the amplitude balls
+preserve holomorphy.
+
+For a fixed step choose all numerical constants, test stencils
+and potential supports independently of the history depth. The
+coefficient data vary but the actual predicates do not. We claim
+local continuity on common labels with uniformly small tails
+in local sums. For a fixed finite integrated list only finitely
+many fields are tested. The polynomial matrices and affine
+shifts converge uniformly on bounded arguments by exponential
+convergence of the free data and the fixed geometry. It is
+important that a Borel input evaluated on nearby fields need
+not be continuous. Let $I$ include all active field blocks
+entering the actual tests and Borel functions, including their
+incident neighborhoods and predictor reads. At fixed $Z$ outside
+$I$, change variables to $a_I$. The linear part is
+$gD_b[I,I]$ with both spectral bounds uniform by compression.
+Its inverse, the offset and Jacobian converge uniformly on bounded
+sets. At fixed $a_I$ the actual fine fields, chart tests and
+fallback decisions in the Borel factors are fixed for all the
+compared kernels. The transported product restrictions converge
+in $L^1$ uniformly in these parameters. Indeed disagreement
+requires a block of the limiting inverse image to be in a shell
+of thickness $o(1)$ at the boundary of its ball. The Jacobian
+is bounded and there are only finitely many blocks. This proves
+continuity for the integral without differentiating any predicate.
+Unbounded frozen scalars can first be cut off by their probability
+law and \eqref{sungas:seed}. A large exterior scalar at a retained
+site is either excluded by the predicate or is flagged, with
+the potential length in \eqref{sungas:charge}. Spending a
+fraction of that reserve gives uniform tails in the exterior
+supremum as well.
+
+For local sums truncate first the number of factors, sizes of
+seed sets and trace lengths by the spare weights. Truncate old
+cover costs using the spare $e^{-d/2}$ in
+\eqref{sungas:projection}, also in the linear term by taking
+$L>2C_{\rm p}$. The remaining anchors lie in a bounded enlargement
+of the tested region. Truncate the remaining incoming label
+tails there. The tree bound justifies these truncations at each
+stage. In detail, multiplying the total weight of an omitted
+class by a factor tending to infinity while keeping its hit
+below the tree threshold gives the reciprocal factor in every
+sum containing such an occurrence. The finite lists left have
+the preceding continuity. This applies to matching also, since
+its finite-degree operations are continuous in the kernels and
+use fixed field tests. All finite lists on a bounded region
+agree with their lifted versions for sufficiently large periods,
+using the same external data there. This proves the local
+continuity assertion and by induction the thermodynamic limit
+of the lists at fixed $n$.
+
+At fixed $m$ and $n\ge m+h$ start an auxiliary evolution with
+zero remainders at $m+h$ and the same prescribed data at its
+last $h$ steps. The difference at $m$ is at most $4^{-h}$
+in the normalized norm, uniformly in the period. For comparing
+labels retain the finite record of the operations generating
+each term. A term using an omitted input has zero coefficient
+in the auxiliary evolution. All other operations use the same
+fixed placement rules. At every fixed level the prescribed data
+converge by Theorem~\ref{sunjet:formal} and
+Proposition~\ref{sunjet:reps}, with common lists and summable
+tails. For fixed $h$ the auxiliary evolution therefore converges
+by the local continuity just proved. On a fixed torus there
+are only finitely many anchors. For simultaneous large periods
+and cutoffs use the same finite truncations of the last $h$
+steps on a bounded region. These operations use local lifts
+as soon as the period contains the finitely many retained reads.
+Taking $h$ large proves convergence and the asserted interchange
+of local limits, by completeness of the absolute-sum norm.
+For a hit bound on the regular error, pass to any smaller
+support exponent and sum the
+possible anchors in a ball of radius $CRd_R(X)$. The spare
+exponential absorbs this polynomial count. Original physical
+reads remain within bounded physical distance of their projections,
+since $\sum_{j\ge m} a_j\le C_L a_m$.
+
+For one insertion the same proof applies whenever the marked
+prescribed data converge, with the weighted norm
+\eqref{sungas:dual}. More particularly, if they tend to zero
+at every fixed level in the prescribed bounds with the position
+weight, write $d_{m,n}$ for the normalized norm of the marked
+remainders alone. Then
+\begin{equation}\label{sungas:mark}
+ d_{m-1,n}\le\tfrac14 d_{m,n}+\eta_{m,n},\qquad
+ \sup_{n\ge m}\eta_{m,n}\le C_L,\qquad
+ \lim_{n\to\infty}\eta_{m,n}=0\quad(m\text{ fixed}).
+\end{equation}
+Indeed with the unmarked data held fixed, terms containing a
+marked remainder satisfy the difference bound, and every
+other marked occurrence comes from one prescribed coefficient,
+including the matched short terms and their Taylor remainders.
+Their absolute sums tend to zero by the same fixed-step bounds
+and linearity in that occurrence. The weighted translation
+bounds are uniform by retaining the physical points. Iterating
+the inequality over the last $h$ steps and then taking
+$h\to\infty$ proves $d_{0,n}\to0$. This argument is about the
+local coefficient maps for an affine insertion. It does not
+sum a linearly growing weight against an infinite-volume measure.
+\end{proof}
+
+\subsection{Consequences on a fixed physical torus}
+
+\begin{theorem}[Fixed-period terminal integral]\label{sunfixed:torus}
+Fix any admitted $T$ and any level $m$, including $m=0$.
+With the scalar factors removed as in \eqref{sungas:identity},
+the densities \eqref{sungas:density} converge in $L^1$ of the
+fixed product reference measure as $n\to\infty$, locally uniformly
+in the complex tests. They are nonnegative for real ordinary
+tests, with strictly positive limiting integrals. Around zero the
+normalized logarithms of $Z^{[m]}_{n,T}$ and their amplitude
+derivatives converge locally uniformly on a neighborhood independent
+of $n$, possibly depending on $T,m$. If a bounded periodic mark
+has vanishing prescribed coefficients as in \eqref{sungas:mark},
+its contribution to these residual logarithms tends to zero.
+\end{theorem}
+
+\begin{proof}
+Let $V_m=(T L^m)^3$. The absolute sum of the forced products
+is at most $\exp(V_m w_g)$ by dropping exclusions and coverage
+in the majorant. The regular exponent is bounded in modulus by
+$V_m(g^{4\delta}+g^P)$. The base is nonnegative, and the direct
+site cost for $|h_x|>1$ is at least
+$c_\lambda t(|h_x|^2-1)$, uniformly in depth. Hence a dominating
+function is
+\[
+ \exp\left[V_m(g^{4\delta}+g^P+w_g)
+        -c_\lambda t g^{-2}\sum_x(|h_x|^2-1)_+\right].
+\]
+It is integrable on this fixed finite-dimensional space.
+For a given actual field the masks are fixed and the clipped
+base converges by the free coefficient limits. The absolute-sum
+convergence of the short and error lists gives convergence of
+the regular exponential and the forced sum. For the latter,
+telescoping at one occurrence bounds a change by the sum of
+the coefficient changes times the exponential of the two sums
+of bounds. This proves the $L^1$ statement by dominated
+convergence, including the supremum over smaller amplitude balls.
+
+The original density is positive at real tests, all kernels are
+positive and normalized, and the removed scalars are real
+positive in the unmarked calculation. Thus the represented
+densities are nonnegative almost everywhere. On a small product
+neighborhood of $U=I,\ h=r(1,0,\ldots,0)^t$ every length is strictly less
+than $t$ and the forced sum is one. The measure of this open set
+is positive independent of $n$. On it the base is at most
+$C_LV_m t^2$ by the row bounds. If its reference measure is
+$\sigma_{m,T}>0$, the integral at real tests is at least
+\[
+ \sigma_{m,T}\exp[-C_LV_m t^2/g^2-V_m(g^{4\delta}+g^P)] .
+\]
+This is uniform in $n$ at fixed $m,T$.
+The upper bound and Cauchy estimates on the test ball now give a
+common smaller ball at fixed $m,T$ on which the integral differs
+from its zero-test value by less than half that value. This proves
+the logarithm assertion with the branch at zero. A marked density
+at fixed volume has the same integrable majorant up to a fixed
+factor by \eqref{sungas:dual} and the product rule, with no
+division by a forced coefficient. When the marked norms tend to
+zero, the marked integrals tend to zero. Dividing by the unmarked
+integral on this smaller ball proves the last assertion. Cauchy's
+formula gives all indicated amplitude derivatives.
+\end{proof}
+
+\begin{corollary}[Fixed-period source subtractions]\label{sungas:contacts}
+For each admitted $T$ there are two real coefficient sequences
+$d_{1,n},d_{2,n}$ independent of $T$ for which
+\begin{equation}\label{sungas:W}
+ \log\frac{Z_{n,T}(\tau)}{Z_{n,T}(0)}
+ -d_{1,n}\int_{\mathbb T_T^3} z_*
+ -d_{2,n}\int_{\mathbb T_T^3}\sum_i \xi_{*,i}^2
+\end{equation}
+converges on a neighborhood of zero independent of $n$ at that
+period. Every joint derivative converges there on smaller balls.
+\end{corollary}
+
+\begin{proof}
+Iterate \eqref{sungas:identity}. The normalized logarithm is the
+normalized terminal logarithm plus the sum, for $0\le l<n$, of
+$\mathcal C_{n,l}(\tau)-\mathcal C_{n,l}(0)$. A term of loop
+index $j$ and external and parameter weight $d$ has the form
+\[
+ u_{n,l}g_*^{2j-2}a_l^{d+j-4}
+ \left(a_l^3\sum_{x\in\Lambda_l}P_\tau(a_l x)\right),
+\]
+where $\Lambda_l$ is the native level-$l$ torus. Indeed the
+native powers contribute $a_l^d a_l^{j-1}$ before counting
+cells. There are finitely many types with $j\ge1$, and
+$u_{n,l}$ has polynomial growth in $1+l$ and converges for
+fixed $l$ by Theorem~\ref{sunjet:formal}. Charge conjugation
+excludes all terms odd in $\xi$. Signed spatial permutations
+exclude odd total spatial weight and leave the unique quadratic
+form $\sum_i\xi_i^2$ in the current sources. Thus the only
+source-dependent terms with $d+j\le4$ are $z_*$ and
+$\sum_i\xi_{*,i}^2$, at $j=1,2$. Sum their respective signed
+prefactors over $l$ and types to define $d_{1,n}$ and $d_{2,n}$.
+All coefficients are real on real tests.
+
+For the subtracted types the parenthesis is replaced by its
+difference from the continuum integral. The error is
+$O_T(a_l^6)$ by Fourier expansion on the physical torus. Only
+nonzero frequencies $2\pi k/a_l$ survive the difference and
+integration by parts six times in the largest coordinate gives a
+summable $|k|^{-6}$ bound. The worst prefactor costs $a_l^{-1}$
+apart from polynomial factors in $1+l$. Every unsubtracted
+type has $d+j-4\ge1$. Thus the series after subtraction converges
+locally uniformly by summable bounds. Combine this with
+Theorem~\ref{sunfixed:torus} at $m=0$ and apply Cauchy's formula.
+The contact estimates alone are uniform for compact physical
+supports as $T$ grows, by using the derivative $L^1$ norms on
+these supports. They require no terminal mixing assumption.
+\end{proof}
+
+For the kinetic test one further consequence is useful. Denote by
+$Z_{n,T}(\tau,\theta b_*)$ the partition function with the single
+kinetic insertion \eqref{sunjet:kinetic}, with $\theta^2=0$.
+Then at fixed $T$ the function
+\begin{equation}\label{sungas:kinetic}
+ [\theta]\log\frac{Z_{n,T}(\tau,\theta b_*)}
+                      {Z_{n,T}(0,\theta b_*)}
+                     \longrightarrow 0
+\end{equation}
+locally uniformly on the same smaller amplitude balls, uniformly
+in the stated norm of $b_*$. Indeed its terminal contribution
+tends to zero by \eqref{sungas:mark} and
+Theorem~\ref{sunfixed:torus}. The only extracted terms with
+$d+j\le4$ are multiples of $\sum_i b_i$ independent of $\tau$,
+so they cancel in the difference. For the other mixed terms
+the physical bound from Proposition~\ref{sunjet:mark} is
+$C_{L,T}(1+l)^{C_L}a_l\vartheta^{n-l-1}$ with $\vartheta<1$.
+The sum tends to zero by domination. The same holds after any
+fixed number of ordinary source derivatives.
+
+\paragraph{The fixed-period hierarchy.}
+The conclusion extends to joint distributions on products of
+the physical torus. Write $W_{n,T}^{\rm sub}$ for
+\eqref{sungas:W}. Its derivatives of order $k\ge1$ and those of
+$\exp W_{n,T}^{\rm sub}$ obey the bound
+\[
+    C_T^k k!\prod_{j=1}^k\|f_j\|_{C^{K+10}}
+\]
+on tensor products of test directions. Indeed normalize each
+direction and use a Cauchy polydisc of radius $c_T/k$ in each
+amplitude, with the uniform bounds on a smaller source ball.
+The estimate follows from $k^k\le e^k k!$. For a joint smooth
+test expand its Fourier series in the $k$ arguments. Integrate by
+parts to order $K+14$ in the largest frequency component of
+each nonzero frequency vector separately. After the previous
+bound on plane waves this leaves the summable weight
+$\prod_j(1+|p_j|)^{-4}$ on the frequency indices $p_j\in\Z^3$,
+at cost $C_T^k$ times the supremum of the derivatives of total
+order at most $(K+14)k$. Hence the joint distributions converge
+on every smooth test by dominated convergence. The limiting
+hierarchy is translation invariant. For a physical torus
+translation approximate it by lattice translations in $a_n\Z^3$.
+The microscopic measure and integral subtractions respect these
+exactly, and translated smooth tests converge in the stated norm.
+This also retains the signed axis symmetries and charge conjugation.
+
+For an even integer physical period the fixed-period hierarchy
+is reflection positive on the open half-torus. Indeed cut at
+the two site planes at times $0,T/2$. Given the site fields
+and tangential links on the planes, every bare term belongs to
+the boundary or to one of the two reflected halves. Conditional
+integration gives a positive Gram matrix for exponentials of
+tests in one open half and their reflected conjugates. Reflection
+is odd on the temporal component of the current by link reversal.
+For fixed supports strictly inside the half the discretized
+insertions lie in that half for all sufficiently fine meshes.
+The integral subtractions in \eqref{sungas:W} multiply the two
+test factors by conjugate scalars because the supports are
+disjoint. The Gram inequalities pass to the limit by convergence
+of the exponentials and to polynomial words by finite differences.
+
+The lower bound on a terminal integral and the radius for its
+logarithm in Theorem~\ref{sunfixed:torus} depend on the physical
+volume. In particular the local limits on the cover in
+Theorem~\ref{sungas:theorem} do not supply a thermodynamic
+logarithm or decay of correlations. For $q>2$ the subgroup
+$SU(q-1)$ fixing a nonzero scalar acts on the complementary
+colors. Its Lie algebra annihilates the vacuum vector. The
+conditional gap used above therefore gives no positive mass
+bound for those terminal gauge directions.

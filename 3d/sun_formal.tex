@@ -1,0 +1,797 @@
+\section{Ultraviolet coefficients for a single fundamental field}
+\label{sunjet:section}
+
+Fix \(q\ge2\), with a single \(h\in\mathbb C^q\). In the
+formal expansion the real spaces for a link and a site are
+\[
+ \mathfrak g=\mathfrak{su}(q),\qquad E=(\mathbb C^q)_{\mathbb R},
+ \qquad
+ (A,B)_{\mathfrak g}=\tfrac12\operatorname{Re}\operatorname{Tr}(A^* B),
+ \qquad (h,k)_E=\operatorname{Re}(h^*k).
+\]
+Use \(e=(1,0,\ldots,0)^t\in E\). All analytic continuations below
+are in the complexification of the real coordinates. In particular
+the involution of charge conjugation on the real fields acts
+linearly on that complexification.
+
+Use the scales, grade cutoff \(K\), and external Taylor convention
+of Sections~\ref{setup:section} and~\ref{formal:conventions}. The
+classical action is the source-free action \eqref{sunenergy:action}
+with the following two terms added,
+\begin{equation}\label{sunjet:tests}
+ -\sum_x z(x)|h_x|^2
+ -\sum_{x,i}\xi_i(x+e_i/2)
+       \operatorname{Im}(h_x^* U_{x,i}h_{x+e_i}).
+\end{equation}
+Here \(e_i\) is a lattice direction, and each \(\xi_i\) has one
+real component before continuation. In addition to local
+\(SU(q)\) and the signed coordinate permutations we use
+\[
+ h_x\mapsto e^{i\varphi}h_x,\qquad
+ (U,h,z,\xi)\mapsto(\overline U,\overline h,z,-\xi).
+\]
+These preserve the action with the indicated transformation of the
+sources. The current changes sign on bond reversal. The scalar mass
+inputs are \(S_{j,2}=c_{j,n}\sum_x |h_x|^2\) for \(j=1,2\) in
+\eqref{formal:jet}. In particular the exponent at loop
+index \(j\) is \(-g^{2j-2} S_j\), and a term of weight \(d\)
+has grade \(d+2j\). Link logarithms, \(h\) and \(\xi\)
+have weight one, \(\rho\) and \(z\) have weight two and
+each external derivative adds one. Source jets are taken
+at the barycenter of the dynamical legs. Pure contacts are
+recorded at a coarse site modulo total external derivatives
+and set aside after each integration. As in the original
+prescription the unmarked classical vacuum normalization
+retains the constant completing the scalar potential.
+
+\subsection{Stationary recursion and tuning}
+
+\begin{theorem}\label{sunjet:formal}
+For fixed \(q,\lambda,\kappa,J,K\) as above and sufficiently large
+odd \(L\), impose \(c_{1,0}=c_{2,0}=0\) on the zero-momentum
+scalar coefficients of the formal recursion. These conditions
+determine a unique pair of bare coefficients. With \(u=n-m\)
+and \(I_3=\int_{[-\pi,\pi]^3}\Delta(p)^{-1}\,d^3p/(2\pi)^3\),
+one has
+\begin{align}
+ c_{1,m}&=-C_{u}+L^{-m}C_n,\qquad
+ C_0=\left(\frac{2(q^2-1)}q+4\lambda(q+1)\right) I_3 ,
+ \label{sunjet:mass}\\
+ |C_u|&\le C_L,\qquad |c_{2,m}|\le C_L m,\qquad
+ c_{2,n}=-n f_{2,\infty}+O_L(1).
+ \label{sunjet:mass2}
+\end{align}
+The classical quadratic kernel is the free kernel on each
+real color component. The local tests of the full classical
+action through spatial weight four are those of the bare theory. The source-free homogeneous
+classical terms have zero value and first variations on the flat
+constant vacua, with the specified vacuum normalization.
+
+At some positive width independent of \(m,n\), the dynamical
+translation kernels \eqref{formal:norm} are uniformly bounded
+at \(j=0,1\), and bounded by \(C_L(1+m)^{C_L}\) at the remaining
+retained orders. They converge as \(n\to\infty\) at fixed \(m\).
+The recorded single-step contacts satisfy the same convergence
+and polynomial bound, with a uniform bound at \(j=1,2\).
+The only test-dependent contacts with \(d+j\le4\) are multiples
+of \(z\) and \(\sum_i\xi_i^2\) at \(j=1,2\).
+\end{theorem}
+
+\begin{proof}
+Write \(a=(A,h)\) on the rooted tree slice and \(B,H\) for
+the coarse logarithms and scalar. The action for the classical
+stationary problem is
+\[
+ \mathcal B=S_0+
+   \frac{\kappa}{2L}\left(
+     \sum_{e'}c(V_{e'}Q_{e'}^{-1})^2+\sum_y|H_y-P_y|^2
+   \right),\qquad V=\exp B .
+\]
+By Proposition~\ref{sunenergy:prop}, the analytic branch of
+the matrix predictors has linear maps \(Q_1+d'_0\psi\) and
+\(LQ_0\) on the corresponding color components. The chord squared at the identity has quadratic term
+\(|A|_{\mathfrak g}^2\). Thus the conditional Hessian at zero is
+the operator in \eqref{flat:gapformula} with the two multiplicities
+\(q^2-1\) and \(2q\). At this stage no nonzero scalar background
+is required for the conditional gap. In particular the rooted
+condition fixes the link gradients in the conditional problem
+even for the generators fixing \(e\).
+
+Use the unique stationary series \(a_\circ\), solving with this
+same inverse at each degree. The first two stationary formulas
+are \eqref{formal:tree} and \eqref{formal:loop}. The Haar ratio
+on a non-tree link uses \eqref{sunenergy:haar} in the
+Euclidean volume of \(\mathfrak g\). It is analytic and even at zero by inversion
+invariance, with logarithm starting in degree two after its
+constant has been removed. A change of rooted tree again uses
+only left and right Haar translations and orthogonal rotations on
+\(E\). The finite-chart argument of Section~\ref{formal:map}
+therefore applies, including the log Jacobian. All the stated
+symmetries are preserved. In particular the scalar sign follows
+from the global phase for every \(q\). A single adjoint leg
+with no scalar leg is impossible since a traceless matrix commuting
+with the whole fundamental representation is zero. Consequently
+a dynamical vertex has at least two legs.
+
+The extension of Lemma~\ref{formal:local} uses
+relative logarithms in \(\mathfrak g\) and scalar displacements
+in \(E\). A gauge transformation constant in each block acts
+by conjugation at a link's initial block and by the defining
+representation at a site. In the matrix \(W(V)\) of that proof
+use these two transports along the chosen paths, reversing them
+for the transposed entries. At real fields both representations
+are orthogonal and intertwine charge conjugation. The flat
+inverse square root is scalar on colors separately in each
+representation. A path of length \(s\) on a complex chart of
+radius \(\zeta\) costs at most \(\exp(C_q s\zeta)\). Hence at
+fixed depth the weighted convergence of the path sums and the
+successive-ball construction of the log determinant hold on a
+small chart. Taking the finite cumulants after the quadratic
+cancellation, then splitting into local products, gives invariant
+analytic representatives. They may use the original source
+locations. Taylor translations commute with subsequent
+contractions through each retained grade by the displacement
+composition in \eqref{formal:taylor}. This gives existence of
+representatives before any uniform-width assertion.
+
+\para{Classical tests}
+For the profiles of Section~\ref{formal:tests}, with \(u_0\)
+now \(E\)-valued and \(f_i\) in \(\mathfrak g\), the density at
+weight four is
+\begin{align*}
+ &\tfrac12\sum_{i<j}|\partial_i f_j-\partial_j f_i+
+                           [f_i,f_j]|_{\mathfrak g}^2
+ +\tfrac12\sum_i |D_i u_0|^2
+ +\lambda(|u_0|^2-R_0)^2\\
+ &\hspace{13mm}{}-Z_0|u_0|^2
+        -\sum_i X_i\operatorname{Im}(u_0^*D_i u_0),
+ \qquad D_i u_0=\partial_i u_0+f_i u_0 .
+\end{align*}
+There is no lower spatial weight. In particular
+\(\operatorname{Im}(u_0^*u_0)=0\) removes the lower current
+term. Suppose these tests hold at the input. The quadratic
+force has a second-order momentum zero and the cubic kernels
+have zero constant moments by Lemma~\ref{formal:moments}.
+The first variation at a smooth sample is thus \(O_L(\theta^3)\)
+per coordinate. The two predictor mismatches are of the same
+order by the centered smooth-profile estimates. Gauge the sample
+to its rooted trees, holding the change fixed in the variation.
+The conditional gap gives no correction to the samples through
+order two, in the original gauge. The difference of stationary
+values and sampled values is \(O_L(\theta^6)\) per site, as is
+the sampled penalty. The factor \(L^3 L\) in the stationary
+value preserves the density at \(L\theta\). This proves induction
+of the classical tests.
+
+At zero sources the exact prediction at \(U=1,h_x=H_0\) is
+\(V=1,H_y=LH_0\). On \(|H_0|^2=\rho\) the input and penalty
+are stationary and zero. Uniqueness gives the same identities
+at the output, separately at every retained homogeneous degree
+by scaling \(H_0,\rho\) with weights one and two. At degree
+four the value on every constant scalar at \(U=1\) is
+\(\lambda(|H_0|^2-\rho)^2\) by the test just proved. At
+\(V=1,H=0\) the stationary input is \(U=1,h=0\) for arbitrary
+tests, since there is no dynamical linear term. This excludes
+classical source contacts.
+
+
+\para{Uniform diagonal gain}
+After the free quadratic is removed, every ordinary interaction
+vertex has \(d+2j-2>0\). The connected pairing identities
+\eqref{formal:loopindex}--\eqref{formal:grade} are unchanged.
+They give \eqref{formal:tri} in the order of increasing \(j\),
+then increasing \(d\). The diagonal substitution is by the
+centered column \(A_0\), since the rooted column differs by
+\(d_0\phi\) on the links and a fine gauge change in the incoming
+action removes this linear difference. The scalar transformation
+\(\exp(\phi)h\) has the same linear term \(h\). Higher parts
+of the transformation use only lower degrees.
+
+In each color the centered fine rows and their differences
+of orders \(a\le4\) have bounds \(C L^{-1-a}\) in the mixed
+exponential sums. The product over \(l\) dynamical legs,
+the cell count and the external rescaling therefore give
+\(C_{K,q} L^{-l} L^3 L^{1-j-d+l}\) before using moments.
+The discrete Taylor subtraction of Lemma~\ref{formal:diagonal}
+applies componentwise. In particular the estimate at a fixed
+width for \(s\) vanishing moment orders, \(0\le s\le4\), is
+\(C_{K,q} L^{4-j-d-s}\), with the constant independent of
+the chosen sufficiently small width.
+
+For the unknown classical terms of degree \(d\ge3\) subtract
+the bare kernels and use the test zeros through \(4-d\).
+At \((j,d)=(1,2),(2,2)\), the scalar constant moment is a
+multiple of \(|h|^2\) by transitivity on the sphere. The scalar
+sign forbids a mixed quadratic. The link symbol annihilates the
+gauge gradient by the linear gauge identity. Differentiating
+this identity at zero momentum shows that its constant matrix
+is zero in all link directions and colors. Midpoint inversion
+kills the first position moments of both quadratics. At
+\(j=1,d=3\) the zero-momentum sign under spatial inversion
+is negative since scalar legs occur in even number and every
+link, vector test and test derivative is odd. Thus, after the
+two scalar mass subtractions, \(s=\max(0,5-j-d)\) works
+at all remaining positions. Choose \(L\) to make
+\(C_{K,q}/L\le\gamma<1/2\) before any width losses.
+At fixed \(L\), the sums in the forcing contain finitely
+many kernels joined by exponentially summable propagators.
+The spanning-tree bounds of Lemma~\ref{formal:continuity}
+apply with finite color counts. They give polynomial bounds
+and difference bounds at a smaller positive width. Choose
+these widths in the finite order of the positions, using
+the same width on both sides of each diagonal estimate.
+This proves uniform classical bounds by increasing degree.
+
+\para{The first subtraction}
+Let \(\mathcal D_u(t,p)\) be the classical Hessian at
+\(\rho=0,\ U=1,\ h=t e\), restricted at nonzero momentum
+to transverse links and all scalar components. Explicitly,
+transversality uses the orthogonal complement of the
+forward gradient with entries \(\exp(ip_i)-1\) in each color.
+Set
+\[
+ C_u=\tfrac12\int_{[-\pi,\pi]^3}
+  [t^2]\log\det\mathcal D_u(t,p)\,\frac{d^3p}{(2\pi)^3}.
+\]
+The successive orders zero, one and two in the matrix satisfy
+\(D_0\ge c\Delta(p)I,\ \|D_1\|\le C_L |p|,\ \|D_2\|\le C_L\).
+These bounds follow from the free kernel, the cubic moment
+zero and the classical bounds just proved. The two terms
+of the logarithm coefficient are bounded by \(C_L/\Delta(p)\).
+For differences between depths the same majorant times the
+kernel differences applies, using the two gradient factors
+of \(D_0\) and the retained momentum zero of \(D_1\).
+This gives boundedness and continuity of the integral.
+
+Let \(f_j\) be the contribution to the scalar constant moment
+at \((j,2)\) from lower loops. A constant scalar is pulled back
+as its value divided by \(L\). The mass maps as
+\(c_{j,m-1}=L^{2-j}c_{j,m}+f_j\) for \(j=1,2\). To see that
+\(f_1=L C_u-C_{u+1}\), use the comparison of
+Lemma~\ref{formal:det} at \(h=t e,\ H=Lt e\), with the
+infinitesimal gauge columns now
+\[
+ \omega\longmapsto
+ (-d_0\omega,\ t\omega e,\
+      -d'_0\omega_{\rm root},\ Lt\omega_{\rm root}e).
+\]
+The joint gradient is \(O(t^3)\), so the joint Hessian kills
+these columns modulo \(t^3\). The same order controls the
+stationary shift on the fine tree slice. In a nonzero coarse
+momentum fiber the link conditions alone determine the gauge
+parameter, both for transverse fine aliases and for zero tree
+links with transverse coarse links. The map between the two
+complements has a link block independent of \(t\), and identity
+scalar diagonal with a shear from the links. No inverse to
+\(\omega\mapsto\omega e\) occurs. The two log determinants
+therefore have the same \(t^2\) coefficient. The noise shear
+in the first complement leaves the fine transverse determinants.
+The Schur complement in the second leaves the conditional
+determinant and \(L^{-1}\mathcal D_{u+1}(Lt,p)\).
+The Haar logarithm at the stationary point has zero \(t^2\)
+coefficient since the background links are the identity.
+After integration this gives
+\[
+ L^3 C_u=L^2 f_1+L^2 C_{u+1}.
+\]
+Only nonzero momenta are used in this comparison.
+
+To evaluate \(C_0\), let \(T_a\) be an orthonormal real
+basis of \(\mathfrak g\). On transverse links the mixed term
+\((d h_{\rm var},A_{\rm var} t e)_E\) vanishes. The vector
+coefficient of \(t^2\) is the Gram matrix of \(T_a e\) on
+each of two transverse polarizations. By \eqref{sunenergy:casimir},
+its trace per polarization is
+\[
+ \sum_a |T_a e|^2=\frac{2(q^2-1)}q .
+\]
+The scalar coefficient of \(t^2\) is \(4\lambda I+8\lambda
+e e^t\) on the real \(2q\)-space, with \(e^t\) the real
+inner-product functional. Its trace is \(8\lambda(q+1)\).
+Taking half the total trace and integrating \(1/\Delta\)
+gives \eqref{sunjet:mass}. In particular the count of
+transverse contributions uses their actual mass matrix,
+including its zero eigenvalues for \(q>2\).
+
+\para{Second subtraction and convergence}
+The first recursion is
+\(c_{1,m-1}+C_{u+1}=L(c_{1,m}+C_u)\), giving the unique
+solution in \eqref{sunjet:mass}. On subtracting the on-site
+mass the diagonal scalar remainder
+still has zero constant moment after transfer, because the
+centered scalar column maps constants to constants.
+The other one-loop terms are now bounded by the diagonal
+gain and the bounded lower positions. The second forcing \(f_2(n,m)\) uses
+only classical and one-loop kernels and hence is bounded.
+Its terminal condition fixes
+\[
+ c_{2,m}=-\sum_{i=1}^m f_2(n,i).
+\]
+At every later position a forcing of polynomial size in
+\(1+m\) remains of polynomial size under the diagonal
+recursion since \(\sum_{k\ge0}\gamma^k(1+k)^b<\infty\)
+for every fixed \(b\).
+
+For \(n'\ge n\ge m\) the difference at each position is
+bounded by \(C_L(1+m)^{C_L}\vartheta^{n-m}\) for any fixed
+\(\max(\gamma,L^{-1})<\vartheta<1\), with no growing
+polynomial for \(j=0,1\). Indeed the free data have rate
+\(L^{-2u}\) by Section~\ref{flat:limits}. At a contracting
+position the forcing difference at level \(i\) is at most
+\(C_L(1+i)^b\vartheta^{n-i}\) by induction, including the
+change in the diagonal columns. Iteration uses the convergent
+sum with quotient \(\gamma/\vartheta\). At the first mass
+use the integral continuity above, and at the second sum
+the preceding differences for \(1\le i\le m\). This argument
+also compares the limiting one-loop data at successive levels.
+The limiting classical kernels are independent of \(m\),
+and the limiting first mass is \(-C_\infty+L^{-m}C_\infty\).
+The other limiting one-loop entries differ at adjacent levels
+by \(O_L(\vartheta^m)\), by induction in degree and contraction
+from arbitrarily high levels, using boundedness there.
+Consequently \(f_2(n,m)=f_{2,\infty}
++O_L(\vartheta^m+\vartheta^{n-m})\), proving
+\eqref{sunjet:mass2}. The bare well \eqref{setup:well}
+has the asymptotic
+\[
+ v_n^2=\frac{r_*^2}{g_*^2}+\frac{C_0}{2\lambda a_n}
+         +O_L\big(1+g_*^2(1+n)\big),
+\]
+which is positive for all sufficiently large \(n\).
+
+A recorded test-dependent pure term at index \(j\) uses strictly lower
+incoming loop indices. Otherwise the full pairing at zero
+prescribed fields would require a tree of vertices each
+with at least two fluctuation legs. This proves the bounds
+and convergence on single-step contacts. Charge conjugation
+requires an even number of \(\xi\)'s in a pure term, spatial
+inversion excludes odd total weights, and the signed
+permutations identify the three diagonal coefficients of
+\(\xi_i^2\). The two stated types exhaust \(d+j\le4\).
+\end{proof}
+
+
+\subsection{Two types of single insertion}
+
+Use a scalar parameter \(\tau\) with \(\tau^2=0\). One may use
+several such parameters with all their pairwise products set to
+zero. We give estimates for their separate linear coefficients.
+An affine insertion uses the field \(w\) and skew derivative
+\(\Omega\) of Section~\ref{formal:affine}, with respective
+weights \(-1,0\). In estimates of its numerical coefficients
+normalize \(v(X)=c+\Omega X\) by \(|c|+\|\Omega\|\le1\).
+For a kinetic insertion add to the
+\emph{logarithm of the bare density} the expression
+\begin{equation}\label{sunjet:kinetic}
+ \frac{\tau}{2g_n^2}\sum_{x,i} b_i(x+e_i/2)
+                   |U_{x,i}h_{x+e_i}-h_x|^2 ,
+ \qquad b_i(x)=a_m^2 b_{*,i}(a_m x)
+\end{equation}
+where the sampling on the left uses \(m=n\). An indexed
+\(b_i\) here denotes a test and the unindexed \(b\) remains
+the path cutoff. The three tests are even under charge
+conjugation. Signed permutations permute their indices without
+a sign. Give \(b_i\) weight two and one additional weight per
+derivative. Their physical smooth norm in \eqref{setup:sourceball}
+may be bounded by one instead of \(g_*^5\) by linearity.
+
+\begin{proposition}\label{sunjet:mark}
+For \eqref{sunjet:kinetic}, and for an affine insertion
+satisfying the hypotheses of Proposition~\ref{formal:tag}
+with the present color actions, retain the linear coefficient
+through grade \(K-1\). Convergence of the affine coefficients
+is a local assertion on the cover. The affine rotation tests
+are those of Lemma~\ref{sunrot:tests}.
+At a positive common width the dynamical coefficients at level
+\(m\) and the single-step contacts generated from that level
+obey
+\begin{equation}\label{sunjet:markedbound}
+         C_L(1+m)^{C_L}\vartheta^{n-m}
+\end{equation}
+as an upper bound, for a fixed \(\vartheta<1\). The numerical
+affine field is omitted from this norm. The only pure kinetic
+contacts of \(d+j\le4\) are multiples of \(\sum_i b_i\)
+with \(j=1,2\), independent of the ordinary tests.
+\end{proposition}
+
+\begin{proof}
+A connected list has a single inserted vertex. After removal of
+pure factors its order \(d+2j-2\) is at least \(-1\).
+Every ordinary interaction vertex has positive order.
+Consequently an omitted ordinary input grade \(K+1\) can
+reach at lowest the inserted grade \(K\). The retained
+ordinary data suffice. The invariant local construction can
+use the unvaried change of coordinates and a single inserted
+factor. The tree contribution is the insertion evaluated at
+the unvaried stationary field, since the variation through
+the classical stationary equation vanishes.
+
+For the affine case, the proof of Proposition~\ref{formal:tag}
+uses only the two-leg minimum, the indicated tests and the
+ordinary stationary estimate. In particular on the smooth
+samples the first variation is \(O_L(\theta^4)\) by varying
+the zero integrated tests through degree four. The second
+variation costs at most \(O_L(\theta^{-1})\) from one \(w\).
+The change under the \(O_L(\theta^3)\) stationary correction
+is thus \(O_L(\theta^5)\) on integrated tests. At the
+barycenter the coefficient of a constant \(w\) first gives
+its zero moments. These remove the terms with undifferentiated
+\(w\) for general affine tests and leave the moments of
+\(\Omega\). This argument takes place on lifted stencils.
+
+For the kinetic insertion the microscopic smooth profile
+has weight six, since the test has weight two and a covariant
+scalar difference starts at spatial weight two. Every tree
+dynamical kernel containing \(b_i\) has \(d\ge4\). At
+\(d=4\) the zero constant moment is preserved by evaluating
+on constant scalar fields with identity links and constant
+\(b_i\). The microscopic term there vanishes. The stationary
+scalar at linear order is the prescribed constant divided by
+\(L\), and there are no lower dynamical degrees in this
+insertion to feed that moment. A term with only gauge legs
+in this same constant-moment check also vanishes. Indeed the
+tree insertion has at least two scalar legs at every step.
+To see this, at zero prescribed scalar the unmarked stationary
+fine scalar is zero by the global sign and uniqueness, so the
+tree insertion vanishes identically for all prescribed links
+there. The sign then excludes exactly one scalar. This proves
+the assertion by induction and excludes even a pure kinetic
+contact at tree order. At \(j\ge1\) the lower bound \(d\ge4\)
+suffices without any momentum zeros.
+
+The diagonal bound with \(s=\max(0,5-j-d)\le4\) now applies
+to both insertions. A shift of \(w\) to \(\Omega\) raises
+its weight by one. The diagonal rescaling for \(b_i\) is
+the ordinary weight-two rescaling. At each position the
+forcing is linear in earlier inserted positions with
+polynomially bounded ordinary coefficients. Starting at
+\(m=n\) and summing the geometric difference estimate in
+the preceding proof gives \eqref{sunjet:markedbound},
+including the contacts which are extracted only once.
+For a pure term linear in \(b_i\), charge conjugation rules
+out a single additional \(\xi\). Inversion removes a single
+derivative of \(b_i\). All other additional factors give
+\(d+j>4\), proving the low-order classification. In particular
+the mixed pure contacts with ordinary probes have summable
+physical factors \(a_l^{d+j-4}\) at the level \(l\) where
+they are recorded. Their total tends to zero for fixed
+compact probes. In fact a summable majorant before the
+decaying factor is \(C_L(1+l)^{C_L}a_l\) times a fixed
+probe support volume in unit cubes, since \(d+j-4\ge1\).
+The factor \(\vartheta^{n-l-1}\) tends to zero at each
+fixed \(l\). The same conclusion holds for a family of
+kinetic probes with common compact support and bounded
+physical test norm.
+\end{proof}
+
+
+\subsection{The local curl lift with matrix variables}
+
+\begin{lemma}\label{sunjet:lift}
+The image and null decompositions of Lemma~\ref{alg:lift}, the
+pure external translation rule and the construction at the end
+of Section~\ref{alg:paths} hold with the present color spaces.
+At fixed grade their bounds hold with constants depending on
+\(q\), including finite-range bounds polynomial in the range.
+The choices commute with the global color actions and charge
+conjugation including the sign on \(\xi\).
+\end{lemma}
+
+\begin{proof}
+The exterior degrees in that lemma are spatial. In particular
+all its Laurent divisions still have three variables in one
+spatial slot. Tensoring the gauge slots with \(\mathfrak g\)
+and the site slots with \(E\), apply the construction component
+by component. With at least one scalar slot use it as the
+dependent leg as in \eqref{alg:dependent}. With gauge slots
+alone use the same two-leg Taylor obstruction at external
+derivative order zero and the degree shift \eqref{alg:shift}
+for three or more legs. A single gauge leg and no scalars
+has zero coefficient by constant gauge invariance, including
+with test factors. The subsequent triangular restoration
+of the external derivatives commutes with all color actions.
+Pure coefficients use the identical projection in total
+source momentum, treating \(b_i\) as ordinary source slots
+when present and using the affine product rule for \(w\).
+In particular without any ordinary source slot,
+\((\mathcal T_i-1)w_j=\Omega_{ji}\) removes the pure
+\(\Omega\) terms in the translation quotient. Each lift or
+null decomposition may be averaged over the compact group
+generated by the constant gauges, phases and charge conjugation,
+and the finite spatial and polarization groups. This costs
+only fixed constants and the anchor bounds of
+Section~\ref{alg:section}. It keeps the full invariant tensors
+together in the local formulas.
+
+For the nonlinear step use the face coordinate \(F=k(U_p)\)
+of \eqref{sunenergy:chord}. Since \(d(k\circ\exp)_0=I\)
+on \(\mathfrak g\), there is an analytic inverse
+\(\mathcal Q(F)\) for the plaquette matrix on the identity
+branch, with \(\mathcal Q(F)=I+F+O_q(|F|^2)\).
+Uniqueness gives equivariance under conjugation and charge
+conjugation and \(\mathcal Q(-F)=\mathcal Q(F)^{-1}\).
+For fixed \(q\), all
+actual plaquettes in the regular tube belong to this branch
+once \(g_*\) is sufficiently small.
+
+Use the rooted coordinate gauge and the link recursions in
+Section~\ref{alg:paths} with each plaquette reconstructed by
+\(\mathcal Q\). On a box of radius \(l\), the resulting link
+products and transports are analytic functions on independent
+named face arguments of radius at least \(c_q(1+l)^{-C}\)
+when the original chart has an inverse-polynomial radius.
+Indeed each product uses at most polynomially many factors
+with matrix norms at most \(1+C_q\max |F|\) in operator
+norm. Fixed-order coefficient sums have polynomial costs.
+A named face is retained as its own argument when using
+the recursions for the transports. A change of paths of an
+already transported argument inserts at least one additional
+face factor in the difference, since the transports agree
+at zero faces.
+
+For the cube relation, use the ordered product obtained
+from the six pairs of successive monotone paths in the
+cycle \(123,213,231,321,312,132,123\) of
+Section~\ref{alg:paths}. Denote its value with the named
+faces by \(V_\square(F)\), using the preceding transports.
+Its value on actual fields is \(I\) by telescoping.
+On independent faces
+\[
+ k(V_\square(F))=-d_2 F+O_q(|F|^2).
+\]
+Indeed derivatives of the conjugating transports cancel
+at zero, and the signed sum of the six face derivatives
+is \(-d_2 F\). Thus \(d_2 F+k(V_\square(F))\) is an
+analytic extension of the actual alternating sum starting
+in degree two. This proves the necessary degree gain on
+independent arguments. Translation differences are realized
+by identical translated paths on both copies. The remaining
+terms after these operations move up at least one dynamic
+degree. Applying the induction of Section~\ref{alg:paths}
+to the local germs constructed in the proof of
+Theorem~\ref{sunjet:formal} therefore gives existence of
+a preimage at each required leading degree. The bounded
+image lift then uses only the norm of the actual translation
+coefficient. The original depth-dependent norm of the
+germs plays no role in this bound.
+\end{proof}
+
+
+\subsection{Vacuum cancellation and short actions}
+
+\begin{proposition}\label{sunjet:reps}
+For the ordinary and kinetic trajectories and the microscopic
+affine rotation insertion of Lemma~\ref{sunrot:tests}, there are
+local invariant representatives with the translation
+accuracy, tube bounds and continuity of
+Proposition~\ref{rep:prop}, through grade \(K\) for ordinary
+terms and \(K-1\) for either insertion.
+More precisely, use the regular form of the
+base of Proposition~\ref{sunenergy:prop} and add signed
+correction exponents \(\Phi\). They can be chosen on boxes
+of radius \(C_L b\). The unmasked translation jets have
+error at most \(C_L\operatorname{poly}(b)e^{-c_L b}\)
+per anchor, including any fixed number of position moments.
+On the tube \eqref{rep:tube}, including fixed enlargements
+of its bounds, the sum of absolute correction exponents through
+a site is at most \(g^{4\delta}\). For an insertion the
+estimate includes the factor \(g^{20}\), divided for affine
+tests by one plus the largest physical distance from zero
+on the recorded support.
+
+The ordinary source-free classical corrections start in
+degree three. Each has the local vacuum cancellations and
+the two-defect estimates of Lemma~\ref{rep:two}, with
+\(A r e\) interpreted in \(E\). The corresponding local
+null relation has all the conclusions of
+Lemma~\ref{rep:divergence}. The finite-range representatives
+converge at each fixed level as \(n\to\infty\). For an
+abstract affine insertion of Proposition~\ref{sunjet:mark}
+the construction applies to its retained jets. To use the
+original microscopic formula in the exact integral one also
+needs bounds on that formula itself.
+\end{proposition}
+
+\begin{proof}
+Consider first ordinary source-free classical coefficients.
+Work with independent face variables \(F\) and site vectors
+transported to one anchor \(o\). A homogeneous polynomial
+of degree \(d\) here gives weights \(1,1,2\) to \(F,h,\rho\).
+Use invariant color tensors, including charge conjugation,
+in each polynomial. Lemma~\ref{sunenergy:face} applies to
+each such polynomial separately. In particular its derivative
+in any face vanishes at \(F=0,\ h_x=H\), and every site
+derivative there is a multiple of the real functional
+\((H,\cdot)_E\). Both restrictions are needed. Without
+charge conjugation the stabilizer could allow an additional
+site derivative along \(iH\) as well as a nonzero open
+face derivative.
+
+\para{Localizing the cancellation}
+Suppose first the summed polynomial has zero value and
+first variation on the shell \(\rho=|H|^2\). At degree
+four require zero constant-field value for every \(\rho\).
+For each group of relative positions subtract its evaluation
+at \(F=0,h_x=h_o\) and add all such evaluations together
+at one site. They are polynomials in \(|h_o|^2,\rho\) since
+transitivity reduces evaluation to a real multiple of \(e\)
+and the scalar sign keeps even powers. Their sum is divisible
+by \((|h_o|^2-\rho)^2\), since its value and its derivative
+in \(|h_o|^2\) vanish on the shell, first away from zero
+and then by polynomial continuation. At degree four the
+sum is identically zero. Each remaining group vanishes
+on every constant scalar. In even degree its derivative
+on the shell is
+\[
+ \rho^{d/2-1}\sum_x a_x(H,\dot h_x)_E,\qquad \sum_x a_x=0 .
+\]
+It may therefore be removed by subtracting
+\(\tfrac12\rho^{d/2-1}\sum_x a_x|h_x|^2\), whose translation
+sum is zero. In odd degree the site derivative is zero.
+This proves the local version of the vacuum cancellation
+with the bounds of Lemma~\ref{rep:local}.
+
+To bound a resulting polynomial \(P\), set \(H=h_o\),
+\(u_x=h_x-H\) in the transported frame, and
+\(w=|H|^2-\rho\). Replacing \(\rho\) by \(|H|^2-w\)
+eliminates the constant and linear coefficients in
+\((F,u,w)\). For the coefficient linear in \(w\), differentiate
+the constant-value identity on the shell and use the zero
+first site derivatives. If a monomial contains just two
+defect variables and no factor of \(H\), the only possibilities
+at degrees \(d\ge3\) are \(F w,u w,w^2\). The first two
+are forbidden by the absence of an invariant linear form
+on \(\mathfrak g\) or \(E\), and the last by the degree-four
+condition. On each chosen path the transported site difference
+is a sum of transported \(D_e h\). Hence for path lengths
+\(O(1+l)\) the three defects cost \(O_L((1+l)t)\)
+on the tube and \(|H|\le C_L g^\nu\). In particular
+\[
+ |P|\le C_L (1+l)^C |P|_1 g^\nu t^2 .
+\]
+Here \(|P|_1\) denotes the sum of absolute coefficients.
+Linearizing at \(U=1,\ h=r e\), with scalar variation
+\(u\in E\), gives the quadratic estimate
+\begin{equation}\label{sunjet:localH}
+ C_L (1+l)^C |P|_1 r
+ \sum_{\rm box}\left(
+  |d_1 A|^2+|d u+r A e|^2+|2r(e,u)_E|^2\right)
+\end{equation}
+as an absolute upper bound. Indeed a nonzero second
+variation uses exactly two first derivatives of defects.
+The path difference differentiates to the sum of
+\(d u+r A e\) along that path. Each contributing monomial
+has a further power of \(r\). All these statements use
+one transport per distinct variable of the polynomial.
+If different appearances require different paths the
+whole difference of paths is first retained, as in
+Lemma~\ref{sunjet:lift}.
+
+\para{Local divergences}
+For a finite-range homogeneous \(f\) with these local
+cancellations and zero translation sum on \(F=d_1A\),
+Lemma~\ref{sunjet:lift} gives a presentation
+\[
+ f=\sum_i(\mathcal T_i-1)p_i+
+           \sum_\alpha (B_\alpha,(d_2 F)_{Q_\alpha})_{\mathfrak g}
+\]
+on independent face arrays. Here \(Q_\alpha\) are elementary
+cubes. Average the tensors as in that lemma. Each open
+adjoint coefficient \(B_\alpha\) vanishes at zero faces
+and constant scalar for every \(\rho\), by the fixed-space
+argument of Lemma~\ref{sunenergy:face}. Equivalently pair
+it with a new independent face and differentiate in that
+face. Thus the cube terms have zero value and first variation
+on the shell. Remove from each \(p_i\) its constant shell
+value, a multiple of \(\rho^{d/2}\) for even \(d\) and
+zero for odd \(d\). Its face derivatives vanish by the
+same lemma. In even degree write its site derivative as
+\(\rho^{d/2-1}\sum_x a_i(x)(H,\dot h_x)_E\).
+Since the unsummed \(f\) has zero derivative,
+\[
+ \sum_i(Z_i-1)a_i(Z)=0 .
+\]
+The single-slot Laurent contraction gives
+\(a_i=\sum_j(Z_j-1)a_{ij}\) with \(a_{ij}=-a_{ji}\).
+Subtracting
+\[
+ \sum_j(\mathcal T_j-1)
+       \left(\tfrac12\rho^{d/2-1}\sum_x a_{ij}(x)|h_x|^2\right)
+\]
+from \(p_i\) cancels the derivative and does not change
+its divergence. At degree four the constant-field value
+of each corrected \(p_i\) is a multiple of
+\(w_o^2=(|h_o|^2-\rho)^2\). Separate this one exceptional
+primitive. The rest satisfies the two-defect bound. For
+the exception keep the translated pair together. The norm
+inequality
+\[
+ \big||h_y|^2-|h_x|^2\big|
+          \le (|h_y|+|h_x|)|U_{xy}h_y-h_x|
+\]
+and the Lipschitz bound \eqref{rep:lip} for the clipped
+primitive hold in \(E\) by unitarity and the identical radial
+derivative. This is exactly the boundary control needed
+when moving good indicators. Every algebraic operation in
+this argument has the range and norm costs of
+Section~\ref{alg:section}.
+
+\para{Prescription and bounds}
+First subtract the full regular base in the unmasked
+coefficient calculation. Its quadratic part is the free
+action, its constant scalar potential is precisely
+\(\lambda(|h|^2-\rho)^2\), and each square is stationary
+and zero on the shell. Apply the bounded image lifting
+through increasing homogeneous degree as in
+Section~\ref{rep:prescription}. For ordinary source-free
+classical terms combine all powers of \(\rho\) at that
+degree before the local correction above. At \(U=1\)
+all transports are trivial and a lower homogeneous
+realization contributes only its own constant-field
+degree. The summed value and first variations at the
+shell therefore agree with the tests of
+Theorem~\ref{sunjet:formal}. To check site derivatives
+it suffices by translation invariance to use all constant
+variations. The face tests use the color symmetry of
+each local tensor. Realizing the corrected polynomials
+preserves their vacuum cancellation by the chain rule.
+A pure \(\rho\) term completing such a polynomial stays
+inside it. For terms involving probes, insertions or
+positive loop index, instead use the unrestricted
+dynamic-degree induction with the external Taylor rule
+of Lemma~\ref{sunjet:lift}. Pure factors are recorded
+separately with the convention of the formal step.
+
+Only finitely many decreases in the common exponential
+rate are needed to realize these canonical kernels at
+a given level, uniformly in the number of preceding levels.
+Before the path cutoff the coefficients have an
+exponential moment in total path length, with at worst
+a fixed polynomial in \(1+m\) as prefactor. In fact each
+linear division has the exponential bounds in
+Lemma~\ref{sunjet:lift}, each realization at fixed grade
+uses a bounded number of paths of length at most a constant
+times one plus the range, and any fixed Taylor order of
+a path product costs a polynomial in its length. Discard
+whole labels beyond \(C_L b\), preserving the cancellations
+inside each one, and truncate the base rows as specified
+in Proposition~\ref{sunenergy:prop}. This proves the stated
+jet accuracy. On the bare lattice the original tested
+expressions are used. On a flat complex chart of radius
+\(c_L(1+b)^{-C}\) the absolute sums of analytic bounds
+at any fixed order are polynomial in \(1+b\), after removing
+coupling powers and external factors. This follows by
+bounding every transport by its matrix product norm.
+The fixed choices of lifts and paths, followed by continuous
+local algebraic operations, give convergence at fixed level
+from Theorem~\ref{sunjet:formal} and Proposition~\ref{sunjet:mark}.
+In particular the inserted short corrections tend to zero
+there, since each of their coefficient constructions is
+linear in the inserted data.
+
+On the regular tube an ordinary unmarked classical correction
+without probes costs at most
+\(C_L\operatorname{poly}(b)g^{\nu-2\varepsilon}\)
+in the exponent after summing through a site.
+An ordinary classical correction with probes has at least
+a factor \(g^2\) from the test bounds and at least one
+small dynamical factor. A retained positive-loop correction
+has a dynamical factor as well. For the indexed test \(b_i\)
+the bound at derivative order \(k\) is \(a_m^2 r_m^k\)
+for physical norm one. For the affine case, an undifferentiated
+coefficient costs at most \(a_m^{-1}\le g_m^{-2}\)
+times its position weight. Even allowing \(g_m^{-2}\)
+from the action, the marked norm pays these costs.
+The sum of all bounds is therefore at most \(g^{4\delta}\)
+for sufficiently small \(g_*\), with the stated interpretation
+for an insertion.
+\end{proof}
+
+The bound \eqref{sunjet:localH} measures the same linear
+defects that occur in the classical base. In particular it
+supplies no positive quadratic lower bound for a flat link
+variation satisfying \(A e=0\). The convergence proved in
+this section concerns the ultraviolet prescription at fixed
+physical scales. Its use in exact integration requires the
+separate controls on unrestricted fields and on the error
+families.

@@ -1,0 +1,361 @@
+\section{A separated bulk interaction for one fundamental of \texorpdfstring{$SU(q)$}{SU(q)}}
+\label{suncur:section}
+
+We now use the scalar and the phase current together. A
+particular link direction excited by this current has a
+positive Hessian in the vacuum even though some of the other
+directions may be massless at quadratic order. We extend the
+reflected product argument of Section~\ref{sunng:section}
+by also translating the links along this direction. This
+gives a test isolating the interaction in the action from
+the nonlinear definition of the measured current.
+
+\begin{theorem}\label{suncur:theorem}
+Continue with the hypotheses and parameters of
+Theorem~\ref{sunng:theorem}. Put
+\[
+ \alpha_q=\frac{q}{2(q-1)},\qquad
+ \mathcal H_q=I+\alpha_q\operatorname{curl}^*
+                                      \operatorname{curl}
+\]
+on three-component real vectors on \(\R^3\). For compactly
+supported real smooth profiles \(F,b_1,b_2\) with mutually
+separated supports, the first scalar and the others vector
+valued, set
+\[
+ \begin{gathered}
+ f(X)=r^2 F(rX),\qquad \xi_i(X)=r b_i(rX),\\
+ w=2(-\Delta+8\lambda)^{-1}F,\qquad B_i=\mathcal H_q^{-1}b_i .
+ \end{gathered}
+\]
+Use \(f\) in the scalar slot of the test pair and each \(\xi_i\)
+in the current slot. Every subsequential hierarchy in
+Theorem~\ref{sunloc:theorem} satisfies
+\begin{align}
+ \frac{g^2}{r} S^c_2(\xi_1,\xi_2)
+      &=\int b_1\cdot B_2 + o(1),                 \label{suncur:two}\\
+ \frac{g^2}{r} S^c_3(f,\xi_1,\xi_2)
+      &=2\int w\left(b_1\cdot B_2+b_2\cdot B_1-B_1\cdot B_2\right)
+                              +o(1).             \label{suncur:three}
+\end{align}
+The errors are uniform over the choices of subsequence as
+\(g\downarrow0\). One can choose the profiles so that the pair
+is a strictly positive reflected pair and the cubic is strictly
+negative, with the first two terms of its integrand zero.
+\end{theorem}
+
+\subsection{Finding the link direction}
+
+Write
+\[
+ T(v)=\frac{i}{q-1}(q v v^*-I),\qquad |v|=1,\qquad
+ T_0=T(e),\qquad e=(1,0,\ldots,0)^t .
+\]
+This is in \(\mathfrak{su}(q)\), \(T_0 e=i e\), and
+\(|T_0|_{\mathfrak g}^2=\alpha_q\).
+Use the unmasked classical \(\mathcal S\) of
+Section~\ref{sunng:section}, now including both sources. We
+take derivatives at the vacuum with zero sources unless
+other arguments are indicated. For a real link array \(a\),
+write \(\jmath a\) for the field variation with link logarithm
+\(T_0 a\) and zero scalar component. Define \(K_{\rm v}\)
+and the vectors \(p_i\) on the ordinary real link space with
+its counting inner product by
+\[
+ \begin{aligned}
+ (a,K_{\rm v}d)&=\mathcal S''[(\jmath a,0),(\jmath d,0)],\\
+ (a,p_i)&=\mathcal S''[(\jmath a,0),(0,\xi_i)] .
+ \end{aligned}
+\]
+The linearized scalar gradient in this variation is \(i r e a\).
+Consequently the direct energy and \eqref{sunjet:localH}
+give \(c r^2 I\le K_{\rm v}\le C I\). Choose \(C_0>C\)
+and \(N_r\) as in \eqref{sunng:U}. Put
+\begin{equation}\label{suncur:local}
+ D_i=-C_0^{-1}\sum_{l=0}^{N_r}(I-K_{\rm v}/C_0)^l p_i,\qquad
+ V_i=(\jmath D_i,\xi_i).
+\end{equation}
+Let \(V_f\) denote the scalar direction of \eqref{sunng:U}
+corresponding to \(f\). These responses all have the same
+support estimate as in \eqref{sunng:U}.
+
+We claim the analogue of \eqref{sunng:stationary} on
+\emph{all} field variations,
+\begin{equation}\label{suncur:stationary}
+     |\mathcal S''[V_i,(X,0)]|
+                   \le C e^{-c b}\|X\|_2 .
+\end{equation}
+For \(X=\jmath a\) this follows from the spectral bounds and
+the polynomial growth of \(\|p_i\|_2\). Average \(X\) over
+the compact subgroup of \(SU(q)\) and global phases fixing
+\(e\). The pairing is unchanged as \(V_i\) is fixed.
+The fixed space is the complex line of \(e\) on each site
+and the real line of \(T_0\) on each link. Indeed this
+subgroup includes all actions \(\operatorname{diag}(1,W)\)
+with \(W\in U(q-1)\) on the scalar, and conjugation by
+the same matrices on a link. Charge conjugation acts by
+minus one on \(V_i\), so only the \(i e\) component on a
+site remains to be considered. At the vacuum the gauge
+variation with generator \(T_0\sigma_x/r\) gives the site
+component \(i e\sigma_x\) and the link logarithm
+\(-T_0 d\sigma/r\). Here \(d\sigma\) is the forward
+difference. Its pairing with \(V_i\) is zero by differentiating
+gauge invariance of the action at arbitrary sources and
+using stationarity in the fields at zero sources. Thus the
+site component costs at most the previous estimate for a
+link component with the additional factor \(C/r\).
+This factor is absorbed by reducing \(c\) in
+\eqref{suncur:stationary}.
+
+\subsection{Evaluation on smooth profiles}
+
+We verify the two deterministic estimates
+\begin{align}
+ -\mathcal S''[V_1,V_2]
+       &=r\int b_1\cdot B_2+o(r),                  \label{suncur:treepair}\\
+ -\mathcal S'''[V_f,V_1,V_2]
+       &=2r\int w
+         \left(b_1\cdot B_2+b_2\cdot B_1-B_1\cdot B_2\right)+o(r).
+                                                        \label{suncur:treebulk}
+\end{align}
+For the evaluation of these derivatives use \(h=(r+u)e\),
+\(U=\exp(T_0 a)\). By the spatial tests of
+Theorem~\ref{sunjet:formal} the terms through weight four,
+as integrated Taylor coefficients on profiles, are
+\begin{equation}\label{suncur:action}
+ \begin{aligned}
+ \int\Big\{
+   &\tfrac12|\nabla u|^2+\lambda(2ru+u^2)^2
+       +\tfrac12\alpha_q|\operatorname{curl}a|^2
+       +\tfrac12(r+u)^2 |a|^2\\
+   &\hspace{15mm}{}-(r+u)^2 z-(r+u)^2 \xi\cdot a
+           \Big\}\,\dd^3 X .
+ \end{aligned}
+\end{equation}
+Here \(a\) denotes the scalar coefficient of the link
+generator in each of the three spatial directions. In the
+bare action along this line the gauge commutator vanishes,
+\(\partial h\) and \(T_0 h\) are orthogonal in the real
+metric, and \(\operatorname{Im}(h^*T_0 h)=|h|^2\).
+This gives exactly the coefficients in \eqref{suncur:action}.
+The finite path cutoff changes the tested jets by at most
+\(\mathcal P e^{-c_L b}\).
+
+For clarity, we obtain the response approximation directly
+from this Taylor information. In midpoint coordinates put
+\[
+ \widetilde D_{i,j}(x+e_j/2)=r B_{i,j}(r(x+e_j/2))
+\]
+and periodize. The \(B_i\) and all fixed derivatives are
+exponentially decreasing. Indeed the inverse symbol is
+\((I+\alpha_q p p^t)/(1+\alpha_q |p|^2)\). Apply the
+corresponding numerator differential operator to the smooth
+compact profile before convolution with the Yukawa kernel.
+With \(b_i\) sampled at the indicated midpoints one has
+\begin{align}
+ p_i &=-r^3 b_i(r\,\cdot)+O_{\ell^2}(r^{5/2}),\notag\\
+ \|K_{\rm v}\widetilde D_i+p_i\|_2&\le C r^{5/2},&
+ \|D_i-\widetilde D_i\|_2&\le C r^{1/2},             \label{suncur:comp}\\
+ \|D_i\|_\infty&\le C r^{1/2},&
+ \|D_i\|_2&\le C r^{-1/2}.                            \notag
+\end{align}
+To see this, the Taylor kernels of the action through three
+differentiated positions have uniform absolute moments of
+each fixed order at the terminal level, as in the argument
+for \eqref{sunng:comp}. Differentiating the matrix transports
+at zero multiplies their bounds by at most a fixed polynomial
+in path lengths. For the link Hessian the part independent
+of \(r\) is the free quadratic kernel. Its expansion at
+zero momentum through second order is
+\(\alpha_q(|p|^2 I-p p^t)\). The term of order \(r^2\) at
+zero momentum is \(r^2 I\) by \eqref{suncur:action}.
+There are no odd powers of \(r\), by the scalar sign and
+the dependence on \(\rho=r^2\).
+
+For the mixed derivative with one current and one link
+there is no term independent of \(r\), including with any
+spatial derivatives. An invariant linear form on the Lie
+algebra is zero at vanishing scalar. Its first possible
+order is \(r^2\). The zero-momentum coefficient at this
+order is \(-r^2 I\) by \eqref{suncur:action}. These
+zero-momentum statements also follow by testing the two
+constant variations on a constant scalar background.
+Thus the leading expression in \(K_{\rm v}\widetilde D_i+p_i\)
+is \(r^3(\mathcal H_q B_i-b_i)(r\,\cdot)=0\).
+The third position remainder for the free kernel and first
+position remainders for the \(r^2\) kernels cost at most
+\(C r^{4-3/2}\) in Euclidean norm, exactly as in
+\eqref{sunng:comp}. A derivative already on a source gains
+a power of \(r\) by \(\|\xi_i\|_*\le C r\) and the definition
+of this norm. This gives \eqref{suncur:comp} by the same
+spectral comparison as for the scalar.
+
+For \eqref{suncur:treepair} contract the first response with
+the second source using \eqref{suncur:stationary}, and then
+apply \eqref{suncur:comp}. Any term with two source slots
+at disjoint supports vanishes since their distance exceeds
+the short ranges for small \(g\). For
+\eqref{suncur:treebulk} replace the scalar and vector responses
+by their smooth samples. The trilinear bound used after
+\eqref{sunng:comp} still applies. In a term with a radial
+variation the scalar sign supplies a further factor \(r\)
+in the coefficient, independently of whether the other two
+slots are field or probe variations. Each replacement
+therefore costs at most \(C r\cdot r^{1/2}r^{-1/2}r^{1/2}\).
+When the scalar slot is \(f\) itself, use instead its
+supremum bound \(C r^2\) and the two Euclidean norms in the
+other slots. All these errors are \(o(r)\).
+For the smooth samples only the constant moments of the
+weight-four cubic terms are needed. In fact with a radial
+variation the other two slots have weight at least one each,
+and there is an extra factor \(r\) as just shown. With
+the scalar test the total weight is already at least four.
+Every position remainder gives one additional power of \(r\)
+after using the absolute displacement moments. The Riemann
+sums for \eqref{suncur:action} now give
+\eqref{suncur:treebulk}. The \(r u |a|^2\) term supplies the
+negative term in that equation, and the
+\(-2r u \xi\cdot a\) terms supply the two positive signs.
+
+\subsection{Translating the link responses}
+
+We detail the changes to the proof of \eqref{sunng:target}.
+Use the same tiling and the three directions \(f,\xi_1,\xi_2\).
+Use \(Y_f\) as in Section~\ref{sunng:tiles}, and
+\[
+        Y_i=g J_n(\xi_i),\qquad i=1,2.
+\]
+Both the classical first derivative and the linear recorded
+term in either current direction vanish by charge conjugation.
+For the constants in \eqref{sunng:Q} use
+\(c_{ij}=-\mathcal S''[V_i,V_j]\) for any two distinct
+directions, including the zero mixed scalar--current pair,
+and \(c_{f12}=-g\mathcal S'''[V_f,V_1,V_2]\).
+In reflecting a current test use the vector sign of
+\eqref{sunloc:mirror}. The link variation of
+\eqref{suncur:local} reflects with exactly the same orientation
+convention on midpoint arrays. The constants therefore agree
+on every tile. All probes in the reflected product have
+mutually separated supports. In the algebra with one square-zero
+variable per test the quadratic contact is zero, including
+on each individual tile. The proof of \eqref{sunng:pure}
+goes through unchanged with these directions.
+
+The cutoffs and marking of tiles are exactly those of
+Section~\ref{sunng:tiles} and the subsequent estimates with
+the Borel factors. On the localized part of an unmarked
+tile use \eqref{sunng:shift} for the scalar test if present.
+In addition on the positive links \(a=(x,x+e_j)\) make the
+change
+\begin{equation}\label{suncur:shift}
+        U_a\ \longmapsto\
+        \exp\left(g\sum_{i=1,2}s_{\gamma,i} D_i(a)
+                                      T(v_x)\right) U_a,
+              \qquad v_x=h_x/|h_x|.
+\end{equation}
+Include only variables present in the tile polynomial and
+use the responses in the placement of that tile. Reflection covariance was used
+for the microscopic polynomial and its vacuum constants before
+the chessboard estimate. After that estimate we may choose
+the positive-link formula separately in every tile, even
+though reversing a link interchanges left and right multiplication.
+The localized radii are nonzero at all endpoints involved. This
+change is gauge covariant by the formula for \(T(v)\).
+It preserves conditional Haar measure and is independent of
+the radial translation, since the directions \(v_x\) are
+fixed. In particular it needs no continuous choice of a frame
+over the entire sphere. For real parameters the changes
+give the same integral with the radial Jacobian of
+Section~\ref{sunng:tiles}. As there, all affected lengths on
+the support of the translated cutoff, in the translated fields,
+are strictly inside the regular branches. The change is made
+only in the interior of the central box. The support margins
+in the marking rule thus cover every affected flag and every
+possible Borel dependence.
+
+In the local axial gauge used to estimate \eqref{sunng:point},
+\(|v_x-e|\le C d_*/r\). With \(A=\log U_a\) in this gauge
+one has
+\[
+ \begin{aligned}
+ \left.\partial_s\log\left(e^{s T(v_x)}e^A\right)\right|_{s=0}
+            &=T_0+O(d_*/r),\\
+ \left.\partial_s^k\log\left(e^{s T(v_x)}e^A\right)\right|_{s=0}
+            &=O(d_*),\qquad k=2,3 .
+ \end{aligned}
+\]
+Indeed the logarithm is uniformly analytic for \(A,s\)
+near zero and equals \(s T(v_x)\) when \(A=0\).
+By \eqref{suncur:comp}, after removing one factor \(g\)
+per derivative, the first directions in the Taylor
+calculation differ from \(V_i\) by at most \(C d_*/r\),
+and the higher variations have supremum at most \(C d_*\).
+For the linear exponent change use
+\eqref{suncur:stationary} just as in \eqref{sunng:point}.
+For derivatives \(k=2,3\) the additional terms arising from
+the higher variations are bounded by
+\(\mathcal P h_{\rm tile}^3 g^{k-2}d_*\), by the local bounds
+at the start of Lemma~\ref{sunng:pressure}. Thus the bounds
+in \eqref{sunng:point} hold with the new constants. For cutoff
+derivatives the link changes have derivatives of order
+\(O(g^k)\) through order three. The defect squares cost at
+most a constant after division by \(t^2\) on their transition
+regions, just as for a purely radial shift.
+
+On the other tiles the Cauchy bound with radii \(c_F g^4\)
+still holds since \(\|\xi_i\|_*\le C r\). The number of
+variables per tile has not changed. The marking estimate
+\eqref{sunng:marks}, the Borel cost \eqref{sunng:errorprice}
+and the charge for cutoff derivatives and nonlocalized
+terms therefore prove \eqref{sunng:target} with these
+polynomials. In particular this argument never uses a
+bound on the unrenormalized current variance in a single
+test direction.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{suncur:theorem}]
+The reflected polynomial estimates give the identical
+cumulant comparison as in the final proof of
+Theorem~\ref{sunng:theorem}. With disjoint supports, the
+pair and triple of the \(Y\)'s have connected moments
+\(g^2 S^c_{n,T;2}\) and \(g^3 S^c_{n,T;3}\) on the respective
+directions. Equations \eqref{suncur:treepair} and
+\eqref{suncur:treebulk} give \eqref{suncur:two} and
+\eqref{suncur:three} upon passing to the subsequences.
+
+Use the third coordinate for time and take identical radial
+nonnegative smooth nonzero bumps \(\chi_\pm\) translated to
+\(\pm d e_3\) with \(d>0\) fixed, supported in sufficiently
+small disjoint balls. Put
+\[
+ b_1=\operatorname{curl}(\chi_+ e_2),\qquad
+ b_2=-\operatorname{curl}(\chi_- e_2).
+\]
+These are a reflected pair with the polar vector reflection
+sign. They are divergence free, so \(B_i=G_q*b_i\) with
+\[
+       G_q(y)=\frac{\exp(-|y|/\sqrt{\alpha_q})}
+                          {4\pi\alpha_q |y|}.
+\]
+The pair integral is
+\(\int \chi_+\,((\partial_1^2+\partial_3^2)G_q*\chi_-)\).
+At \(2d e_3\) the indicated derivative of \(G_q\) is
+\(\alpha_q^{-1}G_q-G_q'/(2d)>0\), and the strict inequality
+continues on the difference of the supports. Also
+\(B_1(0)=B_2(0)\ne0\), since the two gradients of
+\(G_q*\chi_\pm\) there point in opposite third directions
+and are nonzero. Choose a smooth nonnegative nonzero
+\(\psi\) supported near zero where \(B_1\cdot B_2>0\),
+away from both current supports. Set
+\(F=(-\Delta+8\lambda)\psi\). Thus \(w=2\psi\) and
+\eqref{suncur:three} has leading coefficient
+\[
+                         -4\int\psi\,B_1\cdot B_2<0 .
+\]
+The two terms arising from the nonlinear source coupling
+are zero by separation. This proves both signs at every
+sufficiently small fixed positive \(g\).
+\end{proof}
+
+The argument uses a positive response operator only on
+the link line generated by \(T_0\). It gives no uniform
+decay estimate for the remaining \(SU(q-1)\) connection.

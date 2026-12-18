@@ -1,0 +1,715 @@
+\section{The phase current and rotations for one fundamental of \texorpdfstring{$SU(q)$}{SU(q)}}
+\label{sunrot:section}
+
+Take \(q\ge2\) and the conventions of \eqref{sungas:bare}. Write
+\(a=a_n\), \(\phi_x=h_x/(ag_*)\), and use \(z,\xi\) in this
+section for the \emph{physical} tests, except where native sampling
+is specified. The two physical lattice fields are
+\[
+ O_a(x)=|\phi_x|^2,\qquad
+ J_{a,i}(x+e_i/2)=a^{-1}\operatorname{Im}
+                    (\phi_x^* U_{x,i}\phi_{x+e_i}).
+\]
+Pair them with tests at the sites and bond midpoints with weight
+\(a^3\). Let \(W_{n,T}\) be the normalized connected logarithm
+with \(\int z\) and \(\int\sum_i\xi_i^2\) subtracted with
+coefficients \(d_{1,n},d_{2,n}\) as in \eqref{setup:connected}.
+All identities of logarithms can be read as identities of Taylor
+coefficients at zero. The involution
+\((U,h)\mapsto(\overline U,\overline h)\) gives
+\[
+                 W_{n,T}(z,-\xi)=W_{n,T}(z,\xi).
+\]
+In particular all odd current cumulants vanish, also with scalar
+insertions. The field \(J\) is a singlet under the global phase
+rotation. This affects the Ward identity even at separated points.
+
+We first give the phase identity including its contact, at fixed
+period and in limits of these continuum tori. Then we give the
+vanishing tests for the affine insertion and state a sufficient
+infrared hypothesis for arbitrary rotations on the cover. No mass
+bound for the residual group will be used.
+
+\subsection{A local phase variation}
+
+Use the difference and averaging operators
+\[
+ \begin{split}
+ (\partial_i^a\alpha)(X)
+     &=a^{-1}\big(\alpha(X+ae_i/2)-\alpha(X-ae_i/2)\big),\\
+ (\mathcal A_a b)(X)
+     &=\tfrac12\sum_i\big(b_i(X+ae_i/2)+b_i(X-ae_i/2)\big).
+ \end{split}
+\]
+Define the kinetic insertion
+\begin{equation}\label{sunrot:kinetic}
+ R_a(b)=\tfrac{a^3}{2}\sum_{x,i}
+       b_i(ax+ae_i/2)|U_{x,i}\phi_{x+e_i}-\phi_x|^2 .
+\end{equation}
+It is exactly the coefficient of the parameter in
+\eqref{sunjet:kinetic}. Here the \(b_i\) in \eqref{sunrot:kinetic}
+are physical functions. Write \(D_z,D_\xi\) for directional derivatives,
+placing their argument in brackets.
+
+For smooth periodic real \(\alpha\) make the change
+\(h_x\mapsto e^{-is\alpha(ax)}h_x\), keeping the links fixed.
+The bond pairing \(h_x^*U_{x,i}h_{x+e_i}\) is multiplied by
+\(e^{-is(\alpha(ax+ae_i)-\alpha(ax))}\). Differentiating the kinetic
+part of the logarithmic density thus gives \(J_a(\partial^a\alpha)\).
+The tested current contributes
+\[
+  -a^3\sum_{x,i} b_i(ax+ae_i/2)
+             \Rea(\phi_x^*U_{x,i}\phi_{x+e_i})
+  =-O_a(\mathcal A_a b)+R_a(b),\qquad b_i=\xi_i\partial_i^a\alpha .
+\]
+The other terms and the product measure are invariant. The scalar
+quartic permits differentiation in finite volume. Since
+\(\int\mathcal A_a b=\int\sum_i b_i\), the exact identity is
+\begin{align}
+ D_\xi W_{n,T}[\partial^a\alpha]
+  -D_z W_{n,T}[\mathcal A_a b]
+   &=(d_{1,n}-2d_{2,n})\int\sum_i b_i
+        -\langle R_a(b)\rangle_{n,T;z,\xi}.
+ \label{sunrot:latticeward}
+\end{align}
+The expectation is with the indicated ordinary tests. The last term
+uses a single independent insertion, subsequently evaluated at
+\(b_i=\xi_i\partial_i^a\alpha\). No product of two kinetic insertions
+is needed.
+
+\begin{proposition}[Kinetic contact]\label{sunrot:kineticcontact}
+There are real constants \(k_n\) independent of the admitted period
+such that, at every fixed admitted \(T\),
+\[
+       \langle R_a(b)\rangle_{n,T;z,\xi}
+               = k_n\int\sum_i b_i+o(1).
+\]
+This holds at each ordinary test order and uniformly for bounded
+smooth families of \(b\) in a fixed compact region or on the fixed torus.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{sunjet:mark} and Theorem~\ref{sungas:theorem}
+to the kinetic insertion. Its classical profile has weight six
+and the pure tree contribution is identically zero. The source \(b_i\)
+has weight two, is even under conjugation, and is permuted without
+signs by the axis group. A term with at least two dynamical slots
+therefore has weight at least four. At positive loop order this exceeds
+the low-test cutoff \(4-j\). Among pure terms of weight at most \(4-j\),
+a single extra \(\xi\) is forbidden by conjugation and a derivative
+of \(b_i\) by inversion. Only \(\sum_i b_i\) at \(j=1,2\) remains.
+
+Here and below a recorded pure term at output level \(l\) of
+weight \(d\), with sign included in \(c_{l,n}\), gives
+\begin{equation}\label{sunrot:sum}
+ c_{l,n}\,g_*^{2j-2}a_l^{d+j-4}
+       \left(a_l^3\sum_x P(a_l x)\right).
+\end{equation}
+The polynomial \(P\) uses the physical tests and their derivatives
+and may include powers of \(r_*^2\). Fixed grid offsets have the
+same estimates. The coefficients have a polynomial bound in \(1+l\)
+and tend to zero at fixed \(l\) by \eqref{sunjet:markedbound}.
+The finitely many types with \(d+j>4\) have summable majorants and
+give \(o(1)\) in total. In the other terms replace the parenthesis
+by the integral. The error is \(O_T(a_l^6)\) by Fourier expansion
+and six integrations by parts, also uniformly on the indicated
+smooth families. The resulting errors after multiplication by the
+prefactor are summable and tend to zero in total. Define \(k_n\)
+by summing the coefficients of the remaining integrals. They are
+the prescribed single-step coefficients on the cover, independent
+of \(T\).
+
+For clarity, after removal of the pure terms the remaining linear
+coefficient tends to zero in the actual integral. The prescribed
+terminal insertion tends to zero by \eqref{sunjet:markedbound}
+and the bounded representative maps. In the norm \eqref{sungas:dual}
+the remainder with one insertion obeys \eqref{sungas:mark}. Its
+forcing tends to zero at every fixed level and is uniformly bounded,
+so iteration of the strict contraction gives convergence to zero
+at level zero. At a fixed period the differentiated terminal
+integral is continuous in these norms. Indeed the expansion of
+\eqref{sungas:density} in disjoint forced labels is dominated
+by the product of \(1+\|K_\alpha\|_\infty\). A derivative of a
+forced label is summed with the other factors retained and requires
+no division by that label. A logarithmic insertion costs its summed
+supremum. These bounds multiply the integrable clipped scalar tails.
+The positive lower bound at zero and the smaller finite-volume
+source neighborhood of Theorem~\ref{sunfixed:torus} permit division
+by the ordinary integral. This proves the assertion.
+\end{proof}
+
+\begin{theorem}[Phase Ward identity]\label{sunrot:ward}
+For the continuum logarithm \(W_T\) on each admitted torus,
+and for every distributional limit of these hierarchies on
+increasing tori, there is the same real constant
+\[
+                c_{\rm ph}=\lim_{n\to\infty}
+                              (d_{1,n}-2d_{2,n}-k_n)
+\]
+such that
+\begin{equation}\label{sunrot:contact}
+ D_\xi W[\nabla\alpha]
+      =D_z W[\xi\cdot\nabla\alpha]
+                       + c_{\rm ph}\int\xi\cdot\nabla\alpha .
+\end{equation}
+Use periodic smooth tests on a torus and compact smooth tests on
+the cover. In particular \(J\) is conserved away from the other
+current arguments.
+\end{theorem}
+
+\begin{proof}
+In \eqref{sunrot:latticeward} use
+Proposition~\ref{sunrot:kineticcontact}. At fixed \(T\) the midpoint
+differences and averages converge in every fixed smooth test norm.
+All derivatives on the left converge by Corollary~\ref{sungas:contacts}
+and the uniform test bounds there. Take \(z=0\), let \(\alpha\) be
+nonconstant and take the coefficient linear in \(\xi=s\nabla\alpha\).
+The coefficient of the displayed scalar combination on the right
+tends to \(\int|\nabla\alpha|^2>0\). Thus the combination itself
+converges. It is independent of \(T\). Returning to arbitrary tests
+proves \eqref{sunrot:contact}. It passes to distributional limits
+by polarization. Each differentiated identity has only finitely
+many fixed smooth test arguments.
+\end{proof}
+
+Equivalently
+\[
+ W\big(z-\tfrac12|\xi|^2,\xi\big)
+                     -\tfrac12 c_{\rm ph}\int|\xi|^2
+\]
+is invariant under \(\xi\mapsto\xi+\nabla\alpha\) as a germ.
+Here \(|\xi|^2=\sum_i\xi_i^2\) is bilinear in the continued tests.
+This follows by differentiating along the path and applying
+\eqref{sunrot:contact} at every point. In terms of connected
+functions the identity gives, in particular,
+\begin{equation}\label{sunrot:third}
+ \langle O(f)J(\nabla\alpha)J(h)\rangle_c
+                  =\langle O(f)O(h\cdot\nabla\alpha)\rangle_c .
+\end{equation}
+There is no extra term for a scalar argument. One can realize an
+arbitrary compact scalar test \(u\) in a coordinate patch as
+\(h\cdot\nabla\alpha\) by taking \(h=e_1 u\) and \(\alpha=X_1\)
+on a neighborhood of its support. Thus a nonzero separated scalar
+pair gives a nonzero mixed third cumulant with the two current tests
+in a common patch, after subdividing the second test if necessary.
+Applying the same identity to two disjoint patches gives
+\[
+ \langle J(\nabla\alpha_1)J(h_1)
+                  J(\nabla\alpha_2)J(h_2)\rangle_c
+   =\langle O(h_1\cdot\nabla\alpha_1)
+                    O(h_2\cdot\nabla\alpha_2)\rangle_c .
+\]
+These tests permit overlap inside each patch. The Ward identity by
+itself does not force a nonzero cumulant of three mutually separated
+observations.
+
+\subsection{The contact on simultaneous subsequences}
+\label{sunrot:joint}
+
+For the periods of Theorem~\ref{sunloc:theorem} one can pass
+the full contact also in simultaneous limits. We give a local
+amplitude argument, since a volume-dependent bound on the
+linear insertion would not suffice here.
+
+\begin{proposition}\label{sunrot:simultaneous}
+Equation~\eqref{sunrot:contact}, with the same \(c_{\rm ph}\),
+holds for every simultaneous subsequential limit in
+Theorem~\ref{sunloc:theorem}.
+\end{proposition}
+
+\begin{proof}
+For this proof alone allow a genuine amplitude in the kinetic
+insertion. Write \(A_{n,T}(\tau)\) as in \eqref{sunloc:G} for
+the ordinary subtracted exponent. Fix \(B\ge1\). We claim the
+uniform pressure bound
+\begin{equation}\label{sunrot:large}
+ \left|\E\exp\left(A_{n,T}(\tau)+R_a(b)
+                         -k_n\int\sum_i b_i\right)\right|
+                      \le e^{C T^3}
+\end{equation}
+for \(\|\tau\|_*\le b_*\) in the notation of
+Section~\ref{sunloc:section}, and for
+\(\|\partial^\gamma b_i\|_\infty\le B r_*^{|\gamma|}\)
+through order \(K+10\). The constant \(C\) is independent of \(B\).
+We require \(n\ge n(B)\), uniformly in the admitted periods.
+The argument uses ordinary short-source expansions on an initial
+interval. It needs no products of the nilpotent marks in
+Theorem~\ref{sungas:theorem}.
+
+Here are the coefficient details for that interval. Adjoin
+the three \(b_i\)'s as additional smooth source slots of
+weight two with the symmetries of \eqref{sunjet:kinetic},
+and use the ordinary grade \(K\). There are finitely many
+retained powers of these slots. The source-free coefficients
+and the mass tuning are unchanged. Every dynamical coefficient
+with a \(b\) slot has weight at least four. For exactly one
+such slot its low tests are those of
+Proposition~\ref{sunjet:mark}. For two or more the minimum
+weight is six. At tree order there are at least two Higgs
+slots in every term involving \(b\), since the scalar stationary
+branch at zero prescribed scalar is zero at arbitrary prescribed
+links and arbitrary external sources. This also rules out pure
+tree contacts.
+
+It follows that the positive-\(b\)-degree coefficients at level
+\(l\) and the contacts produced in a single step from that
+level have bounds \(C_L(1+l)^{C_L}\vartheta_1^{n-l}\) for
+some \(\vartheta_1<1\) with the numerical sources removed.
+For detail, the diagonal map at each loop index and weight
+is the same linear substitution as for an ordinary external
+slot of weight two. It contracts on the zero low-test space
+by Lemma~\ref{formal:diagonal}. Every remaining forcing of
+positive \(b\)-degree has a factor of positive \(b\)-degree
+from a strictly earlier position in the triangular order of
+Theorem~\ref{sunjet:formal}. The grade of an interaction with
+\(b\) contributes at least two to the scaled order
+\(d+2j-2\), so products at fixed grade are finite. Induction
+and summation of the common geometric bound, increasing its
+ratio strictly below one finitely many times to absorb
+polynomial factors, give the asserted estimate. This argument
+uses the same sufficiently large \(L\) choice for the finite
+augmented source list, independent of \(B\). The coefficients
+linear in \(b\) through grade \(K-1\) agree with the original
+linear insertion since higher powers cannot feed them.
+The representative construction acts on the external
+indices as parameters and preserves these estimates with a
+polynomial loss. In particular the only low test-dependent
+pure terms containing \(b\) are precisely those defining \(k_n\).
+A term with at least two \(b\)'s and a positive loop has
+\(d+j\ge5\).
+
+Choose \(m_B\ge1\) such that for every level \(l\ge m_B\) the
+native kinetic test obeys
+\[
+       a_l^2 B(a_l r_*)^{|\gamma|}
+                              \le g_l^2(g_l^\nu)^{|\gamma|}.
+\]
+This is possible since \(a_l B\le g_*^2\) eventually.
+On these levels the proof of Proposition~\ref{sungas:step}
+applies to the augmented list. At initialization a removed
+kinetic coupling is bounded by a constant times the sum of the
+two squared scalar radii, since its native size is at most
+\(g_l^2\). Thus the same quartic reserve applies. On regular
+boxes each tested tree term has its \(g_l^{-2}\) paid by one
+external slot and still has a small dynamical factor. At
+positive loop order there is no negative power to pay, including
+in the alignment of a pure term. The bound for a weight-two
+slot in the external Taylor remainder only needs a gain
+\(g_l^{2\nu}\), and each derivative still gains \(g_l^\nu\).
+All untested terms, noise and selector bounds are unchanged.
+This proves the required interval estimates with constants
+independent of \(B\).
+
+Stop the extra-source matching at \(m_B\). The additional
+prescribed short dependence on \(b\) there tends to zero as
+\(n\to\infty\), uniformly in the stated ball at this fixed
+level by the coefficient bound. Its support width is bounded
+and its actual good masks are retained. Fold this difference
+into the regular error. By \eqref{sungas:contract}, after
+one step the ordinary error norm before this addition is at
+most half the allowed bound, so this is admissible for all
+large enough \(n\) depending on \(B\). Continue the remaining
+steps with just the ordinary sources, without changing the
+\(b\)-dependent remainder families. Their bounds are exactly
+those required by Proposition~\ref{sungas:step}.
+
+The additional extracted contacts, less \(k_n\int\sum_i b_i\),
+are \(o_B(1)T^3\) as \(n\to\infty\). Indeed for \(d+j>4\)
+use the summable prefactors in \eqref{sunrot:sum} and fixed-level
+decay. For the linear low terms use the quadrature error
+\(O_B(T^3a_l^6)\) in the same formula. The finitely many
+omitted levels below \(m_B\) in the linear subtraction have
+coefficients tending to zero as well. This uses only finitely
+many derivatives per test, since a low contact has bounded
+degree and for high contacts one only bounds the actual
+evaluations. Increase \(n(B)\) so the extra exponent is bounded
+in modulus by \(T^3\). The terminal upper bound by absolute
+sums and the unperturbed lower bound in the proof of
+\eqref{sunloc:pressure} now give \eqref{sunrot:large}.
+
+For sources supported in a fixed compact cube, the reflection
+argument for Theorem~\ref{sunloc:theorem} replaces \(T^3\)
+on the right of \eqref{sunrot:large} by the volume of a
+fixed enclosing dyadic tile. In fact the kinetic density
+is even under bond reversal, its test transforms by permutation
+of indices and conjugation of amplitudes, and its linear
+subtraction is additive on separate tiles. Thus the local
+bound is independent of \(B\) for \(n\ge n(B)\). Apply Cauchy's
+formula in a kinetic direction of normalized norm one on a
+circle of radius \(B\). The derivative at zero of the normalized
+exponential in \eqref{sunrot:large} is bounded by \(C_S/B\).
+The same estimate, with a constant for each fixed order, holds
+after taking ordinary amplitude derivatives on smaller discs.
+It passes to the linear coefficient of the connected log by
+division at the origin, since the value there is one and the
+ordinary coefficients are bounded. First take the upper limit
+along the simultaneous sequence and then send \(B\) to infinity.
+This gives the conclusion of
+Proposition~\ref{sunrot:kineticcontact} along that sequence
+at every fixed ordinary order. The estimates also apply to the
+bounded families \(b_i=\xi_i\partial_i^a\alpha\) after a fixed
+rescaling. Equation~\eqref{sunrot:latticeward} and the uniform
+local test bounds now give the assertion.
+\end{proof}
+
+\subsection{The infinitesimal rotation and its low tests}
+
+For the affine field \(v(X)=u+\Omega X\), \(\Omega^t=-\Omega\), use
+\(w(y)=a^{-1}v(ay)\), the variations \eqref{rot:tests},
+\eqref{rot:h} and \eqref{rot:U}, with the following matrix projection
+in the centered plaquette difference,
+\[
+     k(P)=\tfrac12(P-P^*)-\tfrac1{2q}\Tr(P-P^*)I.
+\]
+Thus \(k(P^{-1})=-k(P)\) and \(k\) commutes with conjugation by
+the gauge group and with entrywise complex conjugation. In particular
+the vector field is equivariant also under charge conjugation and
+under reversal of the oriented bond. The scalar part commutes with
+constant phase rotations. Write \(S_0\) for the classical action
+including \eqref{sunjet:tests}, without the factor \(g_n^{-2}\) or
+the mass counterterms, and put
+\begin{equation}\label{sunrot:insert}
+ I_a(v)=-g_n^{-2}(\mathcal X+\partial_v)S_0 .
+\end{equation}
+No block kernel is varied.
+
+The infinitesimal integration by parts first uses a compactly
+supported vector field. As in \eqref{rot:defect} one then includes
+the divergence and the variations of the mass counterterms.
+Here the scalar divergence vanishes. For an orthonormal real basis
+\((E_b)\) of \(\mathfrak{su}(q)\), invariance and the trace give
+\(\sum_b E_b^2=-2(q^2-1)I/q\). In a left variation of the original
+bond the detour plaquette changes to \(P\exp(-s E_b)\), whence
+\[
+ \sum_b\left(E_b,\left.\frac{d}{ds}k(Pe^{-s E_b})\right|_{s=0}\right)
+ =\tfrac12\Rea\Tr\left(P\sum_b E_b^2\right)
+ =-\frac{q^2-1}{q}\Rea\Tr P .
+\]
+The gauge divergence is therefore
+\[
+ -\frac{q^2-1}{2q}\sum_{x,i,\nu\ne i}w_\nu(x+e_i/2)
+    \Rea\Tr\big(P_{e_\nu,i}(x)-P_{-e_\nu,i}(x)\big).
+\]
+The second real trace is the first one translated by \(-e_\nu\).
+The variation of \(\sum_x |h_x|^2\) is the analogous difference
+of \(\Rea(h_x^* U_{x,\nu}h_{x+e_\nu})\) weighted by \(w_\nu(x)\).
+For affine \(v\), both differences sum to zero whenever reindexing
+is justified, since \(\partial_\nu w_\nu=0\) for each fixed \(\nu\).
+Thus \eqref{sunrot:insert} is the remaining insertion. The ordinary
+physical subtractions are invariant under this affine test action.
+
+\begin{lemma}[Affine tests]\label{sunrot:tests}
+The insertion \eqref{sunrot:insert} satisfies the initial width and
+symmetry hypotheses of Proposition~\ref{sunjet:mark}. Its classical
+integrated tests through spatial weight four vanish, and it has
+no pure tree source term at any depth. At every positive loop index
+\(j\) the integrated dynamical tests through weight \(4-j\) vanish.
+Among test-dependent pure terms in that range the only possibility
+modulo integrated zero terms is
+\begin{equation}\label{sunrot:affinecontact}
+     \mathcal B_v(\xi)=\int (v\cdot\xi)\,\operatorname{div}\xi ,
+                     \qquad d=2,\quad j=1,2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The microscopic expression is a finite sum on bounded stencils
+of analytic link formulas and polynomials of degree at most four
+in the scalar variables, with one affine slot or its skew derivative.
+This gives the width bound with the numerical affine field omitted.
+All transformations used above preserve the expression with the
+corresponding transformation of the tests. For the tree test use
+the samples of Lemma~\ref{rot:class}, now with a complex vector
+profile \(H\), a traceless skew-Hermitian connection \(A\) and a
+real one-form \(\Xi\). The plaquette expansion gives
+\(k(P_{e_\nu,i})=\eta^2 F_{\nu i}+O(\eta^3)\) and the negative
+detour has the opposite leading term. The leading variations are
+\(\delta A_i=v_\nu F_{\nu i}\) and \(\delta H=v_\nu D_\nu H\).
+The smooth errors after subtracting these leading variations
+gain one order under a native difference. Both the defect and its
+variation start at order two, including the scalar difference.
+The bond current can be written as
+\(\operatorname{Im}(h_x^* D_{x,x+e_i}h)\), so the tested term
+starts at order four.
+
+At that order the commutator identity and the Bianchi identity give
+\[
+ \begin{split}
+ \delta(D_i H)&=v_\nu D_\nu D_iH+(\partial_i v_\nu)D_\nu H,\\
+ \delta F_{ij}&=v_\nu D_\nu F_{ij}
+          +(\partial_i v_\nu)F_{\nu j}+(\partial_j v_\nu)F_{i\nu}.
+ \end{split}
+\]
+In particular \(\operatorname{Im}(H^*D_i H)\) has the ordinary
+one-form variation. The combined density variation with
+\eqref{rot:tests} is \(v\cdot\partial\) of the classical density,
+whose integral is zero. Subtract the constant vacuum density
+before this integration. The zero-field stationary branch at
+zero prescribed dynamical variables is zero for all ordinary
+sources by constant gauge invariance, phase invariance and
+uniqueness of the stationary germ. Evaluation on this branch
+gives zero pure tree insertion at every step.
+
+For \(j\ge1\), consider the integrated differential polynomials
+before assigning the affine slot. They are invariant under the
+constant color and phase actions. They also obey the infinitesimal
+local gauge identities by applying a sampled smooth gauge change
+before extracting their orders. The global phase action forces
+equal numbers of \(H\) and \(H^*\) factors. This excludes even
+a determinant involving \(q\) different Higgs derivatives of the
+same charge. In particular the number of Higgs factors is even
+for odd \(q\) as well. If \(p\) counts all weight other than \(v\)
+or \(\Omega\), including spatial derivatives, inversion of all axes
+has sign \((-1)^p\). For \(v\) one needs odd \(p\le5-j\), hence
+\(p=1,3\). For \(\Omega\) one needs even \(p\le4-j\), hence
+\(p=0,2\).
+
+A single adjoint entry admits no invariant functional. A bilinear
+in two adjoint entries is a multiple of the real trace pairing,
+by simplicity of the complexified adjoint representation. Thus
+an \(\Omega\) contraction with \(A_i,A_k\) or \(\Xi_i,\Xi_k\)
+vanishes by symmetry. A scalar cannot contract with \(\Omega\),
+and a single differentiated \(\Xi\) is odd under conjugation.
+This eliminates the \(\Omega\) terms. A term with \(v\) and
+\(p=1\) is excluded by tracelessness or conjugation.
+
+At \(p=3\), a linear differentiated scalar test gives
+\(v\cdot\partial z\). A Higgs pair with a derivative has the
+two invariant real forms \(\Rea(H^*\partial_i H)\) and
+\(\operatorname{Im}(H^*\partial_i H)\). Indeed the phase
+action forces a commuting real endomorphism to be complex linear,
+and the fundamental representation is irreducible. Conjugation
+eliminates the imaginary form and the real part is
+\(\tfrac12\partial_i|H|^2\). The resulting two total derivatives
+integrate to zero. For an \(A_i\) with a Higgs pair, diagonalize
+\(A_i\) by \(SU(q)\). The diagonal torus together with constant
+phase rotations permits only a sum of coefficients linear in
+\(A_i\) multiplying \(|H_s|^2\) in those coordinates. Conjugation
+takes this diagonal \(A_i\) to \(-A_i\), hence kills the sum.
+A single \(\Xi_i\) with a Higgs pair is also odd under conjugation.
+
+There is a potential new cubic adjoint invariant for \(q\ge3\).
+The axis reflections in a contraction with \(v\) require at
+least two of the three spatial indices on \(A\) to agree. Write
+the repeated matrix as \(B\), the third one as \(C\), and
+diagonalize \(B\) by \(SU(q)\). Averaging \(C\) over the
+diagonal torus leaves just its diagonal part, without changing
+the invariant expression. Conjugation negates all three diagonal
+matrices and hence this cubic is zero. This argument includes the
+symmetric trace invariant. Terms with two adjoint entries and one
+\(\Xi\) vanish by the parity of the trace pairing under conjugation,
+and terms with one adjoint entry and two \(\Xi\)'s vanish by
+tracelessness. A pure cubic in \(\Xi\) is conjugation odd.
+These exclusions also remove a single vector with two derivatives
+or multiplied by \(z\) or \(\rho\).
+
+It remains to examine \(v_i Y_j\cdot\partial_k Y_l\) for \(Y=A\)
+or \(Y=\Xi\). The signed-axis invariant tensors are spanned by
+the three pairings of indices and the indicator that all four
+coincide. This follows by reflection of each coordinate followed
+by permutation of the axes. The transport pairing and the
+all-equal pairing integrate to zero since \(\partial_i v_i=0\)
+for each \(i\). The other two give opposite integrals by parts,
+since the derivative of \(v\) pairs with a symmetric tensor.
+The resulting integral is \eqref{sunrot:affinecontact} with
+\(Y\) in place of \(\xi\), using the Lie inner product for \(A\).
+For \(A\) take \(v=e_1\), only \(A_2=F\) nonzero in one color
+direction, and vary by the linearized gauge change
+\(\delta A_i=\partial_i f\), up to a common sign. The variation
+at first order in \(A\) is \(\int\partial_1f\cdot\partial_2F\),
+nonzero for \(f=\partial_1\partial_2 F\) with nonzero mixed
+derivative. No other term can cancel it. Gauge invariance thus
+eliminates the adjoint coefficient. For \(\Xi\) the weight is
+\(3-1=2\), giving precisely the loop indices in the statement.
+\end{proof}
+
+\subsection{A sufficient terminal bound for rotations}
+\label{sunrot:terminal}
+
+We specify the additional hypothesis at mesh one. This allows
+polynomial decay and concerns only one insertion against a fixed
+compact test family. Write \(\mathscr R(F_X)\) for the coefficient
+linear in an insertion \(F_X\) in the terminal log at ordinary
+tests minus the same coefficient at zero tests. Use a bounded
+logarithmic insertion with its actual good-set condition or a
+bounded linear addition to a forced coefficient with its predicates.
+Include short logarithmic insertions as well. Keep all source
+dependencies and take the coefficient norm on both sets of probes.
+For a forced variation the derivative acts on its factor, including
+where its original value is zero.
+
+Suppose that for every fixed compact ordinary test set \(S\),
+on a small amplitude neighborhood or at each fixed Taylor order,
+there are \(p>4\), \(0<\sigma<1\) and \(C_S<\infty\) such that
+\begin{equation}\label{sunrot:input}
+ |\mathscr R(F_X)|\le C_S e^{\sigma d_R(X)}
+     \|F_X\|_\infty\,(1+\dist(o_X,S))^{-p},\qquad o_X\in X .
+\end{equation}
+Use the terminal \(R\), and any anchor of the support with its
+bounded endpoint enlargement. Require the bound uniformly in the
+cutoff and large periods, with convergence of the fixed-cutoff
+responses on local lists as the period tends to infinity. It
+suffices to take the estimates on each fixed ordinary Taylor
+coefficient, using the sum of the needed coefficient norms of
+\(F_X\) in that case. A source-dependent \(F_X\) agrees with its
+zero-source value when all recorded reads miss \(S\).
+Assume also existence of the thermodynamic logarithmic derivatives
+at each cutoff, and convergence along the cutoff subsequence in
+question to translation-invariant distributions, with the uniform
+local smooth test bounds. These are hypotheses on the full
+terminal integral and on the specified limits.
+
+\begin{proposition}\label{sunrot:transfer}
+Under these hypotheses, on the cover the thermodynamic logarithm
+\(W_n\) satisfies, at each fixed ordinary test order,
+\[
+            \partial_v W_n=B_n\mathcal B_v(\xi)+o(1)
+\]
+for a single number \(B_n\) independent of the profiles and of
+the affine field.
+\end{proposition}
+
+\begin{proof}
+We justify the infinite affine insertion. For a terminal family of
+marks with the position norm \eqref{sungas:dual}, sum
+\eqref{sunrot:input} over the anchors. The ratio of the unweighted
+and weighted norms involves \(g_*^{-20}M(D)\). Every recorded
+physical position projects inside \(X\) up to a bounded displacement
+since the projection distances are bounded by \(C_L\sum_{j\ge0}a_j\).
+Thus for a constant depending on \(S\) and the fixed parameters,
+\[
+       M(D)\le C_S(1+\dist(o_X,S)+R d_R(X)).
+\]
+The last summand is absorbed by the spare exponential weight and
+\(\sum_{x\in\Z^3}(1+\dist(x,S))^{1-p}<\infty\). The forced hit
+norm bounds the corresponding anchor sum. Short supports have
+bounded cover cost at this fixed mesh. This proves absolute
+summability and continuity in the weighted family norm, uniformly
+in volume. It also gives tails tending to zero for original
+marked positions leaving compact sets. Indeed a far recorded
+position forces either a far anchor or a large \(d_R(X)\).
+
+At fixed \(n\) an arbitrary microscopic localized polynomial
+insertion of bounded scalar degree, with bounded functions of
+links, can first be carried as a regular or forced variation.
+Its good portion is bounded, and on a failed stencil the spare
+quartic at a large scalar absorbs its polynomial factors.
+The support of each original occurrence is retained under the
+finite number of steps. The same argument applies at intermediate
+stages to bounded regular and forced coefficients. By
+\eqref{sungas:contract} the maps of these families into terminal
+ones are bounded in the position norm at fixed \(n\), allowing a
+constant depending on \(n\). All product estimates apply to the
+sum of absolute bounds with one distinguished occurrence, by
+linearity and the disjoint-label expansions of
+Proposition~\ref{sungas:step}. Thus the preceding tail argument
+permits summing the local marks in the subtracted response before
+or after any one of these steps.
+
+First cut \(v\) off by \(\chi(X/R_0)\), with \(\chi\) smooth and
+one near the origin. Use integration by parts on the torus and
+then take the thermodynamic limit at fixed \(n,R_0\). Subtract
+the identity at zero tests. Let \(R_0\) grow. The preceding
+estimates apply with uniform linear growth of the stencil
+coefficients, including the cutoff derivatives. They permit
+reindexing both differences preceding Lemma~\ref{sunrot:tests}.
+The variation of the ordinary test subtractions is zero for
+the resulting affine field. We obtain
+\[
+           \partial_v W_n=\langle I_a(v)\rangle_{z,\xi}
+                                      -\langle I_a(v)\rangle_{0,0},
+\]
+where the right side sums the differences of local responses.
+
+Now collect the affine insertion in the prescribed coefficients.
+Between levels \(w(x)=Lw'(y)+\Omega(x-Ly)\) exactly. In particular
+reanchoring includes the first moments multiplying the skew
+derivative. The initial bound on a stencil with recorded support
+\(D\) is \(C g_n^{-4}M(D)(1+\sum_{x\in D}|h_x|^4)\),
+since \(a_n^{-1}\le g_n^{-2}\). This is within the initial
+estimate of Theorem~\ref{sungas:theorem}. Lemma~\ref{sunrot:tests}
+and Proposition~\ref{sunjet:mark} apply. In passing from the
+individual insertions to the prescribed local formulas, each
+translated difference has the same aligned predicate and
+actual source reads on its translated primitive. The two
+subtracted sums are absolutely summable by the fixed-\(n\)
+argument just given, and so cancel. Indicator changes and
+Taylor errors are included in the regular and forced variations
+of Proposition~\ref{sungas:step}. Thus no boundary variation of
+a hard test and no periodization of the affine slot are needed.
+
+At level zero the marked prescribed coefficients vanish in the
+limit by \eqref{sunjet:markedbound}. The marked regular and
+forced remainders vanish by \eqref{sungas:mark}. Their total
+response tends to zero by the summation of \eqref{sunrot:input}.
+The remaining terms are just the recorded pure terms
+\eqref{sunrot:sum}. Source-independent terms cancel, and all
+terms of \(d+j>4\) tend to zero in total as before. For the
+other terms replace the grid sum by its integral using the same
+six-derivative estimate, now on compactly supported functions
+times an affine field. Even with \(d\ge-1\), \(j\ge1\) the
+errors are summable and tend to zero. The integrated classification
+of Lemma~\ref{sunrot:tests} leaves only the indicated expression.
+There is one coefficient for the constant and linear parts of
+\(v\) since the undifferentiated slot is common and all terms
+involving only \(\Omega\) have vanished.
+\end{proof}
+
+\begin{theorem}[Conditional Euclidean covariance]\label{sunrot:rotations}
+Under the hypotheses of Section~\ref{sunrot:terminal}, the limiting
+connected distributions on the cover are invariant under
+\[
+           z(X)\mapsto z(BX+u),\qquad
+           \xi(X)\mapsto B^t\xi(BX+u),\qquad B\in O(3).
+\]
+\end{theorem}
+
+\begin{proof}
+Choose \(v=e_1\), \(z=0\), and
+\(\xi=(f,\partial_2 f,0)\) with \(\partial_2 f\ne0\) smooth
+and compactly supported. Then
+\(\mathcal B_{e_1}(\xi)=-\int|\partial_2 f|^2\).
+The quadratic coefficient of the left side in
+Proposition~\ref{sunrot:transfer} tends to zero by translation
+invariance of the limiting distribution. Hence \(B_n\to0\).
+For each skew \(\Omega\) the infinitesimal identity now holds for
+all limiting coefficients. Along the smooth test path of
+\(\exp(s\Omega)\) the chain rule on the fixed compact support
+gives this same identity at each \(s\). Integrating in \(s\)
+and using the microscopic coordinate reflections and the limiting
+translations gives the assertion.
+\end{proof}
+
+\subsection{Charged probes}
+
+The phase Ward identity has a separated version with a nonzero
+right side if charged observables are available. At a finite mesh
+one example is the determinant of \(q\) columns
+\(U(\gamma_j)h_{x_j}\) transported to a common root. It is invariant
+under the local \(SU(q)\) action. One needs distinct scalar arguments
+or different transported columns, since equal columns give zero.
+It has charge \(q\) with the convention
+\(h\mapsto e^{-is\alpha}h\). The identification of phases differing
+by a central gauge transformation is consistent with this charge.
+
+Suppose charged probes \(B,\overline B\) with this transformation
+law admit joint limits with \(J\), including for midpoint
+differences of smooth tests, and have a nonzero connected pair
+on disjoint compact regions. For \(\alpha\) constant on
+neighborhoods of their supports with respective values \(1,0\),
+the microscopic phase variation gives
+\[
+ \langle J(\nabla\alpha) B\overline B\rangle_c
+                         = i q\,\langle B\overline B\rangle_c .
+\]
+This follows by applying the variation to the joint generating
+polynomial in two independent linear insertion parameters,
+taking its connected coefficient. The phase derivative on \(B\)
+is \(-iq B\). Taking successively nested cutoffs equal to one
+near the first region and zero near the second gives the factor
+\((iq)^k\) for \(k\) inserted currents with mutually separated
+gradient supports, since each further cutoff is constant near
+every previous gradient support. This implication requires the
+stated charged-probe limits. Their construction, including any
+renormalization of paths or coincident products, is additional
+to that of \(O,J\).

@@ -1,0 +1,300 @@
+\section{Subsequential limits on the full space for \texorpdfstring{$SU(q)$}{SU(q)}}
+\label{sunloc:section}
+
+We pass from the fixed physical tori to joint distributions on
+\(\R^3\). A reflection argument localizes an extensive upper
+bound. It is important to apply the reflection to the complex
+exponential with its current contact already included. In this
+section \(q\) and the physical parameters are fixed, and \(g=g_*\),
+\(r=r_*=g^\nu\). Constants may depend on these parameters.
+
+Write \(\tau=(z_*,\xi_*)\), \(M=K+10\), and put
+\[
+ \|\tau\|_*=\max_{|\alpha|\le M} r^{-|\alpha|}
+       \max\{\|\partial^\alpha z_*\|_\infty,
+                    \|\partial^\alpha\xi_*\|_\infty\},\qquad
+ b_*=\tfrac12 g^5 .
+\]
+Use the zero-source probability measure of \eqref{sungas:bare}.
+With \(O_n(z_*)\) and \(J_n(\xi_*)\) denoting the two linear
+terms in that exponent, define
+\begin{align}
+ A_{n,T}(\tau)&=O_n(z_*)+J_n(\xi_*)-
+   d_{1,n}\int_{\mathbb T_T^3} z_* -
+   d_{2,n}\int_{\mathbb T_T^3}\sum_i \xi_{*,i}^2 ,
+                      \notag\\
+ G_{n,T}(\tau)&=\langle e^{A_{n,T}(\tau)}\rangle_{n,T}.
+                                                   \label{sunloc:G}
+\end{align}
+The contacts are those of Corollary~\ref{sungas:contacts}.
+All finite-dimensional amplitude functions \(G_{n,T}\) are
+entire by the microscopic scalar quartic. We use physical
+periods \(T\) that are sufficiently large powers of two.
+
+\begin{theorem}[Local bounds and compactness]\label{sunloc:theorem}
+For compactly supported smooth tests in a fixed cube with
+\(\|\tau\|_*\le b_*\), \(G_{n,T}(\tau)\) is bounded independently
+of the mesh and of all sufficiently large periods. The bound
+can depend on the cube size.
+
+For \(n\to\infty\), \(T\to\infty\) along the indicated periods
+there is a common subsequence giving limits of all the moments
+and connected moments of \eqref{sunloc:G} as joint tempered
+distributions. The same conclusion holds starting with the
+fixed-period continuum limits. The limiting distributions obey
+translation invariance, signed coordinate symmetry and charge
+conjugation symmetry. The ordinary Schwinger moments satisfy
+reflection positivity for open time halves. Both hierarchies
+satisfy the order and factorial growth bound
+\eqref{sunloc:growth} below. Along the subsequence, the
+normalized functions converge locally uniformly on every
+finite family of compactly supported tests inside
+\(\|\tau\|_*<b_*\), and their logarithms converge near zero
+on a neighborhood that may depend on the enclosing cube.
+\end{theorem}
+
+\subsection{A bound on the complex function}
+
+Put \(V=T^3\). We first have
+\begin{equation}\label{sunloc:pressure}
+         \sup_{\|\tau\|_*\le b_*}|G_{n,T}(\tau)|\le e^{C V}
+\end{equation}
+for periodic tests, without any assumption of small support.
+Indeed by iterating \eqref{sungas:identity},
+\[
+ G_{n,T}(\tau)=\exp R_{n,T}(\tau)\,
+                      \frac{Z^{[0]}_{n,T}(\tau)}{Z^{[0]}_{n,T}(0)} .
+\]
+The difference of the recorded pure terms after subtraction
+satisfies \(|R_{n,T}(\tau)|\le C V\).
+In Corollary~\ref{sungas:contacts} each sixth derivative used
+for a quadrature error has \(L^1\) norm at most \(C V\).
+The unsubtracted quadratures have absolute bound \(C V\)
+before their summable level factors. No logarithm of a complex
+terminal integral is required in this identity.
+
+The majorant of Theorem~\ref{sunfixed:torus} gives
+\(|Z^{[0]}_{n,T}(\tau)|\le e^{C V}\) since the terminal one-site
+scalar integral is bounded by a fixed constant. For the lower
+bound at zero, the full terminal density is nonnegative almost
+everywhere by the positive Markov construction. Restrict each
+link to \(c(U_e)\le c_0t\) and each site to
+\(|h_x-r e_1|\le c_0t\) at the terminal scale. For \(c_0>0\)
+sufficiently small all lengths are less than \(t\) by the
+triangle inequality and the direct potential formula. The
+forced sum is one and the remaining exponent is bounded below
+by \(-C V\) by the row and anchor estimates. The product measure
+of the balls is at least \(\exp(-C' V)\). This gives
+\(Z^{[0]}_{n,T}(0)\ge e^{-C'' V}\) and proves
+\eqref{sunloc:pressure}.
+
+\subsection{Chessboard reflections with the current contact}
+
+Let \(s\) be a reflection in a site plane orthogonal to a
+coordinate axis, with linear part \(P_s\), and put
+\(\Theta_s F=\overline{F\circ s}\), reversing link orientation
+where appropriate. For functions in the respective closed
+halves we have
+\begin{equation}\label{sunloc:CS}
+ |\langle F_+ F_-\rangle|^2
+     \le\langle F_+\Theta_s F_+\rangle
+                     \langle F_-\Theta_s F_-\rangle .
+\end{equation}
+Condition on sites and tangential links in the reflecting plane
+and its opposite plane. The two half integrals of the microscopic
+density are related by reflection, with the common positive
+boundary law. Ordinary Cauchy--Schwarz on this law gives the
+inequality. The exponentials below have the necessary moments
+at finite volume by the quartic bound.
+
+For a reflected test define
+\[
+       \tau^s(X)=\big(\overline{z_*(sX)},
+                                P_s\overline{\xi_*(sX)}\big).
+\]
+The current changes sign on bond reversal and the midpoints
+transform exactly. The quadratic contact is the complex bilinear
+square, and \(P_s^tP_s=I\). Thus
+\begin{equation}\label{sunloc:mirror}
+     \Theta_s e^{A_{n,T}(\tau)}=e^{A_{n,T}(\tau^s)} .
+\end{equation}
+Also \(A_{n,T}(\sum_j\tau_j)=\sum_j A_{n,T}(\tau_j)\) for
+disjoint test supports, including both integral subtractions.
+The combination of these facts avoids any modulus estimate
+that would leave a factor involving
+\(d_{2,n}\int|\operatorname{Im}\xi_*|^2\).
+
+\begin{lemma}[Tiled bound]\label{sunloc:tile}
+Tile the torus by cubes of side \(h\ge1\), a power of two with
+\(T/h=2^d\), \(d\ge1\). Take the grid offset in \(a_n\Z^3\).
+For \(\|\tau\|_*\le b_*\) supported on \(m\) tiles at distance
+greater than \(a_n\) from every cutting face,
+\[
+                       |G_{n,T}(\tau)|\le e^{C h^3 m}.
+\]
+\end{lemma}
+\begin{proof}
+Restrict the source to each tile, extending by zero. The
+margin ensures smoothness with the same norm bound, and puts
+all the field arguments of each exponential within its tile.
+Identify tiles with a reference cube, alternating the orientation
+in each direction. In tile \(j\), with \(j_i\) taken modulo
+\(2^d\), the reference coordinate is the local coordinate
+\(x_i\in[0,h]\) for \(j_i\) even and \(h-x_i\) otherwise.
+Multiply the \(i\)-th vector component by \((-1)^{j_i}\)
+and conjugate all components if \(\sum_i j_i\) is odd. This
+gives a finite list of reference tests. Add the zero test.
+
+For every assignment \(\sigma\) of this list to the tiles,
+push the functions to their tiles by the inverse rule.
+Denote the resulting test by \(\tau_\sigma\), the number of
+nonzero tiles by \(m(\sigma)\), and put
+\[
+ Q(\sigma)=|G_{n,T}(\tau_\sigma)|
+                             \exp(-C h^3 m(\sigma))
+\]
+with \(C\) from \eqref{sunloc:pressure}. Reflect either half
+across a tile face to fill the other half. By
+\eqref{sunloc:mirror} this copies the retained reference tests
+to the mirrored tiles, also across the periodic seam.
+The resulting two assignments \(\sigma_+,\sigma_-\) satisfy
+\(m(\sigma_+)+m(\sigma_-)=2m(\sigma)\).
+By \eqref{sunloc:CS},
+\(Q(\sigma)^2\le Q(\sigma_+)Q(\sigma_-)\).
+
+The maximum of \(Q\) is at least one by the zero assignment.
+Starting at a maximum, either reflection again gives a maximum.
+Choose one tile and a face at the end of its segment in the first
+coordinate, retaining the half containing that segment. A
+reflection doubles the segment of identical reference tests
+while its length is at most half the period in tiles. Repeating
+gives a whole identical row. Apply the procedure to this row in
+the second direction and the resulting layer in the third.
+This yields a constant maximizing assignment. For a nonzero
+constant assignment \eqref{sunloc:pressure} bounds \(Q\) by
+one, and the zero assignment has \(Q=1\). This proves the
+claim.
+\end{proof}
+
+The reflected copies can be chosen separately at each complex
+amplitude value. Only the original function needs to be
+holomorphic for the Cauchy estimates below. A fixed compact
+support fits in a single translated cube of dyadic side \(h\)
+with room for the margin. Taking \(T\ge 2h\) sufficiently large,
+the lemma gives the local bound of Theorem~\ref{sunloc:theorem}.
+
+
+\subsection{Growth independent of the centers}
+
+Put \(S_{n,T;k}=D^kG_{n,T}(0)\) and let \(S^c_{n,T;k}\)
+be the corresponding derivatives of the logarithm at zero.
+Periodize the test arguments to regard these as distributions
+on the cover. For \(k\ge1\) and smooth \(f_i\) each supported
+in a cube of side four at an arbitrary center, we claim
+\begin{equation}\label{sunloc:product}
+ |S_{n,T;k}(f_1,\ldots,f_k)|+|S^c_{n,T;k}(f_1,\ldots,f_k)|
+     \le C^k (k!)^{M+4}\prod_i\|f_i\|_{C^M}
+ \qquad \left(a_n\le\frac1{1000 k}\right).
+\end{equation}
+The condition on the mesh holds eventually at each order.
+
+Normalize the \(C^M\) norms to one. By a rescaled smooth
+partition of unity split each argument into at most \(C k^3\)
+pieces, supported in cubes of side at most \(1/(100k)\),
+with \(C^M\) norms at most \(C_M k^M\). We split by
+multilinearity of the derivative. This retains all quadratic
+contact terms between overlapping supports.
+
+For each tuple of pieces use a unit tiling whose faces avoid
+all its supports with margin \(2a_n\). Indeed in each coordinate
+modulo one the forbidden offsets belong to at most \(k\) intervals
+of length \(\le 1/(100k)+4a_n\). They cover at most
+\(k(1/(100k a_n)+6)<1/a_n\) grid points. Choose an allowed
+offset in each direction. Each piece now lies in one tile,
+and at most \(k\) tiles are occupied. Within a tile add the
+source arguments before taking its exponential.
+
+Writing \(p_i\) for the chosen pieces, the complex sum
+\(\sum_i s_i p_i\) satisfies the test bound for
+\(|s_i|\le c_* k^{-M-1}\) with \(c_*>0\) sufficiently small
+and fixed. Lemma~\ref{sunloc:tile} bounds \(G_{n,T}\) on
+this polydisc by \(e^{C k}\). Cauchy's formula costs a further
+\((c_*^{-1}k^{M+1})^k\) for the derivative once in each
+variable. Summing the at most \((C k^3)^k\) tuples and using
+\(k^k\le e^k k!\) proves \eqref{sunloc:product} for the
+moments. For \(p=M+4\) the ordinary partition formula for
+the logarithm incurs at most the combinatorial sum
+\[
+ \sum_{\pi}(|\pi|-1)!\prod_{B\in\pi}(|B|!)^p
+   =\sum_{j=1}^k\frac{k!}{j}
+      \sum_{\substack{m_1+\cdots+m_j=k\\m_i\ge1}}
+                  \prod_i (m_i!)^{p-1}
+   \le 2^{k-1}(k!)^p .
+\]
+This gives the asserted estimate also on connected moments.
+
+For \(A\ge M+5\) fixed and the same mesh condition
+\(a_n\le1/(1000k)\) we consequently have
+\begin{align}
+ &|S_{n,T;k}(F)|+|S^c_{n,T;k}(F)|\notag\\
+ &\hspace{8mm}\le C^k(k!)^{M+4}
+  \max_{|\alpha|\le Ak}\sup_{X\in\R^{3k}}
+     (1+|X|^2)^{Ak/2}|\partial^\alpha F(X)| .
+                                                    \label{sunloc:growth}
+\end{align}
+Indeed use the localized Fourier expansion of
+Section~\ref{lim:schwartz}. Each one-variable wave with a
+fixed smooth cutoff costs \(C(1+|j_i|)^M\) at frequency index
+\(j_i\in\Z^3\). Integrating by parts \(M+5\) times per variable
+in a largest component supplies \((1+|j_i|)^{-M-5}\)
+up to a fixed factor. The position weight pays the product
+of fourth powers of one plus the distances of the localization
+centers from the origin. Both sums cost at most \(C^k\).
+These bounds hold also for the fixed-period continuum
+distributions by first taking \(n\to\infty\) on product tests.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{sunloc:theorem}]
+At each \(k\) the eventual bound \eqref{sunloc:growth} permits
+diagonal extraction on a countable dense set of Schwartz
+tests. Applying this to all \(k\) and the finite indices of
+the measured fields gives one subsequence converging on all
+joint tests. On tensor products the connected distributions
+are determined by the moment partition identities. These
+identities and \eqref{sunloc:growth} give their joint convergence
+as well.
+
+For tests supported in a fixed compact set use the single-tile
+bound \(e^{C h^3}\). Taylor expansion of \(G_{n,T}(s\tau)\)
+at zero is uniformly summable up to \(s=1\) when
+\(\|\tau\|_*<b_*\), by Cauchy's formula on a slightly larger
+circle. The radius may be chosen uniformly on compact subsets
+of an open finite-dimensional amplitude ball. The coefficients
+converge by the distributional limits, giving the asserted
+convergence of the analytic functions. For the logarithm use
+\[
+ |G_{n,T}(\tau)-1|\le e^{C h^3}
+                     \frac{\|\tau\|_*/b_*}{1-\|\tau\|_*/b_*}
+\]
+and decrease the ball at this fixed \(h\). The same argument
+from the fixed-period derivatives first extends convergence
+of the functions to the indicated open ball at that period
+by using \eqref{sunloc:pressure}.
+
+Approximation of physical translations by lattice translations,
+with the uniform bounds on compact tests, gives full translation
+invariance. The other stated symmetries are exact at the cutoff.
+For positive-time tests with compact support, the field arguments
+are in the open half on all sufficiently large tori at sufficiently
+fine mesh. By \eqref{sunloc:mirror} and disjoint contact
+additivity, the matrices with entries
+\(G_{n,T}(\tau_j+\tau_i^s)\), for time reflection \(s\), are
+positive semidefinite by the same conditional integration as
+in \eqref{sunloc:CS}. The inequalities pass to the limit for
+small amplitudes. Finite differences on the two sides followed
+by differentiation at zero give reflection positivity for the
+Schwinger polynomials, with the temporal sign of the current.
+\end{proof}
+
+This argument establishes compactness without a bound on
+correlation decay in the unbroken gauge sector. It does not
+infer clustering or uniqueness of the infinite-volume limit.

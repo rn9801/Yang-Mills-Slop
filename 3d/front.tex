@@ -2,17 +2,17 @@
 {\LARGE\bfseries\color{ink}Three-dimensional Yang--Mills theory\\[3pt]
 with a single fundamental Higgs field\par}
 \vspace{7pt}
-{\large\color{accent}A proposed interacting scaling limit and mass bound for $SU(2)$\par}
+{\large\color{accent}Scaling limits for $SU(N)$ and a proposed mass bound for $SU(2)$\par}
 \end{center}
 \vspace{5pt}
 
 \textbf{Status.} This is a research draft under mathematical audit.
 The proposed extension of the multiscale estimates to the Higgs field
 has not received independent verification. The proof is given in
-detail to make the claims checkable. The finite-dimensional tests
-address only individual identities.
+detail to make the claims checkable. The mass-gap question for $N>2$ remains open in this draft.
+The finite-dimensional tests address only individual identities.
 
-\para{Proposed result}
+\para{The fully broken case}
 Take the three-dimensional Wilson lattice gauge theory
 \eqref{setup:bare} with gauge group $SU(2)$, one complex doublet
 and a positive quartic coupling. Fix the dimensional gauge and
@@ -43,8 +43,8 @@ vacuum sector in the transfer-operator form
              =\min(1,\sqrt{8\lambda})
  \quad\text{at fixed }\lambda=\lambda_{\rm ph}/g_{\rm ph}^2 .
 \]
-Theorem~\ref{mass:thm} locates excited spectral support
-at zero spatial momentum in each of two color sectors.
+Theorem~\ref{mass:thm} locates spectral support
+at zero spatial momentum in two custodial sectors.
 \end{enumerate}
 
 \para{Why this regime}
@@ -53,10 +53,12 @@ sphere in the doublet. The angular Higgs variables can therefore
 be removed at the final scale, and every link direction acquires
 a restoring term. In $SU(N)$ with $N>2$ the stabilizer is
 $SU(N-1)$, and this proof would leave gauge directions without
-that term. We make no claim about them, or about the small-mass
-and critical regimes. The bound is on a specified physical
-sector. We do not assert universality under arbitrary changes
-of cutoff or a result about pure Yang--Mills theory.
+that term. The bound is on a specified physical sector. The analysis
+does not cover the small-mass and critical regimes, arbitrary
+changes of cutoff or pure Yang--Mills theory.
+
+\clearpage
+\input{sun_front}
 
 \clearpage
 \section*{How the argument is organized}
@@ -112,3 +114,21 @@ physical words. The nontriviality test
 in Section~\ref{int:section} compares successive stationary
 values and computes the separated mixed response in the
 original lattice normalization.
+
+\para{Testing the mechanism}
+Theorems~\ref{mass:thm} and~\ref{wick:thm} use reflected pairs
+and separated triples to study the energy scale and the possible
+description by local polynomials of ordinary free fields.
+Theorem~\ref{wick:thm} restricts that comparison to the stated
+finite Wick class. No scattering assertion is needed.
+
+\para{Which estimates change with the group}
+The higher-rank argument begins in Section~\ref{sunenergy:section}.
+The conditional block problem, mass subtraction and exact local
+marginals are treated in turn. The full-space subsequence argument
+starts in Section~\ref{sunloc:section}. For nontriviality at
+general rank, Lemma~\ref{sunng:pressure} bounds an absolute
+integral per unit volume and Section~\ref{sunng:tiles} turns
+the bound into an estimate for one observation. The additional
+short-distance analysis in Section~\ref{sunscale:section} uses
+a different comparison at intermediate meshes.

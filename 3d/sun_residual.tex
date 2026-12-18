@@ -1,0 +1,65 @@
+\section{The missing transverse directions}
+\label{sunres:section}
+
+The two detected spectral windows can coexist with states of much
+lower energy. We examine an obstruction to proving a lower bound
+by the quadratic method used for the doublet.
+
+At $h_x=r e$ the map $A\mapsto A e$ has kernel
+$\mathfrak h=\mathfrak{su}(q-1)$, of real dimension $q(q-2)$.
+For this paragraph choose $e$ as the last unit vector by a constant
+change of color frame. Every $A\in\mathfrak{su}(q)$ has an orthogonal
+decomposition
+\[
+  A=
+ \begin{pmatrix}C&0\\0&0\end{pmatrix}
+ +\begin{pmatrix}0&w\\-w^*&0\end{pmatrix}
+ +i u\begin{pmatrix}-(q-1)^{-1}I&0\\0&1\end{pmatrix}
+ \quad(C\in\mathfrak h,\ w\in\C^{q-1},\ u\in\R).
+\]
+Consequently $|A|^2=|C|^2+|w|^2+\alpha_q u^2$ and
+$|A e|^2=|w|^2+u^2$ in the chosen metrics, with
+$\alpha_q=q/(2(q-1))$. The diagonal direction is the one measured
+to first order by the phase current. At $q=2$ all gauge directions
+are massive at this order. For $q>2$, the missing directions
+remain after removing the scalar angles and also include transverse
+perturbations of nonzero curvature.
+
+\begin{lemma}\label{sunres:null}
+Let a translation-invariant twice differentiable action be stationary
+at the constant vacuum and invariant under local $SU(q)$.
+Suppose its Hessian has exponentially summable rows with all
+translation kernels taken on the cover. Its Fourier matrix at zero
+annihilates each constant $\mathfrak h$-valued link direction,
+including in the rows for other variables. Eliminating a uniformly
+invertible block of massive variables by stationary substitution
+preserves this zero.
+\end{lemma}
+
+\begin{proof}
+Apply an infinitesimal gauge transformation in $\mathfrak h$ to
+the stationary point and differentiate the vanishing first
+derivative. Only link entries vary. On Fourier transformation,
+with a possible overall sign and a choice of bond phases,
+\[
+ \widehat D(p)
+   \big((e^{ip_j}-1)C\big)_{j=1}^3=0
+                 \qquad(C\in\mathfrak h),
+\]
+where the argument is zero on all other components.
+Continuity at zero, with $p$ along a single coordinate axis,
+proves the assertion. In a Schur complement the two terms both
+annihilate the indicated direction at zero, since the entire
+original column vanishes there.
+\end{proof}
+
+For the Wilson quadratic action restricted to these directions,
+the positive transverse eigenvalue at nonzero momentum is
+$\sum_j|e^{ip_j}-1|^2$. It tends to zero even on transverse
+waves. Thus the lower bound of order $r^2$ used in the fully
+broken case cannot be obtained on this whole block by a regular
+local quadratic argument. This observation concerns the gauge
+variables. It does not prove the existence of a massless physical
+state. Section~\ref{sunir:section} gives a sufficient condition
+posed directly on a finite, positive integral for overcoming this
+obstruction.

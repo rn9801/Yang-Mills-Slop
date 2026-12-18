@@ -1,0 +1,549 @@
+\section{The block variables and energy for a fundamental multiplet}
+\label{sunenergy:section}
+
+We extend the ultraviolet construction of
+Sections~\ref{energy:predictor} and~\ref{energy:section} to
+$SU(q)$ with one fundamental field. Here $q\ge2$ is fixed.
+We use $q$ for the size of the matrices to leave $N$ available
+for the complementary map of Proposition~\ref{flat:prop}.
+The constants below can depend on $q$. A lower bound on the
+conditional precision in a block will use the tree and block
+noise. No lower bound on the mass of every gauge direction
+from the Higgs field is needed in this argument.
+
+\subsection{Wilson normalization and two color spaces}
+
+For matrices and for vectors, respectively, take the real inner
+products
+\[
+ (B,C)_{\rm M}=\tfrac12\Rea\Tr(B^\dagger C),\qquad
+ (v,w)_{\rm h}=\Rea(v^\dagger w),\qquad v,w\in\C^q .
+\]
+Use $|\cdot|$ for the resulting norms. The link Lie algebra
+$\mathfrak{su}(q)$ has its induced metric. Set
+$d_A=q^2-1$ and $d_h=2q$ for the real dimensions of the
+link logarithm and the field. With $D_{xy}h=U_{xy}h_y-h_x$
+and $W_x=\sqrt{2\lambda}(|h_x|^2-r^2)$, the classical action
+at zero sources, before the common $g^{-2}$, is
+\begin{equation}\label{sunenergy:action}
+ S_0=\frac q2\sum_p\left(1-\frac1q\Rea\Tr U_p\right)
+       +\frac12\sum_e |D_e h|^2+\frac12\sum_x W_x^2 .
+\end{equation}
+Each geometric bond and plaquette occurs once. The Wilson
+coefficient multiplying $1-q^{-1}\Rea\Tr U_p$ in the action
+including the coupling is $q/(2g^2)$.
+At $q=2$ the first column of a unit
+quaternion matrix gives the fundamental vector, and the two
+metrics agree with those of Section~\ref{setup:section}.
+The density and the phase current can be coupled as in
+\eqref{setup:classical}, using the real current
+$\operatorname{Im}(h_x^\dagger U_{xy}h_y)$ paired with one
+real component per direction at the bond midpoint. For $q=2$
+this is the component associated with the chosen complex structure.
+
+Define
+\[
+ c(U)=|U-I|,\qquad
+ k(U)=\frac{U-U^\dagger}{2}
+             -\frac{\Tr(U-U^\dagger)}{2q}I .
+\]
+Thus $c(U)^2=q-\Rea\Tr U$. The vector $k(U)$ is the real
+orthogonal projection of $U-I$ onto $\mathfrak{su}(q)$.
+It changes sign under inversion and is covariant under conjugation.
+For all group elements and for small Lie algebra elements one has
+\begin{equation}\label{sunenergy:chord}
+ \begin{gathered}
+ c(UV)\le c(U)+c(V),\qquad
+ 0\le c(U)^2-|k(U)|^2\le C_q c(U)^4,\\
+ k(e^A)=A+O_q(|A|^3),\qquad c(e^A)^2=|A|^2+O_q(|A|^4).
+ \end{gathered}
+\end{equation}
+Indeed the matrix norm is invariant under left and right
+unitaries. Put $D=U-I$. Its Hermitian part is $-D^\dagger D/2$.
+In $\det(I+D)=1$ all terms following $1+\Tr D$ are bounded
+in sum by $C_q|D|^2$, since $|D|\le\sqrt{2q}$. Thus the scalar
+skew-Hermitian part $i(\operatorname{Im}\Tr D)I/q$ is also
+$O_q(|D|^2)$. These two orthogonal parts are exactly the
+discarded components. The Taylor estimates follow from
+$A^\dagger=-A$ and $\Tr A=0$. Fix $\zeta_q>0$ sufficiently
+small that
+\[
+      c(U)\le\zeta_q\quad\Longrightarrow\quad
+             |k(U)|^2\ge\tfrac34 c(U)^2 .
+\]
+The use of a rank-dependent cutoff here matters. At
+$U=e^{2\pi i/q}I$ the projection is zero and
+$c(U)^2=q(1-\cos(2\pi/q))$ tends to zero as $q$ grows.
+
+The differential estimates use both
+\begin{equation}\label{sunenergy:transport}
+ |(U-I)v|\le\sqrt{2}\,c(U)|v|,\qquad
+ |(\Ad_U-I)B|\le 2\sqrt{2}\,c(U)|B| .
+\end{equation}
+They follow from $\|U-I\|_{\rm op}\le\sqrt{2}\,c(U)$ and
+insertion of a single changed factor on each side of $B$.
+Use the same estimates for a difference of two transporters by
+first multiplying by one inverse.
+
+In the free calculation tensor the gauge block with the identity on
+$\mathfrak{su}(q)$ and the scalar block with the identity on
+the real space underlying $\C^q$. In particular the fourth index
+of Section~\ref{flat:spaces} just labels the scalar block.
+Since the fourth momentum component there is zero, every exterior
+differential respects this splitting. The diagonal filters, the
+modified metrics and the maps in \eqref{flat:rows} respect it
+as well, including the separate factorizations on the next degree.
+All the free identities and bounds therefore apply, by working
+in real orthonormal bases separately in the two spaces. On an
+actual path use $\Ad_{U(\gamma)}$ in the first block and
+$U(\gamma)$ in the second. The two transports are orthogonal
+and their adjoints use reversed paths. No map between the two
+color spaces is used in this extension of the flat identities.
+
+\subsection{A projected matrix mean and its guard}
+
+Use the path means $K_{xz}$, $B_{y,x}$, the boxes $D_y$ and
+the weights $w_y$ of Section~\ref{energy:predictor} with matrix
+products and $K_{zx}=K_{xz}^\dagger$. For a matrix $B$ near
+$SU(q)$ set
+\begin{equation}\label{sunenergy:polar}
+ P(B)=B(B^\dagger B)^{-1/2},\qquad
+ \mathcal R(B)=P(B)
+       \exp\left\{-\frac1q\operatorname{Log}\det P(B)\right\}.
+\end{equation}
+Use the logarithm near one and the positive inverse square root.
+There is a $\tau_q>0$ such that whenever
+$\dist(B,SU(q))\le3\tau_q$ in the matrix norm, the spectrum
+of $B^\dagger B$ lies in $(1/2,2)$ and
+$|\det P(B)-1|<1/2$. This follows by continuity on a neighborhood
+of the compact group. On this tube $\mathcal R$ is real analytic,
+takes values in $SU(q)$ and fixes every group element. For
+$s,t\in SU(q)$,
+\[
+ \mathcal R(s B t^{-1})=s\mathcal R(B)t^{-1},\qquad
+ \mathcal R(B^\dagger)=\mathcal R(B)^{-1},\qquad
+ \mathcal R(\overline B)=\overline{\mathcal R(B)} .
+\]
+The first identity follows by unitary conjugation of the positive
+factor, and the second uses the polar decomposition of an invertible
+matrix and the inverse phase. The conjugation in the last identity
+is entrywise. The differential of $\mathcal R$ at $I$ is the
+orthogonal projection onto $\mathfrak{su}(q)$, by expanding
+both factors to first order. On the closed $\tau_q$ tube the map
+is Lipschitz with a fixed constant. Use the derivative bound
+along the segment between two arguments at distance at most
+$\tau_q$, and the group diameter for larger distances.
+
+At a coarse site $y$ use $\omega_{y,x}=\mathcal R(B_{y,x})$
+if every $B_{y,x}$ in $D_y$ belongs to the closed $\tau_q$
+tube. Otherwise use exactly the axial choice
+\eqref{energy:eligible}. The root matrix $B_{y,Ly}$ is an
+average of positive matrices $K_{Ly,z}K_{Ly,z}^\dagger$,
+including an identity term. Its polar projection is the identity
+on the projected branch. Hence $\omega_{y,Ly}=I$ on both branches.
+Use these same frames to form $X_x,X_{\rm av}$ on each coarse
+bond. Take $Q_{e'}=\mathcal R(X_{\rm av})$ when
+$\dist(X_{\rm av},SU(q))\le\tau_q$, and sample $X_x$ with
+weights $w_y(x)$ otherwise. The reversed bond uses the inverse of
+the actual choice. Keep \eqref{energy:scalar-predictor} in $\C^q$
+with the same radial projection of radius $\eta=L^{-3}$.
+
+The axial existence and pair estimates of Lemma~\ref{energy:axial}
+use only path counting, conjugation invariance and the triangle
+bound in \eqref{sunenergy:chord}. In particular eligible choices
+exist with the same $C_0$. Use the original independent tags,
+likelihoods and sharing convention. All decisions are measurable
+and their likelihoods relative to the fixed product laws are at
+most $C_L$. Left and right covariance of the matrix tests gives
+$\omega_{y,x}\mapsto s_{Ly}\omega_{y,x}s_x^{-1}$ under the
+fine gauges. Path reversal and the adjoint identity in
+\eqref{sunenergy:polar} give covariance under signed permutations,
+including reversal in law on the sample branch. The construction
+also commutes with a common scalar phase and with entrywise
+conjugation of both fields. The latter symmetry sends the phase
+current to its negative.
+
+\para{The conditional measure}
+Use probability Haar measure on links and real $2q$-dimensional
+Lebesgue measure on scalars. With $n_{e'}=c(V_{e'}Q_{e'}^{-1})$
+and $n_y=|H_y-P_y|$ the density of the conditional law is
+$Z_{\rm bl}^{-1}\exp(-\kappa\sum_i n_i^2/(2Lg^2))$. For the
+coarse bond and site sets $\mathcal E'$ and $\Lambda'$ its exact
+normalization is
+\begin{equation}\label{sunenergy:normal}
+ Z_{\rm bl}=
+ \left(\int_{SU(q)} e^{-\kappa c(V)^2/(2Lg^2)}\,\dd V
+                                      \right)^{|\mathcal E'|}
+       (2\pi Lg^2/\kappa)^{q|\Lambda'|}.
+\end{equation}
+Haar invariance and scalar translation remove all predictors,
+including the samples. Root-preserving tree elimination still has
+factor one, by Haar invariance on each neighboring link and the
+orthogonal change of its site field.
+
+In Lie coordinates orthonormal for $(\cdot,\cdot)_{\rm M}$ the
+probability Haar density near zero is
+\begin{equation}\label{sunenergy:haar}
+ j_{\rm H}(A)=\operatorname{Vol}_q^{-1}
+   \det_{\R}\left(\frac{1-e^{-\operatorname{ad}_A}}
+                            {\operatorname{ad}_A}\right),
+ \qquad
+ \operatorname{Vol}_q=\sqrt{\frac{q}{2^{q-1}}}
+                  \prod_{j=2}^q\frac{2\pi^j}{(j-1)!}.
+\end{equation}
+The quotient is given by its series. Left translation of the
+differential of the exponential gives
+$\int_0^1 e^{-s\operatorname{ad}_A}\,\dd s$, proving the
+Jacobian formula on a small injective chart. It is positive there
+and even by invariance under inversion. Its logarithm relative to
+its value at zero is $O_q(|A|^2)$.
+
+To compute the volume, project $SU(q)$ onto its first column.
+The fiber at the first unit vector $e_1$ is $SU(q-1)$.
+Its orthogonal complement in the Lie algebra consists of
+\begin{equation}\label{sunenergy:orbit}
+ B(a,v)=
+ \begin{pmatrix} ia&-v^\dagger\\v&-ia I_{q-1}/(q-1)\end{pmatrix},
+ \qquad
+ |B(a,v)|^2=|v|^2+\frac{q}{2(q-1)}a^2,\qquad
+ |B(a,v)e_1|^2=|v|^2+a^2 .
+\end{equation}
+Here $a\in\R$ and $v\in\C^{q-1}$. Thus the horizontal volume
+relative to the round sphere volume is $\sqrt{q/(2(q-1))}$.
+The same ratio holds everywhere by left translation. In a local
+section, subtracting the vertical parts from its tangent lifts
+leaves the volume determinant unchanged and splits it into the
+horizontal and fiber factors. Such sections exist by completing a
+nearby unit vector to a unitary frame and adjusting the last phase.
+Integrating gives
+$\operatorname{Vol}_q=\sqrt{q/(2(q-1))}
+ (2\pi^q/(q-1)!)\operatorname{Vol}_{q-1}$, starting with
+$\operatorname{Vol}_1=1$. In particular $j_{\rm H}(0)=1/(2\pi^2)$
+at $q=2$. Formula~\eqref{sunenergy:orbit} also gives, for any
+orthonormal Lie basis $(T_j)$ and any unit vector $e$,
+\begin{equation}\label{sunenergy:casimir}
+     \sum_j |T_j e|^2=2(q-1)+\frac{2(q-1)}q
+                  =\frac{2(q^2-1)}q .
+\end{equation}
+Indeed the vertical directions at $e_1$ contribute zero and
+transitivity reduces to that vector.
+
+\subsection{Transfer, local reserves and the conditional precision}
+
+\begin{proposition}\label{sunenergy:prop}
+With the preceding choices the conclusions of
+\eqref{energy:root}, Lemmas~\ref{energy:profiles},
+\ref{energy:axial}, \ref{energy:transfer} and
+\eqref{energy:relative}--\eqref{energy:small-box} hold for $SU(q)$.
+Use the same clips, selectors, block repetition for $W$, thresholds,
+orientation channels, trees and freezing prescriptions as in
+Section~\ref{energy:section}. With $k$ as above, \eqref{energy:rows}
+is an exact completion and Lemmas~\ref{energy:reserve},
+\ref{energy:gram}, \ref{energy:remainder} and the local jet
+conclusions of Section~\ref{energy:jets} hold. In particular the
+reserve is \eqref{energy:reserves} with all four terms, including
+the output lengths. These assertions are uniform in depth and
+period for fixed $q$, with the same order of choices of $L,W_0,g_*$.
+\end{proposition}
+
+\begin{proof}
+\para{Analytic branch}
+If every link logarithm in a predictor patch has size at most
+$c_{q,J}/L$, the triangle bound puts all path products within
+$C_J c_{q,J}$ of the identity. Their means and then their polar
+projections satisfy the corresponding bounds, by the Lipschitz
+estimate. Choose $c_{q,J}$ small enough that both guards are
+passed with distances at most $\tau_q/2$. The same conclusion
+holds in any gauge in which the patch has such a description.
+The real analytic formulas have holomorphic germs in the
+complexified real coordinates. For example in $B^\dagger$ one
+continues the real-coordinate formula, replacing adjoints of
+path products by reversed paths before complexification. No
+antiholomorphic operation is applied to the complex parameters.
+All fixed derivatives on a smaller chart are bounded at fixed
+$q,L$.
+
+The first variations of the path means at flat links are
+averages of Lie algebra path sums, so both projections act on
+them by the identity. The frame contribution at the two ends is
+$-\psi_y+\psi_z$ for $\psi$ in \eqref{energy:root}, with row
+sum at most $CL$. The scalar frame derivative multiplies $h=0$.
+This gives \eqref{energy:root} on both blocks, including its
+gradient identity by root covariance. For the smooth profiles,
+the linear frame on constant links is $(x-Ly)\cdot A$.
+Its weighted mean is zero, and the differentiated endpoint
+difference on a smooth profile therefore uses a second spatial
+difference. The bond logarithm on constant inputs changes sign
+under inversion of all three axes by the adjoint rule. Its
+quadratic constant term vanishes. The mixed scalar term on constants
+vanishes by the same first moment of the frame. These facts give
+the two $O_L(\theta^3)$ estimates of Lemma~\ref{energy:profiles}
+by its midpoint Taylor argument.
+
+\para{Alignment at arbitrary fields}
+Choose the common axial gauge $a_x$ on $\mathcal B$ as in
+\eqref{energy:alignment}. Let
+$B_x^a=a_{Ly} B_{y,x} a_x^{-1}$ and
+$K_{\rm av}=|D_y|^{-1}\sum_{z\in D_y}K^a_{Ly,z}$.
+Each path mean is a contraction in matrix operator norm.
+Consequently
+\[
+ \frac1{|D_y|}\sum_x |B_x^a-K_{\rm av}|
+ \le\frac1{|D_y|^2}\sum_{x,z}|K^a_{zx}-I|
+ \le C L^{-2}\sum_{e\subset D_y} c(U_e^a)
+ \le C L^{-1}\sum_{p\subset\mathcal B} c(U_p).
+\]
+On the projected branch choose $x_0$ minimizing
+$|B_x^a-K_{\rm av}|$ and put
+$d_y=a_{Ly}^{-1}\mathcal R(B_{x_0}^a)$.
+The mean distance between $B_x^a$ and $B_{x_0}^a$ costs at most
+twice the preceding bound. Lipschitz continuity on the tube now
+gives \eqref{energy:alignment}. This avoids projecting
+$K_{\rm av}$, which could be singular. On the sampled branch
+the edge differences of $\omega_{y,x}a_x^{-1}$ are controlled
+by the two axial gauges, by the triangle inequality. Averaging
+over pairs using \eqref{energy:path-pair} and choosing one
+frame value at most the mean distance from the others gives the
+same estimate.
+
+Thus for a bond $(y,z)$ the quantity
+$D_0=\sum_x w_y(x)|X_x-d_y d_z^{-1}|$ is at most
+$C L^{-1}\sum_{\mathcal B}s_p$, by the two endpoint bounds
+and the at most $L$ uses of each edge in the straight paths.
+The projected predictor differs from $d_y d_z^{-1}$ by at most
+$C D_0$ by Lipschitz continuity. On a failed bond guard,
+$D_0>\tau_q$ since $|X_{\rm av}-d_y d_z^{-1}|\le D_0$.
+Every sample then has distance at most
+$(\sqrt{2q}/\tau_q)D_0$ from $d_y d_z^{-1}$.
+In both cases $\sum_x w_y(x)|X_x-Q_{e'}|\le C D_0$.
+Multiplying around a coarse plaquette and inserting the actual
+noise gives the curvature part of \eqref{energy:growth}.
+
+The radial projection is equivariant and nonexpanding.
+For the gradient insert the shared frames at the two ends and
+use \eqref{sunenergy:transport}. This gives
+\[
+ |V_{e'} H_z-H_y|
+ \le n_y+n_z+C L\eta n_{e'}+
+      C L^{-1}\sum_{\mathcal B}s_e+C\eta\sum_{\mathcal B}s_p .
+\]
+For the potential put $u_x=\omega_{y,x}\widehat h_x$. The weighted
+variance is bounded by
+$\eta\sum_{x,z}w_y(x)w_y(z)|u_x-u_z|$ as before.
+Replacing the two frames by $d_y a_x,d_y a_z$ costs at most
+$C\eta L^{-1}\sum s_p$ in the pair average. The edge difference
+of $a_x\widehat h_x$ costs $s_e+C\eta c(U_e^a)$.
+The pair estimate therefore bounds the average by
+$C L^{-2}\sum s_e+C\eta L^{-1}\sum s_p$.
+Multiplication by $L^2\eta$ and addition of the mean site
+length and noise terms yield
+\[
+ s'_y\le C\left(L^{-1}\sum_{\mathcal B}s_x+
+      \eta\sum_{\mathcal B}s_e+L\eta^2\sum_{\mathcal B}s_p+
+                       L\eta n_y+n_y^2\right).
+\]
+Here $r\le\eta$ makes the cap nonincreasing for the absolute
+site defect. This proves the transfer with constants independent
+of $L$. On the internal tree slice the path between roots
+through a crossing link has actual product $U_e$.
+Using the aligned frames at the roots, where $\omega_{y,Ly}=I$,
+costs at most $|D_y|$ times the average bound. Comparison with
+that path gives \eqref{energy:relative}. At small defects the
+fixed-root axial bound puts all predictor paths in the interior
+of their guards. Transport to the root and comparison with
+the scalar average by \eqref{sunenergy:transport} prove
+\eqref{energy:small-box}, with the cap inactive.
+
+\para{The six rows}
+The direct length on a plaquette or bond noise is always the
+chord. Use its projection $k$ only in the vector entries.
+The selector bound $m_i|e_{1,i}|\le Ct$ follows from
+$|k|\le c$, orthogonality and the same exponential sums.
+Thus \eqref{energy:target} holds, with $C$ independent of $L$.
+The six-row identity \eqref{energy:rows} follows by expansion
+in the real inner products, since the adjoints use the actual
+reversed transports and the site target remains $W'_{\pi x}/L^2$
+on regular outputs. In particular the defect $E_d$ keeps the
+full transported isometry error. The local bound uses the
+same fixed internal tree slice as Lemma~\ref{energy:reserve}.
+
+Take $g_*$ small enough that $t'<\zeta_q$ at every step.
+The direct fine and noise lower bounds in that lemma use only
+$|k|\le c$. Missing second rows have total loss at most
+$C L^{-3/2}t\sum_{i\in A_f:s_i>t}s_i$ by the column sum and
+the same witness count $C(1+\log(s_i/t))^3\le C' s_i/t$.
+Hence the fine and noise estimates retain their original powers
+of $L$. In the first component of $E_c$ use
+$\gamma=\min(1,t'/s'_i)$ as in that proof. At $s'_i\le t'$
+the only possible loss is $C(t')^4/L$ by
+\eqref{sunenergy:chord}. On gauge outputs
+$t'<s'_i\le\zeta_q$ the lower bound on $|k|^2$ and
+$\gamma-\gamma^2/2\ge\gamma/2$ leave at least
+$(3d_*/8-b_0)t's'_i/L$. The two scalar types obey the same
+bound on their entire large range. For $s'_i>\zeta_q$ on a
+plaquette pay $(1+b_0)t's'_i/L$ from the affected-patch estimate.
+This replaces the auxiliary split at one in the proof, without
+changing any of the actual thresholds.
+
+In detail take $T=t g^{-\nu/4}$ as in that proof. On an unaffected
+patch the output lengths are bounded by $C_L T<\zeta_q$.
+In a common axial gauge the logarithms are $O_L(R'T)$ and both
+scalar fields are $O_L(r+\sqrt T)$. Since the differential
+\eqref{energy:root} is unchanged, \eqref{energy:flat-mismatch}
+holds in each color independently. A change of a path of length
+$l$ costs $C_L l R'T$ in either representation by
+\eqref{sunenergy:transport}. The gauge linearization errors are
+$O_L((R'T)^2)$ and the scalar transport errors are at most
+$C_L R'T(r+\sqrt T)$. The site term uses the difference
+of the two squared norms at $h_x,\bar H_x$, where
+$|h_x-\bar H_x|\le C_L T$. Summing the path moments, keeping
+the discarded tails and applying the target bounds gives
+\eqref{energy:unaffected} for $E_m,E_d$. The second estimate
+uses the full free isometry on arbitrary rows, including clipped
+ones.
+
+Every plaquette requiring the extra payment is affected. In the
+fine part of $E_m$ use the row sum $C L^{-3/2}$ of $\widehat M_f$
+and then the column bound of the input row map. For the output
+part and the extra payment the prefactor is at most $Ct/\sqrt L$.
+Sum first the columns of the output row map on the affected
+anchors and then use \eqref{energy:growth} and bounded overlap
+of the comparison boxes. This gives $C L^{-3/2}t$ per unit
+of fine length and at most $Ct$ per unit of $n_i+n_i^2$,
+including the direct noise part by the row bound on $\widehat M_n$.
+The other inputs and $E_d$ cost $C_L t^2$ per affected anchor,
+as in \eqref{energy:affected}. Thus that inequality holds with
+constants in the first two terms independent of $L,W_0$.
+One can first absorb the fine cost by choosing $L$, then the
+linear noise cost by choosing $W_0$, and finally the quadratic
+noise cost by making $g_*$ small. The count of affected anchors
+costs $C_L(R')^3 t^2$ per input exceeding $T$, which is
+$o(tT)$, and the unaffected errors cost $o(t^2)$ per seed.
+The rest of the summation in Lemma~\ref{energy:reserve} gives
+\eqref{energy:reserves}, including the flag cost from incident
+output lengths. The tail \eqref{energy:frozen-integral} is
+integrable in dimension $2q$ since its radial density grows
+only as the power $2q-1$.
+
+\para{Conditional squares}
+Use the same selected rows \eqref{energy:affine-formula} in
+local coordinates $U_e=e^{\alpha_e}\bar V_e$,
+$h_x=\bar H_x+\beta_x$. In particular the scalar block in
+the affine matrix uses the copied transports. The actual
+gradient contains the additional term
+\[
+   (e^{\alpha_e}-I)\bar V_e(\bar H_z+\beta_z)
+       \qquad(e=(x,z)).
+\]
+On the regular tube it costs $C_Lt(r+\sqrt t)$, by
+\eqref{sunenergy:transport}. The frame change in the scalar
+predictor has the same bound by the uniform derivative on
+its analytic branch. These terms are retained in the exact
+remainder. Thus the affine matrix has separate gauge and
+scalar columns even when $\bar H$ is nonzero. Under the
+residual gauges, $\alpha_e$ transforms by conjugation at its
+initial block, $\beta_x$ by the fundamental action. Both
+are orthogonal and preserve the bounded extensions. Reversal
+of a link gives exactly $-\Ad_{\bar V_e^{-1}}\alpha_e$.
+The reversed gauge noise is
+$k(V_{e'}^{-1}Q_{e'})=-\Ad_{V_{e'}^{-1}}k(V_{e'}Q_{e'}^{-1})$.
+The same identity applies to its derivative with $V$ held fixed.
+
+In a fixed-size axial patch, the copied curvature and copied
+gradient are $O_L(t)$ and the scalar noise at zero displacement
+is $O_L(t)$ by comparison of neighboring transported coarse
+scalars. This gives the $f$ estimate of Lemma~\ref{energy:gram}
+including the frozen extensions. The weighted row and column
+bounds follow from the same transported $\ell$ rows and local
+predictor derivatives. For the lower bound extend by zero on
+the inactive and tree coordinates. Each direct and noise
+derivative differs in the patch by $O_L(t)$ from its flat
+version, using the negative of \eqref{energy:root} for the
+noise before its normalization. The local inequalities in
+Proposition~\ref{flat:gap} apply separately to all real
+components, with the rows meeting these columns selected.
+Summing the squares gives
+$\|a\|_2^2\le C_L\|\mathscr L a\|_2^2+C_Lt^2\|a\|_2^2$.
+This proves the conditional bounds, including the compressions,
+with no division by $|h|$ or by a singular value of
+$A\mapsto Ah$.
+
+For the remainder, changing an $\ell$ transport of length $l$
+costs $C_L l t$ multiplying a regular defect of order $t$.
+The gauge vectors have quadratic Taylor errors, and the
+scalar errors were bounded above. Thus the differences of
+the selected half-squares are $O_L(t^2(r+\sqrt t))$ and the
+chord losses are $O_L(t^4)$. The potential difference is
+still given by the real polarization identity of
+Lemma~\ref{energy:remainder}. For $E_m,E_d$ use the unaffected
+estimates with $T=C_Lt$, and for $E_p$ the same path comparison
+after $N\mathcal J'D'=0$. This proves \eqref{energy:error}
+and the stated absolute bounds on the enlarged tube. At the
+flat origin the exact and affine vectors have identical linear
+terms. The discarded chord terms have degree at least four,
+so the free identities and the path tails give the quadratic
+jet bound of Section~\ref{energy:jets}. On constant scalar
+inputs with $V=I,a=0$ the potential satisfies
+$W_x=W'_{\pi x}/L^2$. Its sole possible displacement force
+comes from the same site mismatch and is proportional to
+$W'_y H$, of degree three in the remaining arguments. This
+gives the constant-field and cubic-force conclusions there.
+\end{proof}
+
+\subsection{Open face variables and the stabilizer}
+
+There are two distinct roles of the stabilizer. First one needs
+the vanishing of a derivative with respect to a single independent
+face at constant site arguments, before identifying that face
+with any curvature. The additional conjugation symmetry is useful
+here.
+
+\begin{lemma}\label{sunenergy:face}
+Let a real polynomial of independent Lie algebra face variables,
+site vectors in one common frame and $\rho$ be invariant under
+simultaneous $SU(q)$ action, common scalar phase and simultaneous
+entrywise conjugation. At $F=0$ and all $h_x=H$, each face derivative
+is zero and each real site gradient lies in $\R H$. For a homogeneous
+polynomial of degree $d\ge2$ in weights $1,1,2$, on the shell
+$\rho=|H|^2$ the site gradient has the form
+$c_x |H|^{d-2}H$ for even $d$ and vanishes for odd $d$.
+\end{lemma}
+\begin{proof}
+The first two symmetries act together as $U(q)$ on the vectors
+and by its conjugation on the faces. At $H=0$ the fixed vector
+space is zero and any fixed Lie matrix would be scalar and
+traceless. Otherwise rotate $H$ to $|H|e_1$. The group fixing it
+contains $\diag(1,U(q-1))$. Its fixed vector space is the
+first complex line. Its fixed Lie matrices have the form
+$i\diag(a,b I_{q-1})$ with $a+(q-1)b=0$, as follows by testing
+diagonal phases and permutations on the last $q-1$ coordinates.
+At this real $H$ entrywise conjugation fixes just the real line
+among the vectors and negates every one of the indicated Lie
+matrices. Apply these statements to each gradient using the real
+invariant inner products, and rotate back. Scaling on the shell
+gives the asserted power. At zero faces the scalar sign symmetry
+permits only even scalar degree, and $\rho$ has even weight.
+This proves the odd-degree assertion.
+\end{proof}
+
+For example the real expression $-iH^\dagger F H$ would have
+an allowed nonzero face derivative under the unitary symmetries
+alone. It changes sign under simultaneous conjugation. At zero
+sources this extra symmetry is preserved by the action, projected
+predictor, tests and measures above, and can be imposed on local
+representatives by averaging.
+
+The second role concerns the terminal mass. For $q>2$ the subgroup
+of $SU(q)$ fixing $e_1$ is $SU(q-1)$. The quadratic link term from
+the scalar gradient at $h=r e_1$ involves $r A e_1$ and vanishes
+on its Lie algebra. For instance set all links in one direction
+equal to $\exp(sB)$ with $B$ in this stabilizer algebra and all
+others equal to $I$. Every plaquette, gradient and potential
+defect vanishes at constant $h=r e_1$. On a torus these links
+can have nontrivial holonomy even for arbitrarily small $s$.
+Every contractible patch is gauge equivalent to the constant
+vacuum there. Hence local gauge-invariant classical corrections
+on such patches cannot supply the missing curvature-free
+quadratic bound either. The conditional gap proved above does
+not give the full terminal coercivity \eqref{ir:coerc} for
+these additional directions.

@@ -4,11 +4,11 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,xcolor,microtype,fancyhdr,enumitem,booktabs,mathrsfs}
 \definecolor{ink}{HTML}{162D46}
 \definecolor{accent}{HTML}{006560}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={The three-dimensional SU(2) Higgs scaling problem}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Three-dimensional SU(N) Yang--Mills theory with one fundamental Higgs field}]{hyperref}
 \setcounter{tocdepth}{2}
 \setcounter{secnumdepth}{3}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink}Three-dimensional $SU(2)$ Yang--Mills--Higgs theory}
+\fancyhead[L]{\small\color{ink}Three-dimensional $SU(N)$ Yang--Mills--Higgs theory}
 \fancyhead[R]{\small\color{accent}Research draft}
 \fancyfoot[C]{\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4.25pt}
@@ -47,7 +47,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
-\newcommand{\readchapter}[1]{\IfFileExists{#1.tex}{\input{#1}\clearpage}{}}
+\newcommand{\readchapter}[1]{\input{#1}\clearpage}
 \begin{document}
 \readchapter{front}
 \tableofcontents\clearpage
@@ -64,7 +64,7 @@
 \readchapter{gas}
 \readchapter{matching}
 \readchapter{iteration}
-\part{The continuum theory}
+\part{The fully broken group and the continuum theory}
 \readchapter{infrared}
 \readchapter{rate}
 \readchapter{sharp_hessian}
@@ -77,6 +77,21 @@
 \readchapter{mass}
 \readchapter{triangle}
 \readchapter{wick}
-\readchapter{checks}
+\part{One fundamental multiplet for general rank}
+\readchapter{sun_energy}
+\readchapter{sun_formal}
+\readchapter{sun_gas}
+\readchapter{sun_local}
+\readchapter{sun_rotation}
+\part{Testing nontriviality without a gap assumption}
+\readchapter{sun_nongaussian}
+\readchapter{sun_current}
+\readchapter{sun_scalar}
+\readchapter{sun_uvcurrent}
+\readchapter{sun_wick}
+\readchapter{sun_spectrum}
+\part{The remaining mass-gap problem}
+\readchapter{sun_residual}
+\readchapter{sun_terminal}
 \readchapter{references}
 \end{document}

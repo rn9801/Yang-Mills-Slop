@@ -1,0 +1,418 @@
+\section{Excluding local free-field polynomials without a gap}
+\label{sunwick:section}
+
+The nonzero scalar cubic of Theorem~\ref{sunng:theorem}
+can be used for a stronger test of the dynamics. We give
+a version of the free-field exclusion of Theorem~\ref{wick:thm}
+that requires no information about the bottom of the positive
+spectrum. In particular there is no threshold assumption on
+the masses that can occur in a Wick representation.
+
+\begin{theorem}\label{sunwick:theorem}
+Fix \(q\ge2\) and \(\lambda>0\). For every sufficiently small
+positive \(g_*\) the separated scalar correlations of any
+subsequence of Theorem~\ref{sunloc:theorem} cannot be represented
+by pointwise local Wick polynomials in finitely many independent
+free scalar and massive Proca fields and their finite derivatives,
+with the reflection conventions of Theorem~\ref{wick:thm}.
+The constituent masses, coefficients, number of species and
+degrees can be chosen separately at each coupling. Scalar
+constituents of mass zero and arbitrary contact prescriptions
+are allowed.
+\end{theorem}
+
+We vary the three side lengths of a triangle independently.
+After averaging over orientations, each Wick contraction missing
+an edge is polynomial in that missing length, with a degree
+bound supplied by the ultraviolet distribution order. Finite
+differences remove all these contractions at once. A remaining
+Wick contraction must use a nonlinear part of the observation
+at all three vertices. A reflected two-point estimate controls
+the total size of those parts. The bulk cubic of the scalar
+potential survives the finite differences.
+
+\subsection{A high power of the Klein--Gordon operator}
+
+Use \(y=rX\), \(g=g_*\), \(r=g^\nu\), and in this section set
+\[
+ \alpha=\sqrt{8\lambda},\qquad
+ \mathcal L_\alpha=-\Delta_y+\alpha^2,\qquad
+ \mathsf O(F)=g r^{3/2} O(F(r\,\cdot\,)),\qquad
+ \delta'_g=g^{4/5}/r .
+\]
+Thus \(\mathsf O(F)=(g/\sqrt r)O(f)\) with \(f\) of
+Theorem~\ref{sunng:theorem}. Write \(\widehat S_k^c\) for the
+connected correlations of these normalized observations in
+the \(y\) coordinates. For a compactly supported smooth
+positive-time test \(F\), let \(v(F)\) be the centered class
+of this observable in the reflection form. We have
+\begin{align}
+  \|v(F)\|^2 &\le C_F,\qquad
+  \|v(\mathcal L_\alpha^D F)\|^2\le C_F\delta'_g ,
+                       &D&=\lceil 4/\nu\rceil,       \label{sunwick:pair}\\
+  \|v(F_\tau)\|^2 &\le C_{g,F}\tau^{-2A},
+          & F_\tau(y)&=\tau^{-3}F(y/\tau),\quad 0<\tau<1 ,
+                                                       \label{sunwick:uv}
+\end{align}
+with \(A=M+3\) and \(M=K+10\). The first bound is
+\eqref{sunng:pair}, using reflected separated supports.
+The last follows from \eqref{sunloc:product} at fixed \(g\)
+by subdivision on the bounded physical support. We only
+need the middle estimate for any fixed smooth \(F\). The
+power \(D\) permits small errors in the terminal approximation
+of the radial propagator.
+
+\begin{lemma}\label{sunwick:kg}
+For any fixed smooth compact profiles \(F,H\) with disjoint
+supports,
+\[
+          |\widehat S^c_2(\mathcal L_\alpha^D F,H)|
+                                      \le C_{F,H}\delta'_g .
+\]
+\end{lemma}
+\begin{proof}
+At the terminal level use \(K_r,b_i,U_i,V_i\) as in
+Section~\ref{sunng:response}, writing \(b(F)\) for the mixed
+vector of \(f(X)=r^2 F(rX)\). Extend their translation
+formulas on smooth inputs to all \(y\) by using the same
+relative displacements, scaled by \(r\). Thus with
+\([F]_r(x)=F(rx)\) and periodization understood there are
+commuting constant-coefficient operators \(\mathcal K_g\)
+and \(\mathcal B_g^{\rm rad}\) on profiles such that
+\[
+ K_r [F]_r=r^2[\mathcal K_g F]_r,\qquad
+ b(F)=r^3[\mathcal B_g^{\rm rad} F]_r .
+\]
+Dependence on the cutoff and period is suppressed. These
+operators are finite sums of translations and, in the second
+one, also derivatives of bounded order followed by translations.
+Indeed use the translation-invariant Hessian, and for the
+second equation sum the differentiated source formulas
+at all their offsets relative to the remaining site slot.
+The scalar sign leaves at least one factor \(r\) after one
+scalar derivative, and \(r^2\) is from the test. Both
+operators have range \(O(r B)\) in \(y\), with \(B\) from
+\eqref{sunng:lengths} and the paragraph following it.
+
+Set \(\mathcal E_g=\mathcal K_g-\mathcal L_\alpha\).
+For each fixed \(j\ge0\),
+\[
+  \|\mathcal E_g F\|_{C^j}\le C_j r^{1/2}\|F\|_{C^{j+3}},\qquad
+  \|\mathcal B_g^{\rm rad}F\|_{C^j}
+                    \le \mathcal P\|F\|_{C^{j+M}} .
+\]
+For the first estimate use the moments in the proof of
+\eqref{sunng:comp}. Taylor expansion of the free term
+through second order and of the degree-four term through
+constant order costs at most \(\mathcal P r\) after dividing
+by \(r^2\), apart from a cutoff error
+\(O(r^{-2}\mathcal P e^{-c b})\). Higher degrees give at
+least this gain. Derivatives in \(y\) commute with the
+finite formulas. The second estimate follows from the
+local coefficient bounds with the powers of \(r\) already
+extracted. Arbitrarily high fixed derivatives of a given
+smooth profile can be used to estimate these translations.
+The actual source directions in the integral use only
+the finite norm of Section~\ref{sunloc:section}.
+
+The identity
+\[
+  \mathcal L_\alpha^D
+     =\mathcal K_g\sum_{j=0}^{D-1}
+          \mathcal L_\alpha^{D-1-j}(-\mathcal E_g)^j
+                                     +(-\mathcal E_g)^D
+\]
+suggests the trial response
+\[
+ U_{\rm loc}=-r\left[
+        \mathcal B_g^{\rm rad}\sum_{j=0}^{D-1}
+          \mathcal L_\alpha^{D-1-j}(-\mathcal E_g)^j F
+                                                       \right]_r .
+\]
+It has support within \(C D r B=o(1)\) in \(y\) of
+\(\operatorname{supp} F\). The residual is
+\[
+ \|K_r U_{\rm loc}+b(\mathcal L_\alpha^D F)\|_2
+     =r^3\|[\mathcal B_g^{\rm rad}(-\mathcal E_g)^D F]_r\|_2
+     \le C_F\mathcal P r^{3/2+D/2}.
+\]
+Here at most \(C_F r^{-3}\) sites are sampled.
+By \eqref{sunng:stationary} and the lower bound on \(K_r\),
+the response \(U_i\) for \(\mathcal L_\alpha^D F\) differs
+from this trial by at most
+\(C_F\mathcal P r^{-1/2+D/2}+C r^{-2}e^{-c b}\) in
+Euclidean norm. Also \(\|b(H)\|_2\le C_H\mathcal P r^{3/2}\).
+Its pairing with \(U_{\rm loc}\) is zero for small \(g\)
+by separation. The direct mixed second source derivative
+is zero for the same reason. Contracting with the second
+direction as in \eqref{sunng:tree2} shows that the deterministic
+answer divided by \(r\) is bounded by
+\(C_{F,H}\mathcal P r^{D/2}\) plus an exponentially small
+cutoff error. Since \(r^{D/2}\le g^2\), this is smaller than
+\(C_{F,H}\delta'_g\). Finally \eqref{sunng:target} and the
+pair cumulant identity cost at most \(C_{F,H}g^{4/5}/r\)
+in the normalized answer, uniformly before passage to the
+subsequence.
+\end{proof}
+
+Apply the lemma with \(H\) the reflection of
+\(\mathcal L_\alpha^D F\), including conjugation. This proves
+\eqref{sunwick:pair}.
+
+\subsection{Wick coefficients without a spectral threshold}
+
+Suppose a Wick representation as in Theorem~\ref{sunwick:theorem}
+exists for the centered scalar. Use
+Sections~\ref{wick:polynomials}--\ref{wick:uniform} with
+\eqref{sunwick:uv} replacing \eqref{wick:uv}. We detail
+which results apply. The reflected positive form is
+\eqref{wick:gram}. Discard identically zero on-shell tensors.
+The proof of \eqref{wick:degree} uses only the ultraviolet
+upper bound, positivity and polynomial reduction. In particular
+it applies with no restriction \eqref{wick:threshold}. Every
+nonzero tuple has length \(k\le 2A\) and its reduced projected
+row has degree at most \(3A\). Use the coefficient norms
+\(a_{\mathbf a}\) following \eqref{wick:slot}, which are
+uniform even for vector constituent masses near zero.
+Then
+\begin{equation}\label{sunwick:many}
+       \sum_{2\le k\le2A}\ \sum_{|\mathbf a|=k}
+            e^{-C\sum_j m_j} a_{\mathbf a}^2\le C\delta'_g.
+\end{equation}
+Indeed choose the product momentum boxes in the proof of
+\eqref{wick:many} so that the total squared invariant mass
+is at least \(\alpha^2+1\). In the transform on these boxes
+the multiplier from \(\mathcal L_\alpha^D\) has modulus
+\[
+       \left|\alpha^2+\left|\sum p_j\right|^2
+                                   -\left(\sum E_j\right)^2\right|^D
+              \ge1 .
+\]
+The same positive-time bump and the product of the slot
+estimates \eqref{wick:slot} prove \eqref{sunwick:many}
+by \eqref{sunwick:pair}.
+
+Consider a triangle with vertices \(y_1,y_2,y_3\) and lengths
+\[
+       d_1=|y_2-y_3|,\quad d_2=|y_3-y_1|,\quad d_3=|y_1-y_2|.
+\]
+On the open set \(d_i>C_1\), with \(C_1\) sufficiently large
+and fixed, the sum of all connected Wick contractions with
+at least one line on \emph{each} of the three edges has
+pointwise absolute bound
+\begin{equation}\label{sunwick:complete}
+                              C(\delta'_g)^{3/2}.
+\end{equation}
+Every vertex in such a contraction has order at least two.
+Use the line estimate \eqref{wick:lines}, which there was
+proved pointwise before smearing. For \(C_1\) large the
+kernel decay on each line pays for its mass polynomial and
+the two endpoint weights of \eqref{sunwick:many}. No further
+exponential decay is used. Bundle the species along each
+edge and bound the sum of the three arrays by the product
+of their Euclidean norms, as after \eqref{wick:lines}. This
+gives \eqref{sunwick:complete}, uniformly in the number of
+free constituents.
+
+
+\subsection{A test supported on separated triangles}
+
+Fix an integer \(p>100(A+1)^2\). Take a smooth nonnegative
+bump \(\psi\) of integral one supported in \((0,1)\), and put
+\[
+       \eta(s)=\sum_{j=0}^p(-1)^j\binom pj\psi(s-j).
+\]
+Its integrals against all polynomials of degree less than
+\(p\) vanish by the finite difference identity. Let
+\(\gamma\) be a smooth nonnegative compact bump on \(\R^3\)
+of integral one. For a large number \(D_0\) use the joint
+test
+\begin{equation}\label{sunwick:probe}
+ \Psi_{D_0}(y_1,y_2,y_3)=
+ \frac{\gamma(y_1)}{8\pi^2 d_1d_2d_3}
+                         \prod_{i=1}^3 \eta(d_i-D_0).
+\end{equation}
+It is extended by zero at coincidences. We require
+\(D_0>C_1+2p+4\), so the support is compact, away from
+every coincidence and entirely within the strict triangle
+region. Integrating any translation-invariant kernel there
+against this test takes its average over orientations
+at each fixed set of lengths, then integrates over the three
+lengths with product weight \(\prod_i\eta(d_i-D_0)\).
+In fact in polar coordinates for the two vectors from
+\(y_1\) the angular measure gives \(4\pi\cdot2\pi\) times
+the differential of their angle cosine. Its absolute
+derivative in \(d_1\) is \(d_1/(d_2 d_3)\). Together with
+the two radial Jacobians this gives the denominator in
+\eqref{sunwick:probe}. The orientation average is Haar
+probability over proper rotations of the triangle. This
+description also applies when the kernel itself lacks
+rotation symmetry.
+
+We claim that every connected Wick contraction missing one
+edge has zero integral against \eqref{sunwick:probe}.
+To prove it, take the absent edge to have length \(d_1\).
+The contraction is a finite sum of functions of \(d_2,d_3\)
+times polynomials in the two unit vectors from \(y_1\).
+Indeed it uses only the scalar kernels on these two edges
+and their finite derivatives, with constant tensors. Such
+a derivative of order \(j\) gives a polynomial of degree
+at most \(j\) in the direction, by differentiating the
+radius and the unit vector. For each free-field slot the
+effective differential order is at most \(3A+1\), by the
+reduction of \eqref{wick:lines}. There are at most \(6A\)
+slots across the three vertices. Longitudinal or equation
+of motion contacts do not enter this open set.
+
+The orientation average is therefore polynomial in the
+cosine
+\[
+                     \frac{d_2^2+d_3^2-d_1^2}{2d_2d_3}
+\]
+of degree at most \(6A(3A+1)\), with coefficients depending
+on \(d_2,d_3\). To see this, condition on the first unit
+vector and decompose the second into the cosine times
+the first plus the sine times a uniform unit vector in
+the perpendicular plane. Odd powers of the perpendicular
+vector average to zero, and even powers of the sine are
+polynomial in the cosine. This proves the bound. The
+degree in the missing length \(d_1\) is less than \(p\).
+The interval of integration in this length contains the
+entire support of \(\eta(d_1-D_0)\) for each of the other
+two lengths in their supports. Its integral is zero.
+The same reasoning applies to either other missing edge,
+using the corresponding common vertex as reference for
+the uniform orientation average. By \eqref{sunwick:complete}
+a Wick representation consequently requires
+\begin{equation}\label{sunwick:upper}
+         |\widehat S_3^c(\Psi_{D_0})|
+                         \le C_{D_0}(\delta'_g)^{3/2}.
+\end{equation}
+
+\subsection{The response of the bulk vertex}
+
+Set \(G_\alpha(x)=e^{-\alpha|x|}/(4\pi |x|)\) and define
+\[
+ I_\alpha(y_1,y_2,y_3)
+       =\int_{\R^3}\prod_{i=1}^3G_\alpha(z-y_i)\,\dd^3z .
+\]
+On smooth joint tests \(\Psi\) of fixed compact support
+away from all coincidences, Theorem~\ref{sunng:theorem}
+gives
+\begin{align}
+ \frac{\sqrt r}{g}\widehat S_3^c(\Psi)
+   =\int \Psi\Big\{-192\lambda I_\alpha(y_1,y_2,y_3)
+               +8\sum_{\rm cyc}G_\alpha(y_i-y_j)G_\alpha(y_i-y_k)
+            \Big\}\,\dd^9y+o(1).
+                                                    \label{sunwick:leading}
+\end{align}
+For tensor tests on separated regions this is
+\eqref{sunng:cubic} with \(w_i=2G_\alpha*F_i\).
+Here are details of the extension to joint tests.
+Cover the compact support by finitely many products of
+three cubes whose small enlargements in the three variables
+are mutually separated within each product. Use a smooth
+partition and the Fourier series with cutoffs as in
+Section~\ref{lim:schwartz}. On these product regions the
+left side of \eqref{sunwick:leading} on tensors is bounded by
+\(C\prod_i\|F_i\|_{C^{M+10}}\) uniformly in small \(g\).
+Indeed normalize each factor to have this norm at most one.
+The source norms in \eqref{sunng:point} and the subsequent
+Cauchy bounds are then uniform, as are the support
+and displacement estimates of \eqref{sunng:comp}.
+The Yukawa profiles and their first three derivatives have
+uniform exponential bounds by putting derivatives on the
+bumps inside the convolution. The proof of
+\eqref{sunng:tree3} gives a uniform \(O(r)\) bound, and the
+error \(O(g^{8/5})\) in the centered cubic calculation
+costs \(O(g^{3/5}/r)\) on the left of \eqref{sunwick:leading}.
+These estimates apply to complex profiles by multilinearity.
+Integrating by parts \(M+15\) times in the largest frequency
+component of each variable gives summable majorants for
+the Fourier expansion. This proves \eqref{sunwick:leading}
+by dominated convergence, with the same uniformity over
+subsequences. At each fixed coupling the same tensor density
+justifies testing the proposed Wick identity on joint tests.
+
+The three two-edge terms of \eqref{sunwick:leading} vanish
+on \(\Psi_{D_0}\). We next prove
+\[
+                \int \Psi_{D_0} I_\alpha\,\dd^9 y>0
+                  \qquad\text{for all sufficiently large }D_0 .
+\]
+The parameter \(D_0\) will be fixed before taking \(g\)
+small. Let \(R=D_0/\sqrt3\) and \(d_i=D_0+s_i\), with
+\(0\le s_i\le p+1\). Uniformly in these shifts,
+\begin{equation}\label{sunwick:asympt}
+ I_\alpha =
+  (C_\alpha+o(1)) R^{-3/2} e^{-3\alpha R}
+                         e^{-(\alpha/\sqrt3)\sum_i s_i}
+                       \qquad (R\to\infty),
+\end{equation}
+with \(C_\alpha>0\). To verify this let \(n_i\) be the
+three equilateral unit vectors of Section~\ref{tri:section}.
+By a common translation and rotation write
+\(y_i=R n_i+\zeta_i\), with the \(\zeta_i\) uniformly
+bounded. One can fix the first vertex and the first edge
+direction and use the cosine rule at this nondegenerate
+triangle. The three edge expansions give
+\[
+ \sum_i s_i
+  =\frac1{\sqrt3}\sum_{i<j}(n_i-n_j)\cdot(\zeta_i-\zeta_j)
+             +O(R^{-1})
+  =\sqrt3\sum_i n_i\cdot\zeta_i+O(R^{-1}).
+\]
+At \(z=\sqrt R\,v\) with bounded \(v\), the sum of distances
+from \(z\) to the vertices is therefore
+\[
+ 3R+\frac1{\sqrt3}\sum_i s_i+
+              \tfrac12 v^t\Big(3I-\sum_i n_i n_i^t\Big)v+o(1).
+\]
+The three denominators in \(I_\alpha\) give
+\((4\pi R)^3(1+o(1))\). To justify the integration, for
+some \(c>0\) one has
+\[
+  \sum_i|z-Rn_i|\ge 3R+c\min(|z|^2/R,|z|).
+\]
+At \(R=1\) the sum is strictly convex by noncollinearity,
+its gradient at zero vanishes and its Hessian there is
+positive definite. Linear growth at infinity and compactness
+on the intermediate annulus give the inequality, which
+then scales. The bounded vertex shifts cost only a constant.
+On \(|z|\le R/2\) the scaled integrand is dominated by a
+Gaussian in \(v\). Outside this region the additional
+exponential \(e^{-c' |z|}\) makes the relative contribution
+negligible. For the singular denominators there use the
+local integrability of a single inverse distance on each
+of the three disjoint unit balls, and the bound by one on
+their complement. This proves \eqref{sunwick:asympt} with
+\(C_\alpha\) given by the positive Gaussian integral times
+\((4\pi)^{-3}\).
+
+Now
+\[
+  \int\eta(s)e^{-\alpha s/\sqrt3}\,\dd s
+    =(1-e^{-\alpha/\sqrt3})^p
+                        \int\psi(s)e^{-\alpha s/\sqrt3}\,\dd s>0 .
+\]
+The product of three such factors in
+\eqref{sunwick:asympt} proves the strict positivity for
+large \(D_0\).
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{sunwick:theorem}]
+Fix \(D_0\) giving this strict sign and satisfying the
+requirements after \eqref{sunwick:probe}. The leading
+constant in \eqref{sunwick:leading} is strictly negative
+on this test, since \(\lambda>0\). Its absolute signal in
+the normalized cubic is bounded below by \(c_{D_0}g/\sqrt r\)
+at all sufficiently small \(g\). On the other hand the
+right side of \eqref{sunwick:upper}, divided by this scale,
+is bounded by
+\[
+                C'_{D_0}g^{1/5}/r \longrightarrow0 .
+\]
+This contradiction proves the assertion for every
+subsequential hierarchy. Neither the test nor the proof
+requires a rotational symmetry of the limiting hierarchy
+or a positive mass threshold for the unbroken gauge group.
+\end{proof}

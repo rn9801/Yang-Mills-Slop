@@ -1,0 +1,871 @@
+\section{A separated short-distance test for one fundamental}
+\label{sunscale:section}
+
+There is a way to test the continuum scalar before resolving the
+large-distance behavior of the residual gauge fields. We use the
+actual positive microscopic measure and a finite number of scalar
+moment identities at fine intermediate meshes. All the estimates
+in this section are uniform in the admitted even integer physical
+period \(T\). They use the ultraviolet bounds of
+Sections~\ref{sunjet:section} and~\ref{sungas:section}. We give the
+details of the uniformity since a finite-volume lower bound by itself
+could disappear when the period grows.
+
+Put \(G(x)=1/(4\pi |x|)\) on \(\R^3\setminus\{0\}\).
+For real \(f_i\in C_c^\infty(\R^3)\) with mutually separated
+supports put \(f_i^\eta(X)=f_i(X/\eta)\), \(0<\eta<1\), using a
+single chart of the torus near zero. Use the scalar field \(O_a\)
+of Section~\ref{sunrot:section} paired with physical volume weight.
+
+\begin{theorem}\label{sunscale:theorem}
+On every admitted even continuum torus of Corollary~\ref{sungas:contacts}, and in
+every distributional limit along increasing admissible even periods,
+the connected scalar functions satisfy
+\begin{align}
+ \lim_{\eta\downarrow0}\eta^{-4}
+ \langle O(f_1^\eta)O(f_2^\eta)\rangle_c
+    &=4q\int f_1(x)f_2(y)G(x-y)^2\,\dd x\,\dd y ,
+                                                     \label{sunscale:pair}\\
+ \lim_{\eta\downarrow0}\eta^{-6}
+ \left\langle\prod_{i=1}^3 O(f_i^\eta)\right\rangle_c
+    &=16q\int f_1(x)f_2(y)f_3(z)
+          G(x-y)G(y-z)G(z-x)\,\dd x\,\dd y\,\dd z .
+                                                     \label{sunscale:triple}
+\end{align}
+These conclusions hold also in joint subsequential limits
+\(n,T\to\infty\) with such periods. In particular the scalar
+hierarchy is non-Gaussian at mutually separated supports. The two
+leading expressions agree with the squared norm of a massless free
+scalar of \(2q\) real components. They do not distinguish an
+interaction from a nonlinear measurement of Gaussian fields.
+\end{theorem}
+
+Throughout this section \(g_*,L\) are fixed, with \(L\) large
+enough for the row bound below. A factor denoted by \(\mathcal P_m\)
+is bounded by \(C(1+m)^C\), with exponents allowed to increase a
+fixed number of times. All little-oh estimates below are uniform
+for \(n\) at least the indicated intermediate level. We use
+\[
+ d=\tfrac1{1000},\qquad d'=\tfrac d2,\qquad
+ m=\left\lfloor (1+d)\log_L(1/\eta)\right\rfloor,\qquad
+ m'=\left\lfloor (1+d')\log_L(1/\eta)\right\rfloor .
+\]
+Thus \(a_m\asymp\eta^{1+d}\) and \(a_{m'}\asymp\eta^{1+d'}\).
+The tests vary slowly on either lattice and their support in
+native units grows faster than any fixed polynomial in the level.
+We use \(n\ge m\).
+
+\subsection{Local estimates independent of the period}
+\label{sunscale:local}
+
+At zero source take the joint law of the microscopic variables and
+their successive block variables from the normalized kernels. Denote
+the marginal at level \(l\) by \(\mu_l\). In estimates localized at
+that level put \(a=a_l,\ g=g_l,\ t=g^{1-\eps}\). For \(l\to\infty\)
+one has \(g\asymp a^{1/2}\) and \(r_l=O(a)\). The number of sites
+is \(V_l=T^3a^{-3}\).
+
+\para{Two pressure comparisons}
+Write \(Z_l(E,K)\) for the integral of \eqref{sungas:density} at
+that level with its actual zero-source short coefficients, but
+arbitrary admissible gauge and color invariant regular and forced
+families in \eqref{sungas:weights} with the support conventions of
+Proposition~\ref{sungas:step}.
+Write \(\mathcal R_l^0\) for the actual two families at zero.
+Then
+\begin{equation}\label{sunscale:ratio}
+            |Z_l(E,K)|/ Z_l(\mathcal R_l^0)\le e^{C T^3}.
+\end{equation}
+Indeed iterate \eqref{sungas:identity} with fixed zero-source
+prescription on the remaining levels. All the scalars set aside
+are the same by Proposition~\ref{sungas:step}. At level zero the
+absolute sums of the short, regular and forced bounds are \(O(T^3)\).
+For the forced sum drop the restrictions and bound by the product
+of \(1+\|K_\beta\|_\infty\). The direct scalar tails and compact
+link volume give the same exponential upper bound on the integral.
+For the denominator the actual density is nonnegative. Use
+\(|h_x-r_*e|\le c t_*\) and \(c(U_e)\le c t_*\) with small fixed
+\(c\) and \(t_*=g_*^{1-\eps}\). Every flag is absent, the
+forced sum is one, and the regular density and product volume on
+these balls give a lower bound \(e^{-C T^3}\). The constants
+may depend on \(g_*\).
+
+A second comparison works at level \(l\) directly. The same
+all-good lower bound, now with balls of radius \(c_L g\) about
+the flat vacuum, gives \(Z_l(\mathcal R_l^0)\ge
+\exp(-C V_l(1+\log(1/g)))\). Indeed the lengths on the balls
+are \(O_L(g)\), every regular base row has this bound before
+squaring, and the product volume costs a power of \(g\) per site.
+For a collection of \(s\) distinct elementary lengths prescribed to
+exceed \(t/4\), the actual probability is at most
+\begin{equation}\label{sunscale:many}
+    \exp\{C V_l(1+\log(1/g))-c_L s g^{-2\eps}\}.
+\end{equation}
+Each prescribed length has a direct clipped cost at least
+\(c_L t^2\). Keep half this cost, and use the rest of the
+direct site costs for the integrable tails. Their one-site
+integrals are bounded uniformly at high levels since for large
+scalar radius \(u\) the exponent is at most \(-c t u^2/g^2\).
+The remaining sums are bounded as in the first comparison.
+
+\para{Reflection of auxiliary observations}
+A local observation on level \(l\) depends, conditional on the
+microscopic fields, on randomness in a neighborhood of width
+\(C_L a_l\) in physical coordinates. More precisely, in going back
+one step its input support enlarges by at most \(C_L\) in output
+units, including all frame choices and likelihoods. Summing these
+widths gives the stated bound. Disjoint enlarged neighborhoods
+use independent randomness conditional on the microscopic fields.
+These assertions follow from the finite predictor stencils, shared
+local choices and product conditional sampling. They hold for
+several observed levels by taking the union of their neighborhoods.
+Averaging the observation over that randomness therefore gives a
+local function of the microscopic fields. Reflection in a site
+plane of all the observed lattices, and translation by their
+common lattice, commute with this averaging. This uses covariance
+of the actual block law including reversals of bonds.
+
+We use the following elementary reflection estimate. Tile the torus
+by cubes of side \(h\) in physical units with \(T/h\) an even
+integer, with all cutting planes site planes at every observation
+level. A complex observation \(F\) and all its enlarged reads
+are interior to one tile. Form \(F_b\) on every tile by successive
+reflections of the arguments with complex conjugation at each
+reflection. Then
+\begin{equation}\label{sunscale:reflect}
+      |\E F|\le
+      \left|\E\prod_b F_b\right|^{1/(T/h)^3}.
+\end{equation}
+First perform the auxiliary averaging just described. For the
+microscopic measure the reflection inequality follows by fixing
+the site and tangential link variables on the two boundary
+planes and applying Cauchy--Schwarz to the conditional half
+integrals. To verify \eqref{sunscale:reflect}, in any subset of
+tiles place their prescribed letters \(F_b\), with the others
+empty. Divide the modulus of this expectation by \(A^k\) for
+\(k\) occupied tiles and \(A>0\) strictly larger than the
+right side. At a maximizing assignment reflecting either half
+into the other again gives a maximizer, since the two counts
+sum to \(2k\). If a maximizer has an occupied tile, start there
+and reflect an identical segment into its neighbor, doubling
+the length while it is less than half a row. Once it contains
+a half row use that half to fill the whole row. Repeat on
+rows and then layers. This gives a fully occupied maximizer,
+whose normalized value is less than one whereas the empty
+value is one. This proves the estimate on taking the infimum
+over \(A\). All expectations used below are finite by the
+finite-volume quartic or by boundedness.
+
+Apply \eqref{sunscale:reflect} to the indicator of a single
+length above \(t/4\) with \(h=L^k a_l\) for a fixed \(k\)
+large enough to contain the enlarged reads with room. For
+\(l\ge k\) the number of tiles per axis is even. Using
+\eqref{sunscale:many} on their simultaneous occurrence, and
+\(V_l/(T/h)^3=L^{3k}\), gives
+\begin{equation}\label{sunscale:rare}
+       \Prb_{\mu_l}\{s_i>t/4\}\le e^{-c_Lg^{-2\eps}} .
+\end{equation}
+A scalar or bond noise in the step out of this level exceeds
+\(t/4\) with the same bound. This follows directly from its
+conditional Gaussian or compact group law. For the group law
+a chart ball of radius \(g\) gives a normalization bounded
+below by \(c_L g^{q^2-1}\).
+
+In any cube of side bounded by a fixed power of \(a^{-1}\),
+all scalar norms satisfy \(|h_{l,x}|\le C_L t\) except on
+an event of probability \(O_A(a^A)\) for every fixed \(A\).
+To prove this, follow the needed central blocks down to level
+\(l_0=\lfloor l/2\rfloor\). There are at most polynomially many
+read sites in \(a^{-1}\) in the enlarged patches. By
+\eqref{sunscale:rare} all required lengths and noises are
+within a quarter of their thresholds except on such an event.
+At these high levels \(r_j+C\sqrt{t_j}\) is within the radius
+of the unprojected scalar predictor. On a fixed block patch
+the scalar in the root frame differs from every transported
+input by \(O_L(t_j)\). Indeed compare along paths by the
+scalar gradients, and compare the analytic frames to these
+paths by the bounded number of plaquettes in the patch.
+The scalar predictor is \(L\) times the aligned average. For
+\(x\) in the central block of \(y\) it follows that
+\[
+             |h_{j,x}|\le L^{-1}|h_{j-1,y}|+C_L t_j .
+\]
+Iterate this bound, starting from
+\(|h_{l_0}|\le r_{l_0}+C\sqrt{t_{l_0}}\). The propagated
+initial bound is \(O_L(t_l)\), and
+\(t_{j-1}/(L t_j)=L^{-(1+\eps)/2}<1\). This proves the assertion,
+also for any family of polynomially many translated patches.
+
+\para{A local conditional comparison}
+For the next argument an absolute-value majorant on the entire
+volume would be too expensive. Define a positive probability
+\(\nu_l\) using the same short terms, removing \(E\), and replacing
+each \(K_\beta\) by
+\[
+     K_\beta^+=\|K_\beta\|_\infty
+             \one_{\{\mathcal D\cap X_\beta=D_\beta\}}.
+\]
+Use all original disjointness and coverage conditions. These inputs
+obey the same norm bounds. Since the actual density is nonnegative
+and is pointwise bounded by this unnormalized density times
+\(e^{V_l g^P}\), \eqref{sunscale:ratio} gives the relative entropy
+bound
+\begin{equation}\label{sunscale:entropy}
+ H(\mu_l\mid\nu_l)
+   =\int\log(d\mu_l/d\nu_l)\,\dd\mu_l
+           \le C T^3+V_l g^P\le C' T^3 .
+\end{equation}
+The same bound holds for the joint laws including one more
+transition, with all its choices, since both use exactly the same
+conditional law.
+
+Choose a collection of fine sites separated by at least \(10M\),
+where \(M\) exceeds all short and predictor ranges, in fine units.
+Condition on all the other scalar variables, all fine links, the
+complete fine flag set, all coarse fields and links, and the random
+frame and bond choices of the one transition. Do not condition on
+the value of the scalar predictor or the scalar noise vector. Under the reference law the
+conditional distribution of the selected scalars is a product.
+Indeed the new forced sum is a function only of the flag set,
+and every short term, flag predicate and transition factor involves
+at most one selected scalar. The dependence of a selector internal
+to the base is also of short range. This argument only uses
+conditional laws on exterior data allowed by the reference law.
+
+Let \(B_x\) be a bounded observation of the joint variables in
+a cube of radius \(M\) at \(x\), with zero conditional integral
+over that site's scalar under this reference law, for almost
+all admissible exterior data. Assume its translates by multiples
+of \(L\) have this same property. For \(M\ll T/a\) take
+\(N\ge c_L (T/(a M))^3\) such separated translates by a packing
+in the interior of a fundamental cube. By translation invariance
+of the actual joint law their expectations are equal. The entropy
+chain rule and subadditivity of entropy relative to a product give
+\[
+   \sum_x \E_{\mu_l} H(\mu_{l,x}(\cdot\mid{\rm ext})
+                       \mid\nu_{l,x}(\cdot\mid{\rm ext}))
+                                    \le C T^3 ,
+\]
+where the sum is over the selected sites and the conditional
+laws are single-site marginals given the common exterior data.
+Indeed the conditional joint entropy relative to the product is
+the sum on the left before averaging plus the entropy relative
+to the product of the actual conditional marginals. Pinsker's
+inequality and Cauchy--Schwarz now give
+\begin{equation}\label{sunscale:conditional}
+           |\E_{\mu_l} B_x|\le C_L (a M)^{3/2}\|B_x\|_\infty .
+\end{equation}
+Here \(\mu_l\) also denotes the joint law with the transition
+when appropriate. This comparison avoids differentiating the
+measurable remainders or dividing by a forced coefficient.
+
+\subsection{A scalar moment comparison on a growing patch}
+\label{sunscale:moment}
+
+At level \(l\) take \(M_l=a_l^{-1/50}\). In a cube of this radius
+about zero, use the frame \(G_{l,x}\) given by ordered coordinate
+paths from zero to \(x\). Apply it to \(h_{l,x}\). Every scalar
+component below is a \emph{real} component in this frame.
+Let \(Y_l(x)\) be the resulting vector divided by \(g_l\), with
+a smooth radial clipping equal to the identity up to
+\(2g_l^{-2\eps}\) and bounded by \(4g_l^{-2\eps}\).
+One may use the same clipping at every site with arbitrary
+extensions of the frames outside the patch. The clipping is
+inactive on the high-probability event proved above. On the
+event of good plaquettes every link in this frame differs
+from one by \(O(M_l^2t_l)\). To see this, commute the steps of
+the two paths bordering that link into the same coordinate
+order, with at most \(C M_l^2\) elementary exchanges. Each
+exchange costs one plaquette length by the bi-invariant matrix
+distance. All paths and the exchanges stay in the cube.
+
+Write \(u=n-l\), let \(K_u\) be the scalar block of the free
+kinetic operator in Proposition~\ref{flat:prop}, and put
+\[
+ \begin{split}
+ Q_h f(y)&=L\sum_x w_y(x)f(x),\\
+ D_u&=(K_u+\kappa L^{-1}Q_h^tQ_h)^{-1},\qquad
+ B_u=\kappa L^{-1/2}D_u Q_h^t=\sqrt L\,P_h .
+ \end{split}
+\]
+The inverse here is the \emph{conditional} scalar inverse. It
+has uniform exponential row sums at fixed \(L\) by the conditional
+gap and exponential kernel bounds. This also follows by conjugating
+by an exponential of a small multiple of the distance to a point.
+The change of the matrix has arbitrarily small operator norm by the
+row and column bounds. The resulting pointwise exponential estimates
+sum at a smaller rate. By \eqref{flat:stationary} and
+Proposition~\ref{flat:prop}, take \(L\) large enough that
+\(\sup_x\sum_y |B_u(x,y)|\le C/\sqrt L\le L^{-1/3}\).
+All these kernels act separately on the real components.
+
+Let \(C_u\) be the infinite-lattice Fourier kernel with multiplier
+\(K_u(p)^{-1}\), using the integrable singularity at zero. Uniformly
+in \(u\),
+\begin{equation}\label{sunscale:free}
+ \begin{aligned}
+ C_u(x,y)&=\frac{1}{4\pi |x-y|}+O((1+|x-y|)^{-2})\quad(x\ne y),\\
+ |C_u(x,y)|&\le\frac C{1+|x-y|},\qquad
+ C_u=D_u+B_u C_{u+1}B_u^t .
+ \end{aligned}
+\end{equation}
+Indeed the free metric is uniformly analytic, has value \(I\)
+at zero and is uniformly elliptic. Inversion symmetry gives
+\(K_u(p)=|p|^2+O(|p|^4)\). Subtract a smooth radial cutoff of
+\(|p|^{-2}\) equal to it near zero from the inverse symbol.
+The remainder and its first two derivatives are bounded by
+\(C|p|^{-j}\) at derivative order \(j\le2\), with integrable
+second derivatives. Integration by parts twice gives the stated
+error. The Fourier integral of the cutoff part gives the displayed
+coefficient by the radial sine integral
+\(\int_0^\infty\sin s\,\dd s/s=\pi/2\) and integration by parts
+away from zero. The last identity follows by taking the inverse
+of the two-block quadratic form in \eqref{flat:energy} with
+the noise cost of Section~\ref{flat:section}. At nonzero coarse
+momentum the conditional covariance is \(D_u\), the conditional
+mean map is \(P_h\), and the coarse covariance in units of
+\(g_l^2\) is \(L C_{u+1}\). The missing momentum is null for
+the Fourier integrals. This calculation uses no inverse of the
+massless periodic operator at zero momentum.
+
+\begin{lemma}\label{sunscale:wick}
+At any sufficiently large level \(m\le n\), for up to eight
+scalar components of \(Y_m\) at sites of
+\(|x|_\infty\le M_m/100\), with repetitions allowed, their joint
+moment differs by \(O(a_m^{1/12})\) from the Wick moment with
+covariance
+\(\delta_{\alpha\beta}C_{n-m}(x,y)\) on the cover.
+\end{lemma}
+
+\begin{proof}
+We give the one-step estimate for any large \(l\) with
+\(\lfloor m/2\rfloor<l\le m\). Write \(a=a_l,\ g=g_l,\ M=M_l\).
+On the coarse scalars use initially the inherited frame
+\(G_{l,Ly}\), with the coarse normalization and clipping as above.
+Denote these vectors by \(Y'_{l-1}\).
+
+For the scalar integration by parts at a fine site \(x\) of
+\(|x|_\infty\le M/4\), insert a smooth cutoff \(\chi\) inside
+the cube of radius \(M\). On the cube of radius \(3M/4\)
+it restricts all fine lengths to \(t_l/2\), fine and coarse
+scalar norms to \(g_j^{1-2\eps}\) at their respective levels,
+and the necessary output link noises to \(t_l/2\). Coarse
+sites here are located at their fine roots. Use products of
+smooth cutoffs of the squared ratios, equal to one up to
+half the indicated thresholds. Keep a margin for all defining
+stencils. By \eqref{sunscale:rare} and the scalar estimate following
+it, \(\chi=1\) except with probability \(O_A(a^A)\) for every
+\(A\). The derivative in a scaled fine scalar component at \(x\)
+is bounded by \(C_L\) and supported in the exceptional event.
+Indeed only boundedly many factors involve this argument, the
+length derivatives after scaling cost \(O(g/t_l)\) on the
+transition ranges, and frame and bond choices depend only on
+the links. The coarse variables are fixed in this derivative.
+
+Let \(S\) denote the negative log of the smooth factors in the
+reference conditional density that use this scalar. On the support
+of \(\chi\) they are the regular unmasked formulas near \(x\),
+with the scalar transition square. In the local frames one has
+\begin{equation}\label{sunscale:score}
+ \partial_{Y_l(x)} S=
+   (D_u^{-1}Y_l)(x)
+      -\kappa L^{-1/2}(Q_h^t Y'_{l-1})(x)
+      +O_L\big(\mathcal P_l M^4 g^{1-4\eps}\big) .
+\end{equation}
+The derivative here and below means the derivative in the true
+scaled scalar coordinate, on which the clipping is inactive.
+The first term can use a periodic kernel or the lifted kernel
+with bounded extensions beyond the patch. The difference is
+exponentially small in \(M\).
+
+Here are details of the local expansion. At zero fields and
+\(\rho_l=0\), the classical scalar Hessian is \(K_u\) up to
+\(O_L(\mathcal P_l e^{-c_L b_l})\) in row norm by
+Theorem~\ref{sunjet:formal} and Proposition~\ref{sunjet:reps}.
+There is no linear scalar term or mixed scalar--link Hessian
+by phase invariance. The scalar argument on the patch has size
+at most \(g^{1-2\eps}\) and the link logarithms have size at
+most \(C M^2 g^{1-\eps}\). Taylor's formula for the first
+variation using the analytic chart bounds therefore costs at
+most
+\[
+ \mathcal P_l g^{-1}
+   \big(M^4 g^{2-4\eps}+\rho_l+e^{-c_L b_l}\big)
+\]
+after the quadratic term. This uses the derivative of \(g^{-2}\)
+times the unscaled action with respect to a scalar divided by
+\(g\), hence the factor \(g^{-1}\). The fixed chart derivative
+orders cost only powers of \(1+l\). Positive loop terms cost
+at most \(\mathcal P_l g\). The scalar predictor is linear
+on this domain, with matrix \(Q_h+O_L(M^2 t_l)\) in the
+inherited frames, by the analytic frame formulas near the
+identity. Differentiating its noise square gives
+\(\kappa L^{-1}Q_h^t(Q_hY_l-\sqrt L\,Y'_{l-1})\) to the
+indicated accuracy. This proves \eqref{sunscale:score}.
+The action of \(D_u^{-1}\) on clipped extensions outside the
+working region is harmless by its exponential row bound.
+
+Take \(P\) to be a monomial of at most seven scaled components
+in the central part of the fine and inherited coarse cubes.
+For a fine coordinate \(i=(x,\alpha)\) the observation
+\[
+             \partial_i(\chi P)-\chi P\,\partial_i S
+\]
+has zero conditional integral in the reference product
+comparison. All possible flag boundaries involving \(x\)
+are off the cutoff, all scalar projections using \(x\) are
+on their linear branches there, and the cutoff gives compact
+support in that scalar. If the fixed flag data exclude the
+cutoff entirely, the observation is zero. The reference
+forced sum is constant for the fixed flag data. Thus ordinary
+integration by parts in the real coordinate suffices. Its
+supremum is at most \(C_L\mathcal P_l g^{-16\eps}\) by
+\eqref{sunscale:score} and the clipping. Its reads fit in
+a cube of radius \(2M\) from \(x\). Use
+\eqref{sunscale:conditional} and then remove \(\chi\) in the
+linearized expression. The exceptional-event error is smaller
+than every fixed power of \(a\), since all the linearized
+quantities and the clipped monomials have polynomial bounds.
+The remaining errors are bounded by
+\[
+ C_L\mathcal P_l\big((a M)^{3/2}g^{-16\eps}
+                          +M^4 g^{1-18\eps}\big)=O_L(g^{1/2}).
+\]
+Consequently multiplication of the site equations by \(D_u\)
+yields, for an interior index \(i\),
+\begin{equation}\label{sunscale:ibp}
+ \E[Y_l(i)P]=\sum_j D_u(i,j)\E[\partial_j P]
+      +\E[(B_uY'_{l-1})(i)P]+O_L(g^{1/2}).
+\end{equation}
+In the first sum the component must agree and the derivative
+counts only the fine factors. The omitted site equations near
+the edge of the patch contribute an exponentially small tail by
+the bound on \(D_u\). We may restrict all coarse output indices
+of \(B_u\) to distance \(b_l\) of the projected site, paying
+\(O_L(\mathcal P_l e^{-c_L b_l}g^{-16\eps})\).
+
+Repeat \eqref{sunscale:ibp} until no fine factors remain.
+It gives the sum over partial pairings, with \(D_u\) on each
+pair, a factor \(B_u\) on each unpaired leg, and the inherited
+coarse moment on the latter legs. This uses at most eight
+applications along any branch. The error is \(O_L(g^{1/2})\).
+We may replace the inherited coarse frames by the ordered paths
+of the actual coarse links. Indeed on the same high-probability
+event, in the inherited gauge each predicted coarse link is
+\(I+O_L(M^2 t_l)\), and the actual link has an additional error
+\(O(t_l)\). A coarse path of length \(O(M)\) therefore costs
+\(O_L(M^3 t_l)\). Both frames are the identity at zero.
+Multiplying this bound by the clipping bounds on the moments
+costs \(O_L(M^3g^{1-17\eps})\), within the same error. This
+replacement is made only after the contractions at this step,
+when the remaining moment involves solely coarse fields.
+
+Iterate down \(s=\lfloor m/2\rfloor\) steps. The spatial radii
+of surviving indices obey \(r_{\rm next}\le r_{\rm old}/L+b_l+2\)
+in native units, so the indices stay in the central portions
+of all the patches. The same partial-pairing recursion is
+exact for the Gaussian moments by \eqref{sunscale:free}, up to
+the exponentially small truncated tails. There are at most
+four steps in any branch with a new pair. Their choices and
+contractions cost at most \(C_L(1+s)^4\) in summed absolute
+coefficients, since every remaining leg has row sum at most
+\(L^{-1/3}\) and every pair costs \(C_L\). A branch still having
+any leg at the bottom has at least one such row factor at each
+step. Thus the total discrepancy is bounded by
+\[
+ C_L(1+s)^5 \left(
+       \max_{m-s<l\le m} g_l^{1/2}
+            + L^{-s/3}g_{m-s}^{-16\eps}\right).
+\]
+The Gaussian bottom moments are uniformly bounded by
+\eqref{sunscale:free}. The first power of the mesh in this
+display is \(a_m^{1/8}\) up to constants, the second is
+\(O_L(a_m^{1/6-4\eps})\). Both leave the claimed
+\(O(a_m^{1/12})\) bound after the polynomial losses.
+\end{proof}
+
+\subsection{Comparing the measured scalar to a blocked quadratic}
+\label{sunscale:source}
+
+We work with the prescribed short actions in
+Proposition~\ref{sunjet:reps}. Use the symmetric pure-contact
+convention of Section~\ref{formal:conventions}, replacing each
+polarized source momentum by its difference from their average,
+with translated paths on the cover. Fix this convention and the
+next two choices of representatives before matching at every level. Make the choices commute with
+signed permutations of the axes by averaging the finite lists
+of representatives over this group, moving their test stencils
+and good indicators with them. This keeps the unmasked jets,
+bounds and covariance, since the prescribed jets have the
+symmetry. The matching theorem applies to these representatives.
+Also keep at least two Higgs slots in every classical correction
+containing an ordinary scalar source. To see that this is possible,
+set the prescribed scalar identically zero, with arbitrary
+prescribed links. The stationary scalar is identically zero
+by the constant sign and uniqueness of the branch, so the
+stationary value is independent of that source there. This
+argument iterates at tree order. The invariant lift with site
+vectors and face variables preserves the number of site vectors.
+Equivalently, project a lift onto a fixed homogeneous degree
+in the site vectors before applying its transport formulas.
+This commutes with the gauge action and the translation-jet map.
+It has the same boundedness at the fixed finite grades.
+The scalar sign removes one site slot. The pure terms are
+recorded separately. These choices concern the auxiliary
+representation and leave all original observations unchanged.
+
+For \(j=m,m'\) write \(R_j^\eta=\eta/a_j\) and use
+\(F=f^\eta\) for a fixed profile. In the joint law set
+\[
+ \begin{split}
+ U_j(s,F)&=\sum_i\one_{G_{X_i}}
+                  \big(\Phi_i(sF,0)-\Phi_i(0,0)\big)
+                  \quad\text{at level }j,\\
+ A_j(F)&=\left.\frac{d}{ds}U_j(s,F)\right|_{s=0},\\
+ C_j(s,F)&=\sum_{l=j}^{n-1}
+       \big(\mathcal C_{n,l}(sF,0)-\mathcal C_{n,l}(0,0)\big).
+ \end{split}
+\]
+In this subsection the letter \(j\) on \(U,A,C\) denotes the
+level. All three quantities refer to the cutoff \(n\). The
+connected response of order at least two in scalar tests is
+unchanged by the linear scalar subtraction. For a random
+quantity \(V\), use \(V^\circ=V-\E V\).
+
+\para{Native source bounds on a finite interval}
+Put \(\beta=1-d/8\). For the integrations down to level \(j\)
+we may take
+\begin{equation}\label{sunscale:largedisc}
+                    |s|\le a_j^{-\beta}
+\end{equation}
+for all sufficiently small \(\eta\). The same assertion holds
+for disjoint copies, sums of a fixed finite number of separated
+profiles, and their reflected conjugates. Here is the check
+in the ultraviolet proof. At every level \(l\ge j\) in that
+calculation the native scalar source satisfies
+\begin{equation}\label{sunscale:native}
+   \|\partial^\gamma z_l\|_\infty
+      \le C_f a_l^2 a_j^{-\beta}(a_l/\eta)^{|\gamma|}
+      \le g_l^2 (g_l^\nu)^{|\gamma|},
+                   \qquad |\gamma|\le K+10 .
+\end{equation}
+Indeed \(a_j^{1-\beta}\to0\) and
+\(a_j^{1-\nu/2}/\eta\to0\), and the ratios only improve at finer
+levels. The estimate keeps the derivative gains of the ordinary
+matching proof. We spell out why \(g_l^2\) in place of \(g_l^4\)
+for this one source suffices. At initialization a deleted scalar
+probe costs at most \(|h|^2\) per site and the same quartic
+reserve works. Every tested tree coefficient has the prefactor
+\(g_l^{-2}\), a source factor at most \(g_l^2\), and at least
+one small dynamical factor on the regular tube. In fact there
+are at least two scalar slots. Thus the short bound for a
+tested perturbation is unchanged. At positive loop order no
+negative power remains. In the external Taylor estimates
+a weight-two slot only needs the gain \(g_l^{2\nu}\), and
+\eqref{sunscale:native} gives this as well as all derivative
+gains. A kept pure test term is of positive loop order, so
+its indicator alignment retains a gain of at least \(g_l^2\).
+The finite coefficient recursion and all source-free estimates
+are unchanged. This verifies the tube, remainder, and alignment
+bounds of Proposition~\ref{sungas:step} on the indicated interval.
+At its last level the prescribed short terms can be canceled
+as below. No source estimate on a coarser level is asserted in
+\eqref{sunscale:largedisc}.
+
+\begin{lemma}\label{sunscale:quadratic}
+Write \(R=R_j^\eta\), \(a=a_j\) for \(j=m\) or \(m'\). One has
+\begin{align}
+ |C_j''(0,F)|+\E|U_j''(0,F)|
+     &\le \mathcal P_j \eta^3 a^{1-2\eps},                 \label{sunscale:second}\\
+ |A_j(F)|&\le \mathcal P_j\eta^3 a^{-1-2\eps}
+               \quad\text{except with probability }O_A(a^A)
+                        \text{ for every } A,               \label{sunscale:actual}\\
+ \|A_j(F)^\circ\|_4 &\le \mathcal P_j\eta^2 .               \label{sunscale:fourth}
+\end{align}
+For \(k=2,3\) and the separated profiles, the limits on the
+right of \eqref{sunscale:pair} and \eqref{sunscale:triple} hold
+for the centered joint products of the \(A_m(f_i^\eta)\) with
+the same normalizations.
+\end{lemma}
+
+\begin{proof}
+There are \(O(R^3)\) relevant anchors at level \(j\), since
+the stencil widths grow at most polynomially in \(j\).
+The analogous count is \(O((\eta/a_l)^3)\) at \(l\ge j\).
+After removal of the explicit powers of \(g_l\) and source
+factors all fixed-order local coefficient sums are bounded
+by \(\mathcal P_l\). Each undifferentiated occurrence of
+the test direction contributes \(a_l^2\), and order \(s\)
+of its native derivatives contributes an additional
+\(O((a_l/\eta)^s)\). Hence the pure second derivative is
+bounded by \(\sum_{l\ge j}\mathcal P_l\eta^3 a_l\), since
+there is no pure tree term.
+
+For the dynamic estimates work on the event furnished by
+\eqref{sunscale:rare} and its scalar consequence throughout
+the relevant patch. The number of required sites is at most
+polynomial in \(1/a\). There the scalar fields have size at
+most \(g_j^{1-2\eps}\), all masks are good, and on each short
+box one may take a frame with link logarithms of size at
+most \(\mathcal P_j t_j\). The two scalar factors in each tested
+tree term pay for the inverse coupling up to \(g_j^{-4\eps}\).
+The positive loop terms have no inverse coupling. This gives
+the bound \(\mathcal P_j R^3a^{2s}g_j^{-4\eps}\) at derivative
+orders \(s=1,2\). On the exceptional set the corresponding
+quantities are at most polynomial in \(1/a\) by the actual
+masked bounds. This proves \eqref{sunscale:second} and
+\eqref{sunscale:actual}. In particular the deterministic bound
+on \(|U_j(s,F)-s A_j(F)|\) for \(|s|\le1\) is \(O(\mathcal
+P_j\eta^3)\) on all fields. For this last estimate use just the
+two source factors \(a^4\), the prefactor \(g_j^{-2}\) and
+bounded dynamical arguments on each retained mask. The analogous
+bound holds for \(C_j(s,F)-s C_j'(0,F)\).
+
+We make the leading part of \(A_j\) explicit. In the common
+path frame at level \(j\) the links have size
+\(O(M_j^2 t_j)\) on the good event, and \(R\ll M_j/100\).
+Up to a deterministic term and an error bounded in \(L^4\)
+by \(\mathcal P_j a^2 R^3 g_j^{1/2}\), the result is
+\begin{equation}\label{sunscale:bilinear}
+     a^2 \sum_{x,u,v} c_{x;u,v}\,
+                  Y_j(x+u)\cdot Y_j(x+v).
+\end{equation}
+Here \(x\) is the anchor, \(|u|+|v|\le\mathcal P_j\),
+only \(O(R^3)\) anchors occur, and the real coefficients obey
+\begin{equation}\label{sunscale:massone}
+  \sum_{u,v}|c_{x;u,v}|\le\mathcal P_j,\qquad
+  \sum_{u,v}c_{x;u,v}= f(x/R)+O(\mathcal P_j/R).
+\end{equation}
+Indeed retain the tree terms quadratic in the scalar at identity
+links and \(\rho=0\), including translated test evaluations and
+test derivatives. In the \(Y_j\) coordinates the two factors of
+\(g_j\) cancel \(g_j^{-2}\). Global phase and constant gauge
+invariance give the real and imaginary Hermitian pairings, and
+conjugation removes the latter. All terms with another
+field or a link correction cost at least one additional
+\(O(\mathcal P_j M_j^2 g_j^{1-2\eps})\), apart from the two
+clipped scalar factors of size \(O(g_j^{-2\eps})\). The powers
+of \(\rho_j=O(a_j^2)\) are smaller still. At positive loop
+order subtract any field-independent value and apply the
+first-order analytic estimate on the same chart. These bounds
+give the stated error on summation, using the polynomial bounds
+on the exceptional set. For the second identity in
+\eqref{sunscale:massone} evaluate all fields and the source as
+constants in the retained quadratic. The spatial weight-four
+test of Theorem~\ref{sunjet:formal} is the bare \(+z|h|^2\)
+in the logarithmic density, with exponentially small truncation
+error in Proposition~\ref{sunjet:reps}. Changing the test to
+\(f(x/R)\) costs \(O(\mathcal P_j/R)\) from stencil displacements
+or any positive derivative order. Anchors may be chosen
+translation covariantly in this computation.
+
+By Lemma~\ref{sunscale:wick}, moments up to order four of
+\eqref{sunscale:bilinear} can be evaluated in the centered
+Gaussian with covariance \(C_{n-j}\), with absolute error
+at order \(k\) bounded by
+\[
+                \mathcal P_j(a^2 R^3)^k a^{1/12}.
+\]
+The same bound holds for centered moments by the finite
+partition formula, since the individual moments of up to eight
+components are uniformly bounded. After division by
+\(\eta^{2k}\) the error is at most
+\(\mathcal P_j R^k a^{1/12}=o(1)\). The \(L^4\) error preceding
+\eqref{sunscale:bilinear} also tends to zero after division by
+\(\eta^2\).
+
+For the Gaussian fourth moment let \(H\) be the symmetric
+coefficient matrix in \eqref{sunscale:bilinear}, omitting \(a^2\),
+on a box of side \(O(R)\) containing the reads. Its absolute
+row and column sums are at most \(\mathcal P_j\) by the stencil
+width and \eqref{sunscale:massone}. The covariance \(C\) restricted
+to this box has \(\Tr C^2\le C_L R^4\) by \eqref{sunscale:free},
+including the fixed color multiplicity. In an eigenbasis of
+\(C\), the inequality \(2\lambda_i\lambda_k\le
+\lambda_i^2+\lambda_k^2\) gives
+\(\Tr(C^{1/2}HC^{1/2})^2\le\|H\|^2\Tr C^2\).
+Diagonalizing the quadratic in independent standard Gaussians,
+the fourth centered moment is bounded by a constant times the
+square of this trace, before restoration of \(a^8\). This follows
+by expanding the fourth power of a sum of independent centered
+multiples of \(Z_i^2-1\). This proves \eqref{sunscale:fourth}.
+
+For separated profiles all cross-contraction displacements in
+the Gaussian pair and triple have size at least \(cR\). In a
+connected pair there are two cross lines and in a connected
+triple there is one line on each pair. By \eqref{sunscale:free}
+each line at anchors \(x,y\) equals
+\(R^{-1}G((x-y)/R)+O(\mathcal P_j/R^2)\) after the short
+displacements, suppressing the color delta. The leading
+coefficient per anchor is therefore the sum in
+\eqref{sunscale:massone}. Each replacement error after normalization
+is \(O(\mathcal P_j/R)\), since \(a^{2k}R^{3k}R^{-k}=\eta^{2k}\).
+The pair has two connected pairings and the triangle has eight,
+each with one free real color index of \(2q\) choices. The
+resulting Riemann sums give the stated constants and integrals.
+\end{proof}
+
+\subsection{Restoring the microscopic observations}
+\label{sunscale:restore}
+
+The remaining comparison has to control a logarithm with genuine
+microscopic insertions. A small bound on a signed forced coefficient
+by itself would not control the ratio to the actual density on a
+field having flags. We use reflection again to avoid such a ratio.
+
+For each of the separated profiles \(F_i=f_i^\eta\) choose an
+observation level \(j_i\in\{m',m\}\). Put
+\begin{align}
+ V_i(s)&=s O_{a_n}(F_i)-C_{j_i}(s,F_i)-U_{j_i}(s,F_i),\notag\\
+ D_i^{(j_i)}&=O_{a_n}(F_i)^\circ-A_{j_i}(F_i)^\circ ,
+       \qquad Z(s)=\E \exp\left(\sum_i V_i(s_i)\right).
+                                                   \label{sunscale:comp}
+\end{align}
+The subtraction here includes random short terms at the
+indicated levels. The expectation is in the joint zero-source
+law. It is holomorphic for the bounded parameter domains below,
+by the finite-volume quartic and bounded masked coefficients.
+The constants and the one-variable linear terms in \(V_i\)
+will play no role in mixed cumulants.
+
+\begin{lemma}\label{sunscale:errors}
+For any of the indicated choices of levels and up to three
+separated profiles,
+\begin{align}
+   |Z(s)|&\le e^{C\eta^3},
+                  \qquad |s_i|\le a_{j_i}^{-\beta}, \label{sunscale:schwarz}\\
+   \E|D_i^{(j_i)}|^2
+          &\le\mathcal P_{j_i}\eta^3 a_{j_i}^{1-2\eps},
+                  \qquad \|D_i^{(j_i)}\|_4\le C,       \label{sunscale:errorvariance}\\
+   \left|\E\prod_{i=1}^3 D_i^{(j_i)}\right|
+                &\le C\eta^3 a_{m'}^{3\beta}=o(\eta^6).
+                                                       \label{sunscale:allerrors}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Choose a tile of side \(h=L^{-k}\asymp_L\eta\) about the
+test regions with margins at least \(c\eta\), with cutting planes
+on the coarsest observed lattice. Such a choice exists by
+rounding a sufficiently large multiple of \(\eta\) up to a
+power of \(L\) and adjusting the grid offset by less than
+\(a_{m'}\). The number per axis \(T L^k\) is even. All
+enlarged reads of \(U_{j_i}\), including the one-time predicate
+halo and the auxiliary randomness, lie inside the tile for
+small \(\eta\), since \(\mathcal P_{j_i}a_{j_i}=o(\eta)\).
+Adjacent copies and distinct profiles are separated on the
+scale \(\eta\).
+
+Apply \eqref{sunscale:reflect} to the single observation
+\(\exp(\sum_i V_i(s_i))\). The fully reflected product uses
+ordinary scalar sources with the reflected conjugate amplitudes,
+and exactly the corresponding subtractions at their assigned
+levels. All sampling grids used above each such level respect
+these reflections. We claim that its expectation has modulus
+at most \(e^{CT^3}\). First integrate the true microscopic source
+down to level \(m\), the finer of the two possible stopping
+levels. The native estimates \eqref{sunscale:native} hold for
+every currently active profile on this interval. The recorded
+contacts are additive over these separate regions, including
+the sampled derivatives of the test functions. The prescribed
+short increments are additive as well, since every relevant
+short stencil has diameter \(o(\eta)\) in physical units.
+Therefore for all profiles stopping at \(m\) the scalar
+subtractions cancel their extracted contacts exactly, and
+multiplication by \(e^{-U_m}\) removes their prescribed source
+terms with their actual good masks. The remaining regular and
+forced families may depend on all profiles. They still obey
+\eqref{sungas:weights}.
+
+From here integrate to \(m'\) using the prescription for just
+the surviving ordinary sources, with these same input remainders.
+The step is valid for arbitrary bounded remainders in the stated
+norms and its extracted scalars are independent of them. The
+remaining scalar and short subtractions at \(m'\) thus have the
+same exact cancellation. Below this level use the ordinary
+zero-source prescription. All untested factors cancel against
+those of the original normalization. Formula \eqref{sunscale:ratio}
+applied to the remaining integral proves the claim. This
+reasoning treats the different projections in their actual
+order in the joint law. It uses the locality of prescribed
+terms only, and makes no assumption of additivity for the
+remainders. Taking the root in \eqref{sunscale:reflect} proves
+\eqref{sunscale:schwarz}.
+
+Since \(Z(0)=1\), the bound implies
+\[
+                  |Z(s)-1|\le C\eta^3
+\]
+on the half polydisc. Indeed restrict to a complex line through
+the origin, with radius scaled to one, and apply the disk
+Schwarz lemma to the automorphism taking \(Z(0)e^{-C\eta^3}\)
+to zero. For a disk of image radius \(R_0=e^{C\eta^3}\),
+this gives \(R_0|Z-1|\le |R_0^2-Z|/2\) on the half disk.
+The same small bound holds for \(\log Z\) there. Cauchy's
+estimates bound any derivative of order \(k\le3\) at zero by
+\(C\eta^3\prod_i a_{j_i}^{\beta k_i}\) for multiplicities
+\(k_i\). In the mixed third derivative there are no cross
+derivatives of the exponent. It is precisely the centered
+product in \eqref{sunscale:allerrors}. The exponent
+\(3+3\beta(1+d')\) exceeds six.
+
+The second derivative for a single argument is
+\[
+        \E|D_i^{(j_i)}|^2-C_{j_i}''(0,F_i)-\E U_{j_i}''(0,F_i)
+\]
+since that argument is real before continuation. Use
+\eqref{sunscale:second} and \(2\beta>1\) for the variance
+bound. Finally the deterministic bounds following
+\eqref{sunscale:actual} show
+\(|V_i(\pm1)\mp V_i'(0)|\le C\) on all fields. The real
+expectations at these two points in \eqref{sunscale:schwarz}
+bound \(\E\exp(|V_i'(0)|)\) uniformly, whence the claimed
+fourth moment after centering.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sunscale:theorem}]
+Write \(\widehat A_i=A_m(F_i)^\circ\) and \(D_i=D_i^{(m)}\).
+By \eqref{sunscale:errorvariance} one has
+\(\|D_i\|_2\le \mathcal P_m\eta^{3/2}a_m^{(1-2\eps)/2}
+=o(\eta^2)\), even with any fixed additional power of \(1+m\).
+The pair comparison now follows by Cauchy--Schwarz and
+\eqref{sunscale:fourth} applied to
+\(O_{a_n}(F_i)^\circ=\widehat A_i+D_i\).
+
+For the third centered product, a term with one \(D_i\) and
+two \(\widehat A\)'s is \(o(\eta^6)\) by the same estimates
+and Hölder's inequality with exponents \(2,4,4\). The term
+with three \(D\)'s is covered by \eqref{sunscale:allerrors}.
+For a term with precisely two use the second, slightly coarser,
+level on the other leg,
+\[
+        \widehat A_3=A_{m'}(F_3)^\circ + D_3^{(m')}-D_3^{(m)}.
+\]
+Both triple-error terms again satisfy \eqref{sunscale:allerrors}.
+On the high-probability event of \eqref{sunscale:actual} for
+the remaining leg, the bound for its centered value is at most
+\(C\mathcal P_{m'}\eta^3 a_{m'}^{-1-2\eps}\). This also bounds
+the mean before centering by the exceptional probability and
+the polynomial deterministic estimate. Cauchy--Schwarz on the
+two \(D\)'s bounds the resulting term by
+\[
+          \mathcal P_m\eta^6 a_m^{1-2\eps}
+                                    a_{m'}^{-1-2\eps}
+                           =o(\eta^6)
+\]
+since \(d-d'>2\eps(2+d+d')\). The exceptional contribution
+is smaller than every fixed power by the two fourth-moment
+bounds in \eqref{sunscale:errorvariance} and the deterministic
+polynomial bound on \(A_{m'}\). The other placements have the
+same estimates.
+
+Thus the pair and triple are those of
+Lemma~\ref{sunscale:quadratic} up to errors \(o(\eta^4)\) and
+\(o(\eta^6)\), uniformly for every \(n\ge m(\eta)\) and every
+admitted even period. At each fixed \(\eta\) the indicated
+limits can be taken before sending \(\eta\) to zero. The
+linear scalar subtraction changes neither centered moment.
+Choosing three nonnegative nonzero smooth tests in disjoint
+balls makes the right side of \eqref{sunscale:triple} strictly
+positive. This proves the theorem.
+\end{proof}
