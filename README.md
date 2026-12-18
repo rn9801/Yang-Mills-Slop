@@ -14,7 +14,7 @@ Each model has one field in the fundamental representation on ℂᴺ. A Mexican-
 
 ## Two dimensions
 
-The [planar construction](2d/planar/front.tex) takes the thermodynamic limit before removing the cutoff. It treats the heat-kernel and Wilson gauge actions. The key estimates concern the [renormalized determinant](2d/planar/determinant.tex), [mixed derivatives](2d/planar/scalar.tex) and [summability with an exponential weight](2d/planar/thermodynamic.tex). The proposed gap is for the [physical reflection space](2d/planar/physical.tex). The [translation formula](2d/planar/interaction.tex) gives a strictly negative fourth variation of the conditional scalar log density and a second variation sensitive to the gauge connection.
+The [planar construction](2d/planar/front.tex) takes the thermodynamic limit before removing the cutoff. It treats the heat-kernel and Wilson gauge actions. The key estimates concern the [renormalized determinant](2d/planar/determinant.tex), [mixed derivatives](2d/planar/scalar.tex) and [summability with an exponential weight](2d/planar/thermodynamic.tex). The proposed gap is for the [physical reflection space](2d/planar/physical.tex). The [translation formula](2d/planar/interaction.tex) gives a strictly negative fourth variation of the conditional scalar log density and a second variation sensitive to the gauge connection. Conditioning further on the complementary scalar field gives a quartic density for one linear measurement. Its third and fourth cumulants cannot both vanish.
 
 ## Three dimensions
 

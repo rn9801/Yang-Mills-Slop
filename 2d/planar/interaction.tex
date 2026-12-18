@@ -191,6 +191,84 @@ a physical measurement. In particular the quartic response is not
 the effect of applying a nonlinear function to a scalar Gaussian
 field after the limit.
 
+\subsection{A conditional test with connected moments}
+\label{sec:linecumulant}
+
+One can test the interaction using only moments through order
+four of an elementary linear scalar measurement, provided one
+conditions on the complementary field. Here is the precise
+conditioning. Fix a nonzero smooth interior shift \(h\) and
+a real linear measurement \(X=\ell_h(\phi)\) with
+\(\ell_h(h)=1\), for example the pairing with \(h/\int|h|^2\).
+Keep
+\[
+             Y=(A,\phi-Xh),\qquad a=\lambda\int |h|^4>0 .
+\]
+This decomposition works in every real dimension \(2N\) of
+Section~\ref{sec:su}.
+
+\begin{corollary}\label{cor:linecumulant}
+For almost every \(Y=y\), the conditional law of \(X\) has
+a strictly positive density of the form
+\[
+       p_y(x)=\exp(-a x^4+b_y x^3+c_y x^2+d_y x+e_y).
+\]
+Its third and fourth cumulants cannot both vanish. In fact
+if the third vanishes then the fourth is strictly negative.
+The conditional law cannot be a mixture assigning positive
+weight to Gaussian components of positive variance.
+\end{corollary}
+
+\begin{proof}
+Let \(\rho\) be the law of \(Y\). Choose the jointly measurable
+polynomial version \(P_{x,y}(t)=\mathcal L_{th}(A,\phi)\)
+from \eqref{eq:shiftlog}, with \(\phi\) recovered from \(x,y\).
+Its leading coefficient is \(-a\). For each fixed real \(t\)
+it gives the translation identity, since the finitely many
+random coefficients are defined by the same limits of
+linear and Wick pairings. The exceptional set can depend on \(t\).
+Integrate that identity against Lebesgue measure in \(t\),
+using a nonnegative test of the resulting pair \(X,Y\).
+Tonelli's theorem gives the identity of measures
+\[
+   \dd x\,\rho(\dd y)
+      = \left(\int_{\R}\exp(P_{x,y}(t))\,\dd t\right)
+                             \nu_{X,Y}(\dd x,\dd y).
+\]
+The factor is finite and positive almost surely. This proves
+equivalence and gives a conditional density. The original
+identity and Fubini now imply
+\[
+       p_y(x-t)=p_y(x)\exp(P_{x,y}(t))
+\]
+for almost every \(y\) and Lebesgue almost every \((x,t)\).
+Fix one admissible \(x\) at each such \(y\) and vary \(t\).
+This proves the polynomial formula up to a null set in the
+argument of the density. Measurable coefficients can also
+be recovered by integrating \(\log p_y\) against the first
+five monomials on \([-1,1]\) and inverting their Gram matrix.
+
+Center this density at its mean \(\mu_y\), writing the resulting
+density as \(p\), and let \(q\) be the centered Gaussian density
+of the same variance. Both have all polynomial moments.
+Writing \(\kappa_j\) for the conditional cumulants gives
+\begin{equation}\label{eq:linecumulant}
+ 0<\int_{\R}(p-q)\log(p/q)\,\dd x
+     =(b_y-4a\mu_y)\kappa_3-a\kappa_4 .
+\end{equation}
+Indeed the integrand is nonnegative and the quartic coefficient
+prevents equality. The constant, linear and quadratic terms
+integrate to zero, and the centered fourth moments differ by
+\(\kappa_4\). Finally the conditional expectation of
+\(\exp(aX^4/2)\) is finite, whereas it is infinite for every
+Gaussian of positive variance. This proves the last assertion
+by positivity.
+\end{proof}
+
+The test uses the scalar field itself in the rooted coordinates
+described above. It makes no sign assertion about a fourth
+cumulant after averaging over the complement or the connection.
+
 \subsection{A nonvacuum state}
 In the interior of a unit cell take a horizontal segment at a
 dyadic time $t_0$ with smooth nonnegative weight $b$ nonzero on

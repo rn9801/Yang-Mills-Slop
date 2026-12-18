@@ -195,9 +195,33 @@ def shift_checks():
     print("PASS  quartic translation response and Wick normalization")
 
 
+def line_cumulants():
+    """Compare the entropy integral with the two cumulants of a quartic density."""
+    from scipy.special import roots_legendre
+    u, weights = roots_legendre(768)
+    x, weights = 16*u, 16*weights
+    for a, b, c, d in ((.6, 0., 1., 0.), (.45, .35, -.75, .23), (1., -.4, .9, .8)):
+        log_p = -a*x**4 + b*x**3 + c*x**2 + d*x
+        log_p -= np.log(weights @ np.exp(log_p))
+        p = np.exp(log_p)
+        mean = weights @ (p*x)
+        z = x - mean
+        var = weights @ (p*z**2)
+        third = weights @ (p*z**3)
+        fourth = weights @ (p*z**4) - 3*var**2
+        log_q = -z**2/(2*var) - .5*np.log(2*np.pi*var)
+        entropy = weights @ ((p - np.exp(log_q))*(log_p - log_q))
+        assert entropy > 0
+        assert_allclose(entropy, (b-4*a*mean)*third - a*fourth, atol=1e-10, rtol=1e-10)
+        if b == d == 0:
+            assert abs(third) < 1e-12 and fourth < 0
+    print("PASS  third and fourth conditional cumulants and symmetrized entropy")
+
+
 if __name__ == "__main__":
     color_checks()
     grid_checks()
     determinant_checks(4)
     gaussian_flow_checks()
     shift_checks()
+    line_cumulants()
