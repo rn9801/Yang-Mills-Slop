@@ -1,0 +1,157 @@
+\subsection{A one-dimensional integral for the straight line}\label{sec:coeff}
+
+There is a substantial simplification of \eqref{as:straight}.
+Write $d=|x-y|$ for the endpoint distance at unit bridge
+duration. Put
+\[
+       P(d)=a_1(\id_x)-a_1([xy]),\qquad
+       E_1(z)=\int_z^\infty e^{-v}\frac{\dd v}{v}\quad(z>0).
+\]
+\begin{proposition}\label{prop:coefficient}
+The straight-line loss is
+\begin{equation}\label{eq:Ploss}
+ \boxed{\displaystyle
+       P(d)=\frac1{2\pi}\int_0^\infty
+                (1-e^{-d^2 r^2/4})\,\frac{\arctan(1/r)}{r^2}\dd r .}
+\end{equation}
+In particular $P(0)=P'(0)=0$, and for $d>0$
+\begin{equation}\label{eq:Pderivative}
+ P''(d)=\frac{e^{d^2/4}E_1(d^2/4)}{8\pi}>0,\qquad
+ P(d)=\frac{\sqrt\pi}{8}d-\frac{\log d}{2\pi}+O(1)
+                                               \quad(d\to\infty).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $D=d^2/4$ and set
+\[
+   J(z)=\frac{1-e^{-z}}z+E_1(z),\qquad
+   I_0(z)=\int_0^z\frac{1-e^{-v}}v\dd v .
+\]
+Use $u,v\in[0,1]$ for two bridge times,
+$q=|u-v|$, $A=q(1-q)$, $B_u=u(1-u)$.
+In \eqref{as:straight} write the first squared expectation as
+the double integral with phase $\cos(ra(u-v))$ and multiplier
+\[
+                 e^{-A r^2}+1-e^{-B_u r^2}-e^{-B_v r^2}.
+\]
+For angular averaging let $J_0,J_1$ denote the ordinary Bessel
+functions. The averages of $\cos(z\cos\theta)$ and
+$\sin^2\theta\cos(z\cos\theta)$ are $J_0(z)$ and $J_1(z)/z$
+respectively, by integration by parts. For $c>0,B>0$,
+\begin{align*}
+ \int_0^\infty e^{-B r^2}(1-J_0(cr))\frac{\dd r}r
+        &=\frac12 I_0(c^2/(4B)),\\
+ \int_0^\infty (1-e^{-B r^2})
+                \frac{J_1(cr)}{cr}\frac{\dd r}r
+        &=\frac14 J(c^2/(4B)).
+\end{align*}
+For the first identity differentiate in $B$, using the Fourier
+transform of a Gaussian, and use the value at $B=\infty$.
+For the second, differentiation gives
+$(1-e^{-c^2/(4B)})/c^2$ by $J_1=-J_0'$ and integration by
+parts. Use the value at $B=0$. These interchanges can first be
+made on truncated radial intervals. For the terms with
+$J_1(cr)/(cr)$ use the bound $C\min(1,(cr)^{-1})$ from the
+angular formulas. With $c=d q$, $d>0$ fixed, the absolute
+integral for each $B\le1$ costs $C_d(1+|\log q|)$ at most.
+The term with $1-J_0$ is nonnegative after angular integration.
+
+Consequently \eqref{as:straight} gives
+\[
+ 4\pi P(d)=\int_{[0,1]^2}\left[
+   D\left(J(Dq^2/B_u)+J(Dq^2/B_v)-J(Dq^2/A)\right)
+                              +I_0(Dq^2/A)\right]\dd u\dd v .
+\]
+For the first term use symmetry under simultaneous time reversal,
+then on $v\ge u$ put $r=(v-u)/\sqrt{B_u}$.
+For the terms involving $A$ put $r=\sqrt{q/(1-q)}$.
+The result is
+\begin{align*}
+ \pi P(2\sqrt D)&=\int_0^\infty
+      \left[D(W(r)-R(r))J(Dr^2)+R(r) I_0(Dr^2)\right]\dd r,\\
+ W(r)&=\int_0^{1/(1+r^2)}\!\!\!\sqrt{u(1-u)}\dd u,
+                   \qquad R(r)=\frac{r}{(1+r^2)^3}.
+\end{align*}
+Here $W'=-2rR$. Differentiate in $D$ on compact subintervals
+of $D>0$, using $\partial_D(D J(Dr^2))=E_1(Dr^2)$. The logarithm
+is integrable at zero and the weights are integrable at infinity.
+Integration by parts gives, with $S(r)=r/(2(1+r^2)^2)$,
+\[
+ \int_0^\infty R(r)\frac{1-e^{-Dr^2}}D\dd r
+    =\int_0^\infty S(r)e^{-Dr^2}\dd r
+    =\int_0^\infty (R(r)-S(r))E_1(Dr^2)\dd r .
+\]
+For the second equality use
+$R-S=\tfrac14(r^2/(1+r^2)^2)'$. Since
+$W-S=\tfrac14(r\arctan(1/r))'$, a final integration by parts gives
+\[
+    \frac{\dd}{\dd D}\big(\pi P(2\sqrt D)\big)
+        =\frac12\int_0^\infty \arctan(1/r)e^{-Dr^2}\dd r .
+\]
+Continuity at zero follows from the coefficient continuity in
+Corollary~\ref{as:line}, or the formula with $W,R$ by dominated
+convergence. Integrating proves \eqref{eq:Ploss}. Differentiate
+twice in $d$ and integrate the factor
+$(r e^{-Dr^2})'$ by parts to obtain $P''$. The first derivative
+tends to zero at zero by splitting its integral at $1$ and $1/d$.
+At infinity the expansion
+$\arctan(1/r)=\pi/2-r+O(r^3)$ gives
+$P'(d)=\sqrt\pi/8-1/(2\pi d)+O(d^{-3})$. This proves
+\eqref{eq:Pderivative}.
+\end{proof}
+
+For a general polygon \eqref{as:compare} adds a winding
+term to \eqref{eq:Ploss}. For direct calculation the cross
+term can be written as a boundary integral,
+\begin{equation}\label{eq:crossangle}
+ \int k\bar w\dd z
+   =-\frac{1}{4\pi}\int_0^1\oint_{\gamma[yx]}
+          E_1\!\left(\frac{|z-m_u|^2}{4u(1-u)}\right)
+                          \mathbf d\cdot\dd z\dd u .
+\end{equation}
+Indeed \eqref{as:angle} is $-1/(4\pi)$ times the integral of
+$\mathbf d\cdot\nabla_z^\perp E_1$ at the displayed argument.
+Use Green's formula with multiplicities. The logarithm at the
+center is locally integrable on each nonconstant edge and its
+gradient is locally integrable in area. One can remove a circle
+of radius $\varepsilon$ about the center at cost
+$O(\varepsilon(1+|\log\varepsilon|))$ for fixed $u$.
+The line integrals of the absolute logarithmic singularity are
+uniformly bounded as the center varies, which justifies time
+integration.
+
+\para{An integral for the first correction to the Green function}
+Put $g(d)=d K_1(d)$ and, for $d>0$,
+\begin{equation}\label{eq:massLoss}
+    J_*(d)=\frac1{2\pi}\int_0^\infty
+      \big(g(d)-g(d\sqrt{1+r^2})\big)
+                           \frac{\arctan(1/r)}{r^2}\dd r .
+\end{equation}
+Then the straight line at distance $d/\sqrt s$ satisfies
+\begin{equation}\label{eq:chordfirst}
+\begin{split}
+  F_s(d/\sqrt s)
+   ={}&\frac{K_0(d)}{2\pi}+
+       \frac{\alpha}{4\pi s}\left[
+         g(d)\left(c_{\rm pol}+\frac{\log(2s/d)-1}{4\pi}\right)
+                   -\frac{K_0(d)}{4\pi}-J_*(d)\right]\\
+     &+O_{\alpha,d}\!\left(s^{-2}(1+\log s)^2\right).
+\end{split}
+\end{equation}
+Here $F_s(r)=\Lines_s([0,r e_1])$ as in Section~\ref{sec:straight}.
+To see this, substitute \eqref{eq:Ploss} in \eqref{as:linefirst}
+and interchange the nonnegative loss integrals. Use
+\[
+ \int_0^\infty e^{-t-d^2/(4t)}
+           \begin{pmatrix}1\\ \log t\end{pmatrix}\dd t
+ =\begin{pmatrix}g(d)\\g(d)\log(d/2)+K_0(d)\end{pmatrix}.
+\]
+For the second entry substitute $t=(d/2)e^w$. The extra integral
+uses $w\sinh w\,e^{-d\cosh w}$ and one integration by parts.
+As $d\downarrow0$ the bracket in \eqref{eq:chordfirst} tends to
+$c_Q+(\log s+2-\log32)/(4\pi)$, as in \eqref{as:h}. Indeed
+$g(d)\to1$ with error $O(d^2(1+|\log d|))$ and $J_*(d)\to0$
+by $P(d)\le C d$ in the original duration integral. This
+comparison is of coefficients and needs no uniform remainder at
+coincident endpoints.

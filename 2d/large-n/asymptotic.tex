@@ -1,0 +1,1209 @@
+\section{The short-time expansion and the large-mass shift}\label{sec:asymptotic}
+
+We obtain a full short-time expansion of the heat diagonal and
+evaluate the first correction, including the finite part after
+the logarithm. This gives a second derivation of
+\eqref{eq:massasym} with a sharper remainder. We also treat
+open lines on the diffusive scale, with a comparison to the
+straight segment. Write $L(r)=1+|\log r|$ for $r>0$.
+
+\begin{theorem}\label{as:main}
+In the convention \eqref{eq:cq}, as $t\downarrow0$,
+\begin{equation}\label{as:heat}
+ 4\pi t\, B_t(\id_x)
+ =1+\alpha t\left(c_{\rm pol}-\frac{1+\log t}{4\pi}\right)
+      +O_\alpha\!\left(t^2 L(t)^2\right).
+\end{equation}
+Consequently, as $s\to\infty$,
+\begin{equation}\label{as:h}
+ h(s)=\frac{1}{4\pi}\log\frac{m^2}{s}
+      +\frac{\alpha}{4\pi s}
+          \left(c_Q+\frac{\log s+2-\log 32}{4\pi}\right)
+      +O_\alpha\!\left(s^{-2}L(s)^2\right).
+\end{equation}
+In particular the solution of \eqref{eq:hartree} satisfies
+\begin{equation}\label{as:mass}
+ s_*=m^2+\frac{v\alpha}{4\pi m^2}
+          \left(c_Q+\frac{\log m^2+2-\log 32}{4\pi}\right)
+      +O_{\alpha,v}\!\left(m^{-4}L(m)^2\right)
+                                  \qquad (m\to\infty).
+\end{equation}
+\end{theorem}
+
+\subsection{A convergent series for the finite part}
+
+For an explicit coefficient independent of any cutoff limit, put
+\begin{equation}\label{as:const}
+ d_0=\frac14+\frac{\gamma_{\rm E}-\log(2\pi)}{2\pi}
+         +\frac1\pi\sum_{j=1}^\infty\frac1{j(e^{2\pi j}-1)} .
+\end{equation}
+Then
+\begin{equation}\label{as:coeff}
+       c_Q=d_0+\frac{\log 32}{4\pi},\qquad
+       c_{\rm pol}=d_0+\frac{3-\gamma_{\rm E}}{4\pi}.
+\end{equation}
+In particular the parentheses in \eqref{as:h} are just
+$d_0+(2+\log s)/(4\pi)$.
+
+To verify this, set
+$H(v)=\sum_{\lambda_k\le v}\lambda_k^{-1}$ over
+$\lambda_k=\pi^2|k|^2$, $k\in\Z_{\ge0}^2\setminus\{0\}$.
+Covering by unit squares gives the counting function
+$v/(4\pi)+O(\sqrt v)$ for $v\ge1$. Partial summation shows
+$H(v)=(4\pi)^{-1}\log v+d+O(v^{-1/2})$ for a constant $d$.
+To evaluate $d$, compare the quarter ball $|k|\le M$ with
+the strip $k_2\le M$. For $j>0$ the identity
+\[
+   \sum_{i=0}^\infty \frac1{i^2+j^2}
+       =\frac{\pi\coth(\pi j)}{2j}+\frac1{2j^2}
+\]
+follows by evaluating the cosine series of $\cosh(jx)$ on
+$[0,\pi]$ at $\pi$. The axis $k_2=0$ gives $1/6$ and the terms $1/(2j^2)$
+after division by $\pi^2$ give $1/12$ in the limit.
+Thus the strip sum is
+\[
+ \frac14+\frac{\log M+\gamma_{\rm E}}{2\pi}
+           +\frac1\pi\sum_{j=1}^\infty\frac1{j(e^{2\pi j}-1)}+o(1).
+\]
+The excess over $H(\pi^2M^2)$ tends, by a Riemann sum with
+integrable tail, to
+$-\pi^{-2}\int_0^{\pi/2}\log\sin\theta\dd\theta=(2\pi)^{-1}\log2$.
+Indeed at $k_1>AM$ the strip tail is $O(1/A)$, and the
+integral identity follows by the double-angle formula.
+This proves $d=d_0$.
+
+For $0<t\le1$ we now have
+\[
+ \sum_k\frac{e^{-t\lambda_k}}{\lambda_k}
+   =\int_0^\infty e^{-u}H(u/t)\dd u
+   =\frac{\log(1/t)-\gamma_{\rm E}}{4\pi}+d_0+O(\sqrt t).
+\]
+The error bound for $H$ extends down to $v>0$ since
+$1+|\log v|=O(v^{-1/2})$ at zero. Average with
+$t=\delta^2w^2$ and weight $2(1-w)\dd w$ on $[0,1]$.
+This evaluates \eqref{cc:q}, gives \eqref{cc:part} with
+error $O(\delta)$, and proves \eqref{as:coeff} by
+\eqref{cc:constant}.
+
+\subsection{An expansion to every order for polygonal lines}
+
+Let $\gamma$ be a polygonal path from $x$ to $y$ of length $\ell$.
+Put $\mathbf d=x-y$ and $d=|\mathbf d|$. The constant path is
+allowed. Take a bridge of duration one returning from $y$ to
+$x$, with expectation $\E$ and interpolation $b^{(n)}$ as in
+Section~\ref{sec:circles}. Display the area coupling as a
+superscript on $\ph$ and set
+\begin{align}
+ \delta&=n^{-1/2},&
+ \cF_n(\rho,\gamma)&= e^{\rho Q_\delta^{\rm pol}}
+                               \,\E\ph^\rho(\gamma b^{(n)}),\notag\\
+ w_n(z)&=\operatorname{wind}_{\gamma b^{(n)}}(z),&
+ \cA_n(\gamma)&=\int_{\R^2} w_n(z)^2\dd z .\label{as:F}
+\end{align}
+At the constant path we may omit $\gamma$ in this notation and
+in the coefficients below. For every $\rho>0$ the limit
+$\cF(\rho,\gamma)=\lim_n\cF_n(\rho,\gamma)$ exists by
+Theorem~\ref{cc:main}. By scaling in \eqref{cc:bridge},
+\begin{equation}\label{as:scale}
+   B_t(\sqrt t\,\gamma)=
+   p_t^0(\sqrt t\,\mathbf d)\,e^{-\alpha t\log t/(4\pi)}
+                                    \cF(\alpha t,\gamma).
+\end{equation}
+There is a full expansion of $\cF$ with a factorial error
+bound. Its coefficients are limits of finite area calculations
+integrated against ordinary Gaussians.
+
+\begin{theorem}\label{as:all}
+Set
+\[
+   a_{j,n}(\gamma)=\E\,[\rho^j]\left(
+            e^{\rho Q_\delta^{\rm pol}}\ph^\rho(\gamma b^{(n)})\right),
+\]
+where the coefficient is taken before averaging. For each $j$
+there exists $a_j(\gamma)=\lim_n a_{j,n}(\gamma)$, uniformly
+on polygons of bounded length. For absolute constants
+$C,c,A,\rho_0>0$, all integers $p,n\ge1$, all polygons and
+$0<\rho\le\rho_0$,
+\begin{equation}\label{as:uniform}
+ p_1^0(\mathbf d)
+ \left|\cF_n(\rho,\gamma)-\sum_{j=0}^{p-1}a_{j,n}(\gamma)\rho^j\right|
+          \le C e^{-c d^2} A^p(p!+\ell^{2p})\rho^p .
+\end{equation}
+The same bound holds with $\cF,a_j$ in the limit. In particular
+\[
+    a_0(\gamma)=1,\qquad
+    a_{1,n}(\gamma)=Q_\delta^{\rm pol}-\tfrac12\E\cA_n(\gamma),
+   \qquad a_1(\id_x)=c_{\rm pol}-\frac{1}{4\pi}.
+\]
+\end{theorem}
+
+The two contributions to $a_{1,n}$ both diverge. We first
+compute the winding term for the constant path and then prove
+the uniform error bound. The proof uses holomorphic dependence
+on the square root of the coupling in a small square and
+Gaussian decay for the effect of removing a distant boundary.
+We make no claim of convergence of the power series at
+positive coupling.
+
+\subsection{Mean square winding integrated over the plane}
+
+\begin{lemma}\label{as:wind}
+For the constant path and the bridge with generator $\Delta$,
+\[
+ \E\cA_n=\frac{\log n+1}{2\pi}+O(\log n/n),
+ \qquad
+ \sup_n \E\left(\int_{\R^2}w_n(z)\dd z\right)^2<\infty .
+\]
+\end{lemma}
+\begin{proof}
+Write $(X,Y)$ for the linearly interpolated coordinates of
+$b^{(n)}$, $\Delta X_j,\Delta Y_j$ for their increments, and
+$X_j=X(j/n)$. The oriented line current $J$ of the polygon is
+a rotated distributional gradient of $w_n$ by Green's formula,
+for instance by writing the polygon as the oriented sum of
+triangles with one common vertex. The winding is bounded by
+$n$ and vanishes outside the convex hull. With angular
+frequencies $p$ we thus have
+\[
+     \cA_n=(2\pi)^{-2}\int_{\R^2}|\widehat J(p)|^2
+                                            \frac{\dd p}{|p|^2}.
+\]
+By rotational invariance in expectation take $p=(r,0)$.
+The horizontal component of $\widehat J$ vanishes. The vertical
+component is $\sum_j I_j\Delta Y_j$, with
+\[
+         I_j=\int_0^1 e^{-ir(X_{j-1}+\theta\Delta X_j)}\dd\theta .
+\]
+The $Y$ increments are independent of $X$ and have covariance
+$2(\delta_{ij}-1/n)/n$. It follows that
+\begin{align*}
+ \tfrac12\E|\widehat J(r,0)|^2
+   &=\E\left(\frac1n\sum_j|I_j|^2
+                       -\left|\frac1n\sum_j I_j\right|^2\right)\\
+   &=F\big(r\sqrt{(1-1/n)/n}\big)-
+      \int_0^1\int_0^1 e^{-r^2 V_n(a,b)}\dd a\dd b ,
+\end{align*}
+where $F$ is from \eqref{cc:q} and
+$V_n(a,b)=\tfrac12\Var(X(a)-X(b))$. Replacing $I_j$ in the
+covariance calculation by $(X_j+X_{j-1})/2$ gives the asserted
+uniform second moment of $\int w_n=\int X\dd Y$, since the
+coordinate second moments are bounded.
+
+Put $q=|a-b|$ and $d=\min(q,1-q)$. For the overlaps $l_i$ of
+a shorter circular arc between $a,b$ with the mesh intervals
+on the time circle, the bridge covariance gives
+\[
+ V_n=n\sum_i l_i^2-d^2\ \longrightarrow\ d(1-d)=q(1-q).
+\]
+Indeed all but at most two nonzero overlaps have length $1/n$.
+For $n\ge8$ there are at most $nd+2$ nonzero overlaps, so
+\[
+ d\ge V_n\ge d^2\left(\frac{n}{nd+2}-1\right)\ge d^2/3 .
+\]
+Consequently $\int_{[0,1]^2}\log V_n\to-2$ by domination. In fact the
+error is $O(\log n/n)$. On $d<2/n$ use the displayed bound
+to integrate $O(1+|\log d|)$. On the complement,
+$0\le d(1-d)-V_n=\sum_i l_i(1-nl_i)\le1/(2n)$
+from the two partial intervals, so the logarithm difference
+is $O(1/(nd))$.
+Now use
+$\int_0^\infty(e^{-Ar^2}-e^{-Br^2})\dd r/r=\tfrac12\log(B/A)$.
+Both averages of exponentials can first be compared separately
+to $e^{-r^2}$ by Tonelli, since their coefficients lie in
+$[0,1]$ and their logarithms are integrable for $n\ge8$.
+Polar integration gives
+\[
+ \E\cA_n=\frac1{2\pi}\left(
+     \int_{[0,1]^2}\log V_n
+        -\log\frac{1-1/n}{n}
+        -\int_0^1\int_0^1\log|\theta-\theta'|^2
+                              \dd\theta\dd\theta'\right).
+\]
+The last double integral is $-3$. This gives the stated constant.
+\end{proof}
+
+\subsection{Localization uniform in the number of steps}
+
+By translation take $y=0$ and $x=\mathbf d$. Let $P_R$ be
+the square of side $R$ centered at zero and let
+$J_R$ be the concentric open square of side $R/2$. Take $R$
+dyadic and $R\ge C_0(1+\ell)$ for a sufficiently large
+absolute $C_0$. Denote by $\cF_{n,R}(\rho,\gamma)$
+the expectation with its exponential factor in \eqref{as:F}
+and with the indicator of the event
+$\mathcal E_R=\{b^{(n)}\subset J_R\}$ inserted.
+
+\begin{lemma}\label{as:loc}
+For some $\rho_0>0$,
+\[
+ \begin{aligned}
+ p_1^0(\mathbf d)|\cF_n(\rho,\gamma)-\cF_{n,R}(\rho,\gamma)|
+                       &\le C e^{-cR^2},\\
+ p_1^0(\mathbf d)|\cF_{n,R}(\rho,\gamma)|&\le C e^{-c d^2}
+ \end{aligned}
+      \qquad(0<\rho\le\rho_0,\ n\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+For bounded $n$ this follows from the ordinary bridge exit
+bound, since $Q_\delta^{\rm pol}$ is then bounded. In fact
+$\Prb(\mathcal E_R^c)\le C e^{-cR^2}$ for all $n$ by writing
+the bridge as its mean segment plus Brownian motion minus
+the straight line to that motion's endpoint, and using the
+reflection principle. For unbounded $n$
+the factor $e^{\rho Q_\delta^{\rm pol}}$ requires a different
+estimate.
+
+Write
+\[
+ A=e^{(\rho Q_\delta^{\rm pol}-s)\delta^2}P_\delta
+\]
+with transports at coupling $\rho$, and take $s$ fixed large.
+All the bounds of Lemmas~\ref{cc:form}, \ref{cc:res}
+and~\ref{cc:defect} used for coercivity and columns on
+\emph{fixed-size} patches are uniform for small $\rho$.
+Indeed in Lemma~\ref{rot:frame} one can use the small-square
+construction of Proposition~\ref{prop:frames} on every such
+patch by taking $\rho_0$ small enough. The high-probability
+bounds required on any finite list of translates still hold
+jointly by the union bound. The constants then follow from
+\eqref{cc:coeff}, \eqref{cc:add} and the increment estimates
+there, with $\sqrt{\rho}$ times the patch side bounded.
+In particular $s$ and the upper cutoff on $\delta$ can be
+fixed independently of $\rho$. No relation between $\rho$
+and $R$ is needed for this lemma.
+
+Use $T$ for either $A$ or its compression $A_J$ to $J_R$,
+with $Z_T=\delta^{-2}(I-T)$ on the corresponding space.
+In kernel estimates extend compressed outputs by zero.
+Then $-I/2\le T\le(1-c\delta^2)I$ and for $t_j=j\delta^2$
+and either pole $y_*\in\{0,\mathbf d\}$ we have
+\begin{equation}\label{as:col}
+ \|T^j(\cdot,y_*)\|_2\le C t_j^{-1/2},\qquad
+ \|Z_T^{1/2}T^j(\cdot,y_*)\|_2\le C t_j^{-1}
+                     \qquad(0<t_j\le1).
+\end{equation}
+These are again norms on unit color inputs. The first bound
+follows by \eqref{cc:tel}. For the compression, take the
+support of $W$ in a fixed-size patch at the pole inside $J_R$. Its
+defect is the restriction of $E_\delta$, and \eqref{cc:local}
+applies with $Z_T$ by zero extension at orders zero and one
+and interpolation, so the proof is identical. For the second
+bound split the power and use \eqref{cc:smoothing} with
+exponent one, also at power zero.
+
+We claim the additional bound
+\begin{equation}\label{as:tail}
+  \|\one_{\{|x-y_*|\ge D\}}T^j(\cdot,y_*)\|_2
+        \le C t_j^{-1/2} e^{-cD^2}
+             \qquad (D\ge1,\ 0<t_j\le1).
+\end{equation}
+For a bounded real weight $w$ of Lipschitz constant $l$ with
+$l\delta\le1$, write
+$e^w T e^{-w}=T+K+H$, with $K$ skew-adjoint from the hyperbolic
+sine of $w(x)-w(y)$ and $H$ self-adjoint from the hyperbolic
+cosine minus one. By the absolute Gaussian integrals,
+$\|K\|\le C l\delta$, $\|H\|\le C l^2\delta^2$. In the squared
+norm of $(T+K)v$ the cross term is
+$2\Rea\ang{(T-I)v}{K v}$. Since $(1-z)^2\le3(1-z^2)$ for
+$-1/2\le z\le1$, this term is at most
+$\|v\|^2-\|Tv\|^2+C\|Kv\|^2$. Thus
+\[
+              \|e^w T e^{-w}\|\le1+C l^2\delta^2 .
+\]
+For $l\delta>1$ direct Gaussian integration of $e^{l|x-y|}$
+against the absolute kernel gives $C e^{C l^2\delta^2}$.
+Thus with an enlarged $C$ the bound $e^{C l^2\delta^2}$
+holds for all $l\ge0$. Apply it to $T^j$ with a truncated
+multiple of distance to the input set. For sets at distance
+$d$ use $l=d/(2Ct_j)$ and truncate at height $ld$. The
+norm between the two sets is at most $e^{-cd^2/t_j}$.
+
+To apply this to a column, set $j_i=\lfloor j/2^i\rfloor$ and
+decrease the distance threshold from $D_0=D$ by
+$D_i-D_{i+1}=c_0 D 2^{-i/4}$ with $c_0$ so small that $D_i\ge D/2$.
+While $j_i\ge2$, split $T^{j_i}$ after the first $j_{i+1}$
+steps out of the pole. For the part at intermediate distance less
+than $D_{i+1}$, the bound to reach distance $D_i$, by the
+preceding estimate and \eqref{as:col}, is
+\[
+ C t_j^{-1/2}2^{i/2}
+               \exp(-cD^2 2^{i/2}/t_j).
+\]
+For the remaining part use contraction and continue with
+$j_{i+1},D_{i+1}$. At the last single step use the Gaussian
+column bound $C\delta^{-1}e^{-cD^2/\delta^2}$.
+Summation proves \eqref{as:tail}.
+
+Choose a smooth cutoff $\theta_R$ equal to one on $|x|\le R/12$
+and supported in $|x|<R/6$, by scaling a fixed function. The
+kernel difference at $(0,\mathbf d)$ between $A^n$ and $A_J^n$ is
+\begin{equation}\label{as:comm}
+       \sum_{k=0}^{n-1}
+        \big(A^{n-1-k}[A,\theta_R] A_J^k\big)(0,\mathbf d)
+\end{equation}
+by telescoping the cutoff as a map out of the compressed space.
+The terms with an outside power zero are $O(e^{-cR^2/\delta^2})$
+since both poles have distance at most $R/C_0$ from zero
+and the commutator column or row there has a Gaussian tail
+starting at distance at least $R/16$. Here and below fixed polynomial
+factors in $\delta^{-1}$ are absorbed by reducing $c$.
+In the remaining terms insert a smooth cutoff in both variables
+of the commutator equal to one for $R/24\le |x|\le R/5$
+and supported where $R/32< |x|<R/4$. For a nonzero discarded
+term the commutator jumps at least $cR$, so its operator norm
+is $O(e^{-cR^2/\delta^2})$. By \eqref{as:col} this error remains
+exponentially small after summation.
+
+Use a smooth partition of unity at unit scale on the remaining
+left variable, with $O(R^2)$ cutoffs of bounded overlap and
+uniform derivative bounds. In each term cut the right variable
+off on a larger fixed patch, leaving a margin of one. The
+error has kernel restricted to jumps of length at least one,
+hence norm $O(\delta^2)$ by absolute Gaussian integration.
+Both columns there have the exterior bound \eqref{as:tail}
+at distance $cR$. On each retained pair in a common local frame
+the commutator between cutoffs has form bound
+$C\delta^2\|f\|_{\lambda,\delta}\|g\|_{\lambda,\delta}$.
+Indeed subtract the free step as in Lemma~\ref{cc:form},
+observing that the scalar identity commutes with $\theta_R$,
+and apply the free commutator estimate in the proof of
+\eqref{cc:inside}. Multiplication by the cutoffs is uniformly
+bounded at these orders. A column localized in such a patch
+and changed to its local frame has bound
+\[
+          C e^{-c(1-\lambda)R^2} t_j^{-(1+\lambda)/2}
+\]
+at order $\lambda$, by interpolating \eqref{as:tail} with
+the order-one bound from \eqref{cc:local} and \eqref{as:col}.
+Since $\beta_*=(1+\lambda)/2<1$,
+$\delta^2\sum_{k=1}^{n-2}t_{n-1-k}^{-\beta_*}t_k^{-\beta_*}\le C$.
+Thus \eqref{as:comm} is $O(e^{-c'R^2})$, after absorbing the
+number of patches. Multiply by $e^s$ and take the trace
+against the unitary transport of $\gamma$. The bridge
+density formula gives the first bound. For the second, split
+$A_J^n$ into two powers of comparable lengths and pair the
+corresponding columns. At each point at least one pole is
+at distance at least $d/2$, so \eqref{as:col} and
+\eqref{as:tail} give the result.
+\end{proof}
+
+\subsection{Analytic dependence on a small square}
+
+We need complex couplings only on a fixed rescaled square.
+The local construction will use the bridge of
+Lemma~\ref{lem:bridge} for real couplings. We explain the
+extension in detail, since pointwise analyticity for
+individual polygons would by itself give no control as
+the number of sides tends to infinity.
+
+\begin{lemma}\label{as:analytic}
+In unit coordinates on $[0,1]^2$ there are a tracial von Neumann
+algebra, an absolute $r_0>0$, and transports $U_z(x,y)$ along
+interior straight segments, holomorphic in $|z|<r_0$ and
+continuous in the endpoints, with the following properties.
+\begin{enumerate}[label=(\roman*)]
+ \item $U_z(y,x)=U_z(x,y)^{-1}$. The transport product along
+ every interior polygonal arc of length at most one has norm
+ at most $C$, independently of the number of segments. For
+ every closed polygon in the interior the trace of the product
+ is $\ph^{z^2}$ of that polygon, using the entire continuation
+ of \eqref{eq:area}.
+ \item Let $d=|y-x|$. With a transverse series $T_\star$ having
+ unit noise amplitude and coefficients satisfying
+ \eqref{cc:coeff}, one has
+ \begin{align}
+  \|U_z(x,y)-I\|&\le C |z|d^{1-\epsilon},\notag\\
+  U_z(x,y)-I&=\int_{[xy]}(z T_\star+\cR(z))
+                    +O(|z|^2 d^{2-2\epsilon}).\label{as:add}
+ \end{align}
+ The field $\cR(z)$ is an initial interpolant of size $C|z|$
+ plus interpolated increments at scales $h'=2^{-j}$ of
+ size $C|z|^2(h')^{1/2}$, as in \eqref{eq:R}, all holomorphic
+ on the same disk.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\para{A norm for the large-rank estimates}
+At each $N$ use independent standard matrix Brownian drivers
+for the initial boundary and for the bridges at every
+subdivision, with additional auxiliary randomness as needed.
+We use the same drivers for a countable dense family of real
+parameters $z>0$ in the small interval. A bridge always has
+fresh noise independent of the past, which can include all
+coarser data for the entire family. Its auxiliary diffusion
+up to exit uses adapted processes. Completing the coupling
+to the true bridge in Lemma~\ref{lem:bridge} can be done
+after observing that diffusion. At each fixed parameter the
+marginal construction is unchanged.
+
+For a sequence of random continuous matrix processes $X_N$
+on $[0,1]$, adapted at the step under consideration, use
+the seminorm
+\[
+ \|X\|_\diamond=\inf\left\{b\ge0:
+        \Prb\left(\sup_u \|X_N(u)\|>b\right)\longrightarrow0
+                                         \text{ as }N\to\infty\right\}.
+\]
+Quotient the finite-seminorm sequences by the zero-seminorm
+ones and complete. This is a complex Banach algebra, by the
+triangle and product inequalities and the union bound.
+Time evaluation and insertion of past variables as constant
+processes for a subsequent step are contractions. Use also the analogous space of
+linear maps on the complexified Lie algebra into matrices,
+using Hilbert--Schmidt norm on source and target in the
+pointwise operator norm.
+
+For either $\kappa(u,v)=1$ or $\kappa(u,v)=(1-u)/(1-v)$
+on $v<u$,
+\begin{equation}\label{as:ito}
+    \left\|\int_0^u \kappa(u,v)A_N(v)\dd B_{N,v}\right\|_\diamond
+                                      \le C\|A\|_\diamond .
+\end{equation}
+First take componentwise local Itô integrals of actual
+adapted matrix processes. Stop the integrand when its norm exceeds
+$b>\|A\|_\diamond$. For a matrix coefficient between two unit
+vectors, each real component has bracket rate at most $b^2/N$
+by the metric $-N\Tr$. This follows by summing squares against
+a Hilbert--Schmidt orthonormal basis scaled by $N^{-1/2}$.
+The two-vector nets in \eqref{eq:bmop} bound the running
+supremum by $Cb$ with probability tending to one. The
+bridge convolution costs at most a factor two by integration
+by parts and has a continuous extension at the endpoint.
+The stopping probability tends to zero. This proves
+\eqref{as:ito} and defines its bounded extension to the
+completion. The ordinary time integral with the same kernel
+is a contraction on matrix processes.
+
+\para{Holomorphic logarithms of the local diffusions}
+Use the stopped equations of Section~\ref{sec:frames}.
+At the initial boundary take $d_*=z$, $X=0$ and $\kappa=1$.
+For a subdivision of a cell of side $h'$ take $d_*=zh'$,
+$X$ the logarithm of its boundary product and $\kappa$ the
+bridge kernel. In either case consider the equation
+\begin{equation}\label{as:sde}
+ Y(u)=\kappa(u,0)X
+       +d_*\int_0^u\kappa(u,v)\mathcal J_{Y(v)}(\dd B_v)
+       +d_*^2\int_0^u\kappa(u,v)E_*(Y(v))\dd v .
+\end{equation}
+Here $\mathcal J$ is the differential of the logarithm on
+translated tangents as in \eqref{eq:logbridge}.
+$E_*$ is its Itô drift for ordinary Brownian motion in the
+initial case and the regular drift of \eqref{eq:logbridge}
+in the bridge case. The kernel has already incorporated
+the singular linear drift.
+
+These coefficients admit holomorphic extensions near zero
+with absolute radii and bounds in the indicated spaces.
+To see this for $\mathcal J$ and the ordinary Itô terms, use
+the power series of the exponential and of the logarithm
+about $I$, with the one or two differentiated factors marked.
+Each left and right multiplication has its usual operator
+norm bound also on Hilbert--Schmidt inputs, and every Itô
+contraction $\sum_i X_i M X_i$ costs at most $2\|M\|$ by
+\eqref{eq:magic}. Thus the series are absolutely majorized
+independently of $N$ in a small operator ball. The remaining
+regular drift comes from $\log j$ in Lemma~\ref{lem:bridge}.
+Its radial gradient in eigenangles is, up to sign,
+\[
+    \frac1N\sum_k f(\theta_i-\theta_k),
+     \qquad f(r)=\frac{\dd}{\dd r}\log\sinc(r/2).
+\]
+The trace component vanishes by oddness. The radial direction
+commutes with $Y$, so passing to logarithms preserves this
+gradient. Expanding $f$ gives matrix polynomials in $Y$ and
+normalized traces of powers of $Y$. The monomial $r^j$ gives,
+up to factors of modulus one, the binomial expansion of
+the averaged differences, of norm at most $2^j\|Y\|^j$.
+This proves the assertion also for the regular bridge drift.
+All these power series descend to the completions by the
+same bounds.
+
+By \eqref{as:ito}, on a fixed sufficiently small closed
+ball about zero the right side of \eqref{as:sde} is a
+contraction into that ball if $\|X\|_\diamond+|d_*|$ is
+sufficiently small. Successive iteration gives a holomorphic
+solution in the data. In particular
+\begin{equation}\label{as:lin}
+ Y(u)=\kappa(u,0)X+
+      d_*\int_0^u\kappa(u,v)\dd B_v+
+            O_\diamond\!\left((\|X\|_\diamond+|d_*|)^2\right)
+\end{equation}
+since $\mathcal J_0=I$. For a small fixed real parameter
+and the actual input $X$, this solution agrees in the quotient
+with the stopped auxiliary logarithm. Indeed stop on the
+boundary of a chart ball strictly inside the contraction
+ball. For an invalid initial point define the auxiliary
+process to be zero. At the real bridge inputs used below,
+the initial conjugacy class is that of Brownian motion at
+time $d_*^2$. By \eqref{eq:bmop} the path to that time
+stays inside the chart with probability tending to one
+for small $d_*$. This also ensures the initial logarithm
+is traceless on that event. Up to that time the bounded coefficients and the
+stopped net estimate above give a supremum at most
+$\|X\|_\diamond+\varepsilon+C|d_*|$ with probability tending
+to one, for any fixed $\varepsilon>0$. Take the data small
+enough to prevent exit on this event. Thus the stopped process
+satisfies \eqref{as:sde} in the quotient, since the unstopped
+formula with the stopped argument holds away from an event
+of vanishing probability. By uniqueness this proves agreement.
+The same argument applies to the ordinary initial boundary.
+When coupling to the true bridge the probability of a
+mismatch tends to zero by the surviving-mass comparison in
+Lemma~\ref{lem:bridge}, with the chart shrunk if necessary.
+Indeed the true exit probability averaged over the parent
+is bounded by \eqref{eq:bmop} at time $d_*^2$ with a fixed
+small exit radius. We require this agreement for each
+fixed cell and real parameter separately. Thus we are
+extending the large-rank equations analytically. There is
+no need for analytic dependence of the accepted finite-rank
+bridges on the parameter.
+
+\para{One radius for all subdivisions}
+We next construct analytic edge fields recursively in these
+spaces. Write $G_{h'}$ for the transverse grid field at
+unit amplitude and $f_{h'}^{(1)}$ for its correction in
+\eqref{eq:f} at unit amplitude. They use the Gaussian quarter
+increments of the centered linear bridges in \eqref{as:lin}
+with the spatial scaling $h'$ as in Section~\ref{sec:frames}.
+The transverse mean is immaterial. In the $\diamond$ norm,
+using the maximum over the fixed grid,
+\[
+       \|G_{h'}\|_\diamond
+        +(h')^{-1}\|f_{h'}^{(1)}\|_\diamond
+                    \le C(h')^{-\epsilon}.
+\]
+This follows from their variance estimates and the same
+two nets. The bound is uniform in $h'$ since for each fixed
+grid only finitely many events are used in the large-$N$
+limit.
+
+Place the analytic initial logarithm on the top edge, with
+the other three edges trivial. At every subdivision use the
+small-square rule of Proposition~\ref{prop:frames}, analytically
+continued by exponential and logarithm series, replacing
+unitary adjoints by inverses. Use \eqref{as:sde} to obtain
+the four child holonomies, from the reversed quarter
+increments, and use $z f_{h'}^{(1)}$ for the vertex change.
+All variables needed at a new step belong to its past space.
+In particular, using a finite number of previous evaluations
+and matrix operations is continuous in the quotient norm.
+
+Let $A_{h'}(z)$ be the resulting edge logarithms divided by
+$h'$, and set $R_{h'}(z)=A_{h'}(z)-z G_{h'}$. Suppose
+$\|A_{h'}(z)\|_\diamond\le K|z|(h')^{-\epsilon}$. Then
+$\|X\|_\diamond\le C K |z|(h')^{1-\epsilon}$, so the
+construction stays in the prescribed balls on taking
+$|z|$ sufficiently small in terms of $K$. Moreover
+\begin{equation}\label{as:incr}
+ \|R_{h'/2}(z)-I_{h'}R_{h'}(z)\|_\diamond
+         \le C(1+K)^2 |z|^2(h')^{1-2\epsilon}.
+\end{equation}
+Here is the first-order calculation. Each child logarithm
+from \eqref{as:lin} is $X/4$ plus the corresponding centered
+linear Gaussian increment times $zh'$, up to
+$C(1+K)^2|z|^2(h')^{2-2\epsilon}$. The same error covers
+replacing bounded-length products by sums of their logarithms.
+To this accuracy the half-edge rule gives the old interpolant
+and the spokes add $z$ times the field $S_{h'}$ at unit
+amplitude in the construction of \eqref{eq:f}. The first
+spoke has its interpolated value, and the changes on successive
+spokes are prescribed by the added child circulations.
+The vertex change subtracts $z\nabla f_{h'}^{(1)}$, which
+leaves the new transverse field and the interpolated old
+remainder by \eqref{eq:f}. Division of the error by $h'/2$
+proves \eqref{as:incr}. This uses only operator norm product
+bounds and so works for complex $z$ as well.
+
+The initial field is $O_\diamond(|z|)$ by \eqref{as:lin}.
+Choose $K$ larger than twice the sum of the initial bound
+constant and the transverse bound constant, then choose a
+small fixed radius so the sum of \eqref{as:incr} is at most
+$K|z|/2$. This closes the induction. For every real parameter
+in our countable set, agreement with the actual real fields
+at each fixed level follows inductively by the agreement in
+\eqref{as:sde}. Principal logarithms agree with the series
+there with probability tending to one.
+
+\para{Passing to one tracial algebra}
+Use the selection in Lemma~\ref{rot:frame} for all the real
+parameters under consideration. At each parameter the tower
+can be extended to the chords used there by disintegration
+given the grid orbits. Make this extension after constructing
+the edge fields so it has no bearing on adaptedness. Include the unit Gaussian cosine
+modes of the shared drivers and the bounds \eqref{cc:coeff}
+and discrete mode comparisons of that lemma. Include also
+the analytic edge data just constructed. We specify why
+completion in $\|\cdot\|_\diamond$ is harmless in this step.
+After time evaluation we use a single algebra of random
+matrices, without an adaptedness restriction. Take the
+countable collection of Taylor coefficients and evaluations
+at the designated real parameters. Approximate each element
+in this completed algebra to every precision $2^{-j}$ by
+actual matrix sequences. Include the approximating sequences,
+the actual real fields and the sampled edge and Gaussian data
+in the countable selection. The coherent vertex changes to
+straight references can be chosen by compactness after sampling.
+The following polynomial bounds are imposed only on the random
+data before those endpoint choices. For every rational complex $*$-polynomial
+in these variables impose an upper norm bound given by its
+$\diamond$ seminorm plus each positive rational tolerance.
+Every finite list holds with probability tending to one.
+
+Along the selected samples take a subsequence with all joint
+tracial moments convergent and use the tracial GNS construction
+as in Lemma~\ref{rot:frame}. The polynomial upper bounds pass
+to the generated von Neumann algebra, so the map on the selected
+subalgebra extends contractively to its completion. In
+particular all equalities of the analytic fields with the
+real ones at the designated parameters are preserved. Their
+Taylor series define holomorphic functions on the same disk
+there, with the stated bounds. The interpolated remainders
+converge uniformly on cell interiors by \eqref{as:incr}, giving
+$\cR(z)$. At the designated real parameters the local
+transports in Lemma~\ref{rot:frame} have this remainder and
+transverse field $z T_\star$, since the grid noises are exactly
+$z$ times the common unit noise.
+
+\para{Interior chords}
+For a segment write
+$V_z(x,y)=\int_{[xy]}(zT_\star+\cR(z))$. This is additive along
+a straight line, continuous in the endpoints and holomorphic
+in $z$. Indeed \eqref{cc:avg} gives uniform convergence at
+lengths bounded away from zero and a total bound
+$C |z|d(1+|\log d|)$ for the transverse integral. For the
+interpolants use the seam argument after \eqref{cc:avg},
+also for varying direction. If the $i$-th direction component
+approaches zero it multiplies a bounded field, and otherwise
+the seams perpendicular to the $i$-th axis are crossed
+transversely. Thus
+$\|V_z(x,y)\|\le C |z| d^\beta$ with $\beta=1-\epsilon>1/2$.
+
+Take ordered products of $I+V_z$ along $2^j$ equal subsegments.
+They converge uniformly for $|z|$ sufficiently small. For
+detail, each product differs from $I+V_z(x,y)$ by at most
+$C'|z|^2 d^{2\beta}$ by induction on $j$. In combining the
+two halves the two previous errors contribute
+$2^{1-2\beta} C'|z|^2d^{2\beta}$ and the cross product costs
+$4 C^2 |z|^2(d/2)^{2\beta}$, choosing $C'$ large and then
+$|z|$ small enough to bound each half increment by
+$2C |z|(d/2)^\beta$. Comparing successive products recursively
+on the halves gives a difference at most
+\[
+ C |z|^2 d^{2\beta} 2^{-j(2\beta-1)}
+           \prod_{i=0}^{j-1}(1+C |z|(2^{-i}d)^\beta).
+\]
+This is summable, proving convergence to a holomorphic $U_z$
+satisfying \eqref{as:add}.
+
+At each designated real parameter this limit is the local
+transport of Lemma~\ref{rot:frame}, since by
+\eqref{eq:rotPrimitive} each factor differs from that unitary
+on its subsegment by $O((2^{-j}d)^{2\beta})$. The summed
+error tends to zero, also in the products by unitarity of
+the exact factors. The reversal identity and the polygon
+trace formula now follow by the identity theorem, since
+\eqref{eq:area} is entire for each fixed polygon.
+
+We finally check uniform boundedness on polygons of length
+at most one. Define $V_z$ on a polygonal arc by addition over
+its segments. For each subarc of length $l\le1$ one has
+$\|V_z\|\le C|z| l^\beta$. To see this, close the subarc by
+a chord. The winding $w$ of the resulting loop satisfies
+$\|w\|_2\le C l$. Indeed split at all intersection vertices,
+subdividing any collinear overlaps. Remove simple subcycles
+successively between repeated vertices, with retracings giving
+zero winding. Each cycle of length $l_i$ has enclosed area
+at most $C l_i^2$ by its bounding box. Add the $L^2$ norms of
+their windings and use $\sum_i l_i\le2l$. For the transverse
+integral on the loop, Green's formula on the finite modes gives
+$\pm z\sum_k G_k\int w\phi_k$, according to the choice of
+curl orientation. Its norm is at most $C |z|\|w\|_2$ by
+Parseval and \eqref{cc:coeff}, and the truncations converge
+also on the individual segments by \eqref{cc:avg}. The
+remainder costs $C|z|l$ by its supremum bound, and the chord
+has the estimate already proved. This proves the subarc bound.
+
+Repeat the preceding product construction along dyadic
+partitions of arclength, with these additive $V_z$ increments.
+The identical induction bounds the products uniformly on all
+such polygons. At the designated real parameters the limit
+is the ordinary transport product. In fact each piece inside
+one segment has approximation error $O(2^{-2j\beta})$,
+and the pieces crossing a vertex are bounded in number for
+each fixed polygon, with individual error tending to zero by
+continuity. Again the summed error tends to zero. The identity
+theorem now gives equality with the product of $U_z$ on the
+individual segments for all $|z|<r_0$, decreasing this common
+radius if needed.
+\end{proof}
+
+\subsection{Uniform holomorphic bound for the confined bridge}
+
+\begin{lemma}\label{as:exp}
+There are absolute constants $r,C>0$ such that
+$p_1^0(\mathbf d)\cF_{n,R}(\rho,\gamma)$ extends holomorphically to $|\rho|<r/R^2$ and is
+bounded there by $C$, uniformly in $R\ge C_0(1+\ell)$ dyadic, $\gamma$ and $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Use the preceding lemma on $P_R$ in unit coordinates,
+$h=\delta/R$, $z^2=\rho R^2$, and write $Q_\delta$ and $Q_h$
+in this proof for the corresponding polygon subtractions
+without coupling in \eqref{cc:q}. In unit coordinates $J_R$
+becomes $J=(1/4,3/4)^2$. Write $\gamma_R$ for the path in unit
+coordinates with endpoints $x_*,y_*$, so $\gamma_R$ lies
+inside $J$ and its length is at most one.
+Use $B$ for convolution by $p_{h^2}^0$ compressed to $J$,
+and $D(z)$ for the step on $J$ with kernel
+\[
+         D(z)(x,y)=p_{h^2}^0(y-x)e^{z^2 h^2 Q_h}U_z(x,y).
+\]
+By the bridge density formula and area scaling,
+\begin{equation}\label{as:physical}
+ p_1^0(\mathbf d)\cF_{n,R}(\rho,\gamma)=
+       e^{\rho(Q_\delta-Q_h)}R^{-2}
+                   \tau\big(U_z(\gamma_R)D(z)^n(y_*,x_*)\big).
+\end{equation}
+For fixed $n$ the right side is holomorphic in $z$ by
+Lemma~\ref{as:analytic} and dominated integration. It is
+even because every closed polygon trace is even, so gives
+a holomorphic extension in $\rho$. The outside exponential
+is bounded uniformly on $|\rho|\le r/R^2$ by
+$|Q_\delta-Q_h|\le C(1+\log R)$ from \eqref{cc:part}.
+
+\para{Step estimates}
+Write $K=D(z)-B$. In the cutoff Fourier norms of
+Lemma~\ref{cc:form} on zero extensions from $J$ one has
+\begin{align}
+ \|K(x,y)\|&\le C |z| h^{1-\epsilon}p_{2h^2}^0(x-y),\notag\\
+ |\ang f{K g}|&\le C |z| h^2
+                        \|f\|_{\lambda,h}\|g\|_{\lambda,h}.
+                                                    \label{as:pert}
+\end{align}
+Indeed the first bound follows from \eqref{as:add} and
+$Q_h\le C(1+|\log h|)$. To see the second, apply the proof
+of Lemma~\ref{cc:form} with reversal in place of the color
+adjoint. If $V=V_z(x,y)$ denotes the line integral in
+\eqref{as:add} and $d=|y-x|$, then
+\begin{align*}
+ \tfrac12(U_z-U_z^{-1})&= V+O(|z|^2 d^{2-2\epsilon}),\\
+ \tfrac12(U_z+U_z^{-1})-I&=\tfrac12 V^2+O(|z|^3d^{3-3\epsilon})
+\end{align*}
+by $U_z+U_z^{-1}-2I=U_z^{-1}(U_z-I)^2$. In the
+antisymmetric term, reversing the variables puts a translation
+difference on one of the two tests as in \eqref{cc:linear}.
+The linear estimate there costs $C|z|$ after division by
+$h^2$, by the bounds for $z T_\star$ and $\cR(z)$. The error has
+the translation gain $h^\lambda$ up to a Gaussian moment.
+In the symmetric term replace the translated test by the
+initial one with the same gain. The leading multiplication
+after division by $h^2$, including the scalar subtraction,
+is the negative of \eqref{cc:quad}. Its bound is $C|z|^2$
+by \eqref{cc:quadbound}. The contraction in that calculation
+uses the product $z^2 G_kG_l$, consistent with the chosen
+normalization. The quadratic estimates use only operator
+norm bounds on products, Fourier coefficients and translations.
+In the linear estimate each
+transverse shell is an ordinary skew field times the scalar
+$z$, and the multiplication estimate for the remainder
+applies equally to its adjoint.
+More explicitly, with $P_z$ the step before its exponential
+normalization,
+\[
+ h^{-2}K=-\big[h^{-2}(B-P_z)-z^2Q_h I\big]+z^2Q_h(B-I)
+      +O_{2\to2}\big(|z|^3 h^{1-\epsilon} Q_h+|z|^4 h^2 Q_h^2\big).
+\]
+The term with $B-I$ costs at most $C|z|^2 Q_h h^\lambda$
+in the indicated form norms by the translation estimate. This proves \eqref{as:pert} for small $h$ and the
+remaining range follows from the pointwise estimate.
+
+\para{Summing products}
+On the compressed space set $S=I+h^{-2}(I-B)$. It is scalar
+in color, and $\|f\|_{\lambda,h}\le C\|S^{\lambda/2}f\|_2$
+by zero extension and interpolation of the $L^2$ and free
+form bounds. In particular
+\begin{equation}\label{as:ins}
+ \|S^{-\lambda/2}K S^{-\lambda/2}\|\le C |z| h^2,\qquad
+ \|S^{-\lambda/2}K(\cdot,x)\|_2
+                        \le C |z| h^{\lambda-\epsilon}.
+\end{equation}
+The column estimate follows from the pointwise bound as in
+\eqref{cc:end}, by using the $L^1$ estimate below frequency
+$1/h$ and Plancherel above it, then the dual of the zero
+extension bound. The same estimate holds for the columns
+of $K^*$. For $u_j=jh^2$, $0\le j\le n$, we have
+\[
+     \|S^\lambda B^j\|\le C u_{j+1}^{-\lambda},
+ \qquad \|S^{\lambda/2}B^j(\cdot,x)\|_2
+                    \le C u_{j+1}^{-\beta_*}\quad(j\ge1).
+\]
+Indeed $0\le B\le I$ and $u_{n+1}\le2$, so the first bound
+is scalar spectral calculus. For the second use the corresponding
+spectral bound of order $\lambda/2$ on half the power and the
+$L^2$ column estimate $C u_i^{-1/2}$ on the other $i\ge1$
+steps by domination by the free Gaussian.
+
+A word of $D(z)^n$ with $k\ge1$ insertions has the form
+\[
+   B^{r_0}K B^{r_1}\cdots K B^{r_k},
+       \qquad r_0+\cdots+r_k=n-k .
+\]
+Its kernel at any two points has norm at most
+\begin{equation}\label{as:word}
+ C^{k+1}|z|^k h^{2k}
+      u_{r_0+1}^{-\beta_*} u_{r_k+1}^{-\beta_*}
+                     \prod_{\ell=1}^{k-1}u_{r_\ell+1}^{-\lambda}.
+\end{equation}
+For positive outside powers this follows by inserting the
+$S$ factors in \eqref{as:ins}. For a zero outside power use
+the corresponding insertion column directly, since
+$h^{\lambda-\epsilon}\le h^2 u_1^{-\beta_*}$.
+If $k=n=1$ use the pointwise estimate and
+$h^{-1-\epsilon}\le h^{-2\lambda}$.
+
+Sum \eqref{as:word} over all the $r_\ell$ at fixed $k$.
+One $r_\ell+1$ is at least $(n+1)/(k+1)$.
+Bound its factor by this lower cutoff, then sum the other
+$k$ independently with
+$h^2\sum_{j=1}^{n+1}u_j^{-q}\le C u_n^{1-q}$ for
+$q=\lambda,\beta_*$. Absorbing polynomial factors in $k$
+by increasing $C$ gives the bound
+\[
+     C^{k+1}|z|^k u_n^{-1+k(1-\lambda)} .
+\]
+In \eqref{as:physical} the prefactor includes $R^{-2}=u_n$.
+Thus for $|z|$ small the sum is bounded by a geometric series
+uniformly in $R,n$. The term without insertions is bounded
+directly by the free Gaussian and $U_z(\gamma_R)$ by
+Lemma~\ref{as:analytic}, proving the lemma.
+\end{proof}
+
+\subsection{Summing the expansion over increasing squares}
+
+\begin{proof}[Proof of Theorem~\ref{as:all}]
+Take the least dyadic $R_0\ge C_0(1+\ell)$, and let
+$R=R_0,2R_0,\ldots$. Define
+\[
+ g_{n,R_0}=p_1^0(\mathbf d)\cF_{n,R_0},\qquad
+ g_{n,R}=p_1^0(\mathbf d)(\cF_{n,R}-\cF_{n,R/2})
+                                      \quad(R>R_0).
+\]
+Suppress $\gamma$ in the notation temporarily. Write
+$D_R=d$ at $R_0$ and $D_R=R$ for $R>R_0$.
+By Lemmas~\ref{as:loc} and~\ref{as:exp},
+\begin{align*}
+ |g_{n,R}(\rho)|&\le C e^{-cD_R^2} &&(0\le\rho\le\rho_0),\\
+ |g_{n,R}(\rho)|&\le C &&(|\rho|<r/R^2).
+\end{align*}
+Here $p_1^0(\mathbf d)\cF_n=\sum_R g_{n,R}$ for positive real $\rho\le\rho_0$.
+We first show for some absolute $r',c'>0$ that
+\begin{equation}\label{as:small}
+       |g_{n,R}(\rho)|\le C'e^{-c'D_R^2}
+                                      \qquad (|\rho|\le r'/R^2).
+\end{equation}
+
+Indeed take $f(w)=g_{n,R}(rw/R^2)$ on the unit disk,
+decreasing $r$ if necessary. Interpolate $f$ at $k\ge2$
+equally spaced points in $[1/8,1/4]$ including its ends.
+On $|w|\le1/16$ the sum of absolute Lagrange weights is
+at most $C_0^k$, by bounding each numerator by $(5/16)^{k-1}$
+and using the denominator
+$j!(k-1-j)!/(8(k-1))^{k-1}$ at point $j=0,\dots,k-1$.
+The remainder by Cauchy's integral formula on $|w|=3/4$
+is at most $C(5/8)^k$, since each factor in the nodal
+product on the integration circle has modulus at least
+$1/2$. Hence
+\[
+       |f(w)|\le C\big(C_0^k e^{-c D_R^2}+(5/8)^k\big).
+\]
+Take $k=\max(2,\lfloor\varepsilon D_R^2\rfloor)$ with a small fixed $\varepsilon>0$.
+This proves \eqref{as:small} with $r'=r/16$.
+
+By Cauchy's inequalities the coefficient of $\rho^j$ in
+$g_{n,R}$ is bounded by $C e^{-c'D_R^2}(R^2/r')^j$.
+For every integer $p\ge1$ and all real $0<\rho\le\rho_0$,
+\[
+ \left|g_{n,R}(\rho)-\sum_{j=0}^{p-1}\rho^j
+                              [w^j]g_{n,R}(w)\right|
+           \le C e^{-c''D_R^2}(C_1 R^2\rho)^p .
+\]
+For $q=R^2\rho/r'\le 1/2$ sum the Taylor tail. For $q>1/2$
+use the real estimate on the value and the coefficient
+bounds, since $1+\sum_{j<p}q^j\le C(4q)^p$.
+At $R_0$ use $R_0^{2p}\le C_2^p(1+\ell^{2p})$.
+For $R>R_0$ use $e^{-c''R^2/2}R^{2p}\le (2/c'')^p p!$
+and $\sum_{R>R_0} e^{-c''R^2/2}\le C e^{-c_2d^2}$.
+Thus the summed error is as in \eqref{as:uniform}.
+
+To identify the summed coefficients at fixed $n$, one can
+take a coefficient inside each confined expectation by
+\eqref{as:physical} and the bounded holomorphic integrands at
+fixed $n,R$. When $R\to\infty$, dominated convergence gives
+$p_1^0(\mathbf d)a_{j,n}(\gamma)$ as defined in the theorem.
+In fact, for fixed $n,\gamma$ there are only finitely many
+planar combinatorial types after subdivision at the
+intersections and endpoints of all the segments of the
+closed polygon, including overlapping segments subdivided at the
+ends of overlaps. The number of edges is bounded in terms
+of $n,\gamma$, as is the length of the face word obtained by the
+tree elimination. Thus by \eqref{eq:area} the coefficient of
+fixed order is bounded by a polynomial in the squared maximum
+displacement of the bridge, which has all moments.
+
+In particular $a_{0,n}=1$. At first order,
+$\mathrm{ev}_1 D_i$ applied to a single polygon word is
+$-\tfrac12(\sum_{j\text{ of type }i}\sigma_j)^2$ by
+\eqref{eq:cut}. The signed sum is the winding on face $i$
+up to orientation, since each lasso winds once around that
+face and zero times around every other bounded face.
+Consequently $a_{1,n}(\gamma)=Q_\delta^{\rm pol}-\tfrac12\E\cA_n(\gamma)$.
+At the constant path this is
+$c_{\rm pol}-1/(4\pi)+O(n^{-1/2})$ by Lemma~\ref{as:wind}
+and the improved error in \eqref{cc:part} proved above.
+
+For every order $j$, use induction on the lower coefficients.
+At fixed small $\rho>0$ the quantity
+\[
+    \rho^{-j}\left(\cF_n(\rho,\gamma)-\sum_{i<j}a_{i,n}(\gamma)\rho^i\right)
+\]
+has a limit as $n\to\infty$ by the inductive hypothesis
+and Theorem~\ref{cc:main}. This is uniform for $\ell\le M$
+since after translation the two endpoints stay in a fixed
+compact set, $p_1^0(\mathbf d)$ is bounded below, and
+Proposition~\ref{cc:kernel} gives convergence in operator norm
+before tracing against the unitary of any polygon. The
+displayed expression differs from $a_{j,n}(\gamma)$ by at
+most $C_{j,M}\rho$ uniformly in $n,\ell\le M$ by
+\eqref{as:uniform}.
+Sending $\rho$ to zero shows that the coefficients are
+Cauchy, and taking limits at any fixed $p$ proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{as:main}]
+Take the first two terms of Theorem~\ref{as:all} at the constant path in
+\eqref{as:scale} and expand the elementary exponential.
+This gives \eqref{as:heat} including the stated error.
+
+In \eqref{cc:diag} integrate the free mass difference exactly.
+The remainder is independent of the reference $m$.
+The tail at times bounded away from zero is exponentially
+small as $s\to\infty$ by \eqref{cc:small}. Integrate the
+correction of \eqref{as:heat} using
+\[
+      s\int_0^\infty e^{-st}\log t\dd t
+                          =-\gamma_{\rm E}-\log s .
+\]
+The rescaled error is bounded by the integral of
+$C_\alpha e^{-r}r L(r)^2$ times $s^{-2}L(s)^2$.
+Substitution of \eqref{cc:constant} gives \eqref{as:h}.
+Finally $s_*=m^2+O(1)$ by Theorem~\ref{thm:main}, whence
+\eqref{as:h} and \eqref{eq:hartree} first give
+$s_*-m^2=O_{\alpha,v}(m^{-2}L(m))$. At this precision
+$\log(m^2/s_*)=O_{\alpha,v}(m^{-4}L(m))$, and replacing $s_*$
+by $m^2$ in the remaining explicit correction changes it by
+less than the error in \eqref{as:mass}. This proves the theorem.
+\end{proof}
+
+\subsection{The first coefficient for an open line}
+
+There is a deterministic formula for the effect of the shape of
+$\gamma$. Write $[xy]$ for the straight segment and
+$k(z)=\operatorname{wind}_{\gamma[yx]}(z)$. Put
+$m_u=y+u\mathbf d$ and $v^\perp=(-v_2,v_1)$. For
+$z\notin [xy]$ set
+\begin{equation}\label{as:angle}
+ \bar w(z)=-\frac1{2\pi}\int_0^1
+   \frac{(m_u-z)^\perp\cdot\mathbf d}{|m_u-z|^2}
+      \exp\!\left(-\frac{|m_u-z|^2}{4u(1-u)}\right)\dd u .
+\end{equation}
+
+\begin{corollary}\label{as:shape}
+The first coefficients satisfy
+\begin{equation}\label{as:compare}
+ a_1([xy])-a_1(\gamma)=
+              \frac12\int_{\R^2}\big(k^2+2k\bar w\big)\dd z\ge0 .
+\end{equation}
+Equality holds exactly when $k=0$ almost everywhere.
+For a closed polygon the difference reduces to $\frac12\int k^2$.
+\end{corollary}
+
+\begin{proof}
+The winding of $\gamma b^{(n)}$ is the sum of $k$ and the winding
+of $[xy] b^{(n)}$. Denote the mean of the latter by $\bar w_n$.
+We will show $\bar w_n\to\bar w$ off $[xy]$ and
+$|\bar w_n|,|\bar w|<1/2$ there. Then the formula follows
+from Theorem~\ref{as:all} by subtracting the two mean squares
+before passage to the limit, using $k$ bounded and compactly
+supported. Since $k$ takes integer values, the integrand is
+strictly positive wherever $k\ne0$ off the segment.
+
+To compute $\bar w_n$, write $b^{(n)}(u)=m_u+\xi_u$, where
+$\xi_u$ is a centered isotropic Gaussian with coordinate
+variance $2V_n(u,0)$ as in Lemma~\ref{as:wind}. Away from
+mesh times, for $n\ge2$, the conditional mean of the velocity
+given the position is $\mathbf d$ plus a scalar multiple
+of $\xi_u$, by Gaussian regression. Consider the angular
+derivative about $z$ along this polygonal bridge. The term
+from the scalar multiple has zero expectation by reflection
+about the line through $m_u,z$. For the term from $\mathbf d$
+use
+\[
+ \E\frac{m_u+\xi_u-z}{|m_u+\xi_u-z|^2}
+    =\frac{m_u-z}{|m_u-z|^2}\left(
+             1-e^{-|m_u-z|^2/(4V_n(u,0))}\right).
+\]
+Indeed averaging the gradient of $\log|v+\xi|$ at fixed
+$|\xi|$ gives $v/|v|^2$ for $|\xi|<|v|$ and zero for
+$|\xi|>|v|$, by the circle mean of the logarithm or its
+geometric series. The radial Gaussian law gives the formula.
+The integrands are integrable at a fixed interior time by
+the locally integrable singularity $1/|v|$. For interchange
+of time and expectation of the angular derivative, the total
+angular variation along each segment is at most $\pi$ almost
+surely.
+
+The deterministic part without the exponential cancels
+the angular change on $[xy]$. Hence $\bar w_n$ is given by
+\eqref{as:angle} with $u(1-u)$ replaced by $V_n(u,0)$.
+The absolute angular variation of the mean segment about $z$
+is strictly less than $\pi$, proving the bounds and allowing
+dominated convergence. For $n=1$ the mean winding is zero.
+\end{proof}
+
+For completeness the straight coefficient itself has a
+convergent integral. Use a scalar centered bridge $X_u$ of
+duration one with covariance $2(\min(u,v)-uv)$, and set
+\[
+ T(r,a)=\int_0^1 e^{-ir(au+X_u)}\dd u,\qquad
+ T_0(r,a)=\int_0^1 e^{-irau}\dd u,\qquad
+ I(r,a)=\E |T(r,a)|^2 .
+\]
+For $e\in S^1$ put $a=e\cdot\mathbf d$, $b=e^\perp\cdot\mathbf d$.
+With arclength measure on $S^1$ one has
+\begin{equation}\label{as:straight}
+\begin{split}
+ a_1(\id_x)-a_1([xy])
+   =\frac1{8\pi^2}\int_{S^1}\int_0^\infty
+     \Big(& b^2\E|T(r,a)-T_0(r,a)|^2\\
+          &+2(I(r,0)-I(r,a))\Big)\frac{\dd r}{r}\dd e .
+\end{split}
+\end{equation}
+All Gaussian averages here are elementary. In particular
+\[
+ I(r,a)=\int_0^1\int_0^1 e^{-r^2 q(1-q)}
+                         \cos(ra(u-v))\dd u\dd v,
+                   \qquad q=|u-v|.
+\]
+Both contributions in \eqref{as:straight} are nonnegative
+and the second gives strict positivity for $x\ne y$ since
+for $a\ne0$ and $r>0$ the cosine is strictly less than one
+almost everywhere.
+
+To verify \eqref{as:straight}, repeat the current calculation
+of Lemma~\ref{as:wind} at $p=re$, taking $y$ as origin and
+using a subscript $n$ on $T,I$ for the linear interpolation of
+the centered bridge. The perpendicular component of the
+current has conditional mean $b(T_n-T_0)$ given the centered
+coordinate parallel to $e$. Its conditional variance is
+$2(n^{-1}\sum_j |\Theta_j|^2-|T_n|^2)$, where $\Theta_j$ is the
+average of the phase with drift $au$ on the $j$-th mesh
+interval. Thus subtracting the squared-current expectation
+at the constant path gives the integrand in
+\eqref{as:straight} with $T_n,I_n$, plus
+\[
+ 2\int_0^1\int_0^1 e^{-r^2(1-1/n)(u-v)^2/n}
+      \big(\cos(ra(u-v)/n)-1\big)\dd u\dd v .
+\]
+The absolute integral of this error in $\dd r/r$ is
+$O(a^2/n)$ for $n\ge2$ by $1-\cos t\le t^2/2$.
+
+The remaining integrand is $O_{\mathbf d}(r^2)$ at zero
+uniformly in $n$, by the phase difference bound and the
+bounded bridge second moment. For $r\ge1$ and $n\ge8$ one
+has $I_n(r,a)\le C/r$ by integrating the Gaussian bound from
+$V_n(u,v)\ge \min(q,1-q)^2/3$. Also
+$\int_{S^1} b^2 |T_0(r,a)|^2\dd e\le C d/r$ by
+$|T_0(r,a)|\le\min(1,2/(r|a|))$. These bounds permit
+dominated convergence after angular integration. Parseval
+as in Lemma~\ref{as:wind} and the factor $1/2$ from
+Theorem~\ref{as:all} give \eqref{as:straight}.
+
+\subsection{Lines at distances of order the inverse mass}
+
+The estimates for unbounded rescaled lengths in
+\eqref{as:uniform} allow integration down to time zero
+for a nonconstant open line. In the next statement take
+$d=|x-y|>0$.
+
+\begin{corollary}\label{as:line}
+For every integer $p\ge1$ the line has the expansion
+\begin{equation}\label{as:lineall}
+\begin{split}
+ \Lines_s(\gamma/\sqrt s)
+    ={}&\int_0^\infty e^{-t}p_t^0(\mathbf d)
+       e^{-\frac{\alpha t}{4\pi s}\log(t/s)}
+       \sum_{j=0}^{p-1}a_j(\gamma/\sqrt t)
+                              (\alpha t/s)^j\dd t\\
+      &+O_{\alpha,p,\gamma}(s^{-p}) .
+\end{split}
+\end{equation}
+In particular, as $s\to\infty$,
+\begin{align}
+ \Lines_s(\gamma/\sqrt s)
+  ={}&\frac{K_0(d)}{2\pi}
+     +\frac{\alpha}{s}\int_0^\infty t e^{-t}p_t^0(\mathbf d)
+         \left(a_1(\gamma/\sqrt t)+\frac{\log(s/t)}{4\pi}\right)
+                                                \dd t\notag\\
+    &+O_{\alpha,\gamma}(s^{-2}L(s)^2).\label{as:linefirst}
+\end{align}
+The errors are uniform for bounded $\ell$ and $d$ bounded
+away from zero. For fixed $\gamma$ with
+$\operatorname{wind}_{\gamma[yx]}$ nonzero on a set of
+positive area, $\Lines_s(\gamma/\sqrt s)$ is strictly smaller
+than $\Lines_s([xy]/\sqrt s)$ for all sufficiently large $s$.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{cc:line} with duration $t/s$. By \eqref{as:scale}
+the resulting integrand is the one in \eqref{as:lineall}
+with the sum replaced by $\cF(\alpha t/s,\gamma/\sqrt t)$.
+On $0<t\le\rho_0 s/\alpha$ the error in the integrand after
+this expansion is bounded by
+\[
+   C_{\alpha,p}\, t^{-1}e^{-t-c d^2/t}
+                            (t^p+\ell^{2p}) s^{-p}
+\]
+by \eqref{as:uniform} and
+$\sup_{u>0}e^{-\alpha u\log u/(4\pi)}<\infty$.
+This is integrable. The original integral on the remaining
+tail is exponentially small by Corollary~\ref{cc:positive}
+and \eqref{cc:small} with a fixed auxiliary shift smaller
+than $s$. The expanded integral has the same tail control
+using
+\[
+ p_1^0(\mathbf d)|a_j(\gamma)|
+              \le C e^{-c d^2} A^j(j!+\ell^{2j}),
+\]
+which follows by taking the leading error at order $j$
+in \eqref{as:uniform}, with $a_0=1$ separately. The coefficients
+are continuous for fixed numbers of segments, by recovering
+them successively from the continuous $\cF$ via the uniform
+estimate \eqref{as:uniform} on bounded families.
+This proves \eqref{as:lineall}.
+
+Take $p=2$ and use
+$e^{-\alpha u\log u/(4\pi)}
+ =1-\alpha u\log u/(4\pi)+O_\alpha(u^2\log^2 u)$ for
+$u>0$. The same majorants with logarithmic factors apply.
+The leading integral is the free kernel $K_0(d)/(2\pi)$.
+This proves \eqref{as:linefirst}. Finally subtract the two
+expansions for $\gamma$ and $[xy]$. By \eqref{as:compare}
+the difference of first coefficients has strict sign at
+each $t>0$ under the stated winding assumption, so the
+integrated term of order $s^{-1}$ has that same sign.
+The line values are real by \eqref{cc:bridge} and
+\eqref{eq:area}, proving the last assertion.
+\end{proof}

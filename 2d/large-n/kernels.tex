@@ -1,0 +1,307 @@
+\section{Stability, localization and kernels}\label{sec:kernels}
+
+Return to physical coordinates. We work at $a\le m^{-1}$, $L\ge64$,
+and $m$ sufficiently large. The symbols $c,C$ can change from line to
+line. Polynomial powers below are finite absolute powers unless
+parameters are explicitly indicated. In particular they do not grow
+with $m,L,N$ or $1/a$.
+
+\subsection{Free estimates}
+For $t\ge1$ set
+\[
+             \mu_t=\min(\sqrt t,a^{-1}),\qquad w_t=\mu_t^2/t.
+\]
+Only in kernel estimates abbreviate these two numbers by $\mu,w$.
+For $r=|x-y|$ and $\ell_\mu(r)=1+\log_+(1/(\mu(r+a)))$, we use
+\begin{align}
+ |C_t(x,y)|&\le Cw e^{-c\mu r}\ell_\mu(r),&
+ |\nabla^j C_t(x,y)|&\le C_j w e^{-c\mu r}(r+a)^{-j}\quad(j\ge1),
+ \label{eq:freek}\\
+ \|C_t(\cdot,x)\|_{H^l}&\le C_l w \mu^{l-1}\quad(0\le l<1).
+ \label{eq:freecol}
+\end{align}
+In \eqref{eq:freecol} a difference of columns divided by
+$|x-x'|^\gamma$ satisfies the same bound with $l$ replaced by
+$l+\gamma<1$. In \eqref{eq:freek} any fixed combination of forward
+and backward differences in either variable is allowed.
+For \eqref{eq:freecol} integrate the squared Fourier multiplier.
+For \eqref{eq:freek} shift momentum by an imaginary vector of size
+$c\mu$ for exponential decay. The real part of the denominator stays
+comparable to $t+|p|^2$ and opposite zone edges cancel by periodicity.
+Use a smooth low ball of size $\mu$, dyadic annuli of size $b\ge\mu$
+and a periodic last piece. The symbol with $j$ differences and $k$
+momentum derivatives is bounded by $C_{j,k}w b^{j-2-k}$ on each piece,
+including when the low ball fills the zone. Integration by parts gives
+$C_{j,k}w b^j(1+br)^{-k}$ in addition to the exponential. Sum with
+$k>j+2$. At fixed $t$, the same proof gives convergence off the
+diagonal to the continuum kernel
+\begin{equation}\label{eq:Bessel}
+        C^{\rm cont}_t(r)=\int_0^\infty e^{-tu-r^2/(4u)}
+                         \frac{\dd u}{4\pi u}
+                      =\frac{K_0(\sqrt t\,r)}{2\pi},
+\end{equation}
+where $K_0$ is the modified Bessel function. Periodization and odd
+images give the torus and Dirichlet versions. On fixed interior
+subsets the boundary corrections are $O(w e^{-c\mu})$ with any
+fixed number of differences, and \eqref{eq:freecol} in the Dirichlet
+sine norm follows directly from the sine series.
+
+\subsection{A temporary, gauge-dependent shift}
+Index unit cells $i+[0,1)^2$ by $i$, and take $P_i=i+[-3,5]^2$.
+Let $K_i\ge2$ be the sum of the controlled bounds on $P_i$ in the
+preceding sections and in Lemma~\ref{lem:wardrandom} below. Each is
+a function of the local orbit and auxiliary variables sampled from
+its disk disintegration. Use identical translated rules in every cell.
+Given the links take the patch draws independently even on overlapping
+patches. The resulting augmented law is stationary under integer
+translations. Define
+\begin{equation}\label{eq:shift}
+ r_i=\max_j K_j e^{-|i-j|_\infty},\qquad
+ \rho_i=C_0\min(1+\log r_i,1+\log(1/a))\one_{\{r_i>K_{\rm c}\}} .
+\end{equation}
+Distances on a torus are periodic. We use the piecewise constant
+potential $\rho(x)=\rho_i$ in cell $i$. We will choose the fixed
+threshold $K_{\rm c}$ large, followed by a sufficiently large $m$.
+This shift will be subtracted exactly from the interaction. In
+particular the measure \eqref{eq:joint} never depends on the choice
+of frames or auxiliary variables. Set
+\begin{equation}\label{eq:H}
+       H_t=D_U+t+\rho-q,\qquad \Sigma_t=H_t^{-1},
+          \qquad t\ge m^2-1 .
+\end{equation}
+Dirichlet restrictions mean compression to functions zero outside
+the indicated open set, retaining the exiting edge energies.
+
+\begin{proposition}[Coercivity]\label{prop:coercive}
+One can take $C_0$ independent of $K_{\rm c}$ so that
+$H_t\ge t/2$ globally and on all Dirichlet restrictions.
+On any Dirichlet square $J$ a fixed positive distance inside $P_i$,
+the form in the indicated frame satisfies
+\begin{equation}\label{eq:localco}
+ \|f\|_{H^1}^2\le C r_i^C \ang f{H_t f},\quad
+ \Tr (H_t^J)^{-p}\le C_p N t^{1-p}\quad (p>1).
+\end{equation}
+Here and below an operator trace sums space and color. Moreover, in
+the proof one can arrange that replacing the connection and subtraction
+by a low truncation changes the form on $J$ by at most
+$r_i^{-A}\|f\|_{H^1}^2$ for any preassigned fixed $A$, by increasing
+$C_0$ first.
+\end{proposition}
+\begin{proof}
+Use $B_i$ the next dyadic integer above $(2r_i)^P$, with a fixed
+large $P$. The physical low connection is bounded by $C(1+P)^2r_i^2$
+by \eqref{eq:shellT}. It gives genuine unitary links $U^{\rm lo}$.
+The low subtraction $q^{\rm lo}$ has absolute value at most
+$C(1+P)\min(1+\log r_i,1+\log(1/a))$ by
+\eqref{eq:finitepart} and the shell sum. For $j$ in $P_i$,
+$|\log r_j-\log r_i|\le 6$. Thus either $r_i\le e^6 K_{\rm c}$
+and $t/8$ can absorb $|q^{\rm lo}|$, or $\rho_j\ge |q^{\rm lo}|$
+everywhere there, taking $C_0=C'(1+P)$ large enough.
+For supported $f$ the unitary difference inequality gives
+\[
+       \|f\|_{H^1}^2\le C(1+P)^4 r_i^4
+                   (\|\nabla_{U^{\rm lo}} f\|_2^2+\|f\|_2^2).
+\]
+Proposition~\ref{prop:form} bounds the form error by
+$C r_i^C (2r_i)^{-P\delta}\|f\|_{H^1}^2$. Taking $P$ large therefore
+gives the last assertion and local domination of
+$\frac34(D_{U^{\rm lo}}+t)$, with room to spare.
+For a smooth partition $\sum_i\chi_i^2=1$ supported in these patches
+with bounded overlap, the error of localizing the form is at most
+$C\|f\|_2^2$. Indeed its edge terms contain
+$a^{-2}\sum_i|\chi_i(x)-\chi_i(y)|^2$ times a unitary matrix.
+This proves global coercivity. Local min--max comparison and the
+heat trace bound for a unitary Laplacian give the second inequality
+of \eqref{eq:localco}. To see the latter bound, expand its heat
+exponential in walks killed at the boundary and bound each color
+trace in modulus by $N$. The resulting plane diagonal is at most
+$C/(u+a^2)$ at time $u$ by Fourier integration. Integrate against
+$e^{-tu}u^{p-1}/\Gamma(p)$.
+\end{proof}
+
+\begin{lemma}[Locality of traces]\label{lem:trace}
+Suppose two positive operators of the form \eqref{eq:H}, possibly
+on different volumes and with different potentials outside, agree
+on a neighborhood of fixed positive width around cell $i$ in a
+common frame. Assume the first has \eqref{eq:localco}, and both
+inverse norms are at most $C/t$. With $\chi$ the cell indicator,
+\begin{equation}\label{eq:traceloc}
+             \|\chi(\Sigma_t-\Sigma'_t)\chi\|_{\scrS_1}
+                         \le C N t^{-2}.
+\end{equation}
+The conclusion still holds when the common operator in the
+neighborhood is the free one.
+\end{lemma}
+\begin{proof}
+If $H_t f=0$ on a square and $\theta$ is a smooth interior cutoff,
+\begin{equation}\label{eq:cacc}
+ \ang{\theta f}{H_t\theta f}
+    =\ang{\theta f}{H_t\theta f}-\Rea\ang{\theta^2 f}{H_t f}
+        \le C_\theta\|f\|_{L^2(\text{square})}^2.
+\end{equation}
+Only the edge terms with squared cutoff differences survive.
+The restriction from the $L^2$ space of such harmonic functions to
+a smaller square factors through $(H_t^J)^{-1/2}$ times a bounded
+map, by using $\theta=1$ on the smaller square. Its $\scrS_4$ norm
+is at most $C(N/t)^{1/4}$ by \eqref{eq:localco}, with $J$ inside
+the larger square. The same argument works for intermediate
+rectangles by enlargement. Compose four restrictions on nested
+sets of fixed separation. Their product has trace norm at most
+$CN/t$ by Schatten Hölder. For sources in the cell the difference
+of the two inverses is harmonic on the whole common neighborhood,
+and its $L^2$ norm as a map is at most $C/t$. This proves
+\eqref{eq:traceloc}. We use sufficiently small meshes so every
+cutoff has a one-link interior margin.
+\end{proof}
+
+\subsection{Pointwise inverses and approximation}
+Fix $0<\gamma<\eta/4$. In the next bounds either use the patch $P_i$
+and $r_i$, or a fixed larger square with its own frame bound and a
+bound for $1+\|\rho\|_\infty$ on that square. In the latter case
+replace $r_i^C$ by a polynomial in those bounds and assume the same
+lower bound $t/2$ for the relevant operators. We include Dirichlet
+operators on fixed squares. All kernel estimates are in operator norm.
+
+\begin{lemma}[Local Green estimates]\label{lem:green}
+On a fixed interior subsquare, in its common frame,
+\begin{equation}\label{eq:holderG}
+       \|\Sigma_t(x,y)-C_t(x,y)I\|_{C^\gamma_{x,y}}
+                         \le C r_i^C \mu_t^{-\gamma}.
+\end{equation}
+For points in different patches separated by a positive margin
+$d_0$, in their respective frames,
+\begin{equation}\label{eq:farG}
+       \|\Sigma_t(x,y)\|_{C^\gamma_{x,y}}
+       \le C_{d_0} r_i^C r_j^C t^{-1} e^{-c\mu_t\,\dist(i,j)}
+\end{equation}
+when the two unit cells are far apart. At bounded cell distance use
+the same estimate without the exponential, with constants allowed to
+depend on $d_0$. A column restricted to a compact region away from its
+pole is bounded in $H^{1+\eta}$ in the target frame, as a map from a
+unit input vector, with the same type of bounds. Finally when both
+arguments are fixed inside, replacing a global inverse by a Dirichlet
+inverse with the same coefficients out to distance $D\ge 3$ costs
+at most $C r_i^C r_j^C e^{-c D}$ for the local kernel difference,
+including at coincidence.
+\end{lemma}
+\begin{proof}
+On a fixed Dirichlet box denote $C_t^J$ by $C$ and $H_t^J-C^{-1}$
+by $V_0$. Proposition~\ref{prop:form} gives
+$\|V_0\|_{H^{1-\eta}\to H^{-1+\eta}}\le Cr_i^C$.
+The estimate $\|(H_t^J)^{-1}\|_{H^{-1}\to H^1}\le C r_i^C$
+follows from \eqref{eq:localco}. For an arbitrary larger box with
+the assumed lower bound, use the form estimate and
+$K\|f\|_{H^{1-\eta}}^2\le\tfrac12\|f\|_{H^1}^2+C K^{1/\eta}\|f\|_2^2$
+to obtain the same conclusion with polynomial dependence.
+Use
+\begin{equation}\label{eq:twosided}
+              (H_t^J)^{-1}-C=-CV_0 C+CV_0 (H_t^J)^{-1} V_0 C .
+\end{equation}
+Both endpoint columns may be estimated by \eqref{eq:freecol} with
+$l=1-\eta$, also for differences of order $\gamma$.
+This proves the Dirichlet version of \eqref{eq:holderG}, with the
+free image correction. For a single column of the difference the
+leftmost $C$ maps $H^{-1+\eta}$ into $H^{1+\eta}$.
+
+Here is the interior estimate that removes the artificial boundary.
+For a harmonic $f$, \eqref{eq:cacc} and local coercivity give
+$\|\theta_1 f\|_{H^1}\le C r_i^C\|f\|_2$. With a second cutoff
+$\theta$ inside $\theta_1=1$, write
+\[
+     (D_0+t)(\theta f)=-V_0\theta f+[D_0,\theta]\theta_1 f+
+                                     [V_0,\theta]\theta_1 f .
+\]
+The right side is bounded in $H^{-1+\eta}$ by $C r_i^C\|f\|_2$,
+since the free commutator costs one first difference. This gives
+$H^{1+\eta}$ and, by Fourier Cauchy--Schwarz, evaluation and
+$C^\gamma$ bounds in terms of $L^2$ on harmonic functions.
+A difference of inverses with the same interior coefficients is
+harmonic in both variables there. More explicitly its restriction
+to interior source and target neighborhoods equals itself with the
+orthogonal projections onto the respective local harmonic subspaces
+inserted on both sides. Compose the $L^2$ operator bound $C/t$ with
+the two evaluation maps just proved. This gives \eqref{eq:holderG}
+and the local column assertion. For separated sets the inverse itself
+is harmonic in each of the two disjoint neighborhoods. For a real
+weight $f$ with differences bounded by $c\mu_t a$, the Hermitian
+part of $e^f H_t e^{-f}$ differs from $H_t$ in norm by at most
+$C c^2\mu_t^2$, since only $\cosh(f(x)-f(y))-1$ occurs on links.
+For small $c$ the conjugated inverse thus has norm $\le C/t$.
+A truncated distance weight constant on the two neighborhoods proves
+\eqref{eq:farG}. For the final assertion, on the region of agreement
+a difference of inverses applied to an interior source is harmonic
+even through that source. By \eqref{eq:cacc} and global coercivity its
+$L^2$ norm shrinks by $C/\sqrt t<1/2$ on moving one fixed width
+inwards. Iterate before applying the local evaluation maps.
+\end{proof}
+
+\begin{lemma}[Finite computation on a fixed box]\label{lem:galerkin}
+Fix a physical Dirichlet box with dyadic vertices and a fixed lower
+bound $H_t^J\ge t/2$ with $t$ in a compact positive interval.
+Given bounded local form constants, both the regular kernel in
+\eqref{eq:holderG} and its diagonal can be approximated uniformly,
+in operator norm and independently of rank, by a finite sine-mode
+calculation and free kernels. The error tends to zero as the number
+of modes increases. In particular, with $\rho=0$ the conclusions of
+Lemma~\ref{lem:tests} apply to these regular kernels on the event of
+the lower bounds at the two meshes, in the associated frames.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:twosided} use the expression
+$C^{1/2}(I+T)^{-1}C^{1/2}$ for the middle inverse, where
+$T=C^{1/2}V_0 C^{1/2}$. For the sine projection $\Pi_b$ of frequency
+at most $b$, the contribution with $1-\Pi_b$ on either side of
+$T$ has norm at most $C_J r_i^C b^{-\eta}$ by the form estimate.
+The inverse of $I+T$ has polynomial norm as in Lemma~\ref{lem:green}.
+The compressed inverse extended by the identity on the complement
+has the same bound and differs by $O_J(r_i^C b^{-\eta})$.
+The columns of $C$ at the two outer ends have high tail
+$O_J(b^{-\eta})$ in $H^{1-\eta}$ by summing the sine series.
+Also $\|(1-\Pi_b)C^{1/2}\|_{L^2\to H^{1-\eta}}\le C_J b^{-\eta}$.
+Thus every nonfree term reduces to finite modes with the stated
+accuracy. The free image correction converges uniformly away from
+the boundary. Apply Lemma~\ref{lem:tests} to the finite entries,
+using the inverse difference identity. These estimates also prove
+continuity in $t$ on fixed compact subintervals.
+\end{proof}
+
+\subsection{Gaussian product inequality}
+Let $\Gamma_t$ be the centered circular complex Gaussian of covariance
+$\Sigma_t$ (so $\E_{\Gamma_t} z(x)z(y)^*=\Sigma_t(x,y)$).
+For functions $F_i$ of its restrictions to cells, or to fixed
+enlargements with bounded overlap, there is a fixed $p_0<\infty$
+such that
+\begin{equation}\label{eq:bl}
+       \E_{\Gamma_t}\prod_i |F_i|
+        \le \prod_i\big(\E_{\Gamma_t}|F_i|^{p_0}\big)^{1/p_0}.
+\end{equation}
+The constant can be taken uniform for disjoint translated boxes of
+any common side $\ge1$. To prove this, choose smooth cutoffs $\theta_i$
+equal to one on these regions with bounded overlap and uniformly
+bounded derivatives. Complete a small constant times this family to
+a partition of squares summing to one by adding
+$(1-c\sum_i\theta_i^2)^{1/2}$. The localization calculation in
+Proposition~\ref{prop:coercive} gives
+$\sum_i\ang{\theta_i f}{H_t\theta_i f}\le C\ang f{H_t f}$.
+Duality for linear functionals $l_i$ supported in the regions gives
+$\|\sum_i l_i\|_{\Sigma_t}^2\le C\sum_i\|l_i\|_{\Sigma_t}^2$.
+In real whitened coordinates the restriction maps $P_i$ therefore
+have $P_iP_i^*=I$ and $\sum_i P_i^*P_i\le p_0 I$.
+Apply the Ornstein--Uhlenbeck semigroup for time $u$ to
+$|F_i|^{p_0}$ in each marginal and denote the logarithm of the result
+by $g_i$. The derivative of the expectation of
+$\exp(\sum_i g_i(P_i x)/p_0)$, by Gaussian integration by parts, is
+the integral of the same product times
+\[
+       p_0^{-1}\sum_i|\nabla g_i|^2
+        -\left|p_0^{-1}\sum_i P_i^*\nabla g_i\right|^2\ge0.
+\]
+Letting $u$ tend to infinity proves \eqref{eq:bl}, first for smooth
+positive bounded functions and then by approximation. In particular
+for any probability $\lambda$ the marginal relative entropies satisfy
+\begin{equation}\label{eq:blent}
+ \sum_i\Ent(\lambda_i\mid\Gamma_{t,i})
+                      \le p_0\Ent(\lambda\mid\Gamma_t).
+\end{equation}
+Indeed apply \eqref{eq:bl} to $F_i=\exp(f_i/p_0)$ and use the
+variational formula for entropy.

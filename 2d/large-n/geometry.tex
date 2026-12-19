@@ -1,0 +1,192 @@
+\section{Return paths, heat flow and explicit examples}\label{sec:geometry}
+
+We give first a countable formula with an error bound for cutting the
+length sum, then a duration representation. Both use the finite face
+calculation \eqref{eq:area}. They require no simulation of random
+matrices.
+
+\subsection{A sum over paths ordered by length}
+Let $d_a=4+a^2(s-q_{\infty,a})$. For two mesh endpoints let
+$\Omega_n(y,x)$ be the set of all $n$-step grid walks from $y$ to
+$x$, counting retracings. Then
+\begin{equation}\label{eq:walk}
+ \tau(u_\gamma\res_{a,s}(y,x))
+      =\frac1{d_a}\sum_{n=0}^\infty
+          \left(\frac4{d_a}\right)^n
+          \sum_{\omega\in\Omega_n(y,x)}4^{-n}\ph(\gamma\omega).
+\end{equation}
+The $\gamma$ here can be the actual polygon with short connectors
+to mesh endpoints. The error on stopping after $n=k$ is at most
+\[
+              \frac{2}{a^2 s}
+                     \left(1-\frac{a^2s}{2d_a}\right)^{k+1}.
+\]
+Indeed the four-neighbor transport average $P_a$ is self-adjoint
+and conjugation by the alternating parity sign sends it to $-P_a$.
+By \eqref{eq:mastergap}, $4\|P_a\|\le d_a-a^2s/2$.
+Expand $(d_a-4P_a)^{-1}$ and recall that the factor $a^2$ in the
+operator inverse cancels in the kernel. This gives the formula and
+the bound. Sum over walks at each given length \emph{before}
+summing lengths. The weight $4/d_a$ can exceed one.
+
+Take $a\downarrow0$ in \eqref{eq:walk} to obtain $\Lines_s(\gamma)$.
+For $h(s)$ use $x=y$, the constant path and subtract the free
+version with $s=m^2$, $q=0$, $\ph=1$ at the same mesh. Thus all
+geometric input for both terms in the mass equation consists of
+ordinary polygonal face areas and oriented incidences.
+
+\subsection{Positive duration}
+Let $\mathcal H_{a,t}(x,y)$ be the kernel of
+$\exp[-t(D_u-q_{\infty,a})]$ and $p^{\rm free}_{a,t}$ that of
+$\exp(-tD_0)$ on the plane. Use $p_t^0(z)=e^{-|z|^2/(4t)}/(4\pi t)$
+for the continuum scalar heat kernel, distinct from the group heat
+density.
+
+\begin{theorem}[Heat representation]\label{thm:heat}
+In the common reference, $\mathcal H_{a,t}$ converges in operator
+norm on compact subsets of the two space variables and $0<t<\infty$
+to a continuous kernel $\mathcal H_t$. For $0<t\le1$,
+\begin{equation}\label{eq:heatdiff}
+   \|\mathcal H_{a,t}(x,y)-p^{\rm free}_{a,t}(x,y)I\|
+                       \le C t^{-1+\eta}
+\end{equation}
+locally in space, and the same holds in the continuum with $p_t^0$.
+For $s\ge m^2-1$ we have absolutely convergent representations
+\begin{align}
+ \Lines_s(\gamma)&=\int_0^\infty e^{-st}
+                    \tau(u_\gamma\mathcal H_t(y,x))\dd t\quad(x\ne y),
+                         \label{eq:heatline}\\
+ h(s)&=\int_0^\infty\left(e^{-st}\tau(\mathcal H_t(x,x))
+                 -e^{-m^2t}p_t^0(0)\right)\dd t.\label{eq:heatdiag}
+\end{align}
+Here the diagonal terms are combined before integration. These
+formulas extend the definitions to all such $s$.
+\end{theorem}
+\begin{proof}
+Put $b=m^2-1$ and $H=D_u-q_{\infty,a}+b$. We have $H\ge b/2$.
+The kernel at fixed positive time is that of
+$e^{bt} H^{-1}[H^2e^{-tH}]H^{-1}$. Approximate the bracket by
+polynomials in $H^{-1}$, uniformly on its fixed spectral interval
+and on compact positive time intervals, setting the function to zero
+at inverse eigenvalue zero. The two end columns of $H^{-1}$ are
+bounded as maps to $L^2$ by the logarithmic and far estimates proved
+in Theorem~\ref{thm:masterGreen}. Hence uniform operator approximation
+in the bracket gives uniform kernel approximation. Each power of
+$H^{-1}$ of order at least two converges by Riemann summation of
+the kernels, using the same bounds. More explicitly, cut out small
+disks about the singularities and discard the exponentially small
+tail. The $L^2$ norms of the columns on these disks tend uniformly
+to zero in the mesh limsup. For higher powers the same truncation
+in an interior factor costs its small Schur norm between the two
+bounded columns. The absolute bounds are uniform in the two grid
+positions by translation and unitary invariance. Smooth radial
+cutoffs on each factor give uniform Riemann sums on compact sets.
+This proves the first assertion. It also gives
+$\|e^{-st}\mathcal H_{a,t}(x,y)\|\le C e^{-bt/4}$ for $t\ge1$
+by bounding the bracket, uniformly for $s\ge b$.
+
+To prove \eqref{eq:heatdiff} work first on a finite Dirichlet square
+at finite rank in the good event of Theorem~\ref{thm:masterGreen},
+with $H=H^{J,0}_{N,a,b}$. Use a fixed frame containing the observation
+region and both reference paths with a positive interior margin.
+In this small-time argument $b$ may be fixed at a single admissible
+auxiliary value independent of $m$, since the unshifted heat kernel
+does not depend on $b$. For $\lambda\ge b$, the
+spectral projection of $H$ onto energies at most $\lambda$ satisfies
+\[
+ \|\one_{H\le\lambda}\delta_x\|_{\C^N\to L^2}^2
+  \le 6\lambda\|[(H+\lambda)^{-1}-(H+2\lambda)^{-1}](x,x)\|
+  \le C\lambda ,
+\]
+where $\delta_x$ is a point mass of integral one. The last bound
+uses \eqref{eq:holderG} at both masses and the bounded free
+difference by Fourier integration. All constants here can be taken
+independent of the outer domain.
+Summing dyadic energy intervals gives
+\[
+ \|e^{-uH}\delta_x\|\le C u^{-1/2},\qquad
+ \|H^{1/2} e^{-uH}\delta_x\|\le C u^{-1}\qquad(0<u\le1)
+\]
+as column maps into $L^2$. By localization of the form with a
+partition of squares and positivity, the local $H^1$ norm is bounded
+by $C\|H^{1/2}\cdot\|$ in the observation frame. Interpolation gives
+a local $H^{1-\eta}$ column bound $C u^{-1+\eta/2}$. The corresponding
+free plane bound follows in the same way.
+
+Take a cutoff $\theta=1$ on the observation region with support
+inside the frame and let $H_f=D_0+b$ on the plane.
+The difference $H\theta-\theta H_f$ in this frame is bounded
+between two local $H^{1-\eta}$ tests by Proposition~\ref{prop:form}
+and the free commutator. The latter costs one derivative, which can
+be put on either side and interpolated. Duhamel's identity between
+the endpoints therefore bounds the heat kernel difference there
+by
+\[
+           C\int_0^t (t-u)^{-1+\eta/2}u^{-1+\eta/2}\dd u
+                       \le C_1 t^{-1+\eta}.
+\]
+Restoring the factor $e^{bt}$ only changes the constant.
+The extra error on changing to the common reference costs at most
+$C |x-y|^{1/2-\epsilon}p^{\rm free}_{a,t}(x,y)$, by the reference
+path bound. For every fixed $j$,
+\[
+ p^{\rm free}_{a,t}(x,y)\le C_j(t+a^2)^{-1}
+                       (1+|x-y|/\sqrt{t+a^2})^{-j}.
+\]
+This follows by integration by parts in the free heat multiplier,
+scaling momenta by $(t+a^2)^{-1/2}$. Hence the extra cost is within
+\eqref{eq:heatdiff}. Apply Lemma~\ref{lem:transfer}, using continuous
+functional calculus at fixed mesh and box. Let the box exhaust the
+plane at fixed mesh, where bounded generators give kernel convergence.
+This proves \eqref{eq:heatdiff}. The continuum free kernel limit
+follows by Fourier inversion. The estimates at zero and infinity
+now justify taking the mesh limit in the Laplace transforms, using
+the free difference at the diagonal. This yields
+\eqref{eq:heatline}--\eqref{eq:heatdiag}.
+\end{proof}
+
+\para{A continuous-time walk}
+In particular the integrand before the mass factor in
+\eqref{eq:heatline} is the limit of
+\begin{equation}\label{eq:heatwalk}
+ \frac{e^{t q_{\infty,a}}}{a^2}\,e^{-4t/a^2}
+       \sum_{n\ge0}\frac{(t/a^2)^n}{n!}
+            \sum_{\omega\in\Omega_n(y,x)}\ph(\gamma\omega).
+\end{equation}
+This follows by exponentiating the transport average. At each
+positive mesh and duration the sum is absolutely convergent. Thus
+the drift $q_{\infty,a}$ has to be restored even for return paths
+of a prescribed duration. Section~\ref{sec:circles} removes the
+preferred grid from this formula.
+
+\subsection{Short lines and decorations}
+Let $[x,y]$ denote the straight segment and $r=|y-x|$.
+In the common reference its transport differs from $I$ by
+$O(r^{1/2-\epsilon})$ on compact sets, by the triangular area
+bound with the two reference paths. Since
+$K_0(z)=-\log(z/2)-\gamma_{\rm E}+O(z^2(1+|\log z|))$
+at zero, \eqref{eq:hl} gives, with $\gamma_{\rm E}$ Euler's constant,
+\begin{equation}\label{eq:short}
+ \Lines_s([x,y])=
+       \frac{\log(2/(m r))-\gamma_{\rm E}}{2\pi}
+                        +h(s)+O_s(r^{\gamma'})
+\end{equation}
+for some $\gamma'>0$. The power modulus of the master remainder
+used here follows from \eqref{eq:holderG} and the reference-frame
+change in Theorem~\ref{thm:masterGreen}. More generally define
+$R_s^{[m]}(x)=R_s(x,x)+(4\pi)^{-1}\log(m^2/s)I$.
+If $\ell$ is any fixed polygonal loop based at $x$,
+\begin{equation}\label{eq:decoration}
+ \Lines_s(\ell[x,y])=
+  \ph(\ell)\frac{\log(2/(m r))-\gamma_{\rm E}}{2\pi}
+       +\tau\big(u_\ell R_s^{[m]}(x)\big)+O_s(r^{\gamma'}).
+\end{equation}
+In particular the leading coefficient for $n$ turns about a simple
+region is \eqref{eq:laguerre} divided by $2\pi$ when written against
+$\log(1/r)$. It can be negative or vanish. Equations
+\eqref{eq:short} and \eqref{eq:farG} already show why a formula for
+the open line must include geometry beyond the face areas of the
+line itself. A straight line cuts out no bounded faces, yet its
+value diverges at short distance and decays exponentially at large
+distance. All these tracial values are real since \eqref{eq:area}
+has real coefficients.

@@ -1,14 +1,15 @@
 # Yang–Mills theory with one fundamental Higgs field
 
-[**Start with the six-page guide**](docs/proof-guide.pdf) · [Guide source](guide/main.tex) · [Finite checks](3d/checks/README.md)
+[**2D large-N guide and calculator**](2d/large-n) · [Guide to the fixed-rank and 3D papers](docs/proof-guide.pdf) · [Guide source](guide/main.tex) · [3D finite checks](3d/checks/README.md)
 
 These are research drafts. The proposed continuum proofs have not received independent verification. **The infinite-volume mass gap for SU(N) with N greater than two in three dimensions remains open here.** The calculations isolate a sufficient condition and identify several spectral windows.
 
-## Three manuscripts
+## Four manuscripts
 
 | Manuscript | What it covers | LaTeX |
 | --- | --- | --- |
 | [Two dimensions](docs/planar-higgs.pdf) | The interacting SU(N) model at sufficiently large subtraction mass | [Planar paper](2d/planar/main.tex) |
+| [Two dimensions at large N](docs/planar-large-n.pdf) | Continuum Wilson loops, Higgs-ended lines, the Brownian bridge formula and the Makeenko–Migdal equations | [Large-N paper](2d/large-n/main.tex) |
 | [Three dimensions I](docs/three-dimensional-higgs.pdf) | Continuum construction at general rank, Euclidean covariance, the SU(2) gap and principal tests of the interaction | [Paper I](3d/main.tex) |
 | [Three dimensions II, work in progress](docs/higher-rank-mass-gap.pdf) | The higher-rank gap problem, charged and neutral spectral bounds, finite sections and further non-Gaussianity tests | [Paper II](3d/progress.tex) |
 
@@ -17,6 +18,8 @@ Paper I can be read independently. In Paper II a reference such as “Theorem I.
 Each model has one field in the fundamental representation on ℂᴺ. Both physical interaction strengths stay positive. A bare Mexican hat leaves the renormalized mass to be specified. None of these manuscripts covers every renormalized mass.
 
 ## Two dimensions
+
+The [large-N manuscript](docs/planar-large-n.pdf) takes the rank and volume to infinity and the mesh to zero with one fundamental scalar and the heat-kernel gauge action. At sufficiently large subtraction mass the proposed limit factorizes. A closed loop has the pure planar master value. A Higgs-ended line is computed by closing it with a renormalized Brownian bridge and integrating over its duration. The paper derives a [local crossing equation](2d/large-n/crossing.tex) for both observables. The [reader's guide](2d/large-n) explains the scaling and the continuum-first statement. It includes examples of calculating a loop from its vertices and finding how shared segments with the return chord affect a line at large mass.
 
 The [planar construction](2d/planar/front.tex) takes the thermodynamic limit before removing the cutoff. It treats the heat-kernel and Wilson gauge actions. The key estimates concern the [renormalized determinant](2d/planar/determinant.tex), [mixed derivatives](2d/planar/scalar.tex) and [summability with an exponential weight](2d/planar/thermodynamic.tex). The proposed gap is for the [physical reflection space](2d/planar/physical.tex). The [translation formula](2d/planar/interaction.tex) gives a strictly negative fourth variation of the conditional scalar log density and a second variation sensitive to the gauge connection. Conditioning further on the complementary scalar field gives a quartic density for one linear measurement. Its third and fourth cumulants cannot both vanish.
 
@@ -68,8 +71,8 @@ The [fixed-spacing supplement](3d/residual-lattice.md) treats the fluctuating ra
 
 ## Rebuilding and checking
 
-Use GNU Make, Python 3, latexmk and TeX Live with pdfLaTeX, Latin Modern and the extra LaTeX packages. Run `make papers` for the three manuscripts or `make` for the manuscripts, guide and archived note. The individual targets are `make planar`, `make core` and `make progress`. The last also builds Paper I to import the cross-references. `make three` builds the two 3D papers. PDFs are under `docs/` and temporary files stay in `.build/`.
+Use GNU Make, Python 3.9 or newer, latexmk and TeX Live with pdfLaTeX, Latin Modern and the extra LaTeX packages. Run `make papers` for the four manuscripts or `make` for the manuscripts, guide and archived note. The individual targets are `make planar`, `make large-n`, `make core` and `make progress`. The last also builds Paper I to import the cross-references. `make three` builds the two 3D papers. PDFs are under `docs/` and temporary files stay in `.build/`.
 
-Run `make check-papers` with PyMuPDF 1.26 to verify the source split and PDF links. The guide gets its theorem numbers from the three manuscripts.
+Run `make check-papers` with PyMuPDF 1.26 to verify the source split and PDF links. The six-page guide gets its theorem numbers from the fixed-rank planar paper and the two 3D manuscripts.
 
-Run `make check` with Python 3, NumPy, SciPy and SymPy. Use `make check-planar` or `make check-three` for one dimension. The [3D check index](3d/checks/README.md) lists the identities and memory requirements. These tests do not prove the continuum estimates or evaluate the pure Wilson ratio.
+Run `make check` with Python 3, NumPy, SciPy and SymPy. The individual targets are `make check-planar`, `make check-large-n` and `make check-three`. The [3D check index](3d/checks/README.md) lists the identities and memory requirements. These tests do not prove the continuum estimates or evaluate the pure Wilson ratio.

@@ -1,0 +1,94 @@
+\section{The determinant bound}\label{sec:vacuum}
+
+In what follows $|s-m^2|\le1$, and $C_t^L=(D_0^L+t)^{-1}$
+is the torus free inverse. Define the real logarithm
+\begin{equation}\label{eq:ell}
+ \ell=\log\frac{\det(D_0^L+s)}{\det H_s}
+             + N c_a\avint\rho-N L^2\int_s^\infty u_t\dd t.
+\end{equation}
+Both determinants here include all $N$ complex components.
+For each fixed $a$ the last integral converges by \eqref{eq:ub}.
+This last vacuum constant will disappear identically from normalized
+answers.
+
+\begin{proposition}\label{prop:ell}
+For suitable choices in the order specified above and
+$m\ge m_0(K_{\rm c},\alpha,v)$,
+\begin{equation}\label{eq:ellbounds}
+       -C N\sum_i r_i^C\ \le\ \ell\
+              \le C N\sum_i(1+\log r_i)^4 .
+\end{equation}
+The constants can be chosen independently of $K_{\rm c}$ and of
+all sufficiently large $m$.
+\end{proposition}
+\begin{proof}
+Integrate the derivative of the log determinant in $t$ from $s$
+to infinity. Since $\int_s^\infty(C_t^L)^2\dd t=C_s^L$, we obtain
+\begin{align}
+ \ell/N&=\sum_i\int_s^\infty d_i(t)\dd t+
+                  (c_a-C_s^L(0,0))\avint\rho,\label{eq:detint}\\
+ d_i(t)&=\Tr_N \chi_i\big(\Sigma_t-C_t^L+C_t^L\rho C_t^L\big)-u_t.
+ \nonumber
+\end{align}
+The last coefficient in \eqref{eq:detint} is uniformly bounded by
+\eqref{eq:freek} and the Fourier integral for the square of the
+resolvent. We treat each $i$ separately.
+
+For $t\ge\max(T_i,s)$, Lemma~\ref{lem:trace} with a fixed number
+of subrectangles covering $\supp\chi_i$ permits replacement of
+$\Sigma_t,C_t^L$ by $\widetilde H_t^{-1},C_t$ respectively at cost
+$C/t^2$ in normalized trace. For the inserted potential,
+\begin{equation}\label{eq:potloc}
+ \left|\Tr_N\chi_i\big(C_t^L\rho C_t^L-C_t\zeta_i^2\rho C_t\big)\right|
+        \le C(1+\log r_i) w^2\mu^{-2}e^{-c\mu}.
+\end{equation}
+Indeed $\rho_j\le C(1+\log r_i+|i-j|_\infty)$ and
+\eqref{eq:freek} bounds all contributions from the region where
+$\zeta_i\ne1$ and all terms involving nonnearest images. Near the
+support use the $L^1$ integral of the logarithm for a cross term.
+This error is integrable uniformly, splitting at $a^{-2}$.
+Now \eqref{eq:highexp} cancels the $\rho$ insertion. By
+\eqref{eq:ut} the remaining random quadratic term is exactly the
+centered expression in \eqref{eq:wardrandom}. The high integral
+of $d_i$ is bounded in absolute value by $C(1+\log r_i)$ by
+\eqref{eq:higherr} and the choice of $D_*$.
+
+Suppose $s\le t<T_i$. The absolute integral of $u_t$ costs at most
+$C(1+\log T_i)^4$ by \eqref{eq:ub} and $w^2\mu^{-2}\le1/t$.
+The insertion of $\rho$ costs at most
+$C(1+\log r_i)(1+\log T_i)$ by \eqref{eq:freek}.
+For the lower bound the remaining local trace difference is bounded
+in absolute value by $C r_i^C$ per unit $t$ by
+Lemma~\ref{lem:green}, giving a polynomial cost on this interval.
+
+For the upper bound, the existence of this low interval implies
+$r_i>e^6 K_{\rm c}$ if $m^2-1>A_*(e^6 K_{\rm c})^{D_*}$.
+Again by Lemma~\ref{lem:trace} restrict to a Dirichlet box $J$
+inside $P_i$ around the support with fixed margin. Replace its
+operator by the low truncation of Proposition~\ref{prop:coercive}.
+The change of its inverse on the diagonal has norm at most
+\begin{equation}\label{eq:lowdiff}
+          C(1+P)^j r_i^k (2r_i)^{-P\delta}
+\end{equation}
+for fixed $j,k$ independent of $P$. Indeed both inverses have columns
+bounded in $H^{1-\eta}$ by fixed polynomials in $1+P$ and $r_i$,
+by the proof of Lemma~\ref{lem:green} with
+\eqref{eq:twosided} and \eqref{eq:freecol}. The low estimate uses
+the same truncated form bounds and the low gradient inequality.
+Apply the inverse difference identity between two such columns
+and use the truncation part of Proposition~\ref{prop:form}.
+Choose $P$ with $P\delta>k+D_*+1$, as well as the earlier coercivity
+requirement. Then \eqref{eq:lowdiff} integrates to a constant.
+On $J$, $\rho\ge q^{\rm lo}$ by the large value of $r_i$.
+The low operator is a unitary Laplacian plus a potential at least
+$t$. Its inverse diagonal has normalized color trace bounded above
+by $C_t^L(0,0)$ by the killed walk expansion with nonnegative killing.
+This proves the upper bound upon summing. All choices preceding
+$K_{\rm c}$ are fixed, as claimed.
+\end{proof}
+
+\para{Why there are two different bounds}
+The lower bound in \eqref{eq:ellbounds} will be averaged under the
+pure law. The upper bound will be exponentiated. It is important there
+that only powers of $\log r_i$ occur, since \eqref{eq:controlled} need
+only hold with a small positive exponent.

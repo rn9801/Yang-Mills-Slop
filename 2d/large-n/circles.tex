@@ -1,0 +1,848 @@
+\section{Polygonal sampling of a Brownian bridge}\label{sec:circles}
+
+The open line has a formula with no preferred grid. Its geometric
+input at each finite stage is just the area calculation
+\eqref{eq:area}, applied to a polygon with Gaussian vertices.
+The renormalization is important even for a fixed positive duration.
+
+Write $p_t^0(x)=(4\pi t)^{-1}\exp(-|x|^2/(4t))$. Use Brownian
+motion with generator $\Delta$, and denote expectation under its
+bridge of duration $t$ from $y$ to $x$ by $\E^t_{y,x}$.
+Write $b^{(n)}$ for the polygon joining the bridge positions at
+$0,t/n,\ldots,t$. Use Euler's constant $\gamma_{\rm E}$ and the
+constant $c_Q$ of \eqref{eq:finitepart}, and set
+\begin{equation}\label{cc:constant}
+        c_{\rm pol}=c_Q+\frac{3-\gamma_{\rm E}-\log 32}{4\pi}.
+\end{equation}
+
+\begin{theorem}[Bridge formula]\label{cc:main}
+Let $\gamma$ be a polygonal path from $x$ to $y$, allowing $x=y$.
+For every $t>0$ the limit defining
+\begin{equation}\label{cc:bridge}
+ B_t(\gamma)=p_t^0(y-x)
+       \exp\!\left\{\alpha t\left(c_{\rm pol}
+                         -\frac{\log t}{4\pi}\right)\right\}
+       \lim_{n\to\infty}
+             n^{\alpha t/(4\pi)}
+                \E^t_{y,x}\ph(\gamma b^{(n)})
+\end{equation}
+exists. Convergence is locally uniform in $t>0$ and in the vertices
+of a fixed finite number of segments. For all sufficiently large $s$,
+\begin{align}
+  \Lines_s(\gamma)&=\int_0^\infty e^{-st}B_t(\gamma)\dd t
+                                                    &&(x\ne y),\label{cc:line}\\
+  h(s)&=\int_0^\infty
+       \left(e^{-st}B_t(\id_x)-e^{-m^2t}p_t^0(0)\right)\dd t ,
+                                                    \label{cc:diag}
+\end{align}
+where $\id_x$ is the constant path. Both integrals are absolutely
+convergent, with the two terms in \eqref{cc:diag} taken together.
+\end{theorem}
+
+In particular these are formulas at $s=s_*$ for sufficiently large
+$m$. The power of $n$ multiplies the expectation. We make no
+assertion about convergence of renormalized holonomies on
+individual Brownian paths.
+
+\subsection{The Gaussian step and its subtraction}
+
+Use the master representation in Lemma~\ref{rot:frame}, with
+straight reference paths from one root. For $z,z'$ in the plane
+write $u(z,z')$ for straight transport. On the space of
+square-integrable functions with values in the color Hilbert space
+$E$ put
+\begin{equation}\label{cc:step}
+ P_\delta f(z)=\int p_{\delta^2}^0(z'-z) u(z,z') f(z')\dd z',
+ \qquad
+ D_\delta^{\rm pol}=\delta^{-2}(I-P_\delta).
+\end{equation}
+The step $P_\delta$ is a self-adjoint contraction by reversal and
+unitarity. Use a superscript $0$ for the free step with identity
+transports. The subtraction will be
+\begin{align}
+ F(r)&=2\int_0^1(1-w)e^{-r^2 w^2}\dd w,\notag\\
+ Q_\delta^{\rm pol}
+    &=\sum_{k\in\Z_{\ge0}^2\setminus\{0\}}
+          \frac{F(\pi\delta |k|)}{\pi^2 |k|^2},
+ \qquad q_\delta^{\rm pol}=\alpha Q_\delta^{\rm pol}.
+                                                     \label{cc:q}
+\end{align}
+We show below how the factor $F$ arises from a segment. First,
+\begin{equation}\label{cc:part}
+       Q_\delta^{\rm pol}
+       =\frac{\log(1/\delta)}{2\pi}+c_{\rm pol}+o(1)
+                                   \qquad(\delta\downarrow0).
+\end{equation}
+Indeed the difference from the sum in \eqref{eq:cq} at the same
+spacing tends to
+\[
+ \int_{\R_+^2}
+  \left(
+   \frac{F(\pi |u|)}{\pi^2 |u|^2}
+       -\frac{\one_{[0,1)^2}(u)}{4\sum_j\sin^2(\pi u_j/2)}
+  \right)\dd u .
+\]
+The Riemann sum includes the axes and omits the origin.
+Its integrand is bounded near zero and $O(|u|^{-3})$ at infinity.
+The proof of \eqref{eq:finitepart} works also for nonintegral
+$1/\delta$ by rounding the outer square.
+
+To evaluate the integral add $\lambda>0$ in both denominators and
+then decrease it to zero. The preceding majorants still hold.
+The first integral becomes
+\[
+   \frac1{4\pi}\int_0^\infty\frac{F(\sqrt z)}{z+\lambda}\dd z
+       =\frac1{4\pi}\big(\log(1/\lambda)-\gamma_{\rm E}+3+o(1)\big).
+\]
+For each $w>0$ the inner exponential integral is
+$e^{\lambda w^2}\int_{\lambda w^2}^\infty e^{-v}\dd v/v$.
+Use its expansion $-\gamma_{\rm E}-\log(\lambda w^2)+o(1)$
+uniformly for $0<w\le1$, and
+$-4\int_0^1(1-w)\log w\dd w=3$.
+For the second integral first integrate in one coordinate using
+$\pi^{-1}\int_0^\pi(a-2\cos v)^{-1}\dd v=(a^2-4)^{-1/2}$ for
+$a>2$. Substituting the sine of the remaining half angle gives
+\[
+ \frac1{2\pi}\int_0^1
+    \frac{\dd r}{\sqrt{r^2+\lambda/4}
+                 \sqrt{1+r^2+\lambda/4}\sqrt{1-r^2}}
+       =\frac1{4\pi}\big(\log(32/\lambda)+o(1)\big).
+\]
+In fact retaining just the first square root gives
+$\log(4/\sqrt\lambda)+o(1)$ inside the factor $1/(2\pi)$.
+The difference tends by dominated convergence to
+$\int_0^1((1-r^4)^{-1/2}-1)\dd r/r=(\log2)/2$.
+This proves \eqref{cc:part}.
+
+\subsection{Local comparison of forms}
+
+We detail this step since the high frequencies of a single
+Gaussian step have bounded kinetic energy at fixed $\delta$.
+A bound for an ordinary differential form alone would not control them.
+
+Use a fixed physical square $P$ of side $R$ with the local frame of
+Lemma~\ref{rot:frame}. Work in unit coordinates in this square
+and put $h=\delta/R$, $\sigma=\sqrt\alpha R$. The infinitesimal
+connection in unit coordinates is $T+\cR$ where $T$ is the transverse
+cosine series of \eqref{eq:T} in the continuum and $\cR$ is the
+limit of the interpolated remainders in \eqref{eq:R}. With
+normalized cosine functions $\phi_k$, the stream has terms
+$\sigma G_k\phi_k/(\pi^2|k|^2)$ for $k\ne0$, and $T$ is its
+rotated gradient. We recall the bounds \eqref{eq:rotGauss}
+on the skew coefficients for finitely supported scalar arrays,
+\begin{equation}\label{cc:coeff}
+ \left\|\sum a_kG_k\right\|\le C\|a\|_{\ell^2},\qquad
+ \left\|\sum a_{kl}(G_kG_l+\delta_{kl}I)\right\|
+                                     \le C\|a\|_{\ell^2}.
+\end{equation}
+On an interior segment, with transport $U$ in this frame,
+\begin{align}
+ \|U(x,x+hz)-I\|&\le C|hz|^{1-\epsilon},\notag\\
+ U(x,x+hz)-I&=h\,A_{h,z}(x)+O(|hz|^{2-2\epsilon}),\notag\\
+ A_{h,z}(x)&=\int_0^1 z\cdot(T+\cR)(x+\theta hz)\dd\theta .
+                                                    \label{cc:add}
+\end{align}
+Here we used the additive integral \eqref{eq:rotPrimitive}.
+Its distributional expression suffices since the series of
+segment averages converges at each positive length, as shown
+below. We use the frame exponent $\epsilon$ of
+Section~\ref{sec:frames}. All local constants can be chosen the
+same on translated squares of a given size and fixed margins.
+
+Fix an open dyadic square $J$ strictly inside $P$.
+Compress all operators by zero extension from $J$. For calculations
+extend $T$ by its trigonometric series to the torus of side two.
+Extend each interpolated increment of $\cR$ by zero to this torus.
+Only the values inside the square affect segments between points
+of $J$. Use Fourier norms
+\[
+  \|v\|_{r,h}^2=\sum_p (1+\min(|p|^2,h^{-2}))^r
+                                      \|\widehat v(p)\|^2,
+          \qquad p\in\pi\Z^2,
+\]
+with normalized Fourier conventions, allowing a constant for
+the area of the torus. Use the corresponding integral on the
+plane. The order-one norm is equivalent to the free Gaussian form
+plus the squared $L^2$ norm since its multiplier is
+$1+h^{-2}(1-e^{-h^2|p|^2})$. For functions supported in $J$
+periodization costs an exponentially small error in the form,
+by the Gaussian tail. Smooth interior cutoffs, including transfer
+between the plane and the torus in either direction, are bounded
+on these spaces for $0\le r\le1$. At order one use
+\[
+   \frac1{2h^2}\int \|v(\cdot+hz)-v\|_2^2\dd\beta(z),
+                     \qquad \dd\beta(z)=p_1^0(z)\dd z
+\]
+for the free form and the difference product rule. Interpolation
+with order zero gives the other orders.
+
+\begin{lemma}\label{cc:form}
+Set $\lambda=1-\eta$ as in Proposition~\ref{prop:form}.
+On $J$ in the local frame the perturbation
+\[
+ V_h=h^{-2}(P_\delta^0-P_\delta)-\sigma^2 Q_\delta^{\rm pol} I
+\]
+in unit coordinates obeys
+\[
+                |V_h[v,w]|\le C_J\|v\|_{\lambda,h}
+                                             \|w\|_{\lambda,h}.
+\]
+Here $P_\delta^0$ denotes the free step \emph{in this frame}.
+On fixed smooth compactly supported tests the color entries of
+$V_h$ converge in operator norm to the same perturbation of the
+free form as for the dyadic operator $R^2(D_u-q_{\infty,a})$
+in its associated frames.
+\end{lemma}
+
+\begin{proof}
+Write $\tau_z^h w(x)=w(x+hz)$ and, in the following integrals,
+$A=A_{h,z}(x)$. Up to terms tending to zero in the asserted form
+bound, the linear part and multiplication potential are
+\begin{align}
+ L_h[v,w]&=-\frac1{2h}\int
+     \big(v^* A\,\tau_z^h w-(\tau_z^h v)^* A w\big)
+                                \dd x\dd\beta(z),\label{cc:linear}\\
+ Y_h(x)&=-\tfrac12\int A^2\dd\beta(z)
+                   -\sigma^2 Q_h^{\rm pol} I .\label{cc:quad}
+\end{align}
+To $Y_h$ add the scalar $\sigma^2(Q_h^{\rm pol}-Q_\delta^{\rm pol})$.
+To check the expansion use edge reversal. The skew part of
+$U-I$ differs from $hA$ by $O(|hz|^{2-2\epsilon})$.
+In the skew pairing a translation difference falls on one of
+the two functions, and
+\[
+ \|(\tau_z^h-I)v\|_2\le C h^\lambda(1+|z|)\|v\|_{\lambda,h}.
+\]
+The Hermitian part is exactly $-(U-I)^*(U-I)/2$, hence
+$h^2 A^2/2+O(|hz|^{3-3\epsilon})$. Replacing its neighboring
+argument by the initial one again gains the displayed power.
+This proves the claim away from the exponentially small tails.
+We can integrate over the full torus and all $z$ in
+\eqref{cc:linear}--\eqref{cc:quad}. For $|hz|$ beyond the
+margin of $J$, the bounds below on the extended segment averages
+grow at most polynomially in $h^{-1},1+|z|$, which suffices for
+all the tail errors.
+
+\para{Segment averages of a shell}
+Use dyadic shells $b\le |k|_\infty<2b$ as in
+Section~\ref{sec:forms}. Denote the contribution of $T_b$ to
+$A$ by $A_b$. A frequency $\pi k$ acquires the factor
+$\int_0^1 e^{i\pi h\theta k\cdot z}\dd\theta$, with signs of
+the coordinates of $k$ allowed to change in the cosine expansion.
+Its modulus is bounded by $C\min(1,|hk\cdot z|^{-1})$.
+A strip of width $w$ meets at most $C b(1+w)$ lattice points
+in the shell, by covering with unit squares. Grouping by dyadic
+multiples of the width $(h|z|)^{-1}$ bounds the sum of squared
+factors by
+\[
+        C b^2\min\left(1,b^{-1}+(bh|z|)^{-1}\right).
+\]
+The first estimate in \eqref{cc:coeff} and the $O(1/b)$
+coefficients of the rotated gradient therefore give
+\begin{equation}\label{cc:avg}
+    \|A_b\|_\infty\le C |z|
+          \min\left(1,b^{-1/2}+(bh|z|)^{-1/2}\right).
+\end{equation}
+The sum converges uniformly in $x$ for $h>0$, $z\ne0$.
+It is bounded by $C(1+|z|)^2(1+|\log h|)$ for $0<h\le1$.
+The estimate is zero for $z=0$.
+In the interior the averaged remainder is continuous in the
+starting point too. For component $i$ of a finite interpolant
+the only jumps are across lines perpendicular to $e_i$. When
+$z_i\ne0$ these are crossed transversely, so dominated
+convergence applies. For $z_i=0$ the component drops out.
+The uniform tail then proves continuity. This also identifies
+\eqref{cc:add} on every interior segment.
+
+\para{Linear terms}
+The integral $\int A_b(x)\dd\beta(z)$ vanishes identically.
+Indeed for each mode the average of $z$ times the phase
+is parallel to its frequency, and $T_b$ is transverse.
+By reversal and this cancellation the linear form with $A_b$
+can be written with $v^* A_b(\tau_z^h w-w)/h$ alone, up to sign.
+The order-one difference estimate and \eqref{cc:avg} give a bound
+\[
+ C(1+bh)^{-1/2}\|v\|_2\|w\|_{1,h}.
+\]
+Its adjoint bound also holds. Interpolation gives order $1/2$
+in each argument. If both arguments have frequencies smaller
+than $\pi b/3$ the form is zero by the Fourier support.
+Consequently at orders $\lambda,\lambda$ its norm is at most
+\[
+ C(1+bh)^{-1/2}\min(b,h^{-1})^{-(\lambda-1/2)}
+                           \le C b^{-(\lambda-1/2)}.
+\]
+This is summable on dyadic shells.
+
+The increments of $\cR$ at scales $1/b$, including a bounded
+initial field, have size $C b^{-1/2}$ and $L^4$ translation
+differences in operator norm bounded by
+$C b^{-1/2}\min(1,(b|u|)^{1/4})$. This follows by counting
+the seams of their interpolants and bounding their slopes.
+Segment averaging preserves both bounds with factor $|z|$.
+Multiplication by such an averaged increment maps order
+$\lambda$ to order $1-\lambda$ at cost $C |z| b^{-1/4}$.
+For input frequencies up to $h^{-1}$ use the ordinary
+fractional difference formula with the $L^4$ bounds and
+$H^\lambda\subset L^4$. For higher inputs use the supremum
+bound and the factor $C h^{-(1-\lambda)}$ on the output
+against $h^{-\lambda}$ on the input. Since
+$h^{-1}(\tau_z^h-I)$ maps order $\lambda$ to order
+$\lambda-1$ at cost $C(1+|z|)$, these increments are summable
+in \eqref{cc:linear} as well.
+
+\para{Constant term of the quadratic expression}
+For the products of transverse modes in \eqref{cc:quad}, replace
+$G_kG_l$ by $(G_kG_l+\delta_{kl}I)-\delta_{kl}I$.
+The scalar part can be computed mode by mode. In a traveling
+wave of wave vector $\pi k$ the two segment averages give the
+squared modulus of the phase integral above. Its average against
+$\beta$ is $F(\pi h|k|)$, since the characteristic function of
+$\beta$ is $e^{-|p|^2}$. The component of $z$ transverse to
+$k$ is independent of the phase and has second moment two,
+canceling the $1/2$ in \eqref{cc:quad}. This calculation is
+unchanged by coordinate sign changes of $k$. The sum of squared
+traveling wave coefficients of the normalized cosine is one,
+including for indices on the axes. The squared gradient
+contributes $\pi^2|k|^2$. Thus the spatially constant part
+of the scalar contribution on the doubled square is
+\[
+           \sigma^2\sum_{k\ne0}\frac{F(\pi h|k|)}{\pi^2|k|^2},
+\]
+exactly the subtraction in \eqref{cc:quad}.
+
+\para{Quadratic tails}
+Group by the largest transverse shell $b$, including the
+corresponding part of the subtraction. Call this contribution
+$Y_{h,b}$, including also the two products with $\cR$ and
+excluding the bounded square of the averaged $\cR$.
+With $\ell_b=1+\log b$ we claim
+\begin{equation}\label{cc:quadbound}
+ \|Y_{h,b}\|_\infty\le C\ell_b(1+bh)^{-1/2},\qquad
+ \left(\sum_p\langle p\rangle^{-4}
+                   \|\widehat Y_{h,b}(p)\|^2\right)^{1/2}
+                                             \le C b^{-1/2}.
+\end{equation}
+For the first bound use \eqref{cc:avg} on the highest factor
+and the uniform bound $C|z|$ per lower shell. The subtraction
+has size $O((1+bh)^{-1})$ there. For the second bound, at a
+fixed output frequency $p$ the terms with
+$G_kG_l+\delta_{kl}I$ have norm $O(\sqrt{\ell_b}/b)$ by
+\eqref{cc:coeff}. In fact a coefficient has modulus at most
+$C/(|k||l|)$ and one index lies on the shell. Given the other
+index and $p$ there are boundedly many possibilities for that
+one, by signed frequency addition. The squared coefficients
+sum to at most $C\ell_b/b^2$. The nonconstant scalar frequencies
+have at least one component equal to $\pm2\pi k_i\ne0$.
+This fixes one index component and leaves at most $C b$ terms
+of size $C/b^2$, giving $O(1/b)$ per coefficient.
+
+In a product with $\cR$, first omit its increments at scales
+finer than $1/b$, at supremum cost $O(b^{-1/2})$ after the
+Gaussian integration. The retained terms have total variation
+at most $C\sqrt b$ in operator norm, by counting seams and
+integrating slopes before averaging over segments. The stream
+of $T_b$ has supremum norm at most $C/b$ by
+\eqref{cc:coeff}. For each pair of translates in the product
+integrate the stream derivative by parts, against the retained
+field and the exponential at frequency $p$. This bounds the
+coefficient of the mixed product by
+\[
+            C\left(b^{-1/2}+\min(1,|p|/b)\right)
+\]
+using also its supremum bound. This argument uses just the
+ordinary piecewise integrals and the jumps of the interpolants.
+Summing with the indicated weights proves \eqref{cc:quadbound}.
+
+When both test functions have frequencies at most $h^{-1}$,
+use the second estimate of \eqref{cc:quadbound} between two
+ordinary $H^2$ norms by the Fourier argument of
+Proposition~\ref{prop:form}. Interpolate with the supremum
+bound to order $\lambda$. When at least one test has higher
+frequencies the first bound costs at most
+$C h^\lambda\ell_b(1+bh)^{-1/2}\le C\ell_b b^{-1/2}$
+at orders $\lambda,\lambda$. All these bounds are summable.
+
+\para{Identification on fixed tests}
+Truncate the transverse series at $|k|_\infty<M$, with the
+corresponding scalar subtraction. For fixed $M$, the averages
+of $T^{<M}+\cR$ in \eqref{cc:add} converge in $L^2$ of
+operator norm to $z\cdot(T^{<M}+\cR)$ by translation
+continuity, first for the piecewise interpolants and then
+by their uniform tail. On smooth arguments Taylor expansion
+in \eqref{cc:linear}, $\int z_i z_j\dd\beta=2\delta_{ij}$,
+and \eqref{cc:part} now give the ordinary linear form
+\[
+ \sum_i\int \big((\partial_i v)^* A_i^M w
+                           -v^* A_i^M\partial_i w\big)\dd x,
+                  \qquad A^M=T^{<M}+\cR ,
+\]
+and the multiplication potential
+\[
+      -\sum_i(A_i^M)^2
+      -\sigma^2\sum_{0<|k|_\infty<M}\frac{1}{\pi^2|k|^2}I
+      +\frac{\sigma^2\log R}{2\pi}I .
+\]
+These are the very same truncations obtained in the dyadic
+limit. In particular $Q_{a/R}-Q_a\to(\log R)/(2\pi)$ there.
+The summable bounds just proved, and the dyadic truncation
+estimate of Proposition~\ref{prop:form}, allow $M\to\infty$.
+This proves the lemma.
+\end{proof}
+
+\subsection{The positive-time operator limit}
+
+Return to physical coordinates and fix a sufficiently large $s$.
+For shortness write $q_\delta=q_\delta^{\rm pol}$ in this section.
+Put
+\[
+   A_\delta=e^{(q_\delta-s)\delta^2}P_\delta,\qquad
+   Z_\delta=\delta^{-2}(I-A_\delta).
+\]
+We show that this exponential normalization gives the same
+resolvent as in Theorem~\ref{thm:masterGreen}, in the sense
+needed for pointwise kernels.
+
+\begin{lemma}\label{cc:res}
+For small $\delta$, $Z_\delta\ge cI$ on the plane, and
+\[
+             -\tfrac12 I\le A_\delta\le (1-c\delta^2)I .
+\]
+The operators $Z_\delta^{-1}$ have a strong limit $S_s$,
+with convergence in operator norm on inputs supported in
+any fixed compact set. The limit has zero kernel as an operator.
+On continuous compactly supported vector tests, its pairings
+are the limits of those of the dyadic resolvent in the common
+master representation, using area measure on the grids.
+\end{lemma}
+
+\begin{proof}
+The form estimates apply to $Z_\delta$, since
+\[
+ Z_\delta=e^{(q_\delta-s)\delta^2}
+       \left(D_\delta^{\rm pol}+s-q_\delta+O_s(\delta^2
+                                     (1+|\log\delta|)^2)I\right).
+\]
+On the interior of a fixed patch, interpolate
+$C\|v\|_{\lambda,\delta}^2$ against the order-one free
+norm with arbitrarily small leading coefficient. Using patches
+of one fixed size with fixed margins, the local form then bounds
+below a fixed positive multiple of the squared order-one norm
+in the local frame plus $s\|v\|_2^2/2$, if $s$ is sufficiently
+large. For a smooth locally finite partition $\sum_i\theta_i^2=1$
+with bounded overlap subordinate to these patches, localization
+of $Z_\delta$ costs $C\|v\|_2^2$. Indeed the difference kernel
+has a factor $\frac12\sum_i|\theta_i(x)-\theta_i(y)|^2$,
+bounded by $C|x-y|^2$, against $\delta^{-2}A_\delta(x,y)$.
+Use the absolute Gaussian integral in either variable.
+This gives global coercivity and the upper bound on $A_\delta$.
+On each patch $P_\delta$ differs from the positive free step
+by $O(\delta^{1-\epsilon})$ in operator norm by \eqref{cc:add}.
+Localization for $P_\delta$ costs only $O(\delta^2)$, giving
+the remaining spectral bound. Compression preserves these
+bounds. In particular if $\theta$ is any one of the fixed
+interior cutoffs and $k_P$ the frame change, then
+\begin{equation}\label{cc:local}
+        \|\theta k_P v\|_{r,\delta}
+                         \le C\|Z_\delta^{r/2}v\|_2
+                            \qquad (0\le r\le1).
+\end{equation}
+At order one use the localization just proved, with a
+partition containing a fixed small multiple of $\theta$,
+then interpolate with the order-zero estimate.
+
+\para{A fixed Dirichlet square}
+On a fixed $J$ as in Lemma~\ref{cc:form}, work in the
+given local frame. The scalar operator
+\[
+ C_\delta=\left(\delta^{-2}(I-(P_\delta^0)^J)+s\right)^{-1}
+\]
+converges in norm to the Dirichlet inverse $C=(-\Delta_J+s)^{-1}$.
+Here a superscript $J$ means compression. To see this take a
+sequence of inputs of norm at most one, converging weakly
+after extraction. The solutions extended by zero have bounded
+$\|\cdot\|_{1,\delta}$, so, in a containing periodic box, their
+Fourier tails beyond $M$ have $L^2$ norm at most
+$C'(M^{-1}+\delta)$. Along further subsequences they converge in
+$L^2$ to a function in $H^1$ by the finite frequency bounds.
+Its zero extension puts it in $H^1_0(J)$. Testing with compactly
+supported smooth functions identifies it as the Dirichlet
+solution for the weak limit of the inputs, by the free multiplier.
+Compactness of $C$ now gives the asserted norm convergence.
+This scalar result tensors with the identity on $E$.
+
+Put $B_\delta=C_\delta^{1/2}$, $B=C^{1/2}$, and use $V_\delta^J$
+for the perturbation of the free form in physical units,
+namely $R^{-2}V_h$ under the rescaling of Lemma~\ref{cc:form}.
+Then $B_\delta V_\delta^J B_\delta$ converges in norm to
+$B V^J B$, where $V^J$ is the common limiting perturbation.
+Indeed for the Dirichlet sine projection $\Pi_M$ below frequency
+$M$, the difference $B_\delta-\Pi_M B$ has norm
+$o_{\delta\downarrow0}(1)+O(M^{-1})$ and is uniformly bounded
+into order one with cutoff $\delta$, by the free forms.
+Interpolation permits replacing each $B_\delta$ by $\Pi_M B$
+at order $\lambda$, first taking $M$ large and then $\delta$
+small. The color entries in the remaining finite array converge
+by Lemma~\ref{cc:form}, which extends to fixed $H^1_0(J)$ tests
+by smooth approximation in the ordinary $H^1$ norm.
+The same argument estimates the limiting tails.
+
+The inverse of $I+B_\delta V_\delta^J B_\delta$ is uniformly
+bounded for small $\delta$. In fact adding a fixed constant
+depending on $J$ to the perturbed operator controls the local
+free form by interpolation, and the global lower bound absorbs
+this constant at a fixed multiplicative cost. Thus the inverse
+$(Z_\delta^J)^{-1}$ tends to $B(I+B V^J B)^{-1}B$ in norm.
+After returning to straight references this is precisely the
+limit of the embedded dyadic Dirichlet inverses by
+Lemmas~\ref{rot:iso} and~\ref{rot:approx}. In particular the
+Dirichlet limit on $J$ has zero nullspace.
+
+\para{Removing the box}
+For a test $f$ supported at distance at least $d\ge1$ from
+the exterior of $J$ we have
+\begin{equation}\label{cc:box}
+  0\le \ang f{Z_\delta^{-1}f}-
+             \ang f{(Z_\delta^J)^{-1} f}
+                      \le C d^{-2}\|f\|_2^2 .
+\end{equation}
+In fact use the variational principle maximizing
+$2\Rea\ang f u-\ang u{Z_\delta u}$. Multiply the plane
+maximizer by a cutoff equal to one on the test and supported
+in $J$. Choose the cutoff and its square complement as cosine
+and sine of a function of Lipschitz constant $C/d$.
+Localization then costs $C d^{-2}\|u\|_2^2$ and the complement
+form is nonnegative. The dyadic lattice inverse satisfies the
+same comparison by the squared edge differences and its
+uniform lower bound. Consequently pairings on compactly
+supported continuous tests agree in the two limits. Also
+the compressions of the global $Z_\delta^{-1}$ to any fixed
+compact set are Cauchy in norm, by enlarging $J$ in \eqref{cc:box}.
+
+For the remaining output tail let $w$ be a bounded real weight
+of Lipschitz constant $\epsilon_0$. The Hermitian part of
+$e^w Z_\delta e^{-w}$ differs in norm from $Z_\delta$ by at
+most $C\epsilon_0^2$ for $0<\epsilon_0\le1$. Indeed its change
+uses $\cosh(w(x)-w(y))-1$ against the same Gaussian as in
+localization. For sufficiently small $\epsilon_0$ this gives
+a uniform bound on the conjugated inverse. Truncated multiples
+of distance to the input set therefore give exponentially
+small norms for the output on distant sets. This proves
+convergence in norm on fixed compact inputs and then strong
+convergence by density. For any nonzero input choose $J$ on
+which its restriction is nonzero. The variational lower bound
+using competitors supported in $J$ and the strictly positive
+Dirichlet inverse give strict positivity on this input also
+in the limit.
+\end{proof}
+
+For $n\delta^2\to t>0$ it follows that
+\begin{equation}\label{cc:powers}
+          A_\delta^n\longrightarrow f_t(S_s),\qquad
+  f_t(r)=e^{-t/r}\ (r>0),\qquad f_t(0)=0 ,
+\end{equation}
+strongly and in operator norm on compactly supported inputs.
+Indeed on the spectral interval of $A_\delta$ the difference
+between $z^n$ and $\exp(-n(1-z))$ tends uniformly to zero.
+For $z<0$ use the bound $|z|\le1/2$, and for $0\le z\le1$
+use Taylor expansion on $n(1-z)$ bounded and the exponential
+tail elsewhere. Continuous functional calculus gives the rest.
+For the local norm statement use polynomial approximation
+and telescope the powers of $Z_\delta^{-1}$. At each fixed
+power the output from compact inputs can first be restricted
+to a larger compact set with uniformly small error by the
+weighted inverse bound, also valid for the limit. The
+convergence in \eqref{cc:powers} is uniform on compact
+positive time intervals with $t=n\delta^2$.
+
+\subsection{Pointwise convergence for positive times}
+
+For this step it is necessary to control both ends of the
+polygon. The unitarity bound on an individual walk loses
+$\exp(q_\delta t)$, unbounded at every fixed positive time.
+We give the kernel estimates that replace it.
+
+Write $t_j=j\delta^2$ and
+$B_\delta^0=e^{-s\delta^2}P_\delta^0$. Use cutoffs $\theta$
+in the fixed-size patches above, equal to one on smaller sets
+covering the plane, with a fixed additional interior margin in
+each patch. Define
+\[
+       Wv=\theta k_P^* v,\qquad
+       E_\delta=A_\delta W-W B_\delta^0.
+\]
+The first space can be viewed as a free copy of $L^2(\R^2;E)$
+in the local frame. The output is in straight references.
+In the following estimates the subscript $r,\delta$ refers
+to the free Fourier norm on the plane.
+
+\begin{lemma}\label{cc:defect}
+With the same $\lambda=1-\eta$, uniformly on these patches,
+\begin{align}
+ |\ang u{E_\delta v}|&\le C\delta^2
+        \|Z_\delta^{\lambda/2}u\|_2\,\|v\|_{\lambda,\delta},
+                                                    \label{cc:inside}\\
+ \|Z_\delta^{-\lambda/2}E_\delta(\cdot,y)\|_{E\to L^2}
+   +\sup_{\|l\|_E=1}\|E_\delta(x,\cdot)^* l\|_{-\lambda,\delta}
+                &\le C \delta^{\lambda-\epsilon}.
+                                                    \label{cc:end}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In \eqref{cc:inside} cut off both arguments on a slightly
+larger interior patch, with cutoff one on a neighborhood of
+$\supp\theta$. The omitted kernel costs $O(e^{-c/\delta^2})$
+by the Gaussian tail. In the local frame the resulting operator
+uses the two terms
+\[
+ e^{(q_\delta-s)\delta^2}\big(P_\delta-e^{-q_\delta\delta^2}
+                      P_\delta^0\big)\theta
+              +e^{-s\delta^2}[P_\delta^0,\theta].
+\]
+After dividing the first difference by $\delta^2$ use
+Lemma~\ref{cc:form} in physical units. The extra terms are
+$q_\delta(P_\delta^0-I)$ and an $O_s(\delta^2 q_\delta^2)$
+multiple of $P_\delta^0$. The former is bounded between
+orders $\lambda,-\lambda$ by the Fourier multiplier estimate
+$C|q_\delta|\delta^{2\lambda}$. For the commutator divided
+by $\delta^2$, subtract the unshifted input in the Gaussian
+integral. Its difference and the cutoff difference cost one
+power of $\delta$ each from order one to order zero. The
+remaining term is bounded in order zero by Taylor expansion
+of $\theta$ and symmetry. Interpolating with the adjoint
+bound gives order $1/2$ on both tests. Apply \eqref{cc:local}
+to return to the original frame.
+
+For \eqref{cc:end}, \eqref{cc:add} and the cutoff difference give
+the pointwise bound
+\[
+       \|E_\delta(x,y)\|\le C\delta^{1-\epsilon}
+                                          p_{2\delta^2}^0(x-y).
+\]
+This holds globally since one end is in $\supp\theta$ and
+the Gaussian tail absorbs the loss beyond its margin. A row
+or column applied to a unit color vector thus has $L^1$ and
+$L^2$ norms at most $C\delta^{1-\epsilon}$ and
+$C\delta^{-\epsilon}$, respectively. For the free norm of
+order $-\lambda$, use the first bound on the Fourier transform
+up to frequency $\delta^{-1}$ and the second one by Plancherel
+thereafter. The squared bound is
+\[
+     C\delta^{2-2\epsilon}\int_{|p|\le\delta^{-1}}
+          \langle p\rangle^{-2\lambda}\dd p+
+                   C\delta^{2\lambda-2\epsilon}
+                      \le C'\delta^{2\lambda-2\epsilon}.
+\]
+For a column, first multiply by the local frame and a slightly
+larger interior cutoff, keeping the same $L^1,L^2$ estimates.
+Use the dual of \eqref{cc:local} with another cutoff one on
+its support. The discarded part has exponentially small $L^2$
+norm. This proves both estimates.
+\end{proof}
+
+\begin{proposition}\label{cc:kernel}
+In straight references one has, in color operator norm,
+\[
+     e^{q_\delta t_n}P_\delta^n(x,y)
+             \longrightarrow \mathcal H_t(x,y)
+                      \qquad(\delta\downarrow0,\ t_n\to t>0),
+\]
+where $\mathcal H_t$ is the master heat kernel of
+Theorem~\ref{thm:heat} in these references. Convergence is locally
+uniform in both endpoints and positive times. With constants
+uniform for small $\delta$,
+\begin{align}
+ \|A_\delta^n(x,y)\|&\le C_s\big(p_{t_n}^0(x-y)+t_n^{-\lambda}\big),
+                                                       &&0<t_n\le1,\notag\\
+ \|A_\delta^n(x,x)-e^{-s t_n}p_{t_n}^0(0)I\|
+       &\le C_s t_n^{-\lambda},                       &&0<t_n\le1,\label{cc:small}\\
+ \|A_\delta^n(x,y)\|&\le C_s e^{-c t_n},              &&t_n\ge1.\notag
+\end{align}
+\end{proposition}
+
+\begin{proof}
+In the estimates below a column is treated as a map from $E$
+to the indicated space, always with its operator norm. Write
+$A=A_\delta$, $B=B_\delta^0$, $Z=Z_\delta$. For $t_{j+1}\le2$
+the spectral bounds in Lemma~\ref{cc:res} imply
+\begin{equation}\label{cc:smoothing}
+    \|Z^{\lambda/2} A^j\|\le C t_{j+1}^{-\lambda/2}
+                                                 \qquad(j\ge0).
+\end{equation}
+On the positive part this uses the bound on
+$(1-z)^{\lambda/2} z^j$ for $0\le z\le1$. The negative part
+costs at most $C\delta^{-\lambda}2^{-j}$.
+By Fourier integration of the free Gaussian, for $0<t_k\le2$
+\[
+       \|B^k(\cdot,y)\|_{r,\delta}\le C t_k^{-(1+r)/2}
+                                            \qquad(r=0,\lambda).
+\]
+For $y$ in $\{\theta=1\}$ apply the identity
+\begin{equation}\label{cc:tel}
+     A^j W-W B^j
+            =\sum_{k=0}^{j-1} A^{j-1-k}E_\delta B^k
+\end{equation}
+to the column at $y$. The left term $A^jW$ there is
+$A^j(\cdot,y)k_P(y)^*$. Lemma~\ref{cc:defect} for the
+$k=0$ term and then for the terms $k>0$, together with
+\eqref{cc:smoothing}, gives for $0<t_j\le1$
+\begin{align*}
+ \|A^j(\cdot,y)\|_2
+ &\le C t_j^{-1/2}+
+            C\delta^{\lambda-\epsilon} t_j^{-\lambda/2}\\
+ &\quad+C\delta^2\sum_{k=1}^{j-1}
+        t_{j-k}^{-\lambda/2}t_k^{-(1+\lambda)/2}
+ \ \le C' t_j^{-1/2}.
+\end{align*}
+Both exponents in the sum are strictly less than one. Splitting
+at $j/2$ bounds it including $\delta^2$ by $C t_j^{1/2-\lambda}$.
+Splitting $A^j$ in two and using \eqref{cc:smoothing} again gives
+\begin{equation}\label{cc:column}
+      \|Z^{\lambda/2} A^j(\cdot,y)\|_2
+                       \le C t_j^{-(1+\lambda)/2}.
+\end{equation}
+This includes $j=1$ using the bound at power zero.
+The column bounds extend to all $t_j\ge1$ with exponential
+decay by the spectral bound on $A$. Pairing two columns
+proves the last assertion in \eqref{cc:small}.
+
+Next evaluate \eqref{cc:tel} at both ends, with $j=n\ge2$
+and $0<t_n\le1$. Put $\beta_*=(1+\lambda)/2<1$.
+By \eqref{cc:end} and \eqref{cc:column} the first and last
+terms cost at most $C\delta^{\lambda-\epsilon}t_{n-1}^{-\beta_*}$.
+The intermediate terms cost at most
+$C\delta^2\sum_{k=1}^{n-2} t_{n-1-k}^{-\beta_*}t_k^{-\beta_*}$.
+Together these are bounded by $C t_n^{-\lambda}$,
+using $2\lambda\ge1+\epsilon$. At $n=1$ use the pointwise
+bound on $E_\delta$ directly. Since the free term at $x,y$
+is $\theta(x)k_P(x)^*e^{-s t_n}p_{t_n}^0(x-y)$ when $x$ is
+in the patch, and zero outside, this proves \eqref{cc:small}.
+All evaluations in these finite sums are of continuous kernels.
+They follow also by first using localized continuous inputs and
+then shrinking their supports, by the Gaussian bounds at fixed
+$\delta,n$.
+
+For pointwise convergence it remains to justify a common
+modulus of continuity in the limit. Take $0<t_-\le t_n\le t_+$.
+Fix $0<\rho<\min(t_-/3,1/2)$ and choose $l$ with $t_l\to\rho$.
+In \eqref{cc:tel} use $j=l$ and multiply on the left by
+$A^{n-l}$. Now each column estimate on the left of $E_\delta$
+is bounded by a constant depending on $t_-,t_+$. Thus for $y$
+in the smaller patch,
+\[
+ \big\| A^n(x,y)k_P(y)^*-(A^{n-l}W B^l)(x,y)\big\|
+   \le C_{t_-,t_+}\left(\delta^{\lambda-\epsilon}
+                          +t_l^{1-\beta_*}\right).
+\]
+At fixed $\rho$ the second kernel is uniformly Lipschitz in
+$y$ for sufficiently small $\delta$, by the $L^2$ row bound
+on $A^{n-l}$ and the free Gaussian derivative. The frame
+$k_P$ is continuous. First choosing $\rho$ small and then
+the endpoint displacement small proves equicontinuity as
+$\delta\to0$ on compact sets. Use self-adjointness for $x$.
+Time equicontinuity on the meshes follows by retaining a
+fixed positive duration on each outside factor of the power
+for the $L^2$ column bounds, leaving duration at least $t_-/3$
+in the middle. For middle powers
+$\|A^{i+1}-A^i\|\le C_{t_-}\delta^2$ by the spectral interval.
+
+Average the kernels at both ends against compactly supported
+smooth probability densities. The averages converge in color
+operator norm by \eqref{cc:powers}, since insertion of a fixed
+density times a color vector is bounded into $L^2$. The modulus
+just proved makes the averaging error arbitrarily small on
+fixed compact sets by decreasing the support radii. In
+particular no norm compactness of a ball of color operators
+is required. We have obtained continuous limiting kernels of
+$f_t(S_s)$ in \eqref{cc:powers}.
+
+For clarity, $S_s$ is the continuum master inverse. The
+pairing assertion of Lemma~\ref{cc:res} identifies it with
+the integral operator of Theorem~\ref{thm:masterGreen}, since
+the free logarithm is locally integrable with uniformly
+vanishing lattice mass on shrinking disks. Changing from
+the references in Section~\ref{sec:limit} to straight
+references is a continuous change by the triangle bounds.
+Integrating the limiting semigroup in $t$ with any further
+weight $e^{-bt}$, $b>0$, gives the same master inverse at
+$s+b$ by \eqref{cc:powers} applied at $s+b$ and spectral
+calculus. The lattice heat limit of Theorem~\ref{thm:heat}
+has these same transforms on compact tests by its proof.
+Indeed the integrable short-time bound on such pairings follows
+already from the operator norm of the shifted semigroup.
+Uniqueness of Laplace transforms and continuity of the kernels
+therefore identify the limiting kernel as $e^{-st}\mathcal H_t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cc:main}]
+The finite Gaussian product rule for bridge densities gives
+\[
+   \tau\big(u_\gamma P_\delta^n(y,x)\big)=
+         p_{t_n}^0(y-x)\E^{t_n}_{y,x}\ph(\gamma b^{(n)}).
+\]
+Indeed the intermediate points have the joint density of
+the product of the Gaussian steps divided by the endpoint
+density, and the ordered transport product closes the given
+line. The bounded continuous integrands allow the trace to
+be taken inside this integral. Set $\delta=\sqrt{t/n}$.
+By Proposition~\ref{cc:kernel} and \eqref{cc:part}, the
+right side multiplied by $e^{q_\delta t}$ converges to
+$\tau(u_\gamma\mathcal H_t(y,x))$ and gives exactly
+\eqref{cc:bridge}. For the local uniformity use the same
+operator estimates and continuity of polygonal transports.
+
+Integrating proves \eqref{cc:line} and \eqref{cc:diag}. To see
+the finite part directly, one can use the norm-convergent
+identity
+\[
+       Z_\delta^{-1}-\delta^2 I
+                 =\delta^2\sum_{n\ge1} A_\delta^n.
+\]
+For distinct ends the sum of the kernels converges to the
+time integral by \eqref{cc:small}, truncating first to a
+compact positive time interval. For the diagonal subtract
+the free kernel at mass $m$ in the same sum, which subtracts
+the scalar
+\[
+ \delta^2\sum_{n\ge1} e^{-m^2t_n}p_{t_n}^0(0)
+                 =-\frac{1}{4\pi}\log(1-e^{-m^2\delta^2}).
+\]
+The difference is integrable at zero uniformly in the meshes
+by \eqref{cc:small} and the elementary free mass difference.
+More explicitly, near the diagonal first subtract the free
+kernel at parameter $s$ in a common local frame. The proof
+of \eqref{cc:small} bounds this difference by $C_s t_n^{-\lambda}$
+for all nearby endpoints in the set where $\theta=1$.
+The sums therefore converge locally uniformly to a continuous
+regular part. Off the diagonal it equals the master inverse
+less the free kernel in that frame by Lemma~\ref{cc:res}.
+Changing frames alters the subtracted term by a multiple
+of $C_s^{\rm cont}(|x-y|)$ times a relative frame increment,
+which vanishes at the diagonal by the positive Hölder
+exponent. Finally the integrated free mass difference is
+$(4\pi)^{-1}\log(m^2/s)$, as in \eqref{eq:hl}. This proves
+the formulas with their stated absolute convergence.
+\end{proof}
+
+\begin{corollary}\label{cc:positive}
+For a bridge back to its starting point the normalization
+in \eqref{cc:bridge} is sharp. For each $t>0$,
+\[
+      \E^t_{x,x}\ph(b^{(n)})\sim c(\alpha,t)n^{-\alpha t/(4\pi)}
+                      \qquad\text{with }0<c(\alpha,t)<\infty.
+\]
+For every polygonal $\gamma$, $|B_t(\gamma)|\le B_t(\id_x)$.
+\end{corollary}
+\begin{proof}
+The continuous kernel of the limiting heat operator is positive
+definite, by approximation of point masses with smooth functions
+and \eqref{cc:powers}. Its diagonal trace is constant by translation
+invariance of \eqref{cc:bridge}. If it vanished, faithfulness would
+give zero diagonal and positivity would annihilate the entire
+kernel. This contradicts the zero nullspace of $S_s$ in
+Lemma~\ref{cc:res}. For the inequality use the positive
+two-endpoint matrix, conjugate its second fiber by $u_\gamma$
+and take traces entrywise. The resulting scalar matrix is
+positive with both diagonal entries equal to $B_t(\id_x)$.
+\end{proof}

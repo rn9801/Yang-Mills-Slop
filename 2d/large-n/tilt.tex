@@ -1,0 +1,296 @@
+\section{Scalar moments and the interacting measure}\label{sec:tilt}
+
+Write $Z=z/\sqrt N$ so that $\Gamma_s$ has covariance $\Sigma_s/N$
+in these variables. Put
+\[
+ B_0=B/N,\qquad V_0=V/N^2,\qquad
+ J_0=\left(|Z|^2-(1+1/N)c_a\right)Z .
+\]
+These are Wick versions of $|Z|^2$, $|Z|^4$, $|Z|^2 Z$ for
+covariance $c_a I/N$. Use the same convention for Wick tensors.
+For real $h$ with $s=m^2+v h$ and $|vh|\le1$ define
+\begin{equation}\label{eq:tilt}
+ \cP_i=N\avint_i\left[\tfrac v2(V_0-2h B_0+h^2)-\rho_i B_0\right],
+                \qquad \cP=\sum_i\cP_i .
+\end{equation}
+Let $\bar\mu$ denote the pure gauge measure with the auxiliary
+variables and augment $\nu$ by the same conditional draws. Then
+\begin{equation}\label{eq:rn}
+ \dd\nu=\mathcal Z^{-1}e^{\ell-\cP}\dd\bar\mu\dd\Gamma_s .
+\end{equation}
+The normalized Gaussian contains $\det H_s$ and \eqref{eq:ell}
+cancels it. The $\rho$ terms cancel even in the constant part. All
+remaining additions to \eqref{eq:joint} are independent of the fields.
+The true conditional scalar law given the links is therefore
+independent of the auxiliaries.
+
+\subsection{A color-counting estimate}
+
+Use a fixed observation square $I$ inside an enlarged square with a
+local frame. Let $R_I$ bound the frame and form constants there and
+the $r_i$ of cells meeting the enlargement. For a single unit cell
+in its original frame one can take $R_I\le C r_i$.
+Conditional on these data and the links we consider three quantities.
+\begin{enumerate}[label=\arabic*.]
+\item Integrals of $B_0,V_0$ with bounded tests and integrals of
+$Z(x)^* A(x,y) Z(y)$ with $\|A(x,y)\|\le1$, using area measure
+at both ends. Coefficients can depend on links and frame draws.
+\item Integrals of $B_0,V_0$ minus the same polynomials in the
+smoothed field. Smooth in the indicated frame with a nonnegative
+bump at scale $1/b$, normalized to grid integral one, and use the
+corresponding free variance $c_{a,b}/N$. Choose a fixed shape with
+support at $b=1$ inside the available frame margin, positive at zero for dyadic $1\le b<1/a$ and the original field for $b\ge1/a$.
+Then $c_{a,b}\le C(1+\log b)$ by \eqref{eq:freek}.
+\item The $H^{-\lambda}$ norm for fixed $0<\lambda<1$ of a field
+from the following list extended by zero from a cell, using ordinary
+Euclidean tensor norms with no extra normalization. These fields are
+\begin{equation}\label{eq:tensors}
+ Z,\quad B_0,\quad J_0,\quad \wick{Z\otimes Z},\quad
+ \wick{Z\otimes\bar Z}
+\end{equation}
+and their conjugates.
+\end{enumerate}
+
+\begin{lemma}[Moments at speed $N$]\label{lem:count}
+For the preceding quantities $Y$ of degree $d$ and every $p\ge2$,
+\begin{equation}\label{eq:count}
+ \|Y\|_{L^p(\Gamma_s)}\le C R_I^C(1+p/N)^{d/2}.
+\end{equation}
+In the second type the right side gains $b^{-\delta_3}$ for some
+$\delta_3>0$.
+\end{lemma}
+\begin{proof}
+In the local frame
+\begin{equation}\label{eq:reg}
+      \Sigma_s(x,y)= C_{m^2}(x,y)I+G(x,y),\qquad
+                \|G\|_{C^\gamma}\le C R_I^C .
+\end{equation}
+This follows from Lemma~\ref{lem:green} and the free inverse difference
+for $|s-m^2|\le1$. In Wick's rule each internal contraction of a
+Wick vertex thus uses $G(x,x)/N$, by inclusion-exclusion on the
+subtracted self-contractions. All other edges use $\Sigma_s(x,y)/N$,
+bounded in norm by $C R_I^C(1+\log_+(1/(|x-y|+a)))/N$. A bilinear
+integrated at two ends is counted as two single vertices joined by
+its prescribed matrix.
+
+Expand a $2p$-th moment for integer $p$. For tensor norms expand
+the $p$-th power of the squared norm. There are $k=dp$ barred and
+$k$ unbarred fields in a nonzero term. The prescribed color pairings,
+including the inner products in the tensor norm, match all these
+indices once each. The Gaussian pairing is another matching.
+Their union consists of cycles, each giving a trace bounded by $N$
+times the product of the matrix norms. The sum of the resulting
+rank factors is bounded by
+\begin{equation}\label{eq:cycle}
+  \sum_{\pi\in S_k} N^{\#\mathrm{cycles}(\pi)-k}
+        =\prod_{j=0}^{k-1}(1+j/N)\le(1+k/N)^k .
+\end{equation}
+The equality follows by inserting a new letter as a singleton or
+after one of the earlier letters. This argument also covers a
+nonidentity matrix on a prescribed edge and adjoints of all tensors.
+For internal contractions the residual matrix $G$ is used as a
+single edge in precisely this count.
+
+Each integration variable meets at most four logarithmic factors.
+Integrate one variable at a time by Hölder using the uniform finite
+local $L^q$ norms of the logarithms. In the third type each variable
+has also at most one kernel of the squared negative norm, bounded by
+$C_\lambda(|x-y|+a)^{-2+2\lambda}$ on the observation square.
+This follows by the annulus proof of \eqref{eq:freek} with symbol
+$(1+\widehat D_0)^{-\lambda}$ in the equivalent difference norm.
+The kernel is uniformly locally in $L^{1+\varepsilon}$ for small
+$\varepsilon>0$. Use that exponent first, then finite exponents for
+the logarithms. The spatial integrals cost at most $(C R_I^C)^{2p}$.
+
+For the smoothing difference mark at each vertex whether the field
+is raw or smoothed and sum with alternating signs. The internal Wick
+edge uses the corresponding double smoothing of $G$. Changing the
+choice at one end of any external edge, even when the other is
+averaged, changes the kernel without the $1/N$ by at most
+\[
+ C R_I^C b^{-\gamma}
+       (1+(|x-y|+a)^{-\gamma})
+           (1+\log_+(1/(|x-y|+a))).
+\]
+For distances greater than a fixed multiple of $1/b$ this follows
+from \eqref{eq:freek} and Hölder regularity. At smaller distances
+the original log bound and its average suffice, since the averaging
+density is $O(b^2)$ and the averaged logarithm is $O(1+\log b)$.
+For an internal edge the bound is just $C R_I^C b^{-\gamma}$.
+A difference in both choices on the same edge retains one such gain.
+Apply the finite-difference product rule at each vertex. Every vertex
+marks an incident edge and each edge can be marked at most twice.
+At least $p$ edges carry the gain and the number of choices is
+at most $C^{2p}$. The added small powers of distance are still
+integrable by the same Hölder argument. Taking roots proves the
+claim with $\delta_3=\gamma/2$ or smaller. General $p$ follows by
+rounding up to an even integer.
+\end{proof}
+
+\subsection{Stability of the scalar tilt}
+For every fixed $b_0>0$ we claim
+\begin{align}
+ \log\E_{\Gamma_s}\exp(-b_0 \cP)
+      &\le C_{b_0}\sum_i
+       \left[(1+\log(N r_i))^2+N(\rho_i^2+|h|\rho_i)\right],
+       \label{eq:nelson}\\
+ \E_{\Gamma_s}\cP
+      &=N\avint\left\{\tfrac v2(\tn G(x,x)-h)^2+
+              \tfrac{v}{2N}\tn(G(x,x)^2)-\rho\,\tn G(x,x)\right\}.
+       \label{eq:GP}
+\end{align}
+The second identity follows by the two Wick pairings in the quartic.
+For the first use \eqref{eq:bl}, reducing to one cell with fixed
+exponent $b_0 p_0$. In that cell let $\cP_{i,b}$ be the smoothed
+polynomial of the second type, leaving the constant unchanged.
+For $c=c_{a,b}$ and $B'=|z_b|^2-Nc$ its integrand is
+\[
+ \frac v{2N}(B'-Nh)^2-(vc/N+\rho_i)B'-vc^2/2 .
+\]
+Completing this square gives
+\begin{equation}\label{eq:lowerP}
+ \cP_{i,b}\ge-C\big[(1+\log b)^2+N(\rho_i^2+|h|\rho_i)\big].
+\end{equation}
+In particular the logarithm squared has no factor $N$.
+By Lemma~\ref{lem:count},
+$\|\cP_i-\cP_{i,b}\|_{L^p}\le C N r_i^C(1+p/N)^2 b^{-\delta_3}$.
+For $u$ greater than a large constant times
+$(1+\log(Nr_i))^2+N(\rho_i^2+|h|\rho_i)$, take $b$ dyadic
+near $\exp(\varepsilon\sqrt u)$ with small fixed $\varepsilon$,
+capping at $1/a$. Then $\cP_{i,b}\ge-u/2$. If not capped, apply
+Markov's inequality at $p$ near $(2+2 b_0 p_0)u$. By increasing
+the threshold constant, the last norm is at most $u/(2e)$.
+If capped the error vanishes. Hence the negative tail beyond this
+threshold is at most $e^{-(1+b_0p_0)u}$. Integration and
+\eqref{eq:bl} prove \eqref{eq:nelson}.
+
+\subsection{From a volume cost to a local bound}
+For sufficiently small $\beta>0$ and some $c>0$ we have
+\begin{equation}\label{eq:sumr}
+       \E_{\bar\mu}\exp\left(cN\sum_i r_i^\beta\right)
+                       \le e^{C N L^2}.
+\end{equation}
+Indeed $\sum_i r_i^\beta\le C_\beta\sum_i K_i^\beta$ by summing the
+exponential weights in \eqref{eq:shift}. Color the unit cells with
+residues modulo 16 in each coordinate so the closed patches in a
+color are disjoint and of total area at most $L^2/2$.
+Apply Hölder across colors, Lemma~\ref{lem:torus} within a color
+and then \eqref{eq:controlled}.
+The same bound holds for additional local constants on squares
+of fixed size with bounded overlap, by a bounded-degree coloring
+and subdivision into groups of total area at most $L^2/2$.
+All fixed polynomial moments of $r_i$ are bounded by a union bound
+in \eqref{eq:shift}.
+
+Jensen, \eqref{eq:GP}, \eqref{eq:reg} and Proposition~\ref{prop:ell}
+give $\log\mathcal Z\ge-C N L^2$. For the second moment of the
+numerator of \eqref{eq:rn} use \eqref{eq:nelson} at $b_0=2$,
+Proposition~\ref{prop:ell} and \eqref{eq:sumr}. Any fixed power of
+$1+\log r$ is bounded by $C_\varepsilon+\varepsilon r^\beta$ and
+$(1+\log N)^2\le C N$. Thus
+\begin{equation}\label{eq:cost}
+       \left\|\frac{\dd\nu}{\dd(\bar\mu\,\Gamma_s)}\right\|_{L^2}
+                                  \le e^{C N L^2}.
+\end{equation}
+The constant is independent of $K_{\rm c}$ and of all sufficiently
+large $m$.
+
+\begin{proposition}[Local comparison]\label{prop:local}
+Let an event $E$ depending on a local gauge orbit, possibly with
+local auxiliary draws, be supported strictly inside a square of
+dyadic side $d\ge1$. For $L\ge 2d$,
+\begin{equation}\label{eq:local}
+       \Prb_\nu(E)\le e^{C N d^2}\Prb_{\rm pl}(E)^{1/4}.
+\end{equation}
+For any of the local quantities of Lemma~\ref{lem:count} depending
+only on fields and frame choices in a fixed such square, interpreted
+in the chosen frame, all fixed moments under $\nu$ are bounded
+uniformly. The bound includes the smoothing gain there.
+\end{proposition}
+\begin{proof}
+First take a square with sides on mesh lines and $d$ a power of
+two. A strictly interior compact support can always be enclosed in
+such a block of side $d'\le4d$. If $L<2d'$ apply \eqref{eq:cost}
+directly and use Lemma~\ref{lem:torus} on the original patch for
+a gauge event. Since $L=O(d)$ this gives \eqref{eq:local}, even
+with exponent $1/2$. For local scalar moments the same bounded
+volume case uses one copy in the tail argument below. Thus we may
+take $L/d$ a power of two at least two.
+
+Use reflections through rows and columns of sites. Given variables
+on a reflecting pair of opposite axes, the two halves in
+\eqref{eq:joint} are conditionally independent and have reflected
+laws. Edges along the axes and sites on them can be included in the
+conditioning. No plaquette or bond crosses from one open half to the
+other and the heat kernel is invariant under inversion.
+For a bounded nonnegative function $f$ of a block this gives
+\[
+   \E_\nu f\le\left(\E_\nu\prod_{j=1}^{M}\theta_j f\right)^{1/M},
+                       \qquad M=L^2/d^2 .
+\]
+Here the $\theta_j f$ are the successive mirror images tiling the
+torus. To verify the inequality, reflect a single occupied rectangle
+across one side and use conditional Cauchy--Schwarz to bound its
+expectation by the square root of that for the doubled rectangle.
+Double first in one direction, then in the other. The ratios are
+powers of two. For events involving local auxiliary draws use their
+conditional probabilities for $f$, and independent local draws on
+the replicas. A change to a frame includes the corresponding change
+of scalar variables. Averaging the local rule over the original
+vertex frames if necessary makes it a function of the orbit of the
+pair of links and scalars. Such a rule can be sampled by choosing
+a representative link configuration conditional on the orbit,
+then an intertwining vertex gauge with invariant measure on the
+stabilizer. Thus conditioning on the links still gives the stated
+local Gaussian calculation in that frame.
+
+Apply \eqref{eq:cost} and Cauchy--Schwarz to the product. For a
+gauge event discard half the factors, use $0\le f^2\le f\le1$ and
+apply Lemma~\ref{lem:torus} to the retained interiors. Reflection
+preserves the disk law, so the pure factor before the square root
+is at most $C\Prb_{\rm pl}(E)^{M/2}$. This gives \eqref{eq:local}
+after taking the $M$-th root and enlarging the constant.
+
+For a scalar quantity include the smoothing gain by dividing out
+$b^{-\delta_3}$ if applicable. For a threshold $u\ge1$ apply the
+same procedure to its absolute-value tail. Use fresh observation draws in the replicas, independent given
+the links of the original stabilization variables. This preserves
+the true law of a single observation because the conditional scalar
+law is independent of all auxiliary draws. Keep the original
+variables for the covariance in \eqref{eq:rn}. In each replica take
+$R_{I_j}$ to be its fresh frame and form bound plus the maximum of
+the original $r_i$ over cells meeting its enlargement. The latter
+sets have bounded overlap.
+For fixed links and draws apply \eqref{eq:bl} to the replicated
+events under $\Gamma_s$. When expressing a replica in reflected
+coordinates, reflect the actual shifted covariance as well. The
+lower bound $s/2$ persists and the potential in the enlarged
+square is bounded by the nearby original $r_i$. Thus the
+arbitrary-frame version of Lemma~\ref{lem:green} applies without
+any reflection covariance of the auxiliary rule. Lemma~\ref{lem:count} and Markov's inequality
+give a bound for the product probability of the form
+\[
+    \exp\left(C N M-c N\sum_{j=1}^M
+                        (u/R_{I_j}^{\,C})^{\delta'}\right)
+\]
+for some $\delta'>0$. Indeed use $p$ proportional to
+$N(u/(C R_{I_j}^C))^{2/d'}$ for a degree $d'$ quantity when this
+ratio is large, and the bound 1 otherwise.
+Since $c(u/R^C)^{\delta'}+\varepsilon R^\beta
+\ge c_\varepsilon u^{\delta''}$ for some $\delta''>0$, the extended
+\eqref{eq:sumr} absorbs the $R_{I_j}$ factors. Taking roots gives
+$\Prb_\nu(|Y|>u)\le \exp(C_d N-c_d N u^{\delta''})$.
+This proves the moment assertion. All block comparisons can be
+restricted to large enough tori for the given fixed enlargements.
+\end{proof}
+
+In particular \eqref{eq:local} transfers the controlled tail
+\eqref{eq:controlled} to the interacting law with a possibly larger
+starting value. By taking a union bound in \eqref{eq:shift},
+\begin{equation}\label{eq:rnu}
+           \Prb_\nu(r_i>b)\le C e^{-c N b^\beta},\qquad b\ge b_1 .
+\end{equation}
+The constants here do not depend on $K_{\rm c}$. Choose $K_{\rm c}$
+larger than $b_1$ and the corresponding pure-law threshold, and then
+fix $m_0$ sufficiently large. Thus $\rho_i$ tends to zero in every
+fixed $L^p(\nu)$, uniformly in volume and mesh, as $N\to\infty$.

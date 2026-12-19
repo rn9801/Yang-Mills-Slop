@@ -1,0 +1,281 @@
+\section{The first mass correction from the transverse modes}\label{sec:response}
+
+This section computes a coefficient using only the square-grid
+construction. In particular it tests which finite subtraction is
+being used in the line. Define
+$D(s)=h(s)-(4\pi)^{-1}\log(m^2/s)$, which is independent of $m$.
+
+\begin{theorem}\label{thm:massshift}
+For some $\delta_4>0$ and fixed $\alpha>0$, as $s\to\infty$,
+\begin{equation}\label{eq:massasym}
+ D(s)=\frac{\alpha}{4\pi s}
+     \left[c_Q+\frac{\log s+2-\log 32}{4\pi}\right]
+                   +O_\alpha(s^{-1-\delta_4}).
+\end{equation}
+In particular, for fixed $\alpha,v>0$,
+\begin{equation}\label{eq:shiftasym}
+ s_*=m^2+\frac{v\alpha}{4\pi m^2}
+      \left[c_Q+\frac{\log(m^2)+2-\log 32}{4\pi}\right]
+                +O_{\alpha,v}(m^{-2-2\delta_4}).
+\end{equation}
+Thus at sufficiently large $m$ there is a nonzero response to the
+quartic interaction already in the finite part of a straight line.
+\end{theorem}
+
+\subsection{Reduction to a periodic Gaussian average}
+Use $\chi,\zeta$ as in Section~\ref{sec:ward}. In particular
+$\avint\chi=1$ by translation of the partition. We claim
+\begin{equation}\label{eq:meanreduce}
+      D(s)=\lim_{a\downarrow0} u_s^{\rm per}
+                            +O_\alpha(s^{-1-\delta_4}),
+\end{equation}
+where $u_s^{\rm per}$ uses the following two changes to
+\eqref{eq:ut}. Replace the Gaussian on the Neumann square by the
+periodic transverse Gaussian on its doubled square, extended
+periodically to the plane, and replace $\zeta$ by 1. Use the
+rank limit in its color contractions. The free resolvents are
+still plane resolvents, localized by $\chi$. We will calculate
+the indicated limit explicitly.
+
+First apply the high-mass comparison on a large Dirichlet box with
+no stabilizing shift and pure planar law. As in
+Theorem~\ref{thm:masterGreen} the lower bounds hold with probability
+tending to one at fixed box and mesh. On the fixed observing patch
+we may impose fixed bounds on all controlled variables. The
+\emph{pointwise} version of the estimate in the proof of
+Lemma~\ref{lem:wardrandom} bounds
+$|\cQ_s^\chi(\zeta A)-\E\cQ_s^\chi(\zeta T)|$ by
+$C s^{-1-\theta/2}$ with probability tending to one for
+$a\sqrt s\le1$. Indeed for the centered Gaussian sum there the
+$L^N$ estimate before integrating in mass is at most
+$C w_s^3\mu_s^{-2-\theta}$. For the other terms the assertion follows
+from the controlled constants. Apply Lemma~\ref{lem:trace} and
+\eqref{eq:highexp}--\eqref{eq:higherr}. In the normalized localized
+trace the difference from $u_s$ is thus $O_\alpha(s^{-1-\delta_4})$
+for $s$ above a fixed threshold, for instance with $\delta_4=1/32$.
+Pass to the master value at each fixed box and mesh by the cap and
+trace convergence. The mean $u_s$ only uses $\cn$ in its rank
+dependence. Let the box increase, then the mesh decrease. The
+master trace of the regular diagonal is constant and equals $D(s)$.
+It remains to justify the two changes in the mean at this accuracy.
+
+\para{Removing the square boundary from the Gaussian}
+Denote the physical side of the patch by $R$ and put $d=2R$.
+The covariance of the Neumann stream is the kernel of the
+mean-zero inverse square of the plaquette Laplacian times $\alpha$
+in each orthonormal color coordinate. By even reflection across
+both coordinate axes of the patch this is the sum of the four
+periodic covariances evaluated at the original and reflected
+second point. This follows directly by even extension of the
+test function, also on the zero mode after centering.
+On the support of $\zeta$ the three reflected terms are smooth
+uniformly in the mesh, with the same assertion for any fixed
+number of differences. Indeed in the Fourier series of the
+mean-zero periodic inverse square, smooth dyadic pieces of
+frequency $b$ with $j$ differences are bounded by
+$C_{j,k} b^{j-2}(1+b\,\dist_{\rm per})^{-k}$ for $b\ge1$,
+by $k$ summations by parts in frequency as in \eqref{eq:freek}.
+Here the reflected distances are bounded below. The finite
+lower frequencies have bounded derivatives. Taking the two
+rotated differences for the link covariance preserves these
+bounds in the interior.
+
+Thus the change in the Gaussian contraction of \eqref{eq:ward}
+pairs the kernel of Lemma~\ref{lem:ward} with a compactly supported
+two-variable coefficient of bounded first differences, including
+the two factors of $\zeta$. Use its zero row sums to subtract that
+coefficient at the coincident sites in each direction. The gain
+$|x-y|$ in the off-site majorant of that lemma gives
+$C_\alpha s^{-3/2}$. The $q$ term has not changed.
+
+\para{Removing the cutoff on the periodic field}
+Write $k\in(2\pi/d)\Z^2$ modulo the zone, $\widehat k_j=2a^{-1}
+\sin(a k_j/2)$ and
+\[
+           Q_{d,a}^{\rm per}=d^{-2}\sum_{k\ne0}|\widehat k|^{-2}.
+\]
+The sum of the point variances of the two link components is
+$\alpha Q_{d,a}^{\rm per}$ per orthonormal color coordinate.
+The difference $Q_a-Q_{d,a}^{\rm per}$ is bounded at fixed $d$ by
+the sum-integral comparison of \eqref{eq:finitepart}. In the $W_2$
+term replace $(C_s\chi C_s)(x+ae_j,x)$ by its diagonal. With or
+without $\zeta$ the error tends to zero at fixed $s$, by the
+$O(a\log(1/a))$ factor and the exponential tails of the free
+kernels. The two scalar terms $-W_2$ in the trace and $+q$ then
+have their bounded combined coefficient. Removing $\zeta^2$ costs
+$O(e^{-c\sqrt s})$ in the mesh limsup by the support margin.
+
+For the two-linear term one needs the analogous tail bound before
+taking the mesh limit. Denote a periodic frequency shell by $T_b$,
+including all frequencies of size less than two and nonzero in
+the first shell. For $x\in\supp\chi$, $|l|=1$ in color, one has
+\begin{equation}\label{eq:tailLL}
+ \E\|C_s^{1/2} L((1-\zeta)T_b) C_s(\cdot,x)l\|_2^2
+                             \le C_\alpha b^{-2} e^{-c\sqrt s}.
+\end{equation}
+Indeed apply the plaquette summation by parts of
+Proposition~\ref{prop:form} to the full plane. Put
+$v=C_s^{1/2}f$, $\|f\|_2\le1$, $w=C_s(\cdot,x)l$. The resulting
+terms contain a stream value times a first difference of $v$ and
+a first difference of $w$, or a first difference of the cutoff
+in place of one of these two differences. All are evaluated at
+neighboring points outside a fixed neighborhood of $x$. Use
+$\|v\|_{H^1}\le C$, and take the squared $L^2$ norms of the
+stream matrices applied to $w$ or its first differences.
+The expectation is bounded as in \eqref{eq:tailLL} by
+$\E|\psi_b(y) l|^2\le C_\alpha b^{-2}$ and \eqref{eq:freek}.
+This argument bounds the supremum over $f$ before expectation.
+Sum the square roots over dyadic shells. For the part without cutoff the Fourier calculation
+\eqref{eq:fourierLL} below gives a second moment bounded by
+$C_\alpha(1+\log s)/s$. For $|k|\le\sqrt s$ the integral there is
+$O(1/s)$ by the bound using $|p+k|$, and for larger $k$ use the
+summable tail proved there. This calculation applies to each
+column by translation and color invariance. Cauchy--Schwarz for
+the cross term now gives the desired exponential estimate. This
+proves the reduction \eqref{eq:meanreduce} provided the periodic
+limit exists.
+
+\subsection{Evaluation of the mean}
+After the preceding diagonal replacement the scalar terms in
+$u_s^{\rm per}$ equal
+\[
+       \alpha(Q_a-Q_{d,a}^{\rm per})
+               \int\frac1{(|\widehat p|^2+s)^2}\frac{\dd p}{(2\pi)^2}.
+\]
+In the two-linear term use midpoint phases on links. For a mode
+$k$ the transverse covariance is
+$\alpha\Pi_{\widehat k}^{\perp}/|\widehat k|^2$, where
+$\Pi_{\widehat k}^{\perp}$ projects onto the line orthogonal to
+$\widehat k$. A first link derivative on the incoming frequency $p$
+contributes $-i$ times the vector
+$M_j(p,k)=2a^{-1}\sin(a(p_j+k_j/2))$ paired with the mode, by
+\eqref{eq:L}. The midpoint phases at opposite zone edges are
+understood with their orientation signs. The squared projected
+norm is independent of the representative. The two-linear term
+is therefore
+\begin{equation}\label{eq:fourierLL}
+ \frac{\alpha}{d^2}\sum_{k\ne0}\frac{1}{|\widehat k|^2}
+    \int \frac{|\Pi_{\widehat k}^{\perp}M(p,k)|^2}
+     {(|\widehat p|^2+s)^2(|\widehat{p+k}|^2+s)}
+                      \frac{\dd p}{(2\pi)^2}.
+\end{equation}
+Translation invariance after taking the Gaussian mean accounts
+for the single factor $\avint\chi=1$. The projected vector
+vanishes at $p=0$ and $p=-k$, so its norm is bounded by
+$C\min(|p|,|p+k|)$ in zone distances. For $|k|\ge\sqrt s$ split
+at $|p|=|k|/2$. On the inner part use the first bound and on the
+outer part the second. The integral is at most
+$C(1+\log(|k|/\sqrt s))/|k|^2$, uniformly in the mesh.
+This proves summable domination, including the fixed-frequency
+integral limit by the same second bound.
+
+In the continuum the integral in \eqref{eq:fourierLL} equals
+\[
+ 4\int_{\R^2}\frac{|\Pi_k^\perp p|^2}
+        {(|p|^2+s)^2(|p+k|^2+s)}\,\frac{\dd p}{(2\pi)^2}
+     =\frac1{4\pi}\int_0^1\frac{\dd x}{s+x(1-x)|k|^2}.
+\]
+To see this, combine the denominators by
+$A^{-2}B^{-1}=2\int_0^1 x(xA+(1-x)B)^{-3}\dd x$, translate momentum
+parallel to $k$, and use
+$\int p_1^2(|p|^2+M)^{-3}\dd p/(2\pi)^2=1/(16\pi M)$
+and symmetry in $x$. Since $\int (|p|^2+s)^{-2}\dd p/(2\pi)^2
+=1/(4\pi s)$, multiplication of our mean by $4\pi s/\alpha$
+leaves
+\begin{equation}\label{eq:reduced}
+ \lim_{a\downarrow0}(Q_a-Q_{d,a}^{\rm per})
+   +\int_0^1\frac1{d^2}\sum_{k\ne0}
+       \left(\frac1{|k|^2}-\frac1{|k|^2+M}\right)\dd x,\qquad
+                       M=\frac{s}{x(1-x)}.
+\end{equation}
+For fixed $M>0$ the sum of differences is also the limit of the
+corresponding difference of lattice sums by $O_M(|k|^{-4})$
+domination. Adding the first term gives
+\begin{equation}\label{eq:pereval}
+     c_Q-c_C+\frac{\log M}{4\pi}
+       +\frac1{d^2 M}-\sum_{n\in\Z^2\setminus\{0\}}
+                         C_M^{\rm cont}(d|n|).
+\end{equation}
+Indeed the lattice expression is $Q_a$ minus the periodic massive
+sum excluding $k=0$. Add that mode, periodize the free kernel,
+and use \eqref{eq:finitepart}. This also proves separately that the
+first limit in \eqref{eq:reduced} exists. The two final terms in
+\eqref{eq:pereval} are $O(1/s)$ uniformly in $x$ for $s\ge1$,
+and $\int_0^1\log M\dd x=\log s+2$.
+
+For completeness $c_C=\log(32)/(4\pi)$. With
+$z=4+a^2m^2$ the free integral is
+$2\mathbf K(4/z)/(\pi z)$ for the complete elliptic integral
+$\mathbf K(k)=\int_0^{\pi/2}(1-k^2\sin^2 u)^{-1/2}\dd u$.
+Indeed expansion in $1/z$ counts
+$\binom{2n}n^2$ closed walks of length $2n$, the same as its
+binomial series. The endpoint asymptotic
+$\mathbf K(k)=\log(4/\sqrt{1-k^2})+o(1)$ follows, for example,
+by writing the integral as
+$\int_0^\infty[(1+x^2)(1+(1-k^2)x^2)]^{-1/2}\dd x$ and splitting
+at $x=(1-k^2)^{-1/4}$. The substitution
+$x\mapsto 1/(x\sqrt{1-k^2})$ makes the two halves equal, and the
+first half differs by $o(1)$ from the elementary inverse hyperbolic
+sine integral. This proves the constant.
+Combining \eqref{eq:meanreduce}--\eqref{eq:pereval} gives
+\eqref{eq:massasym}. In the fixed point equation, first infer
+$s_*-m^2=O_{\alpha,v}(m^{-2}\log m)$, then reinsert this estimate
+on its right to obtain \eqref{eq:shiftasym}. Since $h'(s)<0$,
+a positive shift changes the constant in \eqref{eq:short}.
+This proves Theorem~\ref{thm:massshift}.
+
+\para{An explicit subtraction constant}
+One can compute $c_Q$ without a diverging subtraction. At $d=2$,
+$Q_a-Q_{2,a}^{\rm per}\to 1/6$. Indeed the modes away from the
+axes cancel by reflection except for terminal edges of total
+size $O(a)$. The unmatched half weights on the two axes give
+$\sum_{j\ge1}1/(\pi j)^2$. Taking $M=1$ in \eqref{eq:pereval}
+therefore gives
+\begin{equation}\label{eq:cQexplicit}
+ c_Q=\frac{\log32}{4\pi}-\frac1{12}
+       +\sum_{n\in\Z^2\setminus\{0\}}
+          \left[\frac{K_0(2|n|)}{2\pi}
+              +\frac{1}{4\pi^2 |n|^2(1+\pi^2 |n|^2)}\right].
+\end{equation}
+
+Equivalently, in terms of ordinary special functions,
+\begin{equation}\label{eq:gammaQ}
+ \boxed{\displaystyle
+ c_Q=\frac16+\frac{2\gamma_{\rm E}+\log(64/\pi)
+               +2\log\big(\Gamma(3/4)/\Gamma(1/4)\big)}{4\pi}
+      \ =\ 0.3257500999\ldots .}
+\end{equation}
+Here is a derivation to specify the finite part. With
+$\beta(z)=\sum_{j\ge0}(-1)^j(2j+1)^{-z}$ the square lattice zeta
+sum over all nonzero points is $4\zeta(z)\beta(z)$ for $\Rea z>1$.
+This is the two-squares formula, also obtained by the Euler products
+in the Gaussian integers. Counting points in disks by surrounding
+unit squares gives $\#\{0<|n|^2\le X\}=\pi X+O(\sqrt X)$.
+Partial summation thus gives
+\[
+       \sum_{0<|n|^2\le X}\frac1{|n|^2}
+             =\pi\log X+\pi\gamma_{\rm E}+4\beta'(1)+o(1)
+\]
+since the constant is the finite part at $z=1$. In detail, if the
+counting error is $E(t)$ the constant in both computations is
+$\pi+\int_1^\infty E(t)t^{-2}\dd t$. Replacing the sharp cutoff
+by $X/(X+|n|^2)$ leaves the same constant, by the convergent
+Riemann integral $\pi\int_0^\infty ((1+t)^{-1}-\one_{t\le1})\dd t/t=0$.
+Use this at $X=M/\pi^2$ in \eqref{eq:pereval} with $d=2$ and let
+$M$ grow. This yields
+\[
+ c_Q=\tfrac16+\frac{\gamma_{\rm E}+\log(32/\pi^2)}{4\pi}
+                                    +\frac{\beta'(1)}{\pi^2}.
+\]
+The completed beta function
+\[
+     (4/\pi)^{(z+1)/2}\Gamma((z+1)/2)\beta(z)
+\]
+is invariant under $z\mapsto1-z$ by the classical functional
+equation for the odd character modulo four. Use
+$\beta(z)=4^{-z}(\zeta(z,1/4)-\zeta(z,3/4))$ and the Hurwitz
+values $\zeta(0,x)=1/2-x$,
+$\zeta'(0,x)=\log\Gamma(x)-\tfrac12\log(2\pi)$.
+Taking the logarithmic derivative at $0,1$ gives
+$4\beta'(1)/\pi=\gamma_{\rm E}+\log(2\pi)
++2\log(\Gamma(3/4)/\Gamma(1/4))$, proving \eqref{eq:gammaQ}.

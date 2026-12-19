@@ -1,0 +1,203 @@
+\section{A localized cancellation in the vacuum energy}\label{sec:ward}
+
+We use a smooth nonnegative translate partition $\sum_i\chi_i=1$
+with $\supp\chi_i\subset i+[-1,2]^2$. Choose translates $\zeta_i$
+equal to 1 on a fixed enlargement of these supports and compactly
+supported inside $P_i$, with fixed positive margins. In this section
+work on the plane, write $\chi,\zeta$ for a single pair, $C=C_t$,
+and $\Tr_N=N^{-1}\Tr$ for the trace including space but normalizing
+only color. Write $\mu=\mu_t$, $w=w_t$. For a compactly supported
+skew-Hermitian link field $F$ put
+\begin{equation}\label{eq:ward}
+ \cQ_t^\chi(F)=-\Tr_N\chi C W_2(F) C
+                    +\Tr_N\chi C L(F) C L(F) C .
+\end{equation}
+This is the coefficient of degree two in the localized resolvent
+trace. We use its symmetric polarization with two arguments. Retaining
+the two terms together will remove a logarithmic divergence in its
+random part.
+
+\begin{lemma}\label{lem:ward}
+Represent the polarization by a real self-adjoint operator $\cK^\chi_t$
+on link fields with inner product
+$a^2\sum_e\Rea\tn(F_e^*B_e)$. Uniformly for $0<\theta<1$ fixed,
+\begin{align}
+ \|\cK_t^\chi F\|_2&\le C_\theta w^3\mu^{-2-\theta}
+                            \|\chi\|_\infty\|F\|_{H^\theta},\label{eq:ward1}\\
+ \|\cK_t^\chi F\|_{H^\theta}&\le C_\theta w^3\mu^{-2-\theta}
+                         \|\chi\|_{C^1}\|F\|_{H^{2\theta}}.\label{eq:ward2}
+\end{align}
+All Sobolev norms in this lemma use the normalized Hilbert--Schmidt
+color norm.
+\end{lemma}
+\begin{proof}
+The first derivative of the localized resolvent trace at the identity
+vanishes, since $C\chi C$ is a real symmetric scalar kernel and the
+two entries of a first link derivative have opposite signs.
+Gauge invariance under $\exp(t f(x))$ at vertices therefore implies
+that the Hessian annihilates gradients. Test with coordinate functions
+times cutoffs tending to one and fixed skew matrices. The row sum in
+each of the two input directions is zero. This passage is justified
+at any fixed mesh by the exponential bound below.
+
+For links $(x,y),(u,v)$ put $B=C\chi C$ and $r=|x-u|$.
+The off-site kernel is a fixed linear combination, with color pairing
+as above, of
+\[
+ a^{-2}\left[C(y,u) B(v,x)-C(y,v) B(u,x)
+             -C(x,u) B(v,y)+C(x,v) B(u,y)\right]
+\]
+and its transposed version, by multiplying the two-entry link
+derivatives. The $W_2$ term is local. For $\|\chi\|_\infty\le1$,
+convolution in \eqref{eq:freek} gives
+\[
+ |B|\le C_1 w^2\mu^{-2} e^{-c\mu r},\quad
+ |\nabla B|\le C_1 w^2\mu^{-1} e^{-c\mu r},\quad
+ |\nabla_1\nabla_2 B|\le C_1 w^2\ell_\mu(r)e^{-c\mu r}.
+\]
+For the first two estimates use the scaled integrals of the logarithm
+and inverse distance. For the last one, on balls of radius $r/2$
+about either argument the other inverse distance is $O(1/(r+a))$.
+Outside those balls sum annuli, each costing a constant until scale
+$\mu^{-1}$ and exponentially decreasing thereafter. At $r=0$ start
+at $a$. The four-term difference above is bounded by products of
+two first differences or a mixed second difference times the other
+kernel. Thus its absolute value for $r>0$ is bounded by
+\[
+    C_1 w^3\mu^{-2} e^{-c'\mu r}(r+a)^{-2}\ell_\mu(r).
+\]
+Only the row cancellation is needed at zero. Subtract $F_j(x)$
+from $F_j(u)$ in each input component, use the $L^2$ translation
+bound $C r^\theta\|F\|_{H^\theta}$ and sum the displayed majorant.
+This proves \eqref{eq:ward1}. For a translation by $z$ the output
+difference equals $\cK^{\chi(\cdot+z)}_t$ applied to the input
+difference plus $\cK_t^{\chi(\cdot+z)-\chi}F$.
+Use \eqref{eq:ward1} in the difference norm for $H^\theta$ and
+$\|\chi(\cdot+z)-\chi\|_\infty\le C\min(1,|z|)\|\chi\|_{C^1}$.
+This proves \eqref{eq:ward2}.
+\end{proof}
+
+\begin{lemma}[Centered term]\label{lem:wardrandom}
+Use the frame of $P_i$ scaled back to physical coordinates, with
+$A=T+R_a$. For some $\delta_1>0$,
+\begin{equation}\label{eq:wardrandom}
+  \int_1^\infty t^{\delta_1}
+  \left|\cQ_t^\chi(\zeta A)-\E\cQ_t^\chi(\zeta T)\right|\dd t
+                \le K
+\end{equation}
+with a controlled bound. The expectation is over just the Gaussian
+reference. The bound may be included in $K_i$ of \eqref{eq:shift}.
+\end{lemma}
+\begin{proof}
+Take $\theta=1/16$. The interpolation increments in \eqref{eq:R}
+give $\|\zeta R_a\|_{H^{2\theta}}\le K$ by the translation estimates
+in Proposition~\ref{prop:form}. Also
+$\|\zeta T_b\|_{H^{-\theta}}\le K \sqrt{l_b}\, b^{-\theta}$.
+For the latter, sum by parts with $\psi_b$ to estimate in $H^{-1}$
+and interpolate with $L^2$. Operator norm bounds imply the normalized
+Hilbert--Schmidt bounds used here. Thus all terms containing $R_a$
+are summable by \eqref{eq:ward2} at cost $K w^3\mu^{-2-\theta}$.
+
+For the remaining centered terms pair shells $b\le b'$. In the
+normalized Hilbert space the covariance of $\zeta T_{b'}$ has
+operator norm at most $C/(N^2(b')^2)$ by \eqref{eq:T}, since
+$|X|_{\g}=N\tn(X^*X)^{1/2}$. Moreover
+$\E\|\zeta T_b\|_{H^\theta}^2\le C b^{2\theta}$ by the sine-cosine
+formula and the cutoff, or the translation estimate in mean square.
+Independence, or the two Gaussian pairings when $b=b'$, and
+\eqref{eq:ward1} bound the variance by
+\[
+        C N^{-2} (b')^{-2} w^6\mu^{-4-2\theta} b^{2\theta}.
+\]
+The $L^p$ norms of a centered Gaussian quadratic form for $p\ge2$
+are at most $C p$ times its standard deviation, by the same Gaussian
+square estimate as before. The dyadic double sum converges. Also
+$\int_1^\infty t^{\delta_1} w^3\mu^{-2-\theta}\dd t$ is uniformly
+bounded for $0<\delta_1<\theta/2$ by splitting at $a^{-2}$.
+Minkowski and $p\ge N$ give \eqref{eq:controlled}.
+\end{proof}
+
+\subsection{Expansion at high squared mass}
+Define for this cell the plane operator
+\[
+ \widetilde H_t = D_{\exp(a\zeta A)}+t+\zeta^2(\rho-q),\qquad
+       V_1=\widetilde H_t-C_t^{-1}=L(\zeta A)+W.
+\]
+Only here the actual potential is cut off together with the links.
+Use the translated $\rho$ of the torus in the patch. Write
+$l_\mu=1+\log\mu$. There are fixed powers $j,k$ such that,
+for $M_i=C(1+C_0)^j r_i^k$, we have
+\begin{align}
+ \|C^{1/2} L C^{1/2}\| &\le M_i w \mu^{-1} l_\mu^{3/2},&
+ \|C^{1/2} L C(\cdot,x)\| &\le M_i w^{3/2}\mu^{-1} l_\mu^{3/2},
+                         \label{eq:highL}\\
+ \|C^{1/2} W C^{1/2}\| &\le M_i w \mu^{-3/2},&
+ \|C^{1/2} W C(\cdot,x)\| &\le M_i w^{3/2}\mu^{-3/2}.
+                         \label{eq:highW}
+\end{align}
+The column norms on the right are operator norms from color to
+spatial $L^2$ with color. To see \eqref{eq:highW}, use
+\eqref{eq:Wform}, \eqref{eq:freecol} and
+$\|C^{1/2}\|_{2\to H^s}\le C_s\sqrt w\,\mu^{s-1}$ for $0\le s\le1$.
+For \eqref{eq:highL} truncate at the next dyadic integer above
+$(2\mu)^{2/\delta}$. The tail satisfies stronger estimates by
+Proposition~\ref{prop:form}. For the low part use the supremum bound
+$C K_i l_\mu^{3/2}$. When the derivative falls on $C^{1/2}$ use its
+$L^2$ gradient norm. For a derivative on the point column use
+\[
+    \|\nabla C(\cdot,x)\|_{4/3}\le C_1 w\mu^{-1/2},
+    \qquad \|C^{1/2}\|_{2\to4}\le C_1\sqrt w\,\mu^{-1/2}.
+\]
+These follow from \eqref{eq:freek} and Hausdorff--Young with the
+$L^4$ norm of the square-root multiplier. This proves the claims.
+The pure $T$ version of \eqref{eq:highL} holds with a controlled
+constant by the same proof.
+
+The deterministic real quantity to subtract per cell and unit of
+squared mass is
+\begin{equation}\label{eq:ut}
+             u_t=\E\cQ_t^\chi(\zeta T)+q\,\Tr_N\chi C\zeta^2 C.
+\end{equation}
+It is determined entirely by the cutoff parameters.
+We have
+\begin{equation}\label{eq:ub}
+                  |u_t|\le C_1 w^2\mu^{-2} l_\mu^3 .
+\end{equation}
+Indeed the second term of \eqref{eq:ward} uses the squared point-column
+bound in \eqref{eq:highL} averaged over the reference, integrated
+against $\chi$. In the first term replace $B(x+ae_j,x)$ by $B(x,x)$
+for $B=C\chi C$. The error costs at most
+$C a w^2\mu^{-1}(1+\log(1/a))\le C w^2\mu^{-2}l_\mu$
+by the estimates for $B$ in Lemma~\ref{lem:ward}. Now \eqref{eq:mean}
+on the support of $\zeta$ and \eqref{eq:finitepart} leave a bounded
+coefficient after subtraction.
+
+Choose a fixed large exponent $D_*$ and a fixed prefactor $A_*$ in
+\begin{equation}\label{eq:threshold}
+               T_i=A_* r_i^{D_*}.
+\end{equation}
+For all $t\ge T_i$, $\|C^{1/2}V_1 C^{1/2}\|\le1/2$. Indeed
+$w\mu^{-\lambda}\le t^{-\lambda/2}$ for $0\le\lambda\le2$.
+In particular $\widetilde H_t\ge C^{-1}/2$. Expanding as in
+\eqref{eq:twosided} gives
+\begin{align}
+ \Tr_N\chi(\widetilde H_t^{-1}-C)
+   &=\cQ_t^\chi(\zeta A)+\Tr_N\chi C\zeta^2(q-\rho)C+E_t,\label{eq:highexp}\\
+ |E_t|&\le C(1+C_0)^{j'} r_i^{k'} t^{-1-\delta_2}
+                     \label{eq:higherr}
+\end{align}
+for some fixed $j',k',\delta_2>0$.
+For clarity the first-order trace of $L$ is zero. Replacing the
+exponential after degree two in that trace costs at most
+$C K_i^3 a(1+\log(1/a))^{9/2}w^2\mu^{-2}$.
+The terms with two columns and at least one $W$ cost at most
+$C M_i^2 w^3\mu^{-5/2}l_\mu^3$. The remaining error uses the
+two-column square times $2\|C^{1/2}V_1 C^{1/2}\|$. These bounds imply
+\eqref{eq:higherr}, for example with $\delta_2=1/8$.
+The powers of $r_i$ here are independent of $P,C_0,K_{\rm c}$.
+We choose $D_*$ large enough that the integral of
+\eqref{eq:higherr} above $T_i$ and $K_i T_i^{-\delta_1}$ are bounded
+by constants. Then choose the low truncation exponent $P$ of
+Proposition~\ref{prop:coercive} large as specified below, set $C_0$
+accordingly, and take $A_*$ large. This order avoids any dependence
+of $P$ on itself.

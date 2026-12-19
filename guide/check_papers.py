@@ -11,6 +11,7 @@ SRC = ROOT / "3d"
 CORE = "three-dimensional-higgs.pdf"
 PROGRESS = "higher-rank-mass-gap.pdf"
 GITHUB = "https://github.com/rn9801/Yang-Mills-Workspace/blob/main/"
+GITHUB_DIR = "https://github.com/rn9801/Yang-Mills-Workspace/tree/main/"
 
 
 def sources(name):
@@ -36,7 +37,7 @@ def check_split():
 
 def check_pdfs():
     anchors = {}
-    for pdf in (CORE, PROGRESS, "planar-higgs.pdf", "proof-guide.pdf"):
+    for pdf in (CORE, PROGRESS, "planar-higgs.pdf", "planar-large-n.pdf", "proof-guide.pdf"):
         with pymupdf.open(DOCS / pdf) as doc:
             anchors[pdf] = doc.resolve_names()
             local, external, github = 0, 0, 0
@@ -45,6 +46,10 @@ def check_pdfs():
                     if link.get("uri", "").startswith(GITHUB):
                         file = unquote(link["uri"][len(GITHUB):].split("#")[0])
                         assert (ROOT / file).is_file(), (pdf, page.number + 1, file)
+                        github += 1
+                    elif link.get("uri", "").startswith(GITHUB_DIR):
+                        directory = unquote(link["uri"][len(GITHUB_DIR):].split("#")[0])
+                        assert (ROOT / directory).is_dir(), (pdf, page.number + 1, directory)
                         github += 1
                     elif link.get("file"):
                         # Depending on the PyMuPDF version a GoToR action can
@@ -61,8 +66,8 @@ def check_pdfs():
                         local += 1
             if pdf == PROGRESS:
                 assert external, "No links from Paper II to Paper I"
-            if pdf == "proof-guide.pdf":
-                assert github, "No source links in the guide"
+            if pdf in ("proof-guide.pdf", "planar-large-n.pdf"):
+                assert github, f"No source links in {pdf}"
             print(f"PASS  {pdf} ({len(doc)} pages), {local} internal, "
                   f"{external} companion, {github} repository links")
 

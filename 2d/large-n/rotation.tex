@@ -1,0 +1,522 @@
+\section{Euclidean covariance of the master inverse}\label{sec:rotation}
+
+Use straight references from one fixed root $o$. A grid in this
+section is $z+aO\Z^2$ with $O\in O(2)$, $a=2^{-n}$. Use the same
+$q_{\infty,a}$ on every grid. All transports refer to the \emph{same}
+planar master field. We compare two grids directly on the plane,
+allowing an arbitrary angle. As in the change of axes in \cite{planar},
+the key is to identify the subtraction in an isotropic smoothing.
+We do this for operators on a common Hilbert space, with bounds
+independent of the color dimension. In this section $s\ge m^2-1$.
+The estimates of Theorem~\ref{thm:masterGreen} on the inverse
+extend to $s>m^2+1$ by increasing the reference mass there, since
+the inverse at given $s$ is independent of that parameter.
+
+\begin{theorem}\label{rot:cov}
+For $s\ge m^2-1$ the continuum master Green kernel off the diagonal
+and the regular diagonal with subtraction $c_a$ are independent of
+the grid, in operator norm. In fact, embed the lattice $L^2$ spaces
+isometrically by constant interpolation on the half-open squares
+centered at the sites, and extend the inverses by zero on the orthogonal
+complement. On compressing to any bounded region these inverses
+converge in operator norm to a common operator.
+
+Consequently $\Lines_s(F\gamma)=\Lines_s(\gamma)$ for every Euclidean
+isometry $F$, including the rotation of all the vertices and endpoints.
+The corresponding covariance holds before taking the trace, up to
+the change of reference paths.
+\end{theorem}
+
+\subsection{A common space for the local frames}
+In a square $P$ of side $R=2^j$ take unit coordinates in its own
+axes. We allow any countable family of such squares with individual
+origins and axes. Write $[xy]$ for the straight path from $x$ to $y$.
+Here and below bounds on a fixed square may depend on $R,\alpha$.
+Except for estimates involving the reference to $o$, they are uniform
+in its position and orientation.
+
+\begin{lemma}\label{rot:frame}
+There is a common tracial von Neumann extension of $\cM$, acting on
+a Hilbert space $E$, with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item On each $P$ there are vertex frames $k_{P,a}$ transforming
+$u_{[xy]}$ on grid edges to the links of the general square
+construction of Proposition~\ref{prop:frames}. The estimates there
+and the form estimates on the square in Proposition~\ref{prop:form}
+hold at all levels with fixed constants and $\cn$ replaced by one.
+The frames differ from a continuous
+unitary $k_P$ on the grid vertices by $O(a^{1-\epsilon})$, where
+$\epsilon=1/256$ as in Section~\ref{sec:frames}. Write
+\[
+ U_P(x,y)=k_P(x)u_{[xy]}k_P(y)^* .
+\]
+These transports are continuous and
+$\|U_P(x,y)-I\|\le C_P |x-y|^{1-\epsilon}$.
+\item The continuum transverse field $T$ is given by
+\eqref{eq:T} with the Neumann cosine series, eigenvalues
+$\pi^2|k|^2$, and noise coefficients $\sigma G_k$, where
+$\sigma=\sqrt\alpha R$. The skew operators $G_k$ satisfy, for every
+finite list of complex coefficients,
+\begin{equation}\label{eq:rotGauss}
+ \Big\|\sum_k d_k G_k\Big\|\le C\|d\|_{\ell^2},\qquad
+ \Big\|\sum_{k,l} b_{kl}(G_kG_l+\delta_{kl}I)\Big\|
+                      \le C\|b\|_{\ell^2}.
+\end{equation}
+In particular $\|T_b\|_\infty+b\|\psi_b\|_\infty\le C\sigma$
+on every dyadic shell. The interpolated $R_h$ in \eqref{eq:R}
+converge uniformly on cell interiors to a bounded field $\cR$.
+In physical units and local axes put $A=R^{-1}(T+\cR)$.
+\item For a unit direction $v$, write $A(v)$ for contraction in
+physical coordinates. Locally inside $P$,
+\begin{equation}\label{eq:rotPrimitive}
+ \int_0^l A(v)(x+t v)\dd t
+       = U_P(x,x+l v)-I+O_P(l^{2-2\epsilon}).
+\end{equation}
+The integral, defined first by translation of tests in $x$, has a
+continuous representative, and the error is in supremum norm.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the disk law simultaneously on a countable dense set of vertices
+containing $o$ and all grids, with all chords, by the consistency of
+Section~\ref{sec:master}. Take the set closed under the subdivisions
+and projections needed below. In each square disintegrate the sampling
+of Proposition~\ref{prop:frames} given its sequence of grid orbits,
+and draw the auxiliary data conditionally. This works since the
+joint orbit law on a finite tower is determined by the finest grid.
+One can choose the vertex changes from the straight references
+compatibly with the successive frame changes on old vertices. On a
+finite tower make the choice at the last level and work backwards.
+Compactness of the product of unitary groups gives a choice for the
+whole tower.
+
+We explain the simultaneous large-rank realization. For each fixed
+bound with controlled constant take a sufficiently large deterministic
+threshold, independent of the level. Every finite list of the resulting
+requirements holds with probability tending to one. Impose also the
+bounds of \eqref{eq:bmop} with fixed large constant on individual
+simple polygons and on the one-sided staircases of
+Section~\ref{sec:master}. Impose convergence of normalized traces of
+all the polygonal words by Proposition~\ref{prop:word}.
+
+Here are the additional requirements on the Gaussian variables.
+Before passing to the limit use the standard Lie algebra Gaussians
+$G_k$ of the cosine modes. For fixed coefficients the first bound of
+\eqref{eq:rotGauss} follows with probability tending to one from the
+two-vector net of \eqref{eq:bmop}. Impose the same linear estimate
+on the orthonormal step modes at every fixed mesh. Include also
+the analogous bound on each discrete minus continuous coefficient,
+with right side $C$ times the $L^2$ distance between the step and
+continuous cosine. For fixed $k$ this tends to zero as $h\downarrow0$.
+For the second bound center with $\cn\delta_{kl}I$. For a unit vector
+$r$ the real linear map from the standard Gaussian coordinates to
+$G_k r$ has norm at most $1/\sqrt N$ and Hilbert--Schmidt norm at
+most one by \eqref{eq:magic}. Testing the sum against two unit
+vectors thus gives a centered quadratic form whose $(k,l)$ block
+has Hilbert--Schmidt norm at most $|b_{kl}|/\sqrt N$. The full
+operator norm is at most $\|b\|_{\ell^2}/N$ by factoring through the
+two block diagonal maps and $b\otimes I$. These bounds apply to the
+symmetrized real and imaginary parts. The quadratic tail estimate of
+Lemma~\ref{lem:shell} and the two nets give the claim with probability
+tending to one. Use rational complex coefficients first.
+
+Choose a deterministic sequence with $N\to\infty$ satisfying the
+countably many requirements eventually, using decreasing tolerances
+for trace convergence. Include all the frame, logarithm and Gaussian
+variables, each bounded along this sequence for its fixed indices.
+Take a further subsequence with convergent normalized traces of every
+joint $*$-word. Use the GNS space $E$ of this tracial limit. Each
+matrix norm inequality passes to the realization by the proof of
+Lemma~\ref{lem:transfer}, as do the frame identities by polynomial
+approximation. The trace is faithful on the generated von Neumann
+algebra by the right action. The polygonal subalgebra realizes the
+original master field, by equality of all tracial moments. Indeed,
+in straight references a short connector differs from $I$ by
+$O(\sqrt{|x-y|})$ on compacts by the triangle with vertex $o$.
+Together with the strip estimates this gives norm continuity of all
+chords in their endpoints, so the dense vertex set suffices. The
+trace-preserving identification extends to the von Neumann closures
+by the tracial GNS construction. In particular an estimate with the
+same numerical threshold on each translate holds simultaneously on
+all the selected translates.
+
+The endpoint estimates give limiting frames on the old vertices.
+For a chord between them use two axis legs and the triangle bound
+to obtain the short-transport estimate of (i). Thus the limiting
+frames themselves are continuous, by comparison with the short
+connectors in straight references. This proves (i).
+For (ii), pass the coefficient inequalities to the limit as above.
+The squared scalar coefficients of $T_b$ and $b\psi_b$ at any point
+sum to at most $C\sigma^2$. The same bound holds at finite mesh
+using its orthonormal step modes. The assertion on $\cR$ follows
+from the summable interpolation errors in \eqref{eq:R}. We will use
+also, with zero extension, the estimate
+\begin{equation}\label{eq:rotTrans}
+        \|\cR(\cdot+y)-\cR\|_{L^4}\le C_P |y|^{1/4},
+\end{equation}
+where $L^p$ of an operator field uses its pointwise operator norm.
+Indeed an interpolated increment at spacing $1/d$ costs
+$C_P d^{-1/2}\min(1,(d|y|)^{1/4})$ by counting seams and bounding
+the slopes. Sum over dyadic $d$, including the initial interpolant.
+
+To identify the infinitesimal transport, sum $U_P-I$ over a
+subdivision of a short segment. Removing a joint between adjacent
+pieces of total length $r$ costs at most $C_P r^{2-2\epsilon}$ by
+multiplicativity. With $n$ pieces one can take $r\le 2l/(n-1)$.
+Summation and comparison via common refinements give a continuous
+additive limit $I_v(x,l)$ differing from $U_P(x,x+lv)-I$ by the
+error in \eqref{eq:rotPrimitive}. Reversal negates the limit since
+the two increments of a segment and its reverse sum to a term
+quadratic in the distance of its transport from $I$.
+Along parallel lines it is locally
+the increment of a continuous primitive. Hence $I_v(\cdot,l)/l$
+converges in distributions to its directional derivative.
+
+On a grid axis this derivative is $A_j$. Indeed sum the quotients
+at $l=a$ against a smooth compactly supported test with area weight.
+For the primitive use summation by parts and Riemann convergence.
+For the links write
+$U_P(x,y)=p_a(x)\exp(h A_h(x,y))p_a(y)^*$ with
+$p_a=k_P k_{P,a}^*$ and $h=a/R$. Products of two small errors cost
+$O_P(a^{1-2\epsilon})$ after division by $a$, and the first difference
+of $p_a-I$ tends to zero by summation by parts. The remaining fields
+$R^{-1} A_h$ tend to $A$ on the test. This follows for fixed modes
+by the cosine comparison above, for the high shells by moving the
+stream derivative to the test at cost $C_P/b$ per shell, and for
+the remainders by truncating their summable increments.
+
+For other directions use $2^n$ equal steps of length $d=l2^{-n}$,
+each replaced by its two signed axis legs in a fixed order. On any
+consecutive dyadic group of length $r$ the product differs from the
+chord by at most $C\sqrt{\alpha r d}$. The triangles touch only at
+successive endpoints, so the one-sided staircase estimate applies.
+This bound holds first on dense data and then by continuity. Hence
+each group product differs from $I$ by $O_P(r^{1-\epsilon})$.
+Combining the increments by bisections within groups of fixed length
+$r$ costs at most $C_P l r^{1-2\epsilon}$ in total, including the
+replacement of the individual leg increments by their additive
+limits. Let $n\to\infty$ first and then $r\downarrow0$. The sum of
+the axis primitives converges to $I_v(x,l)$. On a translated smooth
+test this same sum is a Riemann sum of the integrals of the two
+components, with signed displacements $d v_j$. This proves
+\eqref{eq:rotPrimitive}.
+\end{proof}
+
+\subsection{The local finite part}
+Take a smooth nonnegative radial mollifier $\varrho$ of integral one supported
+in the unit disk, and let $S_\delta$ denote convolution at physical
+radius $\delta$. Write its Fourier transform as a function of the
+radial frequency. Put
+\begin{equation}\label{eq:rotq}
+ q_R^\delta=\alpha
+ \sum_{k\in\Z_{\ge0}^2\setminus\{0\}}
+       \frac{|\widehat\varrho(\pi\delta |k|/R)|^2}{\pi^2|k|^2}.
+\end{equation}
+
+\begin{lemma}\label{rot:iso}
+On a dyadic Dirichlet subsquare $J$ of $P$, including $J=P$, in
+the frames $k_{P,a}$ the forms $D_u+s-q_{\infty,a}$ converge on
+smooth Dirichlet tests, in color operator norm, to a closed form
+$\mathfrak h_{P,s}^J$ on $H^1_0(J;E)$ bounded below by $s/2$.
+The difference from the free form is bounded in the Dirichlet
+$H^{1-\eta}$ norm as in Proposition~\ref{prop:form}.
+On every compact interior region this
+is the limit in $H^1$ form norm of
+\begin{equation}\label{eq:rotIso}
+        \|(\partial+S_\delta A)f\|_2^2+
+                     (s-q_1^\delta)\|f\|_2^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First retain only the modes $0<|k|_\infty<B$ in $T$. At fixed
+dyadic $B$ the continuum answer is the ordinary magnetic energy
+with connection $R^{-1}(T^{<B}+\cR)$ and constant potential
+\begin{equation}\label{eq:rotCut}
+    s-\alpha\sum_{0<|k|_\infty<B}\frac{1}{\pi^2|k|^2}
+                   +\frac{\alpha}{2\pi}\log R .
+\end{equation}
+Indeed $Q_a-Q_h\to-(2\pi)^{-1}\log R$ by \eqref{eq:finitepart}.
+The finite modes converge in norm and the remainder can first be
+replaced by a finite interpolant with arbitrarily small uniform error.
+The lattice energies then converge by Riemann sums and the link
+expansion. Zero extension from $J$ to $P$ is bounded in the
+fractional norm by interpolation of the $L^2$ and gradient bounds.
+By Proposition~\ref{prop:form} the omitted shells cost
+$O_P(B^{-\delta_0})$ in the indicated fractional form norm for some
+$\delta_0>0$. This bound passes also to differences of continuum
+truncations, first on finite sine sums, then by density. Thus the
+sharp-cutoff limit exists with the asserted form bound. The lower
+bound follows by compression of the master lattice lower bound of
+Theorem~\ref{thm:masterGreen}, also on a moved grid by the invariance
+of the polygon law. Interpolating the fractional bound against the
+free form proves closedness and domination of the $H^1$ norm squared
+up to a fixed factor. For a smooth Dirichlet test the same convergence
+follows directly by the uniform bound on its sampled $H^1$ norm.
+
+We verify that a radial smoothing gives this particular form.
+In the interior, convolution of $T$ can use its trigonometric
+reflections. It multiplies each mode by
+$w_k=\widehat\varrho(\pi\delta|k|/R)$. We give details of uniform
+tails for $|w_k|\le1$, which apply to the sharp cutoff as well.
+Work in unit coordinates. The linear terms cost $C_P/b$ per shell
+on $H^1_0$ by moving the stream derivative in the alternating
+current to the tests. The terms with second derivatives cancel by
+antisymmetry. The smoothed $\cR$ converges in $L^4$ and satisfies
+\eqref{eq:rotTrans} uniformly. To multiply this remainder by $T_b$,
+smooth it once more at scale $b^{-1/2}$. The error costs
+$O_P(b^{-1/8})$ by \eqref{eq:rotTrans} and the $H^1$ to $L^4$
+embedding. The smoothed factor has derivative bounded by
+$C_P b^{1/2}$, so integration by parts with $\psi_b$ costs
+$O_P(b^{-1/2})$. This works in either order of multiplication.
+
+For the pure square $-\sum_j T_j^2$ on the doubled unit square
+expand the difference of cutoffs $2b$ and $b$. Replace $G_kG_l$ by
+$G_kG_l+\delta_{kl}I$ and retain the deterministic contraction
+separately. At any output frequency the resulting centered coefficient
+has norm at most
+\[
+              C_P b^{-1}\sqrt{1+\log b}.
+\]
+Indeed one input, say $k$, lies on shell $b$. For each other input
+$l$ there are boundedly many possible $k$ by the signed frequency
+sums, with scalar coefficients $O_P(1/(b|l|))$. Apply
+\eqref{eq:rotGauss}. The constant coefficient of the deterministic
+contraction is exactly
+$\sigma^2\sum_{k\text{ on shell }b}|w_k|^2/(\pi^2|k|^2)$
+by orthogonality. Its other terms have frequencies with at least one
+nonzero doubled component $2k_i$ up to sign and coefficients
+$O_P(b^{-2})$ per mode $k$. Their total norm $|\cdot|_{-2,*}$
+with the periodic frequency sum is $O_P(b^{-1})$, by summing
+$b^{-2}\langle k_i\rangle^{-2}$. Thus after the constant subtraction
+the full shell has $|\cdot|_{-2,*}$ at most
+$C_P b^{-1}\sqrt{1+\log b}$ and supremum norm at most
+$C_P(1+\log b)$ by the linear shell bounds. The Fourier kernel
+estimate of Proposition~\ref{prop:form} and interpolation give
+summable $H^1$ form norms. One may use zero extension of the
+Dirichlet tests to the doubled square.
+
+These bounds permit passage to the limit on fixed modes, leaving
+only the scalar comparison. After rescaling back to physical units,
+the constant contraction of the smoothed field is $q_R^\delta$.
+Moreover
+\[
+      q_R^\delta-q_1^\delta\longrightarrow
+                     \frac{\alpha}{2\pi}\log R .
+\]
+The difference is a Riemann sum after scaling $k$ by $\delta$,
+with a bounded integrand at zero and rapid decay. The radial
+integral of
+$(|\widehat\varrho(r/R)|^2-|\widehat\varrho(r)|^2)/r$ is $\log R$,
+by subtraction at a small lower cutoff. This gives precisely the
+last term in \eqref{eq:rotCut}, proving \eqref{eq:rotIso}.
+\end{proof}
+
+\subsection{Change of frame on the overlap}
+Suppose the two squares have fields $A,A'$ in physical coordinates.
+We abbreviate $\mathfrak h_{P,s}^P$ to $\mathfrak h_{P,s}$.
+On the overlap let $H=k_{P'} k_P^*$. Then
+\[
+          U_{P'}(x,y)=H(x)U_P(x,y)H(y)^*,
+          \qquad H\in C^{1-\epsilon}_{\loc},
+\]
+by the two short-transport estimates. All the following comparisons
+are on compact subsets of the open overlap.
+
+\begin{lemma}\label{rot:match}
+Multiplication by $H$ preserves $H^1$ locally and
+\[
+             \mathfrak h_{P',s}(Hf,Hg)=\mathfrak h_{P,s}(f,g)
+\]
+for tests of compact support in the overlap. Dirichlet boundaries
+outside their supports are immaterial.
+\end{lemma}
+
+\begin{proof}
+First,
+\begin{equation}\label{eq:rotGauge}
+             \partial H=H A-A'H
+\end{equation}
+as distributions. Indeed the identity for an increment of $H$ is
+\[
+ H(y)-H(x)=H(x)(U_P(x,y)-I)-(U_{P'}(x,y)-I)H(y).
+\]
+Apply \eqref{eq:rotPrimitive} with $y=x+lv$ and divide by $l$.
+Passage to the limit with the Hölder factors is valid in operator
+norm against smooth tests. A shell $T_b$ acting on either side of a
+$C^\beta$ test, $0<\beta<1$, costs $C_P b^{-\beta}$ times its norm,
+by smoothing the test at radius $1/b$ and integrating by parts in
+the smooth term. Thus translated tests with the factors $H$ converge
+in any smaller Hölder exponent and the tails sum.
+
+Here is an interior regularity estimate avoiding any
+dimension-dependent singular integral bound. With a compact cutoff
+$\chi$ one has
+\begin{equation}\label{eq:rotReg}
+ L=\nabla(\chi H)\in L^4,\qquad
+          \|L(\cdot+y)-L\|_4\le C |y|^{1/4}.
+\end{equation}
+Work on an auxiliary fixed torus with cutoffs inside a coordinate
+chart. Use smooth dyadic frequency projections $\Delta_j$ at scale
+$D=2^j\ge1$, obtained by differencing rescaled smooth ball cutoffs.
+Their kernels and derivatives of order $i$ have $L^1$ norm
+$O_i(D^i)$ by periodization. In
+$\Delta_j\operatorname{div}\nabla(\chi H)$ expand \eqref{eq:rotGauge}.
+The products involving $\cR$ or $\cR'$ and the term with $\nabla\chi$
+cost $O(D^{3/4})$ in $L^4$ by \eqref{eq:rotTrans} and the zero
+integral of a derivative kernel.
+
+Consider a transverse product $(\chi H)T_b$ in this divergence,
+absorbing fixed changes of length units. For $b\le D^2$, smooth
+$\chi H$ at scale $1/D$. The error is $O(D^{-.9})$, so costs
+$O(D^{.1})$ after the differentiated projection. The smooth product
+also costs $O(D^{.1})$ because $\operatorname{div}T_b=0$ and only
+the first factor is differentiated. For $b>D^2$ smooth at $1/b$
+and integrate the stream derivative onto the test kernel and the
+smooth factor. Including the smoothing error, the bound is
+\[
+              C(D b^{-.9}+D^2/b).
+\]
+These estimates hold in supremum norm and equally for the other
+order of the factors, in any orthogonal axes. Their sum is
+$O((1+\log D)D^{.1})$. Thus
+$\|\Delta_j\Delta(\chi H)\|_4\le C D^{3/4}$.
+Inverting the Laplacian and taking a derivative on the annulus costs
+$C/D$ by the same $L^1$ kernel argument. The low ball is harmless.
+Summing $C D^{-1/4}\min(1,D|y|)$ gives \eqref{eq:rotReg}.
+All these Fourier operations use scalar kernels on operator-valued
+functions. In particular the regularity is in the pointwise
+operator norm. The product rule and $H^1\hookrightarrow L^4$ now
+give the asserted mapping property for $H$ and $H^*$.
+
+Finally, smoothing \eqref{eq:rotGauge} gives
+\begin{equation}\label{eq:rotError}
+        \|\partial H+(S_\delta A')H-H(S_\delta A)\|_4
+                                      \le C\delta^{1/4}.
+\end{equation}
+The derivative term uses \eqref{eq:rotReg}. For the commutator of
+$S_\delta$ with $H$ on either side of $T_b$, the cost for
+$b\le\delta^{-2}$ is $C\delta^{.9}$ per shell by the kernel
+difference $H(y)-H(x)$. Above that cutoff, smooth $H$ at $1/b$
+and move the stream derivative as above, obtaining
+$C(b^{-.9}+\delta^{-1}/b)$. The bounded remainder uses just the
+kernel difference. This proves \eqref{eq:rotError}. Also
+$\|S_\delta A\|_\infty\le C(1+|\log\delta|)$ by moving the
+derivative above $b=1/\delta$. Applying \eqref{eq:rotError} to
+$f\in H^1$ and expanding the energies in \eqref{eq:rotIso} therefore
+costs at most
+$C\delta^{1/4}(1+|\log\delta|)\|f\|_{H^1}^2$.
+The scalar terms agree exactly by unitarity. Take the limit and
+polarize. Locality and independence of the exterior Dirichlet
+boundary also follow from \eqref{eq:rotIso}.
+\end{proof}
+
+\subsection{Comparing the inverses}
+
+\begin{lemma}\label{rot:approx}
+On a fixed $J$ as in Lemma~\ref{rot:iso}, the embedded lattice
+Dirichlet inverse in straight references converges in operator norm
+on $L^2(\R^2;E)$ to
+\[
+                 k_P^*(\mathfrak h_{P,s}^J)^{-1} k_P
+\]
+extended by zero. Here the inverse of a form denotes that of its
+associated self-adjoint operator.
+\end{lemma}
+\begin{proof}
+In the frame of $P$ write $C$ for the free Dirichlet inverse at $s$
+and $V$ for the perturbation. As in Lemma~\ref{lem:galerkin}, use
+\[
+          C^{1/2}(I+C^{1/2}VC^{1/2})^{-1} C^{1/2}
+\]
+on either lattice or continuum. The middle inverse has bounded norm
+uniformly on refining meshes by the lower bound and interpolation in
+Lemma~\ref{rot:iso}. Deleting frequencies above $b$ from either side
+of $C^{1/2} V C^{1/2}$ costs $O_P(b^{-\eta})$ by the fractional
+form estimate. The compressed middle operator has the same positive
+lower bound on its subspace. The inverse difference identity and the
+$O(b^{-1})$ high tail of the outer factors therefore reduce both
+calculations to finitely many spatial sine modes.
+Their form entries converge in norm by Lemma~\ref{rot:iso}. For
+each fixed sine mode $\varphi$, the embedded columns
+$v\mapsto k_{P,a}^*\varphi v$ from $E$ to $L^2$ converge in operator
+norm to $v\mapsto k_P^*\varphi v$, by uniform convergence at the
+vertices and continuity. This proves the assertion after returning
+to straight references.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rot:cov}]
+Fix a ball $B$ and two grids. Take increasingly large Dirichlet
+squares $P,P'$ in their respective axes, both containing the
+$D$-neighborhood of $B$ with $D\to\infty$. Use Lemma~\ref{rot:frame}
+for this countable family.
+
+For a source $f$ supported in $B$, the two continuum inverses of
+Lemma~\ref{rot:approx} applied to $f$ have difference of $L^2$ norm
+at most $4\|f\|_2/s$. In the first local frame this difference $w$
+belongs to $H^1_{\loc}$ on the overlap and there solves the homogeneous
+equation by Lemma~\ref{rot:match}. Indeed, in the two local frames
+the sources are $k_P f$ and $H k_P f$. In testing against a
+compactly supported function one may cut off either solution on a
+slightly larger compact set, by locality and $H^1_0$ approximation.
+For a real compactly supported cutoff $\theta$ the exact identity is
+\[
+ \mathfrak h_{P,s}(\theta w,\theta w)
+     -\Rea\mathfrak h_{P,s}(\theta^2 w,w)
+                  =\int|\nabla\theta|^2\|w\|^2 .
+\]
+It follows first for \eqref{eq:rotIso} and then by form convergence.
+The second term vanishes. Using the $s/2$ lower bound, the $L^2$
+norm decreases by a factor at least two on shrinking the common
+neighborhood by a sufficiently large fixed width. Iteration bounds
+the compressed inverse difference by $C e^{-c D}$ in norm.
+In particular no constants from the regularity of frames on large
+squares enter this bound.
+
+The same estimate holds between a lattice plane inverse and its
+Dirichlet restriction by \eqref{eq:cacc} and \eqref{eq:mastergap}.
+The adjoint of constant interpolation enlarges the support of the
+source by at most $2a$, which can be allowed for in the outer margin.
+Thus Lemma~\ref{rot:approx}, first for fixed squares, proves the
+common norm limit on $B$ by letting $D\to\infty$.
+The norm comparison passes from $E$ to the original representation
+of $\cM$. At any two fixed meshes a compression to $B$ involves
+only a finite matrix of master entries on the spatial span of the
+intersected cells, and both representations are faithful.
+
+To identify the kernels, recall that a Euclidean isometry preserves
+the polygon law by the disk construction, using
+$p_t(V^{-1})=p_t(V)$ for a reflection. If $F$ is such an isometry,
+join $o$ to $Fo$ by a polygonal path $c$. Mapping a based loop $\ell$ to
+$c(F\ell)c^{-1}$ induces a trace-preserving automorphism $\beta_F$
+by the GNS construction. With $r_x=[ox]$ put
+$b_F(x)=u_{c(F r_x)r_{Fx}^{-1}}$. Then for $\gamma:x\to y$,
+\[
+       \beta_F(u_\gamma)=b_F(x)u_{F\gamma} b_F(y)^* .
+\]
+This formula also holds for the lattice inverse entries on moving
+the grid. Hence Theorem~\ref{thm:masterGreen} applies in each grid.
+Changing its axis references to straight references uses matrix
+functions of the endpoint which are locally $1/2$-Hölder by the
+strip estimates. For such a change $d$ the extra regular term
+$C_s(x,y)(d(x)d(y)^*-I)$ tends uniformly to zero at the diagonal
+by \eqref{eq:freek}. Thus the regular kernel in straight references
+still converges locally uniformly to a continuous kernel for each
+grid.
+
+Off the diagonal the embedded kernels converge locally uniformly
+by \eqref{eq:Bessel}. Their limits agree because the compressed
+operators agree, as one sees by testing with two smooth averages
+on disjoint small balls. Subtraction of the same radial
+$C_s^{\rm cont}$ and continuity now give the same regular kernel
+$R_s$ also on the diagonal. With the original subtraction $c_a$
+the diagonal is
+\[
+             R_s(x,x)+\frac{\log(m^2/s)}{4\pi}I .
+\]
+Consequently $\beta_F$ carries the full off-diagonal inverse and
+this finite diagonal into their moved versions with the same factors
+$b_F(x),b_F(y)^*$ as for transports. Taking the trace of the
+transported kernel gives the assertion on lines.
+\end{proof}

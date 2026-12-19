@@ -1,0 +1,200 @@
+\section{Area calculus and local gauge probabilities}\label{sec:master}
+
+\subsection{Disk laws and a torus bound}
+On a finite planar graph, put independent Haar variables on edges and
+weight by $p_{\alpha |F|}(U_{\partial F})$ for each bounded face $F$,
+where $|F|$ denotes area. Use an auxiliary connected graph if needed.
+This defines a consistent law on any finite set of polygonal paths
+modulo frames. Indeed the two elementary integrations are
+\[
+ \int p_t(A g)p_s(g^{-1}B)\dd g=p_{t+s}(AB),\qquad
+ \int p_t(A g)\dd g=1.
+\]
+Subdividing an edge preserves Haar on its product. For a refinement
+of a connected graph, retain a forest joining the new vertices to
+the old graph, each tree meeting it in a single root. Integrate the
+other new edges by the displayed identities. Each still belongs to
+a cycle, so has distinct faces on its two sides. Finally prune the
+forest. This also proves independence of any auxiliary connected
+extension by passage to a common refinement.
+
+Fix a primal tree
+by gauge transformations at its vertices. The complementary edges are
+dual to a tree rooted at the exterior. Eliminating from the leaves
+changes one remaining edge at a time to a face boundary, based by a tree
+path, preserving Haar. Thus the resulting based faces (lassos) are
+independent Brownian matrices at times $\alpha |F|$. The boundary
+words can equally be solved in the opposite direction to express any
+path. Every bridge of the graph belongs to this tree and hence has
+identity transport in this gauge, even when a nontrivial excursion
+separates its two traversals. We call this measure $\mu_{\rm pl}$.
+
+\begin{lemma}[Room outside the observation]\label{lem:torus}
+On the torus, the restriction of $\mu$ to gauge-invariant data on
+pairwise disjoint closed disk patches of total area $L^2-T$ is dominated
+by
+\[
+              Z_1(T)\prod_j\mu_{{\rm pl},j},\qquad
+ Z_1(T)=\sum_{\pi\in\widehat G}\exp(-\alpha T C_\pi/2).
+\]
+Here $C_\pi$ is the positive Casimir in our metric. For $T\ge1$,
+$Z_1(T)\le 1+C_\alpha e^{-c\alpha T}$ uniformly in $N$.
+\end{lemma}
+\begin{proof}
+Collapse faces in the complement to one polygon with a handle, cutting
+along a tree joining the boundary components. Expand its weight by
+$p_t=\sum_\pi d_\pi e^{-tC_\pi/2}\chi_\pi$. Integration over a connecting
+edge conjugates a boundary matrix to its normalized character times the
+identity in each representation. Integration of a commutator of two
+independent Haar matrices gives $I/d_\pi^2$ by Schur orthogonality.
+The complement density is therefore the sum with each term in $Z_1(T)$
+multiplied by the product of the normalized boundary characters, with
+the appropriate orientations. The denominator $Z_1(L^2)$ is at least
+one. For highest weight $\lambda=\sum_{i=1}^{N-1} k_i\varpi_i$ the
+Casimir formula with roots of squared length two reads
+$C_\pi=(\lambda,\lambda+2\rho_{\rm W})/N$ with
+$2\rho_{\rm W}$ the sum of positive roots. In the hyperplane
+$\sum x_i=0$, $\varpi_i=\sum_{j\le i} e_j-\frac iN\sum_j e_j$,
+so $C_\pi\ge\sum_i k_i i(N-i)/N$. Summing geometric series bounds
+$Z_1(T)$ by $\prod_{j\ge1}(1-e^{-\alpha T j/4})^{-2}$, as required.
+\end{proof}
+
+\subsection{A finite calculation for every polygon}
+For an orthonormal basis $X_j$ of $\g$ one has
+\begin{equation}\label{eq:magic}
+ \sum_j X_j M X_j=-\tn(M)I+N^{-2}M,\qquad
+ \sum_j \tn(X_j M)\tn(X_j H)
+ =N^{-2}\big[\tn(M)\tn(H)-\tn(MH)\big].
+\end{equation}
+These follow by writing the orthogonal projection onto the traceless
+matrices in complex matrix units. In particular $\sum X_j^2=-\cn I$.
+Let $w$ be a product of cyclic words in face letters and inverses,
+evaluated as the product of their normalized traces. For a letter $i$
+in the alphabet, mark every occurrence in $w$ by an insertion slot
+just before a positive occurrence and just after an inverse occurrence.
+Give the slot sign $\sigma_j=1$ or $-1$ respectively. Distinct slots
+may be adjacent. Denote by $w_{jk}$ the result of cutting at $j,k$
+and cross-connecting the ends. This splits one cycle or joins two.
+An empty trace is 1. Let $n_i$ count occurrences.
+
+\begin{proposition}[Finite area formula]\label{prop:word}
+Define a matrix $D_i$ acting on these formal words by
+\begin{equation}\label{eq:cut}
+ D_i w=-\tfrac12 n_i w-
+     \sum_{\substack{j<k\ \text{of type }i\\\text{on one cycle}}}
+               \sigma_j\sigma_k w_{jk}.
+\end{equation}
+Let $\mathrm{ev}_1$ send every basis word to 1. The master value is
+\begin{equation}\label{eq:area}
+       \ph(w)=\mathrm{ev}_1\left(\prod_i
+                      \exp\{\alpha |F_i|D_i\}\,w\right).
+\end{equation}
+For several cycles it is the product of the individual values. This
+number is independent of the auxiliary planar graph and chosen tree.
+For a fixed graph and word the planar pure expectation differs from \eqref{eq:area}
+by $O(N^{-2})$ and the probability of deviation by $t$ from the
+expectation is bounded by
+\begin{equation}\label{eq:tracecon}
+             4\exp\left(-\frac{cN^2t^2}{\sum_i n_i^2\alpha |F_i|}\right)
+\end{equation}
+when the denominator is positive.
+\end{proposition}
+\begin{proof}
+Apply the Brownian generator in one face to the product of traces.
+The one-slot term is $-\cn n_i w/2$. Each pair contributes
+$\sigma_j\sigma_k(N^{-2}w-w_{jk})$ on one cycle and
+$N^{-2}\sigma_j\sigma_k(w-w_{jk})$ across cycles by \eqref{eq:magic}.
+This is a closed linear system on cuttings and permutations of the
+same finite list of occurrences. No reduction of words is needed.
+The limit of its exponentials is \eqref{eq:area}, with the stated error
+by the integral formula for a difference of exponentials. The limiting
+operators act as derivations for disjoint products, giving
+factorization. The finite-rank identities prove consistency.
+
+The real and imaginary parts have Lipschitz constants at most $n_i/N$
+in face $i$ by Cauchy--Schwarz for the trace. Heat averaging preserves
+these bounds by coupling with the same increments in the bi-invariant
+metric. Run the Brownian motions at speeds $\alpha |F_i|$ up to time 1.
+The conditional expectation martingale has bracket bounded by
+$N^{-2}\sum_i n_i^2\alpha |F_i|$. Use the exponential martingale
+inequality for both parts.
+\end{proof}
+
+\para{Examples}
+A simple loop of area $A$ has value $e^{-\alpha A/2}$. Two simple
+lobes meeting in one vertex and bounding disjoint disks give
+$e^{-\alpha(A+B)/2}$ in either orientation. If a simple loop is
+traversed $n\ge1$ times, put $t=\alpha A$. Then
+\begin{equation}\label{eq:laguerre}
+          m_n(t)=e^{-nt/2}\frac1n
+                 \sum_{k=0}^{n-1}\binom n{k+1}\frac{(-nt)^k}{k!}.
+\end{equation}
+Indeed, cutting gives
+$m_n'=-nm_n/2-(n/2)\sum_{j=1}^{n-1}m_j m_{n-j}$.
+The formal series $F=\sum_{n\ge1}e^{nt/2}m_n z^n$ satisfies
+$F_t+zF F_z=0$, $F(z,0)=z/(1-z)$, whence $F=z(1+F)e^{-tF}$.
+Coefficient extraction gives \eqref{eq:laguerre}. In particular a double
+winding distinguishes multiplicity from the area of the support.
+
+\input{polygons}
+
+\subsection{Transport, operator bounds and paths}
+Choose reference paths from a common root to every point. Use the word
+of the based loop obtained by adjoining the two references to represent
+an open segment. The limits of the pure tracial states define a positive
+trace on the group algebra of the based polygonal paths modulo
+subdivision and retracing. Left multiplication in its GNS space gives
+unitaries $u_\gamma$. Take the von Neumann algebra $\cM$ generated by
+these unitaries with trace $\tau$. This trace is faithful since the
+right action commutes and has cyclic trace vector. Changing the
+references changes the endpoint frames. The following elementary
+consequence will be used for matrices over $\cM$ as well.
+
+\begin{lemma}[Transfer of a bound]\label{lem:transfer}
+Let $P$ be a matrix polynomial on a fixed finite graph in rooted
+transports. If $\|P\|_{\op}\le b$ with pure probability tending to 1,
+the same inequality holds in the master field. The conclusion applies
+to continuous functions of self-adjoint matrices obtained by uniform
+polynomial approximation on a fixed spectral interval, and to
+quadratic-form inequalities.
+\end{lemma}
+\begin{proof}
+The polynomial has a deterministic bound depending only on its
+coefficients. For every integer $k$, the limiting normalized trace
+of $(P^*P)^k$ is at most $b^{2k}$. Take $2k$-th roots and use
+faithfulness. For a lower spectral bound, use the continuous negative
+part after subtracting that bound.
+\end{proof}
+
+We record a uniform matrix tail. Brownian motion $H_t$ on $G$ solves
+$\dd H=H\dd B-\cn H\dd t/2$, where $B$ is standard Lie algebra
+Brownian motion in the specified metric. For any unit complex vectors
+$l,r$ each real component of $l^*H\dd B r$ has bracket rate $\le1/N$.
+A $1/4$-net of the complex unit sphere has at most $9^{2N}$ elements.
+Using a pair of nets and the martingale inequality gives
+\begin{equation}\label{eq:bmop}
+ \Prb\left(\sup_{t\le T}\|H_t-I\|_{\op}>b\sqrt{T}\right)
+          \le C e^{-cNb^2},\qquad b\ge C.
+\end{equation}
+For $T\ge1$ the estimate follows by unitarity. In particular
+$\|u_\ell-I\|_{\op}\le C\sqrt{\alpha |F|}$ for any simple loop
+bounding $F$. We use $\|\cdot\|$ for operator norm unless indicated
+otherwise.
+
+\para{Digitization}
+Round polygon vertices to grid points. For a segment with grid ends
+use the monotone staircase just below its chord, after permuting and
+reflecting coordinates to have slope in $[0,1]$. At each new horizontal
+coordinate rise to the floor of the chord height in grid units. Choose a canonical direction for each unoriented segment and fix
+ties consistently with reversal. The discrepancy with the true chord
+is a union of simple lobes meeting at most in successive vertices.
+Based along the staircase, these have independent heat laws by the
+tree argument, so the total error in \eqref{eq:bmop} uses
+$T\le C\alpha a\,\mathrm{length}$. Moving both ends of a bounded
+segment by $\delta$ and inserting the short connectors costs
+$O(\sqrt{\delta})$ with the same tail in a fixed bounded region.
+Indeed the discrepancy is a bounded number of triangles of total area
+$O(\delta)$, splitting a crossed quadrilateral first. These estimates
+hold in the master norm as well. In particular dyadic approximation of
+any fixed polygon gives the stated loop values. We give the simultaneous
+control for varying endpoints in Section~\ref{sec:frames}.

@@ -1,0 +1,145 @@
+\section{The field, the limit and the normalizations}\label{sec:model}
+
+Consider one complex fundamental Higgs field in two Euclidean dimensions.
+Fix $\alpha,v>0$. Write $\tn=\Tr/N$ on color matrices, take
+$G=\SU(N)$, $N\ge2$, and give its Lie algebra the metric
+$-N\Tr(XY)$. Let $p_t$ be the density of Brownian motion with generator
+$\Delta_G/2$ from the identity relative to Haar probability. Put
+$\cn=1-N^{-2}$.
+
+Work on the torus of side $L=2^\ell$ at mesh $a=2^{-n}$.
+A transport $U_{xy}$ takes the fiber at $y$ to that at $x$,
+$U_{yx}=U_{xy}^{-1}$ and $U_{\gamma\eta}=U_\gamma U_\eta$
+for paths traversed in the indicated order. Set
+\[
+ \avint f=a^2\sum_x f(x),\qquad
+ \nabla_{U,j}z(x)=a^{-1}(U_{x,x+ae_j}z(x+ae_j)-z(x)),\qquad
+ D_U=\nabla_U^*\nabla_U.
+\]
+We always use kernels relative to this area measure. A subscript $0$ on
+$D$ denotes identity links. The \emph{squared} reference mass is $m^2$.
+Let $C_t=(D_0+t)^{-1}$ on the plane and define
+\begin{align}
+ c_a&=C_{m^2}(0,0),\qquad
+ q_{N,a}=\alpha\cn Q_a,\label{eq:cq}\\
+ Q_a&=\sum_{\substack{0\le k_1,k_2<1/a\\k\ne0}}
+       \frac{1}{4a^{-2}\sum_{j=1}^2\sin^2(\pi ak_j/2)}.\nonumber
+\end{align}
+Both $c_a$ and $Q_a$ are $(2\pi)^{-1}\log(1/a)+O_m(1)$.
+Below, $q$ without indices is $q_{N,a}$ and $q_{\infty,a}=\alpha Q_a$.
+With $z(x)\in\C^N$ write
+\[
+ B=|z|^2-Nc_a,\qquad
+ V=|z|^4-2(N+1)c_a |z|^2+N(N+1)c_a^2=B^2-2c_aB-Nc_a^2.
+\]
+Our joint probability measure $\nu$ has density proportional to
+\begin{equation}\label{eq:joint}
+ \prod_{p} p_{\alpha a^2}(U_{\partial p})\,
+ \exp\left\{-\avint\left(|\nabla_U z|^2+(m^2-q)|z|^2+\frac{v}{2N}V\right)\right\}
+\end{equation}
+against product Haar on unoriented bonds and product Lebesgue on sites.
+The gauge measure without the scalar weight is denoted by $\mu$.
+Expectations with respect to the gauge marginal of $\nu$ also carry
+the subscript $\nu$.
+
+In the real normalization of the companion planar manuscript
+\cite{planar}, identify $\phi$ with $\sqrt2 z$. The parameters there
+are $g^2=\alpha/(2N)$ and $\lambda=v/(8N)$. Indeed the metric there
+is $1/(2N)$ times ours and the real Wick quartic is $4V$. This gives
+exactly \eqref{eq:cq}. Changing the finite part of $Q_a$ changes the
+line formula. Throughout the proof $\alpha$ and $v$ stay fixed as the
+cutoff is removed.
+
+\subsection{Observables}
+For a closed path $\ell$ and a path $\gamma$ from $x$ to $y$, respectively,
+take
+\begin{equation}\label{eq:obs}
+ W_N(\ell)=\tn(U_\ell),\qquad
+ M_N(\gamma)=N^{-1} z(x)^*U_\gamma z(y).
+\end{equation}
+We also use $B(x)/N$. At positive mesh all three are ordinary random
+variables. In the continuum we distinguish two meanings of the open
+line.
+\begin{enumerate}[label=(\roman*)]
+\item A random observable has both ends integrated against a bounded,
+compactly supported continuous test $f(x,y)$ with a continuous family of
+polygonal paths $\gamma_{xy}$. The vertices can be functions of the two
+ends, with finitely many segments. This includes transport to two fixed
+anchors and any fixed path between the anchors. Integrate $B/N$ against
+a one-variable test.
+\item A Schwinger function is an expectation with prescribed distinct
+ends, also allowing products with all ends distinct. No point evaluation
+of a two-dimensional random scalar distribution is intended.
+\end{enumerate}
+Tests may be complex and conjugates are included by path reversal.
+We specify the approximation of straight segments below. On a lattice
+axis one can simply use the links.
+
+\subsection{Statements and scope}
+The planar master field $\ph$ is defined by a finite area calculation
+in Section~\ref{sec:master}. Write $u$ for its parallel transports in a
+common choice of frames and $\tau$ for its tracial state, so
+$\ph(\ell)=\tau(u_\ell)$. For large $s$ use the following two limits,
+whose existence is part of the result. On the infinite dyadic grid put
+\begin{equation}\label{eq:masterGreen}
+ \res_{a,s}=(D_u+s-q_{\infty,a})^{-1},\qquad
+ \begin{aligned}
+ h(s)&=\lim_{a\downarrow0}\big[\tau(\res_{a,s}(x,x))-c_a\big],\\
+ \Lines_s(\gamma)&=\lim_{a\downarrow0}
+       \tau\big(u_\gamma\res_{a,s}(y,x)\big),\quad x\ne y .
+ \end{aligned}
+\end{equation}
+Here and below an endpoint may first be taken on the grid and then
+continued to its desired position. The number $h(s)$ is independent of
+$x$.
+
+\begin{theorem}[Continuum large-rank law]\label{thm:main}
+There exists $m_0(\alpha,v)<\infty$ such that, for $m\ge m_0$, the equation
+\begin{equation}\label{eq:hartree}
+                 s=m^2+v h(s)
+\end{equation}
+has exactly one solution $s_*$ in $[m^2-1,m^2+1]$. In the joint limit
+$a\downarrow0$, $L\uparrow\infty$, $N\uparrow\infty$, the observables above
+have the following deterministic limits.
+\begin{align}
+ W_N(\ell)&\longrightarrow \ph(\ell),\label{eq:looplim}\\
+ \avint_x\avint_y f(x,y)M_N(\gamma_{xy})&
+ \longrightarrow\int_{\R^2}\int_{\R^2}
+      f(x,y)\Lines_{s_*}(\gamma_{xy})\dd x\dd y,\label{eq:linelim}\\
+ \avint fB/N&\longrightarrow h(s_*)\int_{\R^2} f(x)\dd x.\label{eq:wicklim}
+\end{align}
+Convergence holds in every finite $L^p$, hence jointly in moments.
+For prescribed distinct ends the Schwinger functions converge to the
+product of the same line kernels and loop values. The line kernel has
+a locally integrable logarithmic singularity, with finite part for a
+shrinking straight line given in Section~\ref{sec:geometry}.
+\end{theorem}
+
+The statement includes taking continuum limits \emph{before} taking $N$
+large. More precisely, at each fixed rank one can take the thermodynamic
+limit and then the continuum limit along subsequences of the periodic
+measures. The local moments in the theorem have cluster values and every
+such selection gives the same large-rank limit. We do not assume
+uniqueness of the fixed-rank Gibbs state or a mass threshold uniform in
+rank in \cite{planar}. There is no claim here for a number of flavors
+proportional to $N$, for the small-mass regime, or for changing the
+cutoff action without matching its finite subtractions.
+
+\begin{theorem}[Makeenko--Migdal equation]\label{thm:mm}
+At an isolated transverse double point in the interior of a line
+or on a loop let the four outward germs in cyclic order be
+$e_1,e_2,e_3,e_4$. Suppose the two visits are $e_3^{-1} e_1$
+and $e_4^{-1}e_2$. The local area variation $\mathcal D$ defined in
+Section~\ref{sec:crossing} increases the sectors $(1,2),(3,4)$
+and decreases $(2,3),(4,1)$ by equal areas. With the path written
+$A\,b\,C$, where $b$ is the part between visits, one has
+\begin{equation}\label{eq:mm}
+ \boxed{\quad \cD\ph(A b C)=\alpha\,\ph(b)\ph(A C),\qquad
+ \cD\Lines_{s_*}(A b C)=\alpha\,\ph(b)\Lines_{s_*}(A C).\quad}
+\end{equation}
+The first derivative is the usual alternating sum of face derivatives,
+with repeated faces counted with multiplicities and the exterior area
+ignored. The second is a localized deformation of the line with fixed
+ends. In particular it requires no area-preserving symmetry of the
+scalar kinetic energy.
+\end{theorem}

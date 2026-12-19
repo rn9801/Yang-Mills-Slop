@@ -1,0 +1,327 @@
+\section{Local frames with estimates independent of rank}\label{sec:frames}
+
+The scalar determinant forces us to estimate exceptional gauge
+configurations at the smaller speed $N$. We give details of the
+local construction because a fixed-dimensional small-time asymptotic
+for a heat kernel need not be uniform in the dimension of $G$.
+We use the refinement idea of \cite{planar} with free outer frames,
+a stopped bridge coupling and matrix norms throughout.
+
+A bound $K\ge2$ on a fixed square will be called \emph{controlled}
+under the disk law if
+\begin{equation}\label{eq:controlled}
+        \Prb(K>b)\le C e^{-c N b^\beta}\qquad(b\ge b_0)
+\end{equation}
+for some positive constants independent of mesh and rank. Products,
+fixed powers and finite sums preserve this property. Constants can
+depend on $\alpha$, the fixed square and fixed smooth cutoffs.
+Auxiliary random variables for constructing a frame are allowed. At
+any finite mesh they can equivalently be sampled by disintegrating
+over the gauge orbit in that square. The probability spaces are
+standard Borel. Disjoint squares then use independent auxiliary draws
+conditional on their links.
+
+\subsection{A stopped bridge coupling}
+Use coordinates on the unit square. If the physical square has side
+$R$, write $\sigma=\sqrt\alpha R$. For a parent of coordinate side $h$
+start at the midpoint of one edge and list successive boundary midpoints
+counterclockwise. Denote the boundary transports from the start by
+$R_i$ ($R_0=I$, $R_4=P$), the inward spokes by $J_i$ ($J_4=J_0$),
+and put
+\[
+ B_i=R_i J_i,\qquad H_i=B_iB_{i-1}^{-1}\quad (1\le i\le4).
+\]
+The $H_i$ are positively oriented child holonomies transported to the
+start, and $H_4H_3H_2H_1=P$. Given old edges, the conditional law is the
+law of four Brownian increments of time $\sigma^2 h^2/4$ conditioned
+on this product. Indeed $J_0$ is a free center frame and the change
+from the other three spokes to the first three $H_i$ preserves Haar.
+The conditional density is $\prod_i p_{\sigma^2 h^2/4}(H_i)/
+p_{\sigma^2 h^2}(P)$. Subdivide old edges by equal halves of their
+logarithms. One may use principal skew-Hermitian logarithms of
+norm at most $\pi$ and unitary vertex frames throughout. Determinants of
+the resulting edges are a pure vertex change since every face has
+determinant one. Equivalently the construction can always be conjugated
+back to special unitary links on the disk.
+
+\begin{lemma}[Bridge]\label{lem:bridge}
+Put $d=\sigma h$. From fresh randomness sample the conditional increments
+above together with four centered Gaussian increments $\delta_i$ whose
+law given the past is that of four independent $\g$-Gaussians with
+variance $d^2/4$ in orthonormal coordinates, minus their average.
+For $b\ge C$ and $db\le c_0$, except on an event of probability
+$\le C e^{-cNb^2}$,
+\begin{equation}\label{eq:bridge}
+ \|\log P\|\le Cdb,\qquad
+ \max_i\|\log H_i-\tfrac14\log P-\delta_i\|\le C d^2 b^2.
+\end{equation}
+The probability is averaged over the parent, whose conjugacy class has
+the heat law. No assumption on its choice of frame is made.
+\end{lemma}
+\begin{proof}
+Here are details of the local bridge used in the coupling. Work on
+the chart $Y=\log H$ with $\Tr Y=0$, $\|Y\|<r_0$, for a small absolute
+$r_0$. For eigenvalues $i\theta_j$ of $Y$ put
+\[
+ j(Y)=\prod_{i<k}\sinc\big((\theta_i-\theta_k)/2\big),\qquad
+ b_t(H)=c_{N} t^{-(N^2-1)/2}
+ \exp\left(-\frac{|Y|_\g^2}{2t}+\frac{|\rho_{\rm W}|^2t}{2N}\right)j(Y)^{-1}.
+\]
+Here $\sinc x=\sin(x)/x$ and $c_N$ normalizes the initial unit mass
+relative to Haar. This solves the heat equation in the chart.
+Indeed on the trace-zero hyperplane, multiplication by the Weyl
+denominator $D=\prod_{i<k}2\sin((\theta_i-\theta_k)/2)$ conjugates
+the radial Laplacian to $N^{-1}(\Delta+|\rho_{\rm W}|^2)$, by the
+radial density $D^2$ and the alternating exponential expansion of $D$.
+The polynomial $D/j$ is the Vandermonde, harmonic because an alternating
+polynomial of smaller degree vanishes. Its degree $N(N-1)/2$ gives
+exactly the power of $t$ displayed above. The identity extends by
+smoothness over repeated eigenvalues.
+
+Run the bridge in reverse, from $P$ at $u=0$ to $I$ at $u=1$. Replace
+the true kernel in the Doob drift by $b_{d^2(1-u)}$ and kill on exit
+from the chart. It is driven by an ordinary fresh matrix Brownian
+motion. The law on paths that stay in the chart is proportional
+to the true bridge restricted to the same event. To see this, denote
+the killed heat kernel by $k_t$. Starting at $V$ in the chart with
+remaining time $t$, the probability of survival up to remaining time
+$\varepsilon$ is
+\[
+    b_t(V)^{-1}\int k_{t-\varepsilon}(V,W)b_\varepsilon(W)\dd W.
+\]
+As $\varepsilon\downarrow0$ this tends to $k_t(V,I)/b_t(V)$, by
+the delta initial data at fixed $N$. The same computation at every
+intermediate time proves the proportionality, with $p$ in place of
+$b$ for the true bridge. Hence the two paths can be made identical
+on their common surviving mass, by retaining that fraction and
+sampling the residual conditional law. This keeps the original driving
+noise. If the starting point is outside the chart simply use a fresh
+true bridge. The true exit probability including such starts, averaged
+over the parent, is bounded by \eqref{eq:bmop} applied to an unconditioned
+Brownian motion in forward time. Staying close to $I$ from time zero
+ensures the principal log is traceless by continuity.
+
+For completeness the stopped logarithm of the auxiliary bridge satisfies
+\begin{equation}\label{eq:logbridge}
+ \dd Y=-\frac{Y}{1-u}\dd u+d\,\mathcal J_Y(\dd B_u)
+                      +d^2 E(Y)\dd u,\qquad
+ \|\mathcal J_Y-I\|_{\g\to\g}\le C\|Y\|,\quad \|E(Y)\|\le C.
+\end{equation}
+The radial derivative of the squared distance gives the first term.
+The logarithmic derivative of $j$ has eigenvalue components bounded
+by $C N\|Y\|$ before division by $N$ in the metric. The differential
+of $\log$ applied to a translated tangent satisfies the asserted bound
+by the series in $H-I$. In its Itô second derivative every contracted
+pair is of the form $\sum X_j M X_j$, of norm $\le2\|M\|$ by
+\eqref{eq:magic}. The series with two marked places converges
+absolutely on a smaller fixed chart. The drift of the ambient Brownian
+matrix is bounded there as well. These estimates justify
+\eqref{eq:logbridge} with absolute constants.
+
+The stochastic convolution with kernel $(1-u)/(1-v)$ for $v\le u$
+is bounded by twice the running supremum of the driving martingale
+by integration by parts. It also tends to zero at $u=1$ for a
+continuous martingale with a terminal value. Apply the net argument
+of \eqref{eq:bmop} to \eqref{eq:logbridge} first up to exit, using
+the bounded differential. Except with probability $C e^{-cNb^2}$
+and for $\|\log P\|\le db$ in the chart, the supremum is at most
+$Cdb$ and there is no exit. Stop next at this latter bound and apply
+the same argument to $\mathcal J_Y-I$. Its scalar bracket rates
+are at most $C d^2 b^2/N$ before the factor $d$. We obtain a uniform
+error $O(d^2 b^2)$ relative to the linear bridge
+$(1-u)\log P+d(1-u)\int_0^u(1-v)^{-1}\dd B_v$.
+The reversed quarter increments of the centered linear bridge have
+exactly the required Gaussian law. Taking the logarithms of the
+four corresponding group increments adds only $O(d^2 b^2)$ by the
+matrix product expansion. The true exit bound and the common-mass
+coupling now give \eqref{eq:bridge}.
+\end{proof}
+
+\subsection{The transverse reference}
+Let $\xi_h$ be the plaquette averages of $\sigma$ times $\g$-valued
+white noise on the unit square. These can be generated recursively.
+Start with an independent mean and use the increments of
+Lemma~\ref{lem:bridge} for $(h/2)^2(\xi_{h/2,i}-\xi_{h,\mathrm{parent}})$.
+They are independent between parents and of previous Gaussian levels.
+Use edge field values, so $d_h$ is signed circulation divided by $h$.
+With the subscript $\circ$ restricting the domain to links with zero
+outer tangent, put
+\begin{equation}\label{eq:T}
+ \psi_h=(d_{h,\circ}d_{h,\circ}^*)^{-1}(\xi_h-\bar\xi),
+       \qquad T_h=d_{h,\circ}^*\psi_h .
+\end{equation}
+The inverse acts on mean-zero plaquette functions. The Laplacian is the
+Neumann difference Laplacian on centers, with eigenfunctions
+$\prod_j c(k_j)\cos(\pi k_j x_j)$, $c(0)=1$, $c(l)=\sqrt2$ for $l>0$,
+and eigenvalues $\omega_h(k)^2=4h^{-2}\sum_j\sin^2(\pi h k_j/2)$.
+An edge component has variance at most $C\sigma^2\log(2/h)$ in any
+orthonormal color coordinate.
+
+Interpolate by $I_h$, which keeps values on half edges of old sides
+and averages the two parallel sides on new interior parallels.
+Equivalently the component is constant in its own coordinate and linear
+in the transverse one on each square. Put $S_h=0$ on old sides and give
+it inward spoke values $2s_i/h$ with $s_0=0$, $s_i-s_{i-1}=\delta_i$.
+The interpolated circulation on each child is one quarter of the
+parent's integrated circulation. Therefore $I_hT_h+S_h-T_{h/2}$ is
+curl free with zero boundary tangent. Write
+\begin{equation}\label{eq:f}
+ \nabla_{h/2} f_h= I_h T_h+S_h-T_{h/2},\qquad f_h|_{\partial}=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:f}
+In any orthonormal color coordinate, $f_h$ at a vertex has standard
+deviation at most $C\sigma h\sqrt{\log(2/h)}$.
+\end{lemma}
+\begin{proof}
+Replace $\xi_{h/2}$ by deterministic data $b$ in area $L^2$.
+Then $\|S_h\|_2\le Ch\|b\|_2$. For a fine Dirichlet test $w$, restrict
+to old vertices to obtain $w_0$ and let $Jw_0$ be the bilinear
+interpolant. By equivalence of norms modulo constants on a $3$ by $3$
+array, summed over squares,
+\[
+ \|\nabla_h w_0\|_2+\|\nabla_{h/2}Jw_0\|_2+
+ h^{-1}\|w-Jw_0\|_2\le C\|\nabla_{h/2}w\|_2 .
+\]
+The differences divided by $h$ of $T_h$ in both directions have
+$L^2$ norm $\le C\|b\|_2$, directly by the cosine formula and
+sine-cosine orthogonality. This also bounds the interior divergence
+of $I_h T_h$ at the fine scale by differencing the interpolants.
+Hence the pairing with $\nabla(w-Jw_0)$ costs at most
+$Ch\|b\|_2\|\nabla w\|_2$. For the other term,
+$\nabla Jw_0=I_h\nabla_h w_0$. Assign half weights to sides in each
+square. Subtracting the coarse pairing leaves a constant times $h^2$
+times the product of the differences of the two parallel side values
+in each component. Cauchy--Schwarz gives the same bound since the
+coarse pairing vanishes. As $T_{h/2}$ is orthogonal to Dirichlet
+gradients, testing with $w=f_h$ gives $\|\nabla f_h\|_2\le Ch\|b\|_2$.
+The sine series gives point evaluation cost $C\sqrt{\log(2/h)}$
+in this gradient norm. Multiply the resulting linear functional norm
+by $\sigma$.
+\end{proof}
+
+\subsection{The frame estimate}
+Fix $\epsilon=1/256$. We use the physical side $R$ only through
+$\sigma$ in the following statement. Coordinate lengths refer to
+the rescaled unit square.
+\begin{proposition}\label{prop:frames}
+There is a simultaneous sampling of the disk on all dyadic subdivisions,
+in unitary frames, with $A_h=h^{-1}\log U_h=T_h+R_h$ and a controlled
+$K$ such that
+\begin{align}
+ \|R_h\|_\infty&\le K,&
+ \|R_{h/2}-I_hR_h\|_\infty&\le K h^{1/2},\label{eq:R}\\
+ \|T_h\|_\infty+h^{-1}\|f_h\|_\infty&\le K h^{-\epsilon}.
+ \label{eq:Tpoint}
+\end{align}
+For $h\le K^{-1}$, all coarser path products at level $h$ are preserved
+on subsequent subdivisions up to endpoint changes within $K h^{1-\epsilon}$
+of $I$. In any one of these frames an axis segment of length $l$ has
+transport within $K l^{1-\epsilon}$ of $I$.
+
+There is also the following small-square version. For
+$0<\sigma\le\sigma_0$ the three outer edges of the initial square
+can be set to $I$ and the remaining one to its prescribed boundary
+product, with uniform logarithmic subdivision on the four edges at
+all levels. With probability tending to one as $N\to\infty$, uniformly
+over the meshes, the bounds above hold with $C\sigma$ in place of $K$
+on the right, $C\sigma^2$ for the increment in \eqref{eq:R}, and with
+no exceptional initial levels. Here the boundary product has the disk
+law up to conjugation. Two fillings with a common such boundary need
+only have the correct individual marginals.
+\end{proposition}
+\begin{proof}
+At the first level take the indicated three trivial edges. For each
+refinement choose $J_0$ to have the interpolated log on that spoke,
+recover the other $J_i$ from $H_i$, and apply the vertex change
+$U_{xy}\mapsto e^{f_h(x)}U_{xy} e^{-f_h(y)}$.
+For a general disk, if the new candidate exceeds $(h/2)^{-3/4}$ in
+sup norm of the field, change the whole frame to the axial one
+(verticals and bottom row trivial). There the other links are strip
+holonomies of area at most $h/2$ in square coordinates.
+For the small-square assertion omit this last rule.
+
+By the Gaussian net bound, Lemmas~\ref{lem:bridge} and \ref{lem:f}
+and \eqref{eq:bmop}, beyond a random level $h_0$ with $1/h_0$
+controlled, we have at every $h\le h_0$
+\[
+ \|T_h\|_\infty+h^{-1}\|f_h\|_\infty+
+     h^{-1}\max_i\|\delta_i\|\le C_\sigma h^{-\epsilon},
+ \qquad
+ \|\log H_i-\tfrac14\log P-\delta_i\|\le C_\sigma h^{2-2\epsilon}.
+\]
+Also the axial replacement meets its threshold there.
+Indeed the failures per level are bounded by
+$C_\sigma h^{-C}\exp(-c_\sigma N h^{-\epsilon})$ after absorbing the
+logarithm in the variance. The parent holonomy here and in
+Lemma~\ref{lem:bridge} always has the unconditioned conjugacy class
+law, even after preceding changes of frame.
+
+While $\|A_h\|_\infty\le h^{-3/4}$, expanding products in operator norm
+on each parent gives
+\begin{equation}\label{eq:candidate}
+ \|A_{h/2}^{\rm cand}-I_h A_h-S_h+\nabla f_h\|_\infty
+ \le C_\sigma h^{1-2\epsilon}
+                   +C h(\|A_h\|_\infty+C_\sigma h^{-\epsilon})^2.
+\end{equation}
+Indeed the linearized parent log is the sum of signed side logs.
+Interpolation assigns a quarter to each child, and the four increments
+$s_i-s_{i-1}$ supply the remaining linear terms. Fixing $J_0$
+removes the common spoke ambiguity. All products have a bounded
+number of factors. Every discarded term has at least two small logs or
+is a bridge error, which is divided by $h/2$.
+Since $I_h$ is a supremum contraction, the increase in the candidate
+bound is $o(h^{-3/4})$ while the next threshold increases by a fixed
+factor. Thus after a fixed decrease of $h_0$ there are no replacements.
+Equation \eqref{eq:f} identifies the left side of
+\eqref{eq:candidate} with $\|R_{h/2}-I_h R_h\|_\infty$.
+Starting at $\|R_{h_0}\|\le2h_0^{-3/4}$, summation while
+$\|R_h\|\le4h_0^{-3/4}$ costs at most
+$C_\sigma(h_0^{1-2\epsilon}+h_0^{-1/2})$, closing the bound.
+Reinsert it into \eqref{eq:candidate} and enlarge $K$ by a power
+of $1/h_0$. The finitely many earlier levels obey the claim by the
+angle bound and the Gaussian tails. Endpoint rotations from $h$ onward
+cost at most $\sum_{b\le h}\|f_b\|_\infty\le K h^{1-\epsilon}$.
+
+For small $\sigma$, use $b=C h^{-\epsilon}$ in the bridge estimate
+at \emph{every} level. The Gaussian and strip estimates have the
+factor $\sigma$, with failure probability tending to zero even after
+summing all levels. The initial log has norm $\le C\sigma$ on the
+same event. With $C_\sigma$ in the first term on the right of
+\eqref{eq:candidate} replaced by $C\sigma^2$ and the factor inside
+the square by $C\sigma$, induction from the initial bound and summation
+of $\sigma^2 h^{1-2\epsilon}$ give the stated result.
+
+For the axis assertion, approximate an axis segment of length $l$ by
+rounding both ends to parallel grid segments at dyadic scales $b$
+beginning at $b\asymp l$. Changing one approximation to the next uses
+boundedly many grid links and strips of width $O(b)$ and length $O(l)$.
+By \eqref{eq:bmop} and a union bound over polynomially many rectangles
+on the $b/2$ grid, their errors are bounded by
+$K(b^{1-\epsilon}+\sqrt{lb}\,b^{-\epsilon})$, in the final frame.
+For grid links this uses the endpoint bound, enlarging $K$ at coarse
+levels. Sum over $b\le C l$. The same argument has constant $C\sigma$
+in the small-square case.
+\end{proof}
+
+\begin{corollary}\label{cor:segments}
+In a fixed disk the digitized straight-segment transports are uniformly
+Hölder in grid endpoints with exponent $1/2-\epsilon$, with controlled
+constant. Between nested levels the same estimate holds for endpoints
+rounded with accuracy $b$, with error $K b^{1/2-\epsilon}$ if both
+meshes are at most $b$ and the frames are those of the proposition.
+On an overlap the relative frame is Hölder of exponent $1-\epsilon$
+on axis-convex subrectangles.
+\end{corollary}
+\begin{proof}
+Compare successive dyadic roundings using the triangles and staircases
+of Section~\ref{sec:master}, on the jointly refined planar graph.
+For pairs at distance $O(b)$ on the $b/2$ grid each area is $O(b)$.
+The polynomial number of pairs allows the loss $b^{-\epsilon}$ in
+\eqref{eq:bmop}. Short axis connectors and the frame changes cost
+$O(K b^{1-\epsilon})$. The geometric sum over finer scales gives the
+two assertions, comparing nearby endpoints first at their separation
+scale. Finally if $U'=k U k^{-1}$ in endpoint notation then
+$\|k(x)-k(y)\|\le\|I-U_{xy}^{\rm path}\|+
+\|I-(U')_{xy}^{\rm path}\|$ along a common path. Use two axis legs.
+\end{proof}

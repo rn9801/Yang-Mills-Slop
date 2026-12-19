@@ -1,0 +1,239 @@
+\section{Makeenko--Migdal at a crossing}\label{sec:crossing}
+
+Fix a polygonal loop or an open polygon with distinct ends.
+Let $z$ be an isolated transverse double point with two straight
+passages. We take the outward germs counterclockwise, labeled so
+that the path visits as in Theorem~\ref{thm:mm}. One may reverse
+the plane orientation or change the starting visit when convenient.
+Use a small square $Q$ of dyadic side $r$, with sides parallel to
+the axes and center a nearest point of $(r/8)\Z^2$ to $z$.
+It contains the disk of radius $r/3$ about $z$. Only the two passages
+meet $Q$, with no endpoints there. Label the sectors counterclockwise
+$1,2,3,4$, sector $i$ lying between $e_i$ and $e_{i+1}$ modulo four.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.04,>=Latex]
+ \fill[accent!7] (0,0) rectangle (2,1.55);
+ \fill[accent!7] (0,0) rectangle (-2,-1.55);
+ \draw[ink!45] (-2,-1.55) rectangle (2,1.55);
+ \draw[ink!60,dashed] (-2,0)--(2,0);
+ \draw[ink,thick,->] (0,-1.55)--(0,1.55);
+ \draw[ink,thick,->] (-2,0)--(-1.6,0)--(-1.05,.31)--(-.5,0)--(0,0)
+                       --(.5,0)--(1.05,-.31)--(1.6,0)--(2,0);
+ \fill[ink] (0,0) circle[radius=.045];
+ \node[above right] at (0,0) {$z$};
+ \node[right] at (2,0) {$e_1$};
+ \node[above] at (0,1.55) {$e_2$};
+ \node[left] at (-2,0) {$e_3$};
+ \node[below] at (0,-1.55) {$e_4$};
+ \node[accent] at (1,.88) {$1\ \ +u$};
+ \node[rust] at (-1,.88) {$2\ \ -u$};
+ \node[accent] at (-1,-.88) {$3\ \ +u$};
+ \node[rust] at (1,-.88) {$4\ \ -u$};
+\end{tikzpicture}
+
+{\small The two changes of equal area, shown for $u>0$.}
+\end{center}
+
+For a signed $u$ with $|u|\le c_0 r^2$ bend the parts of the outward
+germs $e_1,e_3$ at distances between $r/16$ and $3r/16$ from $z$
+into triangles. Displace the midpoint of each base to the right
+as viewed \emph{outward}, by signed height $16u/r$. Choose $c_0>0$
+small in terms of the crossing angle. The sector areas become
+$t_i(u)=t_i(0)+(-1)^{i+1}u$. The crossing, endpoint data and path
+outside the square have not moved. Call the resulting path
+$\gamma_{r,u}$. Define the local area derivative by
+\begin{equation}\label{eq:localD}
+ \cD F(\gamma)=\lim_{r\downarrow0}
+       \frac{F(\gamma_{r,u})-F(\gamma)}{u},
+             \qquad c_1 r^2\le |u|\le c_0 r^2,\quad c_1>0 .
+\end{equation}
+This includes two-sided real area limits by choosing the dyadic
+scale comparable to $\sqrt{|u|}$. We will obtain a common limit for
+all such choices. For a function of face areas the direction is
+$\partial_1-\partial_2+\partial_3-\partial_4$ by the chain rule.
+Open lines require an argument for the closing kernel.
+
+\subsection{The disk identity}
+Condition in the planar pure law on the exterior of $Q$, including
+its boundary. Write $g_i$ for the transports outward from $z$ to
+the four exit points and $b_i$ for the boundary arcs from exit $i$
+to exit $i+1$. Given the exterior, the $g_i$ have density
+\[
+       w=\frac{\prod_{i=1}^4 p_i}{p_{\alpha |Q|}(b_1b_2b_3b_4)},
+       \qquad p_i=p_{\alpha t_i(u)}(g_i b_i g_{i+1}^{-1})
+\]
+relative to four independent Haar variables. This follows by
+integrating out all other internal edges. The value in the denominator
+does not vary with $u$. Consider
+\[
+         f=\tn(g_3^{-1}g_1 B g_4^{-1}g_2 K)
+\]
+with arbitrary fixed exterior matrices $B,K$. For one basis element
+$X$ let $D_i$ differentiate by $g_i\mapsto e^{vX}g_i$ at $v=0$.
+Then $(D_1+D_3)f=(D_2+D_4)f=0$ and
+$(D_i+D_{i+1})p_i=0$ by centrality.
+For the given $X$ the alternating heat derivatives give
+\begin{equation}\label{eq:diskibp}
+ \int f w\sum_i(-1)^{i+1}\frac{D_i^2 p_i}{p_i}
+                =-2\int (D_1D_2 f) w .
+\end{equation}
+Indeed write $a_i=D_i\log p_i$. Integrate once by parts using
+$D_i$ and once using $D_{i+1}$ in two copies of each term, then
+average. The adjacent products $a_i a_{i-1},a_i a_{i+1}$ cancel
+in the signed sum. The remainder is
+\[
+ \frac12\int \sum_i(-1)^{i+1}((D_{i+1}-D_i)f)a_i w
+ =\frac12\int\big[(D_1 f)(D_2-D_4)w+
+                         (D_2 f)(D_1-D_3)w\big],
+\]
+since $D_i w=(a_i-a_{i-1})w$. A last integration by parts proves
+\eqref{eq:diskibp}. Sum over the orthonormal basis, multiply by
+$\alpha/2$ and use \eqref{eq:magic} to get the exact finite-rank
+identity
+\begin{equation}\label{eq:diskmm}
+ \frac{\dd}{\dd u}\int f w=
+  \alpha\int\left[
+       \tn(g_1 B g_4^{-1})\tn(g_2 K g_3^{-1})-N^{-2} f\right]w .
+\end{equation}
+Here the integral is over the four Haar variables. In particular
+the sectors need only be distinct \emph{inside} the square.
+If $K$ closes a loop by exterior transport, integrate
+\eqref{eq:diskmm} from 0 to $u$ and apply
+Proposition~\ref{prop:word}, including its factorization. The
+resulting face functions are analytic in the areas by
+\eqref{eq:area}. This proves the loop part of Theorem~\ref{thm:mm},
+including repeated faces and unbounded exterior sectors.
+
+\subsection{Resampling the closing kernel}
+
+For an open line from $x$ to $y$ fix $s\ge m^2-1$. We may take
+$s=s_*$ throughout. The fixed-box convergence argument in
+Theorem~\ref{thm:masterGreen} applies to any such fixed $s$, since
+adding $(s-m^2+1)I$ to the operator at $m^2-1$ preserves its lower
+bound and all local estimates. On a large Dirichlet square $J$ use the pure
+planar law at finite rank on the joint graph of the polygon,
+the mesh and $\partial Q$. Write $G$ for the $(y,x)$ kernel of
+\eqref{eq:cap} on $J$ with no stabilizing shift. At nonmesh endpoints
+include the short transports to and from nearest mesh vertices, so
+that $G$ maps the fiber at $x$ to that at $y$. The connectors stay
+outside $Q$. Form $G'$ by replacing the interior of $Q$ by a
+conditionally independent filling with the same boundary links and
+leaving everything else fixed. Use $a\le r/8$, so the boundary is
+a union of links, allowing subdivisions at the four exit points.
+This construction uses finite graph disintegration only.
+
+\begin{lemma}[Effect of replacing one square]\label{lem:resample}
+There are $\xi>0$ and $C$ such that, for every fixed finite $p$,
+\begin{equation}\label{eq:resample}
+       \limsup_{N\to\infty}
+           \big(\E_{\rm pl}\|G-G'\|^p\big)^{1/p}
+                      \le C r^{1+\xi}
+\end{equation}
+for each sufficiently small mesh-aligned dyadic square of side $r$,
+each such mesh and each sufficiently large $J$. The constants are
+independent of $a,J$. They are uniform for the square in a compact set
+separated from the ends and for the ends in compact sets with fixed
+separation from each other.
+\end{lemma}
+\begin{proof}
+Both configurations have the same marginal disk law.
+For fixed $a,J,r$, with probability tending to one as $N$ increases,
+all unit patches covering $J$ satisfy the bounds for the unshifted
+lower estimate as in Theorem~\ref{thm:masterGreen}.
+We may also impose fixed bounds in a larger local frame around $Q$
+for each configuration. On this event both capped inverses are true
+inverses. In their respective larger frames the two needed columns
+applied to unit vectors, one from $x$ in one configuration and one
+from $y$ in the other, have $H^{1+\eta}$ norm bounded by $C$ on a
+fixed neighborhood of $Q$, by Lemma~\ref{lem:green}. This uses
+only the endpoint and observation patches for its constants.
+The endpoint connectors are unitary.
+
+Use the small-square construction of Proposition~\ref{prop:frames}
+on $Q$ separately for the two fillings. Take the same initial corner
+frame and the same three trivial sides with identical logarithmic
+subdivision of the fourth side. Given that corner frame the
+transformations on the actual boundary are determined recursively
+from its links, so agree pointwise. More explicitly, gauge the
+boundary to these common values first and disintegrate the two
+refinement constructions over the interior orbits with that boundary.
+This uses the conditional disk law proved before
+Lemma~\ref{lem:bridge}. An initial conjugation is harmless.
+Extend the common boundary transformation identically to the exterior.
+The small-square bounds hold jointly with probability tending to one
+by the individual marginal laws.
+
+We check the columns after rescaling $Q$ to side one. In the
+larger frame such a column $v$ is within $C r^{\xi_0}$ of a constant
+in rescaled $H^1$ for some $\xi_0>0$. The sup oscillation is
+$O(r^\gamma)$ by embedding. Its first differences divided by the
+physical mesh have bounded $L^p$ norm for some $p>2$, since they
+have bounded $H^\eta$ norm. The rescaled $L^2$ gradient norm is
+thus $O(r^{1-2/p})$ by Hölder and the two-dimensional scaling of
+the energy. On the rescaled square the relative unitary frame differs
+from a constant by $O(r^{1-\epsilon})$ in $C^{1-\epsilon}$ by the
+axis estimates in both frames, including the factor $\sqrt\alpha r$
+in the smaller one. Since $1-\epsilon>1-\eta$, multiplication by
+this difference costs $O(r^{1-\epsilon})$ on $H^{1-\eta}$ by the
+difference formula. In the small frames the columns therefore have
+bounded $H^{1-\eta}$ norm and differ from constants by $O(r^\xi)$
+in that norm for some $\xi>0$.
+
+Apply the inverse difference identity between these columns.
+The form difference is supported on $Q$, since the transformed links
+outside and on the boundary agree. The kinetic form scales without
+a factor. Subtract the same square counterterm in both forms, which
+does not change their difference. By Proposition~\ref{prop:form} the
+two linear terms are bounded forms of size $O(r)$ on $H^{1-\eta}$.
+Each vanishes on every pair of constant vectors by \eqref{eq:L}.
+They cost $O(r^{1+\xi})$. The two remaining perturbations cost
+$O(r^2)$ on $H^{1/4}$. This proves the stated operator-norm estimate
+on the good event. On its complement the two capped kernels together
+have norm at most $4/(s a^2)$. Since the rank limit here is at fixed
+mesh, this part vanishes in every fixed moment.
+\end{proof}
+
+\subsection{Passage to the line equation}
+For a path $\omega$ with the given ends put
+$F(\omega)=\E_{\rm pl}\tn(U_\omega G)$ at the finite parameters,
+and $F'(\omega)=\E_{\rm pl}\tn(U_\omega G')$ with the path still in
+the original filling. The two triangular differences of transports
+are bounded in $L^2$ of the operator norm by $C\sqrt{|u|}$ by
+\eqref{eq:bmop}. Consequently
+\begin{equation}\label{eq:freeze}
+ \limsup_{N\to\infty}\left|
+      (F-F')(\gamma_{r,u})-(F-F')(\gamma)\right|
+                         \le C \sqrt{|u|}\,r^{1+\xi}.
+\end{equation}
+The gain from taking a difference of paths is essential here.
+
+Condition further on the alternative filling. The closing matrix
+$K$ including $G'$ is fixed for the original disk calculation,
+so \eqref{eq:diskmm} applies to $F'$. Integrate from zero to $u$.
+On its right side one can restore $G$ at a cost, in the rank limsup,
+of at most $C |u| r^{1+\xi}$ by Lemma~\ref{lem:resample} and
+unitarity. The $N^{-2}$ term vanishes. For each intermediate
+parameter use the finite graph trace limit and factorization for
+the two traces with $G$ restored, by \eqref{eq:cap} and polynomial
+approximation. Bounded convergence at fixed mesh is legitimate
+by the cap bound. Next remove the mesh and let $J$ increase by
+Theorem~\ref{thm:masterGreen} and the local estimates in its proof.
+The master kernels are uniformly bounded at the separated ends.
+Thus, writing $A_v,b_v,C_v$ for the pieces at parameter $v$
+in the deformation, we obtain
+\begin{equation}\label{eq:MMerr}
+ \left|\frac{\Lines_s(\gamma_{r,u})-\Lines_s(\gamma)}u
+       -\frac{\alpha}{u}\int_0^u
+             \ph(b_v)\Lines_s(A_v C_v)\dd v\right|
+       \le C\left(\frac{r^{1+\xi}}{\sqrt{|u|}}+r^{1+\xi}\right).
+\end{equation}
+For \eqref{eq:localD} this tends to zero. Both split path values
+converge uniformly to the undeformed ones by the triangular area
+bound in master norm. This proves the line part of
+Theorem~\ref{thm:mm}. The same proof works for other signed
+equal-area detours contained in $Q$ which preserve the four sectors,
+with the same area fractions and with a bounded number of discrepancy
+lobes of total absolute area $O(|u|)$. The argument concerns a
+geometric change at the crossing and never differentiates the scalar
+mass equation.

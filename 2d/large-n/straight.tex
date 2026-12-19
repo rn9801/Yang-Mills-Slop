@@ -1,0 +1,169 @@
+\section{Straight lines and their spectral measure}\label{sec:straight}
+
+Write $F_s(r)=\Lines_s([0,r e_1])$ for $r>0$.
+By Theorem~\ref{rot:cov} this is the value on every straight
+segment of length $r$. It is particularly constrained by reflection.
+
+\begin{theorem}\label{thm:straight}
+There is a constant $C_\alpha<\infty$ such that for all sufficiently
+large $s$, in particular at $s=s_*$ for large $m$,
+\begin{equation}\label{eq:laplace}
+   F_s(r)=\int_{[M_s,\infty)} e^{-r E}\dd\pi_s(E),\qquad
+    M_s=\inf\supp\pi_s\ge\sqrt{s-C_\alpha}.
+\end{equation}
+The measure is positive and unique and is determined by the
+geometric formulas of Sections~\ref{sec:geometry} and
+\ref{sec:circles}. It satisfies
+\begin{align}
+ \pi_s([0,R])&=\frac{1}{2\pi}\log(2R/m)+h(s)+o(1)
+                                     &&(R\to\infty),\label{eq:staticUV}\\
+ M_s&=-\lim_{r\to\infty}\frac{\log F_s(r)}r,\qquad
+              \lim_{s\to\infty}\frac{M_s}{\sqrt s}=1 .
+                                                   \label{eq:staticIR}
+\end{align}
+Here the expression on the right in \eqref{eq:staticUV} is independent
+of the choice of reference mass $m$ after the substitution
+\eqref{eq:hl}. The line is strictly positive, strictly completely
+monotone and strictly log-convex. $M_s$ is the exponential decay rate
+of this particular observable.
+\end{theorem}
+
+\begin{proof}
+\para{Reflection at a site}
+First take $s=s_*$. On the lattice consider finitely many positive
+distances $r_i$ on the $e_1$ axis and the vectors
+$X_i=U_{[0,r_i e_1]}Z(r_i e_1)$ in the fiber at zero.
+Reflect through $x_1=0$, writing $X_i^-$ for the vector on the
+other side. Conditioning on both reflecting axes of the torus,
+as in Proposition~\ref{prop:local}, gives identical conditional means
+on the two independent halves. Hence the matrix
+$\big(\E_\nu (X_i^-)^* X_j\big)_{ij}$ is positive semidefinite.
+The two transports concatenate to the straight segment across the
+axis. Approximate arbitrary fixed positive distances by mesh points
+and use Proposition~\ref{prop:point} and translation covariance.
+We obtain
+\begin{equation}\label{eq:hankel}
+                      [F_s(r_i+r_j)]_{ij}\ \ge\ 0 .
+\end{equation}
+This argument only used distinct ends in each single-line expectation.
+The same positivity holds at every large $s$. Indeed keep a fixed
+$v>0$ and choose a squared reference mass $w$ by solving
+\[
+             s=w+v\big[D(s)+(4\pi)^{-1}\log(w/s)\big].
+\]
+The right side is strictly increasing and takes values on opposite
+sides of $s$ at $w=s\pm1$ for large $s$ by
+Theorem~\ref{thm:massshift}. Thus $s$ is realized as the root for
+an admissible model. The formula for $\Lines_s$ itself uses only
+$s$ and $\alpha$.
+
+\para{A lower bound on the rate}
+Fix once and for all an admissible unshifted master lower bound
+$D_u-q_{\infty,a}\ge-C_\alpha$ as in
+\eqref{eq:mastergap}, using a single sufficiently large auxiliary
+squared mass. It depends only on the pure gauge estimates, with
+no scalar tilt needed. We claim for every $0<k<\sqrt{s-C_\alpha}$
+\begin{equation}\label{eq:statdecay}
+                    |F_s(r)|\le C_{s,k} e^{-k r}\qquad (r\ge 4).
+\end{equation}
+To see this take a linear weight of slope $k$ in direction $e_1$ on
+a Dirichlet box. In the weighted operator the change of the Hermitian
+part has norm at most $2a^{-2}(\cosh(ka)-1)=k^2+O_k(a^2)$,
+by the two unitary shifts. The margin below $s-C_\alpha$ therefore
+gives a weighted $L^2$ inverse bound independent of box size and fine
+mesh. This calculation works also in the finite-rank good event
+giving the lower bound with the same $C_\alpha$. Apply the harmonic
+evaluation estimates of Lemma~\ref{lem:green} on two fixed disjoint
+neighborhoods of the ends, paying at most a fixed exponential factor
+for their diameters. Transfer and remove the box as in
+Theorem~\ref{thm:masterGreen}. The constants are independent of
+the endpoint distance because one can use two separate uniformly
+good local frames and only pointwise operator norms. This proves
+\eqref{eq:statdecay}.
+
+\para{Recovering the measure}
+For $\tau_0>0$ and $h=2^{-n}$, $n\ge0$, use the moments
+$a_j=F_s(\tau_0+jh)$ on ordinary polynomials in $x$.
+The functional $L(x^j)=a_j$ is positive on $|p|^2$ and
+$x|p|^2$ by \eqref{eq:hankel}. The numbers
+$B_j=L(x^{2j}|p|^2)$ obey $B_j^2\le B_{j-1}B_{j+1}$
+by Cauchy--Schwarz and $B_j\le C_p e^{-2j kh}$ for each $k$ in
+\eqref{eq:statdecay}. Thus $B_1\le e^{-2k h}B_0$, by iterating
+log convexity. If $B_0=0$ this follows directly from
+$B_1^2\le B_0 B_2$. Multiplication by $x$ on the Hilbert space
+of polynomials modulo null vectors is therefore positive of norm
+at most $e^{-h\sqrt{s-C_\alpha}}$.
+Its spectral measure in the vector 1 has the moments $a_j$ and
+is unique by density of polynomials on a compact interval.
+
+For $h/2$ the image of this measure by $x\mapsto x^2$ is the
+one for $h$, by the moment identity. In the coordinate
+$E=-\log x/h$ with $0$ mapped to infinity these are thus a common
+measure $\pi^{\tau_0}$ on $[\sqrt{s-C_\alpha},\infty]$.
+Continuity at $\tau_0$ rules out an atom at infinity by taking
+$j=1$, $h\downarrow0$. Continuity at positive times then gives
+$F_s(\tau_0+r)=\int e^{-rE}\dd\pi^{\tau_0}(E)$ for every $r\ge0$.
+The measures $e^{\tau_0 E}\pi^{\tau_0}$ agree by uniqueness at the
+larger of two offsets. This proves \eqref{eq:laplace} and supplies
+a reconstruction using just the values on dyadic displacements.
+
+\para{The two ends of the spectrum}
+Put $c=1/(2\pi)$, and denote by $\mu_R$ the image of $\pi_s$
+under $E\mapsto u=E/R$. On the compactification $[0,\infty]$
+the finite measures $(e^{-u}-e^{-2u})\mu_R$ converge weakly to
+$c(e^{-u}-e^{-2u})\dd u/u$. Indeed their moments against
+$e^{-ju}$, $j\ge0$, converge by \eqref{eq:short} to
+$c\log((j+2)/(j+1))$, which are the moments of the indicated
+measure. Again use polynomial density in the variable $e^{-u}$.
+Now the quotient
+\[
+             \frac{\one_{[0,1]}(u)-e^{-u}}{e^{-u}-e^{-2u}}
+\]
+is bounded with limits at both ends and has only one discontinuity,
+a null point for the limiting measure. Hence
+\[
+  \pi_s([0,R])-F_s(1/R)\ \longrightarrow\
+   c\int_0^\infty(\one_{[0,1]}(u)-e^{-u})\frac{\dd u}{u}
+                         =c\gamma_{\rm E}.
+\]
+Use \eqref{eq:short} to get \eqref{eq:staticUV}. The measure is
+nonzero with unbounded support. Differentiating \eqref{eq:laplace}
+gives the strict alternating signs of all derivatives, and the
+second derivative of $\log F_s$ is the strictly positive variance
+under the exponentially tilted probability.
+
+Every neighborhood of $M_s$ has positive measure and
+$F_s(r+u)\le e^{-M_s u}F_s(r)$ for $u>0$. These two facts give
+the first equality of \eqref{eq:staticIR}. For fixed $l>0$,
+\[
+            \lim_{s\to\infty} F_s(l/\sqrt s)=K_0(l)/(2\pi).
+\]
+Indeed use \eqref{eq:holderG} in one fixed local frame,
+where the short transport tends to $I$ uniformly on the
+good event, and transfer as in Section~\ref{sec:limit}.
+Consequently
+\[
+   \limsup_{s\to\infty} M_s/\sqrt{s}
+               \le \log\big(K_0(l)/K_0(l+1)\big).
+\]
+Let $l\to\infty$, using $K_0(l)\sim\sqrt{\pi/(2l)}e^{-l}$
+by Laplace's method in \eqref{eq:Bessel}. The lower bound of
+\eqref{eq:laplace} proves the matching limit.
+\end{proof}
+
+\para{A straight line with a side loop}
+Reflection in the straight line changes the sign of every normal
+profile and preserves the line value. Hence $\mathfrak b_\gamma=0$
+there by Theorem~\ref{thm:thin}. If a simple polygon of small
+area $u$ on either side is inserted at an interior point with
+$k$ signed turns, in the setting of Corollary~\ref{cor:thinloop}
+the resulting value is
+\[
+         F_s(r)\left[1-\frac{\alpha}{2}(k^2-\sigma k)u\right]
+                             +o(u)
+\]
+with $\sigma=1$ on the right and $-1$ on the left. In particular
+a single counterclockwise insertion on the right has zero first
+variation, while a clockwise one there has first variation
+$-\alpha F_s(r)$. Reflecting the picture reverses both signs
+$k$ and $\sigma$ and preserves the answer.

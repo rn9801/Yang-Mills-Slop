@@ -1,0 +1,82 @@
+\vspace{5pt}
+\para{Notation for the main formulas}
+The area coupling is $\alpha$, the scalar coupling parameter is
+$v$ and $m$ is the subtraction mass. The variable $s$ is a squared
+mass. The physical value $s_*$ solves \eqref{eq:hartree}.
+The loop functional is $\Phi$, the open line is $\Lines_s$, and
+$h(s)$ is its subtracted diagonal. We use $B_t$ for the heat
+kernel traced against the path at duration $t$.
+
+\para{Where to start}
+The two principal statements are Theorems~\ref{thm:main}
+and~\ref{thm:mm}. To calculate with polygons see
+\eqref{eq:scalarcut} and the star on page~\pageref{sec:algorithm}.
+For explicit lines see the bridge \eqref{cc:bridge}, the straight
+line \eqref{eq:chordfirst} and the formula for shared segments
+\eqref{eq:contactline}. The proof outline is on the next page.
+
+\clearpage
+\pdfbookmark[1]{A route through the proof}{proof-route}
+{\Large\bfseries\color{ink}A route through the proof\par}
+\medskip
+The pure planar loop law and its crossing equation are classical
+\cite{levy,levy-master,dhk,mm}. The central issue here is the
+dynamical Higgs field. There are two different concentration
+estimates. They explain why the loop retains the pure gauge
+answer and why an additional equation determines the line.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+block/.style={draw=ink!40,rounded corners=2pt,fill=ink!3,
+  minimum height=1.04cm,text width=5.45cm,align=center,font=\small},
+result/.style={block,draw=accent!75,fill=accent!6}]
+\node[block] (a) at (0,0) {Pure gauge traces\\concentration at speed $N^2$};
+\node[block] (b) at (6.48,0) {One fundamental field\\local logarithmic cost $O(N)$};
+\node[result] (c) at (0,-1.75) {Closed loops $\Phi$\\and the master inverse $\mathsf G_s$};
+\node[block] (d) at (6.48,-1.75) {Mass equation $s=m^2+v h(s)$\\local scalar entropy $o(N)$ at $s_*$};
+\node[result,text width=7.1cm] (e) at (3.24,-3.53)
+      {Open line $\Lines_{s_*}(\gamma)=\tau(u_\gamma \mathsf G_{s_*}(y,x))$\\and factorization of products};
+\draw[->,ink] (a)--(c);
+\draw[->,ink] (b.south west)--(c.north east);
+\draw[->,ink] (c)--(d);
+\draw[->,ink] (c.south)--(e.north -| c.south);
+\draw[->,ink] (d.south)--(e.north -| d.south);
+\end{tikzpicture}
+\end{center}
+
+\para{Survival of the loop law}
+Section~\ref{sec:master} proves the $N^2$ bound on a fixed graph.
+To use it through the cutoff limit, Sections~\ref{sec:frames}--\ref{sec:kernels}
+construct local frames with rank-independent bounds on the magnetic
+energy and inverse. Sections~\ref{sec:ward}--\ref{sec:tilt} control
+the determinant by a second-order gauge cancellation and the scalar
+tilt by the full Wick subtraction. Reflection turns a volume estimate
+into the local comparison \eqref{eq:local}.
+
+\para{Identification of the line}
+Section~\ref{sec:limit} constructs the master Green function and
+compares it with the conditional covariance. At the root of the
+mass equation, \eqref{eq:localentropy} makes the local scalar entropy
+small compared with the number of colors. This transfers concentration
+of Gaussian bilinears to the interacting law. Separated Schwinger
+functions require the additional integration by parts
+\eqref{eq:ibp}. Section~\ref{sec:lines} also treats continuum
+subsequences chosen before the rank limit.
+
+\para{Geometry}
+Section~\ref{sec:geometry} sums walks. Sections~\ref{sec:rotation}
+and~\ref{sec:circles} remove the preferred grid and identify the
+finite part in the bridge formula. Sections~\ref{sec:response}
+and~\ref{sec:asymptotic} independently compute the first mass
+correction by transverse Fourier modes and by winding numbers.
+Section~\ref{sec:straight} gives the positive spectral measure
+of a straight line. Section~\ref{sec:chord} treats fixed geometry
+at large mass.
+
+\para{Crossings}
+The proof in Section~\ref{sec:crossing} uses only the local disk
+identity and the master inverse estimates. It does not require the
+asymptotic expansions. The extra step for a line is to resample its
+closing kernel in the crossing square. Section~\ref{sec:thin}
+identifies the jump of its first variation. Section~\ref{sec:paths}
+extends the construction to rectifiable paths.

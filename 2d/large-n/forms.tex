@@ -1,0 +1,300 @@
+\section{Rank-independent estimates for the magnetic form}\label{sec:forms}
+
+We first work on a single square, in the coordinates of
+Section~\ref{sec:frames}. Use $h=a/R$, $D=1/h$, and frequencies
+$b=1,2,4,\ldots<D$ for the shells $b\le |k|_\infty<2b$ of
+\eqref{eq:T}. A superscript $<B$ cuts off at $|k|_\infty<B$.
+Write
+\[
+ A^{<B}=T^{<B}+R_h,\qquad
+ q^{\rm sq}_{<B}=\sigma^2\cn\sum_{0<|k|_\infty<\min(B,D)}
+                         \omega_h(k)^{-2}.
+\]
+Here and below cosine sums have nonnegative integer indices.
+The physical subtraction in these coordinates differs from the full
+square subtraction by $\sigma^2\cn(Q_a-Q_h)$.
+For dyadic sides one has
+\begin{equation}\label{eq:finitepart}
+ Q_a=\frac{\log(1/a)}{2\pi}+c_Q+o(1),\qquad
+ c_a=\frac{\log(1/a)}{2\pi}+c_C-\frac{\log m}{2\pi}+o(1).
+\end{equation}
+For the first identity subtract $(\pi^2|k|^2)^{-1}$ in the sum.
+The difference is a Riemann sum for a bounded function continuous
+except possibly at the origin. For the remaining sum compare each
+term with the integral on its unit square. The errors are summable
+by $O(|k|^{-3})$ and the integral between two dilates of the quarter
+square is the stated logarithm. The identical subtraction in the
+Fourier integral, with the mass retained in the quadratic denominator,
+gives the second identity by dominated convergence and polar integration.
+In particular
+\[
+             |Q_a-Q_h|\le C(1+|\log R|).
+\]
+For a truncation on a fixed physical square we keep this finite
+difference in the low subtraction.
+
+\subsection{Norms}
+On the mesh plane use Fourier transform
+$\widehat f(p)=h^2\sum_x f(x)e^{-ipx}$ on $[-\pi/h,\pi/h]^2$,
+with inverse measure $\dd p/(2\pi)^2$. The $H^s$ norm uses the
+multiplier $\langle p\rangle^s=(1+|p|^2)^{s/2}$, equivalent to the
+one using nearest-neighbor dispersion. For Hilbert-valued functions
+all constants here are independent of the Hilbert space. In particular
+$H^s\hookrightarrow L^q$ for $2\le q\le\infty$, $s>1-2/q$,
+by Fourier inversion, interpolation and Cauchy--Schwarz. For $0<s<1$,
+the squared seminorm is equivalent to
+\[
+     h^2\sum_{u\ne0}|u|^{-2-2s}\|f(\cdot+u)-f\|_2^2 .
+\]
+Indeed the Fourier multiplier is bounded above by splitting at
+$|u|=|p|^{-1}$ and below by summing in a cone at this scale
+(or using nearest neighbors when $h|p|$ is bounded below).
+The same facts hold for periodic grids. On fixed squares one can use
+reflection and a cutoff for extensions, with odd reflection for
+Dirichlet differences and even reflection for unrestricted values.
+Equivalence up to order one follows from the $L^2$ and gradient
+bounds by interpolation. For Dirichlet powers above one we use the
+sine-series norm explicitly. The interior $H^s$ norm after a smooth
+cutoff is bounded by that norm for $s\le 2$, by reflection and the
+difference product rules.
+
+We will use the trace bound $H^1\to H^{1/2}$ on the entire perimeter,
+with cyclic arclength parameter and grid vertices. Here is one
+justification uniform in $h$. Piecewise affine interpolation on
+triangulated squares has continuous $H^1$ norm bounded by the discrete
+one, by scaling on a triangle. The usual trace theorem on a square
+bounds its boundary $H^{1/2}$ norm, including across corners.
+On the boundary the Fourier coefficients of the linear interpolant
+in the first frequency zone are those of the samples times a squared
+sinc bounded below. This proves the discrete claim. Multiplication
+by a $C^{2/3}$ matrix function in operator norm preserves $H^{1/2}$
+by the difference formula in one dimension.
+
+\subsection{Shell bounds}
+Extend edge components by zero, assigning the two outgoing edges to
+the lower-left vertex of each plaquette. The omitted top and right
+tangents of $T$ vanish. For a matrix field $F$ write
+\[
+ |F|_{-2,*}^2=\int \langle p\rangle^{-4}\|\widehat F(p)\|^2
+                                      \frac{\dd p}{(2\pi)^2}.
+\]
+In this formula the transform is taken before the operator norm.
+Define $Y^{<B}=-\sum_j(A^{<B}_j)^2-q^{\rm sq}_{<B} I$ on the square
+and $Y_b=Y^{<2b}-Y^{<b}$.
+
+\begin{lemma}\label{lem:shell}
+For every fixed mesh, simultaneously on all shells, with controlled
+bounds and $l_b=1+\log b$,
+\begin{align}
+ \|T_b\|_\infty+b\|\psi_b\|_\infty+
+ b^{1/3}\|\psi_b\|_{C^{2/3}(\partial)}&\le K\sqrt{l_b},
+       \label{eq:shellT}\\
+ \|Y_b\|_\infty&\le K l_b^2,\qquad
+ |Y_b|_{-2,*}\le K b^{-1/3}.\label{eq:shellY}
+\end{align}
+The same estimates apply with $K\sigma$ and $K\sigma^2$, respectively,
+on the small-square event in Proposition~\ref{prop:frames}, using
+the other Gaussian bounds below with controlled constants independent
+of $\sigma$. In the interior at fixed positive distance from the
+boundary the pure Gaussian mean obeys
+\begin{equation}\label{eq:mean}
+ \left\|-\E\sum_j T_j(x)^2-\sigma^2\cn Q_h I\right\|\le C\sigma^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $T_b,b\psi_b$ the trigonometric coefficients in each orthonormal
+color coordinate have standard deviations $\le C\sigma/b$. The
+trigonometric Bernstein inequality reduces a sup norm to $O(b^2)$
+sample points on the doubled square. Apply the two-vector net of
+\eqref{eq:bmop} and sum over shells. The first derivatives cost an
+extra $b$. The perimeter values are on adjacent interior plaquettes,
+using the same plaquette on both edges at a corner, which gives
+\eqref{eq:shellT} by interpolation. This and \eqref{eq:R} give
+the sup bound of \eqref{eq:shellY}.
+
+We detail the matrix estimate for the centered Gaussian part.
+For a fixed unit color vector $r$, regard $T_b r$ as a linear map
+$F_{b,r}$ of standard real normal coordinates into area $L^2$ of
+vectors on edges. Orthogonality of the discrete eigenfunctions and
+$|Xr|\le |X|_\g/\sqrt N$ show
+\[
+   \|F_{b,r}\|\le C\sigma/(b\sqrt N),\quad
+   \|F_{b,r}\|_{\scrS_2}\le C\sigma,\quad
+   \|F_{<2b,r}\|_{\scrS_2}\le C\sigma\sqrt{l_b}.
+\]
+The two trace bounds follow by summing the pointwise second moments
+using \eqref{eq:magic}. Testing a matrix element of a centered shell
+product against a Fourier mode gives a centered real quadratic form
+for each of its two parts. Its coefficient is a sum of symmetrized
+products $F_{b,r}^* M F_{\le b,l}$ or their adjoints with $\|M\|\le1$.
+The sum uses a bounded number of terms, one factor always on shell $b$.
+Its Hilbert--Schmidt norm is at most
+$C\sigma^2\sqrt{l_b}/(b\sqrt N)$ and its operator norm at most
+$C\sigma^2/(bN)$. A centered quadratic form of coefficient $J$
+has tails at $C(\sqrt u\|J\|_{\scrS_2}+u\|J\|)$ bounded by
+$2e^{-u}$, by diagonalizing and using the Gaussian square moment
+generating function. Taking the two nets therefore gives, for $p\ge N$,
+an $L^p$ bound for the operator norm of the centered Fourier coefficient
+of
+\[
+        C\sigma^2 b^{-1}
+            \left(\sqrt{p l_b/N}+p/N\right).
+\]
+Minkowski's inequality integrates the squared weight defining
+$|\cdot|_{-2,*}$. Taking $p$ proportional to $N b^{1/4}$ times a
+tail parameter and summing over dyadic $b$ proves the desired bound.
+
+For the deterministic part, the cosine formula and
+$\sum X_j^2=-\cn I$ give exactly the subtracted average.
+The nonconstant terms are products of doubled-frequency cosines
+(at a vertex or a half step) in one or both coordinates with
+coefficients $\le C\sigma^2 b^{-2}$. A nonzero frequency $2k_j$
+has partial sums times $h$ bounded by $C/\min(k_j,D-k_j)$ and zero
+full sum. Summation by parts against an $H^2$ test gives the same
+bound on its $H^{-2}$ norm on the plane. The scalar matrix here
+makes this precisely the norm $|\cdot|_{-2,*}$. Summing costs
+$C\sigma^2 l_b/b$. For \eqref{eq:mean} sum instead in frequency in
+one active coordinate. In the interior the oscillatory partial sums
+are bounded by a constant depending on the distance to the boundary.
+On a shell the factors
+$4h^{-2}\sin^2(\pi h k_i/2)/\omega_h(k)^4$ have size $O(b^{-2})$
+and differences $O(b^{-3})$, with constant-mode normalizations
+handled separately. One summation by parts thus gives $O(1/b)$
+per shell.
+
+Finally approximate $R_h$ by the interpolated increments of
+\eqref{eq:R} down to spacing $1/b$. The omitted tail is bounded by
+$K b^{-1/2}$. The retained field has sum of $L^1$ first differences
+divided by mesh at most $K b^{1/2}$, by counting seams and slopes of
+each interpolant. For the mixed products $T_b R_h,R_h T_b$, sum by
+parts with the stream, including the perimeter. At frequency $p$ the
+result has norm bounded by
+\[
+          K\sqrt{l_b}\left[b^{-1/2}+
+                    \min(1,\,b^{-1}|p|)\right].
+\]
+After integrating the squared weight this suffices. All arguments
+respect the indicated powers of $\sigma$.
+\end{proof}
+
+\subsection{Form estimates and comparison across meshes}
+Set $\eta=1/100$. For now use unit coordinates. On the directed
+positive edges of the square let $L(A),W_2(A)$ denote the terms of
+degree one and two in $D_{\exp(hA)}-D_0$. In sesquilinear form these
+are
+\begin{align}
+ L(A)[v,w]&=-h^2\sum_{e=xy}\frac{v_x^*A_e w_y-v_y^*A_e w_x}{h},
+                 \label{eq:L}\\
+ W_2(A)[v,w]&=-\tfrac12h^2\sum_{e=xy}
+           (v_x^*A_e^2 w_y+v_y^*A_e^2 w_x).\label{eq:W2}
+\end{align}
+We assign the subtraction to the lower-left sites as before.
+On the plane we may extend by zero or insert a fixed smooth real
+cutoff $\zeta$ in $A$, inserting $\zeta^2$ in the subtraction.
+Sampling $\zeta$ at the initial vertex suffices.
+
+\begin{proposition}\label{prop:form}
+For some absolute $\delta>0$, with controlled constants, on the full
+square or on the plane,
+\begin{align}
+ |L(A)[v,w]|&\le K\|v\|_{H^{1-\eta}}\|w\|_{H^{1-\eta}},\label{eq:Lform}\\
+ |(D_{\exp(hA)}-D_0-L(A)-q^{\rm sq}_{<D})[v,w]|
+      &\le K\|v\|_{H^{1/4}}\|w\|_{H^{1/4}}.\label{eq:Wform}
+\end{align}
+Here the last term acts on the assigned sites. These bounds hold with
+the cutoffs just described and for all dyadic truncations $<B$ with the
+corresponding subtraction. The differences from truncation have an
+additional factor $B^{-\delta}$. For small squares as in
+Proposition~\ref{prop:frames} the constants on the high-probability
+event are $C\sigma$ and $C\sigma^2$, respectively. Replacing the square
+subtraction by the physical one adds at most
+$C\sigma^2(1+|\log R|)$ to the second bound.
+\end{proposition}
+\begin{proof}
+For $T_b$ first use the stream in \eqref{eq:L}. For every fixed
+skew matrix the edge current in the numerator is alternating under
+edge reversal. Around a plaquette its sum is unchanged by subtracting
+a constant from either argument, by telescoping. Subtract the values
+at a corner. The bulk term after summation by parts thus costs at most
+$C\|\psi_b\|_\infty\|v\|_{H^1}\|w\|_{H^1}$, using operator norms
+directly. The omitted boundary tangents give a cyclic perimeter sum
+of $\psi_b$ multiplying one trace and a first difference of the other,
+plus the term with arguments interchanged and adjointed. By the trace
+and multiplier bounds above, this costs
+$K b^{-1/3}\sqrt{l_b}\|v\|_{H^1}\|w\|_{H^1}$.
+A smooth cutoff produces in addition a bulk product with a bounded
+first difference of the cutoff. The same estimate covers it.
+
+Here is a rougher estimate which keeps color constants uniform.
+For a zero-extended shell $F=T_b$ the $L^\infty$ norm is at most
+$S=K\sqrt{l_b}$ and the $L^2$ norm of the operator-norm translation
+difference at $u$ is at most $C S \min(1,(b|u|)^{1/2})$, by seams and
+the derivative bound. For $R_h$ sum the same estimate over the
+interpolated increments at scales $1/d$, with sizes $K d^{-1/2}$
+and $b$ replaced by $d$. By $L^4$ interpolation and the difference
+formula, multiplication by $T_b$ maps $H^{.95}$ to $H^{.05}$ at cost
+$C S b^{1/4}$, and by $R_h$ at cost $C K$. Indeed the translated
+multiplier difference is bounded in $L^4$ by
+$C S\min(1,(b|u|)^{1/4})$, paired with the vector in $L^4$, and
+$\sum_d d^{-1/2}d^{1/4}<\infty$ on dyadic scales. This also handles
+the extra outer tangents of $R_h$. Extend the test functions and pair
+with the derivative in $H^{-.05}$. Interpolating with the $H^1$ bound
+gives \eqref{eq:Lform} with summable power decay on shells.
+
+For multiplication by $Y_b$ the $H^2$ to $H^{-2}$ bound is
+$C|Y_b|_{-2,*}$. This follows from the scalar Schur kernel on vector
+Fourier norms by bounding its Hilbert--Schmidt norm squared by
+\[
+ \iint \langle p\rangle^{-4}\|\widehat Y_b(p-r)\|^2
+                     \langle r\rangle^{-4}\frac{\dd p\dd r}{(2\pi)^4}
+          \le C|Y_b|_{-2,*}^2.
+\]
+Frequencies are reduced modulo the zone, where the same convolution
+bound holds by the triangle inequality. Interpolate with the supremum
+bound in \eqref{eq:shellY} to order $1/4$, obtaining summable decay.
+The $R_h^2$ term is bounded. Replacing the neighboring value in
+\eqref{eq:W2} by the initial one costs $C h^{1/4}\|A\|_\infty^2$
+on $H^{1/4}$ by translation. Additional outer tangents cost
+$C h^{1/6}\|R_h\|_\infty^2$ by $H^{1/4}\hookrightarrow L^{12/5}$.
+The exponential remainder has $L^2$ form norm at most
+$C h\|A\|_\infty^3$ by Taylor's formula on the unitary axis.
+Since $\|A^{<B}\|_\infty\le K(1+\log D)^{3/2}$, the error terms
+also have the claimed gain for $B<D$ and cancel for $B\ge D$.
+Smooth multiplication preserves the bounds. One can take, for example,
+$\delta=1/100$ in the truncation estimates.
+\end{proof}
+
+We describe precisely how we use compactness of the low modes.
+All sums of controlled constants below may be enlarged by fixed
+powers. No uniform probability bound for the supremum of infinitely
+many unrelated meshes is needed.
+\begin{lemma}[Consistency on finite tests]\label{lem:tests}
+On a fixed physical square, in the nested frames of
+Proposition~\ref{prop:frames}, the entries in color operator norm of
+$D_U-q_{N,a}$ between any fixed finite set of smooth Dirichlet sine
+functions at two nested meshes are Cauchy in the following sense.
+For each tolerance $\lambda>0$ and $M<\infty$, if both meshes are
+sufficiently fine, the probability that an entry differs by more than
+$\lambda$ is at most $C e^{-MN}$, uniformly in $N$.
+The same conclusion holds on an interior subsquare and with a
+fixed smooth cutoff in the form.
+\end{lemma}
+\begin{proof}
+Rescale to unit coordinates. Bound the constants in
+Propositions~\ref{prop:frames} and \ref{prop:form} on the two meshes
+by a sufficiently large number depending on $M$. First truncate
+the Gaussian frequency at a fixed large $B$. Each of the remaining
+Neumann coefficients is the integral of a step approximation of a
+smooth function against the same white noise, times converging
+multipliers. Their differences have standard deviations per color
+coordinate tending to zero uniformly in $N$. The net bound therefore
+gives the required probabilities. Truncate the interpolated increments
+of $R_h$ at a fixed fine level, using the uniform geometric tail
+in \eqref{eq:R}. The retained interpolants agree at all further levels
+in the sense of edge sampling. Riemann sums for these piecewise
+polynomials have uniform errors on bounded coefficients. The
+exponential Taylor remainder tends to zero, and \eqref{eq:finitepart}
+handles the deterministic difference. These arguments apply to a
+subsquare by restriction, with the shell form estimate there obtained
+by zero extending Dirichlet test functions, or to cutoffs directly.
+\end{proof}

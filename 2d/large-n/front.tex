@@ -1,0 +1,84 @@
+\thispagestyle{empty}
+\begin{center}
+ {\small\bfseries\color{accent}TWO-DIMENSIONAL YANG--MILLS--HIGGS THEORY\par}
+ \vspace{10pt}
+ {\LARGE\bfseries\color{ink} Wilson loops and Higgs lines at large $N$\par}
+ \vspace{6pt}
+ {\large The plane with one fundamental scalar\par}
+\end{center}
+\vspace{3pt}
+\noindent{\color{accent}\rule{\linewidth}{.75pt}}
+
+\para{Abstract}
+We give a proposed construction of the joint large-$N$, continuum
+and infinite-volume limit of singlet path observables for the
+heat-kernel $\SU(N)$ model with positive gauge and quartic couplings
+in the scalings of Section~\ref{sec:model}. The subtraction mass
+is sufficiently large, with a threshold independent of rank.
+Products factorize. Closed loops have the planar Yang--Mills master
+field $\ph$. A line from $x$ to $y$ with a Higgs field at each end
+has a different answer. It is a magnetic Green function in the master
+field with one self-consistently determined squared mass $s_*$.
+We give a geometric formula using a Brownian bridge and prove a local
+Makeenko--Migdal equation, including a jump formula for the first
+variation of the line.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.84cm,>=Latex]
+ \coordinate (x) at (0,0);
+ \coordinate (y) at (9,0);
+ \draw[ink,very thick] (x)--(1.3,1.1)--(3.1,.55)--(5.7,1.58)
+                     --(7.6,.63)--(y);
+ \draw[ink,very thick,->] (3.1,.55)--(4.38,1.057);
+ \draw[accent,thick] (y)--(8.48,-.82)--(7.91,-.26)--(7.3,-.91)
+  --(6.24,-.65)--(6.69,-.1)--(5.58,-.34)--(5.06,.32)
+  --(5.34,-.94)--(4.26,-.46)--(3.32,-.72)--(3.72,.14)
+  --(2.7,.83)--(2.41,-.39)--(1.99,-.06)--(1.29,-.86)--(.94,-.37)--(x);
+ \draw[accent,thick,->] (6.69,-.1)--(5.92,-.266);
+ \fill[ink] (x) circle (2pt) (y) circle (2pt);
+ \node[left] at (x) {$x$};
+ \node[right] at (y) {$y$};
+ \node[ink,above] at (4.45,1.35) {prescribed line $\gamma$};
+ \node[accent,below] at (4.55,-1.02) {polygonal return bridge $b^{(n)}$};
+\end{tikzpicture}
+\end{center}
+
+\para{Reading the line formula}
+Join $y$ back to $x$ by sampling a Brownian bridge of duration $t$
+and generator $\Delta$ at times $jt/n$, $0\le j\le n$.
+Join consecutive samples by straight segments.
+Compute the resulting loop by its faces. For $x\ne y$ our answer is
+\[
+ \boxed{\displaystyle
+ \Lines_{s_*}(\gamma)=
+ \int_0^\infty \frac{\exp(-s_*t-|x-y|^2/(4t))}{4\pi t}\,
+  e^{\alpha t c_{\rm pol}}\lim_{n\to\infty}
+       (n/t)^{\alpha t/(4\pi)}\,
+        \E_{y,x}^{t}\ph(\gamma b^{(n)})\dd t .}
+\]
+The factor $c_{\rm pol}=0.2427546512\ldots$ is fixed by the
+subtraction scheme. The power of $n$ multiplies the mean. The same
+return law with the free diagonal removed gives $h$ in
+$s_*=m^2+v h(s_*)$. See Theorems~\ref{cc:main} and \ref{as:main}.
+
+\para{Fixed endpoints at large mass}
+There is a simpler leading term when $d=|x-y|>0$ stays fixed.
+Theorem~\ref{thm:chord} gives
+\[
+     \lim_{m\to\infty}\frac{\Lines_{s_*}(\gamma)}
+                       {K_0(\sqrt{s_*}\,d)/(2\pi)}
+                           =\ph(\gamma[yx]).
+\]
+Here $[yx]$ is the straight return chord. For a polygon the
+first correction of order $s_*^{-1/4}$ is a signed sum over
+segments shared with this chord, given in Theorem~\ref{thm:contact}.
+
+\para{Status and scope}
+Research draft, pending independent verification. The proof gives
+the same large-rank limit for every selection of the periodic
+continuum cluster laws described here. Uniqueness at fixed rank and
+smaller masses are outside the claim. Open-line random observables
+are smeared in the endpoints. Prescribed distinct endpoints are
+treated as Schwinger functions.
+
+\clearpage

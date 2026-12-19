@@ -1,0 +1,273 @@
+\subsection{An area identity for coincident strands}\label{sec:contact}
+
+The first correction in \eqref{eq:straightfixed} has a geometric
+generalization. For a polygon $\gamma$ from $x$ to $y$, close it
+by its return chord $c=[yx]$ of length $d>0$, oriented from $y$
+to $x$. Use arclength $a$ in this direction. Partition $(0,d)$
+into finitely many open intervals $I$ by all contacts with vertices,
+endpoints of overlaps and transverse intersections of $\gamma$ with
+$c$. In the interior of $I$ there is a fixed list of occurrences
+$j$ of the chord in $\gamma$, with sign $\sigma_j=1$ when traversed
+along $c$ and $-1$ when traversed oppositely. For each such $j$ split
+the closed walk $\gamma c$ at a common point of $I$ on the two
+visits, one on $c$ and one on $j$. Call the resulting loops
+$\ell_{I,j}^1,\ell_{I,j}^2$. Their traces are constant along $I$
+by cyclicity and retracing. Set
+\begin{equation}\label{eq:contactcoef}
+ T_I=\sum_j \sigma_j\ph(\ell_{I,j}^1)\ph(\ell_{I,j}^2),\qquad
+ T(\gamma)=\sum_I T_I\int_I
+                    \sqrt{(a/d)(1-a/d)}\dd a .
+\end{equation}
+
+\begin{theorem}[Shared segments]\label{thm:contact}
+For every fixed open polygon with distinct endpoints,
+\begin{equation}\label{eq:contactline}
+ \frac{\Lines_s(\gamma)}{K_0(\sqrt s\,d)/(2\pi)}
+   =\ph(\gamma c)+\alpha\sqrt{\frac{d}{2\pi}}\,
+                        T(\gamma)s^{-1/4}
+                          +O_{\alpha,\gamma}(s^{-7/24}).
+\end{equation}
+Isolated crossings of the chord make no contribution to
+$T(\gamma)$. The coefficient is a finite face calculation
+with elementary weights. In particular a straight line has
+$T(\gamma)=-\pi d/8$.
+\end{theorem}
+
+We prove a contact identity for the pure loop, then average it
+on the short bridge. We use coordinates with $c$ horizontal
+and directed to the right.
+
+\begin{lemma}[Bounds from transverse intersections]\label{lem:contactbound}
+If every generic vertical line meets a closed polygonal walk
+at most $M$ times with multiplicities, its master value on
+any planar subdivision, as a function of bounded face areas,
+satisfies
+\begin{equation}\label{eq:contactbound}
+    |\partial_{F_1}\cdots\partial_{F_j}\ph|
+                 \le (\alpha M^2/2)^j
+\end{equation}
+for all $j\ge1$, including at zero areas. A generic vertical
+line here avoids all vertices and vertical edges of the finite
+subdivision. In particular replacing a graph by another graph
+with the same ends changes a closed value by at most
+$\alpha M^2$ times the integral of their absolute height
+difference, if both walks have this bound on intersections.
+\end{lemma}
+
+\begin{proof}
+Give each dual edge length equal to the multiplicity with
+which the primal edge is traversed by the walk. From the
+exterior choose a shortest path tree, breaking ties by the
+fewest steps. More precisely, minimize total length then edge
+count, and for each face choose a predecessor realizing this
+pair. Every face has distance at most $M$ by following a
+generic vertical ray to infinity. In the resulting lasso word
+the number of occurrences $n_i$ of face $i$ is at most this
+distance. Indeed the word for any tree-dual edge contains
+each descendant face once, including the face at its child
+end, by the recursion in Section~\ref{sec:algorithm}.
+Thus each use of a primal edge counts once for $i$ exactly
+when its dual is on the path to $i$. Primal tree edges cost
+nothing.
+
+A cut in \eqref{eq:cut} preserves the total counts across
+cycles and the sum of absolute coefficients is at most
+$n_i^2/2$. At nonnegative areas the value of every resulting
+product is bounded by one. To take successive derivatives
+one may apply the generators to the word before evaluating
+at those areas, by the independent face semigroups, then
+take the rank limit in the finite system. This proves
+\eqref{eq:contactbound} in the interior and on the boundary
+by analyticity.
+
+For the last assertion use the common planar subdivision
+of both walks. Set all faces between the two graphs to area
+zero. On this set the two values are identical. Indeed any
+simple cycle bounding only such faces has identity transport
+by composing their boundary relations, so all discrepancy
+lobes disappear. Estimate the cost on each of the two
+walks with \eqref{eq:contactbound} at $j=1$. The argument
+also bounds the cost of replacing an arc by its chord by
+$\alpha M^2$ times the area of a disk containing the
+discrepancy, using the faces inside its subcycles. One may
+add a polygonal disk boundary as auxiliary edges. For a
+rectifiable arc with finitely many monotone pieces in the
+horizontal coordinate these conclusions follow by inscribing
+polygons with the same bound on intersection counts, using
+Theorem~\ref{thm:paths}.
+\end{proof}
+
+For a continuous piecewise linear function $f$ vanishing at the
+endpoints write $c_f$ for the graph replacing the return chord.
+Let $f_\pm=\max(\pm f,0)$. Define $b_I^\pm$ by inserting
+one triangular detour in a compact subinterval of $I$, on the
+upper or lower side respectively, and differentiating the
+master value with respect to its positive area at zero.
+They exist by the finite face formula and are independent of
+the subinterval since sliding the detour along $I$ preserves
+the combinatorial data and the changes in areas.
+
+\begin{proposition}[Contact identity]\label{prop:contact}
+With these conventions,
+\begin{align}
+ b_I^++b_I^-&=\alpha T_I,\label{eq:contactid}\\
+ \ph(\gamma c_f)&=\ph(\gamma c)+
+     \sum_I\int_I (b_I^+ f_++b_I^- f_-)\dd a
+                           +O_{\alpha,\gamma}(\|f\|_\infty^2).
+                                                     \label{eq:contactexpand}
+\end{align}
+The second estimate is uniform as $\|f\|_\infty\to0$ independently
+of the number of pieces. It holds also for continuous rectifiable
+graphs.
+\end{proposition}
+
+\begin{proof}
+Use first the finite-rank disk law. In a compact subinterval
+choose an edge with transport $g$ directed along $c$. Mark
+the occurrence on $c$ as 0. Write $F(g_0,g_*)$ for the
+normalized trace with transport $g_0$ at 0 and $g_*$ at all
+other visits, using inverses for reverse visits. Let
+$Q(g_L,g_R)$ be the product of the original face densities
+with $g_L,g_R$ substituted at the two sides of this edge,
+respectively, retaining every other variable. In particular
+when the sides belong to a single face there are two
+substitutions in the same boundary word. An exterior face
+has weight one.
+
+Insert a detour of area $v$ on the left. The two transports
+are $g_L$ on the new arc and $g_R$ on the old one. Integrate
+against $p_{\alpha v}(g_L g_R^{-1})$ and the face weights
+$Q$ with the area on the left decreased by $v$. The trace
+is $F(g_L,g_R)$. By the heat equation, differentiation at
+$v=0$ using the $g_L$ variable gives
+\[
+  (b_I^+)_N=\frac{\alpha}{2}\int
+  \left((\Delta_0 F)Q+
+            2\sum_i(D_{0,i}F)(D_{L,i}Q)\right)_{\rm diag}.
+\]
+The integral is over all original edges with Haar probability,
+and the diagonal sets all four placeholders equal to $g$.
+Here $D_{r,i}$ differentiates by left multiplication by
+$\exp(t X_i)$ in argument $r$, with $\Delta_r=\sum_iD_{r,i}^2$.
+The term from $\Delta_L Q$ cancels the decrease of the
+left area, since that argument occurs just once in that
+face, even for a bridge edge. For the detour on the right
+use $F(g_R,g_L)$ and differentiate in $g_R$ instead, giving
+the same formula with $R$ in place of $L$.
+
+On adding, $D_{L,i}+D_{R,i}$ differentiates the diagonal
+weight. Integrate it by parts in $g$ to cancel $\Delta_0 F$.
+The answer is
+\[
+       (b_I^+)_N+(b_I^-)_N
+          =-\alpha \int\sum_i (D_{*,i}D_{0,i}F)_{\rm diag}
+                                                  Q(g,g).
+\]
+Each other visit contributes the split product with its
+sign $\sigma_j$ and a correction $-\sigma_j N^{-2}F$,
+after using \eqref{eq:magic} and the displayed minus sign.
+The cuts use the marked slots at the common end of the edge.
+The finite generator system in Proposition~\ref{prop:word}
+converges also for one derivative, including at zero time,
+so the large-rank limit gives \eqref{eq:contactid}.
+
+For \eqref{eq:contactexpand} put $h=\|f\|_\infty$.
+First make $f$ zero near every partition point of the chord
+by changing it on intervals of total length $O_\gamma(h)$.
+Use linear tapers keeping its supremum at most $h$. Take
+these neighborhoods large enough multiples of $h$ that
+no other strand except the coincident ones meets the strips
+between the remaining graph and the chord. This is possible
+by the finitely many angles and the positive distances
+of disjoint compact segments. Both the change of value
+and the change of the displayed first-order expression
+are $O_{\alpha,\gamma}(h^2)$ by Lemma~\ref{lem:contactbound}.
+Indeed the vertical intersection bound is at most the number
+of original segments plus one, independently of the tapers.
+
+In the overlay of graph, chord and original path, each
+remaining excursion cuts a lobe of area $v_j$ out of its
+adjacent face. Keep the chord as auxiliary edges even on
+intervals with no other visit. The analytic area expression
+can be varied by giving these lobes areas $u_j\in[0,v_j]$
+and restoring $v_j-u_j$ to the adjacent original faces
+when bounded. At the origin all lobes collapse. The first
+derivative in $u_j$ there is $b_I^\pm$ since all other
+excursions then have identity discrepancy and the single
+lobe calculation depends only on its side and area.
+Indeed one can identify the transport of each collapsed arc
+with that of its chord segment and merge its zero-area face
+into the adjacent face. This leaves all other areas unchanged,
+even when successive lobes touch at an endpoint. Each mixed second
+derivative is bounded by $4(\alpha M^2/2)^2$ by
+\eqref{eq:contactbound}, since at most two areas vary in
+each direction. Taylor's formula bounds the total error
+by $C_{\alpha,\gamma}(\sum_j v_j)^2\le C_{\alpha,\gamma}d^2h^2$.
+This proves \eqref{eq:contactexpand} and interpolation gives
+the assertion for rectifiable graphs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contact}]
+Use Lemma~\ref{lem:chapprox} with $k=\lceil t^{-3/5}\rceil$
+for a bridge from $y$ to $x$. Apply the clipping construction
+in the proof of Theorem~\ref{thm:chord} on its high probability
+event. Each full arc lies within $C\sqrt r L_t$ of the
+segment joining successive knots, which advance horizontally
+by at least $d/(2k)$ there. Since $\sqrt r L_t=o(1/k)$,
+a vertical line can meet arcs from at most a bounded number
+of consecutive intervals. Within an interval the projection
+of the half-ellipse has at most two monotone pieces, and
+clipping adds at most two more. Hence adjoining $\gamma$
+still gives a bounded vertical intersection count depending
+only on $\gamma$. Lemma~\ref{lem:contactbound} bounds the
+change from clipping all the arcs in the closed value by
+$C_{\alpha,\gamma} k l_*^2$, since each changed piece fits
+in a disk of radius $l_*$. This is $O_{\alpha,\gamma}(t^{7/12})$.
+The exceptional event costs less than any fixed power by
+unitarity.
+
+Write the resulting graph as $c_f$. The Taylor error in
+\eqref{eq:contactexpand} is $O_{\alpha,\gamma}(t L_t^2)$
+on this event. We explain how to average the two first-order
+terms on each fixed $I$. Let $Y(u)$ be the transverse component
+of $\Omega$ at fraction $u$ of the duration. Then on the event,
+\[
+ \int_I f_\pm(a)\dd a =
+       d\int_{I/d} (Y(u))_\pm\dd u + O_\gamma(t^{7/10}L_t^2),
+ \qquad I/d=\{a/d:a\in I\},
+\]
+where we additionally bound the longitudinal knot deviations
+from their means by $C\sqrt t L_t$, at the same Gaussian cost.
+Indeed the replacement of the heights by the initial knot
+heights on each piece and of the horizontal lengths by $d/k$
+has the error in \eqref{eq:charea}, also for positive and
+negative parts. The use of the fixed interval $I$ introduces
+at most $C_\gamma(\sqrt t L_t+1/k)$ additional uncertain length
+near its endpoints, with heights at most $C\sqrt t L_t$.
+This gives the displayed bound.
+
+Remove the event in the time integral by Cauchy--Schwarz.
+The one-time Gaussian law gives
+$\E(Y(u))_\pm=\sqrt{tu(1-u)/\pi}$. Thus \eqref{eq:contactid}
+gives the fixed-shape heat expansion
+\begin{equation}\label{eq:contactheat}
+ \frac{B_t(\gamma)}{p_t^0(y-x)}
+       =\ph(\gamma c)+\alpha\sqrt{t/\pi}\,T(\gamma)
+                             +O_{\alpha,\gamma}(t^{7/12}).
+\end{equation}
+Use the Bessel ratios in the proof of Theorem~\ref{thm:chord}
+to obtain \eqref{eq:contactline}. For the straight line
+the single other visit has sign $-1$ and both split loops
+reduce to the identity. The weight is $d\int_0^1
+\sqrt{u(1-u)}\dd u=\pi d/8$, as asserted.
+\end{proof}
+
+For a shared interval $I=(a_1,a_2)$ the weight in
+\eqref{eq:contactcoef} is
+\[
+ \frac d8 \left[w\sqrt{1-w^2}+\arcsin w\right]_{
+                             w=2a_1/d-1}^{w=2a_2/d-1}.
+\]
+In particular every quantity in the first two terms of
+\eqref{eq:contactline} is given by polygonal area calculations
+and the positions of the shared intervals along the return chord.

@@ -1,0 +1,185 @@
+\section{Rectifiable paths and smooth crossings}\label{sec:paths}
+
+We extend the observables to continuous rectifiable paths on $[0,1]$,
+with convergence meaning uniform convergence of the paths and
+convergence of their lengths. One can first choose parametrizations
+to realize this convergence. Increasing reparametrizations preserving
+the traversal do not affect the results.
+
+\begin{theorem}\label{thm:paths}
+Theorem~\ref{thm:main}, the area algorithm by polygonal approximation,
+the walk and Brownian bridge formulas, and Euclidean covariance hold
+for rectifiable paths. For a smeared line take a continuous family in
+the stated topology on the compact support of its test. For lattice
+implementation first parametrize by normalized arclength, keeping
+a zero-length path constant. Join successive positions at the dyadic
+partition of order $\lfloor n/2\rfloor$ for $a=2^{-n}$, then use
+the digitization of Section~\ref{sec:master}.
+Theorem~\ref{thm:mm} holds at an isolated transverse double point
+with two regular $C^1$ passages, provided the two detours described
+below are used. The rest of the path need only be rectifiable.
+For infinitely many complementary faces the derivative here is
+defined directly by the local change of the path.
+\end{theorem}
+
+\begin{proof}
+\para{Parametrization}
+Suppose $\gamma_j\to\gamma$ uniformly in some parametrizations
+with lengths $l_j\to l$. The lengths accumulated up to each time
+converge by lower semicontinuity of length on both complementary
+intervals. This convergence is uniform since the functions are
+nondecreasing and the limit is continuous. For $l>0$ the normalized
+length functions therefore converge uniformly too. Write
+$\gamma_j=\tilde\gamma_j\circ s_j$ with $s_j$ the normalized length
+and $\tilde\gamma_j$ the constant-speed representative. Since each
+$s_j$ is onto for large $j$,
+\[
+ \|\tilde\gamma_j-\tilde\gamma\|_\infty
+ \le \|\gamma_j-\gamma\|_\infty+l\|s_j-s\|_\infty .
+\]
+For $l=0$ the conclusion follows from $l_j\to0$. This justifies
+the common sampling rule even on families specified only up to
+changes of speed.
+
+\para{An excess-length bound}
+For any polygonal arc $\omega$ of length $l$ from $x$ to $y$ put
+$d=|x-y|$. There is the estimate
+\begin{equation}\label{eq:excess}
+ \left(\E_{\rm pl}\|U_\omega-U_{[xy]}\|^p\right)^{1/p}
+   \le C\sqrt{\alpha}\,(1+\sqrt{p/N})\,l^{3/4}(l-d)^{1/4},\qquad p\ge1.
+\end{equation}
+It also holds in master norm without the $p$ term. To prove it
+close the arc by the reverse chord. Split at all intersection
+vertices, subdividing collinear overlaps as well. Recursively
+remove simple subcycles between repeated vertices. Immediate
+retracings cost nothing. The distance of the holonomy from the
+identity is bounded by the sum of the distances for the removed
+cycles since the intervening conjugations are unitary. The operator
+bound \eqref{eq:bmop} and Minkowski give the sum of the square
+roots of their areas times the prefactor of \eqref{eq:excess},
+without any independence assumption.
+
+Use axes along and across the chord, choosing either axis when
+$d=0$. Each cycle is contained in a rectangle of area at most
+one quarter of the product of its two coordinate variations.
+Their variations add up to at most the variations of the closed
+path. The first total is at most $2l$. The second total is at
+most $\sqrt{l^2-d^2}$ by the triangle inequality for the vectors
+of absolute coordinate increments of $\omega$. Cauchy--Schwarz
+now gives \eqref{eq:excess}. The master version follows directly
+from the simple-loop operator estimate.
+
+Apply this bound to each arc cut by a partition and sum by Hölder.
+The resulting error for the inscribed polygon is bounded as in
+\eqref{eq:excess} with $l$ the entire length and $d$ the polygonal
+length. For two inscribed polygons use a common refinement. Their
+lengths converge to that of the path as the largest parameter gap
+goes to zero, by uniform continuity and the definition of length.
+Thus the master transport exists in norm. It is multiplicative
+by including a chosen concatenation point in the partitions.
+For any converging sequence first take a fixed partition with
+small excess on the limit, then use the same partition on nearby
+paths. The excess stays small and the finite polygon transports
+converge in common references. This proves continuity and
+reparametrization invariance. In particular, on compact families
+the dyadic excess tends uniformly to zero, also by monotonicity
+and Dini's theorem. All the trace formulas with a fixed return
+kernel now pass to such paths by unitarity and continuity. In
+\eqref{cc:bridge} the uniformity needed after multiplication by
+the renormalization follows from the operator-norm convergence
+of Proposition~\ref{cc:kernel} before tracing against the path.
+For each fixed polygonal bridge the closed value itself is
+computed by the same limiting area algorithm.
+
+\para{Uniformity for the interacting measures}
+For a fixed compact region the local probability estimate
+\eqref{eq:local} transfers a bound
+$\|X\|_{L^p({\rm pl})}\le C(1+\sqrt{p/N})B$ to
+$\|X\|_{L^p(\nu)}\le C_{p,I} B$ for fixed $p$ when $X$ is an
+orbit quantity supported there. Indeed the first estimate gives
+a tail $C e^{-cN u^2}$ at $uB$ above a fixed threshold, and
+one can absorb the volume cost by increasing the threshold.
+We may include exact polygon segments on the common overlay with
+the mesh by sampling their pure conditional law as extra local
+auxiliary variables. Each such estimate uses finitely many paths
+at a time and is independent of their number of edges.
+
+For a polygon of $j$ segments and length $l$, the pure error of
+rounding to the grid and digitizing is at most
+\[
+ C\sqrt\alpha(1+\sqrt{p/N})\left(\sqrt{j a l}+j a\right)
+\]
+in the same norm, with short connectors at the two ends.
+For each segment of length $l_i$ the triangles from rounding and
+the staircase discrepancy have total area $O(a l_i+a^2)$.
+Sum the estimates of Section~\ref{sec:master} by Cauchy--Schwarz.
+Compare the proposed growing polygon to one fixed dyadic partition
+using \eqref{eq:excess} and both digitization estimates. Since
+$j a\to0$ in the proposed rule, the error in every fixed $L^p(\nu)$
+can be made arbitrarily small uniformly on a compact family by
+first taking the fixed partition fine and then $a$ small. The norm
+of a transport difference with common endpoints is an orbit
+quantity. Thus the claim holds immediately for the loop traces.
+For the separated point expectations use the proof of
+Proposition~\ref{prop:point}. A difference on one transport
+contributes exactly its operator norm in Hölder's inequality
+after the endpoint eliminations. All other estimates there are
+independent of the number of vertices.
+
+For a smeared line the following slight strengthening avoids any
+requirement of a uniform random modulus over a family of paths.
+In Lemma~\ref{lem:count}, type 1, and Proposition~\ref{prop:local},
+the bilinear kernel $A(x,y)$ can be normalized instead by
+$\avint_x\avint_y\|A(x,y)\|^2\le1$.
+Indeed in the moment proof the prescribed matrix edges pair the
+endpoint variables once each, and the Gaussian edges also pair
+them once each. Apply Cauchy--Schwarz to these two products in all
+spatial variables together. This uses the indicated squared norm
+on one side and the integral of the squared free logarithmic bound
+on the other, at cost $C^p R_I^{Cp}$. The color argument and
+reflection comparison are unchanged. Divide a difference of the
+two line kernels, including the endpoint test, by its random
+spatial $L^2$ size, with value zero if the size is zero. The
+normalized variable has bounded moments. The size tends to zero
+in the comparison above by Minkowski applied to the individual
+transport differences. This proves the smeared assertion as well
+as its fixed-rank approximation in the continuum construction of
+Section~\ref{sec:lines}.
+
+\para{Nonstraight crossings}
+At a regular $C^1$ transverse double point use the outward tangent
+on each of the four arms. On small squares as in
+Section~\ref{sec:crossing} each arm is a graph over that tangent,
+with slope tending uniformly to zero. Each meets the perimeter
+once. Indeed for two nonzero tangent components both coordinates
+are locally monotone, and for an axis tangent the transverse
+coordinate stays away from the parallel sides. The prescribed
+parts between tangent coordinates $r/16$ and $3r/16$ stay
+a distance comparable to $r$ from the other strands. Add to the
+graph on arms 1 and 3 the same piecewise linear tent of signed
+outward-right height $16u/r$ used for straight passages.
+The signed areas are exactly $u$.
+
+For fixed small $r$ and fixed $u$ approximate the four graphs
+by linear interpolation with all tent vertices and exit points
+retained, and inscribe polygons on the remaining paths. The
+approximation can keep the exterior paths out of the open square
+by retaining a short monotone or transverse piece just beyond
+each exit, then using compact separation. The same interpolation
+with the tent added gives the deformed graph. Only the four disk
+areas enter \eqref{eq:diskmm}, and each transport discrepancy is
+bounded by the single simple lobe estimate with area $|u|$.
+Thus \eqref{eq:MMerr} holds with constants independent of the
+interpolation, with the analogous exact integral equation for
+loops. Pass to the limit at fixed $r,u$ by the path continuity
+just proved and bounded convergence for the split values. Then
+take the area derivative as in \eqref{eq:localD}. This proves
+the last assertion.
+\end{proof}
+
+The length hypothesis has a purpose. A square of side $1/n$
+traversed $n$ times shrinks uniformly to a point. At fixed
+$\alpha$, \eqref{eq:laguerre} gives the limit
+$\sum_{k\ge0}(-\alpha)^k/(k!(k+1)!)$, by termwise dominated
+convergence. This differs from 1, for instance for sufficiently
+small positive $\alpha$.

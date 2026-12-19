@@ -4,15 +4,20 @@ PYTHON ?= python3
 export OPENBLAS_NUM_THREADS = 1
 export OMP_NUM_THREADS = 1
 
-.PHONY: all papers planar weak three core progress guide check check-papers check-planar check-three
+.PHONY: all papers planar large-n weak three core progress guide check check-papers check-planar check-large-n check-three
 all: papers weak guide
-papers: planar three
+papers: planar large-n three
 three: core progress
 
 planar:
 	mkdir -p .build/planar docs
 	cd 2d/planar && $(LATEXMK) $(LATEX_FLAGS) -outdir=../../.build/planar main.tex
 	cp .build/planar/main.pdf docs/planar-higgs.pdf
+
+large-n:
+	mkdir -p .build/large-n docs
+	cd 2d/large-n && $(LATEXMK) $(LATEX_FLAGS) -outdir=../../.build/large-n main.tex
+	cp .build/large-n/main.pdf docs/planar-large-n.pdf
 
 weak:
 	mkdir -p .build/weak docs
@@ -34,13 +39,16 @@ guide: papers
 	cd guide && $(LATEXMK) $(LATEX_FLAGS) -outdir=../.build/guide main.tex
 	cp .build/guide/main.pdf docs/proof-guide.pdf
 
-check: check-planar check-three
+check: check-planar check-large-n check-three
 
 check-papers: guide
 	$(PYTHON) -B guide/check_papers.py
 
 check-planar:
 	$(PYTHON) -B 2d/planar/checks.py
+
+check-large-n:
+	$(PYTHON) -B 2d/large-n/checks.py
 
 check-three:
 	$(PYTHON) -B 3d/checks/run.py

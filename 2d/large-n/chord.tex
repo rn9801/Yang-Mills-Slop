@@ -1,0 +1,647 @@
+\section{Closing by a chord at fixed separation}\label{sec:chord}
+
+We return to a line whose shape and endpoints stay fixed in physical
+units. The leading large-mass answer can be computed without any
+bridge integration. The relevant heat kernel estimate here is
+\emph{relative} to a Gaussian which can be exponentially small in
+$1/t$. The absolute estimate \eqref{eq:heatdiff} would lose this
+information.
+
+\begin{theorem}[Straight return]\label{thm:chord}
+For every $M<\infty$, uniformly on $|y-x|\le M$ in the master
+representation, as $t\downarrow0$,
+\begin{equation}\label{eq:shortheat}
+       \left\|\frac{\mathcal H_t(x,y)}{p_t^0(y-x)}
+                          -u_{[xy]}\right\|\le C_{\alpha,M} t^{1/4}.
+\end{equation}
+In particular, uniformly on rectifiable
+lines $\gamma:x\to y$ with $0<d_0\le d=|x-y|\le M$,
+\begin{equation}\label{eq:chord}
+   \boxed{\quad
+   \frac{\Lines_s(\gamma)}{K_0(\sqrt s\, d)/(2\pi)}
+          =\ph(\gamma[yx])+O_{\alpha,M,d_0}(s^{-1/8})
+                          \quad(s\to\infty).\quad}
+\end{equation}
+This applies at $s=s_*$ as $m\to\infty$. The error does not depend
+on the number of turns or the length of the prescribed line.
+For the straight line at the same fixed separation there is a
+sharper formula,
+\begin{equation}\label{eq:straightfixed}
+ \frac{F_s(d)}{K_0(\sqrt s\,d)/(2\pi)}
+      =1-\frac{\alpha\sqrt\pi}{8\sqrt2}\,d^{3/2}s^{-1/4}
+                                +O_{\alpha,M,d_0}(s^{-7/24}).
+\end{equation}
+\end{theorem}
+
+For example, follow a simple polygonal loop of area $A$ twice from $x$, then
+travel straight to $y$. The ratio in \eqref{eq:chord} approaches
+$(1-\alpha A)e^{-\alpha A}$. It follows that this open line is
+strictly negative for all sufficiently large masses when $\alpha A>1$.
+For a polygonal arc whose closure by the chord is a Jordan curve of
+area $A$, the ratio tends to $e^{-\alpha A/2}$.
+
+The coefficient in \eqref{eq:straightfixed} comes from the absolute
+area between a short bridge and its chord. This is consistent
+with the slope in \eqref{eq:Pderivative}. It takes a separate
+argument since the expansion \eqref{as:linefirst} at fixed
+rescaled length gives no error estimate in this regime.
+
+\subsection{A local replacement with exponentially small error}
+
+Let $H$ be the self-adjoint operator with heat kernel
+$\mathcal H_t$ in straight references, so $H+b=S_b^{-1}$ with a
+fixed sufficiently large $b$ in Lemma~\ref{cc:res}. Work in
+the extension of Lemma~\ref{rot:frame}. Use fixed-size squares
+with strictly interior cutoffs, large enough that every point
+has a neighborhood of fixed radius in the interior of one of
+them. All constants below can be taken uniform over a countable
+family of identical patches with centers dense in the plane. Thus
+shrinking the common interior radius still allows every sufficiently
+short pair to be treated in one patch.
+
+We first justify use of the local differential forms with $H$.
+For a smooth interior cutoff $\theta$ in $P$ we have
+\begin{equation}\label{eq:chlocal}
+       \|\theta k_P f\|_{H^1}
+                     \le C \|(H+b)^{1/2} f\|_2 .
+\end{equation}
+If $f\in\operatorname{Dom} H$ and $g$ is an $H^1$ test compactly
+supported where $\theta=1$ on a neighborhood, then
+\begin{equation}\label{eq:chequation}
+      \ang{k_P^* g}{(H+b) f}
+                  =\mathfrak h_{P,b}(g,\theta k_P f).
+\end{equation}
+Indeed take $f_\delta=Z_\delta^{-1}(H+b)f$ at shift $b$. By
+Lemma~\ref{cc:res} it tends to $f$ in $L^2$, and its energy
+tends to $\ang f{(H+b)f}$. Apply \eqref{cc:local} at order
+one and pass to the limit first on each fixed Fourier ball.
+This proves \eqref{eq:chlocal} and then extends it to the form
+domain by density. To test the equation at the approximating
+level, discard the part of $f_\delta$ off the cutoff at cost
+$O(e^{-c/\delta^2})\|f_\delta\|_2\|g\|_2$ by the Gaussian tail.
+In the local frame $\theta k_P(f_\delta-f)$ tends to zero in
+the order $\lambda=1-\eta$ cutoff norm by interpolation.
+Lemma~\ref{cc:form} thus gives convergence of the perturbation
+on fixed tests, using $H^1$ approximation for the limiting pair.
+For the free part put the multiplier on a smooth $g$, then
+extend by density. The scalar normalization in $Z_\delta$
+is as in the proof of Lemma~\ref{cc:res}. This gives
+\eqref{eq:chequation}.
+
+Choose a smooth real cutoff $\zeta$ inside $P$ equal to one on
+a smaller square with a fixed margin. In local coordinates,
+using physical lengths, there is a whole-plane form
+\begin{equation}\label{eq:chaux}
+         \widehat H=-\Delta+V,\qquad
+         V=L(\widehat A)+\widehat Y,\qquad
+         \widehat A=\zeta A ,
+\end{equation}
+which agrees with $\mathfrak h_{P,b}-b$ where $\zeta=1$.
+Here $L$ is the alternating first-order form displayed after
+\eqref{cc:quadbound}, and $\widehat Y$ is the multiplication
+part of the perturbation cut off by $\zeta^2$. The latter
+includes the finite scalar correction in \eqref{eq:rotCut}.
+Both are forms with compactly supported coefficients.
+For every $0<\delta_0<1$ we have
+\begin{align}
+ |V[f,g]|&\le C\|f\|_{H^\lambda}\|g\|_{H^\lambda},\notag\\
+ |\ang f{\widehat A_j g}|&\le C_{\delta_0}
+               \|f\|_{H^{\delta_0}}\|g\|_{H^{\delta_0}} .
+                                                     \label{eq:chA}
+\end{align}
+For the first estimate insert the cutoffs in the interior form
+bounds of Proposition~\ref{prop:form} and Lemma~\ref{rot:iso}.
+More explicitly, on fixed smooth tests the linear and quadratic
+terms converge separately by the proof of that lemma, and the
+fractional bounds pass separately by the same truncations. Use
+a cutoff identically one around $\supp\zeta$ on the tests,
+inserting $\zeta$ in the link field as in
+Proposition~\ref{prop:form}. For the second estimate the
+bounded remainder costs only $L^2$ norms. For a transverse
+shell the $L^2$ form bound is $O(1)$ by \eqref{eq:rotGauss}.
+The $H^1$ form bound is $O(b'^{-1})$ on shell $b'$ by
+integrating the stream derivative by parts. Interpolate and
+sum. These arguments also define the multiplication forms
+on the plane. They commute with scalar smooth cutoffs by
+passage from finite modes. Interpolation in \eqref{eq:chA}
+gives a closed form with domain $H^1$ and a uniform lower
+bound.
+
+We will need the following improvement in these continuum frames,
+with $\lambda_0=51/100$.
+\begin{align}
+ |L(\widehat A)[f,g]|&\le C\|f\|_{H^{\lambda_0}}\|g\|_{H^{\lambda_0}},
+                                                    \label{eq:chL}\\
+ |\widehat Y[f,g]|&\le C\|f\|_{H^{1/4}}\|g\|_{H^{1/4}} .\notag
+\end{align}
+The second is the separate bound already obtained from
+\eqref{eq:Wform}. For a transverse shell of frequency $B$,
+move the derivative in $L$ onto either argument using vanishing
+divergence. The derivative hitting the cutoff is harmless.
+Interpolation gives an $H^{1/2}$ form bound independent of
+$B$. The $H^1$ form bound is $O(B^{-1})$ by moving the stream
+derivative onto the alternating current, as in
+Lemma~\ref{rot:iso}. Interpolate once more and sum.
+
+For a remainder increment $R_B$ including the cutoff, the supremum
+bound is $C B^{-1/2}$, with slopes away from seams bounded by
+$C B^{1/2}$. The seams are contained in $O(B)$ axis lines.
+For $|u|\le B^{-1}$, the $L^2$ norm of $f$ on their $|u|$
+neighborhoods is at most $C(B|u|)^{1/2}\|f\|_{H^{\lambda_0}}$.
+Indeed a single parallel slice has $L^2$ norm at most
+$C\|f\|_{H^{\lambda_0}}$ by Fourier Cauchy--Schwarz in the
+normal frequency since $\lambda_0>1/2$. Thus
+\[
+ \|(R_B(\cdot+u)-R_B) f\|_2
+     \le C B^{-1/2}\min(1,(B|u|)^{1/2})\|f\|_{H^{\lambda_0}} .
+\]
+The difference formula at order $1-\lambda_0$ bounds
+multiplication from $H^{\lambda_0}$ to $H^{1-\lambda_0}$ by
+$C B^{1/2-\lambda_0}$. Sum the increments, also for adjoints,
+and pair with one derivative in $H^{\lambda_0-1}$. This proves
+\eqref{eq:chL}.
+
+\begin{lemma}\label{lem:chloc}
+For a sufficiently small fixed ball strictly inside the region
+where $\zeta=1$, the two heat kernels on that ball satisfy
+\begin{equation}\label{eq:chreplace}
+ \| k_P(x)\mathcal H_t(x,y) k_P(y)^*
+                         -e^{-t\widehat H}(x,y)\|\le C e^{-c/t}
+                              \qquad(0<t\le1).
+\end{equation}
+In addition, for arbitrary $x,y$ on the plane,
+\begin{equation}\label{eq:chrough}
+        \|\mathcal H_t(x,y)\|\le C t^{-1}e^{-c|x-y|^2/t}
+                              \qquad(0<t\le1).
+\end{equation}
+\end{lemma}
+
+We supply first the free heat expansion used both in this lemma
+and in the sharper comparison.
+
+\para{A heat expansion with arbitrary drift}
+Fix $\delta_0=1/1000$. For $\mathbf v\in\R^2$ let $P_r^{\mathbf v}$
+be the free operator with kernel $p_r^0(y-x-r\mathbf v)$.
+Then
+\begin{equation}\label{eq:chdyson}
+\begin{split}
+ e^{\mathbf v\cdot(y-x)/2-t|\mathbf v|^2/4}
+    e^{-t\widehat H}(x,y)
+ &=p_t^0(y-x-t\mathbf v)I\\
+ &\quad+\sum_{k\ge1}\int_{\sum_{i=0}^k r_i=t}
+ \big(P_{r_0}^{\mathbf v} W P_{r_1}^{\mathbf v}
+       \cdots W P_{r_k}^{\mathbf v}\big)(x,y)\dd\mathbf r ,
+\end{split}
+\end{equation}
+where $W=-V+\mathbf v\cdot\widehat A$. The simplex measure
+uses the first $k$ positive coordinates with $r_k>0$.
+For each insertion take $(a_i,M_i)=(\lambda_0,1)$ for
+$-L(\widehat A)$, $(1/4,1)$ for $-\widehat Y$, and
+$(\delta_0,|\mathbf v|)$ for $\mathbf v\cdot\widehat A$. The
+integrated kernel of this word is bounded in norm by
+\begin{equation}\label{eq:chword}
+    \frac{C^{k+1}e^t}{t\,\Gamma(\sum_{i=1}^k (1-a_i))}
+                    \prod_{i=1}^k M_i t^{1-a_i}.
+\end{equation}
+Indeed free smoothing from $H^{-a}$ to $H^{a'}$ costs
+$C e^r r^{-(a+a')/2}$ and a free column in $H^a$ costs
+$C e^r r^{-(1+a)/2}$ by Fourier integration. Translation
+does not alter these costs. The simplex integral has powers
+$r_i^{-(a_i+a_{i+1})/2}$ with $a_0=a_{k+1}=1$. All exponents
+are strictly below one, and the beta integral gives
+\eqref{eq:chword}.
+
+For zero drift these continuous kernels yield the heat operator.
+For clarity, the bounds give absolute locally uniform convergence
+in $t>0,x,y$, by the gamma denominator, and allow termwise
+Laplace transform of the perturbation series at every sufficiently
+large real parameter $q$. The free term is treated separately
+on compact tests. The transformed series is the resolvent
+expansion in $(-\Delta+q)^{-1/2}V(-\Delta+q)^{-1/2}$, whose
+norm is $O(q^{-\eta})$ by \eqref{eq:chA}. Thus Laplace
+uniqueness identifies the expansion on tests. The bound on
+the kernel is $C/t$ for $0<t\le1$. For nonzero drift conjugate
+each free kernel by $e^{-\mathbf v\cdot x/2}$ at the left
+and $e^{\mathbf v\cdot y/2}$ at the right, and multiply by
+$e^{-r|\mathbf v|^2/4}$. This gives $P_r^{\mathbf v}$.
+Conjugating $-V$ in the same manner gives $W$ by the two
+first derivatives in its alternating form. The identity is
+termwise on the simplex interior. Since every insertion is
+compactly supported, the conjugating functions there may be
+cut off beyond the support. This argument makes no assumption
+of bounded exponential weights on the plane. The bounds for
+the transformed terms justify \eqref{eq:chdyson}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:chloc}]
+Write $T_t$ for either heat operator. For sets $E_1,E_2$ a
+distance $D$ apart one has
+\begin{equation}\label{eq:chsets}
+       \|\one_{E_1}T_t\one_{E_2}\|_{2\to2}\le C e^{-cD^2/t}
+                                  \qquad(0<t\le1).
+\end{equation}
+In fact for a bounded real weight $w$ of Lipschitz constant $l$,
+$\|e^w T_t e^{-w}\|\le e^{C(1+l^2)t}$. For $\widehat H$
+the real part of its conjugated form differs by
+$-\int |\nabla w|^2\|f\|^2$ since $\widehat A$ is skew
+and the other potential is a multiplication form.
+First use smooth weights and the energy derivative, then
+approximate bounded Lipschitz weights. For $H$ use the
+conjugated $Z_\delta$ calculation in Lemma~\ref{cc:res}.
+For any fixed $l$ and $\delta l\le1$ the difference of
+Hermitian parts is bounded by $C l^2$ by integration of
+$\cosh(l|x-y|)-1$ against the absolute step kernel times
+$\delta^{-2}$. The bound passes to the strong limit
+$e^{-tZ_\delta}\to e^{-bt}e^{-tH}$ by continuous calculus
+on the inverses. Use a truncated multiple of distance from
+$E_2$ and optimize in $l$ to obtain \eqref{eq:chsets}.
+
+For $f$ in $L^1\cap L^2$ supported on $E_2$ with $\|f\|_1\le1$,
+\[
+ \|T_t f\|_2\le C t^{-1/2},\qquad
+ \|\one_{E_1}T_t f\|_2\le C t^{-1/2} e^{-cD^2/t}.
+\]
+The first estimate follows by squaring, using the bound $C/t$
+on the kernel at time $2t$ from \eqref{cc:small} in the limit
+or from \eqref{eq:chword}. The second follows by the halving
+argument of \eqref{as:tail}. At time $t2^{-i}$ decrease the
+distance cutoff by $c_0 D 2^{-i/4}$ with total decrease
+at most $D/2$. Split at half the current time. The near
+part reaches the outer set at cost at most
+$C t^{-1/2}2^{i/2}e^{-cD^2 2^{i/2}/t}$ by \eqref{eq:chsets}.
+For the far part continue the iteration, paying at most
+$e^{Ct}$ in all operator norms. The final remainder tends
+to zero by strong continuity on this fixed input, since
+the distance is still at least $D/2$. Sum for $D\ge\sqrt t$
+and use the first bound otherwise. Pairing two such outputs
+at half time and shrinking the two input supports proves
+\eqref{eq:chrough} by continuity.
+
+For \eqref{eq:chreplace}, choose $\theta$ supported where
+$\zeta=1$, equal to one around the ball with fixed margins.
+Let $Jf=k_P^*\theta f$. In the weak difference $HJ-J\widehat H$
+only the commutator with $\theta$ enters, by
+\eqref{eq:chequation}. Indeed let $\theta'=1$ near
+$\supp\theta$ with support strictly inside $\{\zeta=1\}$.
+For $v=\theta' k_P f$ the weak difference, paired against $f$
+on the left and $g$ on the right, is exactly
+$\widehat{\mathfrak h}(v,\theta g)-\widehat{\mathfrak h}(\theta v,g)$
+where $\widehat{\mathfrak h}$ is the form of $\widehat H$.
+This only requires $f,g$ in their respective operator domains.
+The difference is bounded by
+\[
+       C\|\chi k_P f\|_{H^\lambda}\|\chi g\|_{H^\lambda},
+\]
+with $\chi$ supported away from the ball, equal to one around
+$\supp\nabla\theta$ inside the common patch. Indeed the
+multiplication forms commute, the first-order commutator is
+multiplication by $-2\widehat A\cdot\nabla\theta$, and the
+free commutator is a smooth first-order operator. Use
+\eqref{eq:chA} and $\lambda>1/2$. For the respective heat
+outputs at time $r$ from unit $L^1$ inputs in the ball,
+these localized norms are bounded by
+\[
+                 C r^{-(1+\lambda)/2} e^{-c(1-\lambda)/r}.
+\]
+This follows by interpolation of the $L^2$ exterior estimate
+and the $H^1$ bound $C r^{-1}$ from \eqref{eq:chlocal} or
+\eqref{eq:chaux}, using spectral smoothing on half the time.
+Differentiate $e^{-(t-r)H} J e^{-r\widehat H}$ in pairings
+for $0<r<t$. Integrating the product of these bounds at
+$t-r,r$ costs $C e^{-c'/t}$. Strong continuity gives the
+two boundary terms. Shrink the input supports to points,
+using continuity of the frames and both kernels. This proves
+\eqref{eq:chreplace}.
+\end{proof}
+
+\subsection{One random arc on each time interval}
+
+For a displacement $\mathbf D=y-x$ and duration $r$ let $Z$ be
+a standard real Gaussian vector in two dimensions and put
+\begin{equation}\label{eq:arc}
+    \omega(u)=x+u\mathbf D+\sqrt{2ru(1-u)}\,Z,\qquad 0\le u\le1 .
+\end{equation}
+The path is half an ellipse, allowing a degenerate segment.
+At each single time it has the free bridge distribution. The
+same $Z$ occurs throughout the interval. This makes the path
+rectifiable. Its velocity also gives exactly the first-order
+term of the heat expansion.
+
+\begin{lemma}\label{lem:arc}
+For sufficiently small $r$ and $d r^{-\delta_0}$, $d=|\mathbf D|$,
+uniformly in the endpoints,
+\begin{equation}\label{eq:chstep}
+ \left\|\frac{\mathcal H_r(x,y)}{p_r^0(\mathbf D)}
+                           -\E u_\omega\right\|
+  \le C\left(r^{3/4}+(r^{1-\lambda_0}+d r^{-\delta_0})^2
+                      +(d+\sqrt r)^{2-2\epsilon}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give details of the line integral in the local frame.
+For a short polygonal arc $\nu$ of length $l\le1$ in a patch
+write $\cI(\nu)=\int_\nu A$ by summing \eqref{eq:rotPrimitive}
+along its edges. With $\beta=1-\epsilon$ we have
+\begin{equation}\label{eq:arcyoung}
+      \|\cI(\nu)\|\le C l^\beta,\qquad
+      \|U_P(\nu)-I-\cI(\nu)\|\le C l^{2\beta},
+\end{equation}
+where $I$ stands for the identity. In fact every subarc transport differs from the
+identity by $C$ times its length to the power $\beta$ at most.
+Use its chord, \eqref{eq:excess} and
+Lemma~\ref{rot:frame}. In summing the increments of the
+transport, removing a joint of two adjacent pieces of total
+length $a'$ costs $C(a')^{2\beta}$ by multiplicativity.
+With $j$ pieces take $a'\le 2l/(j-1)$. The errors sum to
+$C'l^{2\beta}$. The sum of the errors in
+\eqref{eq:rotPrimitive} has the same bound, proving
+\eqref{eq:arcyoung}.
+
+These assertions extend to the arc \eqref{eq:arc} inside the
+patch. Here are details also useful for interchanging the
+Gaussian integral and the Fourier series. Work first with
+the transverse series extended periodically and the remainder
+extended by zero outside the square. For a finite transverse
+truncation the integral on a chord of length $l\le1$ is bounded
+by $C l^\beta$, uniformly in the truncation, by summing the
+phase estimates \eqref{cc:avg}. On closing any short polygonal
+arc by its chord the winding $w$ satisfies $\|w\|_2\le C l$
+by the simple-cycle decomposition in Section~\ref{sec:paths}.
+Green's formula and \eqref{eq:rotGauss} bound the transverse
+integral on the closed path by $C\|w\|_2$, since its scalar
+coefficients are the cosine coefficients of $w$ up to a
+constant and sign. On the periodic extension use the doubled
+square, folding the winding with bounded multiplicity on
+arcs of length at most one. These estimates also hold for
+half-ellipses and their subarcs by inscribing polygons. Their
+windings after closing the chord converge in $L^2$ by bounded
+convergence on the enclosed convex segment. A collinear arc
+has zero winding and gives just the chord integral.
+Consequently the transverse integrals converge in norm both
+under Fourier truncation and under polygonal approximation,
+to the same value.
+
+For the remainder take a finite interpolant. A component with
+jumps perpendicular to $e_j$ is integrated against
+$\dd\omega_j$. Except for a constant coordinate the seam
+crossings on an ellipse are finite, and a constant coordinate
+contributes zero. Uniform piecewise linear interpolation in
+the parameter has derivatives converging in $L^1$ since the
+arc is absolutely continuous. This proves convergence on
+each interpolant, then on the remainder by the uniform bound
+on its omitted tail. Together with Theorem~\ref{thm:paths}
+this proves \eqref{eq:arcyoung} for the random arc as well.
+For the extended fields and arbitrary arc lengths, splitting
+into lengths at most one gives a bound $C(1+l)$ on the line
+integral uniformly under the truncations.
+
+In the ball of Lemma~\ref{lem:chloc} use
+\eqref{eq:chdyson} with $\mathbf v=\mathbf D/r$.
+The tilted free density at the two endpoints equals
+$p_r^0(0)$. Relative to this value, \eqref{eq:chword}
+bounds the terms containing $\widehat Y$ by $C r^{3/4}$
+and those with at least two other insertions by
+$C(r^{1-\lambda_0}+d r^{-\delta_0})^2$. The inverse gamma
+factor is bounded on the positive axis and geometric
+summation suffices. The terms with a single insertion of
+$-L(\widehat A)+\mathbf v\cdot\widehat A$ together give
+\begin{equation}\label{eq:arcint}
+ \int_0^1\!\int p_{ru(1-u)}^0(z-m_u)
+      \left(\mathbf D+\frac{1-2u}{2u(1-u)}(z-m_u)\right)
+                              \cdot\widehat A(z)\dd z\dd u ,
+ \qquad m_u=x+u\mathbf D .
+\end{equation}
+Indeed take the left step of duration $ru$ and the right
+one of duration $r(1-u)$. Their normalized density product
+is the indicated Gaussian. The two derivatives from $-L$
+give respectively $(z-m_u)/(2u)$ and
+$-(z-m_u)/(2(1-u))$ after including the time Jacobian.
+The drift insertion supplies $\mathbf D$.
+
+In \eqref{eq:arcint} one can replace $\widehat A$ by the
+extended fields above at cost $C e^{-c/r}$. Their difference
+stays a fixed distance from every $m_u$. Use the bounded
+remainder and for the transverse series move one derivative
+from the bounded stream to the cutoff and Gaussian, absorbing
+any fixed power of $(ru(1-u))^{-1}$ in the exponential.
+For the extended fields the integral is exactly
+$\E \cI(\omega)$ since the vector inside parentheses is
+$\dot\omega(u)$ at $\omega(u)=z$. First use finite transverse
+sums and interpolants. The left side passes to the limit
+by \eqref{eq:chA}--\eqref{eq:chL}, the integrable simplex estimate and the
+same tail argument. On the right use the uniform line
+integral bounds and $l\le d+C\sqrt r\,|Z|$.
+
+With probability at least $1-C e^{-c/r}$ the arc lies in
+the smaller patch and has length at most one, on choosing
+the ball small enough. On this event \eqref{eq:arcyoung}
+bounds the expected error of replacing $I+\cI(\omega)$ by
+$U_P(\omega)$ by $C(d+\sqrt r)^{2\beta}$. On the exceptional
+event use the extended integral bound, Gaussian tails and
+unitarity of $k_P(x)u_\omega k_P(y)^*$. Finally shrink the
+ball so that the error in \eqref{eq:chreplace} remains
+exponentially small after division by $p_r^0(\mathbf D)$.
+Returning to straight references proves \eqref{eq:chstep}.
+\end{proof}
+
+\subsection{Concatenation and absolute area}
+
+Sample the $k+1$ positions of a Brownian bridge of duration
+$t$ from $x$ to $y$ at times $i t/k$. Join successive positions
+using \eqref{eq:arc} with independent fresh vectors $Z_i$ and
+$r=t/k$. Denote this continuous rectifiable path by $\Omega$.
+At every individual time its law is exactly the free bridge
+marginal, by conditioning on the neighboring positions.
+
+\begin{lemma}\label{lem:chapprox}
+For each of the following choices, uniformly in $d=|y-x|\le M$,
+\begin{equation}\label{eq:chapprox}
+ \left\|\frac{\mathcal H_t(x,y)}{p_t^0(y-x)}-\E u_\Omega\right\|
+       \le C_{\alpha,M} t^\nu,\qquad
+ \begin{cases}
+        k=\lceil t^{-1/3}\rceil,&\nu=3/10,\\
+        k=\lceil t^{-3/5}\rceil,&\nu=7/12.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the kernel composition over $k$ intervals set
+$\mathbf v=(y-x)/t$. Multiply each kernel from $z$ to $z'$
+by
+\[
+       \exp\{\mathbf v\cdot(z'-z)/2-r|\mathbf v|^2/4\}.
+\]
+The factors telescope to the same tilt over time $t$.
+The free kernel on one interval becomes
+$g(z,z')=p_r^0(z'-z-r\mathbf v)$ and the free kernel for
+the total displacement becomes $p_t^0(0)$.
+
+Call an interval short if $|z'-z|\le D_*/k$ for a fixed
+sufficiently large $D_*$ depending on $M,\alpha$.
+On a short interval Lemma~\ref{lem:arc} bounds the tilted
+kernel minus $g(z,z')\E u_\omega$ in norm by $E_t g(z,z')$
+where
+\[
+ E_t=C_{\alpha,M}
+ \left(r^{3/4}+(r^{1-\lambda_0}+k^{-1}r^{-\delta_0})^2
+                      +(k^{-1}+\sqrt r)^{2-2\epsilon}\right).
+\]
+In both cases $k E_t=O(t^\nu)$ by substitution, and the
+smallness conditions for \eqref{eq:chstep} hold.
+On the complement use \eqref{eq:chrough}. For large enough
+$D_*$ the linear term in the tilt is at most half the
+absolute Gaussian exponent there, since $r|\mathbf v|\le M/k$.
+Hence both the tilted interacting kernel and $g\,\E u_\omega$
+are bounded on this complement by
+\[
+         b_t p_{C'r}^0(z'-z),\qquad
+         b_t=C e^{-c/(kt)},\qquad C'\ge1 .
+\]
+For either product the contribution of tuples with any such interval, after
+division by $p_t^0(0)$, is at most
+$(1+E_t+b_t)^k-(1+E_t)^k$. Indeed use the unrestricted
+positive Gaussian majorants on each of the two types of
+intervals. Every resulting convolution is bounded by
+$p_t^0(0)$ since its total duration is at least $t$.
+This cost is smaller than every fixed power of $t$.
+
+On the remaining tuples replace each tilted kernel by
+$g\,\E u_\omega$. Telescoping costs at most
+$(1+E_t)^k-1=O(t^\nu)$ after the same division. Extending
+the latter product to all tuples now gives the stated
+expectation by the ordinary bridge density formula and
+independence of the arc choices conditional on the positions.
+\end{proof}
+
+\para{The loop of a graph and its chord}
+If $\Gamma$ is a continuous rectifiable graph over $[xy]$,
+with signed height $f(a)$ at longitudinal coordinate $a\in[0,d]$,
+put $A_\Gamma=\int_0^d |f(a)|\dd a$. We have
+\begin{equation}\label{eq:chgraph}
+ \ph(\Gamma[yx])=e^{-\alpha A_\Gamma/2},\qquad
+ \|u_{\Gamma[yx]}-I\|\le C\sqrt{\alpha A_\Gamma}.
+\end{equation}
+Indeed for a polygonal graph split at the contacts with
+the chord. The simple lobes have disjoint interiors.
+Based along the chord their transports are independent under
+the finite-rank disk law, by choosing the chord in the
+tree. Either orientation has the same heat law, so their
+product has heat time $\alpha A_\Gamma$. Now use
+\eqref{eq:bmop} and Lemma~\ref{lem:transfer}. General graphs
+follow by linear interpolation in $a$, using convergence of
+lengths and Theorem~\ref{thm:paths}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:chord}]
+Use longitudinal and transverse axes from $x$ toward $y$
+when $d>0$. Put $L_t=1+|\log t|$. In both cases of
+\eqref{eq:chapprox} we can impose the following conditions
+except on an event of probability $O(t^p)$ for every fixed
+$p$. All the $|Z_i|$ are at most $C L_t$, and each bridge
+increment is within $C\sqrt r L_t$ of $(y-x)/k$.
+The maximum $B$ of the transverse deviations at the knots
+is at most $C\sqrt t L_t$.
+These follow from Gaussian tails and a union bound.
+We will also use $\E B\le C\sqrt t$ by the representation
+of a bridge as Brownian motion minus its linear endpoint
+correction.
+
+Take first $k=\lceil t^{-1/3}\rceil$. For $d\le t^{1/4}$,
+the expected length of $\Omega$ is at most
+$d+C k\sqrt r=d+C\sqrt{kt}$. By \eqref{eq:excess} extended
+to rectifiable arcs this suffices for \eqref{eq:shortheat}.
+For $d\ge t^{1/4}$, and also for $d\ge d_0>0$ with
+$k=\lceil t^{-3/5}\rceil$, we construct a graph $\Gamma$
+by clipping small pieces at the ends of each ellipse.
+
+Set $q=C_0 t k L_t^2/d^2$ with a sufficiently large fixed
+constant $C_0$. In the indicated cases $q=o(1)$. On
+$[q,1-q]$ the longitudinal velocity in \eqref{eq:arc} is
+positive and differs from $d/k$ by at most
+$C\sqrt r L_t/\sqrt q\le d/(4k)$. At $u=q$ the
+longitudinal displacement from the first knot is positive,
+since the noise costs $C\sqrt{rq} L_t\le q d/(4k)$.
+The corresponding bound holds from the last knot at
+$1-q$. Replace the two end pieces by their respective
+chords. This gives a graph, and the length of each discarded
+piece plus its chord is at most
+\[
+                  C(qd/k+\sqrt{rq} L_t)
+                              \le C t L_t^2/d=:l_* .
+\]
+The absolute area is at most $d(B+C\sqrt r L_t)$.
+By \eqref{eq:excess} the change in the product has norm
+at most $C k l_*$. For the first choice of $k$ this is
+$O(t^{5/12}L_t^2)$ when $d\ge t^{1/4}$. The expected norm
+of the graph transport minus the chord is at most $C_M t^{1/4}$
+on this event by \eqref{eq:chgraph} and the mean bound on $B$.
+On the exceptional set use unitarity. Lemma~\ref{lem:chapprox}
+proves \eqref{eq:shortheat}.
+
+\para{The trace on the straight segment}
+Now take $d_0\le d\le M$ and $k=\lceil t^{-3/5}\rceil$.
+The clipping error in trace has an additional small factor.
+At each replacement compare the traces of $V W$ and $W$,
+where $V$ is the loop of the short piece and its chord,
+conjugated by the common prefix, and $W$ is an intermediate
+loop closed by $[yx]$. We have $\|V-I\|\le C l_*$.
+Since $\tau(V)$ is real,
+$|1-\tau(V)|=\tfrac12\tau((V-I)^*(V-I))\le C l_*^2$.
+Also $\|W-I\|\le C(\sqrt{A_\Gamma}+ k l_*)$
+by comparison with the fully clipped graph. Therefore summing
+the errors of
+$\tau((V-I)W)=\tau(V-I)+\tau((V-I)(W-I))$ costs at most
+\[
+         C k l_*(l_*+\sqrt{A_\Gamma}+k l_*)
+              = O_{d_0,M}(t^{13/20} L_t^4)
+\]
+on the imposed event. This is $O_{d_0,M}(t^{7/12})$.
+
+Let $Y(u)$ be the transverse component of $\Omega$ at fraction
+$u$ of the total time. On the imposed event
+\begin{equation}\label{eq:charea}
+ \left|A_\Gamma-d\int_0^1 |Y(u)|\dd u\right|
+      \le C(d\sqrt r L_t+\sqrt t L_t\, k\sqrt r L_t).
+\end{equation}
+Indeed on each piece both the graph height and the original
+arc height differ from the initial knot height by at most
+$C\sqrt r L_t$. The horizontal extent of the piece differs
+from $d/k$ by at most $C\sqrt r L_t$. Summing the two errors
+gives \eqref{eq:charea}, which is $O_M(t^{7/10}L_t^2)$.
+We can take the expectation of the time integral without
+the event, by Cauchy--Schwarz and the bridge second moment.
+The single-time law gives
+\[
+  d\int_0^1 \E |Y(u)|\dd u=
+     \frac{2d\sqrt t}{\sqrt\pi}\int_0^1\sqrt{u(1-u)}\dd u
+                  =\frac{\sqrt\pi}{4} d\sqrt t .
+\]
+Since $A_\Gamma^2\le C_M t L_t^2$ on the event, expansion
+of \eqref{eq:chgraph}, the trace estimate and
+\eqref{eq:chapprox} now give
+\begin{equation}\label{eq:chstraightheat}
+ \frac{\tau(\mathcal H_t(x,y)u_{[yx]})}{p_t^0(y-x)}
+       =1-\frac{\alpha\sqrt\pi}{8}d\sqrt t+
+                              O_{\alpha,d_0,M}(t^{7/12}).
+\end{equation}
+
+\para{Integration over duration}
+Trace the heat kernel from $y$ to $x$ against the prescribed
+unitary in \eqref{eq:heatline}. Times bounded away from zero
+give an exponentially small tail in $s$, uniformly by
+\eqref{cc:small} in the limit with a fixed auxiliary shift.
+For $\xi>0$ use
+\[
+ \frac{\int_0^\infty t^\xi e^{-st}p_t^0(y-x)\dd t}
+      {\int_0^\infty e^{-st}p_t^0(y-x)\dd t}
+ =\left(\frac{d}{2\sqrt s}\right)^\xi
+                       \frac{K_\xi(d\sqrt s)}{K_0(d\sqrt s)}
+ =\left(\frac{d}{2\sqrt s}\right)^\xi (1+O_{\xi,d_0,M}(s^{-1/2})).
+\]
+The first equality is the integral formula for the modified
+Bessel functions and the last follows by Laplace's method
+at $t=d/(2\sqrt s)$. The discarded tail is negligible
+relative to $K_0(d\sqrt s)$ on this range. Applying this
+at $\xi=1/4$ to \eqref{eq:shortheat} and at $\xi=1/2,7/12$
+to \eqref{eq:chstraightheat} proves \eqref{eq:chord}
+and \eqref{eq:straightfixed}.
+\end{proof}

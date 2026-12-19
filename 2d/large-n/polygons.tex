@@ -1,0 +1,79 @@
+\subsection{A symbolic recursion from polygon vertices}\label{sec:algorithm}
+
+For one word one can replace the matrix exponentials in
+\eqref{eq:area} by a recursion involving only elementary operations.
+Cyclically reduce $w$, put
+$d(w)=\frac12\sum_i n_i |F_i|$ and let $f_w(\alpha)=\ph_\alpha(w)$
+denote the value with variable coupling. Use $f_{\varnothing}=1$.
+Then
+\begin{equation}\label{eq:scalarcut}
+ f'_w+d(w) f_w=
+    -\sum_i |F_i|\sum_{j<k\ \mathrm{of\ type}\ i}
+       \sigma_j\sigma_k f_{w_{jk}^{(1)}} f_{w_{jk}^{(2)}},
+                                \qquad f_w(0)=1 .
+\end{equation}
+Here the two subwords are the intervals between the marked slots
+in cyclic order. This follows by differentiating along the ray of
+face times, using \eqref{eq:cut} and factorization. Distinct marks
+of the same face cannot coincide after cyclic reduction, so each
+interval is strictly shorter. By induction every answer is a finite
+sum $\sum_b P_b(\alpha)e^{-b\alpha}$. Indeed for a right side
+$P(\alpha)e^{-b\alpha}$ solve $Q'+(d(w)-b)Q=P$ in polynomials,
+by integration if $b=d(w)$ and otherwise from the top coefficient
+down. A multiple of $e^{-d(w)\alpha}$ supplies the initial condition.
+For rational areas the coefficients and rates are rational.
+For example the commutator $1,2,-1,-2$ for two disjoint lassos with
+areas $A,B$ gives
+\[
+ f'_w+(A+B)f_w=A e^{-B\alpha}+B e^{-A\alpha},\qquad
+ f_w=e^{-A\alpha}+e^{-B\alpha}-e^{-(A+B)\alpha}.
+\]
+
+The accompanying \texttt{areas.py} takes rational polygon vertices.
+It splits the segments at every intersection and at both endpoints
+of any overlap. Keep the oriented walk through this graph, including
+multiplicities. Following a half-edge by the clockwise predecessor
+of its reverse in the cyclic list at its end traces the face to
+its left. Since the graph is connected, each such orbit traces one
+face, with both directions of a bridge occurring in the same orbit.
+The signed shoelace sum thus includes any holes and identifies the
+exterior by nonpositive area. If the graph is a tree, every closed
+walk reduces to the identity. Otherwise root a dual spanning tree
+at the exterior. The remaining primal edges form a tree. Indeed
+Euler's formula gives one fewer edge than vertices, and a cycle
+would separate faces which the selected dual tree must connect.
+Gauge this primal tree to identity.
+For each bounded face start its positive boundary word at its
+edge to the parent. In descending order of depth solve for the
+transport of this edge as its face letter times the inverse product
+of the remaining edges. All other nontrivial edges on this face
+have already been solved at the children. Substituting these words
+in the walk gives precisely the data for \eqref{eq:scalarcut}.
+This is the triangular Haar change of variables of
+Section~\ref{sec:master}, with the order of the noncommuting face
+letters retained.
+
+\begin{center}
+\begin{minipage}[c]{.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=.60,>=Latex]
+\fill[accent!9] (0,3)--(3,-2)--(-3,1)--(3,1)--(-3,-2)--cycle;
+\draw[very thick,ink] (0,3)--(3,-2)--(-3,1)--(3,1)--(-3,-2)--cycle;
+\draw[ink,thick,->] (.15,2.75)--(.56,2.06667);
+\node[accent] at (0,.12) {$B$};
+\node[below,ink] at (0,-2.16) {\small Five-pointed star};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[c]{.61\linewidth}
+For the vertices $(0,3),(3,-2),(-3,1),(3,1),(-3,-2)$ the
+central area is $B=423/130$. Each of the five arms occurs once,
+and the center twice in the same orientation, in a dual tree
+joining all arms directly to the exterior. Integrating the
+single occurrences first leaves the double winding of the center.
+The answer is
+\[
+              \left(1-\tfrac{423}{130}\alpha\right)
+                          \exp(-15\alpha/2).
+\]
+\end{minipage}
+\end{center}

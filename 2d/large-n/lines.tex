@@ -1,0 +1,275 @@
+\section{From covariance to the Higgs observables}\label{sec:lines}
+
+\subsection{Relative entropy per color}
+Set $s=s_*$ and $h=h(s_*)$ in \eqref{eq:tilt}. Write $\lambda_U$ for
+the true conditional law of $z$ given the links. It has density
+$e^{-\cP}/\E_{\Gamma_s} e^{-\cP}$ relative to $\Gamma_s$.
+For fixed links and auxiliaries put $F(b)=\log\E_{\Gamma_s}e^{-b\cP}$.
+Convexity and Jensen imply
+\[
+  \Ent(\lambda_U\mid\Gamma_s)=F'(1)-F(1)
+       \le F(2)-2F(1)\le F(2)+2\E_{\Gamma_s}\cP .
+\]
+Consequently
+\begin{equation}\label{eq:entropy}
+       \frac1{N L^2}\E_\nu\Ent(\lambda_U\mid\Gamma_s)
+                   \ \longrightarrow\ 0 .
+\end{equation}
+Indeed the normalized expectation of the upper bound
+\eqref{eq:nelson} tends to zero by \eqref{eq:rnu} and the disappearance
+of $\rho$. In \eqref{eq:GP} the first term tends to zero uniformly
+in the unit cell by \eqref{eq:nuh}. The second is $O(N^{-1})$
+by \eqref{eq:reg}, and the last tends to zero by Cauchy--Schwarz.
+The choice \eqref{eq:hartree} was made precisely to center the first
+term in \eqref{eq:GP}.
+
+By \eqref{eq:blent} and stationarity under integer translations of
+the augmented law, on every fixed box $I$ one has
+\begin{equation}\label{eq:localentropy}
+           \E_\nu\Ent(\lambda_{U,I}\mid\Gamma_{s,I})=o(N).
+\end{equation}
+For this apply \eqref{eq:blent} to all integer translates of a fixed
+box, with overlap bounded in terms of the box. One may enlarge $I$
+to such a box. This step does not use spatial mixing of $\nu$.
+
+\begin{proposition}\label{prop:lines}
+Equations \eqref{eq:looplim}--\eqref{eq:wicklim} hold jointly in all
+finite $L^p$ norms.
+\end{proposition}
+\begin{proof}
+For a real or imaginary part of a smeared bilinear $Y$ or the
+integrated $B_0$, its nonconstant part has the form
+$N^{-1}\ang z{A z}$ on a fixed box with $A=A^*$ of bounded
+operator norm independent of all cutoffs. The line kernel is
+bounded by the endpoint test in Schur's test, and the diagonal test
+acts by multiplication. Put $S=\Sigma_s|_{I\times I}$.
+Then $\|S^{1/2}A S^{1/2}\|\le 2\|A\|/s$ and
+\[
+        \|S^{1/2}A S^{1/2}\|_{\scrS_2}
+             \le \|A\|\|S\|_{\scrS_2}\le C R_I^C\sqrt N
+\]
+by Schatten Hölder and the integrability of the squared kernel
+bound in \eqref{eq:reg}. On $R_I\le b$ the Gaussian quadratic
+form estimate, or the independent exponential variables in the
+diagonal basis, gives
+\[
+      \Prb_{\Gamma_s}(|Y-\E_{\Gamma_s}Y|>\varepsilon)
+                                    \le 2 e^{-c_{b,\varepsilon} N}.
+\]
+For an event of probabilities $p,q$ under two probabilities with
+relative entropy $D$ one has $p\log(1/q)\le D+\log2$, by grouping
+the event and its complement. Apply this conditionally and use
+\eqref{eq:localentropy}, then let $b$ increase using
+\eqref{eq:rnu} and \eqref{eq:local}. Thus
+$Y-\E_{\Gamma_s}Y$ tends to zero in probability for the coupled
+law. Uniform integrability in each fixed power follows from
+Proposition~\ref{prop:local} and Lemma~\ref{lem:count}.
+
+The conditional means are exactly the integrated traces in
+\eqref{eq:nuh} and \eqref{eq:nuL}. Remove first a strip
+$|x-y|\le d$ in the latter. Its $L^p$ cost has limsup bounded by
+$C_p d^2(1+|\log d|)$ by the proposition there. On the complement
+the Riemann sums converge by uniformity and continuity. Let $d$
+decrease to zero. Equation \eqref{eq:nuW} covers loops. Hölder's
+inequality gives all products.
+\end{proof}
+
+\subsection{Separated endpoints}
+We give details of the upgrade to point correlations. In particular
+one cannot obtain this conclusion just by omitting the integrations
+in Proposition~\ref{prop:lines}.
+
+\begin{lemma}\label{lem:columnproduct}
+Keep finitely many endpoints in a compact observation region in a
+single local frame. For each cell $i$ use its own local frame in
+the integration variable $y$. Consider a tensor product $A(y)$ of
+at most four kernels $\Sigma_s(x_j,y)$ or their complex conjugates,
+with endpoint indices expressed in the observation frame. Factors
+may also be transposed or adjointed, with the corresponding input
+and output spaces. For some $0<\lambda<\gamma$ and any cell tensor
+field $Y$ with matching input indices one has
+\begin{equation}\label{eq:product}
+ \left|\avint_i A(y)Y(y)\right|
+       \le C_i e^{-c\,\dist(i,I)}
+                         \|\one_i Y\|_{H^{-\lambda}},
+\end{equation}
+where $I$ is the observation region and $C_i$ have moments of every
+fixed order bounded uniformly under $\nu$. The same holds for a
+difference in the endpoint parameters, gaining a factor
+$\max_j|x_j-x'_j|^\lambda$ for displacements at most one, after
+a possible decrease of $\lambda,c$. We only need products with at
+least one kernel.
+\end{lemma}
+\begin{proof}
+Test the left side against a unit tensor $v$. It suffices to bound
+the $H^\lambda$ norm of $\theta(y)A(y)^*v$ with a smooth cutoff
+equal to one on the cell. For distant cells Lemma~\ref{lem:green}
+gives the assertion by the Hölder and difference bounds, using the
+local harmonic estimates at both ends. For nearby cells, enlarge
+the observation frame to contain them and their margins. A change
+back to the integration frame adds unitary factors Hölder of order
+$1-\epsilon$ by Corollary~\ref{cor:segments}. All constants are
+polynomials in local variables with the stated moments by
+\eqref{eq:rnu} and \eqref{eq:local}.
+
+In this common frame a column is the sum in \eqref{eq:reg}. The
+free scalar column is uniformly locally in $L^8$ and its translation
+differences in either argument are $O(|u|^{1/8})$ there. Indeed
+integrate the log bound up to distance $2|u|$ and
+$C |u|/(|x-y|+a)$ outside, for nonzero grid displacements.
+By Hölder a product of four columns therefore has locally bounded
+$L^2$ norm of the operator norm, and differences in either argument
+bounded there by $C_i |u|^\gamma$. For a difference in both arguments
+take the smaller of the two bounds, hence their geometric mean.
+The difference formula for $H^\lambda$, for example with
+$\lambda=\gamma/8$, proves \eqref{eq:product} and its difference
+form. This proof first takes the operator norm at each point and
+therefore incurs no tensor dimension factor.
+\end{proof}
+
+\begin{proposition}\label{prop:point}
+Let the endpoints of a finite set of lines stay in a fixed compact
+set with mutual distances bounded below by a positive constant.
+For polygons of bounded segment count with vertices in a fixed
+compact set, the joint expectations of their point bilinears and
+finitely many loop traces are uniformly bounded and equicontinuous
+on the grids in all vertices. They converge to the products in
+Theorem~\ref{thm:main}.
+\end{proposition}
+\begin{proof}
+For fixed links use complex Gaussian integration by parts in
+\eqref{eq:rn}, in the variables $Z$. For a scalar polynomial $F$
+the exact identity is
+\begin{align}
+ \E_{\lambda_U}[Z_i(x)F]
+    &=\frac1N\sum_{y,j}\Sigma_s(x,y)_{ij}
+                  \E_{\lambda_U}[\partial_{\bar Z_j(y)}F]\label{eq:ibp}\\
+    &\quad+\avint_y\sum_j\Sigma_s(x,y)_{ij}
+      \E_{\lambda_U}\big[((v h+\rho(y))Z_j(y)-v J_{0,j}(y))F\big].
+          \nonumber
+\end{align}
+The first sum is an ordinary sum. A derivative on an integrated
+factor restores the area weight in that term. Differentiating
+$V_0$ with respect to $\bar Z$ gives $2J_0$, which checks both the
+subtraction and the coefficient. Use the conjugate identity for a
+barred field.
+
+Apply \eqref{eq:ibp} repeatedly to the original endpoint fields only.
+Each step eliminates at least one of them. We describe the resulting
+terms before taking the final expectation, keeping the original line
+transport matrices for contraction at the end.
+\begin{itemize}
+\item A derivative on another original endpoint makes a two-index
+factor $\Sigma_s(x,x')/N$, with the appropriate orientation.
+Its tensor norm is at most $C N^{-1/2}$, times a local random bound
+with all moments, by separation.
+\item A use of the integrated term creates a vertex at $y$ with
+one incident kernel. Each later derivative on this vertex adds one
+kernel, a factor $1/N$, and one derivative of its Wick polynomial.
+No new internal location is introduced by such a derivative.
+Thus for $l$ derivatives, $0\le l\le3$, the vertex after integration
+is a tensor on $1+l$ original endpoint indices. It is the integral
+of the $1+l$ column factors acting on the $l$-th derivative tensor of
+the linear or cubic in \eqref{eq:ibp}, times $N^{-l}$.
+\end{itemize}
+This description follows inductively from the product rule. The
+transport matrices are independent of $Z$, and none of the
+covariances is differentiated.
+
+Here are uniform tensor norm bounds for these vertices. A derivative
+of a Wick polynomial is the Wick polynomial of the derivative, by
+its generating function or direct expansion. With no derivative
+the necessary fields are $Z,J_0$. With one derivative the possibilities
+are the identity, $B_0 I$, or a Wick two-tensor in \eqref{eq:tensors}.
+With two there is a field $Z$ or $\bar Z$ times a Kronecker delta.
+With three there are two Kronecker deltas. This list includes index
+permutations and fixed multiplicities. Each free delta has tensor
+norm $\sqrt N$. Use \eqref{eq:product} on each cell with the
+piecewise constant factor $vh+\rho_i$ where appropriate. Sum over
+cells using exponential decay, Proposition~\ref{prop:local} for
+\eqref{eq:tensors}, and Hölder's inequality. For $l=0,1,2,3$ the
+integrated vertex therefore has every fixed $L^p(\nu)$ tensor norm
+bounded respectively by
+\begin{equation}\label{eq:vertex}
+                    C_p,\quad C_p N^{-1/2},\quad
+                    C_p N^{-3/2},\quad C_p N^{-2}.
+\end{equation}
+The same estimates hold for differences in endpoint positions with
+the gain of Lemma~\ref{lem:columnproduct}. The constant tensor on
+a unit cell used for the identity term has bounded scalar
+$H^{-\lambda}$ norm before its delta factor.
+
+It remains to contract the original line matrices. A unitary
+between two different vertices can be absorbed in either leg
+without increasing the norm. A pairing of two indices on the same
+vertex costs at most $\sqrt N$ by Cauchy--Schwarz against a unitary
+matrix in Hilbert--Schmidt norm. There are at most
+$\lfloor(1+l)/2\rfloor$ such pairings at an integrated vertex,
+so \eqref{eq:vertex} pays for all of them. A direct endpoint pair
+also pays for its possible one self-pairing. For the remaining
+contraction the absolute value is bounded by the product of tensor
+norms. Indeed each summed index occurs in two different factors.
+Apply Cauchy--Schwarz in that index, replacing each affected factor
+by the square root of its sum of squares in that index, and repeat.
+These bounds are valid pointwise before taking expectations.
+Transport differences in operator norm have the Hölder gain of
+Corollary~\ref{cor:segments} in the shared observation frame with
+constants having all moments by \eqref{eq:local}. Loop factors have
+the same property and absolute value at most one. Expanding a
+difference of a product and using Hölder proves the claimed
+equicontinuity. The operations can all be performed in one original
+frame and then expressed in the indicated local frames, as every
+internal index is paired covariantly.
+
+Finally average each endpoint in a small disjoint ball with a smooth
+unit-mass test, keeping the intermediate polygon vertices fixed.
+The uniform modulus just proved bounds the change in expectation
+by a power of the radius in the mesh limsup. Apply
+Proposition~\ref{prop:lines} and shrink the balls. Continuity in
+\eqref{eq:hl} away from coincidence gives the claimed product.
+\end{proof}
+
+\subsection{Continuum before rank}
+We spell out the compactness assertion in Theorem~\ref{thm:main}.
+For each fixed $N$ the preceding local estimates are uniform over
+large $L$ and small $a$. On a countable family of polygon vertices,
+path families and endpoint tests, every finite collection of the
+smeared variables has tight joint laws by the moment bounds. By
+diagonal extraction one may take limiting joint laws first as
+$L\to\infty$ at each mesh and then as $a\to0$. All their mixed moments
+pass to these laws by uniform integrability. Consistency gives a
+common probability space by the extension theorem. Linear identities
+in the tests and conjugation identities pass as well.
+
+For clarity, a countable dense choice suffices. For fixed compact
+support and segment count, approximate continuous vertex functions
+uniformly, and tests in uniform norm. With rounded vertices a line
+transport difference in the chosen local frame has sup norm bounded
+by $K(\varepsilon+a)^{1/2-\epsilon}$ for vertex accuracy
+$\varepsilon$, by Corollary~\ref{cor:segments}. Divide its matrix
+kernel by its actual supremum, setting it to zero if the supremum
+is zero. The resulting smeared variable has bounded moments by
+Proposition~\ref{prop:local}, and the supremum has the preceding
+bound in every $L^p$ by \eqref{eq:local}. Hölder gives continuity
+in the limiting $L^p$ spaces. The argument for the tests is the
+same by scaling, and the loop assertion follows directly from
+the transport estimate. For a fixed family the limiting random
+linear functionals of smooth tests can also be taken as distributions.
+Indeed on compact coordinate boxes their Fourier coefficients have
+uniform second moments by the sup norm estimate, giving almost surely
+finite negative Sobolev norm of any order greater in absolute value
+than half the test dimension. Use cutoffs and an exhaustion.
+Proposition~\ref{prop:point} supplies locally continuous representatives
+of the corresponding separated Schwinger kernels, by further diagonal
+extraction and the disjoint-ball argument. This constructs continuum
+observables without choosing values of $z$ at individual points.
+
+If any sequence of these selected continuum laws failed the asserted
+large-rank convergence on a given finite list, approximate its moments
+to accuracy $1/N$ at each rank by sufficiently small meshes and
+sufficiently large tori. They can also be taken with $a<1/N$ and
+$L>N$. The resulting sequence would contradict
+Propositions~\ref{prop:lines} and \ref{prop:point}. Taking even
+moments of the deviations from the constants gives the stated
+$L^p$ interpretation on these varying probability spaces. This
+completes the proof of Theorem~\ref{thm:main}.
