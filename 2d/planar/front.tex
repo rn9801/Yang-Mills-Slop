@@ -96,52 +96,52 @@ the group $U(N)$.
 
 \subsection*{Relation to earlier work}
 \para{Two-dimensional gauge fields}
-Wilson's lattice formulation \cite{Wilson} has an especially explicit
-continuum interpretation in two dimensions. Gross, King and Sengupta
-\cite{GKS} and Driver \cite{Driver} constructed planar parallel transport
-probabilistically. Driver proved lattice convergence for loop expectations.
-The surface theory of L\'evy \cite{Levy} gives a consistent family of
-holonomy laws on graphs. We use the heat-kernel refinement property of
-this family for the pure gauge reference measure. Conditional independence
-of the refinements ends when one integrates the scalar across cell boundaries.
+Wilson's loop observable \cite{Wilson} is the normalized trace of
+a holonomy. Gross, King and Sengupta \cite{GKS} and Driver \cite{Driver}
+constructed planar parallel transport probabilistically. Driver proved
+lattice convergence of loop expectations. L\'evy's surface theory
+\cite{Levy} gives consistent holonomy laws on graphs. We use heat-kernel
+refinement for the pure gauge reference law. Integrating a scalar across
+cell boundaries breaks the conditional independence of the refinements.
 
-There is also a description in terms of random distributional connections.
-Chevyrev \cite{Chevyrev} treated the two-dimensional torus.
+For distributional connections on the torus see Chevyrev \cite{Chevyrev}.
 Chandra, Chevyrev, Hairer and Shen \cite{CCHS2} constructed a Langevin
 dynamic on gauge orbits, and Chevyrev and Shen \cite{CS} proved invariance
-and universality results for the pure gauge measure. A recent preprint
-of Chevyrev, Klose and Mohamed \cite{CKM} studies Coulomb gauge on the
-square by elliptic methods. Our application requires estimates conditional
-on arbitrary coarse boundary transports, coupled across successive meshes.
-The local construction of Section~\ref{sec:gauge} supplies these estimates
-directly from the heat-kernel bridges.
+and universality results for the pure gauge measure. Chevyrev, Klose and
+Mohamed \cite{CKM} study Coulomb gauge on the square by elliptic methods.
+Section~\ref{sec:gauge} uses heat-kernel bridges to couple successive
+meshes conditionally on arbitrary coarse boundary transports.
 
 \para{Coupled fields}
 Brydges, Fr\"ohlich and Seiler developed lattice inequalities and removed
 the cutoffs for the two-dimensional Abelian Higgs model
 \cite{BFS1,BFS2,BFS3}. King treated the continuum and infinite-volume
 limits of the $U(1)$ model \cite{King1,King2}. Ba{\l}aban, Imbrie and Jaffe
-studied its effective action and clustering \cite{BIJ}.
-More recent approaches include the analysis of the Abelian gauge marginal
-by Chandra and Chevyrev \cite{CC} and Sauzedde's study of the Brownian
-area in the Abelian Symanzik representation \cite{Sauzedde}. For $SU(N)$
-the holonomies in a cell need not commute. The refinement argument
-must preserve their ordered products while isolating the Gaussian part
-responsible for $q_a$.
+studied its effective action and clustering \cite{BIJ}. More recent work
+treats the Abelian gauge marginal \cite{CC} and Brownian area in the
+Symanzik representation \cite{Sauzedde}. For $SU(N)$ our refinement
+must preserve the order of noncommuting transports while isolating
+the Gaussian contribution to $q_a$.
 
-Shen, Zhu and Zhu \cite{SZZ} obtained exponential decay for lattice
-Yang--Mills--Higgs models at small inverse gauge coupling and suitable
-Higgs parameters. Here individual plaquette laws concentrate at the
-identity as the mesh decreases. The small gauge parameter in the
-expansion comes from mixing on a \emph{fixed physical square}.
-Chatterjee's $SU(2)$ scaling limit \cite{Chatterjee} yields Gaussian
-Proca fields in a regime with diverging fixed Higgs length. Our scalar
-has a fluctuating radius, and the translation test measures the surviving
-quartic term. The spectral question also depends on the choice of time.
-Stochastic quantization, as in the three-dimensional gauge--Higgs
-dynamics of \cite{CCHS3}, evolves fields in an auxiliary time. The
-Hamiltonian here generates translations in a coordinate of the
-Euclidean plane after reflection reconstruction \cite{OS1,OS2}.
+Bringmann, Cao, Hairer and Zhao \cite{BCHZ} construct the non-Abelian
+Yang--Mills--Higgs measure on a two-dimensional torus at arbitrary fixed
+couplings. In their stochastic quantisation approach, a covariant
+paracontrolled calculus gives estimates for a gauge-covariant
+approximation to the Langevin SPDE. Bounds uniform in stochastic
+time yield an invariant law. Topological irreducibility and the
+strong Feller property give uniqueness. Here we take the thermodynamic
+limit before removing the lattice cutoff. We do not identify our law
+with a limit of their torus measures.
+
+Shen, Zhu and Zhu \cite{SZZ} prove lattice decay at small inverse gauge
+coupling and suitable Higgs parameters. Our expansion uses mixing on
+a \emph{fixed physical square} even as individual plaquette laws
+concentrate at the identity. Chatterjee's $SU(2)$ limit \cite{Chatterjee}
+gives Gaussian Proca fields at diverging fixed Higgs length. Here
+the radius fluctuates and the quartic interaction survives.
+Stochastic time in \cite{BCHZ} and the three-dimensional dynamics
+of \cite{CCHS3} is auxiliary. Our Hamiltonian generates Euclidean
+coordinate translations after reflection reconstruction \cite{OS1,OS2}.
 
 \clearpage
 \subsection*{Outline of the proof}

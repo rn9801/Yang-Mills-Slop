@@ -20,6 +20,8 @@ The [full higher-rank vacuum gap](README.md#the-unresolved-estimate) remains ope
 
 [Paper I](../docs/three-dimensional-higgs.pdf) fixes the ultraviolet tuning. [Paper II](../docs/higher-rank-mass-gap.pdf) studies residual gauge modes and gives further conditional criteria. In particular its [one-scale comparison](sun_terminal.tex) concerns a positive finite-range reference law at a physical mesh. The block test (5) below instead uses the exact compact marginal at the original spacing.
 
+For a continuum comparison, [Bringmann, Cao, Hairer and Zhao](#references) construct the non-Abelian Yang–Mills–Higgs measure on a two-dimensional torus by stochastic quantisation. Their invariant law concerns evolution in an auxiliary time. The gap test below concerns translations along a coordinate of the three-dimensional lattice.
+
 The proposed pure-gauge constructions operate in different settings. OpenAI’s [four-dimensional manuscript](https://github.com/yang-mills-group/OpenAI-informal-20261115) addresses the continuum limit and leaves the mass gap open. The Alpöge–Sussman [three-dimensional working manuscript](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM3/YM3_II.pdf) retains a fixed-physical-side box hypothesis for confinement. Its Theorem AS(9) concerns a small twisted section. The fixed-spacing estimates below do not assume either continuum construction.
 
 ## Exact splitting and the relevant scales
@@ -426,3 +428,4 @@ The unconditional results here are the exact radial comparison valid under the s
 3. R. Kotecký and D. Preiss, [Cluster expansion for abstract polymer models](https://doi.org/10.1007/BF01211762). *Communications in Mathematical Physics* **103** (1986), 491–498.
 4. K. Osterwalder and E. Seiler, [Gauge field theories on a lattice](https://doi.org/10.1016/0003-4916(78)90039-8). *Annals of Physics* **110** (1978), 440–471.
 5. P. Rebeschini and R. van Handel, [Comparison theorems for Gibbs measures](https://arxiv.org/abs/1308.4117). *Journal of Statistical Physics* **157** (2014), 234–281.
+6. B. Bringmann, S. Cao, M. Hairer and W. Zhao, [Construction of the 2D non-Abelian Yang–Mills–Higgs measure via stochastic quantisation](https://arxiv.org/abs/2611.03640). Preprint, arXiv:2611.03640 (2026).
