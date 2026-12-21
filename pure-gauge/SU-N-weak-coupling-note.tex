@@ -1,0 +1,1697 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfgentounicode
+  \input glyphtounicode.tex
+  % Make the large Latin Modern math delimiters searchable.
+  \def\mapdelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \mapdelimiter{parenleft}{0028}\mapdelimiter{parenright}{0029}
+  \mapdelimiter{bracketleft}{005B}\mapdelimiter{bracketright}{005D}
+  \mapdelimiter{braceleft}{007B}\mapdelimiter{braceright}{007D}
+  \mapdelimiter{angbracketleft}{27E8}\mapdelimiter{angbracketright}{27E9}
+  \mapdelimiter{floorleft}{230A}\mapdelimiter{floorright}{230B}
+  \mapdelimiter{ceilingleft}{2308}\mapdelimiter{ceilingright}{2309}
+  \mapdelimiter{radical}{221A}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{uniondisplay}{22C3}
+  \pdfgentounicode=1
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[letterpaper,top=1.0in,bottom=1.0in,left=1.06in,right=1.06in,headheight=16pt]{geometry}
+\usepackage[activate={true,nocompatibility},expansion=false]{microtype}
+\usepackage{fancyhdr,xcolor,booktabs}
+\definecolor{deep}{HTML}{113350}
+\definecolor{accent}{HTML}{0A5B68}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\parskip}{1.5pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep}Pure lattice gauge theory}
+\fancyhead[R]{\small\sffamily\color{deep}Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\paperlink}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+
+\hypersetup{pdftitle={Weak-coupling estimates for pure SU(N) lattice gauge theory},pdfsubject={Physical gap and rectangular Wilson loops on growing scales}}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{accent}SUPPLEMENTARY RESEARCH NOTE \quad $\cdot$ \quad DECEMBER 2026}\\[14pt]
+{\LARGE\bfseries\color{deep} Weak-coupling bounds on growing scales}\\[10pt]
+{\large Pure $\mathrm{SU}(N)$ lattice gauge theory in $d\ge3$}
+\end{center}
+\medskip
+
+This note can be read independently of the proposed phase proof.
+The first section gives
+a sufficient condition for a gapless physical transfer operator,
+based on a comparison of entropy densities and a test at two
+separations. Its application to a fixed coupling requires density
+estimates through arbitrarily many blocking steps. The phase
+manuscript uses a shorter argument with local insertions in place
+of this entropy comparison.
+
+The second section works directly with periodic limits of the
+Wilson action. It uses no multiscale iteration or assumption of
+uniqueness. With $\beta=N/t^2$ the proposed estimates include
+\[
+ m_{\rm phys}\le C t^{2/(d+3)}\quad(d\ge3),\qquad
+ e^{-C t^2(P+t^{1/6}A)}\le w(R,T)\le e^{-c t^2 P}\quad(d\ge4).
+\]
+Here $P=2(R+T)$ and $A=RT$ for the fundamental rectangular Wilson
+loop. See Theorem~\ref{thm:Mass-meso} for the full statement.
+The first estimate allows a very small positive gap at fixed
+$t$. In the second, the correction proportional to area can
+dominate at large sizes. Thus these bounds alone do not prove
+either fixed-coupling transition. Section~\ref{sec:Vstatic} also
+derives the leading static potential at fixed separation for
+$d\ge3$. Its final subsection states explicitly the additional
+hypothesis used to obtain uniformity over all separations.
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+\section{From coarse densities to a gapless physical transfer operator}
+\label{sec:Mass}
+
+This section proves a conditional implication. The input is a pointwise
+estimate on the blocked density. In particular the implication does not
+require a lower bound on that density in a region containing defects or a
+positivity assumption on individual expansion terms. It uses the actual
+positive measure. We give the details because a quadratic approximation
+valid only at any one fixed scale would be insufficient.
+
+\subsection{A local Gaussian limit from two density bounds}
+\label{subsec:Mass-local}
+
+Write $G=SU(N)$, $\mathfrak g=\mathfrak{su}(N)$ and $q=N^2-1$.
+Use a bi-invariant metric and its norm on $\mathfrak g$.
+Write $|g|$ for the associated distance from $1$, and $\ell(g)$ for
+a shortest logarithm. Its value on the cut locus can be assigned
+measurably since that set is Haar null.
+Write $\lambda$ for normalized Haar measure, using the same notation for
+its products. Let $U$ be a link field on a periodic lattice of side $m$
+and volume $V=m^d$. At scale $t>0$ write
+\[
+ f_p=t^{-1}\ell(U_p),\qquad p=(x,i,j),\qquad 0\leq i< j\leq d-1 .
+\]
+The first coordinate, with index $0$, is time. Use the positive
+orientation and base point $x$ in this formula. Different base points
+are related by parallel transport. Write $\mathrm d_k$ for the real
+cubical coboundary on $k$-cochains, extended componentwise to the Lie
+algebra. Use $\mathrm d$ when the degree is clear.
+
+Here are precise hypotheses for the limit. They are stated sequentially
+so that the order of the thermodynamic and scale limits is unambiguous.
+An index $L$ tends to infinity, $t\to0$, $m\to\infty$ and
+$|\log t|/V\to0$. The scale $t$ and the coefficients below may depend
+on the member of the sequence. Suppose $A_x$ is the Euclidean norm of
+a collection of entries of the form
+\begin{equation}
+ X_{x,b}=\sum_k b_{x,b,k}\operatorname{Ad}(U_{\pi_{x,b,k}}) f_{p(x,b,k)} .
+ \label{eq:Mass-localA}
+\end{equation}
+Here $\pi_{x,b,k}$ transports to the frame used for row $b$ at $x$.
+Rows may use several paths to the same plaquette. The coefficients
+are scalar. The entire row rule, including the lists of paths,
+plaquettes and coefficients, is translated from the origin.
+We use the following bounds,
+with constants independent of the sequence.
+\begin{align}
+ A_x&\ge c\max_{i<j}|f_{(x,i,j)}|,\label{eq:Mass-raw}\\
+ \sum_b\left(\sum_k |b_{x,b,k}| e^{c|x-y(x,b,k)|}\right)^2
+ &\le C,\qquad y(x,b,k)=\text{base point of }p(x,b,k).
+ \label{eq:Mass-row}
+\end{align}
+All paths and plaquettes lie in a box of radius $R_L$ about $x$ and
+paths have length at most $R_L$. It suffices that $R_L/m\to0$ and
+$t(1+R_L)^{d+5}\to0$. These conditions allow any fixed power of
+$\log L$ for $R_L$ when $t$ is sufficiently small. In the linear map
+$B_L$ omit the transports in \eqref{eq:Mass-localA}. View its coefficients
+on $\mathbb Z^d$ using the local lift of the box. Put $M_L=B_L^*B_L$ and
+suppose $c I\le M_L\le C I$. By \eqref{eq:Mass-row} the coefficients of
+$M_L$ have a uniform exponential bound. We pass to a subsequence on which
+they converge in $\ell^1$ to those of $M$. In particular $M_L\to M$ in
+operator norm.
+
+Let $w$ be a nonnegative density relative to $\lambda$ on all the links,
+with gauge and translation invariant law $\nu=w\,\lambda/Z$.
+A field independent factor in $w$ is immaterial. For some $p_*\to\infty$,
+$\epsilon\to0$ and fixed $a>0$, suppose
+\begin{align}
+ w(U)&\le \exp\left(\epsilon V-\sum_x h(A_x)\right),
+ & h(s)&=
+ \begin{cases}s^2/2&0\le s\le p_*,\\ a p_* s&s>p_*,\end{cases}
+ \label{eq:Mass-cap}\\
+ w(U)&\ge \exp\left(-\epsilon V-\tfrac12\sum_x A_x^2\right)
+ & &\text{if every }A_x\le p_* .
+ \label{eq:Mass-small}
+\end{align}
+For example, the usual disjoint polymer representation with compulsory
+marks at $A_x>p_*$ implies these two estimates under a smallness
+condition that we record explicitly. Strip the factor
+$\exp(-a p_*\sum_{x\in D}A_x)$ from each polymer with mark set $D$.
+Let $u(P)$ bound the remaining absolute weight of a polymer with support
+$S(P)$. If
+\[
+ \sup_z\sum_{P:\,z\in S(P)} u(P)e^{4\delta |S(P)|}\le\delta,
+ \qquad 0<\delta<1/4 ,
+\]
+then dropping the coverage and disjointness constraints after taking
+absolute values costs at most $e^{\delta V}$. In the region of
+\eqref{eq:Mass-small} the residual partition sum uses only unmarked
+polymers. Its ratio on any domain to the sum on that domain with one
+site deleted differs from $1$ by at most $\delta$. Indeed, induct on
+the domain size and sum over the polymer through the deleted site.
+The other sites of its support cost at most
+$(1-\delta)^{-|S(P)|}\le e^{4\delta |S(P)|}$ by the induction
+hypothesis. This proves nonvanishing and the lower bound
+$(1-\delta)^V$ on the modulus. Positivity of the full density gives
+\eqref{eq:Mass-small} with $\epsilon=2\delta$.
+
+\begin{proposition}[Local limit]\label{prop:Mass-local}
+Assume \eqref{eq:Mass-localA}--\eqref{eq:Mass-small} with $d>2$.
+Transport any fixed finite family of the $f_p$ to a common vertex
+along fixed finite paths. Their joint law tends to that of the centered
+Gaussian closed two-form with precision $M$ on
+\[
+ \mathcal C=\ker\big(\mathrm d_2:\ell^2(\mathbb Z^d;\text{two-forms})
+ \longrightarrow \ell^2(\mathbb Z^d;\text{three-forms})\big).
+\]
+More explicitly, for each color component its covariance maps a source
+$u$ to the unique $v\in\mathcal C$ satisfying
+$\langle Mv,g\rangle=\langle u,g\rangle$ for every $g\in\mathcal C$.
+The color components are independent. This specifies the Gaussian
+field by its finite-dimensional laws. The subspace $\mathcal C$
+describes its covariance operator, with no square summability
+assumed of the random samples.
+\end{proposition}
+
+\begin{proof}
+We give an entropy comparison. Its boundary error is independent of
+$|\log t|$ per boundary site. Keeping that independence will be
+important when $t$ is very small.
+
+\paragraph{Haar coordinates and a priori control.}
+Let $j_0$ be the density of normalized Haar measure at zero in
+exponential coordinates with Lebesgue measure from the chosen metric.
+Set
+\[
+ s(t)=\log(j_0t^q),\qquad b_V=(d-1)V+1,\qquad
+ P_V=\log Z-b_Vs(t).
+\]
+Use $H_\lambda$ for entropy relative to Haar, with the sign convention
+$H_\lambda(\rho)=-\int \rho\log\rho\,d\lambda$.
+For any group variable $Y$ and $\eta>0$,
+\begin{equation}
+ H_\lambda(Y)\le s(t)+C_\eta+\eta\,\mathbb E |Y|/t .
+ \label{eq:Mass-one}
+\end{equation}
+This follows by comparison with the probability proportional to
+$e^{-\eta|g|/t}d\lambda(g)$ and the bound $C_\eta t^q$ on its
+normalizing integral. Unconstrained Haar coordinates have entropy at
+most zero. We use subadditivity of entropy and invariance under
+measure preserving changes of coordinates throughout.
+
+On any rectangular periodic grid the link variables admit a product
+Haar change of coordinates consisting of $b_V-d$ elementary plaquette
+holonomies and $V-1+d$ other group variables. To see this, retain the
+links in the last direction except for the ones crossing the periodic
+seam. Retain the horizontal links in layer zero for recursion. In
+successive layers replace each new horizontal link by the plaquette
+it forms with its predecessor and the two retained vertical links.
+Keep one of the closing vertical links and replace all the others by
+seam plaquettes, in order along a rooted spanning tree of the horizontal
+grid. Recurse on layer zero, keeping every link in the final
+one-dimensional cycle. The changes are triangular Haar translations
+or inversions. The count follows by induction. This argument also
+applies to a grid of coarse links with arbitrary equal or unequal
+numbers of sites along its axes.
+
+For a crude lower bound fix a spanning tree, keeping its links Haar
+and putting every remaining link in the radius $t$ ball in this tree
+gauge. A tree gauge is obtained by parallel transport from a root on
+the tree. Conditional on the tree links, it preserves product Haar on
+the remaining links. All plaquette distances are then at most $4t$.
+By \eqref{eq:Mass-row} all $A_x$ are bounded by a constant, so
+\eqref{eq:Mass-small} yields $P_V\ge-CV$.
+For the upper bound apply \eqref{eq:Mass-one} in the periodic coordinates
+just described, together with \eqref{eq:Mass-cap} and
+$\log Z=H_\lambda(\nu)+\mathbb E_\nu\log w$. By
+\eqref{eq:Mass-raw}, for small enough fixed $\eta$,
+\[
+ \eta\sum_p |f_p|\le \tfrac12\sum_x h(A_x)+CV .
+\]
+Consequently $\mathbb E_\nu\sum_x h(A_x)\le CV+C|\log t|$. Translation
+invariance and $|\log t|=o(V)$ give
+\begin{equation}
+ \sup_x\mathbb E_\nu \min(A_x^2,p_* A_x)\le C,\qquad
+ \sup_p \mathbb E_\nu |f_p|\le C .
+ \label{eq:Mass-tight}
+\end{equation}
+The $d$ exceptional periodic variables have thus cost only
+$O(1+|\log t|)$ in the whole volume.
+
+\paragraph{A subsequential field.}
+In a fixed finite box take a tree gauge. Each remaining link closes
+a finite loop on the tree, so its distance from $1$ is bounded by a
+fixed sum of plaquette distances, counted with multiplicity. Indeed a
+word for this loop can be reduced by interchanging adjacent coordinate
+steps and cancelling inverse pairs. Each interchange inserts one
+conjugated elementary plaquette. For a rectangular box one can first
+compare paths to ordered coordinate paths within the box.
+For radial coordinate paths to a common root in a radius $R$ box, the
+loops for adjacent endpoints use at most $C_d(1+R)^2$ plaquettes, as
+follows by moving the extra step through the coordinate word. Thus
+on fixed boxes all tree-gauge link distances divided by $t$ are tight.
+This also shows that two fixed transports between the same vertices
+differ by $O_{\mathbb P}(t)$.
+
+Take a subsequential local limit $F$ of the plaquettes expressed in a
+common frame, first on each fixed box and then diagonally. The choice
+of paths with the same root does not matter. Changing the root leaves
+the limiting joint law unchanged. In fact an open transport from a
+different vertex to the old frame is conditionally Haar given
+observables based at the old root, by a gauge transformation at the
+new vertex. The old joint law is invariant under simultaneous
+conjugation. These facts and translation invariance of $\nu$ give
+translation invariance of $F$. On a fixed box let
+$\alpha_e=t^{-1}\ell(U_e)$ after the tree gauge. Multiplication of
+near-identity matrices gives $f=\mathrm d_1\alpha+o_{\mathbb P}(1)$
+in this frame. The curl with tree coordinates fixed to zero is
+injective on a box, since a curl-free one-form is a gradient there.
+It follows that $\mathrm d_2 F=0$ and that the tree coordinates on
+any box converge to the unique tree-gauge primitive of the restricted
+$F$. The first estimate in \eqref{eq:Mass-tight} and truncation
+give $\mathbb E|F_p|^2\le C$.
+
+Define the limiting energy per site by
+\[
+ \mathcal E=\tfrac12\mathbb E\langle F(0),(M F)(0)\rangle ,
+\]
+where the pairing sums over the orientations and colors at the origin.
+Then
+\begin{equation}
+ \liminf V^{-1}\mathbb E_\nu\sum_x h(A_x)\ \ge\ \mathcal E .
+ \label{eq:Mass-energie}
+\end{equation}
+For clarity, in a radial tree gauge on the radius $R_L$ box the expected
+sum of tree-gauge link distances is bounded by
+$C t(1+R_L)^{d+2}$ by \eqref{eq:Mass-tight}. Thus the transports in
+\eqref{eq:Mass-localA} are all within $o_{\mathbb P}(1)$ of the identity
+with this gauge, even allowing repeated steps. The weighted sum of
+the norms of the plaquettes has bounded first moment by
+\eqref{eq:Mass-row}. Terms based farther than $r$ from the origin
+contribute at most $C e^{-cr}$ in expected row-vector norm.
+Equivalently, the flat local quadratic kernel is
+$K_L(p,p')=\sum_b B_L(0,b;p)B_L(0,b;p')$. Its entries have a
+summable exponential bound in the two distances to $0$. Pass to a
+further subsequence where they converge entrywise. On every fixed
+window the squared norm tends in law to the corresponding quadratic
+form of $F$. The preceding tail bound gives convergence in law of
+the norm with the window removed. Its limiting squared expectation
+is $2\mathcal E$, by translation invariance and the identity obtained
+by summing the translates of $K_L$ to give $M_L$. The second-moment
+bound on $F$ justifies the summation. Finally,
+$h(s)\ge \min(s^2/2,K)$ for any fixed $K$ once $p_*$ is large enough.
+Taking $K$ to infinity proves \eqref{eq:Mass-energie}.
+
+\paragraph{An upper bound on the entropy in boxes.}
+Fix $n\ge3$ and split each coordinate cycle into intervals of $n$
+or $n+1$ vertices. For $m$ large this can be done with fewer than
+$n$ of the longer intervals in each direction. This tiles the grid
+by boxes $B$. Write $B_n=\{0,\ldots,n-1\}^d$ and
+$D_B=|E(B)|-|B|+1$ for the number of interior non-tree links.
+Fix translated copies of a tree in each box of a given shape. Let
+$\alpha_n$ be the tree primitive of $F$ on $B_n$, in its $D_{B_n}$
+free Lie algebra coordinates. Write $H$ for ordinary differential
+entropy in these coordinates.
+
+For the internal links in one box retain the tree and the remaining
+links in tree gauge. The latter have joint entropy at most
+\begin{equation}
+ D_{B_n}s(t)+H(\alpha_n)+o(1)
+ \label{eq:Mass-boxent}
+\end{equation}
+for boxes of shape $B_n$, in the sense of a limit superior after
+subtracting $D_{B_n}s(t)$. Indeed their scaled logarithms have a
+uniform first moment at fixed $n$ and converge in law to $\alpha_n$.
+Differential entropy is upper semicontinuous under these conditions.
+To see this, subtract relative entropy with respect to a density
+proportional to $\exp(-\sqrt{1+|x|})$ and use uniform integrability
+of $\sqrt{1+|x|}$. Singular limits have entropy $-\infty$.
+The Haar Jacobian in shortest log coordinates is bounded above
+by $j_0$, since the differential of the exponential in a translated
+frame is an average of orthogonal adjoint actions. This proves
+\eqref{eq:Mass-boxent}. For other shapes an upper bound
+$D_B s(t)+C_n$ suffices, by \eqref{eq:Mass-one} applied to each
+non-tree link in tree gauge. The fraction of such boxes tends to zero.
+
+Across each face between two boxes, choose the crossing from the
+coordinate-minimal corner of that face. Replace the other crossings
+by elementary plaquettes, walking through a rooted tree of the face,
+one plaquette with the preceding crossing at a time. The cost per
+such coordinate is at most $s(t)+C$ by \eqref{eq:Mass-one} and
+\eqref{eq:Mass-tight}. The representative crossing multiplied by
+the known straight interior links from the lower corner of the box
+is a coarse link from one lower corner to the next. Use the periodic
+coordinates above on this coarse grid. Each coarse plaquette is a
+rectangle of area at most $(n+1)^2$, so its expected distance from
+$1$ is at most $C(n+1)^2t$. The entropy cost is at most
+$s(t)+C+C\log n$ by \eqref{eq:Mass-one} with scale $(n+1)^2t$.
+Conditional on the interior links all these changes preserve product
+Haar. Counting the retained internal trees and the coarse tree and
+cycle variables leaves exactly $b_V-d$ coordinates charged $s(t)$.
+There are $O(V/n)$ interface plaquettes and $O(V/n^d)$ coarse
+coordinates. Hence \eqref{eq:Mass-cap} and \eqref{eq:Mass-energie}
+give
+\begin{equation}
+ \limsup P_V/V\le n^{-d} H(\alpha_n)-\mathcal E+C/n .
+ \label{eq:Mass-up}
+\end{equation}
+The constants in this display are independent of $n$.
+
+\paragraph{A matching lower bound.}
+For an open rectangular box $B$ as above, use the compression $M_B$
+to its interior plaquettes. Define the Gaussian probability
+\[
+ d\gamma_B(\alpha)= Z_B^{-1} e^{-H_B(\alpha)}\,d\alpha,
+ \qquad H_B(\alpha)=\tfrac12\langle \mathrm d_1\alpha,
+                               M_B\,\mathrm d_1\alpha\rangle
+\]
+in tree coordinates. The finite-dimensional quadratic form is
+positive definite. Under $\gamma_B$ each component of the curvature
+has variance bounded independently of $n$, by comparison in the
+range of $\mathrm d_1$ with precision $c I$. We also need an edge
+bound in a different gauge. Let $\alpha^\perp$ minimize the Euclidean
+norm over $\alpha+\mathrm d_0\phi$. It lies in $\ker\mathrm d_0^*$.
+Its covariance is bounded above by $c^{-1}\Delta_1^{-1}$, where
+\[
+ \Delta_1=\mathrm d_1^*\mathrm d_1+\mathrm d_0\mathrm d_0^*
+\]
+is the open-box one-form Laplacian. This follows by the linear
+change from tree gauge to $\ker\mathrm d_0^*$, whose Jacobian is
+constant, and comparison of the quadratic forms there.
+The diagonal of $\Delta_1^{-1}$ is uniformly bounded for $d>2$.
+Indeed in direction $i$ the product Laplacian is the sum of the
+one-dimensional edge Laplacian in direction $i$ and vertex
+Laplacians in the remaining directions. This identity follows
+by expanding the coboundaries, since the mixed finite differences
+cancel. For side $n_k$ the eigenvalues are
+$4\sin^2(\pi l_k/(2n_k))$, with $1\le l_i<n_i$ on edges and
+$0\le l_k<n_k$ on vertices. The normalized one-dimensional
+eigenvectors are sines on edges and cosines on half-shifted
+vertices, with absolute values bounded by $\sqrt{2/n_k}$.
+The inverse diagonal is therefore bounded by
+\[
+ C n^{2-d}\!\!\sum_{0<|l|\le C_d n}|l|^{-2}\le C_d .
+\]
+This is the only dimension restriction in this entropy comparison.
+
+To verify the lower bound, first condition the Gaussians of the
+finitely many box shapes on $\|\alpha\|\le K$ at fixed $n$, with
+$K$ large enough that the conditioning probabilities are at least
+$1/2$. The foregoing second-moment bounds still hold up to a factor
+two. Use the following trial measure.
+\begin{enumerate}
+\item Choose the tree links inside each box Haar. In its tree gauge
+put $\exp(t\alpha_e)$ on the remaining links, independently between
+boxes with these conditioned Gaussian laws.
+\item In each box change the frame by vertex exponentials so that the
+interior edge logarithms are $t\alpha^\perp_e+O_{n,K}(t^2)$.
+Explicitly, if $\alpha^\perp=\alpha+\mathrm d_0\phi$, transform by
+$\exp(-t\phi_x)$ on the left at a vertex $x$ and its inverse on the
+right. This frame is used to sample the crossings, without altering the
+law of the interior coordinates already sampled.
+\item Keep one crossing per edge of a spanning tree of the boxes
+independent Haar in these frames. By constant rotations in each box
+make these chosen crossings the identity. In these final frames
+sample each remaining crossing as $\exp(t b)$ with $b$ uniform on
+the unit ball of $\mathfrak g$, independently. Undo the frame changes
+to express the crossings in the original coordinates.
+\end{enumerate}
+Conditional Haar invariance shows that the entropy of this trial law
+is $b_Vs(t)$ plus the sum of the differential entropies of the
+conditioned Gaussians and an error bounded by
+$C V/n+o_{n,K}(V)$. Here and below $o_{n,K}(V)/V\to0$ with $n,K$
+fixed in the original sequence. The count $b_V$ is exact since
+the within-box trees and the chosen tree of crossings together have
+$V-1$ links. The logarithm of the scaled Haar Jacobian on bounded
+sets equals $s(t)+o(1)$ per link.
+
+Every link in the final frames is within $C_{n,K}t$ of the identity.
+Thus \eqref{eq:Mass-small} applies eventually. Replacing the transported
+quadratic energy in these frames by its flat form, and then replacing
+$M_L$ by $M$, costs $o_{n,K}(V)$, by \eqref{eq:Mass-row}, $tR_L\to0$
+and the $\ell^1$ convergence. For the terms in a single box with both
+plaquettes interior, the constant rotation of that box cancels in the
+inner product. Their energy is $H_B(\alpha)$ up to the same order
+of error. For a plaquette meeting an interface, the scaled curvature
+has second moment bounded by a universal constant plus
+$o_{n,K}(1)$, by the edge bound on $\alpha^\perp$, the construction
+of crossings and the triangle inequality. The terms meeting or
+crossing an interface therefore cost at most $C V/n+o_{n,K}(V)$ in
+expectation. Indeed, at displacement $z$ only a fraction at most
+$C_d(1+|z|)/n$ of the pairs meet or cross an interface, and the
+kernel is exponentially summable.
+
+The variational inequality $\log Z\ge H_\lambda(\rho)+
+\mathbb E_\rho\log w$ for the trial measure $\rho$ now gives
+\begin{equation}
+ \liminf P_V/V\ge n^{-d}\log Z_{B_n}-C/n .
+ \label{eq:Mass-low}
+\end{equation}
+Here we first took the sequence limit at fixed $n,K$ and then
+$K\to\infty$. The difference between Gaussian entropy and expected
+quadratic energy for the conditioned law is exactly the logarithm
+of its truncated integral. The surface error constants are uniform
+in $n$ and in the allowed $K$.
+
+\paragraph{Identification of the local law.}
+Combining \eqref{eq:Mass-up} and \eqref{eq:Mass-low} proves finiteness
+of $H(\alpha_n)$ and gives
+\begin{equation}
+ D\big(\mathcal L(\alpha_n)\,\|\,\gamma_{B_n}\big)
+ =-H(\alpha_n)+\mathbb E H_{B_n}(\alpha_n)+\log Z_{B_n}
+ \le C n^{d-1}.
+ \label{eq:Mass-rel}
+\end{equation}
+Indeed $|\mathbb E H_{B_n}(\alpha_n)-n^d\mathcal E|\le C n^{d-1}$
+by translation invariance, finite second moments and the same
+displacement count.
+
+We detail why this subvolume entropy bound determines the law,
+including any potential random harmonic component. Let $\psi$ be a
+bounded Lipschitz function of finitely many plaquette values in a
+common frame. Average $\psi$ over all translates of its support lying
+in $B_n$ and denote the result by $J_n$. As a function of all the
+plaquettes in the Euclidean norm, it has Lipschitz constant at most
+$C_\psi n^{-d/2}$, by Cauchy--Schwarz and the bounded overlap of
+these translates. Under $\gamma_{B_n}$ the covariance of the
+plaquette vector has norm at most $1/c$. Hence
+\[
+ \log\mathbb E_{\gamma_{B_n}}
+  \exp\!\big(u(J_n-\mathbb E_{\gamma_{B_n}}J_n)\big)
+ \le C_\psi u^2 n^{-d}.
+\]
+For a direct verification write the vector as a linear image of a
+standard Gaussian $Z$. Subtract an independent copy $Z'$ by Jensen's
+inequality and integrate the derivative of the function on
+$Z\cos s+Z'\sin s$ for $0\le s\le\pi/2$. At every $s$ the velocity
+is an independent standard Gaussian. Jensen's inequality for this
+integral gives the claimed bound with constant $\pi^2/8$ times the
+squared Lipschitz constant after the linear change. Smooth
+approximation gives the same estimate for Lipschitz functions.
+The entropy inequality applied to both signs and \eqref{eq:Mass-rel}
+therefore imply
+\[
+ \big|\mathbb E\psi(F)-\mathbb E_{\gamma_{B_n}}J_n\big|
+ \le C_\psi n^{-1/2}.
+\]
+
+Finally the centered Gaussian curl laws in boxes converge locally,
+at any locations with distance to the boundary tending to infinity,
+to the law in the proposition. For a test source $u$ of fixed finite
+support, the box covariance applied to $u$ is the solution $v_B$
+of $\langle M_B v_B,g\rangle=\langle u,g\rangle$ on the space
+of box curls. Translate the observation point to the origin and
+extend by zero. The vectors are bounded in $\ell^2$. Any weak limit
+is closed by the elementary cube equations and satisfies the
+variational equation against every curl of a finitely supported
+one-form. These test curls are dense in $\mathcal C$. Under Fourier
+transform the symbol of the coboundary is exterior multiplication
+by $(e^{ik_j}-1)_j$, whose kernel on two-forms equals its range from
+one-forms off the origin. Equivalently, a closed vector orthogonal
+to all test curls is also co-closed, hence has Fourier transform
+zero almost everywhere. Strict positivity of $M$ gives uniqueness.
+This argument applies along any such sequence of locations and
+to joint covariances. The fraction of translates a bounded distance
+from the boundary goes to zero. Thus the limiting expectations of
+the averages are precisely the infinite Gaussian ones, proving the
+proposition.
+\end{proof}
+
+\subsection{A strict two-distance signal in the blocked free field}
+\label{subsec:Mass-signal}
+
+Let $L=2h+1$, let $F^{(0)}$ be the centered closed Gaussian two-form
+of precision $I$ and let $e$ have independent standard Gaussian link
+entries, independent of $F^{(0)}$. Consider
+\[
+ G_L=Q_2 F^{(0)}+\mathrm d_1 e,\quad
+ (Q_2 f)_{x,ij}=L^{-d/2-2}
+ \sum_{s\in\{-h,\dots,h\}^d}\ \sum_{a,b=0}^{L-1}
+ f_{Lx+s+a e_i+b e_j,ij}.
+\]
+Here $e_i$ in a subscript denotes a coordinate unit vector. For this
+subsection assume that the compression of $M_L$ to $\mathcal C$
+differs in norm by $o(1)$ from the precision of $G_L$ there.
+Uniform coercivity then also gives $o(1)$ difference of the covariance
+operators. This assumption is needed only for a scale obtained after
+at least one blocking step.
+
+Fix a spatial orientation $1,2$ and one color. Write $\rho_L(r)$ for
+the covariance of the corresponding entries of $G_L$ at $0$ and
+$r e_0$. For any fixed integer $r\ge2$,
+\begin{equation}
+ \rho_L(2r)\ge0,\qquad \rho_L(r)-\rho_L(2r)\ge c_r>0
+ \label{eq:Mass-strict}
+\end{equation}
+uniformly in all sufficiently large $L$.
+To see this, put $\theta_j=2\sin(k_j/2)$ and
+$\cosh E(k)=1+\tfrac12\sum_{j=1}^{d-1}\theta_j^2$ for spatial momentum
+$k$. The diagonal Fourier multiplier of the projection to closed
+two-forms in orientation $1,2$ is
+$(\theta_1^2+\theta_2^2)/\sum_{j=0}^{d-1}\theta_j^2$.
+The inverse temporal Fourier coefficients of the denominator's
+reciprocal are $e^{-E|u|}/(2\sinh E)$ for $k\ne0$, as follows by
+solving the second-order difference equation. The noise makes no
+contribution at distinct times for these spatial plaquettes.
+With
+\[
+ b_L(k)=
+ \prod_{j=1}^{d-1}\sum_{s=-h}^{h}e^{i k_j s}
+ \ \prod_{j=1}^{2}\left(L^{-1}\sum_{a=0}^{L-1}e^{i k_j a}\right)
+\]
+we obtain
+\begin{equation}
+ \rho_L(r)=L^{-d}\int_{[-\pi,\pi]^{d-1}}
+ |b_L(k)|^2\frac{\theta_1^2+\theta_2^2}{2\sinh E}
+ \sum_{u,v=-h}^h e^{-E(rL+u-v)}
+ \frac{d^{d-1}k}{(2\pi)^{d-1}} .
+ \label{eq:Mass-rho}
+\end{equation}
+The difference in \eqref{eq:Mass-strict} inserts the factor
+$1-e^{-rLE}$. Restrict the integral to
+$k_j\in[b/L,2b/L]$ for all spatial $j$, with $b>0$ small and fixed.
+There $E$ is comparable to $L^{-1}$,
+$|b_L(k)|\ge cL^{d-1}$, the ratio involving $\sinh E$ is at least
+$c/L$, the double sum is at least $c_r L^2$ and the inserted factor
+is bounded below. The region has volume $c L^{-(d-1)}$.
+Multiplication proves \eqref{eq:Mass-strict}.
+
+Let
+\[
+ P(U)=\exp\big(-|f_{(0,1,2)}|^2\big)
+\]
+and write $\tau_n$ for translation by $n$ units of time.
+Under the assumptions of Proposition~\ref{prop:Mass-local} and the
+compression assumption above there is $\eta_r>0$ such that
+\begin{equation}
+ \liminf_{L\to\infty}
+ \big(\nu(P\,\tau_r P)-\nu(P\,\tau_{2r}P)\big)\ge\eta_r .
+ \label{eq:Mass-diff}
+\end{equation}
+In fact every subsequential limiting covariance for the plaquette
+at the two times is $\rho(s) I_q$ across the times, with marginal
+variance $\sigma^2 I_q$ at each time. Here $\rho(s)$ is the limit
+of $\rho_L(s)$ along the chosen further subsequence. The Gaussian
+expectation of the product is
+\[
+ \left((1+2\sigma^2)^2-4\rho(s)^2\right)^{-q/2}.
+\]
+This is strictly increasing in $\rho(s)^2$. The variance bound
+$\sigma^2\le1/c$ and \eqref{eq:Mass-strict} give a uniform strictly
+positive difference. The test uses only the norms, so no choice of
+frame remains in \eqref{eq:Mass-diff}.
+
+\subsection{Returning to the microscopic transfer operator}
+\label{subsec:Mass-transfer}
+
+For clarity we specify the gap tested here. In a translation invariant
+periodic-limit Wilson state $\mu$, let $\vartheta$ be reflection at
+the time-zero sites, acting on paths by reflection of oriented edges.
+On bounded gauge-invariant functions of the nonnegative time half
+lattice use the inner product
+\[
+ \langle [A],[B]\rangle=\mu(\overline{\vartheta A}\,B)
+\]
+with the null space factored out and the local functions completed.
+Time translation by one induces a positive self-adjoint contraction
+$T$ in this space.
+
+Here is a verification for the Wilson action. Reflection through a
+site slice leaves the spatial links in that slice shared between
+the two halves. At a seam between slices, integrate the crossing
+time links. For spatial link configurations $U,V$ on the two
+sides, the kernel before gauge averaging is
+\[
+ \prod_e \exp\!\big(\gamma\,\operatorname{ReTr}(U_e V_e^*)\big),
+ \qquad \gamma\ge0 .
+\]
+It is positive definite by the exponential series and the product
+property of positive definite kernels, since each trace and its
+complex conjugate are positive definite. Integration of the time
+links averages one argument over the spatial vertex gauges.
+The kernel commutes with simultaneous gauge transformations, so
+this amounts to a commuting orthogonal projection and preserves
+positivity. On a periodic lattice the opposing seam is either
+another shared slice or a seam of this same kind. Factoring the
+half-space weights, splitting the shared-slice weights equally, and
+using products of these positive kernels gives reflection positivity
+for both types of planes on local functions away from the opposite
+seam. The bounds pass to periodic limits. Site reflection gives the
+inner product and symmetry of translation. For a half-space $A$,
+$a_j=\|[\tau_j A]\|^2$ satisfies $a_{j+1}^2\le a_j a_{j+2}$ by
+Cauchy--Schwarz and is bounded by $\|A\|_\infty^2$.
+It follows that $a_1\le a_0$, including the case $a_0=0$, which
+gives a well-defined contraction. Reflection between consecutive
+slices gives its positivity.
+
+A positive gap above the full ground space means that, for some
+$m_0>0$, the spectrum is contained in $[0,e^{-m_0}]\cup\{1\}$.
+For any real gauge invariant local $F$ with $|F|\le1$ supported
+in the time slab $[-s,s]$, $s$ a nonnegative integer, and $n>2s$,
+such a gap implies
+\begin{equation}
+ |\mu(F\,\tau_n F)-\mu(F\,\tau_{2n}F)|
+ \le e^{-m_0(n-2s)} .
+ \label{eq:Mass-OS}
+\end{equation}
+Indeed the left side is the absolute matrix element of
+$T^{n-2s}(1-T^n)$ between $[\vartheta\tau_{-s} F]$ and
+$[\tau_s F]$, of norms at most one. This argument works for any
+multiplicity of the ground eigenvalue. The inequality extends to
+bounded measurable tests by $L^2(\mu)$ approximation by continuous
+local functions of the same bound, followed by gauge averaging.
+For a test without gauge invariance, average it over gauges at
+its support vertices. At both separations the vertex sets are
+disjoint, so independent averaging preserves each product
+expectation by invariance of $\mu$ and yields the same bound.
+
+\begin{proposition}[Uniform blocking criterion for absence of a gap]
+\label{prop:Mass-gap}
+Suppose the following hold for arbitrarily large odd blocking lengths
+$L$, uniformly over a nonempty interval $0<t_0\le t_{\rm weak}(L)$
+of microscopic couplings.
+\begin{enumerate}
+\item For every $j\ge1$ the $j$-fold blocked law on periodic lattices
+of sides divisible by $L^j$ satisfies the density hypotheses
+\eqref{eq:Mass-localA}--\eqref{eq:Mass-small} and the compression
+assumption of Subsection~\ref{subsec:Mass-signal}. The indicated
+small errors vanish as $L\to\infty$, uniformly over $t_0,j$ and
+sufficiently large volumes at fixed $L,t_0,j$. The law is gauge and
+translation invariant. The bounds $R_L/m\to0$ and $|\log t|/V\to0$
+are required only in the thermodynamic limit at each fixed
+$L,t_0,j$, where $m,V,t$ refer to the $j$th lattice.
+\item Each blocking is a local stochastic map commuting in law with
+translations by a block. Its auxiliary randomness can be realized
+by independent local variables, with a radius at most $C L$ in
+the finer lattice for the fields and randomness used in determining
+a coarse link. The constant $C$ is independent of the scale and $L$.
+\end{enumerate}
+Then for every sufficiently large such $L$ and every fixed coupling
+in the indicated interval, the microscopic theory has no positive
+physical gap in any periodic limit along sides divisible by arbitrarily
+high powers of $L$ (the power tends to infinity).
+\end{proposition}
+
+\begin{proof}
+The conditional expectation of the $j$th-scale test $P$ given the
+microscopic field is a real function $F_j$ of norm at most one.
+The radius of its support is at most $C_*L^j$ by summing the
+geometric series of dependence radii. Take an integer $r>2C_*+3$,
+fixed independently of $L$. The tests at separations $r,2r$ on
+the $j$th lattice have disjoint sets of auxiliary variables.
+Their product expectations are therefore exactly the microscopic
+expectations of products of $F_j$ at separations $rL^j,2rL^j$.
+If necessary one may average $F_j$ over vertex gauges on its support.
+Since the two supports have disjoint vertex sets, gauge invariance
+of the microscopic law preserves both product expectations.
+
+For all sufficiently large $L$ the thermodynamic limit inferior of
+the difference of these two expectations is at least $\eta_r/2$ for
+every $j\ge1$ and every allowed coupling. Otherwise one could take
+a sequence $L\to\infty$ with violating choices of $j,t_0$ and choose
+each volume sufficiently large that $R_L/m$ and $|\log t|/V$ tend
+to zero and the difference is less than $3\eta_r/4$. This contradicts
+\eqref{eq:Mass-diff} by subsequence compactness of the flat kernels.
+
+Fix such an $L$ and a microscopic coupling. Along a weakly convergent
+subsequence of microscopic tori, convergence of the marginal on any
+fixed finite link set is in total variation. Indeed the conditional
+densities given its complement involve only the finitely many Wilson
+plaquettes meeting the set. At fixed coupling these are uniformly
+bounded and equicontinuous in the local variables, also after
+normalization and averaging over the exterior. Compactness and
+uniqueness of the weak limit imply the assertion. This observation
+allows even volume-dependent measurable local tests at any fixed $j$.
+Apply \eqref{eq:Mass-OS} in the limit state with $s=\lceil C_* L^j\rceil$
+and $n=rL^j$ and compare to the torus correlations at this $j$.
+A putative positive $m_0$ would give
+$\eta_r/2\le e^{-m_0(rL^j-2\lceil C_*L^j\rceil)}$
+for all $j$, an impossibility. Thus there is spectrum below $1$
+arbitrarily close to $1$.
+\end{proof}
+
+The criterion concerns the gauge-invariant physical Hilbert space.
+It does not assert a specified power law for a single microscopic
+plaquette correlation, or uniqueness of an infinite-volume state.
+The use of two separations excludes the possibility of explaining the
+signal solely by mixing different ground states.
+
+\section{Weak-coupling estimates on growing length scales}
+\label{sec:Mass-meso}
+
+This section gives results for the Wilson model itself. None of the
+blocking hypotheses in Proposition~\ref{prop:Mass-gap} are used.
+Here use the Frobenius norm on $\mathfrak{su}(N)$, write $q=N^2-1$,
+and define
+\[
+ d\mu_{t,m}(U)=Z_{t,m}^{-1}
+ \exp\!\left(-t^{-2}\sum_p (N-\operatorname{ReTr}U_p)\right)d\lambda(U)
+\]
+on tori of side $m$. Thus $t^{-2}$ is the coefficient of the
+\emph{unnormalized} real trace. Let $\mu_t$ be any periodic
+thermodynamic limit at fixed $t$ and put
+$W(C)=N^{-1}\operatorname{ReTr} U_C$.
+The physical gap $m_{\rm phys}(\mu_t)$ is the supremum of the
+$m_0$ in the spectral condition preceding \eqref{eq:Mass-OS}, with
+value zero if there is no such positive $m_0$.
+
+For an axis-parallel rectangle $C$ with positive integer sides
+in the lattice write $A$ for its
+area, $P$ for its perimeter and $J_C$ for its signed edge current.
+Let $\Delta$ be the positive nearest-neighbor Laplacian, acting
+componentwise. Set
+\[
+ \mathcal D(C)=\langle J_C,\Delta^{-1}J_C\rangle
+ =\int_{[-\pi,\pi]^d}
+ \frac{|\widehat J_C(k)|^2}{\sum_{i=0}^{d-1}4\sin^2(k_i/2)}
+ \frac{d^dk}{(2\pi)^d}.
+\]
+
+\begin{theorem}[Bounds without a blocking assumption]
+\label{thm:Mass-meso}
+For every fixed $N\ge2$ and $d\ge3$, as $t\downarrow0$ the following
+hold uniformly over the periodic limits.
+\begin{enumerate}
+\item The joint local law of the scaled plaquette logarithms in a common
+frame tends to the centered closed Gaussian two-form with precision
+$I$. The physical gap in lattice units satisfies
+\begin{equation}
+ m_{\rm phys}(\mu_t)\le C_{d,N} t^{2/(d+3)} .
+ \label{eq:Mass-rate}
+\end{equation}
+\item Put $n=\lfloor t^{-1/2}\rfloor$. For all rectangles with both
+sides at most $n/3$ one has
+\begin{equation}
+ \left|\frac{\sqrt{2N(1-\mu_t(W(C)))}}{t}-
+          \sqrt{q\,\mathcal D(C)}\right|
+ \le C_{d,N}\left(\frac{A}{\sqrt n}+t P^2 n\right).
+ \label{eq:Mass-wrate}
+\end{equation}
+For $d\ge4$, $\mathcal D(C)$ is bounded above and below by fixed
+positive multiples of $P$. For every $d\ge3$, uniformly for $P=o(t^{-1/6})$,
+\begin{equation}
+ -\log\mu_t(W(C))=\frac{q t^2}{2N}\mathcal D(C)(1+o(1)).
+ \label{eq:Mass-wasympt}
+\end{equation}
+\item In $d\ge4$ there exist $c,C'>0$ depending only on $d,N$ such
+that all rectangles, of arbitrary size, satisfy
+\begin{equation}
+ \exp[-C' t^2(P+t^{1/6} A)]\le\mu_t(W(C))\le
+ \exp[-c t^2 P]
+ \label{eq:Mass-allrect}
+\end{equation}
+for small enough $t$. Thus there are two-sided perimeter bounds
+whenever the smaller side is at most $t^{-1/6}$, with the longer
+side unrestricted. The upper limit of $-\log\mu_t(W(C))/A$ as both
+sides tend to infinity is at most $C't^{2+1/6}$.
+\end{enumerate}
+\end{theorem}
+
+In particular \eqref{eq:Mass-rate} forces the gap to tend to zero.
+For each fixed positive $t$ it remains compatible with a positive
+gap. Likewise \eqref{eq:Mass-allrect} at a fixed $t$ still permits a
+positive asymptotic string tension.
+
+For context, G.~Mack's \href{https://www-library.desy.de/preparch/desy/scan/1980/desy80-003.kek.pdf}{\emph{Properties of Lattice Gauge Theory Models
+at Low Temperatures}} (DESY 80/03, Section 3) discusses chessboard
+bounds on $SU(2)$ plaquettes. S.~Chatterjee's \paperlink{1602.01222}{\emph{The leading
+term of the Yang--Mills free energy}} (arXiv:1602.01222) gives related
+Gaussian comparisons for $U(N)$ free energies. Perturbative calculations
+of Wilson loops on finite lattices include U.~Heller and F.~Karsch,
+\href{https://doi.org/10.1016/0550-3213(85)90261-5}{\emph{One-loop perturbative calculation of Wilson loops on finite
+lattices}}, Nuclear Physics B \textbf{251} (1985), 254--278. The proof below
+works directly with the positive Wilson measure, with the thermodynamic
+limit taken at each $t$.
+
+\subsection{Gaussian domination for a strip}
+
+Choose any coordinate as time. On a finite slab, put all positive
+time links inside it equal to $1$ by transport from its bottom slice.
+Write $X_e(j)$ for the spatial link $e$ at slice $j$ in this frame.
+Use one positive orientation per spatial link in all sums below.
+For a deterministic, finitely supported collection of complex
+$N$-by-$N$ matrices $b_e(j)$ in the slab, use the real Frobenius
+pairing $\langle H,K\rangle=\operatorname{ReTr}(H^*K)$.
+We claim that in every periodic limit
+\begin{equation}
+ \mathbb E_{\mu_t}
+ \exp\!\left(\sum_{e,j}\langle b_e(j),X_e(j+1)-X_e(j)\rangle\right)
+ \le \exp\!\left(\tfrac{t^2}{2}\sum_{e,j}\|b_e(j)\|_{\rm F}^2\right).
+ \label{eq:Mass-dom}
+\end{equation}
+
+To prove this, first work on a torus with time extent $m$ larger
+than the slab. Fix the time holonomies around the entire circle to
+the identity at the finite set $S$ of spatial vertices incident to
+the chosen edges. This means disintegrating with respect to product
+Haar on the holonomies. Time gauge starting at the bottom of the
+slab leaves one closing time link per spatial vertex, exactly its
+holonomy. The constrained integral thus has the projection $P_S$
+given by averaging the spatial gauge transformations that are the
+identity on $S$.
+
+We explain why this constraint does not affect limits of expectations
+of bounded slab functions at each fixed $t$. Keep all links fixed
+except the time links at $S$ in the unused time steps outside the slab.
+Under the original Wilson measure these vectors of time links in
+$G^S$ are independent over the unused steps, since a plaquette with
+time links uses a single time step. Their conditional densities with
+respect to Haar on $G^S$ are between $c(t,S)>0$ and $C(t,S)<\infty$,
+uniformly in the exterior and $m$. Each step is a mixture of Haar
+of weight $c(t,S)$ and a probability density. The product of $k$
+steps therefore has density differing from $1$ in supremum norm by
+at most $(1-c(t,S))^{k-1}(1+C(t,S))$. This follows by retaining
+the bounded density of the last factor and expanding the other
+mixtures. Fixed left and right multiplications preserve the estimate.
+In particular the conditional density of the holonomies at the
+identity tends to $1$ uniformly in all the retained links.
+The densities involved are continuous, so their values at the
+identity define the constraint without an exceptional-value issue.
+Renormalizing gives the asserted equivalence on the slab.
+
+Write $X$ for the collection of all spatial link matrices on a
+single slice and let $\psi(X)$ be the square root of the spatial
+Wilson weight. After the time gauge the unprojected one-step
+operator has kernel
+\[
+ K_0(X,Y)=\psi(X)e^{-\|Y-X\|_{\rm F}^2/(2t^2)}\psi(Y).
+\]
+This uses $\|U-V\|_{\rm F}^2=2(N-\operatorname{ReTr} U^*V)$ for
+unitaries. Write $K_h$ for the same kernel with $Y-X-h$ in place of
+$Y-X$. It factors as $A^* T_h A$, where $A$ maps slice functions to
+$L^2(\mathbb R^D,dz)$ with $D$ equal to $2N^2$ times the number of
+positive spatial links in a slice. Its integral kernel is
+$c_t e^{-\|z-X\|_{\rm F}^2/t^2}\psi(X)$, with
+$c_t=(2/(\pi t^2))^{D/4}$, so that $A^*A=K_0$.
+The operator $(T_h f)(z)=f(z+h)$ is unitary. If $h$ is supported
+on edges with both endpoints in $S$, then $K_h$ commutes with
+$P_S$. Indeed the gauge action is orthogonal and fixes the shift.
+
+The shifted constrained integral with $h_j$ on time step $j$ is
+$\operatorname{Tr}(P_S\prod_j K_{h_j})$, with zero shift outside
+the chosen slab. By the Schatten H\"older inequality, writing
+$\|\cdot\|_p$ for the Schatten norm, its absolute value is at most
+\[
+ \prod_j\|P_S K_{h_j} P_S\|_m
+ \ \le\ \| A P_S\|_{2m}^{2m}
+ \ =\ \operatorname{Tr}(P_S K_0^m).
+\]
+Here $A$ is Hilbert--Schmidt in finite spatial volume. Thus the ratio
+to the unshifted integral is at most one. Completing the square with
+$h_j=t^2 b(j)$ proves \eqref{eq:Mass-dom} in the constrained measure.
+The test is bounded for fixed $t$ and fixed support. Removing the
+constraint as above proves the claim.
+
+In particular, choosing a constant matrix on a single edge through
+$r$ steps bounds each real component of the endpoint difference by
+a centered sub-Gaussian estimate of variance parameter $r t^2$.
+The chord length of this difference equals the chord length of
+the corresponding $1$ by $r$ strip holonomy from $1$. Chord and
+geodesic distances are comparable on the compact group. For every
+fixed $k\ge1$ it follows that
+\begin{equation}
+ \left(\mathbb E_{\mu_t}|U_{\partial(1\times r)}|^k\right)^{1/k}
+ \le C_{k,N}\, t\sqrt r,\qquad r\ge1 .
+ \label{eq:Mass-strip}
+\end{equation}
+Permutation of coordinate axes is available since the periodic
+boxes are cubes. This proves uniform integrability of every fixed
+power of a scaled plaquette distance.
+
+\subsection{An entropy estimate at a growing scale}
+
+First, Proposition~\ref{prop:Mass-local} applies directly to the
+unblocked measure with $B=I$, $A_x^2=\sum_{i<j}|f_{(x,i,j)}|^2$
+and $p_*=t^{-1/4}$. In fact
+$N-\operatorname{ReTr}g$ is bounded below by a positive constant
+times $|g|^2$ globally and equals $|g|^2/2+O(|g|^4)$ near the
+identity. The error per good site is at most $C t^2 p_*^4$.
+At a large site the scaled cost is at least $c A_x^2\ge c p_* A_x$.
+For a periodic limit at each $t$, one may take arbitrarily large
+approximating tori before sending $t$ to zero. At every fixed $t$
+the local convergence is in total variation as proved above.
+For a sequence $t_j\to0$ take tori approximating the chosen
+periodic limit to within $1/j$ in total variation on the
+radius-$j$ box with torus volume $m^d\ge j(1+|\log t_j|)$.
+This proves the local Gaussian assertion. We next make the comparison
+quantitative on boxes.
+
+Use the box $B_n$ of Section~\ref{sec:Mass} and the tree of coordinate
+paths from its lowest corner, always in the same order.
+In that gauge set $\alpha_e=\ell(U_e)/t$, with zero values on the
+tree, and let $\nu_{t,n}$ denote the law of its free coordinates
+under $\mu_t$. Let $\gamma_{B_n}$ be the Gaussian above with $M=I$.
+We claim
+\begin{equation}
+ D(\nu_{t,n}\,\|\,\gamma_{B_n})\le C n^{d-1},
+ \qquad n=\lfloor t^{-1/2}\rfloor.
+ \label{eq:Mass-quant}
+\end{equation}
+An edge closed by its tree paths is a product, up to conjugations,
+of at most $d-1$ strip loops of width $1$ and lengths at most $n$.
+This is obtained by moving the added step across each subsequent
+coordinate segment in the ordered path. Consequently
+\begin{equation}
+ (\mathbb E_{\mu_t}|\alpha_e|^k)^{1/k}\le C_{k,d,N}\sqrt n
+ \label{eq:Mass-tree-moment}
+\end{equation}
+by \eqref{eq:Mass-strip}. The same bound holds in the tree Gaussian,
+since each such coordinate is a signed sum over at most $C_d n$
+plaquettes with bounded multiplicity and the covariance of the
+Gaussian curl is an orthogonal projection.
+
+For any finite product of unitary exponentials one has
+\begin{equation}
+ \left\|t^{-1}\left(\prod_l e^{t a_l}-1\right)-\sum_l a_l
+       \right\|_{\rm F}
+ \le \tfrac12 t\left(\sum_l\|a_l\|_{\rm F}\right)^2 .
+ \label{eq:Mass-product}
+\end{equation}
+Indeed the second derivative of the product in the common scalar
+parameter is bounded by the square of the sum, using unitarity.
+Applied to a plaquette in tree gauge, this compares the chord divided
+by $t$ to $Y_p=(\mathrm d_1\alpha)_p$ with $L^2$ error at most $C t n$.
+The chord here means the matrix $U_p-1$. Both quantities have bounded
+second moments since $t n\le1$, by \eqref{eq:Mass-strip} in the Wilson
+law and the projection bound in the Gaussian law. Thus, in either
+law, replacing the plaquette action by $|Y_p|^2/2$ costs at most $C t n$
+in expected absolute error.
+
+We repeat the pressure comparison \eqref{eq:Mass-up}--\eqref{eq:Mass-low}
+at fixed $t,n$ as $m\to\infty$ along the chosen subsequence. In the
+upper bound discard the nonnegative Wilson actions crossing box
+interfaces. The estimates for interface and coarse Haar coordinates
+use only first moments of the scaled plaquette distances and thus
+hold with uniform constants by \eqref{eq:Mass-strip}. For fixed $t,n$
+their moment bounds pass from the limiting state to the limit of
+the finite-volume expectations. The scaled logarithms of the
+interior links at this fixed $t$ have bounded support. The same
+entropy upper semicontinuity and Haar Jacobian bound as in
+\eqref{eq:Mass-boxent} apply. With $P_V$ defined using $Z_{t,m}$,
+this yields
+\[
+ \limsup_{m\to\infty} P_V/V
+ \le n^{-d}\big(H(\nu_{t,n})-\mathbb E_{\nu_{t,n}} H_{B_n}\big)
+       +C(n^{-1}+t n).
+\]
+
+For the lower bound in each box condition the tree Gaussian on
+$\max_e|\alpha_e|\le n$. Its probability is at least
+$1-Cn^d e^{-c n}$ by the Gaussian version of
+\eqref{eq:Mass-tree-moment}. This ensures injectivity of the scaled
+chart and costs at most $C t^2 n$ per link in expected log Jacobian
+relative to $s(t)$, since the Jacobian is smooth and even at zero.
+All moment estimates under this conditioning change by at most
+a constant factor. For completeness, the gauge shift to
+$\alpha^\perp$ in the lower-bound construction can be chosen with
+$\phi$ zero at the root. Its value at a vertex is then the sum of
+$\alpha^\perp$ along the tree path, since the original tree
+coordinates vanish. The uniform Gaussian variance bound on
+$\alpha^\perp$ gives $\|\phi_x\|_{L^4}\le C n$, also under the
+conditioning. By \eqref{eq:Mass-product} the transformed interior
+link chord divided by $t$ differs from $\alpha_e^\perp$ in $L^2$ by
+at most $C t n^2$. This is bounded. The crossing plaquette actions
+therefore have uniformly bounded expectations by the same construction
+of crossing links. The interior energy error is $C t n$ per site
+by \eqref{eq:Mass-product}. Thus the lower bound is
+\[
+ \liminf_{m\to\infty}P_V/V
+ \ge n^{-d}\log Z_{B_n}-C(n^{-1}+t n).
+\]
+The conditioning cost is included here. In both inequalities
+the same estimates hold for the boxes with some sides $n+1$,
+which occupy vanishing volume fraction at fixed $n$.
+Combining gives \eqref{eq:Mass-quant} since $t n\le n^{-1}$.
+
+\subsection{Wilson rectangles}
+
+Let $\Sigma$ be the oriented plaquette filling of $C$ and
+$\mathcal T$ the translations of this rectangle within $B_n$.
+When both sides are at most $n/3$, $|\mathcal T|\ge c_d n^d$.
+Use the function
+\[
+ J(Y)=\left(\frac1{|\mathcal T|}\sum_{x\in\mathcal T}
+          \left|\sum_{p\in x+\Sigma}Y_p\right|^2\right)^{1/2}.
+\]
+As a function of the vector of plaquette entries its Lipschitz
+constant is at most $A/\sqrt{|\mathcal T|}$. This follows by the
+triangle inequality in the space of translates, summing one
+translated copy of the field per plaquette of $\Sigma$.
+The Gaussian concentration argument used after
+\eqref{eq:Mass-rel} shows
+\[
+ \mathbb E_{\gamma_{B_n}}
+ \exp\!\left(c |\mathcal T|(J-\mathbb E_{\gamma_{B_n}}J)^2/A^2\right)
+ \le C
+\]
+for a universal small $c>0$, by integrating the two Gaussian tails.
+The entropy inequality and \eqref{eq:Mass-quant} therefore give
+\[
+ \big|\|J\|_{L^2(\nu_{t,n})}-\|J\|_{L^2(\gamma_{B_n})}\big|
+ \le C A/\sqrt n .
+\]
+Indeed the second moment of the deviation from the Gaussian mean
+is at most $C A^2/n$ under either law.
+
+The same bound compares the box Gaussian and the infinite-volume
+Gaussian. The covariance per color of the latter restricted to
+$B_n$ is the compression of the orthogonal projection onto
+$\mathcal C$. It is a contraction with range in the box curls,
+by exactness on a box. Thus it is dominated by the box curl
+projection. The trace of the difference is
+\[
+ D_{B_n}-\tfrac2d\binom d2(n-1)^2 n^{d-2}=O(n^{d-1}).
+\]
+Here the infinite projection has diagonal $2/d$, by its Fourier
+symbol and coordinate symmetry. Couple the box field to the
+restricted infinite field by adding independent Gaussian noise of
+this difference covariance. The Lipschitz estimate above gives
+the claimed $L^2$ comparison. In the infinite field the second
+moment of $J$ equals $q\,\mathcal D(C)$. Indeed the projection on
+closed two-forms has symbol that of
+$\mathrm d_1\Delta^{-1}\mathrm d_1^*$, and
+$\mathrm d_1^*\mathbf1_{\Sigma}=J_C$ with the chosen orientation.
+
+Finally apply \eqref{eq:Mass-product} around each translated loop.
+The linear sum is the sum of the $Y_p$ over its filling, and by
+\eqref{eq:Mass-tree-moment} the $L^2$ error is at most $C t P^2 n$.
+Taking the root mean square over the translates and using
+$\|U_C-1\|_{\rm F}^2=2N(1-W(C))$ proves \eqref{eq:Mass-wrate}.
+
+For $d\ge4$ Parseval and $\Delta\le4d I$ give
+$\mathcal D(C)\ge P/(4d)$. For an edge direction $i$ with side
+length $R$ and transverse separation $T$ in direction $j$,
+the squared Fourier current in that direction is
+\[
+ \left|\sum_{l=0}^{R-1}e^{i l k_i}\right|^2 |1-e^{iT k_j}|^2 .
+\]
+Bound the second factor by $4$, omit the $i$th summand of the
+denominator in $\mathcal D(C)$, and integrate first in $k_i$.
+The result is at most $4 R$ times the origin Green function of the
+$(d-1)$-dimensional lattice, finite for $d\ge4$. Adding the other
+direction proves $\mathcal D(C)\le C_d P$. In fact when both sides
+tend to infinity, $\mathcal D(C)/P$ tends to that origin Green
+function. To see this, the family of reciprocal denominators as
+$k_i$ varies is compact in $L^1$ of the transverse momenta by
+dominated convergence. The cosine term from $|1-e^{iT k_j}|^2$
+therefore integrates to zero uniformly in $k_i$, by the
+Riemann--Lebesgue lemma and a finite net. The remaining integral
+in $k_i$ divided by $R$ uses the Fej\'er kernel and evaluates the
+continuous transverse integral at $k_i=0$ in the limit.
+
+Since $A\le P^2/16$, the relative error in
+\eqref{eq:Mass-wrate} is at most $C P^{3/2}/\sqrt n$ for the
+square roots. In $d=3$ the bounds
+$P/(4d)\le\mathcal D(C)\le A$ suffice here, the second by the
+norm of the projection applied to the filling. Thus
+$t^2\mathcal D(C)\to0$ on the stated window in all $d\ge3$.
+This proves \eqref{eq:Mass-wasympt}. In $d\ge4$ it also gives
+$\mu_t(W(C))\ge \exp(-C t^2 P)$ whenever both sides are at most
+$k=\lfloor c_0 n^{1/3}\rfloor$, with small fixed $c_0>0$.
+
+We give the extension to arbitrary sides explicitly. For a fixed
+width $R$, set $w_T=\mu_t(W(R,T))$. Then $w_T\ge0$,
+$w_0=1$ and $w_T^2\le w_{T-1}w_{T+1}$. On a finite torus use
+the temporal kernel $K_0$ from the strip argument, with $P_{\rm g}$
+the projection averaging \emph{all} spatial gauges. Write $O_{ab}$
+for multiplication by an entry of the length-$R$ spatial path.
+With the time gauge seam outside the rectangle, the expectation
+for $0\le T<m$ is
+\[
+ \frac{\sum_{a,b}\operatorname{Tr}
+ (P_{\rm g} K_0^{m-T} O_{ab} K_0^T O_{ab}^*)}
+ {N\operatorname{Tr}(P_{\rm g} K_0^m)} .
+\]
+In a joint eigenbasis of $K_0,P_{\rm g}$ the numerator is a
+nonnegative sum of terms
+$\lambda_i^{m-T}\lambda_j^T |(O_{ab})_{ij}|^2$ with the first
+index in the gauge-invariant subspace. This proves the inequality
+by Cauchy--Schwarz, and it passes to periodic limits. In particular
+if $w_k>0$ then $w_T\ge w_k^{T/k}$ for $T\ge k$ by convexity of
+the logarithm. Positivity on either side of a positive entry
+follows from the same inequality. Applying this first to the length
+and then to the width proves the lower bound of
+\eqref{eq:Mass-allrect}. When both sides exceed $k$ the exponent
+cost is at most $C t^2 RT/k$. When only one does, the cost is at
+most $C t^2$ times the longer side.
+
+For the upper bound select at least $P/(6(d-1)+1)$ edges of the
+rectangle with no plaquette containing two of them, by greedy
+selection. Conditional on all the other links these edges are
+independent. For any one selected link its conditional density is
+proportional to $\exp(t^{-2}\operatorname{ReTr}(U H))$, with
+$\|H\|_{\rm op}\le2(d-1)$ from the adjacent staples. The conditional
+mean matrix has norm at most $1-c t^2$. Indeed for unit vectors
+$v,w$ average along the left circle that multiplies $v$ by
+$e^{i\theta}$, an orthogonal companion by $e^{-i\theta}$ and fixes
+the complement. On each orbit the angle density is proportional to
+$\exp(\kappa\cos(\theta-\theta_0))$ for some $0\le\kappa\le C_d/t^2$.
+The mean phase has modulus at most $1-c/(1+\kappa)$. After centering
+the angle its mean is real nonnegative, and the expected
+$1-\cos\theta$ is bounded below by integrating on
+$[(1+\kappa)^{-1/2},2(1+\kappa)^{-1/2}]$ and using
+$\int_{-\pi}^{\pi}e^{\kappa(\cos\theta-1)}d\theta\le C/\sqrt{1+\kappa}$.
+This bounds $|v^*\mathbb E(U\mid\text{other links})w|$ as required.
+The same holds for inverses. The product of the norms bounds the
+absolute normalized trace. This finishes \eqref{eq:Mass-allrect}.
+
+\subsection{A quantitative physical gap bound from integration by parts}
+
+We prove \eqref{eq:Mass-rate} separately. A cancellation in the test
+functions allows the use of potentials with a summable derivative
+bound. Throughout this argument $t$ is fixed and the state is an
+infinite-volume periodic limit. All link-differentiation identities
+below hold first for a fixed finite set of links in a large torus
+and then in the limit.
+
+For every $x\in\mathbb Z^d$ let $\pi_x$ be the coordinate path from
+the origin to $x$, taking time first and allowing signed steps.
+Write $g_x=U_{\pi_x}$ and $\widehat U_{xy}=g_x U_{xy}g_y^{-1}$.
+Let $\Pi$ be orthogonal projection from complex matrices onto the
+real Lie algebra $\mathfrak g$ with the real Frobenius pairing.
+This time we use the smooth curvature
+\[
+ \mathcal F_p=t^{-1}\Pi(g_x U_p g_x^{-1}-1),\qquad p=(x,i,j).
+\]
+For a cell $z$ write $w_z=(1+|x_z|_1)^{1/2}$ using its lower corner.
+This weight is comparable on adjacent cells. The strip estimate and
+the same path interchange as for \eqref{eq:Mass-tree-moment} give
+\begin{equation}
+ \|\widehat U_e-1\|_{L^k}\le C_k t w_e,\qquad
+ \|\mathcal F_p\|_{L^k}\le C_k .
+ \label{eq:Mass-radial}
+\end{equation}
+The norms inside these moment bounds are Frobenius norms.
+On three-cells the approximate cube identity takes the form
+\begin{equation}
+ \mathbb E |(\mathrm d_2\mathcal F)_z|\le C t w_z
+ \quad\text{for each elementary three-cell }z.
+ \label{eq:Mass-cube}
+\end{equation}
+Indeed, in a tree gauge inside just this cube every link has chord
+length $O(t)$ in $L^2$, since the corresponding loop uses finitely
+many plaquettes. The projected scaled plaquette products differ from
+the ordinary linear curl of the projected scaled link differences
+by $O(t)$ in $L^1$. To see this expand a four-factor product to
+first order and bound the remainder by a constant times the sum
+of the squared chord lengths. Inverses have exactly opposite skew
+parts. The linear curl has zero coboundary. The frame change from
+the radial gauge to this cube gauge at each cube vertex uses a
+bounded number of radial-gauge links, so its chord length in $L^2$
+is at most $C t w_z$. Multiplying this by the $L^2$ bound on
+$\mathcal F_p$ proves \eqref{eq:Mass-cube}.
+
+For an ordinary scalar one-form $h$ of finite support and a unit
+$\xi\in\mathfrak g$, define a vector field $D_h$ on the link variables
+as follows. Orient each geometric link $e=(u,v)$ outwards,
+$|u|_1<|v|_1$, and use the signed value $h_{uv}$ in this direction.
+Vary it by left multiplication in direction
+$t h_{uv} g_u^{-1}\xi g_u$. The direction is independent of this
+link since $\pi_u$ never uses it. Thus $D_h$ has zero product Haar
+divergence. Let $S_t$ denote the Wilson action with coefficient
+$t^{-2}$, differentiating just the finitely many terms meeting the
+support. The derivative satisfies
+\begin{align}
+ \mathbb E\left|D_h S_t-\sum_p(\mathrm d_1 h)_p
+                     \langle \xi,\mathcal F_p\rangle\right|
+ &\le C t\sum_e w_e |h_e|,\label{eq:Mass-actiondiff}\\
+ \mathbb E\left|D_h\mathcal F_p-(\mathrm d_1 h)_p\,\xi\right|
+ &\le C t\left(w_p\sum_{e\in\partial p}|h_e|
+                   +\sum_{e\in\pi_x}|h_e|\right).
+ \label{eq:Mass-curvdiff}
+\end{align}
+To verify the first bound, hold the frames fixed at the configuration
+being differentiated. In those frames the inserted generator at the
+outward tail is $\xi$. Cyclically rotate the plaquette product to the
+insertion point. The corresponding derivative of
+$t^{-2}(N-\operatorname{ReTr}U_p)$ is the oriented coefficient
+$h_{uv}$ times the pairing of $\xi$ with the scaled projected
+plaquette at that point. Moving the base point back uses at most
+four radial-gauge links. The error in the pairing has expected size
+at most $C t w_p$ by \eqref{eq:Mass-radial} and Cauchy--Schwarz.
+For \eqref{eq:Mass-curvdiff} the derivative with fixed frames is
+an oriented sum of products with one generator inserted. Replacing
+all surrounding link factors by identities costs at most the first
+term on the right by telescoping. Differentiating $g_x$ and
+$g_x^{-1}$ contributes a commutator with $\mathcal F_p$. The norm
+of the infinitesimal frame rotation is at most
+$t\sum_{e\in\pi_x}|h_e|$. This gives the second term.
+In particular
+$\mathbb E D_h\Phi=\mathbb E(\Phi D_h S_t)$ for any smooth
+bounded local test $\Phi$. These identities and estimates extend
+to $\sum_e w_e |h_e|<\infty$ by truncation. The action derivative
+is interpreted as an absolutely convergent $L^1$ sum and the local
+test derivative uses finitely many links.
+
+\paragraph{Test forms and potentials.}
+For an integer $r\ge1$ let $b^0$ be a scalar two-form supported
+in orientation $1,2$ with coefficients
+$r^{-d/2}\mathbf 1_{\{0,\ldots,r-1\}^d}(x)$. For a form let $\tau_u$
+shift its support forward by $u$ in time. Define
+\[
+ b=(1-\tau_r)^3 b^0,\qquad b_1=b,\qquad
+ b_2=\tau_{s r} b,\qquad s\in\{12,24\}.
+\]
+For either $b_i$ write
+\[
+ h_i=\mathrm d_1^*\Delta^{-1} b_i,\qquad
+ k_i=\mathrm d_2\Delta^{-1} b_i .
+\]
+The Fourier identity for the cubical Laplacian gives
+\begin{equation}
+ b_i=\mathrm d_1 h_i+\mathrm d_2^* k_i,\qquad
+ \mathrm d_1h_i=\mathcal P b_i ,
+ \label{eq:Mass-hodge}
+\end{equation}
+where $\mathcal P$ is the orthogonal projection onto closed
+two-forms. Uniformly in $r$,
+\begin{equation}
+ \|h_i\|_\infty+\|k_i\|_\infty\le C r^{1-d/2},\qquad
+ \sum_e w_e|h_i(e)|+\sum_z w_z|k_i(z)|
+       \le C r^{d/2+3/2}.
+ \label{eq:Mass-potential}
+\end{equation}
+Here is a proof of the kernel estimates. An $l$th-order coordinate
+difference of the inverse Laplacian kernel, with $l=1,4$, is bounded
+by $C_l(1+|x|)^{2-d-l}$. Split its Fourier multiplier smoothly into
+dyadic annuli $|k|\asymp a\le1$ and a smooth part away from zero.
+On an annulus its derivatives of order $j$ are $O(a^{l-2-j})$
+by the formula for the Laplacian symbol. Integrating by parts
+$M_0$ times in a largest coordinate gives a Fourier coefficient
+bound $C_{M_0}a^{d+l-2}(1+a|x|)^{-M_0}$. Summation with
+$M_0>d+l$ proves the assertion. Convolution with the first
+difference over the cubes gives the supremum bound in
+\eqref{eq:Mass-potential}. For $|x|$ larger than a fixed large
+multiple of $r$, move the three differences of step $r$ onto
+the kernel and telescope each into $r$ one-step differences.
+The result is bounded by $C r^{d/2+3}|x|^{-d-2}$. Summing with
+weight $(1+|x|)^{1/2}$ there and using the supremum bound in
+the remaining ball proves \eqref{eq:Mass-potential}.
+
+\paragraph{Gaussian comparison.}
+Set $X_i=\sum_p b_i(p)\mathcal F_p$ and
+$\Sigma_{ij}=\langle \mathcal P b_i,b_j\rangle$.
+For a smooth bounded test $\phi$ on $\mathfrak g^2$ with bounded
+first derivatives, the preceding estimates imply
+\begin{equation}
+ \left|\mathbb E\langle \xi,X_i\rangle\phi(X)
+ -\sum_{j=1}^2\Sigma_{ij}\,\mathbb E\partial_{j,\xi}\phi(X)\right|
+ \le C t r^{d/2+3/2}
+       \big(\|\phi\|_\infty+\|\nabla\phi\|_\infty\big).
+ \label{eq:Mass-Stein}
+\end{equation}
+Indeed the $\mathrm d_2^* k_i$ term in \eqref{eq:Mass-hodge}
+is bounded in $L^1$ after pairing with $\mathcal F$ by
+\eqref{eq:Mass-cube} and \eqref{eq:Mass-potential}. For the
+remaining term use \eqref{eq:Mass-actiondiff} and integration by
+parts. By \eqref{eq:Mass-curvdiff} the error in replacing
+$D_{h_i} X_j$ by $\Sigma_{ij}\xi$ is at most
+\[
+ C t\sum_p |b_j(p)|(\sqrt r+r)\|h_i\|_\infty\le C t r^2
+\]
+in $L^1$, since the supports are within distance $C r$ of
+the origin. This proves \eqref{eq:Mass-Stein}.
+
+For $\zeta\in\mathfrak g^2$, apply \eqref{eq:Mass-Stein} to
+$\phi(X)=e^{i u\langle\zeta,X\rangle}$ and sum in orthonormal
+color coordinates. The characteristic function
+$g(u)=\mathbb E e^{i u\langle\zeta,X\rangle}$ has $g(0)=1$ and
+\[
+ |g'(u)+u\langle\zeta,(\Sigma\otimes I_q)\zeta\rangle g(u)|
+ \le C t r^{d/2+3/2}|\zeta|(1+|\zeta|),
+ \qquad 0\le u\le1 .
+\]
+Put $a=\langle\zeta,(\Sigma\otimes I_q)\zeta\rangle\ge0$ and
+$R(u)=g'(u)+ua g(u)$. The absolute error in the characteristic
+function is bounded by the preceding right side since
+\[
+ |g(1)-e^{-a/2}|=\left|\int_0^1
+        e^{-a(1-v^2)/2}R(v)\,dv\right|\le\sup_{0\le v\le1}|R(v)|.
+\]
+Integrating against the Gaussian Fourier transform of
+$\exp(-|X_1|^2-|X_2|^2)$ gives an error at most $C t r^{d/2+3/2}$
+for this expectation.
+
+\paragraph{A signal at time of order $r$.}
+The variance $\Sigma_{11}=\Sigma_{22}$ is at most $\|b\|^2=20$.
+The off-diagonal entry $\rho(s)=\Sigma_{12}$ is negative, and
+\begin{equation}
+ |\rho(12)|-|\rho(24)|\ge c_d>0
+ \label{eq:Mass-signed}
+\end{equation}
+uniformly in $r$. In fact, using the temporal Fourier coefficients
+in \eqref{eq:Mass-rho}, this entry is
+\begin{align*}
+ r^{-d}\int_{[-\pi,\pi]^{d-1}}
+ &\left|\prod_{j=1}^{d-1}\sum_{l=0}^{r-1} e^{i k_j l}\right|^2
+ \frac{\theta_1^2+\theta_2^2}{2\sinh E}
+ \sum_{u,v=0}^{r-1} e^{-E(s r+u-v)}
+ \\[-2pt]
+ &\hspace{15mm}{}\cdot(1-e^{-rE})^3(1-e^{rE})^3
+ \frac{d^{d-1}k}{(2\pi)^{d-1}} .
+\end{align*}
+All the temporal separations have the same sign. The product of
+the last two factors from the differences is negative. For the
+difference of magnitudes in \eqref{eq:Mass-signed}, insert the
+factor $1-e^{-12rE}$ into the absolute integrand at $s=12$.
+Restrict to $k_j\in[b'/r,2b'/r]$ for every spatial $j$, with
+small fixed $b'>0$. The integral on this set is bounded below
+by a positive constant, by the same powers as in
+\eqref{eq:Mass-strict}. This proves \eqref{eq:Mass-signed}.
+
+Let $P_r=\exp(-|X_1|^2)$. It is gauge invariant and supported
+in times $0$ through $4r-1$. The second factor $\exp(-|X_2|^2)$
+is exactly $\tau_{s r}P_r$, because the paths take the time
+coordinate first. The common initial transport to $sr e_0$
+only conjugates the whole sum. The same Gaussian determinant
+formula as in \eqref{eq:Mass-diff}, now with the squared negative
+covariances of \eqref{eq:Mass-signed}, gives
+\[
+ \mu_t(P_r\,\tau_{12r}P_r)-\mu_t(P_r\,\tau_{24r}P_r)
+ \ge c_{d,N}-C_{d,N}t r^{d/2+3/2}
+\]
+with $c_{d,N}>0$. Take $r=\lfloor c_* t^{-2/(d+3)}\rfloor$
+with fixed sufficiently small $c_*>0$. The right side stays
+bounded away from zero. Equation \eqref{eq:Mass-OS}, with
+slab radius $4r$ and separation $12r$, gives
+$m_{\rm phys}(\mu_t)\le C/r$. This proves \eqref{eq:Mass-rate}
+and completes the proof of Theorem~\ref{thm:Mass-meso}.
+
+\section{The leading static potential at fixed separation}
+\label{sec:Vstatic}
+
+This section takes the length of a rectangle to infinity
+\emph{before} sending $t$ to zero. It uses the strip bound
+\eqref{eq:Mass-dom} and the fixed-loop limit in
+Theorem~\ref{thm:Mass-meso}. It needs no multiscale hypothesis.
+
+Let $\pi$ be a fixed nontrivial irreducible unitary
+representation on $E$, with normalized trace $\operatorname{tr}_E$.
+For an orthonormal Hilbert--Schmidt basis $(T_a)$ of the Lie
+algebra put $-\sum_a d\pi(T_a)^2=C_\pi I_E$. The scalar exists
+by invariance and irreducibility. Write $w_{\pi,t}(R,T)$ for the
+expectation of the normalized character of the rectangle,
+$\phi_{\pi,t}=-\log w_{\pi,t}$, and define, for $s\ge2$,
+\[
+ A_s(R)=\int_{[-\pi,\pi]^s}
+  \frac{1-\cos(R k_1)}{\sum_{i=1}^s4\sin^2(k_i/2)}
+                      \,\frac{d^s k}{(2\pi)^s}.
+\]
+This is finite even for $s=2$. For $s\ge3$ it is
+$G_s(0)-G_s(Re_1)$ for the Green kernel of the positive lattice
+Laplacian.
+
+\begin{theorem}\label{thm:stat}
+In every $d\ge3$, for all sufficiently small positive $t$,
+the rectangular expectations are strictly positive. In any
+periodic limit the static potential
+\[
+ v_{\pi,t}(R)=\lim_{T\to\infty}\frac{\phi_{\pi,t}(R,T)}{T}
+            =\inf_{T\ge1}\frac{\phi_{\pi,t}(R,T)}{T}
+\]
+exists and satisfies, at each fixed $R\ge1$,
+\begin{equation}
+ \lim_{t\downarrow0}t^{-2}v_{\pi,t}(R)=C_\pi A_{d-1}(R)
+ \label{eq:Vfixed}
+\end{equation}
+uniformly in the choice of periodic limit.
+\end{theorem}
+
+\begin{proof}
+The transfer argument of Section~\ref{sec:Mass-meso} applies with
+the entries of $\pi$ in place of defining matrix elements and
+$\dim E$ in place of $N$. The unit plaquette tends to the identity
+in probability by \eqref{eq:Mass-strip}. Thus $w_{\pi,t}(1,1)>0$
+uniformly for small $t$. Separate log convexity propagates strict
+positivity and gives the infimum formula by concavity from zero.
+The fixed-loop limit for any rectangle $C$ is
+\begin{equation}
+ \lim_{t\downarrow0}t^{-2}\phi_{\pi,t}(R,T)
+     =\tfrac12 C_\pi\mathcal D(C).
+ \label{eq:Vloop}
+\end{equation}
+Indeed $-\operatorname{tr}_E d\pi(X)^2=(C_\pi/q)|X|^2$ by
+simplicity and summation over the basis. The difference between
+$1-\operatorname{Re}\operatorname{tr}_E\pi(g)$ and
+$(NC_\pi/q)(1-N^{-1}\operatorname{ReTr} g)$ is bounded by
+$C_\pi' |g|^4$, by evenness, Taylor expansion and compactness.
+The fixed filling and \eqref{eq:Mass-strip} give fourth moment
+$O_C(t^4)$. Now use \eqref{eq:Mass-wasympt}.
+
+The infimum and \eqref{eq:Vloop} give the desired limit superior.
+In fact $\mathcal D(C_{R,T})/T\to 2A_{d-1}(R)$ at fixed $R$.
+The two short sides have bounded contribution by transience in
+$d\ge3$. For the long sides the squared longitudinal sum divided
+by $T$ is a Fej\'er kernel. After integration in spatial momentum,
+the remaining function of time momentum is continuous by the
+integrable majorant
+$|1-e^{iR k_1}|^2/(\sum_{i=1}^{d-1}4\sin^2(k_i/2))$.
+Evaluation at time momentum zero gives the claim.
+
+\paragraph{Simultaneous control of plaquettes.}
+For any finite set $\mathscr P$ of distinct unoriented plaquettes,
+and each $b>0$, the strip bound implies
+\begin{equation}
+ \mathbb E\exp\left(b t^2\sum_{p\in\mathscr P}|U_p|\right)
+ \le \exp(C_b t^3|\mathscr P|)
+ \label{eq:Vmom}
+\end{equation}
+for small $t$, with no dependence on the size or position of
+$\mathscr P$. Partition it into at most $d$ classes by choosing
+one of the two directions to be time. In one class of size $n$
+let $Z$ comprise the spatial increments in the corresponding time
+gauge, using a single slab containing the whole class. They are
+distinct increments, and each norm is the chord length for the
+associated plaquette. Integrate \eqref{eq:Mass-dom} in the test
+vector $\sqrt{2s}\,g$, with $g$ a standard real Gaussian of
+dimension $2N^2 n$. This gives
+\[
+ \mathbb E e^{s\|Z\|^2}\le(1-2st^2)^{-N^2 n}
+ \qquad(0\le 2st^2<1).
+\]
+Use $b t^2 x\le b t^3/2+bt x^2/2$ for $x\ge0$, comparability
+of chord and geodesic distances, and H\"older's inequality
+across the classes. This uses $s=O_b(t)$ and proves
+\eqref{eq:Vmom}.
+
+
+\paragraph{An information bound in a finite spatial cube.}
+Let $Q$ be a finite cube in $\mathbb Z^{d-1}$ with $u=0$ and
+$v=Re_1$ in its interior. Condition on the sigma field $\mathcal F$
+of all links except the time links $A_{z,n}$ from $(z,n)$ to
+$(z,n+1)$ for $z\in Q$, $0\le n<T$. The arrays at distinct
+steps are independent under this conditioning, since a plaquette
+involves time links from only one step. Write $\mathbb E_*$ for
+conditional expectation. At a fixed step suppress $n$ and write
+$U_{xy},V_{xy}$ for the lower and upper spatial links. The
+conditional log density relative to product Haar is
+\[
+ \log\rho=\mathrm{const}+t^{-2}
+  \sum_{\substack{x\sim y\\ \{x,y\}\cap Q\ne\varnothing}}
+       \operatorname{ReTr} W_{xy},\qquad
+ W_{xy}=A_x V_{xy} A_y^{-1}U_{xy}^{-1}.
+\]
+Choose one orientation per spatial bond. Time links outside $Q$
+are fixed.
+
+Use a tree gauge in $Q$ on the lower slice alone. At this step
+this is a deterministic left translation of the array, conditional
+on $\mathcal F$. Each internal lower spatial link in this gauge
+has distance at most $C_Q\sum_p |U_p|$ from identity, summing
+the spatial plaquettes of $Q$ on the lower slice. This follows
+by filling its tree loop in $Q$. Let $\mathscr P_n$ include these
+spatial plaquettes and all the time plaquettes of this step in
+the displayed density, and put
+\[
+ B_n=\mathbb E_*\sum_{p\in\mathscr P_n}|U_p|.
+\]
+The sets are disjoint over the time steps.
+
+For a Lie algebra field $X$ supported in $Q$ let $\partial_X$
+differentiate $A_z\mapsto e^{\theta X_z}A_z$. Put
+$S_X=\partial_X\log\rho$. Haar integration by parts gives
+$\mathbb E_* S_X=0$ and
+$\mathbb E_* S_X^2=-\mathbb E_*\partial_X^2\log\rho$.
+For one bond put $B=\operatorname{Ad}(U_{xy})X_y$, so that
+$W(\theta)=e^{\theta X_x}W e^{-\theta B}$. The negative second
+trace derivative equals
+\[
+ -\operatorname{ReTr}\left(((X_x-B)^2+[X_x,B]) W\right).
+\]
+The squared term contributes at most $|X_x-B|^2$ by unitarity
+and positive semidefiniteness of $-(X_x-B)^2$. In the commutator
+term replace $W$ by $W-I$. On an internal bond the sum is thus
+at most
+\[
+ |X_x-X_y|^2+C(|U_{xy}|+|W|)(|X_x|^2+|X_y|^2).
+\]
+When one field is zero the first term alone suffices, including
+at boundary bonds. With $\Delta_Q$ the positive spatial Laplacian
+with zero exterior values, we obtain
+\begin{equation}
+ \mathbb E_* S_X^2\le t^{-2}
+     (1+C_Q B_n)\langle X,\Delta_Q X\rangle ,
+ \label{eq:Vscore}
+\end{equation}
+using the positive smallest eigenvalue on this fixed cube.
+The norm in site and colour coordinates here uses counting
+measure.
+
+\paragraph{Contraction of a pair of time links.}
+On $\mathcal H=\operatorname{End}(E)$ with inner product
+$\langle B,D\rangle=\operatorname{tr}_E(B^*D)$, put
+\[
+ \mathcal U_n D=\pi(A_{v,n})D\pi(A_{u,n})^*,\qquad
+ M_n=\mathbb E_*\mathcal U_n .
+\]
+The preceding tree gauge changes the mean operator by a left
+composition with a unitary and preserves its norm. Use this
+gauge to bound each step separately. For a unit vector $D$
+put $Y=\mathcal U_n D$, $m_0=\mathbb E_*Y$. Define
+$\rho_v(H)m_0=d\pi(H)m_0$ and $\rho_u(H)m_0=-m_0 d\pi(H)$.
+Then
+\[
+ \mathbb E_*[(Y-m_0) S_X]
+     =-\rho_v(X_v)m_0-\rho_u(X_u)m_0
+\]
+by Haar integration by parts. In each real orthonormal coordinate
+of $\mathcal H$ apply Cauchy--Schwarz and \eqref{eq:Vscore} and
+take the supremum over $X\ne0$. The squared dual norm of a linear
+form with coefficient vector $l$ for the Dirichlet form is
+$\langle l,\Delta_Q^{-1}l\rangle$, with the inverse acting
+componentwise. Summing the coordinate variance bounds gives,
+with $G_Q=\Delta_Q^{-1}$,
+\[
+ 1-\|m_0\|^2\ge \frac{t^2}{1+C_QB_n}
+  \sum_{z,z'\in\{u,v\}} G_Q(z,z')
+   \sum_a \operatorname{Re}\langle\rho_z(T_a)m_0,
+                                     \rho_{z'}(T_a)m_0\rangle .
+\]
+Each diagonal colour sum equals $C_\pi\|m_0\|^2$. The cross
+sums are at least $-C_\pi\|m_0\|^2$ by Cauchy--Schwarz.
+$G_Q$ has nonnegative entries by the killed walk expansion.
+Set $D_{Q,R}=G_Q(u,u)+G_Q(v,v)-2G_Q(u,v)$. Taking the supremum
+over unit $D$ yields
+\[
+ \|M_n\|\le
+ \left(1+\frac{C_\pi t^2 D_{Q,R}}{1+C_QB_n}\right)^{-1/2}
+ \le \exp\left(-\tfrac12\log(1+C_\pi t^2 D_{Q,R})
+                              +C'_Q t^2 B_n\right),
+\]
+using $\log(1+x)-\log(1+x/(1+y))\le xy$ for nonnegative $x,y$.
+
+
+Return to the original frames. If $U_0,U_T$ are the endpoint
+spatial path products from $u$ to $v$, the conditional loop
+expectation is
+\[
+ \langle\pi(U_0)^*,\,M_0\cdots M_{T-1}\pi(U_T)^*\rangle
+\]
+by conditional independence. Both endpoint vectors have norm
+one. Conditional Jensen with the common $\mathcal F$, followed
+by \eqref{eq:Vmom} on the union of the $\mathscr P_n$, now gives
+\[
+ |w_{\pi,t}(R,T)|\le
+ \exp\left(-\tfrac T2\log(1+C_\pi t^2D_{Q,R})+C_Q''t^3 T\right).
+\]
+The constants depend only on $Q,d,N,\pi$. By the infimum formula,
+\[
+ \liminf_{t\downarrow0}t^{-2}v_{\pi,t}(R)\ge C_\pi D_{Q,R}/2.
+\]
+
+Finally, for $\ell=\mathbf1_u-\mathbf1_v$, the numbers
+$D_{Q,R}$ increase on exhaustion to $2A_{d-1}(R)$. Indeed
+$D_{Q,R}$ is the supremum of
+$|\langle\ell,h\rangle|^2/\langle h,\Delta h\rangle$
+over nonzero scalar $h$ supported in $Q$. The supremum over
+all finite supports is
+$\int |\widehat\ell|^2/\widehat\Delta$ with normalized spatial
+Fourier measure. Cauchy--Schwarz gives the upper bound. For
+equality cut off $\widehat\ell/\widehat\Delta$ away from the
+origin, approximate by trigonometric polynomials in $L^2$
+and then remove the cutoff. The last step uses the integrability
+of $|\widehat\ell|^2/\widehat\Delta$. This proves the claimed
+lower bound also when the spatial dimension is two. All limits
+were uniform over periodic states at the given $t$.
+\end{proof}
+
+\subsection{A consequence if the bounded-aspect estimate holds}
+
+We isolate the one place in this note where an additional hypothesis
+about the phase is useful. Assume $d\ge5$ and assume, for the states
+under consideration, the bounded-aspect conclusion proposed in the
+phase manuscript. More precisely suppose that for every fixed
+$M<\infty$, uniformly for small $t$ and $R\le T\le MR$,
+\[
+ \phi_{\pi,t}(R,T)=2(R+T)\tau_\pi(t)+O_M(t^2).
+\]
+This already implies $t^{-2}\tau_\pi(t)\to C_\pi G_{d-1}(0)/2$.
+Indeed, divide the estimate for a square by $4Rt^2$ and apply
+\eqref{eq:Vloop} as $t\downarrow0$ at fixed $R$. The error is
+$O(1/R)$, and $\mathcal D(C_{R,R})/(4R)\to G_{d-1}(0)$ by
+Section~\ref{sec:Mass-meso}. Let $R\to\infty$.
+
+Then the fixed-loop leading term actually holds uniformly after
+division by perimeter, and the static limit holds uniformly in $R$,
+\begin{align*}
+ &\lim_{t\downarrow0}\ \sup_{R,T\ge1}
+ \frac{|t^{-2}\phi_{\pi,t}(R,T)-(C_\pi/2)\mathcal D(C_{R,T})|}
+      {2(R+T)}=0,\\
+ &\lim_{t\downarrow0}\ \sup_{R\ge1}
+ |t^{-2}v_{\pi,t}(R)-C_\pi A_{d-1}(R)|=0 .
+\end{align*}
+
+To verify the first limit, take any sequence, exchange axes
+to get $R\le T$, and pass to subsequences. For both sides bounded
+use \eqref{eq:Vloop}. At fixed $R$ and $T\to\infty$, squeeze
+$\phi_{\pi,t}(R,T)/T$ between $v_{\pi,t}(R)$ and
+$\phi_{\pi,t}(R,T_0)/T_0$ for any fixed $T_0\le T$.
+Use \eqref{eq:Vfixed} and \eqref{eq:Vloop}, taking $T_0\to\infty$
+last. If $R\to\infty$, then $\mathcal D(C_{R,T})/P\to G_{d-1}(0)$
+as proved in Section~\ref{sec:Mass-meso}. For bounded aspect
+ratios the new hypothesis gives the result immediately.
+When $T/R\to\infty$, fix integers $R_0,M\ge1$. Eventually
+\[
+ v_{\pi,t}(R_0)\le v_{\pi,t}(R)\le\phi_{\pi,t}(R,T)/T
+                 \le\phi_{\pi,t}(R,MR)/(MR),
+\]
+by monotonicity in $R$ and concavity in $T$. Divide by $t^2$,
+take the sequence limits and then let $R_0,M\to\infty$.
+Here $G_{d-1}(R_0 e_1)\to0$ by integrability of its multiplier.
+This proves the first uniform limit in all cases. Taking
+$T\to\infty$ in that estimate at each fixed $R$ gives the second.
+
+\end{document}
