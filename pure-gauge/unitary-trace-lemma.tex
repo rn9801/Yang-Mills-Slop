@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype}
+
+\newtheorem*{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Arg}{Arg}
+\newcommand{\opnorm}[1]{\lVert #1\rVert_{\mathrm{op}}}
+\pagestyle{empty}
+
+\begin{document}
+\begin{center}
+  \Large\bfseries A trace identity for short loops in \(\mathrm{U}(N)\)
+\end{center}
+
+\begin{lemma}
+Let $X_1,\ldots,X_m$ be Hermitian $N\times N$ matrices. If
+\[
+  e^{iX_1}\cdots e^{iX_m}=I
+  \qquad\text{and}\qquad
+  \sum_{j=1}^m \opnorm{X_j}<2\pi,
+  \qquad\text{then}\qquad
+  \sum_{j=1}^m \Tr X_j=0.
+\]
+\end{lemma}
+
+Taking determinants shows that $\sum_j\Tr X_j$ is a multiple of $2\pi$.
+The difficulty is to rule out a nonzero multiple. The direct estimate
+$|\Tr X_j|\le N\opnorm{X_j}$ loses a factor of $N$. We can avoid this
+loss by following a single unit vector around the loop.
+
+\begin{proof}
+Put $U_0=I$ and $U_j=e^{iX_1}\cdots e^{iX_j}$. Join each $U_{j-1}$ to
+$U_j$ by the arc
+\[
+  \gamma_j(t)=U_{j-1}e^{itX_j},\qquad 0\le t\le 1.
+\]
+Since $U_m=U_0$, these arcs form a loop $\gamma$. On the $j$th arc,
+$\gamma_j'(t)=\gamma_j(t)iX_j$. Unitary multiplication preserves the
+operator norm, so the length of the loop is
+\[
+  L(\gamma)=\sum_{j=1}^m\int_0^1\opnorm{\gamma_j'(t)}\,dt
+           =\sum_{j=1}^m\opnorm{X_j}<2\pi.
+\]
+
+\noindent\emph{No matrix on the loop has eigenvalue $-1$.}
+Otherwise, choose a unit vector $v$ with $Uv=-v$ at such a matrix $U$.
+Keeping $v$ fixed, follow $\gamma v$ on the unit sphere of
+$\mathbb C^N\simeq\mathbb R^{2N}$. This curve goes from $v$ to $-v$ and
+back to $v$. Each trip between antipodes has length at least $\pi$, the
+length of a great semicircle. Yet $\|\gamma_j'(t)v\|\le
+\opnorm{\gamma_j'(t)}$ on each arc, so the whole trip has length less
+than $2\pi$, a contradiction.
+
+\medskip
+\noindent\emph{Measure the phase along the loop.}
+For a unitary matrix $U$ without eigenvalue $-1$, let
+\[
+  \Phi(U)=\sum_{k=1}^N \Arg\lambda_k(U),
+  \qquad -\pi<\Arg\lambda_k(U)<\pi,
+\]
+where eigenvalues are counted with multiplicity. The eigenvalues vary
+continuously as an unordered collection, and none crosses the cut at
+$-1$. Thus $\Phi$ is continuous along the loop. It satisfies
+$e^{i\Phi(U)}=\det U$, although $\Phi(U)$ itself may lie outside
+$(-\pi,\pi)$.
+
+On the $j$th arc, diagonalizing $X_j$ gives
+$\det\gamma_j(t)=\det(U_{j-1})\,e^{it\Tr X_j}$. Consequently,
+\[
+  \Phi(\gamma_j(t))-\Phi(U_{j-1})-t\Tr X_j\in 2\pi\mathbb Z.
+\]
+This difference is continuous and vanishes at $t=0$, so it vanishes
+throughout the arc. Setting $t=1$ and summing gives
+\[
+  \sum_{j=1}^m\Tr X_j
+  =\sum_{j=1}^m\bigl(\Phi(U_j)-\Phi(U_{j-1})\bigr)
+  =\Phi(U_m)-\Phi(U_0)=0. \qedhere
+\]
+\end{proof}
+
+\noindent\textbf{Sharpness.}
+Let $P$ be a rank-one orthogonal projection and take $X_j=(2\pi/m)P$
+for every $j$. The product is $e^{2\pi iP}=I$, while both
+$\sum_j\opnorm{X_j}$ and $\sum_j\Tr X_j$ equal $2\pi$. Geometrically,
+one complex line makes a full turn while its orthogonal complement stays
+fixed.
+
+\end{document}

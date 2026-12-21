@@ -1,0 +1,520 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\newtheorem{proposition}{Proposition}[section]
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Cov}{Cov}
+
+\title{U(N)-Gapless}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Warmup: Maxwell theory in three dimensions}
+\label{sec:maxwell-warmup}
+
+In noncompact lattice Maxwell theory the energy is a sum of squares, one
+for the magnetic flux through each unit square. What couples the fluxes?
+They must all come from the curl of a single vector potential. We will
+see how this constraint alone forces long-range correlations by comparing
+two slabs of vertical magnetic field.
+
+\subsection{From links to fluxes}
+
+We begin on the periodic lattice $\Lambda_L=(\mathbb Z/L\mathbb Z)^3$,
+with coordinate vectors $e_1,e_2,e_3$. The vector potential $A$ is a real
+\emph{1-form}. It assigns a number $A_i(x)$ to the link from $x$ to
+$x+e_i$. Traversing the link backwards reverses the sign. Write
+$\nabla_i u(x)=u(x+e_i)-u(x)$.
+
+The unit square based at $x$ in directions $i<j$ is called a
+\emph{plaquette}. Its flux is the sum of $A$ around its boundary,
+\begin{equation}
+  F_{ij}(x)
+  = A_i(x)+A_j(x+e_i)-A_i(x+e_j)-A_j(x)
+  = \nabla_i A_j(x)-\nabla_j A_i(x).
+  \label{eq:maxwell-curl}
+\end{equation}
+We write $F=dA$ and call $F$ the \emph{field strength}. A field on
+oriented plaquettes is a \emph{2-form}, and one of the form $dA$ is
+\emph{exact}. The oriented sum of a 2-form $B$ over the six faces of a
+cube is
+\[
+  (dB)_{123}=\nabla_1 B_{23}-\nabla_2 B_{13}+\nabla_3 B_{12}.
+\]
+We say that $B$ is \emph{closed} if $dB=0$. Every exact field is closed.
+Indeed, when we add the six boundary sums in \eqref{eq:maxwell-curl},
+each edge of the cube occurs twice with opposite signs. Thus $d^2=0$.
+
+\subsection{The Maxwell measure}
+
+Give link fields and plaquette fields their usual Euclidean inner products,
+counting each link or plaquette once in its positive orientation. For
+$\beta>0$ the Maxwell energy is
+\[
+  H(A)=\frac{\beta}{2}\|dA\|^2
+      =\frac{\beta}{2}\sum_{p} F_p^2 .
+\]
+Adding any $a$ with $da=0$ leaves the flux unchanged. For example, we may
+add the gradient $a_i=\nabla_i u$ of any function on the vertices.
+Integrating $e^{-H(A)}$ along these directions would give infinite mass.
+We therefore choose the unique representative of each flux in
+$V_L=(\ker d)^\perp$. Writing $\lambda_V$ for Lebesgue measure on a
+subspace $V$, we give $A$ the law
+\[
+  d\mu_L(A)=Z_L^{-1}e^{-H(A)}\,d\lambda_{V_L}(A).
+\]
+
+The map $A\mapsto dA$ is now a linear bijection from $V_L$ onto the space
+$\mathcal E_L$ of exact 2-forms. Its Jacobian is constant, so the induced
+law of the flux is
+\[
+  d\nu_L(F)=\widetilde Z_L^{-1}
+  e^{-\beta\|F\|^2/2}\,d\lambda_{\mathcal E_L}(F).
+\]
+In an orthonormal basis of $\mathcal E_L$, the coefficients of $F$ are
+independent centered Gaussians of variance $1/\beta$. We can sample this
+law by drawing independent $N(0,1/\beta)$ variables $\xi_p$ on all
+plaquettes and applying the orthogonal projection $P$ onto $\mathcal E_L$.
+Since $F$ has the law of $P\xi$, its covariance matrix
+$K_L(p,h)=\Cov_{\nu_L}(F_p,F_h)$ satisfies
+\begin{equation}
+  \beta K_L=\beta P\,\mathbb E[\xi\xi^{\mathsf T}]\,P^{\mathsf T}=P^2=P.
+  \label{eq:maxwell-projection}
+\end{equation}
+
+What does this projection do to a magnetic field? In three dimensions
+we can picture any plaquette field $B$ as a vector field by assigning
+each flux to the direction normal to its plaquette. With our orientation
+convention this gives
+\[
+  \mathbf b=(B_{23},-B_{13},B_{12}),\qquad
+  \operatorname{div}\mathbf b
+  =\nabla_1 b_1+\nabla_2 b_2+\nabla_3 b_3=(dB)_{123}.
+\]
+Thus every output of $P$ is divergence-free. As much magnetic flux
+leaves each cube as enters it. In particular, if the field points
+straight up, so that $\mathbf b=(0,0,u)$, the only restriction imposed
+by closedness is $\nabla_3 u=0$. Its strength can vary from side to
+side, but it must stay constant as we move up a vertical line.
+
+\subsection{The response to a shift}
+
+Think of $K_L$ as a map taking a plaquette field $b$ to the field
+$(K_Lb)_p=\sum_h K_L(p,h)b_h$. Equation~\eqref{eq:maxwell-projection}
+gives two identities,
+\begin{equation}
+  dK_L=0,\qquad \beta K_Ld=d.
+  \label{eq:maxwell-identities}
+\end{equation}
+The first holds because every output of $K_L$ is exact, hence closed.
+The second says that $\beta K_L$ preserves every exact input. These are
+precisely the inputs we can produce by shifting the links.
+
+To derive the second identity, called the \emph{Ward identity}, directly
+from the measure, shift $A$ by $t\alpha$ and put $f=d\alpha$. Since
+$d(A+t\alpha)=F+tf$, we have
+\[
+  \left.\frac{d}{dt}\mathbb E_{\nu_L}[(F+tf)_p]\right|_{t=0}=f_p.
+\]
+Alternatively, shift the density. Translation by $tf$ preserves
+$\mathcal E_L$, so changing variables from $F$ to $F+tf$ gives
+\[
+  \mathbb E_{\nu_L}[(F+tf)_p]
+  =\mathbb E_{\nu_L}\!\left[
+    F_p\exp\!\left(\beta t\langle F,f\rangle
+                  -\frac{\beta t^2}{2}\|f\|^2\right)\right].
+\]
+Differentiating at zero and using $\mathbb E_{\nu_L}F=0$ yields
+\[
+  f_p=\beta\sum_h \Cov_{\nu_L}(F_p,F_h)\,f_h
+     =\beta(K_L f)_p .
+\]
+The flux plays two roles. It is the observable whose response we measure
+and also the observable $J$ that couples to the shift through
+$\beta t\langle J,f\rangle$ in the exponent. Thus $J=F$. If we write the
+response as $f+Sf$ to allow for a correction, linearity of the flux
+lets us take $S=0$.
+
+\subsection{Passing to the infinite lattice}
+
+Write $p=(x,I)$ and $h=(y,H)$, where $I,H$ range over the three
+orientations $12,13,23$. Translation invariance makes $K_L(p,h)$ a function
+of $x-y,I,H$. By \eqref{eq:maxwell-projection} each entry is bounded by
+$1/\beta$. Since there are only countably many displacements in
+$\mathbb Z^3$, we may choose a subsequence $L\to\infty$ along which all
+entries converge. Denote the limit by $K_{IH}(x-y)$. This specifies the
+limiting law on every finite set of plaquettes, since the fields are
+centered Gaussian.
+
+For a finitely supported plaquette field $b$, write
+\[
+  (Kb)_I(x)=\sum_{y,H}K_{IH}(x-y)b_H(y).
+\]
+At each fixed $x$, testing \eqref{eq:maxwell-identities} on finitely
+supported fields involves only finitely many entries of $K_L$. Hence
+in every such limit,
+\begin{equation}
+  dK=0,\qquad \beta Kd=d.
+  \label{eq:maxwell-infinite-identities}
+\end{equation}
+
+\subsection{Two slabs of flux}
+
+\begin{proposition}\label{prop:maxwell-long-range}
+The entries of $K$ cannot all be absolutely summable on $\mathbb Z^3$.
+In particular, the flux covariances cannot all decay exponentially.
+\end{proposition}
+
+If $K$ were absolutely summable, changing a bounded input far from the
+origin could have only a small effect on the output there. We will find
+two inputs for which \eqref{eq:maxwell-infinite-identities} forces a
+difference of $1/\beta$ at the origin, no matter how far away the change
+is made.
+
+Start with a uniform vertical field and switch it off outside a slab.
+There are two natural choices. We can put the walls parallel to the
+field, so the field lines run between them, or perpendicular to it,
+so the field lines end at the walls. Only the first choice preserves
+zero divergence.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    x=4.8mm,y=4.1mm,
+    flux/.style={-{Stealth[length=1.25mm,width=1.1mm]},draw=blue!42!black,
+                 line width=.55pt},
+    wall/.style={line width=.65pt},
+    common/.style={fill=blue!10}]
+    % Cross-sections of the two inputs for R=2.
+    \foreach \axis/\offset/\field in {1/0/f,3/7/g} {
+      \begin{scope}[xshift=\offset cm]
+      \fill[common] (-2.5,-2.5) rectangle (2.5,2.5);
+      \foreach \i in {-5,...,5}
+        \foreach \j in {-4,...,4} {
+          \pgfmathtruncatemacro{\distance}{abs(\axis==1 ? \i : \j)}
+          \ifnum\distance<3
+            \draw[flux] (\i,\j-.35) -- (\i,\j+.35);
+          \else
+            \fill[black!45] (\i,\j) circle (.65pt);
+          \fi
+        }
+      \ifnum\axis=1
+        \foreach \i in {-2.5,2.5} \draw[wall] (\i,-4.55) -- (\i,4.55);
+      \else
+        \foreach \j in {-2.5,2.5} \draw[wall] (-5.55,\j) -- (5.55,\j);
+      \fi
+      \node[below] at (0,-4.85) {$\field^{(R)}\quad |x_{\axis}|\le R$};
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{Cross-sections of the two slabs for $R=2$, with $x_1$ horizontal
+    and $x_3$ vertical. Both slabs extend indefinitely in the $x_2$
+    direction. An arrow represents unit $12$-flux and a dot represents
+    zero. The fields agree in the shaded square.}
+  \label{fig:maxwell-slabs}
+\end{figure}
+
+The first field is a curl, so the Ward identity tells us exactly how
+$K$ acts on it. For the second field, symmetry rules out any horizontal
+variation in the response. Closedness then forces any vertical flux in
+the response to persist at every height, even far outside the slab.
+If the covariance were summable, the response would tend to zero as
+we moved away from the slab. The only possibility would be zero vertical
+flux everywhere, including at the origin.
+
+\begin{proof}
+Suppose $\sum_x |K_{IH}(x)|<\infty$ for all $I,H$. Then
+\eqref{eq:maxwell-infinite-identities} holds for bounded inputs by
+truncation to finite boxes. The inputs and their first differences stay
+uniformly bounded, so dominated convergence applies to the sums defining $K$.
+
+For an integer $R\ge 1$, take the two inputs in
+Figure~\ref{fig:maxwell-slabs}. Their only nonzero components are
+\[
+  f^{(R)}_{12}(x)=\mathbf 1_{\{|x_1|\le R\}},\qquad
+  g^{(R)}_{12}(x)=\mathbf 1_{\{|x_3|\le R\}}.
+\]
+
+\emph{The first slab is exact.}
+We need a link field with $\nabla_1\alpha_2=f^{(R)}_{12}$. We obtain it
+by summing the desired flux along direction $1$. Set
+\[
+  \alpha_2(x)=\sum_{n<x_1}\mathbf 1_{\{|n|\le R\}},
+  \qquad \alpha_i(x)=0\quad(i\ne 2).
+\]
+This field is bounded by $2R+1$. Increasing $x_1$ by one adds precisely
+the summand with $n=x_1$, and shifts in other directions change nothing.
+Thus $d\alpha=f^{(R)}$ and the Ward identity gives
+\[
+  \beta(Kf^{(R)})_{12}(0)=1.
+\]
+
+\emph{The second slab cannot sustain a vertical response.}
+Put $B=Kg^{(R)}$. Like the input, $B$ is invariant under translations
+in directions $1$ and $2$. Hence closedness gives
+\[
+  0=(dB)_{123}=\nabla_1 B_{23}-\nabla_2 B_{13}+\nabla_3 B_{12}
+    =\nabla_3 B_{12}.
+\]
+Thus $B_{12}$ is constant. For fixed $R$, it must also tend to zero as
+we move away from the slab. Indeed, every input point $y$ in the slab
+satisfies $|x_3-y_3|\ge |x_3|-R$. Hence
+\[
+  |B_{12}(x)|\le
+  \sum_{|z_3|\ge |x_3|-R}|K_{12,12}(z)|
+  \longrightarrow 0 \qquad (|x_3|\to\infty).
+\]
+It follows that $(Kg^{(R)})_{12}(0)=0$.
+
+\emph{Compare the two responses.}
+The inputs agree on $[-R,R]^3$ and differ by at most one elsewhere.
+Writing $\|z\|_\infty=\max_i |z_i|$, we obtain
+\[
+  \frac1\beta
+  =\left|(Kf^{(R)})_{12}(0)-(Kg^{(R)})_{12}(0)\right|
+  \le \sum_{\|z\|_\infty>R}|K_{12,12}(z)|
+  \longrightarrow 0 .
+\]
+This contradicts $\beta>0$.
+\end{proof}
+
+\paragraph{How much of the Ward identity is needed?}
+Only the first slab uses the Ward identity. Suppose $dK=0$ and
+$\beta Kd=(\mathrm{Id}+S)d$, with $S$ translation invariant and each
+entry absolutely summable with sum zero. Then
+\[
+  \beta(Kf^{(R)})_{12}(0)
+  =1+\sum_{|z_1|\le R}S_{12,12}(z)
+  \longrightarrow 1 .
+\]
+If $K$ were absolutely summable, the second response would still vanish.
+
+\paragraph{Higher dimensions.}
+On $\mathbb Z^D$ for $D\ge3$, the flux is still a 2-form, with one
+closedness equation for each triple of directions. The proof uses only
+the triple $123$. Extend both slabs unchanged in the extra directions.
+The first is still the curl of the same link field. The response to the
+second still depends only on $x_3$, so $(dB)_{123}=0$ forces
+$\nabla_3 B_{12}=0$. The inputs agree on $[-R,R]^D$, and the same
+tail estimate proves Proposition~\ref{prop:maxwell-long-range} in every such dimension.
+
+\clearpage
+\section{Sketch of the proof}
+\label{sec:proof-sketch}
+
+We now turn to $\mathrm U(N)$ lattice gauge theory in four dimensions.
+At weak coupling a single plaquette observable detects positive energies
+arbitrarily close to zero. We will prove this by finding a flux to which
+the two-slab argument of Section~\ref{sec:maxwell-warmup} applies.
+
+\subsection*{Step 0. What do we need from the Maxwell argument?}
+
+Put a matrix $U_e\in\mathrm U(N)$ on each link, with $U_e^*$ on the
+reverse link. Let $P_p$ be the ordered product around a plaquette $p$.
+On an even periodic box the Wilson measure is
+\[
+  d\mu_L(U)=Z_L^{-1}\exp\!\left(N\beta\sum_p
+  \operatorname{Re}\operatorname{Tr}P_p\right)\prod_{e>0}dU_e ,
+\]
+with Haar probability measure on each positive link. We work in any
+infinite-volume limit $\mu$ of these boxes, for finite $N\ge 1$ and
+sufficiently large $\beta$ ($\beta\ge 10^4$ suffices).
+
+In the warmup the flux played two roles. To see how they separate here,
+rotate a single matrix by a scalar phase, $P(t)=e^{it/N}P$. Then
+\[
+  \det P(t)=e^{it}\det P,\qquad
+  \left.\frac{d}{dt}N\beta\operatorname{Re}\operatorname{Tr}P(t)
+  \right|_{t=0}=-\beta\operatorname{Im}\operatorname{Tr}P .
+\]
+We will extract a real flux $F$ from the determinant and pair it with
+the local observable $J_p=\operatorname{Im}\operatorname{Tr}P_p$ supplied
+by the weight. For $K_{ph}=\Cov_\mu(F_p,J_h)$ we aim to prove
+\begin{equation}
+  dK=0,\qquad \beta Kd=(\mathrm{Id}+S)d,\qquad
+  \sum_x |S_{IH}(x)|<\infty,\qquad \sum_x S_{IH}(x)=0 .
+  \label{eq:sketch-target}
+\end{equation}
+We can afford a large error $S$ near the origin. What matters is that
+its contributions cancel as the first slab widens, leaving a response of
+$1/\beta$ in the limit. For the second slab, closedness would force zero
+response if $K$ were summable. Thus \eqref{eq:sketch-target} rules out
+summability. To turn this into a statement about the spectrum we will
+also need $F$ to be approximately local.
+
+\subsection*{Step 1. Repair the flux one component at a time}
+
+Choose any real lift $e^{ia_p}=\det P_p$ and put $-a_p$ on the opposite
+orientation. Around a cube each link determinant cancels its inverse. Thus
+\[
+  da=2\pi q \quad\text{for an integer 3-form }q,\qquad dq=0.
+\]
+Call a cube $c$ defective if $q_c\ne0$. To remove the defects we seek an
+integer 2-form $Y$ with $dY=q$. Then $a-2\pi Y$ is closed and still
+lifts the same determinants.
+
+In four dimensions each cube is crossed by a dual edge. Put the current
+$q$ of the cube on that edge. Now $dq=0$ says that as much current enters
+each dual vertex as leaves it. This lets us fill each finite connected
+component independently, inside its own bounding box.
+
+Join the lower corner of the box to each vertex by a path in coordinate
+order. For each edge, append it to the path to its tail and reorder the
+steps to obtain the path to its head. Each swap sweeps out a dual square.
+Add these surfaces weighted by the edge currents. The auxiliary paths
+cancel by conservation, leaving precisely the current as boundary.
+Each dual square crosses a plaquette, so the signed multiplicities give
+$Y$ with the orientation chosen so that $dY=q$.
+
+In three dimensions cubes become points and $dq=0$ is vacuous. An
+isolated charge cannot be filled on its own. With just two opposite
+charges a distance $R$ apart, any finite repair needs at least $R$ edges.
+
+\subsection*{Step 2. Why the repaired flux is approximately local}
+
+A loop far from $p$ can still have a filling that covers its dual square
+$p^*$. The key is to show that large components whose boxes reach $p^*$
+are exponentially rare.
+
+\paragraph{Step 2a. Every defective cube has a bad face.}
+Call a plaquette good if all principal eigenangles of $P_p$ lie in
+$[-\delta,\delta]$, where $\delta=\pi/4$. For $\mathrm U(1)$ take the
+principal angle as the lift. On a cube with six good faces,
+$|(da)_c|\le 6\delta<2\pi$. Since $(da)_c\in2\pi\mathbb Z$, it vanishes.
+
+For $\mathrm U(N)$ even a good face can hide a full turn. The eigenangles
+of $e^{i\pi/4}I_8$ sum to $2\pi$, yet its determinant is $1$. We lift each
+eigenangle separately and add them,
+\[
+  a_p^\eta=\sum_{j=1}^N\arg_{\eta_p}\lambda_j(P_p),
+  \qquad \arg_u\lambda\in(u-\pi,u+\pi],\qquad |\eta_p|\le\pi/8,
+\]
+counting multiplicities. All these cuts agree on good faces. But the
+direct bound is now $6N\delta$. How can we remove the factor $N$?
+
+Let $W_\sigma$ be the path product in step order $\sigma$.
+In the cycle $123,132,312,321,231,213,123$, each swap $\sigma\to\tau$
+makes $W_\sigma W_\tau^*$ a conjugate of one oriented face matrix.
+These ratios telescope to $I$. On good faces they are $e^{iX_j}$ with
+$X_j$ Hermitian and $\|X_j\|_{\mathrm{op}}\le\delta$. The key trace identity is
+\[
+  \prod_j e^{iX_j}=I,\quad \sum_j\|X_j\|_{\mathrm{op}}<2\pi
+  \quad\Longrightarrow\quad \sum_j\operatorname{Tr}X_j=0.
+\]
+Indeed, the loop of rotations has length at most $6\delta$, too short
+to send a unit vector to its antipode and back. No eigenvalue reaches
+$-1$, so the sum of principal eigenangles varies continuously and returns
+to zero. Its increments $\operatorname{Tr}X_j$ add up to $(da^\eta)_c$.
+
+\paragraph{Step 2b. Bad plaquettes are rare, even jointly.}
+Despite shared links, for any prescribed set $D$ of distinct plaquettes
+and $b=1-\cos\delta$ we have
+\[
+  \mu(\text{every face in }D\text{ is bad})
+  \le \exp\bigl(-bN\beta |D|/24\bigr).
+\]
+Rotating a bad eigenvalue toward $1$ by $\delta$ raises
+$\operatorname{Re}\operatorname{Tr}P$ by at least $b$. To test all
+directions, rotate a random complex line by $0,\delta,-\delta$ with probabilities
+$1/2,1/4,1/4$. Let $w(P)$ be the averaged Wilson weight divided by the
+original. Near the bad eigendirection the gain in weight outweighs the
+cost of choosing that line, giving $w(P)\ge e^{bN\beta/4}$ on bad faces.
+Yet $\mathbb E\prod_{p\in D_0}w(P_p)\le1$ for faces of one orientation.
+The symmetric average inserts a positive contraction in the transfer
+kernel, so the trace H\"older inequality bounds the modified partition
+function by the original one. Take $D_0$ to be the largest orientation
+class in $D$ and use $|D_0|\ge|D|/6$.
+
+\emph{Energy versus entropy.}
+Mark the dual edges whose cubes have a bad face. These cover every
+current for every cut. A connected set of $n$ marks needs $n/4$ or more
+bad faces, since each face belongs to four cubes. Through a given edge
+there are at most $C^n$ shapes and choices of witnessing faces. Even
+taking square roots of probabilities for $L^2$ estimates, the bound
+$C^n e^{-bN\beta n/192}$ decays exponentially at large $\beta$. Boxes
+reaching $p^*$ allow only $O(n^4)$ starting positions and $O(Nn^2)$
+filling squares. Thus the repair is almost surely well defined. Keeping
+only current components of size at most $R$ gives $L^2$ error at most
+$Ce^{-cR}$ for every cut. Their span is at most $R$, so links within
+$R+O(1)$ of $p$ suffice.
+
+\subsection*{Step 3. The Ward identity and the correction $S$}
+
+For finitely supported $\alpha$, the rotation $(V_tU)_e=e^{it\alpha_e/N}U_e$
+sends $P_p$ to $e^{it f_p/N}P_p$ with $f=d\alpha$. Changing variables
+in the Wilson measure differentiates the density, so even for fixed cuts
+and the discontinuous flux $F^\eta=a^\eta-2\pi Y^\eta$ we have
+\[
+  \left.\frac{d}{dt}\mathbb E_\mu F^\eta_p(V_tU)\right|_{t=0}
+  =\beta\sum_h\Cov_\mu(F^\eta_p,J_h)f_h .
+\]
+
+\emph{Why not differentiate the flux directly?}
+For almost every $U$, no cut is crossed for sufficiently small $t$.
+The lift changes by $tf$, so $df=0$ leaves the defects and repair unchanged.
+But the allowed range of $t$ depends on $U$. Can we pass the pointwise
+derivative $f_p$ through the expectation?
+
+Take $\theta$ uniform on $(-\pi,\pi]$ and $X_t=\arg_0(e^{i(\theta+t)})$.
+For small $t>0$,
+\[
+  X_t-X_0=t-2\pi\mathbf 1_{\{\theta>\pi-t\}},\qquad
+  \mathbb E[X_t-X_0]=t-2\pi\frac{t}{2\pi}=0.
+\]
+Here $\mathbb E[X'_0]=1$ while the mean is constant. A jump of size
+$2\pi$ with probability $t/(2\pi)$ contributes at first order. In our
+model a crossing can also rearrange an entire filling.
+
+\emph{Average over cuts.}
+Take independent cuts with smooth density $g$ supported on $[-\pi/16,\pi/16]$.
+Then $F=\mathbb E_\eta F^\eta$ stays closed and approximately local.
+Even at a crossing,
+\[
+  \arg_u(e^{is}\lambda)=\arg_{u-s}\lambda+s
+  \quad\Longrightarrow\quad F^\eta(V_tU)=tf+F^{\eta-tf/N}(U).
+\]
+The lifts differ by $tf$, so $df=0$ gives identical currents and hence
+identical repairs. Changing variables in the cut average puts all remaining
+$t$-dependence in the smooth factors $g(u+tf_h/N)$. Differentiating gives
+$\beta Kf=f+Sf$. Since $\int g'=0$, $S_{\cdot h}$ averages the change $B$
+in $F^\eta$ as cut $h$ moves from $0$ to $u$, with signed weight $g'(u)\,du/N$.
+
+\emph{How far can one cut matter?} A good face is unaffected. For a bad
+face $h$, the current can change only on the four edges of $h^*$. They
+belong to one marked component. Even if currents split or merge, all
+affected fillings stay in its box. Step 2 gives exponential decay of $S$.
+
+\emph{How much flux can it add?} At fixed $x_4$, closedness of $B$ makes
+$(B_{23},-B_{13},B_{12})$ divergence-free. The total upward flux
+$\sum_{x_1,x_2}B_{12}$ is independent of height by telescoping. It vanishes
+above the finite support, hence on every plane. Summing over $x_3,x_4$
+and averaging gives $\sum_x S_{12,H}(x)=0$, and likewise for every orientation.
+
+\subsection*{Step 4. From long-range correlations to gaplessness}
+
+Suppose the six $J_I$ have no spectral weight in some interval $(0,m)$,
+as a mass gap would imply. By symmetry we may use any axis as time.
+The transfer operator weights energy $E$ by $e^{-Et}$ across $t$ time
+steps. Only the vacuum term can escape exponential decay, and centering
+may leave some of it if the vacuum is degenerate.
+
+Averaging transfer powers projects onto the full vacuum space. Subtract
+the long-time average of $K$ along each axis in turn to obtain $K^\circ$.
+This preserves \eqref{eq:sketch-target} since averages commute with
+differences and annihilate the summable kernel $(\mathrm{Id}+S)d$.
+
+Use an axis with $|x_i|=r=\|x\|_\infty$ as time. Approximating $F$ within
+radius $r/8$ gives exponentially small error and leaves a separation of
+order $r$. Decay is uniform in transverse shifts, so it survives the other
+three subtractions. Thus $K^\circ$ is summable, contradicting the two-slab
+argument. For each time axis some $J_I$ detects positive energies arbitrarily close to zero.
+
+\end{document}
