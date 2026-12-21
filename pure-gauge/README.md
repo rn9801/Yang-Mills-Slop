@@ -15,8 +15,8 @@ The notation $P_p$ denotes the holonomy of one plaquette and the trace is unnorm
 
 | Group | Single-plaquette weight up to a constant | Weak coupling |
 | --- | --- | --- |
-| U(N) | $\exp(N\beta\,\mathrm{Re}\,\mathrm{Tr}\,P_p)$ | $\beta\to\infty$ |
-| SU(N) | $\exp(t^{-2}\,\mathrm{Re}\,\mathrm{Tr}\,P_p)$, with $\beta=N/t^2$ | $t\downarrow0$ |
+| U(N) | $`\exp(N\beta\,\mathrm{Re}\,\mathrm{Tr}\,P_p)`$ | $\beta\to\infty$ |
+| SU(N) | $`\exp(t^{-2}\,\mathrm{Re}\,\mathrm{Tr}\,P_p)`$, with $\beta=N/t^2$ | $t\downarrow0$ |
 
 ## Four dimensions and the determinant
 
@@ -31,11 +31,11 @@ The proof spreads a pair of determinant charges across a spatial slice. The esti
 
 [Appendix C, Lemma C.1](unitary-trace-lemma.tex) incorporates the unpublished note *A trace identity for short loops in U(N)*. If $X_j$ are Hermitian, the identity has the form
 
-$$
+```math
 \prod_j e^{iX_j}=I,\qquad
 \sum_j\lVert X_j\rVert_{\mathrm{op}}<2\pi
 \quad\Longrightarrow\quad \sum_j\mathrm{Tr}\,X_j=0.
-$$
+```
 
 Following a unit vector along the loop rules out an eigenvalue at $-1$ and permits a continuous choice of phase. At equality a single complex line can complete a full turn. This gives a threshold independent of the rank. The appendix is included by the determinant paper’s main source.
 
@@ -43,7 +43,7 @@ Following a unit vector along the loop rules out an eigenvalue at $-1$ and permi
 
 The [expository note](../docs/unitary-gaplessness.pdf) considers **any** local weak limit of growing even periodic cubes. The configuration of the two slabs in Figure 1 gives a real-space obstruction to summable correlations. Closedness forces one response to vanish under the summability hypothesis. A Ward identity forces the other to tend to $1/\beta$. The proof repairs integer currents and averages the logarithm cuts to recover these identities in the compact theory. It removes the entire invariant component before inferring low positive energies.
 
-For every finite $N\ge1$ and $\beta\ge10^4$ the stated conclusion is that, for each choice of time direction, at least one component of $\mathrm{Im}\,\mathrm{Tr}\,P_p$ has spectral weight in every interval $(0,\varepsilon)$ of positive energy. This is the spectral statement of the related [research preprint](https://github.com/rn9801/Gapless-U-N--Yang-Mills/blob/1bc397510f65544fb932a5480ff61bb316b71d97/U-N-4D-mass-gap-proof.pdf), which uses a Fourier argument. The two-slab exposition and the determinant paper share the localization idea. A zero spectral threshold alone supplies no perimeter lower bound, and the two state constructions need not coincide.
+For every finite $N\ge1$ and $\beta\ge10^4$ the stated conclusion is that, for each choice of time direction, at least one component of $`\mathrm{Im}\,\mathrm{Tr}\,P_p`$ has spectral weight in every interval $(0,\varepsilon)$ of positive energy. This is the spectral statement of the related [research preprint](https://github.com/rn9801/Gapless-U-N--Yang-Mills/blob/1bc397510f65544fb932a5480ff61bb316b71d97/U-N-4D-mass-gap-proof.pdf), which uses a Fourier argument. The two-slab exposition and the determinant paper share the localization idea. A zero spectral threshold alone supplies no perimeter lower bound, and the two state constructions need not coincide.
 
 ## Special unitary groups and the order of limits
 

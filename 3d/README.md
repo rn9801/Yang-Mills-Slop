@@ -19,7 +19,7 @@ Here $M$ is the tree-level vector mass scale, $g_{\rm ph}^2$ is the squared phys
 
 | Result in the draft | Where to check the argument |
 | --- | --- |
-| SU(2) in infinite volume, with a proposed gap asymptotic to $\min(1,\sqrt{8\lambda})\,M$ | [Nonlinear decay](pins.tex), [mass estimates](mass.tex), [sharper lower bound](sharp_transfer.tex) and [lattice upper bound](sharp_upper.tex) |
+| SU(2) in infinite volume, with a proposed gap asymptotic to $`\min(1,\sqrt{8\lambda})\,M`$ | [Nonlinear decay](pins.tex), [mass estimates](mass.tex), [sharper lower bound](sharp_transfer.tex) and [lattice upper bound](sharp_upper.tex) |
 | General rank at fixed period and subsequences on growing dyadic tori | [Block energy](sun_energy.tex), [mass tuning](sun_formal.tex), [exact marginals](sun_gas.tex), [compactness](sun_local.tex) and [rotations](sun_cover.tex) |
 | Nonzero connected three-point functions with separated supports | [Scalar triple](sun_nongaussian.tex) and [density with two currents](sun_current.tex). The latter test removes both terms from the nonlinear current definition and isolates a cubic interaction in the action. |
 | Exclusion of a class of free-field representations | [Short-distance scalar pair](sun_scalar.tex), [reflected norm](wick_kinematics.tex) and [specified direct integrals](sun_free.tex) |
@@ -47,9 +47,9 @@ One fundamental field leaves SU(N−1) unbroken. [The residual loop criterion](s
 
 A different sufficient test uses the **pure** SU(N−1) Wilson limit. Write $Z$ for the periodic partition function, with the first argument the temporal period. The extensive free energy cancels in the ratio for doubling time. If the limiting ratio
 
-$$
+```math
 \frac{Z(\ell,2\ell,2\ell)^2}{Z(2\ell,2\ell,2\ell)}\le\frac32
-$$
+```
 
 holds at one positive scale, the [transfer argument](sun_pressure.tex), [massive-field comparison](sun_heavy.tex) and [rotated trace bounds](sun_half.tex) would give a lower bound of order $g_{\rm ph}^2$ for sufficiently large $M/g_{\rm ph}^2$. The [integer certificate](checks/check_sun_half.py) verifies the conditional propagation of this bound. The inequality for the Wilson integral has not been established at any scale. The [small-torus calculation](sun_small.tex) gives divergence at small sides. The deductions about [large-section masses](sun_massrate.tex), [level counts](sun_particles.tex) and [exponential accuracy](sun_precise.tex) are conditional.
 

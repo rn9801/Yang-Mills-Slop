@@ -24,11 +24,11 @@ The [introduction](planar/front.tex) explains why the bare minimum of the quarti
 
 The [comparison of conventions](planar/su.tex) identifies the parameters of the heat-kernel actions in common length units. With $\phi$ the fixed-rank scalar and $z$ the complex field of the [large-N model](large-n/model.tex), the conversion is
 
-$$
+```math
 \phi=\sqrt{2}\,z,\qquad
 g^2=\frac{\alpha}{2N},\qquad
 \lambda=\frac{v}{8N}.
-$$
+```
 
 The smallness estimates for the fixed-rank expansion deteriorate under this substitution. The large-N argument uses [concentration for the pure gauge field](large-n/master.tex), [control of the change of measure](large-n/tilt.tex) and [a separate argument for the endpoints](large-n/lines.tex). Its continuum-first formulation treats the specified periodic cluster laws. Uniqueness of the full continuum state at each rank is unnecessary for the stated large-N observables.
 

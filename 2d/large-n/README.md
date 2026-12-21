@@ -8,7 +8,7 @@ A closed Wilson loop has the pure planar Yang–Mills value. A line with a Higgs
 
 ## What converges
 
-The metric on the Lie algebra is $-N\operatorname{Tr}(XY)$. A plaquette of area $a^2$ has heat time $\alpha a^2$ for generator $\Delta_G/2$. Keep $\alpha,v>0$ fixed. The coupling convention in the [companion planar paper](../planar/main.tex) is $g^2=\alpha/(2N)$, $\lambda=v/(8N)$ and $\phi=\sqrt{2}\,z$. The precise finite part of the mass subtraction matters.
+The metric on the Lie algebra is $-N\operatorname{Tr}(XY)$. A plaquette of area $a^2$ has heat time $\alpha a^2$ for generator $\Delta_G/2$. Keep $\alpha,v>0$ fixed. The coupling convention in the [companion planar paper](../planar/main.tex) is $g^2=\alpha/(2N)$, $\lambda=v/(8N)$ and $`\phi=\sqrt{2}\,z`$. The precise finite part of the mass subtraction matters.
 
 | Observable | Proposed deterministic limit |
 | --- | --- |
@@ -66,7 +66,7 @@ Here $c_{\rm pol}=0.242754651210585\ldots$ in this subtraction scheme. The renor
 h(s)=\int_0^\infty\left(e^{-st}B_t(\mathrm{id}_x)-\frac{e^{-m^2t}}{4\pi t}\right)\,dt .
 ```
 
-Use the first integral at $x\ne y$. In the second, use a constant path at $x$ and combine the two terms **before** integration. Solve $s_*=m^2+v h(s_*)$ in $[m^2-1,m^2+1]$ and evaluate the line at $s_*$. [Section 11](geometry.tex) also gives a sum over square-grid walks ordered by length, with a truncation bound at fixed spacing.
+Use the first integral at $x\ne y$. In the second, use a constant path at $x$ and combine the two terms **before** integration. Solve $s_{\ast}=m^2+v h(s_{\ast})$ in $[m^2-1,m^2+1]$ and evaluate the line at $s_*$. [Section 11](geometry.tex) also gives a sum over square-grid walks ordered by length, with a truncation bound at fixed spacing.
 
 ## Two ways to take the large-mass limit
 
@@ -80,7 +80,7 @@ Let $d=\lvert x-y\rvert>0$ and close the line by its straight return chord $c=[y
 +O_{\alpha,\gamma}(s^{-7/24}).
 ```
 
-To find $T$, inspect each traversal of a segment shared with the chord. Pick a point on the shared segment and cut the closed walk at the two visits. Multiply the two resulting loop values. Give this product sign $+1$ for travel along the chord and $-1$ for travel against it. Multiply by $d\int_a^b\sqrt{u(1-u)}\,du$, where $a,b$ are the fractional positions measured from $y$ along the chord. Sum over all such traversals. Isolated crossings with the chord contribute zero to $T$.
+To find $T$, inspect each traversal of a segment shared with the chord. Pick a point on the shared segment and cut the closed walk at the two visits. Multiply the two resulting loop values. Give this product sign $+1$ for travel along the chord and $-1$ for travel against it. Multiply by $`d\int_a^b\sqrt{u(1-u)}\,du`$, where $a,b$ are the fractional positions measured from $y$ along the chord. Sum over all such traversals. Isolated crossings with the chord contribute zero to $T$.
 
 A straight path has leading ratio one and $T=-\pi d/8$. The following two examples have opposite signs for the correction. In the second, two unit squares lie on opposite sides of the chord. The split values are both $e^{-\alpha/2}$.
 
