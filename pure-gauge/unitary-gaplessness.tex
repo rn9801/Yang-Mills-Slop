@@ -1,23 +1,145 @@
-\documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1.12in]{geometry}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=15pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{lmodern,microtype}
-\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage{tikz,fancyhdr}
 \usetikzlibrary{arrows.meta}
+\definecolor{deep}{HTML}{113350}
+\definecolor{accent}{HTML}{0A5B68}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+bookmarksnumbered=true,pdftitle={A two-slab test for gaplessness in four-dimensional U(N) lattice gauge theory},
+pdfsubject={Periodic Wilson states, mixed flux correlations and the transfer spectrum}]{hyperref}
+\usepackage{bookmark}
 
 \newtheorem{proposition}{Proposition}[section]
+\newtheorem*{statement}{Spectral statement}
 \numberwithin{equation}{section}
 \DeclareMathOperator{\Cov}{Cov}
-
-\title{U(N)-Gapless}
-\author{}
-\date{}
-
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep}A two-slab test for gaplessness}
+\fancyhead[R]{\small\sffamily\color{accent}Expository research note}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
 \begin{document}
-\maketitle
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{accent}PURE LATTICE GAUGE THEORY \quad $\cdot$ \quad EXPOSITORY RESEARCH NOTE}\\[13pt]
+{\LARGE\bfseries\color{deep}A two-slab test for gaplessness in\\[4pt]
+four-dimensional $\mathrm U(N)$ lattice gauge theory\par}
+\end{center}
 
-\section{Warmup: Maxwell theory in three dimensions}
+\begin{abstract}
+How can the response to a local rotation detect arbitrarily small
+positive energies? We give a real-space argument based on two slabs
+of flux which agree on an arbitrarily large box. Closedness and a Ward
+identity force different responses at its centre. We first prove the
+resulting obstruction to summable correlations in noncompact lattice
+Maxwell theory. We then explain how to apply it in a periodic state
+of four-dimensional Wilson $\mathrm U(N)$ at weak coupling. Two
+features of the compact model require care. The determinant flux
+must be lifted to a closed real field, and the spectral test must
+remove the entire zero-energy space.
+\end{abstract}
+
+\section*{Introduction}
+\pdfbookmark[1]{Introduction}{introduction}
+
+Wilson's lattice formulation \cite{Wilson} permits two different tests
+for low-energy behaviour. One can separate external charges and ask
+how a loop expectation depends on their separation. One can also ask
+which energies a local gauge-invariant observable creates from the
+vacuum. The second question is the subject of this note. The observable
+will be the derivative of the action under a central rotation of one
+plaquette. The lattice spacing is one throughout.
+
+\paragraph{Setting and conclusion.}
+Let $P_p$ be the plaquette holonomy on a four-dimensional periodic
+cubic lattice of even side $L\ge4$. Give each positive link Haar
+probability measure on $\mathrm U(N)$ and weight configurations by
+$\exp(N\beta\sum_p\operatorname{Re}\operatorname{Tr}P_p)$, counting
+each square once. Here $\operatorname{Tr}$ is unnormalized. Let $\mu$
+be any local weak limit along $L\to\infty$. Such limits exist by
+compactness and inherit all coordinate symmetries. Write $T_i$ for the
+positive gauge-invariant transfer contraction with time direction $i$.
+
+\begin{statement}[{\cite[Theorem~1 and end of Section~5]{gapless}}]
+Fix $1\le N<\infty$ and $\beta\ge10^4$. For each $i$, at least one
+of the six plaquette observables $J_{jk}=\operatorname{Im}\operatorname{Tr}P_{jk}$
+has a transfer vector satisfying
+\[
+ \left\|{\bf 1}_{(e^{-\varepsilon},1)}(T_i)[J_{jk}]\right\|>0
+ \qquad\text{for every }\varepsilon>0 .
+\]
+In particular the positive energies of $-\log T_i$ have infimum zero.
+\end{statement}
+
+We place the plaquette next to the reflection plane on the
+positive-time side. The open interval excludes every vacuum vector.
+The estimate on $\beta$ is a sufficient condition uniform in the finite
+rank. The result concerns the full $\mathrm U(N)$ Hilbert space. It
+leaves the traceless sector and the continuum limit open.
+
+There is a formal continuum reason to expect a low-energy central
+mode. For a smooth connection $A=A_0+iaI$ with $\operatorname{Tr}A_0=0$,
+one has $F_A=F_{A_0}+i\,da\,I$. The two curvature terms are
+orthogonal in the trace metric \cite[Section~6]{gapless}. At positive
+spacing the identity needed for the spectral conclusion must instead
+be derived from the compact Wilson measure itself.
+
+\clearpage
+\paragraph{Relation to earlier work.}
+In four dimensions Guth established nonconfining behaviour for the
+Abelian Villain model \cite{guth}. Fr\"ohlich and Spencer developed
+the theory of massless phases in Abelian models, including the
+four-dimensional compact gauge problem \cite{FS}. The distinction
+between three and four dimensions is important here. The three-dimensional
+calculation of Section~\ref{sec:maxwell-warmup} takes place on a real
+linear space of fluxes. In a compact theory integer defects can occur,
+and in three dimensions they are point charges. For confinement in
+three-dimensional compact $\mathrm U(1)$ with Villain weight see
+G\"opfert and Mack \cite{GM}.
+
+At higher rank the phase of a link is coupled to its special-unitary
+part through the trace in the action. One cannot apply an Abelian
+result to the determinant as if that field carried an autonomous
+Wilson measure. We follow the current construction, cut averaging
+and spectral argument of the research manuscript \cite{gapless}.
+That manuscript tests the Fourier transform of a mixed covariance
+along two directions at zero momentum. Our purpose is to give a
+geometric formulation of the obstruction and to exhibit exactly
+which estimates it uses. The companion paper \cite{loops} employs
+the same short-loop identity for a different problem, the area and
+perimeter bounds for rectangular determinant loops. Its weak-coupling
+construction selects a state with extra reflection properties.
+We use no such selection for the spectral statement.
+
+\paragraph{Proof in outline.}
+The two slabs in Figure~\ref{fig:maxwell-slabs} carry a field in the
+same direction. One is a curl, so its response at the origin is
+prescribed by a change of variables. For the other, closedness makes
+one component of the response constant in the direction normal to
+the slab. Under absolute summability this constant vanishes. The
+responses cannot differ by a fixed amount once the slabs agree on a
+growing box. This proves Proposition~\ref{prop:maxwell-long-range}.
+The argument survives a summable error in the change of variables
+provided each column of the error kernel has zero total in each
+output orientation.
+
+Section~\ref{sec:proof-sketch} explains the compact case. Here the
+field whose response we measure and the derivative of the action
+are different observables. We fill conserved integer currents to
+obtain a closed field, and show that moving one logarithm cut only
+alters a finite region with exponentially small probability of large
+diameter. This supplies the zero-sum error. Finally, reflection
+positivity and the transfer construction \cite{Luscher,OS,MP} turn
+a putative gap for the six local currents into summability after
+subtracting the invariant components. The argument allows a
+degenerate vacuum.
+
+\clearpage
+\section{A real-space test in three-dimensional Maxwell theory}
 \label{sec:maxwell-warmup}
 
 In noncompact lattice Maxwell theory the energy is a sum of squares, one
@@ -307,14 +429,15 @@ $\nabla_3 B_{12}=0$. The inputs agree on $[-R,R]^D$, and the same
 tail estimate proves Proposition~\ref{prop:maxwell-long-range} in every such dimension.
 
 \clearpage
-\section{Sketch of the proof}
+\section{From a compact flux to the transfer spectrum}
 \label{sec:proof-sketch}
 
 We now turn to $\mathrm U(N)$ lattice gauge theory in four dimensions.
 At weak coupling a single plaquette observable detects positive energies
-arbitrarily close to zero. We will prove this by finding a flux to which
+arbitrarily close to zero. We will prove this, following \cite[Sections~2--5]{gapless}, by finding a flux to which
 the two-slab argument of Section~\ref{sec:maxwell-warmup} applies.
 
+\pdfbookmark[2]{The two identities}{proofstep0}
 \subsection*{Step 0. What do we need from the Maxwell argument?}
 
 Put a matrix $U_e\in\mathrm U(N)$ on each link, with $U_e^*$ on the
@@ -328,7 +451,7 @@ with Haar probability measure on each positive link. We work in any
 infinite-volume limit $\mu$ of these boxes, for finite $N\ge 1$ and
 sufficiently large $\beta$ ($\beta\ge 10^4$ suffices).
 
-In the warmup the flux played two roles. To see how they separate here,
+In the Maxwell calculation the flux played two roles. To see how they separate here,
 rotate a single matrix by a scalar phase, $P(t)=e^{it/N}P$. Then
 \[
   \det P(t)=e^{it}\det P,\qquad
@@ -350,6 +473,7 @@ response if $K$ were summable. Thus \eqref{eq:sketch-target} rules out
 summability. To turn this into a statement about the spectrum we will
 also need $F$ to be approximately local.
 
+\pdfbookmark[2]{Filling a current}{proofstep1}
 \subsection*{Step 1. Repair the flux one component at a time}
 
 Choose any real lift $e^{ia_p}=\det P_p$ and put $-a_p$ on the opposite
@@ -378,6 +502,7 @@ In three dimensions cubes become points and $dq=0$ is vacuous. An
 isolated charge cannot be filled on its own. With just two opposite
 charges a distance $R$ apart, any finite repair needs at least $R$ edges.
 
+\pdfbookmark[2]{Localization}{proofstep2}
 \subsection*{Step 2. Why the repaired flux is approximately local}
 
 A loop far from $p$ can still have a filling that covers its dual square
@@ -404,7 +529,7 @@ Let $W_\sigma$ be the path product in step order $\sigma$.
 In the cycle $123,132,312,321,231,213,123$, each swap $\sigma\to\tau$
 makes $W_\sigma W_\tau^*$ a conjugate of one oriented face matrix.
 These ratios telescope to $I$. On good faces they are $e^{iX_j}$ with
-$X_j$ Hermitian and $\|X_j\|_{\mathrm{op}}\le\delta$. The key trace identity is
+$X_j$ Hermitian and $\|X_j\|_{\mathrm{op}}\le\delta$. The short-loop identity of \cite[Appendix~C]{loops} is
 \[
   \prod_j e^{iX_j}=I,\quad \sum_j\|X_j\|_{\mathrm{op}}<2\pi
   \quad\Longrightarrow\quad \sum_j\operatorname{Tr}X_j=0.
@@ -414,38 +539,125 @@ to send a unit vector to its antipode and back. No eigenvalue reaches
 $-1$, so the sum of principal eigenangles varies continuously and returns
 to zero. Its increments $\operatorname{Tr}X_j$ add up to $(da^\eta)_c$.
 
-\paragraph{Step 2b. Bad plaquettes are rare, even jointly.}
-Despite shared links, for any prescribed set $D$ of distinct plaquettes
-and $b=1-\cos\delta$ we have
+\paragraph{Step 2b. Joint cost of bad plaquettes.}
+We record the argument of \cite[Lemma~2]{gapless} since independence
+would give the wrong justification for the essential estimate. For
+any prescribed set $D$ of distinct plaquettes, $b=1-\cos\delta$ and
+$\beta\ge40$, the bound is
 \[
   \mu(\text{every face in }D\text{ is bad})
-  \le \exp\bigl(-bN\beta |D|/24\bigr).
+  \le \exp(-bN\beta |D|/24).
 \]
-Rotating a bad eigenvalue toward $1$ by $\delta$ raises
-$\operatorname{Re}\operatorname{Tr}P$ by at least $b$. To test all
-directions, rotate a random complex line by $0,\delta,-\delta$ with probabilities
-$1/2,1/4,1/4$. Let $w(P)$ be the averaged Wilson weight divided by the
-original. Near the bad eigendirection the gain in weight outweighs the
-cost of choosing that line, giving $w(P)\ge e^{bN\beta/4}$ on bad faces.
-Yet $\mathbb E\prod_{p\in D_0}w(P_p)\le1$ for faces of one orientation.
-The symmetric average inserts a positive contraction in the transfer
-kernel, so the trace H\"older inequality bounds the modified partition
-function by the original one. Take $D_0$ to be the largest orientation
-class in $D$ and use $|D_0|\ge|D|/6$.
+First consider the probability cost for a single face matrix $P$.
+Let $v$ be uniform on the complex unit sphere, set $Z_v=e^{i\delta vv^*}$
+and write $k(P)=\exp(N\beta\operatorname{Re}\operatorname{Tr}P)$.
+Average the original weight with two rotations by defining
+\[
+ w(P)=\frac12+
+ \frac{\mathbb E_v[k(Z_vP)+k(Z_v^*P)]}{4k(P)} .
+\]
+This is a positive class function invariant under inversion.
+If $Pv_0=e^{i\theta}v_0$ with $\delta<|\theta|\le\pi$, one sign
+gives a gain in the real trace of
+\[
+ 2\sin(\delta/2)\sin(|\theta|-\delta/2)\ \ge\ b
+\]
+at $v=v_0$. On the cap $|\langle v,v_0\rangle|^2\ge15/16$, the
+spectral decomposition gives $|v^*Pv-e^{i\theta}|\le2/16$.
+Since $(2/16)|e^{i\delta}-1|\le b/2$, the same sign still gains
+at least $b/2$. The cap has measure $16^{1-N}$, as is seen by
+normalizing a vector of independent standard complex Gaussians.
+This includes $N=1$. Therefore on a bad face
+\[
+ w(P)\ge \tfrac14\,16^{1-N}e^{bN\beta/2}\ge e^{bN\beta/4},
+\]
+where $10b>\log 16$.
 
-\emph{Energy versus entropy.}
-Mark the dual edges whose cubes have a bad face. These cover every
-current for every cut. A connected set of $n$ marks needs $n/4$ or more
-bad faces, since each face belongs to four cubes. Through a given edge
-there are at most $C^n$ shapes and choices of witnessing faces. Even
-taking square roots of probabilities for $L^2$ estimates, the bound
-$C^n e^{-bN\beta n/192}$ decays exponentially at large $\beta$. Boxes
-reaching $p^*$ allow only $O(n^4)$ starting positions and $O(Nn^2)$
-filling squares. Thus the repair is almost surely well defined. Keeping
-only current components of size at most $R$ gives $L^2$ error at most
-$Ce^{-cR}$ for every cut. Their span is at most $R$, so links within
-$R+O(1)$ of $p$ suffice.
+\emph{The transfer comparison.}
+Let $D_0\subset D$ consist of one orientation and choose one of its
+axes as time. We claim $\mathbb E_{\mu_L}\prod_{p\in D_0}w(P_p)\le1$.
+Temporarily set the time links to the identity. For one tangential
+link on adjacent slices the two kernels are
+\[
+ C(A,B)=k(AB^*),\qquad C'(A,B)=C(A,B)w(AB^*) .
+\]
+The exponential series makes $C$ a Gram kernel. Indeed,
+$\operatorname{Re}\operatorname{Tr}AB^*$ is a real inner product
+and each power is the inner product of tensor powers. In this
+representation left multiplication by $Z_v$ acts by a unitary $W_v$.
+The average giving $C'$ inserts the mean of
+$(2I+W_v+W_v^*)/4$, a positive contraction. Thus
+$0\preceq C'\preceq C$ in positive-kernel order.
 
+Take products over the links of a slice, using $C'$ at exactly
+the prescribed faces of step $j$. Products of positive kernels
+are positive by the tensor product construction. The resulting
+operator $H_j$ is bounded in positive order by the unmodified $H$.
+Simultaneous vertex gauge transformations of the two slices
+conjugate each $AB^*$, so $H_j$ commutes with the projection $\Pi$
+onto gauge-invariant functions. Integrating the time links restores
+the vertex gauge average $H_j\Pi$. If $D_s$ denotes multiplication
+by the within-slice Wilson weight, we obtain
+\[
+ 0\le T_j=D_s^{1/2} H_j\Pi D_s^{1/2}\le T_0=D_s^{1/2} H\Pi D_s^{1/2}.
+\]
+All are trace class by the Gram factorization and the bounded
+diagonal on the compact slice. Periodicity makes the modified
+partition function the trace of the ordered product. The H\"older inequality
+for Schatten norms \cite{Simon} and eigenvalue monotonicity give
+\[
+ \operatorname{Tr}(T_1\cdots T_L)
+ \le \prod_{j=1}^L (\operatorname{Tr} T_j^L)^{1/L}
+ \le \operatorname{Tr} T_0^L .
+\]
+Taking the ratio proves the claim. The largest orientation class
+in $D$ has size at least $|D|/6$. Applying the single-face lower
+bound on that class proves the joint estimate on the torus.
+The all-bad event is open, so the bound passes to every local
+weak limit.
+
+\paragraph{Step 2c. Size and localization of a repair.}
+Mark each dual edge whose cube has a bad face. The marks cover the
+support of every current, simultaneously for all admissible cuts
+$\eta$. A connected set of $n$ marked edges needs at least $n/4$
+distinct bad faces, since each face belongs to four cubes. There
+are at most $6^n$ choices of witnesses. A dual edge has fourteen
+neighbours sharing an endpoint, so the number of connected sets
+of size $n$ through a fixed edge is at most $14^{2(n-1)}$ by a
+traversal of a spanning tree. In particular the probability of any
+specified set being marked is at most $6^n e^{-bN\beta n/96}$.
+These bounds exclude infinite marked components almost surely.
+
+For a component with $n$ edges there are $O(n^4)$ possible choices
+of a first edge if the component box meets a given square $p^*$.
+Every current coefficient has absolute value at most $4N$, since
+each face lift has magnitude at most $9N\pi/8$. Coordinate sorting
+uses $O(n)$ swaps per edge. Hence all current components in this
+marked set together contribute at most $CNn^2$ squares, counted with
+multiplicity. This also bounds the contribution at $p^*$ when one
+cut changes, up to an absolute constant.
+
+Define $F_p^{\eta,(R)}$ by keeping just the current components
+of size at most $R$ in the repair of $a_p^\eta$. A connected set
+of diameter larger than $R$ has more than $R$ edges. To recognize
+the retained components one need only look within $R+O(1)$ of $p$,
+including one layer for the boundary test. For every fixed cut
+configuration, the triangle inequality in $L^2$ and the bounds above
+give
+\[
+ \|F_p^\eta-F_p^{\eta,(R)}\|_2
+ \le CN\sum_{n>R} n^6\rho^n\le C_N e^{-cR},
+ \qquad
+ \rho=14^2\sqrt6\, e^{-bN\beta/192}<1
+ \quad(\beta\ge10^4).
+\]
+Indeed a discarded component belongs to a marked component of
+size greater than $R$. The same estimate without the lower cutoff
+bounds the entire repair. Thus the series converges absolutely
+almost surely, uniformly in the cuts, and defines a closed flux.
+All choices of box corner and coordinate order commute with translations.
+
+\pdfbookmark[2]{Averaging the cuts}{proofstep3}
 \subsection*{Step 3. The Ward identity and the correction $S$}
 
 For finitely supported $\alpha$, the rotation $(V_tU)_e=e^{it\alpha_e/N}U_e$
@@ -456,6 +668,15 @@ and the discontinuous flux $F^\eta=a^\eta-2\pi Y^\eta$ we have
   \left.\frac{d}{dt}\mathbb E_\mu F^\eta_p(V_tU)\right|_{t=0}
   =\beta\sum_h\Cov_\mu(F^\eta_p,J_h)f_h .
 \]
+
+Indeed, on a cylinder function the change of variables has density
+given by the ratio of the Wilson weights at $V_{-t}U$ and $U$.
+Only finitely many plaquettes occur, so this formula passes to the
+local weak limit and hence to all integrable observables by equality
+of measures. The ratio and its first derivative are bounded for
+$|t|\le1$. At $t=0$ its derivative is $\beta\sum_h J_h f_h$,
+which has mean zero by normalization. These bounds justify
+differentiation under the integral.
 
 \emph{Why not differentiate the flux directly?}
 For almost every $U$, no cut is crossed for sufficiently small $t$.
@@ -484,13 +705,25 @@ Even at a crossing,
 The lifts differ by $tf$, so $df=0$ gives identical currents and hence
 identical repairs. Changing variables in the cut average puts all remaining
 $t$-dependence in the smooth factors $g(u+tf_h/N)$. Differentiating gives
-$\beta Kf=f+Sf$. Since $\int g'=0$, $S_{\cdot h}$ averages the change $B$
-in $F^\eta$ as cut $h$ moves from $0$ to $u$, with signed weight $g'(u)\,du/N$.
+$\beta Kf=f+Sf$. More precisely, write $\eta^{h,u}$ for the cut
+configuration with cut $h$ reset to $u$. Since $\int g'=0$,
+\[
+ B_p(h,u)=F_p^{\eta^{h,u}}-F_p^{\eta^{h,0}},
+ \qquad S_{ph}=\frac1N\int g'(u)\,\mathbb E_{\mu,\eta}B_p(h,u)\,du.
+\]
+Only finitely many density factors vary. Their translated supports
+remain within $[-\pi/8,\pi/8]$ for sufficiently small $|t|$, where
+the common integrable bound in Step~2c applies.
 
 \emph{How far can one cut matter?} A good face is unaffected. For a bad
 face $h$, the current can change only on the four edges of $h^*$. They
 belong to one marked component. Even if currents split or merge, all
-affected fillings stay in its box. Step 2 gives exponential decay of $S$.
+affected fillings stay in its box. A nonzero change at $p$ therefore requires a
+marked component of size at least $\operatorname{dist}(p,h)-O(1)$
+in the maximum norm. The same series as in Step~2c bounds
+$\mathbb E|B_p(h,u)|$ by $C_Ne^{-c\operatorname{dist}(p,h)}$
+uniformly in $u$. This proves absolute summability of $S$ and
+justifies the exchanges of integration and summation below.
 
 \emph{How much flux can it add?} At fixed $x_4$, closedness of $B$ makes
 $(B_{23},-B_{13},B_{12})$ divergence-free. The total upward flux
@@ -498,23 +731,156 @@ $\sum_{x_1,x_2}B_{12}$ is independent of height by telescoping. It vanishes
 above the finite support, hence on every plane. Summing over $x_3,x_4$
 and averaging gives $\sum_x S_{12,H}(x)=0$, and likewise for every orientation.
 
+\pdfbookmark[2]{The transfer spectrum}{proofstep4}
 \subsection*{Step 4. From long-range correlations to gaplessness}
 
-Suppose the six $J_I$ have no spectral weight in some interval $(0,m)$,
-as a mass gap would imply. By symmetry we may use any axis as time.
-The transfer operator weights energy $E$ by $e^{-Et}$ across $t$ time
-steps. Only the vacuum term can escape exponential decay, and centering
-may leave some of it if the vacuum is degenerate.
+\emph{Time translation.}
+We recall how the transfer estimate is used here
+\cite{Luscher,OS,MP,gapless}. Reflection in a layer of sites
+is positive by conditioning on the tangential links on both
+separating layers of the torus. For reflection midway between
+layers, gauge the disjoint crossing time links on both seams to
+the identity. On gauge-invariant functions this leaves products of
+the positive kernels $C$ of Step~2b. The two reflection inequalities
+pass first to continuous cylinder functions in $\mu$ and then by
+density to $L^2$ functions of the corresponding half-space.
 
-Averaging transfer powers projects onto the full vacuum space. Subtract
-the long-time average of $K$ along each axis in turn to obtain $K^\circ$.
-This preserves \eqref{eq:sketch-target} since averages commute with
-differences and annihilate the summable kernel $(\mathrm{Id}+S)d$.
+Fix a time direction $i$ and denote site reflection by $\theta_i$.
+On gauge-invariant functions of the closed positive half-space
+the form $\langle [A],[B]\rangle=\mathbb E_\mu
+[\overline{\theta_i A}\,B]$ defines, after quotient and completion,
+the physical Hilbert space. In particular $\|[A]\|\le\|A\|_2$.
+Translation one step into the half-space is symmetric in this
+form and nonnegative by the second reflection inequality. If $a_n$
+is the reflection norm of the translate by $n$, reflection
+Cauchy--Schwarz gives $a_n^2\le a_{n-1}a_{n+1}$ for $n\ge1$.
+Since $a_n\le\|A\|_2$, we have $a_1\le a_0$ even when $a_0=0$.
+This gives a well-defined positive contraction $T_i$ on the quotient.
 
-Use an axis with $|x_i|=r=\|x\|_\infty$ as time. Approximating $F$ within
-radius $r/8$ gives exponentially small error and leaves a separation of
-order $r$. Decay is uniform in transverse shifts, so it survives the other
-three subtractions. Thus $K^\circ$ is summable, contradicting the two-slab
-argument. For each time axis some $J_I$ detects positive energies arbitrarily close to zero.
+\emph{Removing every static component.}
+The zero-energy space of $T_i$ may have dimension greater than one.
+Centering alone would remove only the constant vector. Let $\Pi_i$
+be the projection onto the invariant functions of translation along
+$i$ in the \emph{Euclidean} space $L^2(\mu)$. It is the strong limit
+of the Ces\`aro averages of these translations in either direction.
+The shifts commute, so the projections commute. Define
+\[
+ Q=\prod_{i=1}^4 (I-\Pi_i),\qquad
+ K^\circ_{ph}=\Cov_\mu(F_p,QJ_h).
+\]
+In a translation-invariant two-point function each $\Pi_i$ averages
+the relative displacement along $i$. The averages commute with finite
+differences and annihilate every summable kernel, in particular
+$(\mathrm{Id}+S)d$. Thus \eqref{eq:sketch-target} continues to hold in the form
+\[
+ dK^\circ=0,\qquad \beta K^\circ d=(\mathrm{Id}+S)d .
+\]
+
+\emph{What a gap would imply.}
+Suppose that for one time axis all six vectors $[J_H]$ lack weight
+in some interval $(e^{-m},1)$ with $m>0$. A common $m$ suffices
+since there are only six orientations. Symmetry gives the same
+hypothesis on every axis. For a bounded local gauge-invariant $A$
+and a distant plaquette current, write $n$ for their absolute time
+separation and $u$ for the transverse displacement. Translate the
+two supports to opposite half-spaces, placing the time boundary
+next to the plaquette. The two-point function is a matrix element
+of $T_i^{n-a}$ where $a$ accounts for the two widths and offsets.
+Self-adjointness lets the power act on $[J_H]$. Reversing the order
+of the supports only reflects the plaquette, giving another such
+current up to sign and translation.
+
+The part at eigenvalue one is the Ces\`aro limit in the separation,
+hence exactly the term with $\Pi_i$ inserted. By the spectral theorem,
+writing $\tau_{n,u}$ for this displacement, we have for $n>a$
+\[
+ \big|\Cov_\mu(A,\tau_{n,u}(I-\Pi_i)J_H)\big|
+ \le \|A\|_2\|J_H\|_2\, e^{-m(n-a)} .
+\]
+The estimate is uniform in $u$ since translations preserve the
+Euclidean norms. Each remaining transverse subtraction costs at
+most a factor two.
+
+Now take $r=\|x\|_\infty=|x_i|$ and $R=\lfloor r/8\rfloor$.
+For $A=\mathbb E_\eta F^{\eta,(R)}_p$ we may take $a\le3R+C$,
+and the norms of $A$ are uniformly bounded in $R$. Replacing $A$
+by $F_p$ costs at most $C_N e^{-cR}\|J_H\|_2$ since $Q$ is a
+contraction. Hence $K^\circ$ would decay exponentially in $r$
+and be absolutely summable. Section~\ref{sec:maxwell-warmup}
+rules this out by the two slabs. This proves the claimed spectral
+obstruction. The argument gives neither a dispersion relation nor
+a rate at which the spectral weight approaches zero.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{loops}
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/docs/determinant-Wilson.pdf}
+{\emph{Area and perimeter laws for determinant Wilson loops in
+four-dimensional $\mathrm U(N)$ lattice gauge theory}}.
+Companion research draft, Yang--Mills Workspace (2026).
+
+\bibitem{FS}
+J.~Fr\"ohlich and T.~Spencer,
+\href{https://doi.org/10.1007/BF01213610}{Massless phases and
+symmetry restoration in Abelian gauge theories and spin systems}.
+\emph{Communications in Mathematical Physics} \textbf{83}
+(1982), 411--454.
+
+\bibitem{gapless}
+\href{https://github.com/rn9801/Gapless-U-N--Yang-Mills/blob/1bc397510f65544fb932a5480ff61bb316b71d97/U-N-4D-mass-gap-proof.pdf}
+{\emph{Gaplessness of four-dimensional Wilson $\mathrm U(N)$
+at weak coupling}}. Research manuscript (2026), especially
+Sections~1--5. See the
+\href{https://github.com/rn9801/Gapless-U-N--Yang-Mills/tree/1bc397510f65544fb932a5480ff61bb316b71d97}
+{repository record} for provenance.
+
+\bibitem{GM}
+M.~G\"opfert and G.~Mack,
+\href{https://doi.org/10.1007/BF01961240}{Proof of confinement
+of static quarks in $3$-dimensional $\mathrm U(1)$ lattice gauge
+theory for all values of the coupling constant}.
+\emph{Communications in Mathematical Physics} \textbf{82}
+(1982), 545--606.
+
+\bibitem{guth}
+A.~H.~Guth,
+\href{https://doi.org/10.1103/PhysRevD.21.2291}
+{Existence proof of a nonconfining phase in four-dimensional
+$\mathrm U(1)$ lattice gauge theory}. \emph{Physical Review D}
+\textbf{21} (1980), 2291--2307.
+
+\bibitem{Luscher}
+M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}
+{Construction of a selfadjoint, strictly positive transfer matrix
+for Euclidean lattice gauge theories}.
+\emph{Communications in Mathematical Physics} \textbf{54}
+(1977), 283--292.
+
+\bibitem{MP}
+P.~Menotti and A.~Pelissetto,
+General proof of Osterwalder--Schrader positivity for the Wilson action.
+\emph{Communications in Mathematical Physics} \textbf{113}
+(1987), 369--373.
+
+\bibitem{OS}
+K.~Osterwalder and E.~Seiler,
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}
+{Gauge field theories on a lattice}. \emph{Annals of Physics}
+\textbf{110} (1978), 440--471.
+
+\bibitem{Simon}
+B.~Simon,
+\href{https://doi.org/10.1090/surv/120}{\emph{Trace Ideals and
+Their Applications}}. Second edition, Mathematical Surveys and
+Monographs \textbf{120}, American Mathematical Society (2005).
+
+\bibitem{Wilson}
+K.~G.~Wilson,
+\href{https://doi.org/10.1103/PhysRevD.10.2445}
+{Confinement of quarks}. \emph{Physical Review D} \textbf{10}
+(1974), 2445--2459.
+\end{thebibliography}
 
 \end{document}

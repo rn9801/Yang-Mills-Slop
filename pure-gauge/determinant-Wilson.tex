@@ -1,41 +1,76 @@
-\documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1.07in]{geometry}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
-\usepackage{tikz}
-\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{tikz,fancyhdr}
+\definecolor{deep}{HTML}{113350}
+\definecolor{accent}{HTML}{0A5B68}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+bookmarksnumbered=true,pdftitle={Area and perimeter laws for determinant Wilson loops in four-dimensional U(N) lattice gauge theory},
+pdfsubject={Fixed lattice spacing, rectangular determinant loops and reflection positivity}]{hyperref}
+\usepackage{bookmark}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Arg}{Arg}
+\newcommand{\opnorm}[1]{\lVert #1\rVert_{\mathrm{op}}}
 \setlength{\emergencystretch}{1.5em}
-\title{Area and perimeter laws for determinant Wilson loops\\
-in four-dimensional $\mathrm U(N)$ lattice gauge theory}
-\author{}
-\date{}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep}Determinant Wilson loops in four dimensions}
+\fancyhead[R]{\small\sffamily\color{accent}Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
 \begin{document}
-\maketitle
-\vspace{-2.8em}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{accent}PURE LATTICE GAUGE THEORY \quad $\cdot$ \quad RESEARCH DRAFT}\\[13pt]
+{\LARGE\bfseries\color{deep} Area and perimeter laws for determinant Wilson loops\\[5pt]
+in four-dimensional $\mathrm U(N)$ lattice gauge theory\par}
+\end{center}
 
 \begin{abstract}
-For each fixed finite $N$ we give a proof of two different regimes for
-rectangular determinant loops with the pure Wilson action. At strong
-coupling every translation-invariant Gibbs state has an area law.
-At weak coupling we construct a translation-invariant Wilson Gibbs
-state in which the negative logarithm of the loop expectation is
-bounded above and below by positive constants times the perimeter
-divided by $\beta$. The main step constructs a charged function on
-one spatial slice with a one-step correlation at least $1-C_N/\beta$,
-uniformly in charge separation. We use a real lift of the plaquette
-determinant, a spatial integer flow chosen by length minimization,
-and reflection positivity. We specify the infinite-volume state and
-give a separate proof of its diagonal reflection positivity.
+We study rectangular Wilson loops in the determinant representation
+of $\mathrm U(N)$ on $\mathbb Z^4$ at fixed finite rank. We give
+an area bound in both directions at strong coupling for every
+translation-invariant Wilson Gibbs state. At weak coupling we
+construct a symmetric state in which the negative logarithm of the
+loop expectation is comparable to the perimeter divided by $\beta$,
+uniformly in both side lengths. The key estimate is a charged
+correlation across one time step bounded below by $1-C_N/\beta$
+independently of the separation of the charges. We obtain it by
+repairing an integer defect current separately on each spatial
+slice and proving a summable bound for correlations of observables
+odd under time reflection. Two diagonal reflections then remove
+the auxiliary phases from the loop. We give the construction of
+the state and its reflection inequalities in the appendices.
 \end{abstract}
 
-\section{Statement and strategy}
+\section{Introduction and main results}
 \label{sec:main}
 
+A rectangular Wilson loop tests the cost of separating two static
+charges \cite{Wilson}. If a square has side $R$, an area law gives
+a cost of order $R^2$, while a perimeter law gives one of order $R$.
+To distinguish these behaviours at weak coupling, the estimate must
+remain informative as $R$ grows with the coupling held fixed. A
+small-field expansion for any fixed square would allow either answer.
+
+The determinant gives a particularly simple charge with which to
+ask this question. On the centre, $\det(z I)=z^N$. Yet writing a link
+as $zV$ with $V\in\mathrm{SU}(N)$ does not decouple the model. In a
+plaquette the central phase multiplies the trace of the ordered
+product of the special-unitary factors inside the Wilson weight.
+Even the distribution of the determinant flux is therefore an
+interacting question. We keep the original group-valued links in
+the measure and lift only the phases used to construct a test
+observable.
+
+\paragraph{Conventions.}
 Assign $U_e\in\mathrm U(N)$ to each directed nearest-neighbor link
 of $\mathbb Z^4$, with $U_{-e}=U_e^*$. Write $P_p$ for the oriented
 product on a unit plaquette. The Wilson weight relative to product
@@ -117,27 +152,117 @@ arbitrarily close to the supremum or at the supremum itself.
 This does not establish a unique sharp critical coupling or a
 singularity of the bulk free energy.
 
-\paragraph{How the proof works.}
-The determinant lift in \cite{gapless} gives an integer current of
-defects on the four-dimensional dual lattice. Gaplessness alone would
-not bound a large loop from below. Instead we repair the lift on each
-spatial slice separately. A finite four-dimensional current component
-provides a short competitor for the repair on every slice it crosses.
-Comparing the chosen repairs one time step apart then gives a real
-one-step field that is odd under time reflection and exponentially
-well approximated by local fields. Section~\ref{sec:decay} shows why
-such oddness gives a summable correlation bound in three spatial
-directions. This permits a finite-energy spread of the unit current.
-The estimate on the resulting one-step phase is uniform in the
-separation of the charges. Logarithmic convexity and two diagonal
-reflections then give the estimate for the bare loop.
+\clearpage
+\subsection{Related results and scope}
 
-For context, Guth's four-dimensional $\mathrm U(1)$ result uses the
-Villain action \cite{guth}. Oblique reflection arguments for perimeter
-bounds with Higgs fields were developed in \cite{oblique}. All
-estimates below use the Wilson action and no matter fields in the
-final measure.
+Wilson's strong-coupling picture \cite{Wilson} has a rigorous
+basis in the expansion and positivity methods of Osterwalder
+and Seiler \cite{OS} and in the treatment of confinement in
+Seiler \cite{Seiler}. Here the centre acts with charge $N$, so
+a surface carrying the boundary flux must project onto at least
+the area of the rectangle. We give the counting argument directly.
+It yields an explicit, conservative interval at fixed rank.
+The perimeter \emph{upper} bound on the expectation has a different
+origin. The work of Simon and Yaffe \cite{SY} provides the classical
+comparison. A contour shift in a single central variable gives
+the constant in \eqref{eq:main-per}.
 
+For $N=1$ the determinant is the ordinary unit charge. Guth
+\cite{guth} established nonconfinement for the four-dimensional
+Villain model. Fr\"ohlich and Spencer \cite[Section~2]{FS}
+analysed the massless phase of compact Abelian gauge theory,
+including the relation between dual fields and bounds on Wilson
+loops. For $N>1$ we must account for the matrix plaquette weight.
+The related manuscript \cite[Theorem~1]{gapless} studies the
+spectral threshold in periodic Wilson limits. The expository note \cite{slabs}
+expresses the same obstruction to summable correlations in terms
+of two slabs of flux. The lift in \cite[Section~3]{gapless}
+locates the integer defects in the determinant flux. A spectral
+threshold of zero alone gives no lower bound on the expectation of
+a large prescribed loop. Conversely, the result here concerns one
+character and makes no assertion about the spectrum of the
+traceless degrees of freedom.
+
+A second comparison concerns how one passes from a charged line to
+a bare loop. Evertz and collaborators \cite{oblique} used oblique
+reflections for gauge theories with Higgs matter. In pure gauge theory
+Nissim \cite{neutral} uses local gauge fields transforming in a
+centre-neutral representation and assumes convergence along each
+specified sequence of boxes to a common translation-invariant state. The determinant is outside that class. A function of closed
+holonomies based at a vertex is unchanged by a central change of
+frame there and cannot by itself supply a determinant charge. We
+instead join the two endpoint charges on a \emph{single spatial
+slice} and spread their connecting current. The resulting observable
+has no matter field, and its support fits the two reflection planes.
+
+Theorem~\ref{thm:main} is a proposed fixed-spacing result. The
+weak-coupling construction first takes a thermodynamic limit in
+the presence of an auxiliary interaction, then removes that
+interaction. The order matters for the diagonal reflection
+argument in Appendix~\ref{sec:diagonal}. No identification of all
+weak-coupling Gibbs states is required. The string tension in
+Corollary~\ref{cor:tension} belongs to the determinant representation
+alone. In particular, its vanishing for $N>1$ does not settle the
+question for the defining trace.
+
+\subsection{Proof strategy}
+
+\paragraph{Strong coupling.}
+Section~\ref{sec:strong} uses positivity of a charged transfer
+kernel to compare a rectangle with a single plaquette.
+The top exterior power of the conjugate defining representation
+supplies the scalar term in that comparison. For the opposite
+inequality we expand the plaquette weights with a positive
+activation rule. Averaging each link over its central circle
+forces an active connected surface with boundary charge $N$.
+At small $\beta$ its probability is exponentially small in the
+area. To extend the argument beyond periodic limits we use the
+pressure comparison and the axial inequalities in the appendices.
+
+\paragraph{Weak coupling.}
+Write the determinant of a plaquette as $e^{ia_p}$, choosing
+$a_p$ to be the sum of its principal eigenangles. On a cube
+these real angles can fail to add to zero by a multiple of $2\pi$.
+Section~\ref{sec:bad} associates an integer current with these
+failures. The problem is to choose corrections separately on
+successive spatial slices while controlling the \emph{difference}
+of those choices. Lemma~\ref{lem:spatial-repair} does this by a
+minimum-length flow on each slice. A competing flow obtained from
+the four-dimensional current bounds the range of dependence.
+
+After correction, the difference of the spatial fluxes is a
+spatial coboundary $d_s L$ as in \eqref{eq:real-step}. The real
+one-step field $L$ is odd under time reflection. The decay estimate
+of Lemma~\ref{lem:odd-decay}, with exponent strictly between three
+and four, makes its covariances summable in the three spatial
+directions. For a unit current $f$ between the two charges,
+Section~\ref{sec:perimeter} obtains
+\[
+  1-\operatorname{Re}\mathbb E_\mu e^{i\langle f,L\rangle}
+       \le \tfrac12\mathbb E_\mu\langle f,L\rangle^2
+       \le \frac{C_N}{\beta}\sum_e f_e^2 .
+\]
+There is room in the two transverse directions to keep the last
+sum bounded independently of separation. The identity
+\eqref{eq:dressing} realizes the phase as a correlation across
+one time step. Logarithmic convexity propagates the lower bound
+to all times. Two diagonal reflections remove the dressing,
+giving a bare square, and monotonicity then yields every rectangle.
+
+The two uses of reflection have different hypotheses.
+Appendix~\ref{sec:axial} proves the coordinate inequalities for every
+translation-invariant Wilson Gibbs state. Appendix~\ref{sec:diagonal}
+constructs the additional diagonal positivity needed for the
+last two reflections. These infinite-volume arguments and the
+locality bound for the spatial repair are particularly important
+steps for independent review.
+
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+
+\clearpage
 \section{The area law at strong coupling and two general bounds}
 \label{sec:strong}
 
@@ -164,7 +289,9 @@ bound has $b=1/(96\beta)$ for $\beta\ge1$.
 
 \subsection{Positivity and the area lower bound}
 
-Take direction $T$ as time. Write $X,Y$ for the spatial link fields
+We use the positive transfer construction of lattice gauge theory
+\cite{OS,Seiler} with a determinant character in the charged
+projection. Take direction $T$ as time. Write $X,Y$ for the spatial link fields
 on consecutive slices and $h=(h_x)$ for the temporal links between them.
 For a spatial link $e=(x,y)$ let $(G_hY)_e=h_xY_eh_y^*$.
 The corresponding temporal plaquette has weight
@@ -216,7 +343,8 @@ Cauchy--Schwarz gives $W_{R,t}^2\le W_{R,t-1}W_{R,t+1}$.
 Consequently $W_{R,T}\ge W_{R,1}^{\,T}$, by monotonicity of the
 successive ratios when $W_{R,1}>0$.
 
-To bound the first step, the operator $D B_\rho D^*$ replaces $k(V)$
+This is the discrete convexity underlying bounds on the static
+potential \cite{Bachas}. To bound the first step, the operator $D B_\rho D^*$ replaces $k(V)$
 on each link of $\gamma$ in $B_1$ by $k'(V)=\det(V)k(V)$.
 This follows by telescoping the factors $\det h_y/\det h_x$.
 The kernel associated with $k'-c$ is positive for
@@ -286,7 +414,8 @@ by one on this event and using its vanishing off the event gives
 
 \subsection{A perimeter upper bound at every coupling}
 
-Choose a longest side of length $q\ge P/4$, orient its links along
+We give a central-rotation version of the perimeter estimate
+\cite{SY}. Choose a longest side of length $q\ge P/4$, orient its links along
 the loop, and average over their common scalar rotation $e^{i\theta}$.
 The loop gains the factor $e^{iNq\theta}$. No plaquette meets two
 links of this side, so the affected action is a sum of $6q$ terms
@@ -342,6 +471,7 @@ This proves Proposition~\ref{prop:strong} in the stated generality.
 
 \section{Spatial summability from reflection positivity}
 \label{sec:decay}
+For the general reflection framework see \cite{FILS,Biskup}.
 For a reflection of the lattice write $\theta$ for its action on
 observables followed by complex conjugation. A reflection-invariant
 law is reflection positive (RP) if $\mathbb E[(\theta F)F]\ge0$
@@ -514,8 +644,9 @@ more iteration proves \eqref{eq:odd-decay}.
 \section{A determinant lift and its defects}
 \label{sec:bad}
 
-We adapt the short-loop argument and the four-dimensional defect
-picture in \cite{gapless}. A feature of the present problem is that
+We use the short-loop argument of Appendix~\ref{sec:short}
+and the four-dimensional defect construction of
+\cite[Section~3]{gapless}, also presented in \cite{slabs}. A feature of the present problem is that
 the correction on a time slice has to be chosen from that slice alone.
 
 \subsection{Jointly rare bad plaquettes}
@@ -588,15 +719,12 @@ end. Each consecutive ratio of path products $W_i W_{i+1}^*$ is a
 conjugate of one oriented face. The six faces occur once with consistent
 boundary orientation, up to an overall sign, and the ratios multiply
 to $I$. On a cube with no bad face write the ratios as $e^{iH_i}$ with
-$H_i$ Hermitian of operator norm at most $\pi/4$. Traversing the
-successive exponential arcs gives a loop of operator-norm length at
-most $6\pi/4<2\pi$. No matrix on it can send a unit vector to its
-negative, since the corresponding spherical path would have length
-at least $\pi$ going out and $\pi$ returning. The sum of principal
-eigenangles is therefore continuous along the loop. Its change on
-each arc is $\operatorname{Tr}H_i$, by lifting the determinant
-continuously. Hence $\pm(da)_c=\sum_i\operatorname{Tr}H_i=0$.
-This avoids any smallness requirement on $N\alpha$.
+$H_i$ Hermitian of operator norm at most $\pi/4$. The product of
+these six exponentials is $I$ and
+$\sum_i\|H_i\|_{\mathrm{op}}\le6\pi/4<2\pi$.
+Lemma~\ref{lem:short} therefore gives
+$\pm(da)_c=\sum_i\operatorname{Tr}H_i=0$.
+In particular the angle threshold does not depend on $N$.
 
 \subsection{The single-plaquette scale}
 
@@ -604,7 +732,9 @@ We will use a quantitative bound for the small fluctuations,
 \begin{equation}\label{eq:plaquette-scale}
                     \mathbb E_\mu a_p^2\le C_N/\beta,\qquad\beta\ge2 .
 \end{equation}
-Here is a short pressure proof. Write $E(V)=N(N-\operatorname{Re}
+For precise weak-coupling asymptotics of the free energy
+see \cite{Chatterjee}. Here a two-sided estimate up to a
+bounded error per site suffices. Write $E(V)=N(N-\operatorname{Re}
 \operatorname{Tr} V)=N\|I-V\|_{\rm HS}^2/2$. Subtract the constant
 from the action, so the weights are $e^{-\beta E}$. In a free box with
 $L$ vertices per side set the temporal links to the identity by changing
@@ -796,8 +926,7 @@ configuration is used only to estimate the cost of competitors.
 Identify the spatial dual grid with the plane at time $1/2$. Include
 every $K$ meeting this plane whose full spatial projection $\pi K$
 meets $B^+$. Here the projection includes all vertices and all
-spatial edges, at every time, with time edges collapsed. This is
-almost surely a finite family. Indeed, for a fixed projected vertex
+spatial edges, at every time, with time edges collapsed. Call the resulting family $\mathcal K$. It is almost surely finite. Indeed, for a fixed projected vertex
 and size $k$, a candidate $K$ must contain a vertex above it within
 time distance $k$ of $1/2$. The preceding connected-set bound is
 summable even with this extra factor $2k+1$. The family contains all
@@ -809,7 +938,7 @@ Form the union of these full projections and the dual supports of the
 four minimizers on $B,B'$ at $j=0,1$. For a connected component $C$
 of this union set
 \[
- k(C)=\sum_{K:\,\pi K\subset C}|K|.
+ k(C)=\sum_{K\in\mathcal K:\,\pi K\subseteq C}|K|.
 \]
 Each projection is connected. On $C$ the cost of each minimizer is at
 most $3N k(C)$. In fact we can replace just its edges in $C$ by the
@@ -919,7 +1048,9 @@ $\kappa_N(\beta)=C(\sum_n(n+2)^{3/2}b_n)^2$.
 
 \subsection{Spreading a unit current on a slice}
 
-Write the coordinates as $(t,y,z,w)$ and let
+In electrical network terminology we need a unit flow of
+bounded energy \cite{DoyleSnell}. Its support must also respect
+the mirrors used below. Write the coordinates as $(t,y,z,w)$ and let
 $u=(0,0,0)$, $v=(R,0,0)$ in spatial coordinates.
 Let $\gamma$ be the straight spatial path from $u$ to $v$.
 There is a real edge chain $f$ on $B$ satisfying
@@ -991,7 +1122,9 @@ grows with the full loop.
 
 \subsection{Removing the dressing by two diagonal reflections}
 
-Consider the square $0\le t,y\le R$, with $t$ drawn horizontally.
+We adapt the reflection argument of \cite{oblique} to a
+dressing that uses only spatial gauge links. Consider the square
+$0\le t,y\le R$, with $t$ drawn horizontally.
 Write $H_u,H_v$ for the determinants along the time lines of length
 $R$ at $u,v$, respectively. Put $F_j=F(U_j)$. Let $\theta$ be
 reflection in $t=y$ and $\psi$ reflection in $t+y=R$, both including
@@ -1088,7 +1221,9 @@ be chosen to satisfy the bad-plaquette estimate of
 Section~\ref{sec:bad}.
 \end{proposition}
 
-There is a boundary issue in applying diagonal RP. On a coordinate
+For a related construction using oblique reflections see
+\cite{oblique,neutral}. There is a boundary issue in applying
+diagonal RP. On a coordinate
 torus, reflection about $x_1=x_2$ acts by a tangential half-period
 on the opposite seam. Instead we construct a state by a vanishing
 interaction and use pressure comparisons on tori adapted to one
@@ -1450,6 +1585,7 @@ All the reflection inequalities for continuous cylinder functions
 pass to it, and ordinary $L^2$ approximation gives the measurable
 versions. This proves the RP assertion of Proposition~\ref{prop:state}.
 
+\clearpage
 \section{Axial reflection positivity and charged correlations}
 \label{sec:axial}
 \begin{proposition}[Axial reflection positivity in every invariant Gibbs state]
@@ -1478,6 +1614,9 @@ In particular $|F|=1$ implies $D(t)\ge D(1)^t$ for $t\ge1$.
 \end{proposition}
 
 \begin{proof}
+For the standard lattice positivity argument see \cite{OS}.
+Here the state need only be translation invariant, so we first
+identify the Gibbs specification in temporal gauge.
 Start with independent Haar matrices $g_0$ at all spatial vertices,
 independent of the field. Extend in both directions by
 $g_{j+1}=g_j h_j$. The transformed temporal links are the identity and
@@ -1714,21 +1853,111 @@ The claimed power bound follows from $D(0)=1$ and monotonicity of
 successive ratios if $D(1)>0$, and from positivity otherwise.
 \end{proof}
 
-\begin{thebibliography}{9}
-\bibitem{gapless}
-\emph{U(N)-Gapless}, accompanying manuscript, Section 2, Steps 1--2,
-and \emph{A trace identity for short loops in $\mathrm U(N)$}.
-\bibitem{guth}
-A.~H. Guth, \href{https://doi.org/10.1103/PhysRevD.21.2291}
-{Existence proof of a nonconfining phase in four-dimensional
-$\mathrm U(1)$ lattice gauge theory}, Phys.\ Rev.\ D \textbf{21}
-(1980), 2291--2307.
-\bibitem{oblique}
-H.~G. Evertz, K. Jansen, H.~A. Kastrup, K. Fredenhagen and M. Marcu,
-\href{https://doi.org/10.1016/0370-2693(87)90542-9}
-{Proof of universal perimeter law behaviour of the Wegner-Wilson loop
-in nonabelian lattice gauge theories with Higgs fields},
-Phys.\ Lett.\ B \textbf{194} (1987), 277--282.
-\end{thebibliography}
-\end{document}
+\clearpage
+\input{unitary-trace-lemma}
 
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt plus 1pt minus 1pt}
+\bibitem{Bachas}
+C.~Bachas,
+\href{https://doi.org/10.1103/PhysRevD.33.2723}{Concavity of the
+quarkonium potential}. \emph{Physical Review D} \textbf{33}
+(1986), 2723--2725.
+
+\bibitem{Biskup}
+M.~Biskup,
+\href{https://arxiv.org/abs/math-ph/0610025}{Reflection positivity
+and phase transitions in lattice spin models}. In
+R.~Koteck\'y (ed.), \emph{Methods of Contemporary Mathematical
+Statistical Physics}, Lecture Notes in Mathematics \textbf{1970},
+Springer (2009), 1--86.
+
+\bibitem{Chatterjee}
+S.~Chatterjee,
+\href{https://arxiv.org/abs/1602.01222}{The leading term of the
+Yang--Mills free energy}. \emph{Journal of Functional Analysis}
+\textbf{271} (2016), 2944--3005.
+
+\bibitem{DoyleSnell}
+P.~G.~Doyle and J.~L.~Snell,
+\href{https://arxiv.org/abs/math/0001057}{\emph{Random Walks and
+Electric Networks}}. Carus Mathematical Monographs \textbf{22},
+Mathematical Association of America (1984).
+
+\bibitem{oblique}
+H.~G.~Evertz, K.~Jansen, H.~A.~Kastrup, K.~Fredenhagen and M.~Marcu,
+\href{https://doi.org/10.1016/0370-2693(87)90542-9}
+{Proof of universal perimeter law behaviour of the Wegner--Wilson
+loop in nonabelian lattice gauge theories with Higgs fields}.
+\emph{Physics Letters B} \textbf{194} (1987), 277--282.
+
+\bibitem{FILS}
+J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb and B.~Simon,
+\href{https://doi.org/10.1007/BF01940327}{Phase transitions and
+reflection positivity. I. General theory and long range lattice
+models}. \emph{Communications in Mathematical Physics} \textbf{62}
+(1978), 1--34.
+
+\bibitem{FS}
+J.~Fr\"ohlich and T.~Spencer,
+\href{https://doi.org/10.1007/BF01213610}{Massless phases and
+symmetry restoration in Abelian gauge theories and spin systems}.
+\emph{Communications in Mathematical Physics} \textbf{83}
+(1982), 411--454.
+
+\bibitem{gapless}
+\href{https://github.com/rn9801/Gapless-U-N--Yang-Mills/blob/1bc397510f65544fb932a5480ff61bb316b71d97/U-N-4D-mass-gap-proof.pdf}
+{\emph{Gaplessness of four-dimensional Wilson $\mathrm U(N)$
+at weak coupling}}. Research manuscript (2026), especially
+Sections~2--3. See the
+\href{https://github.com/rn9801/Gapless-U-N--Yang-Mills/tree/1bc397510f65544fb932a5480ff61bb316b71d97}
+{repository record} for provenance.
+
+\bibitem{guth}
+A.~H.~Guth,
+\href{https://doi.org/10.1103/PhysRevD.21.2291}
+{Existence proof of a nonconfining phase in four-dimensional
+$\mathrm U(1)$ lattice gauge theory}. \emph{Physical Review D}
+\textbf{21} (1980), 2291--2307.
+
+\bibitem{neutral}
+R.~Nissim,
+\href{https://github.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories/blob/761039e3179793740c887f16e8b42b4b1579ce6b/paper/main.pdf}
+{\emph{Perimeter law lower bound for center-neutral Yang--Mills
+theories}}. Preprint (2026).
+
+\bibitem{OS}
+K.~Osterwalder and E.~Seiler,
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}
+{Gauge field theories on a lattice}. \emph{Annals of Physics}
+\textbf{110} (1978), 440--471.
+
+\bibitem{Seiler}
+E.~Seiler,
+\href{https://doi.org/10.1007/3-540-11559-5}{\emph{Gauge Theories
+as a Problem of Constructive Quantum Field Theory and Statistical
+Mechanics}}. Lecture Notes in Physics \textbf{159}, Springer (1982).
+
+\bibitem{SY}
+B.~Simon and L.~G.~Yaffe,
+\href{https://doi.org/10.1016/0370-2693(82)90815-2}
+{Rigorous perimeter law upper bound on Wilson loops}.
+\emph{Physics Letters B} \textbf{115} (1982), 145--147.
+
+\bibitem{slabs}
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/docs/unitary-gaplessness.pdf}
+{\emph{A two-slab test for gaplessness in four-dimensional
+$\mathrm U(N)$ lattice gauge theory}}. Companion research note,
+Yang--Mills Workspace (2026).
+
+\bibitem{Wilson}
+K.~G.~Wilson,
+\href{https://doi.org/10.1103/PhysRevD.10.2445}
+{Confinement of quarks}. \emph{Physical Review D} \textbf{10}
+(1974), 2445--2459.
+\end{thebibliography}
+
+\end{document}

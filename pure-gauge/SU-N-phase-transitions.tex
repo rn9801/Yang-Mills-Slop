@@ -52,19 +52,78 @@
 \raggedbottom
 \newcommand{\paperlink}[2]{\href{https://arxiv.org/abs/#1}{#2}}
 
-\hypersetup{pdftitle={Two phases of pure SU(N) lattice gauge theory in dimension greater than four},pdfsubject={Proposed proof of the mass and Wilson loop phase bounds}}
+\hypersetup{pdftitle={Two phases of pure SU(N) lattice gauge theory in dimension greater than four},
+ pdfsubject={Proposed bounds for the physical mass gap and rectangular Wilson loops at fixed lattice spacing},
+ pdfkeywords={lattice gauge theory, SU(N), Wilson loops, confinement, transfer operator, renormalization group}}
 \begin{document}
+\thispagestyle{empty}
 \begin{center}
-{\small\sffamily\color{accent}RESEARCH DRAFT \quad $\cdot$ \quad PROPOSED PROOF \quad $\cdot$ \quad DECEMBER 2026}\\[14pt]
+{\small\sffamily\color{accent}RESEARCH DRAFT \quad $\cdot$ \quad PROPOSED PROOF \quad $\cdot$ \quad DECEMBER 2026}\\[13pt]
 {\LARGE\bfseries\color{deep} Two phases of pure $\mathrm{SU}(N)$ lattice gauge theory\\[6pt]
-in dimension greater than four}\\[14pt]
+in dimension greater than four\par}
 \end{center}
-\section{Statement and proof strategy}\label{sec:start}
+
+\begin{abstract}
+We study the Wilson action on $\mathbb Z^d$ at fixed lattice spacing,
+fixed $N\ge2$ and $d\ge5$. At strong coupling we recover a positive
+physical mass gap and two-sided area bounds for rectangular Wilson
+loops with nontrivial central character. At weak coupling we propose
+a proof of a gapless physical transfer spectrum and two-sided perimeter
+bounds for every fixed nontrivial irreducible representation.
+The principal estimate under review is the stability of the effective
+density through arbitrarily many changes of scale at fixed bare
+coupling. We use it to obtain summable correlations of bounded
+gauge-invariant local observables and uniqueness among
+translation-invariant Gibbs states. An ordered product along a
+loop controls its expectation. A comparison of correlations at two
+distances tests the spectrum. Subject to the same iteration, we also
+derive a corner correction for large rectangles and an $n^{-2d}$
+decay law for the covariance of the local plaquette energy.
+\end{abstract}
+
+\section{Introduction and main result}\label{sec:start}
+
+A colour source and its conjugate can be held a distance $R$ apart
+for Euclidean time $T$. Wilson's prescription \cite{Wilson} measures
+their interaction by the expectation $w(R,T)$ of a character around
+the resulting rectangle. If $-\log w$ grows like $RT$, the energy
+cost per unit time grows linearly with $R$. Growth like $R+T$ gives
+a bounded cost in the limit $T\to\infty$. The mass gap asks a
+different question. How slowly can a gauge-invariant excitation of
+the vacuum decay in Euclidean time? Here we investigate both
+questions in the same infinite-volume state.
+
+The order of limits is essential. Write $t=\sqrt{N/\beta}$ for
+the bare coupling and $P=2(R+T)$ for the perimeter. For
+sufficiently small $t$ the companion note \cite[Section~2]{WeakNote}
+gives the bounds
+\[
+  m_{\rm phys}\le C t^{2/(d+3)},\qquad
+  w(R,T)\ge\exp\bigl[-C t^2(P+t^{1/6}RT)\bigr]
+\]
+for the physical mass and the fundamental loop in the dimensions
+considered here. These estimates allow both a positive gap and a
+positive string tension at every fixed $t>0$. The term $t^{1/6}RT$
+eventually dominates the perimeter as both sides grow.
+The weak-coupling claim here concerns arbitrarily large rectangles
+and time separations at \emph{one fixed finite} inverse coupling.
+
+The dimension enters through the size of a coarse curvature
+fluctuation. Blocking by a factor $L$ changes its scale, to leading
+order, by $L^{2-d/2}$. In dimension five this already gives a
+factor $L^{-1/2}$ per step. The argument has to retain this gain
+while integrating large fluctuations and allowing a nontrivial
+Wilson line to cross many blocks. Theorem~\ref{thm:main} states
+the proposed result. Section~\ref{sec:strong} treats the classical
+strong-coupling regime independently of the iteration.
+\clearpage
+
+\paragraph{Model and observables.}
 
 On $\mathbb Z^d$, $N\ge2$, put a matrix $U_e\in\mathrm{SU}(N)$ on
 each positive link, with the inverse on the reverse link. Let
 $U_p$ be the ordered product around an elementary plaquette.
-Use the Wilson density on periodic cubes, with each plaquette counted
+Use the Wilson density \cite{Wilson} on periodic cubes, with each plaquette counted
 once and normalized Haar measure on links,
 \begin{equation}
  d\mu_t=\frac1{Z_t}
@@ -104,17 +163,19 @@ state is unique and is the limit of periodic cubes.
 
 \paragraph{Scope.} The conclusion concerns disjoint intervals at
 fixed lattice spacing. Section~\ref{sec:end} gives separate boundary
-tests for the gap, string tension and perimeter bound. The argument leaves open the number, coincidence
-and order of transitions and does not assert a singularity of the
-ordinary pressure.
+tests for the gap, string tension and perimeter bound. The number
+and order of transitions, the coincidence of their
+locations and possible singularities of the ordinary pressure remain
+open here.
 
-\paragraph{Status.} The weak-coupling proof is proposed for scrutiny.
-Its central claim is the uniform iteration in
-Proposition~\ref{prop:iteration}. In particular, the changes of
-variables, integration over large fields and cancellations in that
-proposition need independent review. The two refinements after
-Section~\ref{sec:end} are separate from the proof of
-Theorem~\ref{thm:main}.
+\paragraph{Status of the argument.}
+The proposed weak-coupling proof awaits independent review.
+Its central estimate is Proposition~\ref{prop:iteration}.
+One must check the local changes of variables, integration over
+large fields and cancellation of the quadratic response with bounds
+uniform in both the volume and the number of iterations.
+The refinements in Sections~\ref{sec:sharp} and~\ref{sec:energy}
+use that estimate but are unnecessary for Theorem~\ref{thm:main}.
 \clearpage
 \tableofcontents
 
@@ -176,7 +237,22 @@ sequence of increasing block lengths.
 Corollary~\ref{cor:energyspec} translates the power law into a
 cumulative spectral weight asymptotic at zero energy.
 
-\subsection{How to read the weak-coupling argument}
+\subsection{Proof strategy}
+
+\paragraph{Strong coupling.}
+For small $\beta$, the influence of the exterior on a single link
+contracts under successive conditional updates. The resulting
+exponential clustering gives a gap by the spectral theorem.
+For the loop we expand the positive plaquette weights by marking
+a sparse random set of plaquettes. If the marked components
+touching the loop contain fewer than $RT$ plaquettes, their
+projection misses a square inside and one outside the loop on
+a sufficiently large torus. A centre transformation along a
+dual path joining the two squares forces the conditional mean to
+vanish. A one-plaquette estimate and separate log convexity give
+the reverse area bound.
+
+\paragraph{Weak coupling and the dimension.}
 
 Write a fine plaquette in a local frame as $\exp(t f)$.
 If the $f$'s were real closed two-forms of Maxwell covariance,
@@ -188,10 +264,9 @@ the average. After one step the actual parameter is
  t'=tL^{2-d/2}/\sqrt r,\qquad
  |r-1|\le C(1+\log L)^C L^{-A}.
 \]
-The decrease for $d>4$ is what permits an arbitrary number of
-steps with the same estimates. At $d=4$ control of the sign and
-accumulation of the change in $r$ would be essential. The argument
-supplies no such control.
+For $d>4$ we can fix $L$ large enough that $t'/t\le1/2$.
+Iteration demands uniform estimates for the rest of the effective
+density as well as for this ratio.
 
 \paragraph{The conditional Gaussian.}
 Section~\ref{sec:Lin} first solves a real minimization problem.
@@ -237,42 +312,101 @@ including its winding holonomies.
 The argument for the infinite-volume state uses local insertions
 in Section~\ref{sec:tags}. The summable bound \eqref{eq:sumcov}
 controls the second derivative of the pressure under a symmetric
-local perturbation. A Wilson loop is handled as a product
+local perturbation. Differentiability fixes the symmetric part of
+a translation-invariant state, and mixing of the periodic limit
+then identifies the whole state. A Wilson loop is handled as a product
 of matrices with their order retained. On a straight portion there
 are only $O(L)$ locations per block, so the first derivative bound
-suffices after the scalar part is extracted. For the gap we test
-two separated plaquettes of the blocked law. A positive spectral
-gap would force the difference of two such correlations to vanish
-as the number of steps grows. The limiting Maxwell computation
-keeps this difference positive. The final section on the energy
+suffices after the scalar part is extracted. For the gap we compare
+plaquette tests at distances
+$r$ and $2r$ after $j$ steps. In the original lattice the supports
+have radius $O(L^j)$ and the separations are $rL^j$ and $2rL^j$.
+For $r$ sufficiently large, a positive gap would make the difference
+of the two correlations tend to zero. Subtraction removes the entire
+fixed space of the transfer operator. The Maxwell calculation
+instead gives a strictly positive lower bound uniform in $j$.
+The final section on the energy
 observable refines this to a proposed power law for a single
 microscopic observable. This refinement can be omitted in checking
 Theorem~\ref{thm:main}.
 
 \subsection{Relation to earlier work}
 
-The strong-coupling conclusions are classical. Osterwalder and
-Seiler \cite{OS} treat lattice gauge theories, reflection positivity
-and confinement at strong coupling. For quantitative results see
-Shen, Zhu and Zhu \cite{SZZ} on dynamics and exponential decay,
-and Cao, Nissim and Sheffield \cite{CNS} on the area law.
-Chatterjee \cite{Ch} obtains confinement from a centre-symmetry
-criterion and gives a sufficient condition using correlation decay
-under arbitrary boundary conditions. The gap definition here
-refers to the physical transfer operator in a specified state.
-We prove the two bounds separately.
+\paragraph{Confinement and the centre.}
+Wilson's strong-coupling expansion \cite{Wilson} relates a rectangular
+loop to surfaces spanning its boundary. Osterwalder and Seiler
+\cite{OS} gave a rigorous strong-coupling analysis, including the
+infinite-volume limit and confinement. See also Seiler \cite{Seiler}.
+Shen, Zhu and Zhu \cite{SZZ} obtain quantitative results on the
+stochastic dynamics and correlation decay. Cao, Nissim and Sheffield
+use the loop equations for $\mathrm U(N)$ \cite{CNSloop} and
+a dynamical method for area bounds in the 't~Hooft regime
+\cite{CNS}, including $\mathrm{SU}(N)$. We keep $N$ fixed.
+The gap at issue here concerns Euclidean time translation on the
+physical Hilbert space. The generator of a Markov process sampling
+the lattice law acts on a different space.
 
-Ba{\l}aban's work on variational background fields and the treatment
-of large fields \cite{Bal85,Bal89} is relevant to the choice of
-renormalization method. Our use of a stochastic block average,
-a local affine change of variables and a norm for bounded kernels
-is developed below. No multiscale stability theorem from that work
-is assumed. For numerical investigations of the phase diagram in
-five dimensions see, for example, Knechtli, Luz and Rago
-\cite{KLR} and Florio and collaborators \cite{Florio}. Those
-simulations and their conclusions about the order of transitions
-are independent of the mathematical argument proposed here.
+Fr\"ohlich's comparison with centre-valued theories \cite{Froehlich}
+and Chatterjee's centre-symmetry criterion \cite{Ch} explain why
+one must specify the representation. In particular, Chatterjee's
+sufficient condition based on correlation decay requires estimates
+uniform over boundary conditions. A spectral estimate in one state alone
+would leave this issue unresolved. In Section~\ref{sec:strong} we
+derive the area bound directly from a centre transformation on
+a set of marked plaquettes.
 
+\paragraph{Interpreting perimeter estimates.}
+Simon and Yaffe \cite{SY} proved a perimeter \emph{upper} bound on
+Wilson loops. An area law also satisfies this bound. It is the perimeter
+\emph{lower} bound in Theorem~\ref{thm:main} that rules out an
+area law for a source with nontrivial central character.
+For centre-neutral representations, including the adjoint, Nissim
+\cite{Nissim} gives a separate perimeter lower bound in $d\ge3$
+under a hypothesis on the translation-invariant limit of specific
+finite boxes. The proof below works directly on periodic cubes,
+with the same construction for neutral and charged representations.
+
+\paragraph{Dimension and gauge group.}
+For compact Abelian fields, Guth's analysis of the four-dimensional
+Villain model \cite{Guth} and the massless phase studied by
+Fr\"ohlich and Spencer \cite{FS} give rigorous precedents for
+weak-coupling behaviour. Two recent manuscripts on the
+four-dimensional Wilson $\mathrm U(N)$ model use the determinant
+flux to study the physical spectrum \cite{Unitary} and the
+determinant Wilson loop \cite{Determinant}. The determinant is
+identically one on $\mathrm{SU}(N)$. Here the proof must retain
+noncommuting matrix products along a loop, and the spectral test
+uses a local function of the plaquette norm.
+
+Monte Carlo studies beginning with Creutz \cite{Creutz} and
+later investigations of
+five-dimensional $\mathrm{SU}(2)$ by Knechtli, Luz and Rago
+\cite{KLR} and Florio and collaborators \cite{Florio} provide context
+for the phase question. The bounds sought here apply to the isotropic
+Wilson action. They leave the order of a transition undetermined.
+
+\paragraph{Renormalization.}
+Ba{\l}aban developed gauge-covariant averaging, variational background
+fields and bounds for large-field regions \cite{BalAvg,Bal85,Bal89}.
+A related organization of the block integral into a quadratic form
+and local corrections occurs in the four-dimensional construction
+proposed in \cite[Part~I, Sections~7--12]{OAI}. That work studies
+the removal of an ultraviolet cutoff and explicitly leaves the
+physical mass gap open. Here the lattice spacing is fixed and we
+follow the measure towards large distances. At $d=4$ the power
+$L^{2-d/2}$ would be one. Our estimates do not determine the
+accumulated effect of the change in the quadratic coefficient in
+that case.
+
+In particular, the argument below needs a one-step estimate with
+constants that survive iteration. We construct a stochastic average
+of compact link variables, a local change of variables in the
+conditional integral and a norm controlling bounded measurable
+corrections to the density. We give the estimates for these objects
+directly, without assuming a stability or continuum theorem from
+the references above.
+
+\clearpage
 \subsection{Notation for one step}
 \noindent
 \begin{tabular}{@{}p{0.233\linewidth}@{\hspace{.02\linewidth}}p{0.74\linewidth}@{}}
@@ -330,11 +464,13 @@ requires reflection positivity of a blocked measure.
 
 Write $\gamma=t^{-2}$, the coefficient of the unnormalized real
 trace. We give a short argument for the qualitative interval.
-Sharper quantitative strong-coupling intervals can be obtained from
-the literature discussed in the introduction.
+For the classical strong-coupling analysis see \cite{OS,Seiler}.
+For quantitative estimates by stochastic methods see \cite{SZZ,CNS}.
 
 \subsection{Gap and clustering}
 
+We use the Dobrushin influence criterion
+\cite[Chapter~8]{Georgii} in a form proved here by coupling.
 The conditional density of one link, relative to Haar, is the
 normalized exponential of the sum of its $2(d-1)$ incident
 plaquette terms. Changing any one neighbouring link changes the
@@ -377,6 +513,8 @@ positive gap.
 
 Let $\pi$ be a fixed irreducible representation nontrivial on
 the centre. Use one oriented copy of each elementary plaquette.
+The role of the centre in the strong-coupling expansion
+\cite{OS,Seiler} can be isolated before summing over surfaces.
 Multiply each Boltzmann factor in \eqref{eq:Wilson} by
 $e^{2\gamma N}$, which has no
 effect on the normalized law, and expand it as
@@ -445,7 +583,7 @@ characters with nonnegative coefficients. Expand its exponential
 in powers of half the character of the fundamental representation
 plus its dual. Every irreducible occurs in some such tensor power,
 by the separating matrix coefficients of the fundamental
-representation and the Peter--Weyl theorem. In particular the dual
+representation and the Peter--Weyl theorem \cite{BTD}. In particular the dual
 of $\pi$ occurs. This proves strict positivity and also shows that
 $f\,\operatorname{Tr}\pi/(\dim\pi)-a_\pi$ is positive definite,
 by decomposing tensor products and deleting the constant term.
@@ -485,6 +623,12 @@ the two-sided strong-coupling claim.
 
 \section{The linear block transformation}
 \label{sec:Lin}
+
+The linear problem combines a block average with a constrained
+extension of the coarse field. Compare the averaging and background
+field constructions in \cite{BalAvg,Bal85} and the linear data in
+\cite[Section~8]{OAI}. We need a response bound for an individual
+fine plaquette, uniform as the block length increases.
 
 This section works with real cochains. An additional finite dimensional
 Euclidean colour space is carried along by the identity. All the inner
@@ -1217,8 +1361,9 @@ accordingly and summing \eqref{eq:LinlocalE} proves the lower bound
 for arbitrary selected support. The complement has quadratic form
 \(\|(I-\chi)a\|^2\). The upper bound is immediate from the stencils.
 
-For a real function \(\varphi\) with fine Lipschitz constant
-\(\gamma/L\), conjugate all stencils by multiplication with
+We now use exponential conjugation as in the Combes--Thomas
+method \cite{CT}. For a real function \(\varphi\) with fine Lipschitz
+constant \(\gamma/L\), conjugate all stencils by multiplication with
 \(e^\varphi\), using block centres on coarse outputs.
 The conjugation changes nearest-neighbour differences by \(O(\gamma/L)\),
 \(P\) and \(M_V\) by \(O(\gamma)\), and \(Q_V\) by \(O(\gamma/L)\)
@@ -1339,6 +1484,12 @@ diagonal terms of the logarithm.
 \section{A compact averaging kernel with a curvature bound}
 \label{sec:compact}
 
+For a related construction using local frames, transported link
+samples and independent noise see \cite[Section~7, pp.~37--38]{OAI}.
+Here we choose the frame and the rule for widely separated samples
+to control the sum of absolute plaquette curvatures even where no
+small-field expansion is available.
+
 Let $\ell$ be the almost everywhere unique shortest logarithm on
 $G=\mathrm{SU}(N)$. Use the Hilbert--Schmidt metric on its Lie
 algebra and the corresponding bi-invariant distance on $G$.
@@ -1390,7 +1541,8 @@ edges. The frames transform from the central vertex to the vertex in
 question, and $D$ transforms as a link with gauges at the two centres.
 This follows from bi-invariance, including the rule for large diameters.
 
-For a cluster of sufficiently small diameter $r$ every squared-distance
+The small-diameter rule is the Riemannian centre of mass
+\cite{Karcher}. For small enough cluster diameter $r$, every squared-distance
 minimizer lies within $2r$ of a specified sample by comparison with
 that sample. In this ball the Hessians of the squared distances are
 uniformly positive, by normal coordinates at the identity and compactness.
@@ -1541,7 +1693,9 @@ a minimizing frame is never needed.
 \section{Local suppression of large rows}
 \label{sec:Tail}
 
-This section gives a conditional integration lemma.  It separates a
+For related treatments of large fields by localization see
+\cite{Bal89} and \cite[Sections~10--12]{OAI}.
+This section gives a conditional integration lemma. It separates a
 linear estimate on regular patches from the large-field part of a
 blocking argument.  In particular the lemma does not require an
 estimate conditional on a prescribed exterior field.  All bounds
@@ -2057,8 +2211,10 @@ different source labels before the ordinary factors are expanded.
 
 \subsection{Summing components with a large row}
 
-Here is one precise way to use the preceding estimate with extended
-supports.  For $R_*\ge R$ of order a fixed power of $1+\log L$,
+We use a rooted tree estimate in the spirit of the abstract
+polymer criterion of Koteck\'y and Preiss \cite{KP}. We give the
+argument for the covering cost of the extended supports.
+For $R_*\ge R$ of order a fixed power of $1+\log L$,
 let $\ell(X)$ be the least number of balls of radius $R_*$ covering
 a connected lattice support $X$.  Write $\mathcal B_* $ for the
 maximum number of sites in such a ball.
@@ -2168,6 +2324,10 @@ in coarse lattice units. We take tori large enough to contain the
 local charts without wrapping a chart around a period.
 
 \subsection{Tree gauge and the linear gauge coordinates}
+
+We first fix a tree gauge in each block, as in
+\cite[p.~38]{OAI}. The compact Haar integral and the determinant
+of the linear coordinate map enter separately.
 
 Choose a tree in each fine block rooted at its centre. The choices
 can be independent signed coordinate images of one prescribed tree,
@@ -2749,7 +2909,10 @@ the discarded Hilbert--Schmidt norm. This proves
 \section{Iteration of the density estimates}
 \label{sec:iteration}
 
-The volume factor for an insertion in the action is $L^d$.
+For comparison, the organization of a gauge density into a quadratic
+form and a sum over disjoint supports is used in
+\cite[Sections~7 and~11]{OAI}. Here the volume factor for an
+insertion in the action is $L^d$.
 To compensate for it we keep the entire quadratic response of a
 short insertion, including the dependence on both plaquette positions.
 
@@ -3394,7 +3557,10 @@ all parts of the induction.
 The last integration can be performed on a torus whose side grows as
 a fixed power of $\log L$.  The following bound is uniform even as
 the parameter $t$ tends to zero at fixed $L$.  The winding holonomies
-need not be close to central elements.
+need not be close to central elements. For the role of zero modes
+in perturbative Wilson loop calculations on periodic boxes see
+\cite{Coste}. Here we estimate the integral over winding holonomies
+through the Haar volume of nearly commuting tuples.
 
 Write $G=SU(N)$, $q=N^2-1$, let $\lambda$ denote normalized Haar
 measure and its products, and use the Riemannian distance $|g|$
@@ -3587,6 +3753,11 @@ with a total sum
  \label{eq:tagnorm}
 \end{equation}
 No assumption of translation symmetry is made for these terms.
+The scalar observables carried through a change of gauge in this
+section retain the gauge invariance of the bulk labels. For example,
+a raw single-link trace would change upon fixing a tree through
+that link. Matrix insertions along a contour are treated separately
+in Section~\ref{sec:line}.
 Also allow a tag in the overall scalar multiplying the gas. When
 there are two tags, use the commutative algebra of polynomials
 modulo $(\tau_1^2,\tau_2^2)$. The total bounds $d_1,d_2,d_{12}$
@@ -3836,7 +4007,10 @@ at radius $r$ is at most $C_d(1+r)^{d-1}$. In particular
 $|P_m'(s)-P_m'(0)|\le C_{F,L}|s|$. The finite number of volumes
 too small to contain the support may be omitted.
 
-The pressure $P(s)=\lim_{m\to\infty}P_m(s)$ exists independently
+We spell out the pressure argument for this specification.
+For the general variational principle for Gibbs measures, see
+\cite[Chapter~15]{Georgii}. The pressure $P(s)=\lim_{m\to\infty}P_m(s)$
+exists independently
 of boundary conditions for real $s$. For clarity, tile a large
 cube by cubes of side $l$, omitting interactions crossing their
 boundaries. The change in the normalized log integral is at most
@@ -4144,8 +4318,8 @@ matrix activities.
 
 \subsection{All rectangular loops}
 
-We recall the positivity argument used to pass from squares to
-rectangles. Choose one side as time. For spatial link fields $U,V$
+We use the transfer matrix \cite{Luscher,OS} to pass from
+squares to rectangles. Choose one side as time. For spatial link fields $U,V$
 let $K$ be the integral operator with kernel
 \[
  b(U)\prod_e \exp(t^{-2}\operatorname{ReTr}(U_e V_e^*))\,b(V),
@@ -4186,7 +4360,8 @@ are positive. Take the smallest $L^j\ge\max(R,T)$ to obtain
 This holds first in the selected periodic limits and then in
 every translation invariant Gibbs state by Proposition~\ref{prop:TI}.
 
-For the other bound at any fixed finite positive coupling, select
+For the perimeter upper bound, compare Simon and Yaffe
+\cite{SY}. At any fixed finite positive coupling, select
 at least $2(R+T)/(6(d-1)+1)$ links of the rectangle such that no
 plaquette contains two of them, by greedy selection. Conditional on
 the other links, the selected links are independent. Each conditional
@@ -4211,6 +4386,10 @@ The stochastic averaging rule introduces auxiliary randomness.
 Its output need not have a positive transfer matrix. We will
 compare two correlation functions of its output, then use
 reflection positivity only for the original Wilson action.
+The companion note \cite[Section~1]{WeakNote} derives a related
+criterion by comparing entropy densities. Here we obtain the
+local Gaussian approximation by inserting a pair of plaquettes
+directly into the integral in Lemma~\ref{lem:direct}.
 
 \subsection{A strict two-distance signal in the blocked free field}
 \label{subsec:Mass-signal}
@@ -4380,7 +4559,9 @@ with the null space factored out and the local functions completed.
 Time translation by one induces a positive self-adjoint contraction
 $T$ in this space.
 
-Here is a verification for the Wilson action. Reflection through a
+For transfer positivity and the two reflection planes see
+\cite{Luscher,OS,MP}. Here is a verification for the Wilson action.
+Reflection through a
 site slice leaves the spatial links in that slice shared between
 the two halves. At a seam between slices, integrate the crossing
 time links. For spatial link configurations $U,V$ on the two
@@ -4481,9 +4662,10 @@ for all $j$, an impossibility. Thus there is spectrum below $1$
 arbitrarily close to $1$.
 \end{proof}
 
-\clearpage
 \section{Completion of the argument}\label{sec:end}
-Fix a large odd $L$. Choose $t_*(L)$ sufficiently small for
+We summarize how the proposed uniform estimate in
+Proposition~\ref{prop:iteration} enters the two weak-coupling
+conclusions. Fix a large odd $L$. Choose $t_*(L)$ sufficiently small for
 the bulk estimates and the chosen representation. At each step
 $t'/t<1$, so Proposition~\ref{prop:iteration} applies for as many
 steps as needed on the selected tori. Proposition~\ref{prop:TI}
@@ -5047,6 +5229,8 @@ $\tau$ and $K$ are thus determined by the loop expectations
 alone, regardless of which sufficiently large $L$ was used.
 
 \paragraph{Static potential.}
+For the application of reflection inequalities to concavity
+of the static potential see Bachas \cite{Bachas}.
 To prove \eqref{eq:static}, observe first that the potential exists by
 concavity in $T$ from zero and is nondecreasing in $R$. Along
 $R=L^j,\ T=bL^j$ use \eqref{eq:aligned} and
@@ -5067,6 +5251,12 @@ Use symmetry for $R>T$ and \eqref{eq:perimeter} when $m=1$.
 
 
 \subsection{Weak-coupling coefficients}
+
+Perturbative calculations of finite-lattice Wilson loops include
+\cite{HK}. The companion note \cite{WeakNote} gives a separate
+argument for the leading term at fixed loop size. We give the
+derivation using the density iteration to make the order of
+the infinite-volume and small-$t$ limits explicit.
 
 For a fixed rectangle $C$ with signed edge current $J_C$ we first
 prove
@@ -5770,7 +5960,9 @@ a transfer eigenvalue or spectral parameter $\lambda>0$.
 \end{corollary}
 
 \begin{proof}
-Set $c=c_{d,N}(t)$. The moments
+This is the Laplace--Stieltjes Tauberian implication of Karamata
+\cite[Section~1.7]{BGT}. We include a moment proof for the present
+normalization. Set $c=c_{d,N}(t)$. The moments
 $\int\lambda^n\,d\rho_\psi(\lambda)$ equal the energy covariance
 at separation $n+2$, and hence are asymptotic to $c n^{-2d}$.
 This rules out an atom at one. The same moment asymptotic holds
@@ -5797,35 +5989,175 @@ assumed or inferred.
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
-\bibitem{OS} K. Osterwalder and E. Seiler.
+\bibitem{Wilson}
+K.~G. Wilson.
+\href{https://doi.org/10.1103/PhysRevD.10.2445}{Confinement of quarks}.
+\emph{Physical Review D} \textbf{10} (1974), 2445--2459.
+
+\bibitem{WeakNote}
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/docs/SU-N-weak-coupling-note.pdf}{Weak-coupling bounds on growing scales.
+Pure $\mathrm{SU}(N)$ lattice gauge theory in $d\ge3$}.
+Companion research note, Yang--Mills Workspace (2026).
+
+\bibitem{OS}
+K. Osterwalder and E. Seiler.
 \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}.
 \emph{Annals of Physics} \textbf{110} (1978), 440--471.
-\bibitem{SZZ} H. Shen, R. Zhu and X. Zhu.
-\paperlink{2204.12737}{A stochastic analysis approach to lattice
-Yang--Mills at strong coupling}. 2022, arXiv:2204.12737.
-\bibitem{CNS} S. Cao, R. Nissim and S. Sheffield.
-\paperlink{2509.04688}{Dynamical approach to area law for lattice
-Yang--Mills}. 2025, arXiv:2509.04688.
-\bibitem{Ch} S. Chatterjee.
+
+\bibitem{Seiler}
+E. Seiler.
+\href{https://doi.org/10.1007/3-540-11559-5}{\emph{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics}}.
+Lecture Notes in Physics \textbf{159}, Springer (1982).
+
+\bibitem{SZZ}
+H. Shen, R. Zhu and X. Zhu.
+\href{https://doi.org/10.1007/s00220-022-04609-1}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}.
+\emph{Communications in Mathematical Physics} \textbf{400} (2023), 805--851.
+\paperlink{2204.12737}{arXiv:2204.12737}.
+
+\bibitem{CNSloop}
+S. Cao, R. Nissim and S. Sheffield.
+\paperlink{2505.16585}{Expanded regimes of area law for lattice Yang--Mills theories}.
+To appear in \emph{The Annals of Probability}. arXiv:2505.16585 (2025).
+
+\bibitem{CNS}
+S. Cao, R. Nissim and S. Sheffield.
+\paperlink{2509.04688}{Dynamical approach to area law for lattice Yang--Mills}.
+To appear in \emph{Proceedings of the American Mathematical Society}.
+arXiv:2509.04688 (2025).
+
+\bibitem{Froehlich}
+J. Fr\"ohlich.
+\href{https://doi.org/10.1016/0370-2693(79)90684-1}{Confinement in $\mathbb Z_n$ lattice gauge theories implies confinement in $\mathrm{SU}(n)$ lattice Higgs theories}.
+\emph{Physics Letters B} \textbf{83} (1979), 195--198.
+
+\bibitem{Ch}
+S. Chatterjee.
 \paperlink{2006.16229}{A probabilistic mechanism for quark confinement}.
-2020, arXiv:2006.16229.
-\bibitem{Bal85} T. Ba{\l}aban.
-\href{https://doi.org/10.1007/BF01229381}{The variational problem and
-background fields in renormalization group method for lattice gauge
-theories}. \emph{Communications in Mathematical Physics}
-\textbf{102} (1985), 277--309.
-\bibitem{Bal89} T. Ba{\l}aban.
-\href{https://doi.org/10.1007/BF01238433}{Large field renormalization.
-II. Localization, exponentiation, and bounds for the R operation}.
+\emph{Communications in Mathematical Physics} \textbf{385} (2021), 1007--1039.
+arXiv:2006.16229.
+
+\bibitem{SY}
+B. Simon and L.~G. Yaffe.
+\href{https://doi.org/10.1016/0370-2693(82)90815-2}{Rigorous perimeter law upper bound on Wilson loops}.
+\emph{Physics Letters B} \textbf{115} (1982), 145--147.
+
+\bibitem{Nissim}
+R. Nissim.
+\href{https://github.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories/blob/761039e3179793740c887f16e8b42b4b1579ce6b/paper/main.pdf}{Perimeter law lower bound for center-neutral Yang--Mills theories}.
+Preprint (2026).
+
+\bibitem{Guth}
+A.~H. Guth.
+\href{https://doi.org/10.1103/PhysRevD.21.2291}{Existence proof of a nonconfining phase in four-dimensional $\mathrm U(1)$ lattice gauge theory}.
+\emph{Physical Review D} \textbf{21} (1980), 2291--2307.
+
+\bibitem{FS}
+J. Fr\"ohlich and T. Spencer.
+\href{https://doi.org/10.1007/BF01213610}{Massless phases and symmetry restoration in Abelian gauge theories and spin systems}.
+\emph{Communications in Mathematical Physics} \textbf{83} (1982), 411--454.
+
+\bibitem{Unitary}
+\href{https://github.com/rn9801/Gapless-U-N--Yang-Mills/blob/1bc397510f65544fb932a5480ff61bb316b71d97/U-N-4D-mass-gap-proof.pdf}{Gaplessness of four-dimensional Wilson $\mathrm U(N)$ at weak coupling}.
+Research manuscript (2026).
+
+\bibitem{Determinant}
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/docs/determinant-Wilson.pdf}{Area and perimeter laws for determinant Wilson loops in four-dimensional $\mathrm U(N)$ lattice gauge theory}.
+Research manuscript, Yang--Mills Workspace (2026).
+
+\bibitem{Creutz}
+M. Creutz.
+\href{https://doi.org/10.1103/PhysRevD.21.2308}{Monte Carlo study of quantized $\mathrm{SU}(2)$ gauge theory}.
+\emph{Physical Review D} \textbf{21} (1980), 2308--2315.
+
+\bibitem{KLR}
+F. Knechtli, M. Luz and A. Rago.
+\href{https://doi.org/10.1016/j.nuclphysb.2011.11.001}{On the phase structure of five-dimensional $\mathrm{SU}(2)$ gauge theories with anisotropic couplings}.
+\emph{Nuclear Physics B} \textbf{856} (2012), 74--94.
+\paperlink{1110.4210}{arXiv:1110.4210}.
+
+\bibitem{Florio}
+A. Florio, J.~M. Viana P. Lopes, J. Matos and J. Penedones.
+\href{https://doi.org/10.1007/JHEP12(2021)076}{Searching for continuous phase transitions in 5D $\mathrm{SU}(2)$ lattice gauge theory}.
+\emph{Journal of High Energy Physics} \textbf{12} (2021), 076.
+\paperlink{2103.15242}{arXiv:2103.15242}.
+
+\bibitem{BalAvg}
+T. Ba{\l}aban.
+\href{https://doi.org/10.1007/BF01211042}{Averaging operations for lattice gauge theories}.
+\emph{Communications in Mathematical Physics} \textbf{98} (1985), 17--51.
+
+\bibitem{Bal85}
+T. Ba{\l}aban.
+\href{https://doi.org/10.1007/BF01229381}{The variational problem and background fields in renormalization group method for lattice gauge theories}.
+\emph{Communications in Mathematical Physics} \textbf{102} (1985), 277--309.
+
+\bibitem{Bal89}
+T. Ba{\l}aban.
+\href{https://doi.org/10.1007/BF01238433}{Large field renormalization. II. Localization, exponentiation, and bounds for the $R$ operation}.
 \emph{Communications in Mathematical Physics} \textbf{122} (1989), 355--392.
-\bibitem{KLR} F. Knechtli, M. Luz and A. Rago.
-\paperlink{1110.4210}{On the phase structure of five-dimensional
-$\mathrm{SU}(2)$ gauge theories with anisotropic couplings}.
-2011, arXiv:1110.4210.
-\bibitem{Florio} A. Florio, J. M. Viana P. Lopes, J. Matos and J. Penedones.
-\paperlink{2103.15242}{Searching for continuous phase transitions in
-5D $\mathrm{SU}(2)$ lattice gauge theory}.
-2021, arXiv:2103.15242.
+
+\bibitem{OAI}
+OpenAI.
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115}{Continuum Yang--Mills theory}.
+Research manuscript received by the Yang--Mills group on 15 November 2026,
+Part~I, pp.~29--217.
+
+\bibitem{Georgii}
+H.-O. Georgii.
+\href{https://doi.org/10.1515/9783110250329}{\emph{Gibbs Measures and Phase Transitions}}.
+Second edition, De Gruyter (2011).
+
+\bibitem{BTD}
+T. Br\"ocker and T. tom Dieck.
+\href{https://doi.org/10.1007/978-3-662-12918-0}{\emph{Representations of Compact Lie Groups}}.
+Graduate Texts in Mathematics \textbf{98}, Springer (1985).
+
+\bibitem{CT}
+J.~M. Combes and L. Thomas.
+\href{https://doi.org/10.1007/BF01646473}{Asymptotic behaviour of eigenfunctions for multiparticle Schr\"odinger operators}.
+\emph{Communications in Mathematical Physics} \textbf{34} (1973), 251--270.
+
+\bibitem{Karcher}
+H. Karcher.
+\href{https://doi.org/10.1002/cpa.3160300502}{Riemannian center of mass and mollifier smoothing}.
+\emph{Communications on Pure and Applied Mathematics} \textbf{30} (1977), 509--541.
+
+\bibitem{KP}
+R. Koteck\'y and D. Preiss.
+\href{https://doi.org/10.1007/BF01211762}{Cluster expansion for abstract polymer models}.
+\emph{Communications in Mathematical Physics} \textbf{103} (1986), 491--498.
+
+\bibitem{Coste}
+A. Coste, A. Gonz\'alez-Arroyo, J. Jurkiewicz and C.~P. Korthals Altes.
+\href{https://doi.org/10.1016/0550-3213(85)90064-1}{Zero-momentum contribution to Wilson loops in periodic boxes}.
+\emph{Nuclear Physics B} \textbf{262} (1985), 67--94.
+
+\bibitem{Luscher}
+M. L\"uscher.
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}.
+\emph{Communications in Mathematical Physics} \textbf{54} (1977), 283--292.
+
+\bibitem{MP}
+P. Menotti and A. Pelissetto.
+General proof of Osterwalder--Schrader positivity for the Wilson action.
+\emph{Communications in Mathematical Physics} \textbf{113} (1987), 369--373.
+
+\bibitem{Bachas}
+C. Bachas.
+\href{https://doi.org/10.1103/PhysRevD.33.2723}{Concavity of the quarkonium potential}.
+\emph{Physical Review D} \textbf{33} (1986), 2723--2725.
+
+\bibitem{HK}
+U. Heller and F. Karsch.
+\href{https://doi.org/10.1016/0550-3213(85)90261-5}{One-loop perturbative calculation of Wilson loops on finite lattices}.
+\emph{Nuclear Physics B} \textbf{251} (1985), 254--278.
+
+\bibitem{BGT}
+N.~H. Bingham, C.~M. Goldie and J.~L. Teugels.
+\emph{Regular Variation}.
+Encyclopedia of Mathematics and its Applications \textbf{27},
+Cambridge University Press (1989).
 \end{thebibliography}
 
 \end{document}

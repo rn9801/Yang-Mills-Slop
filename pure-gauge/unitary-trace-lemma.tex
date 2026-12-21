@@ -1,21 +1,12 @@
-\documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{lmodern,microtype}
+\section{A trace identity for short loops in \texorpdfstring{$\mathrm{U}(N)$}{U(N)}}
+\label{sec:short}
 
-\newtheorem*{lemma}{Lemma}
-\DeclareMathOperator{\Tr}{Tr}
-\DeclareMathOperator{\Arg}{Arg}
-\newcommand{\opnorm}[1]{\lVert #1\rVert_{\mathrm{op}}}
-\pagestyle{empty}
+This appendix incorporates the unpublished note \emph{A trace identity
+for short loops in $\mathrm U(N)$}. The lemma gives the rank-independent
+threshold in Section~\ref{sec:bad}. For applications to the spectrum see
+\cite[Section~3]{gapless} and the two-slab argument of \cite[Section~2]{slabs}.
 
-\begin{document}
-\begin{center}
-  \Large\bfseries A trace identity for short loops in \(\mathrm{U}(N)\)
-\end{center}
-
-\begin{lemma}
+\begin{lemma}[Short unitary loops]\label{lem:short}
 Let $X_1,\ldots,X_m$ be Hermitian $N\times N$ matrices. If
 \[
   e^{iX_1}\cdots e^{iX_m}=I
@@ -27,7 +18,7 @@ Let $X_1,\ldots,X_m$ be Hermitian $N\times N$ matrices. If
 \end{lemma}
 
 Taking determinants shows that $\sum_j\Tr X_j$ is a multiple of $2\pi$.
-The difficulty is to rule out a nonzero multiple. The direct estimate
+The strict length bound rules out a nonzero multiple. The direct estimate
 $|\Tr X_j|\le N\opnorm{X_j}$ loses a factor of $N$. We can avoid this
 loss by following a single unit vector around the loop.
 
@@ -87,5 +78,3 @@ for every $j$. The product is $e^{2\pi iP}=I$, while both
 $\sum_j\opnorm{X_j}$ and $\sum_j\Tr X_j$ equal $2\pi$. Geometrically,
 one complex line makes a full turn while its orthogonal complement stays
 fixed.
-
-\end{document}

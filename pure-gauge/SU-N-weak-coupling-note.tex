@@ -52,50 +52,221 @@
 \raggedbottom
 \newcommand{\paperlink}[2]{\href{https://arxiv.org/abs/#1}{#2}}
 
-\hypersetup{pdftitle={Weak-coupling estimates for pure SU(N) lattice gauge theory},pdfsubject={Physical gap and rectangular Wilson loops on growing scales}}
+\hypersetup{
+ pdftitle={Weak-coupling bounds on growing scales for pure SU(N) lattice gauge theory},
+ pdfsubject={Physical transfer gap, Wilson rectangles and the fixed-separation static potential},
+ pdfkeywords={lattice gauge theory, weak coupling, Wilson loops, Maxwell field, reflection positivity}}
 \begin{document}
+\thispagestyle{empty}
 \begin{center}
 {\small\sffamily\color{accent}SUPPLEMENTARY RESEARCH NOTE \quad $\cdot$ \quad DECEMBER 2026}\\[14pt]
-{\LARGE\bfseries\color{deep} Weak-coupling bounds on growing scales}\\[10pt]
+{\LARGE\bfseries\color{deep} Weak-coupling bounds on growing scales}\\[8pt]
 {\large Pure $\mathrm{SU}(N)$ lattice gauge theory in $d\ge3$}
 \end{center}
-\medskip
 
-This note can be read independently of the proposed phase proof.
-The first section gives
-a sufficient condition for a gapless physical transfer operator,
-based on a comparison of entropy densities and a test at two
-separations. Its application to a fixed coupling requires density
-estimates through arbitrarily many blocking steps. The phase
-manuscript uses a shorter argument with local insertions in place
-of this entropy comparison.
+\begin{abstract}
+We study the physical transfer operator and rectangular Wilson loops in
+periodic thermodynamic limits at fixed finite rank. With Wilson parameter
+$\beta=N/t^2$, we obtain an upper bound of order $t^{2/(d+3)}$ on the
+gap in lattice units and a Gaussian asymptotic for fundamental loops of
+perimeter $o(t^{-1/6})$. In $d\ge4$ we prove two-sided perimeter
+bounds for arbitrarily long rectangles of width at most $t^{-1/6}$.
+For each fixed separation we compute the leading static potential in
+every fixed irreducible representation by taking the long-time limit first.
+We also give a conditional criterion for a zero gap at fixed coupling.
+It requires estimates on coarse densities at arbitrarily many scales.
+\end{abstract}
 
-The second section works directly with periodic limits of the
-Wilson action. It uses no multiscale iteration or assumption of
-uniqueness. With $\beta=N/t^2$ the proposed estimates include
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Near the identity the Wilson plaquette action is quadratic to
+leading order. How far can one use that
+approximation to predict a gauge-invariant measurement? For a
+rectangular Wilson loop \cite{Wilson}, there are two natural tests.
+One may let the perimeter grow as the coupling decreases. One may
+also fix the distance between two static sources and let their
+propagation time tend to infinity at each coupling. The error in a
+fixed-loop expansion can grow faster than the propagation time.
+The second test therefore requires a separate estimate. A related
+question for the transfer operator is how far apart two bounded
+observables can be placed while retaining a detectable correlation.
+
+\paragraph{Model and order of limits.}
+Fix $N\ge2$ and $d\ge3$. On periodic cubes in $\mathbb Z^d$ we
+integrate $\mathrm{SU}(N)$ link variables against product Haar
+probability with weight
 \[
- m_{\rm phys}\le C t^{2/(d+3)}\quad(d\ge3),\qquad
- e^{-C t^2(P+t^{1/6}A)}\le w(R,T)\le e^{-c t^2 P}\quad(d\ge4).
+ \exp\!\left\{-t^{-2}\sum_p(N-\operatorname{ReTr}U_p)\right\}.
 \]
-Here $P=2(R+T)$ and $A=RT$ for the fundamental rectangular Wilson
-loop. See Theorem~\ref{thm:Mass-meso} for the full statement.
-The first estimate allows a very small positive gap at fixed
-$t$. In the second, the correction proportional to area can
-dominate at large sizes. Thus these bounds alone do not prove
-either fixed-coupling transition. Section~\ref{sec:Vstatic} also
-derives the leading static potential at fixed separation for
-$d\ge3$. Its final subsection states explicitly the additional
-hypothesis used to obtain uniformity over all separations.
+Here $U_p$ is the ordered product of the link matrices around $p$,
+with inverse matrices on reversed links. Each geometric plaquette
+occurs once. The trace is unnormalized.
+For each $t>0$ choose any subsequential limit $\mu_t$ as the side
+of the cube tends to infinity. The direct estimates below are uniform
+over these choices. We then take $t\downarrow0$, keeping distances
+in lattice units throughout. No uniqueness hypothesis enters these
+estimates. We work at fixed lattice spacing.
 
+\paragraph{Status.}
+This draft awaits independent review. The arguments for the direct
+estimates in Sections~\ref{sec:Mass-meso} and~\ref{sec:Vstatic}
+are independent of the proposed fixed-coupling phase bounds in
+the companion manuscript \cite{Phases}.
+
+\clearpage
+\subsection*{Results and their scope}
+Let $m_{\rm phys}$ denote the spectral gap in energy above the
+entire fixed space of the physical transfer operator $\mathsf T$.
+Thus a lower bound $m>0$ on the gap means
+$\operatorname{spec}(\mathsf T)\subset[0,e^{-m}]\cup\{1\}$.
+For a coordinate
+rectangle $C=C_{R,T}$ write $A=RT$, $P=2(R+T)$ and let $w_t(R,T)$ be
+the expectation of $N^{-1}\operatorname{ReTr}U_C$. If $J_C$ is the
+signed edge current of the boundary, write
+$\mathcal D(C)=\langle J_C,\Delta^{-1}J_C\rangle$ for its energy under
+the positive lattice Laplacian. Theorem~\ref{thm:Mass-meso}
+identifies the joint local limit of the plaquette logarithms divided
+by $t$ and transported to a common frame. It is the Gaussian
+Maxwell field, with covariance the orthogonal projection onto
+closed two-forms in each color. The quantitative conclusions include
+\[
+ m_{\rm phys}(\mu_t)\le C_{d,N}t^{2/(d+3)},\qquad
+ -\log w_t(R,T)=\frac{N^2-1}{2N}t^2\mathcal D(C)(1+o(1))
+ \quad\big(P=o(t^{-1/6})\big).
+\]
+In $d\ge4$ we also obtain, for all integer side lengths $R,T\ge1$,
+\[
+ e^{-C' t^2(P+t^{1/6}A)}
+       \le w_t(R,T)\le e^{-c t^2 P}.
+\]
+The constants depend on $d,N$. If $R\le t^{-1/6}$, then
+$t^{1/6}A\le T$ however large $T$ becomes. When both sides grow
+at fixed $t$, the area term can dominate. A positive asymptotic
+string tension and a small positive gap at that $t$ are consistent
+with the estimates.
+
+For a fixed nontrivial irreducible representation $\pi$, write
+$w_{\pi,t}$ for the expectation of the normalized character and
+$C_\pi$ for the Casimir in the Hilbert--Schmidt metric.
+Theorem~\ref{thm:stat} gives, for every fixed $R\ge1$ and $d\ge3$,
+\[
+ \lim_{t\downarrow0}t^{-2}
+    \lim_{T\to\infty}\frac{-\log w_{\pi,t}(R,T)}{T}
+   = C_\pi\int_{[-\pi,\pi]^{d-1}}
+       \frac{1-\cos(Rk_1)}{\sum_{i=1}^{d-1}4\sin^2(k_i/2)}
+                       \frac{d^{d-1}k}{(2\pi)^{d-1}} .
+\]
+The difference in the numerator makes the integral finite even
+in two spatial dimensions. The extension to a supremum over $R$
+in Section~\ref{sec:Vstatic} assumes a separate estimate for
+bounded aspect ratios in $d\ge5$.
+
+The zero-gap statement has a different hypothesis.
+Proposition~\ref{prop:Mass-gap} assumes a family of local block
+transformations with uniform control of the coarse density and
+its quadratic part at every iteration. At fixed allowed microscopic
+coupling it applies along sequences of tori whose sides are divisible
+by powers $L^j$ of a fixed sufficiently large block length, with
+$j\to\infty$. This note leaves the construction of that family open.
+
+\subsection*{Relation to earlier work}
+Osterwalder and Seiler \cite{OS} established the reflection-positive
+framework for lattice gauge theory and strong-coupling confinement.
+L\"uscher's transfer matrix \cite{Luscher} and the positivity
+argument of Menotti and Pelissetto \cite{MP} explain how the
+Wilson action leads to a physical spectrum. Bachas \cite{Bachas}
+used reflection positivity to constrain the static potential. Here
+separate log convexity of the rectangular expectation propagates
+estimates from short loops to long strips. Simon and Yaffe \cite{SY}
+obtained a perimeter upper bound. The lower bound poses a different
+question. For center-neutral representations Nissim \cite{Nissim}
+gives a perimeter lower bound under a common translation-invariant
+limit assumption for the boxes used there. The fundamental
+$\mathrm{SU}(N)$ representation in our two-sided estimate has
+nontrivial central character.
+
+\clearpage
+On the weak-coupling side, Mack \cite[Sec.~3]{Mack} discusses
+chessboard estimates for $\mathrm{SU}(2)$ plaquettes. Faria da Veiga
+and O'Carroll \cite{FO} study stability and generating functions for
+plaquette fields. A second line of work compares the free energy to
+that of a Gaussian field. Chatterjee \cite{Chatterjee} obtains the
+leading asymptotics for $\mathrm U(N)$, and Brennecke
+\cite{Brennecke} evaluates the Maxwell contribution. We use an
+entropy comparison on boxes that leaves an error of surface order.
+This precision allows us to estimate observables supported on a
+growing number of links. For perturbative Wilson loops on finite
+lattices see Heller and Karsch \cite{HK}. The role of the zero mode
+in periodic boxes is treated by Coste and collaborators \cite{Coste}.
+Here we estimate the loops in an infinite-volume state selected
+before the weak-coupling limit.
+
+\subsection*{Outline of the argument}
+\paragraph{From local curvature to a spectral test.}
+Section~\ref{sec:Mass} deduces a local Gaussian limit from a global
+upper bound on a coarse density and a matching lower bound where
+every curvature variable is small. In the entropy comparison we track the number of unconstrained
+Haar coordinates across every box interface. This avoids an error
+proportional to $|\log t|$ at every boundary site. For the prescribed
+coarse covariance, a bounded test of the plaquette norm has different
+correlations at separations $r$ and $2r$. Their difference cancels
+every ground-state contribution. After $j$ local blocking steps
+the corresponding microscopic separations are $rL^j$ and $2rL^j$,
+while the test has support of radius $O(L^j)$. At sufficiently large
+fixed $r$ a positive gap forces the difference to vanish as $j\to\infty$,
+contradicting a uniform lower bound. The companion draft
+\cite[Secs.~7, 9 and~11]{Phases} proposes an iteration in $d\ge5$
+and compares the same two correlations. There the local Gaussian
+comparison uses an insertion of the plaquette pair into the
+blocked integral. Here it follows from the entropy bound.
+
+\paragraph{Direct estimates.}
+In Section~\ref{sec:Mass-meso} a Gaussian bound on time increments
+controls strips of width one. At box size $n=\lfloor t^{-1/2}\rfloor$
+it gives a relative entropy bound of order $n^{d-1}$. Applying
+Gaussian concentration to the root mean square of the flux over
+translates of the rectangle yields the error $O(A/\sqrt n)$
+in \eqref{eq:Mass-wrate}.
+Linearizing the matrix product costs $O(tP^2n)$.
+Since $A\le P^2/16$ and the Gaussian root mean square is bounded
+below by a multiple of $\sqrt P$, both errors are smaller than the
+leading term for $P=o(t^{-1/6})$.
+
+For the gap, three successive time differences
+give test forms whose potentials have summable weighted tails.
+Integration by parts gives a Gaussian comparison with error
+$O(t r^{(d+3)/2})$. Taking $r$ a small constant times $t^{-2/(d+3)}$
+preserves the two-distance signal at this scale.
+
+\paragraph{Passing to infinite time.}
+For fixed $R$, concavity gives the upper bound on the potential
+from the fixed-loop limit. For the reverse bound,
+Section~\ref{sec:Vstatic} conditions on all links except the time
+links in a cylinder of spatial base $Q$ and height $T$. Given
+the exterior, successive time steps are independent. An information
+inequality bounds the mean transport of the two sources in each
+step. Multiplying the bounds and averaging gives
+\[
+ \frac{-\log w_{\pi,t}(R,T)}{T}
+ \ge \tfrac12\log(1+C_\pi t^2D_{Q,R})-C_Q''t^3 .
+\]
+Here $D_{Q,R}$ is the Dirichlet Green energy of two opposite unit
+charges at separation $R$ in the cube $Q$. The error is uniform
+in $T$, so one can take $T\to\infty$, then $t\downarrow0$ after
+dividing by $t^2$, and finally exhaust the spatial lattice by cubes.
+
+\clearpage
 \setcounter{tocdepth}{2}
 \tableofcontents
-\clearpage
+
 \section{From coarse densities to a gapless physical transfer operator}
 \label{sec:Mass}
 
-This section proves a conditional implication. The input is a pointwise
-estimate on the blocked density. In particular the implication does not
-require a lower bound on that density in a region containing defects or a
+Gauge-covariant block averaging goes back to Ba{\l}aban
+\cite{Block}. We formulate the input here as a pair of pointwise
+estimates on the resulting density. The conditional criterion requires
+neither a lower bound on that density in a region containing defects nor a
 positivity assumption on individual expansion terms. It uses the actual
 positive measure. We give the details because a quadratic approximation
 valid only at any one fixed scale would be insufficient.
@@ -168,7 +339,9 @@ $\epsilon\to0$ and fixed $a>0$, suppose
 \end{align}
 For example, the usual disjoint polymer representation with compulsory
 marks at $A_x>p_*$ implies these two estimates under a smallness
-condition that we record explicitly. Strip the factor
+condition that we record explicitly. For the general cluster
+expansion see Koteck\'y and Preiss \cite{KP}. We give a direct
+deletion argument for the special bound needed here. Strip the factor
 $\exp(-a p_*\sum_{x\in D}A_x)$ from each polymer with mark set $D$.
 Let $u(P)$ bound the remaining absolute weight of a polymer with support
 $S(P)$. If
@@ -230,7 +403,9 @@ This follows by comparison with the probability proportional to
 $e^{-\eta|g|/t}d\lambda(g)$ and the bound $C_\eta t^q$ on its
 normalizing integral. Unconstrained Haar coordinates have entropy at
 most zero. We use subadditivity of entropy and invariance under
-measure preserving changes of coordinates throughout.
+measure-preserving changes of coordinates throughout.
+For the relative entropy variational formula and lower
+semicontinuity used below, see Dupuis and Ellis \cite{DE}.
 
 On any rectangular periodic grid the link variables admit a product
 Haar change of coordinates consisting of $b_V-d$ elementary plaquette
@@ -474,8 +649,8 @@ expectation. Indeed, at displacement $z$ only a fraction at most
 $C_d(1+|z|)/n$ of the pairs meet or cross an interface, and the
 kernel is exponentially summable.
 
-The variational inequality $\log Z\ge H_\lambda(\rho)+
-\mathbb E_\rho\log w$ for the trial measure $\rho$ now gives
+The entropy variational inequality \cite{DE}, $\log Z\ge H_\lambda(\rho)+
+\mathbb E_\rho\log w$, applied to the trial measure $\rho$ now gives
 \begin{equation}
  \liminf P_V/V\ge n^{-d}\log Z_{B_n}-C/n .
  \label{eq:Mass-low}
@@ -513,8 +688,9 @@ plaquette vector has norm at most $1/c$. Hence
   \exp\!\big(u(J_n-\mathbb E_{\gamma_{B_n}}J_n)\big)
  \le C_\psi u^2 n^{-d}.
 \]
-For a direct verification write the vector as a linear image of a
-standard Gaussian $Z$. Subtract an independent copy $Z'$ by Jensen's
+This is Gaussian concentration for Lipschitz functions
+\cite{Ledoux}. For a direct verification write the vector as a
+linear image of a standard Gaussian $Z$. Subtract an independent copy $Z'$ by Jensen's
 inequality and integrate the derivative of the function on
 $Z\cos s+Z'\sin s$ for $0\le s\le\pi/2$. At every $s$ the velocity
 is an independent standard Gaussian. Jensen's inequality for this
@@ -649,7 +825,9 @@ with the null space factored out and the local functions completed.
 Time translation by one induces a positive self-adjoint contraction
 $T$ in this space.
 
-Here is a verification for the Wilson action. Reflection through a
+For the transfer matrix and the reflection inequalities for the
+Wilson action see \cite{Luscher,OS,MP}. We verify the properties
+needed for the periodic limits used here. Reflection through a
 site slice leaves the spatial links in that slice shared between
 the two halves. At a seam between slices, integrate the crossing
 time links. For spatial link configurations $U,V$ on the two
@@ -845,17 +1023,6 @@ For each fixed positive $t$ it remains compatible with a positive
 gap. Likewise \eqref{eq:Mass-allrect} at a fixed $t$ still permits a
 positive asymptotic string tension.
 
-For context, G.~Mack's \href{https://www-library.desy.de/preparch/desy/scan/1980/desy80-003.kek.pdf}{\emph{Properties of Lattice Gauge Theory Models
-at Low Temperatures}} (DESY 80/03, Section 3) discusses chessboard
-bounds on $SU(2)$ plaquettes. S.~Chatterjee's \paperlink{1602.01222}{\emph{The leading
-term of the Yang--Mills free energy}} (arXiv:1602.01222) gives related
-Gaussian comparisons for $U(N)$ free energies. Perturbative calculations
-of Wilson loops on finite lattices include U.~Heller and F.~Karsch,
-\href{https://doi.org/10.1016/0550-3213(85)90261-5}{\emph{One-loop perturbative calculation of Wilson loops on finite
-lattices}}, Nuclear Physics B \textbf{251} (1985), 254--278. The proof below
-works directly with the positive Wilson measure, with the thermodynamic
-limit taken at each $t$.
-
 \subsection{Gaussian domination for a strip}
 
 Choose any coordinate as time. On a finite slab, put all positive
@@ -873,8 +1040,12 @@ We claim that in every periodic limit
  \label{eq:Mass-dom}
 \end{equation}
 
-To prove this, first work on a torus with time extent $m$ larger
-than the slab. Fix the time holonomies around the entire circle to
+For comparison, the reflection method of \cite{FILS} gives Gaussian
+domination in lattice spin systems, and \cite[Sec.~3]{Mack} treats
+plaquette bounds by chessboard estimates. Here we prove the
+inequality by factoring the shifted one-step kernel after fixing
+selected time holonomies. First work on a torus with time extent
+$m$ larger than the slab. Fix the time holonomies around the entire circle to
 the identity at the finite set $S$ of spatial vertices incident to
 the chosen edges. This means disintegrating with respect to product
 Haar on the holonomies. Time gauge starting at the bottom of the
@@ -922,7 +1093,7 @@ $P_S$. Indeed the gauge action is orthogonal and fixes the shift.
 
 The shifted constrained integral with $h_j$ on time step $j$ is
 $\operatorname{Tr}(P_S\prod_j K_{h_j})$, with zero shift outside
-the chosen slab. By the Schatten H\"older inequality, writing
+the chosen slab. By the Schatten H\"older inequality \cite{Simon}, writing
 $\|\cdot\|_p$ for the Schatten norm, its absolute value is at most
 \[
  \prod_j\|P_S K_{h_j} P_S\|_m
@@ -1142,7 +1313,9 @@ This proves \eqref{eq:Mass-wasympt}. In $d\ge4$ it also gives
 $\mu_t(W(C))\ge \exp(-C t^2 P)$ whenever both sides are at most
 $k=\lfloor c_0 n^{1/3}\rfloor$, with small fixed $c_0>0$.
 
-We give the extension to arbitrary sides explicitly. For a fixed
+The extension to arbitrary sides uses reflection positivity,
+as in the argument for concavity of the static potential
+\cite{Bachas}. We give the transfer calculation explicitly. For a fixed
 width $R$, set $w_T=\mu_t(W(R,T))$. Then $w_T\ge0$,
 $w_0=1$ and $w_T^2\le w_{T-1}w_{T+1}$. On a finite torus use
 the temporal kernel $K_0$ from the strip argument, with $P_{\rm g}$
@@ -1168,7 +1341,9 @@ and then to the width proves the lower bound of
 cost is at most $C t^2 RT/k$. When only one does, the cost is at
 most $C t^2$ times the longer side.
 
-For the upper bound select at least $P/(6(d-1)+1)$ edges of the
+For the perimeter upper bound (compare Simon and Yaffe \cite{SY}),
+we track the coupling dependence by conditioning on a separated
+set of links. Select at least $P/(6(d-1)+1)$ edges of the
 rectangle with no plaquette containing two of them, by greedy
 selection. Conditional on all the other links these edges are
 independent. For any one selected link its conditional density is
@@ -1304,7 +1479,8 @@ two-forms. Uniformly in $r$,
        \le C r^{d/2+3/2}.
  \label{eq:Mass-potential}
 \end{equation}
-Here is a proof of the kernel estimates. An $l$th-order coordinate
+For general estimates on lattice Green functions see
+Ba{\l}aban \cite{Green}. Here a direct Fourier argument suffices. An $l$th-order coordinate
 difference of the inverse Laplacian kernel, with $l=1,4$, is bounded
 by $C_l(1+|x|)^{2-d-l}$. Split its Fourier multiplier smoothly into
 dyadic annuli $|k|\asymp a\le1$ and a smooth part away from zero.
@@ -1324,7 +1500,9 @@ the remaining ball proves \eqref{eq:Mass-potential}.
 \paragraph{Gaussian comparison.}
 Set $X_i=\sum_p b_i(p)\mathcal F_p$ and
 $\Sigma_{ij}=\langle \mathcal P b_i,b_j\rangle$.
-For a smooth bounded test $\phi$ on $\mathfrak g^2$ with bounded
+We compare with the Gaussian integration by parts identity, in
+the spirit of Stein's method \cite{Stein}. For a smooth bounded
+test $\phi$ on $\mathfrak g^2$ with bounded
 first derivatives, the preceding estimates imply
 \begin{equation}
  \left|\mathbb E\langle \xi,X_i\rangle\phi(X)
@@ -1540,7 +1718,9 @@ the displayed density, and put
 \]
 The sets are disjoint over the time steps.
 
-For a Lie algebra field $X$ supported in $Q$ let $\partial_X$
+We use a conditional version of the score argument behind the
+Cram\'er--Rao inequality (compare \cite{Rao}). For a Lie algebra
+field $X$ supported in $Q$ let $\partial_X$
 differentiate $A_z\mapsto e^{\theta X_z}A_z$. Put
 $S_X=\partial_X\log\rho$. Haar integration by parts gives
 $\mathbb E_* S_X=0$ and
@@ -1633,7 +1813,9 @@ The constants depend only on $Q,d,N,\pi$. By the infimum formula,
 \]
 
 Finally, for $\ell=\mathbf1_u-\mathbf1_v$, the numbers
-$D_{Q,R}$ increase on exhaustion to $2A_{d-1}(R)$. Indeed
+$D_{Q,R}$ increase on exhaustion to $2A_{d-1}(R)$. The variational
+description is the Dirichlet principle for a pair of opposite
+sources (see \cite[Ch.~2]{LP}). Indeed
 $D_{Q,R}$ is the supremum of
 $|\langle\ell,h\rangle|^2/\langle h,\Delta h\rangle$
 over nonzero scalar $h$ supported in $Q$. The supremum over
@@ -1648,12 +1830,14 @@ lower bound also when the spatial dimension is two. All limits
 were uniform over periodic states at the given $t$.
 \end{proof}
 
+\clearpage
 \subsection{A consequence if the bounded-aspect estimate holds}
 
 We isolate the one place in this note where an additional hypothesis
 about the phase is useful. Assume $d\ge5$ and assume, for the states
 under consideration, the bounded-aspect conclusion proposed in the
-phase manuscript. More precisely suppose that for every fixed
+companion manuscript \cite[Prop.~13.1]{Phases}. More
+precisely suppose that for every fixed
 $M<\infty$, uniformly for small $t$ and $R\le T\le MR$,
 \[
  \phi_{\pi,t}(R,T)=2(R+T)\tau_\pi(t)+O_M(t^2).
@@ -1694,4 +1878,140 @@ Here $G_{d-1}(R_0 e_1)\to0$ by integrability of its multiplier.
 This proves the first uniform limit in all cases. Taking
 $T\to\infty$ in that estimate at each fixed $R$ gives the second.
 
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt plus 1pt minus 1pt}
+
+\bibitem{Bachas}
+C.~Bachas.
+\href{https://doi.org/10.1103/PhysRevD.33.2723}{Concavity of the quarkonium potential}.
+\emph{Physical Review D} \textbf{33} (1986), 2723--2725.
+
+\bibitem{Green}
+T.~Ba{\l}aban.
+\href{https://doi.org/10.1007/BF01214744}{Regularity and decay of lattice Green's functions}.
+\emph{Communications in Mathematical Physics} \textbf{89} (1983), 571--597.
+
+\bibitem{Block}
+T.~Ba{\l}aban.
+\href{https://doi.org/10.1007/BF01211042}{Averaging operations for lattice gauge theories}.
+\emph{Communications in Mathematical Physics} \textbf{98} (1985), 17--51.
+
+\bibitem{Brennecke}
+C.~Brennecke.
+\href{https://doi.org/10.1007/s10955-026-03649-4}{On the leading order term of the lattice Yang--Mills free energy}.
+\emph{Journal of Statistical Physics} \textbf{193} (2026), article~83.
+
+\bibitem{Chatterjee}
+S.~Chatterjee.
+\href{https://doi.org/10.1016/j.jfa.2016.04.032}{The leading term of the Yang--Mills free energy}.
+\emph{Journal of Functional Analysis} \textbf{271} (2016), 2944--3005.
+\paperlink{1602.01222}{arXiv:1602.01222}.
+
+\bibitem{Coste}
+A.~Coste, A.~Gonz\'alez-Arroyo, J.~Jurkiewicz and C.~P.~Korthals Altes.
+\href{https://doi.org/10.1016/0550-3213(85)90064-1}{Zero-momentum contribution to Wilson loops in periodic boxes}.
+\emph{Nuclear Physics B} \textbf{262} (1985), 67--94.
+
+\bibitem{DE}
+P.~Dupuis and R.~S.~Ellis.
+\href{https://doi.org/10.1002/9781118165904}{\emph{A Weak Convergence Approach to the Theory of Large Deviations}}.
+Wiley, New York, 1997.
+
+\bibitem{FO}
+P.~A.~Faria da Veiga and M.~O'Carroll.
+\href{https://doi.org/10.1016/S0034-4877(25)00035-7}{On Yang--Mills stability bounds and plaquette field generating function}.
+\emph{Reports on Mathematical Physics} \textbf{95} (2025), 303--380.
+
+\bibitem{FILS}
+J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb and B.~Simon.
+\href{https://doi.org/10.1007/BF01940327}{Phase transitions and reflection positivity.
+I. General theory and long range lattice models}.
+\emph{Communications in Mathematical Physics} \textbf{62} (1978), 1--34.
+
+\bibitem{HK}
+U.~Heller and F.~Karsch.
+\href{https://doi.org/10.1016/0550-3213(85)90261-5}{One-loop perturbative calculation of Wilson loops on finite lattices}.
+\emph{Nuclear Physics B} \textbf{251} (1985), 254--278.
+
+\bibitem{KP}
+R.~Koteck\'y and D.~Preiss.
+\href{https://doi.org/10.1007/BF01211762}{Cluster expansion for abstract polymer models}.
+\emph{Communications in Mathematical Physics} \textbf{103} (1986), 491--498.
+
+\bibitem{Ledoux}
+M.~Ledoux.
+\href{https://doi.org/10.1007/BFb0096511}{Concentration of measure and logarithmic Sobolev inequalities}.
+In \emph{S\'eminaire de Probabilit\'es XXXIII},
+Lecture Notes in Mathematics \textbf{1709}, Springer, 1999, 120--216.
+
+\bibitem{Luscher}
+M.~L\"uscher.
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for
+Euclidean lattice gauge theories}.
+\emph{Communications in Mathematical Physics} \textbf{54} (1977), 283--292.
+
+\bibitem{LP}
+R.~Lyons and Y.~Peres.
+\href{https://rdlyons.pages.iu.edu/prbtree/}{\emph{Probability on Trees and Networks}}.
+Cambridge Series in Statistical and Probabilistic Mathematics \textbf{42},
+Cambridge University Press, 2016.
+
+\bibitem{Mack}
+G.~Mack.
+\href{https://www-library.desy.de/preparch/desy/scan/1980/desy80-003.kek.pdf}{Properties of lattice gauge theory models at low temperatures}.
+DESY 80/03 (1980), especially Section~3.
+
+\bibitem{MP}
+P.~Menotti and A.~Pelissetto.
+General proof of Osterwalder--Schrader positivity for the Wilson action.
+\emph{Communications in Mathematical Physics} \textbf{113} (1987), 369--373.
+
+\bibitem{Nissim}
+R.~Nissim.
+\href{https://github.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories/blob/761039e3179793740c887f16e8b42b4b1579ce6b/paper/main.pdf}{Perimeter law lower bound for center-neutral Yang--Mills theories}.
+Preprint (2026).
+
+\bibitem{OS}
+K.~Osterwalder and E.~Seiler.
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}.
+\emph{Annals of Physics} \textbf{110} (1978), 440--471.
+
+\bibitem{Rao}
+C.~R.~Rao.
+Information and accuracy attainable in the estimation of statistical parameters.
+\emph{Bulletin of the Calcutta Mathematical Society} \textbf{37} (1945), 81--91.
+
+\bibitem{Simon}
+B.~Simon. \href{https://doi.org/10.1090/surv/120}{\emph{Trace Ideals and Their Applications}}.
+Second edition, Mathematical Surveys and Monographs \textbf{120},
+American Mathematical Society, 2005.
+
+\bibitem{SY}
+B.~Simon and L.~G.~Yaffe.
+\href{https://doi.org/10.1016/0370-2693(82)90815-2}{Rigorous perimeter law upper bound on Wilson loops}.
+\emph{Physics Letters B} \textbf{115} (1982), 145--147.
+
+\bibitem{Stein}
+C.~Stein.
+\href{https://digicoll.lib.berkeley.edu/record/113245}{A bound for the error in the normal approximation to the distribution of a sum of dependent random variables}.
+In \emph{Proceedings of the Sixth Berkeley Symposium on Mathematical
+Statistics and Probability}, vol.~II, University of California Press,
+1972, 583--602.
+
+\bibitem{Wilson}
+K.~G.~Wilson.
+\href{https://doi.org/10.1103/PhysRevD.10.2445}{Confinement of quarks}.
+\emph{Physical Review D} \textbf{10} (1974), 2445--2459.
+
+\bibitem{Phases}
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/docs/SU-N-phase-transitions.pdf}{\emph{Two phases of pure $\mathrm{SU}(N)$ lattice gauge theory in dimension greater than four}}.
+Companion research draft (2026), especially the sections on the
+two-distance test and the perimeter coefficient.
+
+\end{thebibliography}
+\endgroup
 \end{document}
