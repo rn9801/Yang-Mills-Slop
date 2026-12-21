@@ -1,5 +1,7 @@
 \section{Summability and exponential clustering}\label{sec:thermo}
-Here we give the convergence argument for the polymer bounds.
+We verify the Koteck\'y--Preiss criterion \cite{KP} with an
+exponential weight for the physical diameter. We include the
+summation argument to track the dependence on the marked supports.
 For a vertex $v$ write $b_v=1+|\supp v|+\operatorname{diam}(\supp v)$,
 using the unit cells of the support. For a polymer put
 $b(A)=\sum_{v\in A}b_v$. There are constants $\epsilon_0>0$ and
@@ -50,8 +52,9 @@ tuples of polymers with factor $1/k!$, the product of their weights,
 and the alternating sum of connected spanning subgraphs of the
 incompatibility graph. This follows by expanding the hard-core
 factors and decomposing a graph into connected components.
-The alternating sum in absolute value is at most the number of
-spanning trees. To see this, fix a total order on edges, sort any
+The absolute value of the alternating sum is at most the number
+of spanning trees, a Penrose tree bound \cite{FP}.
+To see this, fix a total order on edges, sort any
 connected subgraph by its greedy minimum spanning tree, and note
 that graphs with a fixed tree are obtained by freely adding any
 edges larger than every edge on their tree path. Their signs cancel

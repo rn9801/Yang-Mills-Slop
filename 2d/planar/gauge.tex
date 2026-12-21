@@ -4,6 +4,9 @@ measure, before the scalar is weighted. All probabilistic estimates
 here are conditional on \emph{arbitrary} unit-edge transports.
 
 \subsection{Exact disintegration}
+We spell out the graph refinement identity of two-dimensional
+Yang--Mills theory \cite{Driver,Levy} to fix the order of the factors
+in the noncommutative bridge.
 Let $Q$ denote the oriented transports on unit edges, with the reverse
 convention as for $U$. Under the pure gauge measure they have density
 proportional to $\prod_i p_{g^2}(Q_{\partial i})$ relative to independent
@@ -182,7 +185,8 @@ applies. For an invertible coupling take a Gaussian cube of radius
 $r=h^{-\alpha}$ and a bridge cube of the same probability. Its radius
 is between $r/2$ and $2r$ for sufficiently small $h$, by the same
 local density estimate on larger cubes and the Gaussian tails.
-Inside use successive conditional quantiles. Each one-dimensional
+Inside use successive conditional quantiles, as in the triangular
+transformation of Rosenblatt \cite{Rosenblatt}. Each one-dimensional
 density relative to the normal truncated at the bridge radius has
 ratio $1+O(h^{1-3\alpha})$, uniformly in the preceding coordinates.
 On $[-r/4,r/4]$ changing the Gaussian truncation from $r$ to the
@@ -240,7 +244,8 @@ the sides. Since $1/\beta<3$, some point of $S^3$ is at distance $r$
 from it for $r=cK^{-C}$ with large enough exponent and small prefactor
 (here and below a distance lower bound suffices).
 Stereographically project from that point, extend the three coordinates
-by the real Lipschitz extension formula for the metric $|x-y|^\beta$,
+by McShane's Lipschitz extension formula \cite{McShane} for the metric
+$|x-y|^\beta$,
 and project back. Both required Lipschitz constants are polynomial
 in $1/r$. If the extension is $\widetilde k$, use
 $\widetilde k_x^{-1} k_x$ as the vertex transformation, relative to the

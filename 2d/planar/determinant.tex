@@ -40,7 +40,9 @@ limit in probability on bounded-input comparisons with a common
 auxiliary shift as in Section~\ref{sec:operators}.
 \end{proposition}
 \begin{proof}
-Define $\cR(B)=\frac12\Tr[B-\log(I+B)-B^2/2]$. The exact decomposition is
+Define $\cR(B)=\frac12\Tr[B-\log(I+B)-B^2/2]$. This is $-1/2$ times
+the logarithm of the third regularized determinant $\det_3(I+B)$
+in the conventions of \cite{SimonTrace}. The exact decomposition is
 \begin{equation}\label{eq:det-decomp}
  \ell=\cR(B)+\tfrac14\Tr(2B_1 B_2+B_2^2)
        -\sum_{i,j\in I}t_i t_j U_{ij}+E_a .

@@ -4,6 +4,8 @@ This section proves a local identity for a full block step.  It treats
 the normalization, the configurations outside the analytic charts and
 the convergence of the sums over supports.  We use the two connected
 expansions and the flag convention of \cite[\S\S7.4, 10.4--12]{OAI}.
+For the earlier treatment of localization and exponentiation in
+large-field regions see \cite{BL}.
 The Gaussian integration below uses a polynomial change of variables
 and independent bounded integration variables.  The higher accuracy of
 the prescribed part of the action will allow a supremum norm for the
@@ -212,7 +214,8 @@ only on the fixed step data such that
  \sup_i\sum_j e^{\gamma d(i,j)}\|(T^k)_{ij}\|
  \ \le\ C_L q_1^k .
 \end{equation}
-Indeed conjugating $T$ by the diagonal weight
+We use exponential conjugation as in the Combes--Thomas
+method~\cite{CT}. Conjugating $T$ by the diagonal weight
 $e^{2\gamma d(\cdot,j)}$ changes its norm by at most $C_L\gamma$,
 by the exponential sums and the row and column test. Take $\gamma$
 so that the new norm is at most $q_1<1$. The entry estimate for the
@@ -742,7 +745,9 @@ give absolute convergence for the infinite lists.
 
 \subsection{Summing connected families}\label{gas:counting}
 
-We include the counting argument to track the linear constant in
+The counting estimate is a rooted-tree version of the
+polymer criterion of Koteck\'y and Preiss~\cite{KP}.
+We include the argument to track the linear constant in
 \eqref{gas:stability}. For nonnegative weights $p_i$ on supports $Y_i$
 write $d_i=d_{R'}(Y_i)$. If
 \begin{equation}\label{gas:tree-cond}
@@ -860,7 +865,9 @@ For the regular components set
 Repeated labels are allowed with intersection with themselves. The
 single-position coefficient is one. The absolute value of the
 connected graph sum is at most the number of spanning trees of the
-overlap graph. In fact, root a connected graph at the first position
+overlap graph. We use the Penrose partition of graphs into
+intervals, as described in \cite{FP}. Root a connected graph at
+the first position
 and choose the least numbered neighbor in the preceding distance layer
 as parent. For a fixed resulting tree the possible additional edges
 are the allowed edges within a layer, and those between successive

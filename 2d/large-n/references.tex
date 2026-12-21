@@ -2,71 +2,6 @@
 \section*{References and verification}\label{sec:refs}
 \addcontentsline{toc}{section}{References and verification}
 
-The pure disk law, free unitary Brownian moments and planar loop
-equation are used as background and are derived here in the stated
-normalizations. For the single-unitary law see \cite{biane}.
-For the Gaussian and reflection methods see
-\cite{janson,simon,rp}. The local square construction adapts ideas
-from the companion draft \cite{planar}. Its fixed-rank polymer
-estimates are not needed for the proof above. The finite checks
-below address identities and normalizations. The limits and
-uniform bounds require the analytic arguments in the text.
-
-\begingroup
-\renewcommand{\refname}{}
-\makeatletter
-\renewcommand{\section}{\@ifstar\@gobble\@gobble}
-\makeatother
-\begin{thebibliography}{10}
-
-\bibitem{planar}
-\emph{An interacting planar scaling limit for Yang--Mills theory
-with one Higgs field}. Companion research draft,
-\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/2d/planar/main.tex}
-{Yang--Mills Workspace, \texttt{2d/planar}}.
-
-\bibitem{levy}
-T.~Lévy, \emph{Yang--Mills Measure on Compact Surfaces}.
-Memoirs of the American Mathematical Society \textbf{166}, no.~790
-(2003).
-
-\bibitem{levy-master}
-T.~Lévy, \emph{The Master Field on the Plane}.
-Astérisque \textbf{388} (2017).
-
-\bibitem{biane}
-P.~Biane, \emph{Free Brownian motion, free stochastic calculus and
-random matrices}. In \emph{Free Probability Theory}, Fields Institute
-Communications \textbf{12} (1997), 1--19.
-
-\bibitem{mm}
-Yu.~M.~Makeenko and A.~A.~Migdal,
-\emph{Exact equation for the loop average in multicolor QCD}.
-Physics Letters B \textbf{88} (1979), 135--137.
-
-\bibitem{dhk}
-B.~K.~Driver, B.~C.~Hall and T.~Kemp,
-\emph{Three proofs of the Makeenko--Migdal equation for
-Yang--Mills theory on the plane}. Communications in Mathematical
-Physics \textbf{352} (2017).
-
-\bibitem{janson}
-S.~Janson, \emph{Gaussian Hilbert Spaces}.
-Cambridge University Press (1997).
-
-\bibitem{simon}
-B.~Simon, \emph{The $P(\phi)_2$ Euclidean (Quantum) Field Theory}.
-Princeton University Press (1974).
-
-\bibitem{rp}
-J.~Fröhlich, R.~Israel, E.~H.~Lieb and B.~Simon,
-\emph{Phase transitions and reflection positivity. I. General theory
-and long range lattice models}. Communications in Mathematical
-Physics \textbf{62} (1978), 1--34.
-
-\end{thebibliography}
-\endgroup
-
 \para{Companion code}
 The \href{https://github.com/rn9801/Yang-Mills-Workspace/tree/main/2d/large-n}
 {source directory} includes \texttt{areas.py} for exact polygon
@@ -80,3 +15,247 @@ compare the free kernel, winding and finite subtraction constants.
 They also compare the heat and Green function coefficients by
 quadrature and the signed contact identity by area differences.
 Run \texttt{make check-large-n} from the repository root.
+The checks concern finite identities and normalizations. The uniform
+bounds and limiting arguments require the proofs in the text.
+
+\begingroup
+\small
+\renewcommand{\refname}{}
+\makeatletter
+\renewcommand{\section}{\@ifstar\@gobble\@gobble}
+\makeatother
+\begin{thebibliography}{99}
+
+\bibitem{anshelevich}
+M.~Anshelevich and A.~N.~Sengupta,
+\href{https://doi.org/10.1016/j.geomphys.2011.10.005}
+{\emph{Quantum free Yang--Mills on the plane}}.
+J. Geom. Phys. \textbf{62} (2012), 330--343.
+
+\bibitem{bar}
+C.~Bär and F.~Pfäffle,
+\href{https://doi.org/10.1515/CRELLE.2008.089}
+{\emph{Path integrals on manifolds by finite dimensional approximation}}.
+J. Reine Angew. Math. \textbf{625} (2008), 29--57.
+
+\bibitem{biane}
+P.~Biane, \emph{Free Brownian motion, free stochastic calculus and
+random matrices}. In \emph{Free Probability Theory}, Fields Institute
+Communications \textbf{12}, American Mathematical Society, 1997, 1--19.
+
+\bibitem{bcs}
+J.~Borga, S.~Cao and J.~Shogren-Knaak,
+\emph{Surface sums in two-dimensional large-$N$ lattice Yang--Mills:
+Cancellations and explicit computations for general loops}.
+Preprint (2025), \href{https://arxiv.org/abs/2508.13827}{arXiv:2508.13827}.
+
+\bibitem{bralic}
+N.~E.~Bralić, \href{https://doi.org/10.1103/PhysRevD.22.3090}
+{\emph{Exact computation of loop averages in two-dimensional Yang--Mills
+theory}}. Phys. Rev. D \textbf{22} (1980), 3090--3103.
+
+\bibitem{bfs-dia}
+D.~C.~Brydges, J.~Fröhlich and E.~Seiler,
+\href{https://doi.org/10.1016/0550-3213(79)90095-6}
+{\emph{Diamagnetic and critical properties of Higgs lattice gauge
+theories}}. Nucl. Phys. B \textbf{152} (1979), 521--532.
+
+\bibitem{bfs}
+D.~C.~Brydges, J.~Fröhlich and E.~Seiler,
+\href{https://doi.org/10.1007/BF01208500}
+{\emph{On the construction of quantized gauge fields. III. The
+two-dimensional abelian Higgs model without cutoffs}}.
+Comm. Math. Phys. \textbf{79} (1981), 353--399.
+
+\bibitem{carlen}
+E.~A.~Carlen and D.~Cordero-Erausquin,
+\href{https://doi.org/10.1007/s00039-009-0001-y}
+{\emph{Subadditivity of the entropy and its relation to Brascamp--Lieb
+type inequalities}}. Geom. Funct. Anal. \textbf{19} (2009), 373--405.
+
+\bibitem{cc}
+A.~Chandra and I.~Chevyrev,
+\href{https://doi.org/10.1007/s00220-024-05008-4}
+{\emph{Gauge field marginal of an Abelian Higgs model}}.
+Comm. Math. Phys. \textbf{405} (2024), Paper No.~143.
+
+\bibitem{chevyrev}
+I.~Chevyrev, \href{https://doi.org/10.1007/s00220-019-03567-5}
+{\emph{Yang--Mills measure on the two-dimensional torus as a random
+distribution}}. Comm. Math. Phys. \textbf{372} (2019), 1027--1058.
+
+\bibitem{ckm}
+I.~Chevyrev, T.~Klose and A.~Mohamed,
+\emph{A PDE approach to the 2D Yang--Mills measure}.
+Preprint (2026), \href{https://arxiv.org/abs/2607.22236}{arXiv:2607.22236}.
+
+\bibitem{ct}
+J.-M.~Combes and L.~Thomas,
+\href{https://doi.org/10.1007/BF01646473}
+{\emph{Asymptotic behaviour of eigenfunctions for multiparticle
+Schrödinger operators}}.
+Comm. Math. Phys. \textbf{34} (1973), 251--270.
+
+\bibitem{dahlqvist}
+A.~Dahlqvist,
+\href{https://doi.org/10.1007/s00220-016-2756-y}
+{\emph{Free energies and fluctuations for the unitary Brownian motion}}.
+Comm. Math. Phys. \textbf{348} (2016), 395--444.
+
+\bibitem{dl}
+A.~Dahlqvist and T.~Lemoine,
+\href{https://doi.org/10.2140/pmp.2023.4.849}
+{\emph{Large $N$ limit of Yang--Mills partition function and Wilson
+loops on compact surfaces}}.
+Probab. Math. Phys. \textbf{4} (2023), 849--890.
+
+\bibitem{driver}
+B.~K.~Driver, \href{https://doi.org/10.1007/BF01218586}
+{\emph{YM$_2$: continuum expectations, lattice convergence, and lassos}}.
+Comm. Math. Phys. \textbf{123} (1989), 575--616.
+
+\bibitem{dhk}
+B.~K.~Driver, B.~C.~Hall and T.~Kemp,
+\href{https://doi.org/10.1007/s00220-016-2793-6}
+{\emph{Three proofs of the Makeenko--Migdal equation for Yang--Mills
+theory on the plane}}. Comm. Math. Phys. \textbf{351} (2017), 741--774.
+
+\bibitem{rp}
+J.~Fröhlich, R.~Israel, E.~H.~Lieb and B.~Simon,
+\href{https://doi.org/10.1007/BF01940327}
+{\emph{Phase transitions and reflection positivity. I. General theory
+and long range lattice models}}.
+Comm. Math. Phys. \textbf{62} (1978), 1--34.
+
+\bibitem{gks}
+L.~Gross, C.~King and A.~Sengupta,
+\href{https://doi.org/10.1016/0003-4916(89)90032-8}
+{\emph{Two-dimensional Yang--Mills theory via stochastic differential
+equations}}. Ann. Physics \textbf{194} (1989), 65--112.
+
+\bibitem{hooft}
+G.~'t~Hooft, \href{https://doi.org/10.1016/0550-3213(74)90154-0}
+{\emph{A planar diagram theory for strong interactions}}.
+Nucl. Phys. B \textbf{72} (1974), 461--473.
+
+\bibitem{hsu}
+E.~P.~Hsu, \href{https://bookstore.ams.org/gsm-38}
+{\emph{Stochastic Analysis on Manifolds}}.
+Graduate Studies in Mathematics \textbf{38}, American Mathematical
+Society, 2002.
+
+\bibitem{janson}
+S.~Janson, \href{https://doi.org/10.1017/CBO9780511526169}
+{\emph{Gaussian Hilbert Spaces}}.
+Cambridge Tracts in Mathematics \textbf{129},
+Cambridge University Press, 1997.
+
+\bibitem{kallenberg}
+O.~Kallenberg, \href{https://doi.org/10.1007/978-1-4757-4015-8}
+{\emph{Foundations of Modern Probability}}, second ed.,
+Probability and Its Applications, Springer, 2002.
+
+\bibitem{kk}
+V.~A.~Kazakov and I.~K.~Kostov,
+\href{https://doi.org/10.1016/0550-3213(80)90072-3}
+{\emph{Non-linear strings in two-dimensional $U(\infty)$ gauge theory}}.
+Nucl. Phys. B \textbf{176} (1980), 199--215.
+
+\bibitem{levy}
+T.~Lévy, \href{https://doi.org/10.1090/memo/0790}
+{\emph{Yang--Mills Measure on Compact Surfaces}}.
+Mem. Amer. Math. Soc. \textbf{166} (2003), no.~790.
+
+\bibitem{levy-master}
+T.~Lévy, \emph{The Master Field on the Plane}.
+Astérisque \textbf{388} (2017), ix+201 pp.,
+\href{https://arxiv.org/abs/1112.2452}{arXiv:1112.2452}.
+
+\bibitem{mm}
+Yu.~M.~Makeenko and A.~A.~Migdal,
+\href{https://doi.org/10.1016/0370-2693(79)90131-X}
+{\emph{Exact equation for the loop average in multicolor QCD}}.
+Phys. Lett. B \textbf{88} (1979), 135--137.
+Erratum, Phys. Lett. B \textbf{89} (1980), 437.
+
+\bibitem{mclean}
+W.~McLean, \href{https://www.cambridge.org/9780521663328}
+{\emph{Strongly Elliptic Systems and Boundary Integral Equations}}.
+Cambridge University Press, 2000.
+
+\bibitem{murphy}
+G.~J.~Murphy, \href{https://doi.org/10.1016/C2009-0-22289-6}
+{\emph{$C^*$-Algebras and Operator Theory}}.
+Academic Press, 1990.
+
+\bibitem{dlmf}
+National Institute of Standards and Technology,
+\href{https://dlmf.nist.gov/}{\emph{Digital Library of Mathematical Functions}},
+Chapters~\href{https://dlmf.nist.gov/6}{6},
+\href{https://dlmf.nist.gov/10}{10}
+and~\href{https://dlmf.nist.gov/25}{25}.
+
+\bibitem{os}
+K.~Osterwalder and E.~Seiler,
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}
+{\emph{Gauge field theories on a lattice}}.
+Ann. Physics \textbf{110} (1978), 440--471.
+
+\bibitem{rv}
+M.~Rudelson and R.~Vershynin,
+\href{https://doi.org/10.1214/ECP.v18-2865}
+{\emph{Hanson--Wright inequality and sub-gaussian concentration}}.
+Electron. Commun. Probab. \textbf{18} (2013), no.~82, 1--9.
+
+\bibitem{sauzedde}
+I.~Sauzedde,
+\emph{Renormalised Amperean area of Brownian motions and Symanzik
+representation of the 2D Abelian Yang--Mills--Higgs field}.
+Preprint (2024), \href{https://arxiv.org/abs/2412.16781}{arXiv:2412.16781}.
+
+\bibitem{ssz}
+H.~Shen, S.~A.~Smith and R.~Zhu,
+\emph{Makeenko--Migdal equations for lattice Yang--Mills--Higgs}.
+Preprint (2025), \href{https://arxiv.org/abs/2512.00570}{arXiv:2512.00570}.
+
+\bibitem{vector}
+H.~Shen, R.~Zhu and X.~Zhu,
+\href{https://doi.org/10.1007/s00440-025-01361-0}
+{\emph{Large $N$ limit and $1/N$ expansion of invariant observables in
+$O(N)$ linear $\sigma$-model via SPDE}}.
+Probab. Theory Related Fields \textbf{191} (2025), 853--932.
+
+\bibitem{szz}
+H.~Shen, R.~Zhu and X.~Zhu,
+\href{https://doi.org/10.1007/s00220-025-05528-7}
+{\emph{Langevin dynamics of lattice Yang--Mills--Higgs and applications}}.
+Comm. Math. Phys. \textbf{407} (2026), Paper No.~27.
+
+\bibitem{simon}
+B.~Simon, \href{https://mathscinet.ams.org/mathscinet/article?mr=489552}
+{\emph{The $P(\phi)_2$ Euclidean (Quantum) Field Theory}}.
+Princeton University Press, 1974.
+
+\bibitem{trace-ideals}
+B.~Simon, \href{https://doi.org/10.1090/surv/120}
+{\emph{Trace Ideals and Their Applications}}, second ed.,
+Mathematical Surveys and Monographs \textbf{120},
+American Mathematical Society, 2005.
+
+\bibitem{widder}
+D.~V.~Widder, \emph{The Laplace Transform}.
+Princeton University Press, 1941.
+
+\bibitem{wilson}
+K.~G.~Wilson, \href{https://doi.org/10.1103/PhysRevD.10.2445}
+{\emph{Confinement of quarks}}.
+Phys. Rev. D \textbf{10} (1974), 2445--2459.
+
+\bibitem{planar}
+\emph{An interacting planar scaling limit for Yang--Mills theory
+with one Higgs field}. Companion research draft,
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/2d/planar/main.tex}
+{Yang--Mills Workspace, \texttt{2d/planar}}.
+
+\end{thebibliography}
+\endgroup

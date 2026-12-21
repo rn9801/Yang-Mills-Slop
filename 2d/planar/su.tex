@@ -22,6 +22,8 @@ some detail on the two geometric issues required for the other
 estimates.
 
 \para{Heat bounds}
+We record the compact-manifold heat-kernel estimates in our
+normalization. See \cite{Hsu} for the general theory.
 Let $b=N^2-1$. For bounded positive $t$ the heat kernel of
 $\tfrac12\Delta_G$ has Gaussian upper bound
 $C t^{-b/2}\exp(-c\,\dist(I,U)^2/t)$. In a sufficiently small fixed
@@ -69,9 +71,10 @@ the Wilson comparison of Section~\ref{sec:wilson} holds unchanged.
 \para{Extension of the boundary gauge}
 Let $\mathcal D_r$ be the elements with some pair of eigenvalues
 at chordal distance less than $r$. The Haar mass of $\mathcal D_r$
-is at most $C_N r^3$. Indeed the Weyl integration formula on the
-determinant-one torus has the squared Vandermonde factor. A selected
-close pair gives a factor $r^2$, the other factors are bounded, and
+is at most $C_N r^3$. Indeed the Weyl integration formula
+\cite{BtD} on the determinant-one torus has the squared Vandermonde
+factor. A selected close pair gives a factor $r^2$, the other factors
+are bounded, and
 the ratio of that pair is a nonconstant character with uniform
 circle law for the unweighted torus. Sum over the pairs.
 
@@ -82,8 +85,8 @@ can be chosen so every translated boundary value has eigenvalue
 gaps at least $r$. In fact avoid $\mathcal D_{5r}$ at the centers
 of these balls, using the Haar bound with $r=c K^{-C'}$ and
 $1/\beta<3$. Eigenvalues of normal matrices can be matched with
-error bounded by their Frobenius distance (equivalently use disjoint
-spectral circles and continuity). Adjusting the factor $5$ for
+error bounded by their Frobenius distance by the
+Hoffman--Wielandt inequality \cite{HW}. Adjusting the factor $5$ for
 the metric comparison proves the assertion.
 
 On this separated set there is a traceless skew logarithm of bounded
@@ -141,3 +144,45 @@ this prescription the argument gives a gap at least $\tau/\ell$.
 This does not allow making a prescribed ratio $m_{\rm ph}/g_{\rm ph}$
 arbitrarily favorable by changing units. The theorem is restricted
 to the large-mass range.
+
+\subsection*{Comparison with other planar scalings}
+Two companion research drafts use different limits. The preceding
+argument is independent of their conclusions. In
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/docs/planar-large-n.pdf}{\emph{Wilson loops and Higgs lines at large $N$}},
+the group metric is $-N\Rea\tr(XY)$ and the complex scalar is $z$.
+For the same reference square, the change of conventions at finite
+cutoff is
+\[
+ \phi=\sqrt2\,z,\qquad g^2=\frac{\alpha}{2N},\qquad
+ \lambda=\frac{v}{8N},\qquad c_Ng^2=\alpha(1-N^{-2}).
+\]
+Indeed the metric is multiplied by $2N$, so the heat time in that
+metric is $\alpha a^2$. With $d=2N$ the scalar interaction becomes
+\[
+ \lambda\wick{|\phi|^4}_{c_a}
+ =\frac{v}{2N}\bigl(|z|^4-2(N+1)c_a|z|^2+N(N+1)c_a^2\bigr).
+\]
+
+The change of variables also identifies a concrete obstruction to
+using the present expansion uniformly in rank. The fundamental
+character $\chi(U)=\tr_{\C^N}U$ has Haar mean zero and $L^2$ norm
+one by Schur orthogonality \cite{BtD}. The Casimir identity above
+gives $\Delta_G\chi=-c_N\chi$ in the metric of this section. Hence
+\[
+ \sup_U |p_{g^2}(U)-1|
+ \ \ge\ \left|\int_G \chi(U)(p_{g^2}(U)-1)\,\dd U\right|
+ =N e^{-\alpha(1-N^{-2})/2}.
+\]
+For fixed $\alpha$ this lower bound diverges. Thus the smallness
+criterion following \eqref{eq:tree-weight} cannot hold on a fixed
+reference square throughout the large-$N$ limit. This concerns the
+criterion itself and leaves open the behavior of the physical gap
+as $N$ grows.
+
+The archived note
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/docs/weak-higgs.pdf}{\emph{A massive continuum limit for one fundamental Higgs field in two dimensions}}
+keeps the rank fixed and sends the gauge and quartic couplings to
+zero while the preferred Higgs radius grows. Here the divergence of
+$v_a^2$ in Section~\ref{sec:setting} comes from the subtractions
+at fixed positive physical couplings. In particular the coefficient
+of the fourth translation response \eqref{eq:fourth} remains nonzero.

@@ -62,8 +62,9 @@ We will use the trace bound $H^1\to H^{1/2}$ on the entire perimeter,
 with cyclic arclength parameter and grid vertices. Here is one
 justification uniform in $h$. Piecewise affine interpolation on
 triangulated squares has continuous $H^1$ norm bounded by the discrete
-one, by scaling on a triangle. The usual trace theorem on a square
-bounds its boundary $H^{1/2}$ norm, including across corners.
+one, by scaling on a triangle. The trace theorem for Lipschitz
+domains (Chapter~3 of \cite{mclean}) bounds its boundary $H^{1/2}$
+norm, including across corners.
 On the boundary the Fourier coefficients of the linear interpolant
 in the first frequency zone are those of the samples times a squared
 sinc bounded below. This proves the discrete claim. Multiplication
@@ -133,7 +134,8 @@ $C\sigma^2\sqrt{l_b}/(b\sqrt N)$ and its operator norm at most
 $C\sigma^2/(bN)$. A centered quadratic form of coefficient $J$
 has tails at $C(\sqrt u\|J\|_{\scrS_2}+u\|J\|)$ bounded by
 $2e^{-u}$, by diagonalizing and using the Gaussian square moment
-generating function. Taking the two nets therefore gives, for $p\ge N$,
+generating function. This is the Gaussian case of the Hanson--Wright
+bound \cite{rv}. Taking the two nets therefore gives, for $p\ge N$,
 an $L^p$ bound for the operator norm of the centered Fourier coefficient
 of
 \[

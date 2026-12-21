@@ -40,7 +40,9 @@ diagonal to the continuum kernel
                          \frac{\dd u}{4\pi u}
                       =\frac{K_0(\sqrt t\,r)}{2\pi},
 \end{equation}
-where $K_0$ is the modified Bessel function. Periodization and odd
+where $K_0$ is the modified Bessel function. We use the integral
+representations and asymptotic expansions in Chapter~10 of
+\cite{dlmf}. Periodization and odd
 images give the torus and Dirichlet versions. On fixed interior
 subsets the boundary corrections are $O(w e^{-c\mu})$ with any
 fixed number of differences, and \eqref{eq:freecol} in the Dirichlet
@@ -112,9 +114,9 @@ $C\|f\|_2^2$. Indeed its edge terms contain
 $a^{-2}\sum_i|\chi_i(x)-\chi_i(y)|^2$ times a unitary matrix.
 This proves global coercivity. Local min--max comparison and the
 heat trace bound for a unitary Laplacian give the second inequality
-of \eqref{eq:localco}. To see the latter bound, expand its heat
-exponential in walks killed at the boundary and bound each color
-trace in modulus by $N$. The resulting plane diagonal is at most
+of \eqref{eq:localco}. The latter bound uses lattice diamagnetism
+as in \cite{bfs-dia}. Expand the heat exponential in walks killed
+at the boundary and bound each color trace in modulus by $N$. The resulting plane diagonal is at most
 $C/(u+a^2)$ at time $u$ by Fourier integration. Integrate against
 $e^{-tu}u^{p-1}/\Gamma(p)$.
 \end{proof}
@@ -147,7 +149,8 @@ is at most $C(N/t)^{1/4}$ by \eqref{eq:localco}, with $J$ inside
 the larger square. The same argument works for intermediate
 rectangles by enlargement. Compose four restrictions on nested
 sets of fixed separation. Their product has trace norm at most
-$CN/t$ by Schatten Hölder. For sources in the cell the difference
+$CN/t$ by the Hölder inequality for Schatten norms
+\cite{trace-ideals}. For sources in the cell the difference
 of the two inverses is harmonic on the whole common neighborhood,
 and its $L^2$ norm as a map is at most $C/t$. This proves
 \eqref{eq:traceloc}. We use sufficiently small meshes so every
@@ -222,8 +225,10 @@ orthogonal projections onto the respective local harmonic subspaces
 inserted on both sides. Compose the $L^2$ operator bound $C/t$ with
 the two evaluation maps just proved. This gives \eqref{eq:holderG}
 and the local column assertion. For separated sets the inverse itself
-is harmonic in each of the two disjoint neighborhoods. For a real
-weight $f$ with differences bounded by $c\mu_t a$, the Hermitian
+is harmonic in each of the two disjoint neighborhoods. We now
+apply the exponential conjugation method of Combes and Thomas
+\cite{ct}. For a real weight $f$ with differences bounded by
+$c\mu_t a$, the Hermitian
 part of $e^f H_t e^{-f}$ differs from $H_t$ in norm by at most
 $C c^2\mu_t^2$, since only $\cosh(f(x)-f(y))-1$ occurs on links.
 For small $c$ the conjugated inverse thus has norm $\le C/t$.
@@ -266,6 +271,13 @@ continuity in $t$ on fixed compact subintervals.
 \end{proof}
 
 \subsection{Gaussian product inequality}
+The next estimate is a Gaussian Brascamp--Lieb inequality.
+Its entropy form will localize the cost of changing the scalar law
+in Section~\ref{sec:lines}. For the duality between product
+inequalities and subadditivity of entropy see \cite{carlen}.
+We give both arguments with the constant furnished by the magnetic
+form.
+
 Let $\Gamma_t$ be the centered circular complex Gaussian of covariance
 $\Sigma_t$ (so $\E_{\Gamma_t} z(x)z(y)^*=\Sigma_t(x,y)$).
 For functions $F_i$ of its restrictions to cells, or to fixed

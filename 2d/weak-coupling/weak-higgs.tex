@@ -2,15 +2,21 @@
 \usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
-\usepackage[colorlinks=true,linkcolor=teal]{hyperref}
 \definecolor{ink}{HTML}{143451}
 \definecolor{accent}{HTML}{006C66}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={A massive continuum limit for one fundamental Higgs field in two dimensions},
+pdfsubject={A simultaneous weak-coupling and large-radius limit for SU(N) and U(N)},
+pdfkeywords={lattice gauge theory, Higgs field, Gaussian scaling limit, reflection positivity}]{hyperref}
+\usepackage{bookmark}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Two-dimensional Yang--Mills--Higgs theory}
-\fancyhead[R]{\small\color{accent}Weak-coupling limit}
+\fancyhead[R]{\small\color{accent}Weak coupling \quad / \quad Archived note}
 \fancyfoot[C]{\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
 \newcommand{\partitle}[1]{\par\textbf{\color{accent}#1}\quad}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
@@ -24,43 +30,108 @@
 \newcommand{\id}{\mathbf1}
 \newcommand{\ep}{\varepsilon}
 \begin{document}
-{\LARGE\bfseries\color{ink}A massive continuum limit for one\\[3pt] fundamental Higgs field in two dimensions\par}
+\thispagestyle{plain}
+\pdfbookmark[1]{Introduction}{introduction}
+\begin{center}
+{\small\bfseries\color{accent}ARCHIVED RESEARCH NOTE \quad $\cdot$ \quad AWAITING INDEPENDENT REVIEW\par}
+\vspace{8pt}
+{\LARGE\bfseries\color{ink}A massive continuum limit for one\\[3pt]
+fundamental Higgs field in two dimensions\par}
 \vspace{5pt}
 {\large\color{accent}A simultaneous weak-coupling and large-radius limit\par}
+\end{center}
+\medskip
+
+\partitle{Abstract}
+We study a fundamental Higgs field of fluctuating length coupled to
+$SU(N)$ or $U(N)$ Wilson links on the square lattice, at fixed $N\ge2$.
+The preferred radius tends to infinity while the gauge and quartic
+couplings tend to zero, with two mass scales held fixed. We give an
+argument for convergence of joint characteristic functions to those of
+a massive scalar, $2N-1$ massive vector fields and white noise in the Lie
+algebra of the stabilizer. A reflection argument controls the curvature
+modes left undetermined by the local variation identities. In the
+invariant sector reconstructed from these Gaussian fields, the gap is
+the smaller of the radial and diagonal vector masses.
+
+\section*{\color{ink}Introduction}
+How much of the spectrum predicted by a quadratic expansion about
+a large Higgs radius can one recover from gauge-invariant observables?
+For one fundamental field there are two distinct issues. Its direction
+can be aligned with a reference vector at every site, yet the choice of
+frame may leave a nontrivial subgroup free to act. Its length can
+fluctuate even after all angular coordinates have been removed.
+In the plane the first issue concerns the curvature of the remaining
+links, while the second supplies a propagating scalar.
+
+We use Wilson's plaquette action \cite{Wilson}. Local gauge symmetry
+forces the expectation of the fundamental field to vanish in the
+gauge-invariant law \cite{Elitzur}. Haar invariance nevertheless
+allows us to align the field by a change of variables. The large
+parameter in the potential prescribes its preferred radius.
+The role of gauge-invariant observables in identifying a
+Higgs spectrum was emphasized by Fr\"ohlich, Morchio and
+Strocchi \cite{FMS}. The limit studied here follows one prescribed
+trajectory in the bare parameters. Questions about analyticity
+between regions of a lattice phase diagram, as studied by Fradkin and
+Shenker \cite{FS}, require different estimates.
+
+The closest comparison is Chatterjee's Gaussian scaling limit for
+$SU(2)$ with a fixed-length fundamental Higgs field \cite{Chatterjee}.
+In unitary gauge that limit gives three independent massive Proca fields
+in dimension $d\ge2$.
+The present planar argument retains a quartic potential for the radius
+and treats $SU(N)$ and $U(N)$ at arbitrary fixed rank. For $SU(2)$
+the three vector masses agree. For every other group considered here,
+a residual group acts on the off-diagonal vectors. The least vector
+mass alone need not give the threshold in the invariant sector.
+
+\clearpage
+\pdfbookmark[1]{Model and limiting law}{model}
+\section*{\color{ink}Model and limiting law}
 
 Let $G=SU(N)$ or $U(N)$, $N\ge2$, and let $e_1$ denote the first color vector.
 On the square lattice of spacing $a$ use integer lattice indices, normalized Haar
 measure on positive links $U_{xy}$, and Lebesgue measure on one field
-$\phi_x\in\C^N$. Reverse links are inverses. Take the action
-\begin{equation}
+$\phi_x\in\C^N$. Reverse links are inverses. Write $U_p$ for the ordered
+product around a plaquette. The density is proportional to $e^{-S}$ with
+\begin{equation}\label{eq:action}
  S=\frac{1}{g^2a^2}\sum_p (N-\re\Tr U_p)
  +\frac12\sum_{xy}|\phi_x-U_{xy}\phi_y|^2
- +a^2\lambda\sum_x(|\phi_x|^2-v^2)^2.                    \tag{1}
+ +a^2\lambda\sum_x(|\phi_x|^2-v^2)^2 .
 \end{equation}
 Each edge and plaquette occurs once. Fix any $m,\mu>0$. In fixed units take
-\begin{equation}
- v=a^{-12},\qquad g=\mu/v,\qquad \lambda=m^2/(8v^2).      \tag{2}
+\begin{equation}\label{eq:scale}
+ v=a^{-12},\qquad g=\mu/v,\qquad \lambda=m^2/(8v^2).
 \end{equation}
 Thus the Wilson coefficient of $1-\re\Tr(U_p)/N$ is $N/(\mu^2 a^{26})$
 and the lattice quartic coefficient is $m^2a^{26}/8$. The large exponent
-simplifies the error bounds.
+in $v$ simplifies the error bounds.
 
-\partitle{Claim}
+Set $H=\{u\in G:ue_1=e_1\}$, isomorphic to $SU(N-1)$ or $U(N-1)$,
+respectively. The tests of Section~\ref{sec:coordinates} pair the
+fluctuation $|\phi|-v$, the link components normal to $H$, and the
+curvature of the $H$ components with smooth compactly supported functions.
+A tree fixes the frames up to one common $H$ action.
+
+\partitle{Main result}
 At each $a$, take any weak subsequential thermodynamic limit of periodic
 square tori of even side tending to infinity. Then take $a\downarrow0$.
-For the smeared variables in (3), all joint characteristic functions
-converge to those of independent centered Gaussian fields on $\R^2$.
-Their Fourier covariances, in the conventions specified below, are
+For the smeared variables in \eqref{eq:observables}, all joint
+characteristic functions converge to those of independent centered
+Gaussian fields on $\R^2$. With Fourier transform
+$\widehat f(k)=\int_{\R^2} e^{-ik\cdot x} f(x)\,\dd x$ and inverse
+measure $\dd k/(2\pi)^2$, their covariance multipliers are
 \[
 \begin{array}{ll}
 \text{radial fluctuation}& (|k|^2+m^2)^{-1},\\[2pt]
-\text{broken directions }j &
+\text{vector species }j &
  \displaystyle\frac{I_2+kk^{\mathsf T}/M_j^2}{|k|^2+M_j^2},\\[6pt]
 \text{residual curvature}& I_{\dim H}.
 \end{array}
 \]
-Here $H=\{u\in G:ue_1=e_1\}$. There are $2N-2$ vector fields of mass
-$\mu/\sqrt{2}$ and one diagonal vector field of mass
+There are $2N-2$ vector fields of mass $\mu/\sqrt{2}$ and one diagonal
+vector field of mass
 \[
  M_0=\begin{cases}
  \mu\sqrt{(N-1)/N}&G=SU(N),\\
@@ -72,13 +143,74 @@ has gap $\min(m,M_0)$ above its vacuum. The radial and diagonal fields
 themselves have local gauge-invariant lattice representatives.
 
 \partitle{Scope}
-This proves a scaling result for the stated observables. Both interaction
-couplings vanish. In particular the claim does not establish an interacting
-continuum limit at fixed positive $g,\lambda$, convergence of the lattice
-spectral gaps, or completeness for every possible renormalized observable.
+The gap refers to the limiting fields. Convergence of cutoff spectral
+gaps, completeness for other renormalized observables and an interacting
+continuum theory at fixed positive $g,\lambda$ lie outside this statement.
 
-\newpage
-\sect{1. Coordinates and observables}
+\clearpage
+\pdfbookmark[1]{Proof strategy}{strategy}
+\section*{\color{ink}Proof strategy}
+
+\partitle{The two mass scales}
+Write the radius as $v+s$. The potential has quadratic term
+$a^2m^2s^2/2$. A link moving the reference vector by $gXe_1$ has
+a quadratic hopping cost $\mu^2|Xe_1|^2/2$. Both terms survive
+\eqref{eq:scale}. The latter vanishes on the Lie algebra of $H$,
+so the corresponding link variables cannot be treated by the massive
+inverse used for the other directions. Sections~\ref{sec:coordinates}
+and~\ref{sec:bounds} choose coordinates adapted to this splitting and
+bound the local fluctuations uniformly in the volume.
+
+\partitle{Comparison with a Gaussian law}
+Sections~\ref{sec:ibp} and~\ref{sec:forces} differentiate the Gibbs
+integral with an exponential test. The scalar and vector identities
+have linear parts given by discrete massive operators. After inversion
+in Section~\ref{sec:integrate}, the errors are summable even for sources
+whose supports grow as the cutoff is removed. For the curvature there
+is an extra constraint. Varying a horizontal residual link differentiates
+the two neighboring plaquettes with opposite signs. The resulting
+equation determines differences along a column, leaving a constant
+mode in each column undetected. For the zero-sum sources of
+Section~\ref{sec:integrate}, the error bound in~\eqref{eq:comparison} is
+\[
+       K\,\frac{1+|\log a|}{a^{10}v}
+            = K a^2(1+|\log a|).
+\]
+
+\partitle{Recovering the missing modes}
+In Section~\ref{sec:row} we spread each missing sum over a long interval
+on one side of the reflection axis. The resulting source and its mirror
+image have a difference of zero column sum and small Gaussian variance.
+Their pairings with the curvature are therefore close in probability.
+Since oriented curvature changes sign under reflection, positivity
+forces the sine of each pairing to be small in $L^2$. This removes
+the compensating source from the characteristic function.
+
+\partitle{Which masses survive the invariant projection?}
+Section~\ref{sec:gap} computes the covariance across a time reflection.
+White noise pairs to zero between disjoint time half-planes and contributes
+no states above the vacuum. Each massive vector contributes one polarization.
+Averaging over $H$ then selects the invariant states. For instance, when
+$G=U(2)$, the two off-diagonal fields of mass $\mu/\sqrt{2}$ form a real
+plane rotated by $H=U(1)$. No nonzero vector in this plane is invariant.
+A state with two such particles costs at least $\sqrt{2}\,\mu$, already
+more than the mass $\mu$ of the invariant diagonal vector. The scalar
+supplies the other candidate for the gap.
+
+\partitle{Relation to the planar literature}
+Gross, King and Sengupta \cite{GKS} and Driver \cite{Driver} constructed
+pure Yang--Mills theory on the plane. Their use of axial coordinates
+motivates the choice of tree here. In our model the residual plaquettes
+are coupled to the Higgs and vector fields at positive mesh, so their
+limiting independence requires an estimate. A different question is
+how to remove the cutoff while keeping the interactions. Brydges,
+Fr\"ohlich and Seiler \cite{BFS} and King \cite{KingI,KingII} treated
+this problem for Abelian Higgs models. Section~\ref{sec:fixed} explains
+where the weak-coupling estimates used here cease to suffice and
+relates this note to the other planar drafts.
+
+\clearpage
+\sect{Coordinates and observables}\label{sec:coordinates}
 Put $\langle X,Y\rangle=-\re\Tr(XY)$ on the Lie algebra $\mathfrak g$.
 Write $\mathfrak g=\HH\oplus\MM$, the orthogonal decomposition for the
 stabilizer $H$. The map $X\mapsto Xe_1$ from $\MM$ onto the real tangent
@@ -89,7 +221,9 @@ on the diagonal. Indeed the diagonal generator is proportional to
 $i\,\mathrm{diag}(N-1,-1,\ldots,-1)$ for $SU(N)$ and to
 $i\,\mathrm{diag}(1,0,\ldots,0)$ for $U(N)$. Set $M_j^2=\mu^2 c_j$.
 
-Choose measurable $Q_x\in G$ with $\phi_x=r_x Q_xe_1$, $r_x=|\phi_x|$.
+As in the unitary gauge of \cite{Chatterjee}, choose measurable
+$Q_x\in G$ with $\phi_x=r_x Q_xe_1$, $r_x=|\phi_x|$. When $r_x>0$ the
+set of possible frames is precisely $Q_xH$.
 In the variables $u_{xy}=Q_x^{-1}U_{xy}Q_y$, integration over the unit
 vectors drops out by Haar invariance. The site measure is proportional to
 $r_x^{2N-1}\dd r_x$, and the edge term becomes
@@ -105,7 +239,9 @@ to $H$ is Lipschitz and at differentiability points outside $H$ the minimizing
 initial direction is unique. Thus $h(lur)=lh(u)r$ for $l,r\in H$ and
 $h(u^{-1})=h(u)^{-1}$ almost surely. Also $X_c(lur)=\Ad_l X_c(u)$.
 
-Use the tree of all vertical edges and the horizontal axis. Set $k_0=I$
+Use the axial tree of all vertical edges and the horizontal axis
+on the infinite square lattice, as in planar gauge fixing
+\cite{GKS,Driver}. Set $k_0=I$
 and $k_y=k_x h(u_{xy})$ along tree paths. Put
 $u'_e=k_xu_ek_y^{-1}$ and $h'_e=k_xh(u_e)k_y^{-1}$.
 Write $P_p$ for the counterclockwise product of $h'$ starting at the lower
@@ -115,16 +251,24 @@ inversion. With $b_e=X_c(u'_e)/g$, $z_p=\psi(P_p)/g$, test against real smooth
 compactly supported functions by
 \begin{equation}
  a^2\sum_x f(ax)s_x+a\sum_{x,i}\langle B_i(ax),b_{x,i}\rangle+
- \sum_x\langle C(ax),z_{p_x}\rangle.                     \tag{3}
+ \sum_x\langle C(ax),z_{p_x}\rangle.                     \label{eq:observables}
 \end{equation}
-The plaquette $p_x$ has lower left corner $x$. The index $i$ runs over the two positive directions. Changing frames leaves
-only a common $H$ rotation at the root. Invariant functions of these variables
-are gauge invariant. The diagonal coordinate is independent of the tree. In particular $s_x$ and
-$\langle T_0,b_e\rangle$ use only the original fields at the indicated site or
-edge, including its endpoints.
+The plaquette $p_x$ has lower left corner $x$. The index $i$ runs over
+the two positive directions. The tests $f,B_i,C$ take values in
+$\R,\MM,\HH$, respectively.
 
-\newpage
-\sect{2. Bounds uniform in the torus volume}
+Under a change $Q_x\mapsto Q_x l_x$ with $l_x\in H$, the tree products
+become $l_0^{-1}k_x l_x$. Hence $b,z$ transform by the same adjoint
+action of $l_0^{-1}$, and invariant functions are gauge invariant.
+The law in these coordinates is itself invariant under this common
+rotation, by Haar invariance of the link integrals. One may thus average
+an exponential test over $H$ without changing its expectation.
+The diagonal generator commutes with $H$. In particular $s_x$ and
+$\langle T_0,b_e\rangle$ use only the original fields at the indicated
+site or edge, including its endpoints.
+
+\clearpage
+\sect{Bounds uniform in the torus volume}\label{sec:bounds}
 Use $0<a<1/2$, $L=1+|\log a|$. Constants denoted by $K$ can depend on
 $G,m,\mu$, and on fixed test functions when these occur. Norms of matrices
 below are Frobenius norms. Let $V$ be the number of sites, and $Z(t)$ the
@@ -145,14 +289,14 @@ term by $KL$. In particular
 \begin{align}
  \E s_x^2&\le KL/a^2,&
  \E s_x^4&\le Kv^2L/a^2,&
- \E\|I-u_p\|^2&\le K g^2 a^2 L .                       \tag{4}
+ \E\|I-u_p\|^2&\le K g^2 a^2 L .                       \label{eq:energy}
 \end{align}
 Here $s_x^4\le(r_x^2-v^2)^2$. If $r_x,r_y\ge v/2$ the edge term controls
 $v^2 F(u_e)/4$. The complementary event has probability at most
 $KL/(a^2v^2)$. Since distance to $H$ is bounded by $K|ue_1-e_1|$
 by the sphere chart and compactness, we get
 \begin{equation}
- \E\|u_e-h(u_e)\|^2+\E\|I-P_p\|^2\le KL/(a^2v^2).       \tag{5}
+ \E\|u_e-h(u_e)\|^2+\E\|I-P_p\|^2\le KL/(a^2v^2).       \label{eq:residual}
 \end{equation}
 For the second bound replace the four factors in $u_p$ one at a time and
 use invariance under conjugation.
@@ -161,22 +305,27 @@ These bounds give tightness on every finite set. The limiting states satisfy
 the local Gibbs equations by continuity of the conditional integrals
 on bounded boundary data and the quartic tail. Local laws are absolutely
 continuous, so the exceptional choices in the coordinates have measure zero.
-The bounds pass to the limit. Reflection positivity across the horizontal
-axis holds for the $(r,u)$ variables. On an even torus, conditional on the
+The bounds pass to the limit.
+
+\partitle{Reflection through a row}
+For lattice reflection positivity see Osterwalder and Seiler
+\cite{OSe} and the general discussion in \cite{Seiler}. Here it
+suffices to prove positivity across the horizontal axis for the
+$(r,u)$ variables. On an even torus, conditional on the
 two fixed rows of sites and the horizontal links on them, the two halves
 are independent reflected copies. Pass to the limit first for continuous
 local tests, then by $L^2$ approximation.
 
 In the infinite tree gauge, $h'$ is $I$ on the tree. A horizontal $h'$
 at height $n$ is a product of $|n|$ plaquette matrices or their inverses
-in its column. By (5) and Cauchy--Schwarz, for $e$ starting at $x$,
+in its column. By~\eqref{eq:residual} and Cauchy--Schwarz, for $e$ starting at $x$,
 \begin{equation}
- \E\|I-u'_e\|^2\le K(1+|x|)^2 L/(a^2v^2).              \tag{6}
+ \E\|I-u'_e\|^2\le K(1+|x|)^2 L/(a^2v^2).              \label{eq:frame}
 \end{equation}
 No independence is used in this estimate.
 
-\newpage
-\sect{3. Local integration by parts}
+\clearpage
+\sect{Local integration by parts}\label{sec:ibp}
 Use unscaled forward differences. Let $d$ be the oriented curl on links,
 $d^*$ its counting-measure adjoint, and $-\Delta$ the positive scalar lattice
 Laplacian. Define $Y=(s,b)$ and the block diagonal operator
@@ -190,10 +339,18 @@ All pairings are sums. For any scalar or broken link coordinate $\alpha$
 at $x$ we claim
 \begin{equation}
  \left|\E[(K_aY)_\alpha W]-itJ_\alpha\E W\right|
- \le \eta_x,\qquad \eta_x=K(1+|x|)^2 L/(a^4v).           \tag{7}
+ \le \eta_x,\qquad \eta_x=K(1+|x|)^2 L/(a^4v).           \label{eq:ibp}
 \end{equation}
-We use $\E[(D_0S)W]=\E[D_0W+(\operatorname{div}D_0)W]$ with divergence
-relative to the reference measure.
+The identity without the error is the Gaussian integration-by-parts
+characterization underlying Stein's method \cite{Stein}. We estimate its
+defect directly. For a local vector field $D_0$ use
+\[
+ \E[(D_0S)W]=\E[D_0W+(\operatorname{div}D_0)W]
+\]
+with divergence relative to the reference measure. This follows by
+conditioning on the exterior and integrating over the varied coordinate.
+The radial cutoff below removes the boundary at zero and the quartic
+term gives integrability at infinity.
 
 \partitle{Radius}
 Use $D_0=\chi(r_x/v)\partial_{r_x}$, with $\chi$ zero below $1/4$ and
@@ -203,8 +360,8 @@ one above $1/2$. Its divergence is $O(v^{-1})$. The uncut force is
  a^2m^2\big(3s_x^2/(2v)+s_x^3/(2v^2)\big)+
  \sum_{y\sim x}r_y F(u_{xy}).
 \]
-The nonlinear potential has expected absolute size $O(L/v)$ by (4).
-For the last term use $r_y\le v+|s_y|$, $F^2\le2F$ and (4)--(5) to get
+The nonlinear potential has expected absolute size $O(L/v)$ by~\eqref{eq:energy}.
+For the last term use $r_y\le v+|s_y|$, $F^2\le2F$ and~\eqref{eq:energy}--\eqref{eq:residual} to get
 $O(L/(a^2v))$. Cutting off the linear force costs the same by
 Cauchy--Schwarz and $\Pr(r_x<v/2)\le KL/(a^2v^2)$. The same probability
 bounds the cutoff error in differentiating $W$, up to a constant.
@@ -212,10 +369,10 @@ bounds the cutoff error in differentiating $W$, up to a constant.
 \partitle{Broken links}
 In the normal tube vary $X(u_e)$ in direction
 $g\,\Ad_{k_x^{-1}} T_j$ times a smooth cutoff equal to one near zero
-and supported where $X_c=X$. Keep $h$ fixed, hence all $k$ fixed, even
+and supported where $X_c=X$. Keep $h$ fixed, and hence all $k$ fixed, even
 on a tree edge. The Haar density in tube coordinates is smooth and positive
 there, so divergence is $O(g)$. Only $b_{ej}$ changes, at unit speed
-near $H$ and bounded speed elsewhere. By (5) the error in the expected
+near $H$ and bounded speed elsewhere. By~\eqref{eq:residual} the error in the expected
 test derivative is $O(L/(a^2v^2))$.
 
 In these coordinates $F(\exp X)=\frac12|Xe_1|^2+O(|X|^3)$ with the
@@ -229,23 +386,23 @@ The resulting derivative is $M_j^2 b_{ej}$ up to an error bounded by
 $Kgv^2\|u_e-h(u_e)\|^2$. This also holds outside the inner tube by
 compactness, increasing $K$.
 
-\newpage
-\sect{4. Plaquette forces and residual directions}
+\clearpage
+\sect{Plaquette forces and residual directions}\label{sec:forces}
 Write $\epsilon_{pe}$ for the oriented incidence of a link on a plaquette.
-In broken direction $j$, the derivative of the Wilson part of (1) is
+In broken direction $j$, the derivative of the Wilson part of~\eqref{eq:action} is
 \begin{equation}
  a^{-2}(d^*d b)_{ej}+R_e,\qquad
  |R_e|\le \frac{K}{ga^2}\sum_{p\ni e}\sum_{\ell\in p}\|u'_\ell-I\|^2.
-                                                               \tag{8}
+                                                               \label{eq:expansion}
 \end{equation}
 Indeed, near the identity set $A_\ell=\log u'_\ell$. The plaquette
 function $N-\re\Tr u'_p$ has quadratic term
 $\frac12\|\sum_{\ell}\epsilon_{p\ell} A_\ell\|^2$ by unitarity.
 The variation of $A_e$ is $gT_j+O(g\|A_e\|)$, and
 $\operatorname{proj}_{\MM}A_\ell=g b_\ell+O(\|A_\ell\|^2)$.
-Taylor's theorem gives (8). If any factor is outside the chart the
+Taylor's theorem gives~\eqref{eq:expansion}. If any factor is outside the chart the
 squared norms bound a constant below, and the unscaled first derivatives
-and $g b$ are bounded. Taking expectations using (6) finishes (7).
+and $g b$ are bounded. Taking expectations using~\eqref{eq:frame} finishes~\eqref{eq:ibp}.
 
 \partitle{Residual links}
 There is nothing to do here for trivial $H$. Otherwise denote a horizontal
@@ -255,38 +412,52 @@ $h'$ at $(l,n)$ by $W_{l,n}$, so that
 \]
 For $n\ne0$ multiply $W_{l,n}$ on the left by $\exp(t' gT)$, with $T$
 a unit basis element of $\HH$. Keep $u'_e(h'_e)^{-1}$ fixed. This
-preserves Haar measure by disintegration over the right $H$ cosets.
-Indeed $u h(u)^{-1}$ is constant on each such coset, and $h$ is Haar
+preserves Haar measure by disintegration over the orbits $uH$ of
+right multiplication \cite[Chapter~2]{Folland}.
+Indeed $u h(u)^{-1}$ is constant on each such orbit, and $h$ is Haar
 on the fibre. This edge is off the tree, so the $k$'s stay fixed.
 Neither $Y$ nor the hopping action changes.
 
 At $t'=0$ the Wilson force in this variation is
 $a^{-2}\langle T,z_{l,n}-z_{l,n-1}\rangle$ up to an error bounded as in
-(8). To see this, the $\HH$ component of $\log u'_\ell$ equals
+\eqref{eq:expansion}. To see this, the $\HH$ component of $\log u'_\ell$ equals
 $\log h'_\ell$ to first order, and the sum of these components around
-$p$ equals $g z_p$ to first order. The derivative of $z$ on the two
-affected plaquettes is respectively $T$ and $-T$, with errors bounded
-by $K\|P_p-I\|$ from differentiating $\psi$ under left or right
-multiplication. The cutoff handles the complement of the log chart.
-Thus in each component
+$p$ equals $g z_p$ to first order.
+
+For the derivative of the test, the orientations give the exact rules
+\[
+ P_{l,n}\longmapsto \exp(t'gT)P_{l,n},\qquad
+ P_{l,n-1}\longmapsto P_{l,n-1}\exp(-t'gT).
+\]
+Since $\dd\psi_I$ is the identity, the derivatives of $z$ on these
+two plaquettes are $T$ and $-T$, respectively, up to errors bounded
+by $K\|P_p-I\|$. Smoothness of the cutoff gives the same bound
+outside the log chart. Thus, writing $\partial$ for differentiation
+at $t'=0$ and using the boundedness of the source entries,
+\[
+ \E\big|\partial W-it\langle T,D_{l,n}-D_{l,n-1}\rangle W\big|
+ \le K\sqrt L/(av)
+\]
+by~\eqref{eq:residual}. Combining this with the force estimate gives
+in the component along $T$
 \begin{equation}
  \left|\E[a^{-2}(z_{l,n}-z_{l,n-1}) W]
- -it(D_{l,n}-D_{l,n-1})\E W\right|\le \eta_{(l,n)}.    \tag{9}
+ -it(D_{l,n}-D_{l,n-1})\E W\right|\le \eta_{(l,n)}.    \label{eq:column}
 \end{equation}
 The identity is componentwise, with no summation over the tested
 component. Its left side sees only differences within a column.
 
-\newpage
-\sect{5. Integrating the identities}
+\clearpage
+\sect{Integrating the identities}\label{sec:integrate}
 First require $\sum_n D_{l,n}=0$ in every column. Assume $D$ is supported
 in $|l|\le K/a$, $|n|\le K/a^2$, and $\sum_n|D_{l,n}|\le K/a$.
 These bounds will allow a compensating source. Use
-$J=(a^2 f(ax),a B_i(ax))$ as in (3), or zero.
+$J=(a^2 f(ax),a B_i(ax))$ as in~\eqref{eq:observables}, or zero.
 
 \partitle{Inverting the massive operators}
 Set $q=K_a^{-1}J$. We have
 \begin{equation}
- \sum_\alpha (1+|x_\alpha|)^2 |q_\alpha|\le K a^{-5}.       \tag{10}
+ \sum_\alpha (1+|x_\alpha|)^2 |q_\alpha|\le K a^{-5}.       \label{eq:moment}
 \end{equation}
 For scalar mass $M$ the kernel of $(-\Delta+a^2M^2)^{-1}$ is nonnegative
 with sum $1/(a^2M^2)$ and second moment $4/(a^2M^2)^2$ by integrating the
@@ -298,14 +469,18 @@ For vectors, use $dd^*=-\Delta$ on plaquettes and
 \]
 The differences shift indices by bounded distances. Since
 $\|J\|_1\le K/a$ and its weighted sum is at most $K/a^3$, convolution
-gives (10). Multiplying (7) by $q$ and summing therefore costs at most
-$KL/(a^9v)$. Absolute summability and (4) together with bounded $b$
+gives~\eqref{eq:moment}. Multiplying~\eqref{eq:ibp} by $q$ and summing therefore costs at most
+$KL/(a^9v)$. Absolute summability and~\eqref{eq:energy} together with bounded $b$
 at fixed $a$ justify moving $K_a$ onto $q$.
 
 \partitle{Inverting the column differences}
-Solve $w_{l,n}-w_{l,n+1}=a^2D_{l,n}$ by partial sums from $-\infty$.
-It has finite support, $|w|\le Ka$, $\sum|w|\le K/a^2$.
-For $n=0$ use the extension of (9) on page 7. Multiplying (9) by $w$ gives the term $\E[\langle D,z\rangle W]$
+Solve $w_{l,n}-w_{l,n+1}=a^2D_{l,n}$ by putting
+$w_{l,n}=-a^2\sum_{r<n}D_{l,r}$. The zero column sum ensures that
+$w$ vanishes above the support of $D$ as well as below it. The source
+bounds give $|w|\le Ka$ and $\sum|w|\le K/a^2$.
+At $n=0$ use the extension of~\eqref{eq:column} proved in
+Section~\ref{sec:row}. Multiplying~\eqref{eq:column} by $w$ and
+summing gives the term $\E[\langle D,z\rangle W]$
 with Gaussian contribution $it a^2\|D\|_2^2 \E W$ and total error
 at most $KL/(a^{10}v)$.
 
@@ -316,18 +491,18 @@ For $\Phi(t)=\E W$, adding both estimates yields
 \]
 Since $Q_a\ge0$, integration from $0$ to $t$ gives
 \begin{equation}
- |\Phi(t)-\exp(-t^2Q_a/2)|\le KL/(a^{10}v),\qquad |t|\le1. \tag{11}
+ |\Phi(t)-\exp(-t^2Q_a/2)|\le KL/(a^{10}v),\qquad |t|\le1. \label{eq:comparison}
 \end{equation}
-The error here is $O(a^2 L)$ by (2). This estimate explains the choice of
+The error here is $O(a^2 L)$ by~\eqref{eq:scale}. This estimate explains the choice of
 scaling. The remaining issue is to remove the column zero-sum constraints.
-A constant mode in the column would escape (9), so taking a formal inverse
+A constant mode in the column would escape~\eqref{eq:column}, so taking a formal inverse
 difference without controlling this mode would not suffice.
 
-\newpage
-\sect{6. The tree row and the column averages}
-\partitle{Extension of (9) to the tree row}
+\clearpage
+\sect{The tree row and the column averages}\label{sec:row}
+\partitle{Extension of~\eqref{eq:column} to the tree row}
 For $e=((l,0),(l+1,0))$ first work in the \emph{old} tree frames.
-Vary its $H$ factor just as on page 5, with $W_{l,0}$ initially $I$.
+Vary its $H$ factor as in Section~\ref{sec:forces}, with $W_{l,0}$ initially $I$.
 In the original frames this is a left multiplication of $h_e$ by
 $k_x^{-1}\exp(t'gT)k_x$ if $x$ is nearer the root. If $y$ is nearer,
 use right multiplication by $k_y^{-1}\exp(t'gT)k_y$. In both cases the
@@ -341,24 +516,29 @@ $\exp(\pm t'gT)$. Relative to the old-frame computation each $b$ based
 there and each $z$ with base point there therefore has an additional
 commutator derivative of size at most $K g |b|$ or $K g |z|$.
 The old-frame derivative already contains the two direct plaquette
-variations. By (5), $\E(|b|+|z|)\le K\sqrt L/a$ at any indices.
-For the sources on page 6 the extra expected error is bounded by
+variations. By~\eqref{eq:residual}, $\E(|b|+|z|)\le K\sqrt L/a$ at any indices.
+For the sources of Section~\ref{sec:integrate} the extra expected
+error is bounded by
 \[
  K g(\|J\|_1+\|D\|_1)\sqrt L/a\le K\sqrt L/(a^3 v)
  \le \eta_{(l,0)}
 \]
-after adjusting the constant. This proves (9) also at $n=0$.
+after adjusting the constant. This proves~\eqref{eq:column} also at $n=0$.
 
 \partitle{Removing the constraint}
 Now put $D_{l,n}=C(al,an)$ and $c_l=\sum_n D_{l,n}$. For
 $R=\lceil a^{-2}\rceil$ let $D^+$ have entries $c_l/R$ on
 $0\le n<R$ and zero elsewhere. Let $D^-$ be its reflection under
 $n\mapsto -n-1$. Then $a^2\|D^\pm\|_2^2\le K a$.
-Both $D-D^+$ and $D^+-D^-$ satisfy all the requirements of page 6.
-By (11) with $J=0$, the difference
+Both $D-D^+$ and $D^+-D^-$ satisfy all the requirements
+of Section~\ref{sec:integrate}.
+By~\eqref{eq:comparison} with $J=0$, the difference
 $A_+-A_-=\langle D^+-D^-,z\rangle$ tends to zero in probability,
-where $A_\pm=\langle D^\pm,z\rangle$. Indeed (11) holds for any fixed
+where $A_\pm=\langle D^\pm,z\rangle$. Indeed~\eqref{eq:comparison} holds for any fixed
 multiple of the sources, so the characteristic functions tend to one.
+L\'evy's continuity theorem \cite[Theorem~26.3]{Billingsley} gives
+convergence in law to the point mass at zero and hence convergence
+in probability.
 
 Reflection in row zero sends $P_{l,n}$ to $P_{l,-n-1}^{-1}$, by the
 horizontal product formula. Thus $A_+$ is supported in the upper
@@ -367,13 +547,15 @@ applied to $\sin(tA_+)$ gives $\E[\sin(tA_+)\sin(tA_-)]\le0$, whence
 \[
  \E\sin^2(tA_+)\le \E(\sin(tA_+)-\sin(tA_-))^2\longrightarrow 0.
 \]
-Taking $t=1/2$ gives $\E|e^{i A_+}-1|^2\to0$. This permits restoring
+Here the convergence on the right follows from boundedness and convergence
+in probability of the difference of sines. Taking $t=1/2$ gives
+$\E|e^{i A_+}-1|^2=4\E\sin^2(A_+/2)\to0$. This permits restoring
 $D^+$ in the characteristic function. Its contribution to the quadratic
-form also vanishes by Cauchy--Schwarz. We have proved (11) with an
+form also vanishes by Cauchy--Schwarz. We have proved~\eqref{eq:comparison} with an
 $o(1)$ error for the original tests.
 
-\newpage
-\sect{7. Continuum covariance and physical gap}
+\clearpage
+\sect{Continuum covariance and physical gap}\label{sec:gap}
 For the scalar multiplier, rescale the Fourier variable to $p=ak$.
 The denominator after rescaling is $m^2+\sum_i|e^{iak_i}-1|^2/a^2$.
 For each vector species the inverse multiplier tends to
@@ -389,11 +571,15 @@ test $f$, $a^2\sum_x e^{-iak\cdot x}f(ax)$ converges to $\widehat f(k)$
 and is bounded by $K_j(1+|k|)^{-j}$ for every $j$ on the scaled Brillouin
 zone. This follows by repeated lattice summation by parts and
 $|e^{iak_i}-1|\ge 2a|k_i|/\pi$ there. Dominated convergence and
-$a^2\|D\|_2^2\to\int|C|^2$ now give the claimed Gaussian law for every
-finite family of tests by linear combinations and the continuity theorem.
+$a^2\|D\|_2^2\to\int|C|^2$ now give Gaussian limits for all real linear
+combinations by the continuity theorem \cite{Billingsley}. The
+Cram\'er--Wold theorem \cite{CW} gives joint convergence for every
+finite family of tests.
 
 \partitle{Time reflection}
-For a vector of mass $M$ take coordinate two as time and reflect the time
+We compute the positive-time Hilbert space directly in the
+Osterwalder--Schrader construction \cite{OS1,OS2}. For a vector of
+mass $M$ take coordinate two as time and reflect the time
 component with a minus sign. At spatial momentum $p$ set
 $\omega=(p^2+M^2)^{1/2}$. With the inverse Fourier convention $e^{ik\cdot x}$,
 the reflected covariance between times $s,t>0$ is
@@ -408,9 +594,11 @@ $e^{-\sqrt{p^2+m^2}(s+t)}/(2\sqrt{p^2+m^2})$.
 White noise gives zero across the reflection plane and contributes no
 nonvacuum states.
 
-By Wick's formula, inner products of Wick monomials after reflection are
-symmetric tensor products of these one-particle kernels. Their span is dense
-in the reconstructed Gaussian space. Time translations thus have energies
+By the Gaussian pairing formula \cite{Isserlis}, inner products of
+Wick monomials after reflection are symmetric tensor products of these
+one-particle kernels. Only pairings between the two monomials remain.
+Their span is dense by the Gaussian chaos decomposition \cite{Janson},
+since the reflection seminorm is bounded by the original $L^2$ norm. Time translations thus have energies
 given by sums of the one-particle energies, with arbitrary momenta near zero
 accessible by smearing. Averaging over compact $H$ projects onto the
 invariant subspace and commutes with time translations. The radial field
@@ -420,26 +608,28 @@ viewed as a real representation. Two such particles cost at least
 $\sqrt2\,\mu>M_0$. For $SU(2)$ all vector masses equal $M_0$.
 Consequently the invariant gap is exactly $\min(m,M_0)$.
 \hfill$\square$
-\newpage
-\sect{8. What remains at fixed interaction strengths}
-In the normalization (1), fixing $g,\lambda>0$ would give Wilson coefficient
+\clearpage
+\sect{Fixed interactions and a spectral criterion}\label{sec:fixed}
+In the normalization~\eqref{eq:action}, fixing $g,\lambda>0$ would give Wilson coefficient
 $N/(g^2a^2)$ and bare lattice quartic coefficient $a^2\lambda$.
 A continuum construction must also specify the bare quadratic coefficient
 $-2a^2\lambda v(a)^2$, or its replacement by a mass renormalization
-prescription. Keeping the classical mass parameters in (2) finite by
+prescription. Keeping the classical mass parameters in~\eqref{eq:scale} finite by
 increasing $v$ at fixed $g,\lambda$ is impossible since $gv$ and
 $\sqrt{8\lambda}\,v$ then diverge.
 
-The key use of (2) occurs before taking the Fourier limit. The radial
+The key use of~\eqref{eq:scale} occurs before taking the Fourier limit. The radial
 identity contains $a^2m^2(3s^2/(2v)+s^3/(2v^2))$, and the plaquette
-identity contains the nonlinear remainder (8). Summing the absolute
+identity contains the nonlinear remainder~\eqref{eq:expansion}. Summing the absolute
 bounds in the present argument costs $K L/(a^{10}v)$. Even holding $v$
 fixed with $gv$ and $\sqrt{8\lambda}\,v$ fixed gives no vanishing estimate.
 The divergence of an upper bound is not evidence of a vanishing gap.
 The interacting problem would require control of the nonlinear terms
 themselves, including the ultraviolet mass subtraction.
 
-\partitle{A sufficient estimate for a future interacting construction}
+\partitle{A sufficient estimate}
+The following criterion uses the transfer-operator formulation of
+lattice reflection positivity \cite{OSe,Seiler,Luscher}.
 Suppose there are reflection-positive continuum limits of the correlations
 of a family of positive-time gauge-invariant tests generating a dense
 subspace after reconstruction. Write $F_a$ for centered approximants,
@@ -463,6 +653,139 @@ $\E[(\theta F_a)F_a]$. Passing to the limit gives
  \le e^{-tM}\|F\|^2
 \]
 on a dense centered subspace, hence throughout the vacuum complement.
-This proves a continuum gap under the stated hypotheses. Establishing
-those hypotheses at fixed positive interactions remains unresolved here.
+This proves a continuum gap under the stated hypotheses.
+
+\partitle{Relation to the companion papers}
+The fixed-rank planar draft \cite{Planar} proposes a construction with
+positive physical gauge and quartic couplings at sufficiently large
+subtraction mass for $SU(N)$. It uses a renormalized determinant and
+estimates on connected correlations. The large-$N$ draft \cite{LargeN}
+instead studies a scaling of the couplings with the rank and proposes a
+factorizing law for Wilson loops and Higgs-ended lines. These are separate
+research drafts. Neither argument is used here, and the Gaussian limit
+in~\eqref{eq:scale} supplies no verification of their uniform estimates.
+
+\clearpage
+\pdfbookmark[1]{References}{references}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt plus 1pt}
+\bibitem{Wilson}
+K.~G.~Wilson.
+\paper{10.1103/PhysRevD.10.2445}{Confinement of quarks}.
+Phys.\ Rev.\ D \textbf{10} (1974), 2445--2459.
+
+\bibitem{Elitzur}
+S.~Elitzur.
+\paper{10.1103/PhysRevD.12.3978}{Impossibility of spontaneously breaking local symmetries}.
+Phys.\ Rev.\ D \textbf{12} (1975), 3978--3982.
+
+\bibitem{FMS}
+J.~Fr\"ohlich, G.~Morchio and F.~Strocchi.
+\paper{10.1016/0550-3213(81)90448-X}{Higgs phenomenon without symmetry breaking order parameter}.
+Nucl.\ Phys.\ B \textbf{190} (1981), 553--582.
+
+\bibitem{FS}
+E.~Fradkin and S.~H.~Shenker.
+\paper{10.1103/PhysRevD.19.3682}{Phase diagrams of lattice gauge theories with Higgs fields}.
+Phys.\ Rev.\ D \textbf{19} (1979), 3682--3697.
+
+\bibitem{Chatterjee}
+S.~Chatterjee.
+\paper{10.2140/pmp.2026.7.339}{A scaling limit of $SU(2)$ lattice Yang--Mills--Higgs theory}.
+Probab.\ Math.\ Phys.\ \textbf{7} (2026), 339--381.
+\href{https://arxiv.org/abs/2401.10507}{arXiv:2401.10507}.
+
+\bibitem{GKS}
+L.~Gross, C.~King and A.~Sengupta.
+\paper{10.1016/0003-4916(89)90032-8}{Two dimensional Yang--Mills theory via stochastic differential equations}.
+Ann.\ Physics \textbf{194} (1989), 65--112.
+
+\bibitem{Driver}
+B.~K.~Driver.
+\paper{10.1007/BF01218586}{$\mathrm{YM}_2$: Continuum expectations, lattice convergence, and lassos}.
+Comm.\ Math.\ Phys.\ \textbf{123} (1989), 575--616.
+
+\bibitem{BFS}
+D.~C.~Brydges, J.~Fr\"ohlich and E.~Seiler.
+\paper{10.1007/BF01208500}{On the construction of quantized gauge fields. III. The two-dimensional abelian Higgs model without cutoffs}.
+Comm.\ Math.\ Phys.\ \textbf{79} (1981), 353--399.
+
+\bibitem{KingI}
+C.~King.
+\paper{10.1007/BF01221651}{The $U(1)$ Higgs model. I. The continuum limit}.
+Comm.\ Math.\ Phys.\ \textbf{102} (1986), 649--677.
+
+\bibitem{KingII}
+C.~King.
+\paper{10.1007/BF01206942}{The $U(1)$ Higgs model. II. The infinite volume limit}.
+Comm.\ Math.\ Phys.\ \textbf{103} (1986), 323--349.
+
+\bibitem{OSe}
+K.~Osterwalder and E.~Seiler.
+\paper{10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}.
+Ann.\ Physics \textbf{110} (1978), 440--471.
+
+\bibitem{Seiler}
+E.~Seiler.
+\paper{10.1007/3-540-11559-5}{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics}.
+Lecture Notes in Physics \textbf{159}, Springer, 1982.
+
+\bibitem{Stein}
+C.~Stein.
+\href{https://digicoll.lib.berkeley.edu/record/113245}{\emph{A bound for the error in the normal approximation to the distribution of a sum of dependent random variables}}.
+In Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics
+and Probability, vol.~II, University of California Press, 1972, 583--602.
+
+\bibitem{Folland}
+G.~B.~Folland.
+\paper{10.1201/b19172}{A Course in Abstract Harmonic Analysis}.
+2nd ed., CRC Press, 2015.
+
+\bibitem{Billingsley}
+P.~Billingsley.
+\href{https://mathscinet.ams.org/mathscinet-getitem?mr=1324786}{\emph{Probability and Measure}}.
+3rd ed., Wiley, 1995.
+
+\bibitem{CW}
+H.~Cram\'er and H.~Wold.
+\paper{10.1112/jlms/s1-11.4.290}{Some theorems on distribution functions}.
+J.\ London Math.\ Soc.\ \textbf{11} (1936), 290--294.
+
+\bibitem{OS1}
+K.~Osterwalder and R.~Schrader.
+\paper{10.1007/BF01645738}{Axioms for Euclidean Green's functions}.
+Comm.\ Math.\ Phys.\ \textbf{31} (1973), 83--112.
+
+\bibitem{OS2}
+K.~Osterwalder and R.~Schrader.
+\paper{10.1007/BF01608978}{Axioms for Euclidean Green's functions II}.
+Comm.\ Math.\ Phys.\ \textbf{42} (1975), 281--305.
+
+\bibitem{Isserlis}
+L.~Isserlis.
+\paper{10.1093/biomet/12.1-2.134}{On a formula for the product-moment coefficient of any order of a normal frequency distribution in any number of variables}.
+Biometrika \textbf{12} (1918), 134--139.
+
+\bibitem{Janson}
+S.~Janson.
+\paper{10.1017/CBO9780511526169}{Gaussian Hilbert Spaces}.
+Cambridge Tracts in Mathematics \textbf{129}, Cambridge University Press, 1997.
+
+\bibitem{Luscher}
+M.~L\"uscher.
+\paper{10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}.
+Comm.\ Math.\ Phys.\ \textbf{54} (1977), 283--292.
+
+\bibitem{Planar}
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/docs/planar-higgs.pdf}{\emph{An interacting planar scaling limit for Yang--Mills theory with one Higgs field}}.
+Yang--Mills Workspace, companion research draft.
+
+\bibitem{LargeN}
+\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/docs/planar-large-n.pdf}{\emph{Wilson loops and Higgs lines at large $N$}}.
+Yang--Mills Workspace, companion research draft.
+\end{thebibliography}
+\endgroup
 \end{document}

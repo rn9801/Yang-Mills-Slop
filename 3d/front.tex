@@ -1,12 +1,128 @@
 \paperfront{PAPER I}{Continuum limits with one fundamental Higgs field\\[3pt]
 and the mass gap for \(\boldsymbol{SU(2)}\)}{Wilson lattice theory in the deep Higgs regime}
 
-\papernote{\textbf{Research draft.} This paper proposes a construction
-at fixed positive physical couplings and a mass bound for the doublet.
-The multiscale argument has not received independent verification.
-The companion paper investigates the gap for \(N>2\).}
+\papernote{\textbf{Research draft.} The construction and the doublet
+mass bound are proposed results. The multiscale estimates have not
+received independent verification. Paper~II studies the open
+infinite-volume gap problem for \(N>2\).}
 
-\para{The fully broken case}
+\begin{abstract}
+We study the three-dimensional Wilson lattice theory with gauge group
+\(SU(N)\) and one complex fundamental scalar of variable length. At
+fixed positive dimensional couplings, deep in the Higgs regime, we
+propose a continuum construction of the scalar density and conserved
+current. For a doublet the argument gives an infinite-volume limit
+with exponential clustering and a spectral gap asymptotic to the
+smaller of the two tree-level masses. For every fixed rank it gives
+fixed-torus convergence and subsequential limits on \(\R^3\).
+A separated three-point function tests the cubic interaction.
+The construction combines gauge-covariant block integration with
+scalar mass tuning and local subtractions for the sources. The
+infrared argument for the gap uses a property special to the doublet,
+the trivial stabilizer of every nonzero Higgs vector.
+\end{abstract}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+What does a mass inferred from a quadratic expansion about a Higgs
+configuration tell us about the spectrum of gauge-invariant fields?
+A radial fluctuation and a gauge potential are convenient coordinates
+for the expansion. The physical measurements are composites. They can
+couple to several states, and even a small overlap with a lighter state
+changes the asymptotic decay. Following the gauge-invariant viewpoint
+of Fr\"ohlich, Morchio and Strocchi~\cite{FMS}, we ask this question
+directly of the density \(O\) and the current \(J\). The lower bound
+requires control of \emph{every} centered polynomial in these fields.
+The reverse bound requires states with spectral weight visible to
+some such polynomial.
+
+In three dimensions \(g_{\rm ph}^2\) and \(\lambda_{\rm ph}\) both
+have the dimension of a mass. We hold them fixed as the cutoff is
+removed. Our subtraction prescription has a further mass parameter
+\(M\), the vector mass at tree level. In the regime
+\(M\gg g_{\rm ph}^2\), the dimensionless interaction strength at
+distance \(M^{-1}\) is small, while propagation to distances much
+larger than \(M^{-1}\) can still decide the gap. The distinction is
+especially important when the gauge group has an unbroken subgroup.
+
+One sees the obstruction on a single bond. For a constant vector
+\(re\), \(|e|=1\), and a link \(\exp A\) close to the identity,
+\[
+       |\exp(A)\,re-re|^2=r^2|Ae|^2+O(r^2|A|^3).
+\]
+For a doublet, \(A\mapsto Ae\) is injective. At higher rank its
+kernel is \(\mathfrak{su}(N-1)\). The ultraviolet estimates must
+work in both situations, including configurations where the scalar
+is close to zero.
+
+\clearpage
+\subsection*{Relation to previous work}
+\addcontentsline{toc}{subsection}{Relation to previous work}
+
+\para{Lattice masses and the continuum limit}
+The Wilson action~\cite{Wilson} and the positivity theory of lattice
+gauge fields~\cite{Luscher,OSe} give a direct meaning to decay in
+Euclidean time. For a fixed-length fundamental Higgs field,
+Fradkin and Shenker~\cite{FS} found an analytic connection between
+regions conventionally described as confinement and Higgs regimes.
+Ba{\l}aban, Imbrie, Jaffe and Brydges~\cite{BIJB} addressed the mass
+gap for Higgs models on a unit lattice. More recently, Shen, Zhu and
+Zhu~\cite{SZZ} proved exponential clustering in strong-coupling
+regimes via lattice Langevin dynamics. A bound in lattice units must
+be tracked along the entire ultraviolet trajectory to yield a
+positive bound in physical units. Here the correlation length in
+lattice spacings grows as the mesh tends to zero.
+
+\para{Which states are observed}
+Philipsen, Teper and Wittig~\cite{PTW} studied the spectrum of
+the \(SU(2)\) Higgs model in \(2+1\) dimensions by lattice
+simulation. For more general groups and scalar representations,
+Maas, Sondenheimer and T\"orek~\cite{MST} analyzed the possible
+discrepancy between elementary and observable spectra. In the
+doublet problem we seek two distinct kinds of estimates. Positive
+spectral weight near a predicted energy gives an upper bound on
+the gap, whereas a lower bound must exclude all lighter states
+in the specified sector.
+
+\para{Constructive Higgs theory}
+The analysis of minimizers and propagators in \cite{BIJ} and the
+Abelian constructions of King~\cite{KingI,KingII} and Ba{\l}aban,
+Imbrie and Jaffe~\cite{BIJcluster} give precedents for combining
+short-distance renormalization with long-distance estimates. For
+\(SU(2)\), Chatterjee~\cite{Chatterjee} obtained independent Gaussian
+Proca fields under a scaling of a fixed-length Higgs model with
+rapidly vanishing gauge coupling. The radial field fluctuates in
+the model considered here. Its interaction with the vector modes
+can be tested at separated points even after the removal of the
+cutoff. The perturbative lattice--continuum matching calculations
+of Laine and Rajantie~\cite{LR} also involve a scalar mass shift.
+Our prescription fixes the finite part by a block recursion.
+
+\para{Stochastic and Euclidean formulations}
+Chandra, Chevyrev, Hairer and Shen~\cite{CCHS} constructed local
+stochastic dynamics for three-dimensional Yang--Mills--Higgs fields.
+Chevyrev and Shen~\cite{CS} established uniqueness of the gauge-field
+mass renormalization giving gauge covariance in that setting.
+We study equilibrium Schwinger distributions directly. We make no
+identification of their law with a stationary law of those dynamics.
+
+\para{Block integration}
+Ba{\l}aban developed covariant averaging, background fields and
+ultraviolet stability for lattice gauge theories~\cite{BA,BUV,BV}.
+Two recent manuscripts on the three-dimensional pure theory study
+flowed loops on a fixed \(SU(2)\) torus~\cite{AL} and scalar
+plaquette observables~\cite{ASI}. The immediate source of our block
+method is the four-dimensional manuscript~\cite[Part~I,
+\S\S7--12, 14--15]{OAI}. We adopt its local alignment, stationary
+expansion and separation of large fields. A fluctuating scalar
+necessitates new estimates on the covariant gradient, the radial
+potential and the relevant mass term. Neither the scalar estimates
+nor the infrared bound follow from a pure gauge construction.
+
+\clearpage
+\subsection*{The doublet and its physical spectrum}
+\addcontentsline{toc}{subsection}{The doublet and its physical spectrum}
 Take the three-dimensional Wilson lattice gauge theory
 \eqref{setup:bare} with gauge group $SU(2)$, one complex doublet
 and a positive quartic coupling. Fix the dimensional gauge and
@@ -54,79 +170,89 @@ that term. The bound is on a specified physical sector. The analysis
 does not cover the small-mass and critical regimes, arbitrary
 changes of cutoff or a mass gap in pure Yang--Mills theory.
 
+\para{Meaning of the asymptotic}
+The two candidate scales are the vector mass \(M\) and the
+radial mass \(\sqrt{8\lambda}M\) of the quadratic action.
+A window of nonzero spectral weight may contain a continuum of
+states. The limit above neither identifies a one-particle pole
+at finite coupling nor requires one. It is taken after the
+continuum theory has been constructed for each fixed set of
+parameters.
+
 \clearpage
 \input{sun_front}
 
 \clearpage
-\section*{How the argument is organized}
-\addcontentsline{toc}{section}{How the argument is organized}
+\subsection*{Outline of the argument}
+\addcontentsline{toc}{subsection}{Outline of the argument}
 
-The lattice normalization in Section~\ref{setup:section} keeps
-both interaction strengths fixed as physical quantities.
-For the block transformation we use the approach of
-\cite[Part I]{OAI}, building on the gauge averaging and
-stationary-field methods of \cite{BA,BV}. The scalar changes
-the scaling of the local terms and the large-field problem.
-The three-dimensional steps are proved here separately.
+\para{A local estimate for a block}
+An average of parallel transports gives the coarse link. The fine
+field over a prescribed coarse field is compared with a stationary
+configuration. The free identity in Section~\ref{flat:section} is
+extended to independent face and scalar-gradient coordinates because
+clipping a single row may violate the linear closure identities.
+Section~\ref{energy:predictor} constructs the corresponding predictors
+on the group. Lemma~\ref{energy:reserve} retains enough of the
+original action to penalize both a defect of the Higgs length and a
+large gradient of the output.
 
-\para{The quadratic problem}
-Section~\ref{flat:section} gives an extension of the free
-blocking identity to all face and scalar-gradient coordinates.
-This extension matters because clipping an individual row can
-violate the linear closure identities. Section~\ref{energy:predictor}
-constructs the predictors on actual group-valued fields.
-The key local estimate is Lemma~\ref{energy:reserve}. It includes
-the length of a potential defect and the cost of large output
-gradients.
+\para{Renormalization of the action and of the fields}
+Two mass coefficients are fixed by Theorem~\ref{formal:main}.
+The terminal conditions \(c_{1,0}=c_{2,0}=0\) fix the bare
+trajectory. In particular \eqref{formal:mass1}--\eqref{formal:mass2}
+and Section~\ref{formal:landau} give
+\[
+ c_{1,n}=-(3+12\lambda)I_3+O(L^{-n}),\qquad
+ c_{2,n}=-n f_{2,\infty}+O_L(1),
+\]
+where \(I_3>0\) is the lattice Green function at the origin.
+Sections~\ref{alg:section} and~\ref{rep:section} reorganize summed
+Taylor coefficients as local terms so that the cancellation survives
+at nonzero Higgs radius. There are also two source subtractions in
+\eqref{setup:connected}. One shifts the density by a constant, and the other
+prescribes the current pair at coincidence. Their locality permits
+the reflection form to be evaluated on separated time halves.
 
-\para{Scalar renormalization}
-Theorem~\ref{formal:main} specifies two mass coefficients.
-The leading subtraction and its sign are evaluated in
-Section~\ref{formal:landau}. Sections~\ref{alg:section}
-and~\ref{rep:section} explain how the summed Taylor coefficients
-are used as local terms, while retaining the cancellation at a
-nonzero radius.
+\para{Uniform control through the last block}
+Theorem~\ref{gas:theorem} represents the exact marginal by a regular
+part and a sum over regions covering large fields.
+Proposition~\ref{match:prop} compares the regular part with the
+prescribed next action. Uniform estimates on this comparison,
+including boundary terms from moving the tests for small fields,
+are the principal steps requiring scrutiny. The stability estimate
+\eqref{iter:contract} is used to sum the differences between
+successive cutoffs down to a common terminal mesh.
 
-\para{The main uniformity question}
-Theorem~\ref{gas:theorem} gives a representation of the exact
-integral with a small regular error and a suppressed family
-covering the large fields. Proposition~\ref{match:prop} replaces
-the analytic part by the next prescribed action. These are the
-principal estimates to audit. In particular one must control
-the boundary terms from moving good-set tests. The proposed
-stability inequality \eqref{iter:contract} then yields convergence
-at the last physical scale.
+\para{Clustering and the spectrum}
+In the doublet case the remaining angular variables can be integrated
+out. Theorem~\ref{ir:theorem} uses the restoring term in every link
+direction to obtain clustering. Proposition~\ref{sharp:covariance}
+and the forest expansion in Theorem~\ref{pins:thm} retain the
+leading decay rate. Section~\ref{lim:section} passes to continuum
+tests. Reflection positivity turns each centered time correlation
+into a Laplace transform of a positive measure. A common exponential
+rate for a dense set excludes spectrum below that rate by
+Theorem~\ref{phys:gap}. The rotation proof in
+Section~\ref{rot:section} is independent of this semigroup argument.
+Theorem~\ref{mass:thm} supplies the complementary spectral tests.
 
-\para{From clustering to a spectral bound}
-Theorem~\ref{ir:theorem} uses the Higgs radius at that scale
-to obtain exponential decay. A complementary proof preserves
-the leading decay rate by combining the Gaussian estimate
-of Proposition~\ref{sharp:covariance} with a forest expansion
-in Theorem~\ref{pins:thm}. Section~\ref{lim:section} passes
-to continuum tests. The rotation calculation in
-Section~\ref{rot:section} is separate from the semigroup proof of
-the gap in Theorem~\ref{phys:gap}. In the latter, the essential
-input is a common exponential rate for a generating set of
-physical words. The nontriviality test
-in Section~\ref{int:section} compares successive stationary
-values and computes the separated mixed response in the
-original lattice normalization.
+\para{A test of the cubic term}
+For the doublet, Lemma~\ref{int:stationary} compares adjacent
+stationary values. In Section~\ref{int:section} the scalar source is
+chosen by applying the radial inverse propagator to a test function.
+The resulting radial response is supported away from the two current
+sources. This kills the two terms from differentiating the composite
+operators while leaving the bulk term \eqref{int:signal} strictly
+negative.
 
-\para{Tests at separated supports}
-Theorem~\ref{mass:thm} locates the doublet spectral weight.
-At general rank, Theorem~\ref{suncur:theorem} selects tests
-that eliminate the leading contribution from the nonlinear
-definition of the current. Theorem~\ref{sunfree:theorem}
-uses the behavior at two different lengths to exclude the
-stated class of local free-field representations.
-
-\para{Which estimates change with the group}
-The higher-rank argument begins in Section~\ref{sunenergy:section}.
-The conditional block problem, mass subtraction and exact local
-marginals are treated in turn. The full-space subsequence argument
-starts in Section~\ref{sunloc:section}. For nontriviality at
-general rank, Lemma~\ref{sunng:pressure} bounds an absolute
-integral per unit volume and Section~\ref{sunng:tiles} turns
-the bound into an estimate for one observation. The
-short-distance analysis in Section~\ref{sunscale:section} uses
-a different comparison at intermediate meshes.
+\para{General rank and interaction tests}
+Section~\ref{sunenergy:section} begins the higher-rank block analysis.
+The proof on \(\R^3\) in Section~\ref{sunloc:section} uses local
+bounds and compactness. Lemma~\ref{sunng:pressure} controls an
+integral per unit volume, and Section~\ref{sunng:tiles} transfers
+this estimate to one observation. The current tests in
+Theorem~\ref{suncur:theorem} cancel a leading term due to the
+composite definition of the current. Comparing with shorter distances
+as in Section~\ref{sunscale:section} gives the obstruction to local
+Wick representations in Theorem~\ref{sunfree:theorem}.

@@ -7,7 +7,23 @@ finite-volume bounds and conditions that would imply a gap.
 The arguments depend on the proposed construction in Paper I
 and have not received independent verification.}
 
-\para{The question}
+\begin{abstract}
+A fundamental \(SU(N)\) Higgs field leaves an \(SU(N-1)\) connection
+when \(N>2\). We study the spectral problem that survives its
+coupling to the massive modes. Conditional decay reduces the low
+spectrum of an enlarged reflection space to correlations of residual
+loops. In the ordinary scalar density we find spectral weight at the
+gauge scale \(g_{\rm ph}^2\), far below the Higgs scale \(M\).
+We derive bounds in charged sectors and on fixed spatial tori, and
+give sufficient conditions for an infinite-volume gap. One condition
+asks for a single inequality between two finite-volume partition
+functions of the pure residual group. We show why sufficiently small
+boxes cannot satisfy it. Its validity at any larger side remains open.
+\end{abstract}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
 Write \(q=N\). With one fundamental field \(h\in\C^q\),
 the stabilizer of a unit vector is \(H=SU(q-1)\).
 The radial and broken gauge directions are massive in
@@ -23,6 +39,89 @@ The goal is to prove, for some \(c>0\) in physical units,
 in the form sense. This formulation also excludes a second
 zero-energy vector. A bound valid on a larger reflection
 space implies the same bound on the ordinary space.
+
+
+The difficulty already appears in the identity
+\[
+ \Cov(X,Y)=\E\!\left[\Cov(X,Y\mid V)\right]
+               +\Cov\!\left(\E[X\mid V],\E[Y\mid V]\right),
+\]
+where \(V\) denotes the remaining links in a frame adapted to the
+Higgs field. At a separation \(R\) in physical units the first term
+admits a bound of order \(e^{-cMR}\). The second term carries the
+correlations of \(V\). The scalar density is neutral under every
+residual gauge transformation, yet its conditional mean can depend
+on the local curvature of \(V\). Quantifying this dependence is
+essential even if one asks only about ordinary local fields.
+
+\clearpage
+\subsection*{The gauge scale and earlier work}
+\addcontentsline{toc}{subsection}{The gauge scale and earlier work}
+
+\para{Physical expectations}
+Gauge-invariant composites provide a way to compare the observed
+spectrum with masses read from a Higgs expansion~\cite{FMS}.
+Philipsen, Teper and Wittig~\cite{PTW} studied the \(SU(2)\)
+spectrum in \(2+1\) dimensions numerically. The analysis of
+general Higgs representations in \cite{MST} and the study of
+neutral and charged channels in lattice \(SU(3)\) with one
+fundamental by Maas and T\"orek~\cite{MT} illustrate the role of
+the global quantum numbers of a composite.
+
+\para{The residual connection}
+The analytic regions of the fixed-length lattice theory studied by
+Fradkin and Shenker~\cite{FS} and the unit-lattice mass estimates
+of Ba{\l}aban, Imbrie, Jaffe and Brydges~\cite{BIJB} give important
+points of comparison. Here one must control the cutoff dependence
+of the decay rate while allowing for an entire unbroken non-Abelian
+sector. In pure \(2+1\)-dimensional gauge theory, Feynman's
+qualitative analysis~\cite{Feynman}, the Hamiltonian approach of
+Karabali, Kim and Nair~\cite{KKN} and Teper's numerical
+spectra~\cite{Teper} motivate a positive mass of order the squared
+gauge coupling at fixed rank. These considerations suggest where
+to look for low spectral weight. We use no assumption on a
+pure-theory gap in the unconditional bounds below.
+
+\para{From Euclidean time to finite boxes}
+The reflection and transfer constructions of
+\cite{Luscher,OS1,OS2,OSe} give two descriptions of a Euclidean
+correlation. In infinite volume its decay probes a spectral measure
+of the chosen field. On a spatial torus a periodic trace counts
+levels with multiplicity, independently of their coupling to that
+field. The distinction persists in the continuum limit. A
+small-volume analysis must also treat the flat directions of a
+periodic connection~\cite{Coste,LuscherTorus}. Twisted boundary
+conditions change those directions and the electric flux
+decomposition~\cite{tHooft}. A bound for a twisted trace therefore
+requires a further argument before it can control the periodic one.
+
+\para{Recent constructions and the finite-volume criterion}
+The fixed-torus study of flowed \(SU(2)\) loops by Aronow and
+Lopatto~\cite{AL} and the scalar construction in \cite{ASI} concern
+different observables of the pure three-dimensional theory.
+Paper~I adapts the block method of \cite[Part~I]{OAI}, following
+the work of Ba{\l}aban~\cite{BA,BUV,BV}. In the coupled theory
+we rely on the proposed source estimates of Paper~I. For the infrared problem we draw on
+the transfer-trace doubling argument in
+\cite[\S18]{ASII}. That draft proposes a finite-lattice route to
+confinement conditional on a box estimate. We derive a spectral
+criterion for the coupled theory and compare its continuum ratios
+at fixed physical sizes with those of pure \(H\). This comparison
+leaves a finite-box inequality to be established.
+
+\para{Decoupling and the order of limits}
+The physical expectation that massive modes should decouple at
+low energy has its perturbative formulation in
+\cite{AC}. Here the comparison must preserve a subextensive
+quantity. The logarithms of the two periodic integrals have
+terms proportional to volume that cancel in the combination
+we need. An estimate of the free energy per site alone would
+lose the difference. The proof keeps the same local terms on
+the two tori and controls the total error on each.
+
+\clearpage
+\subsection*{Scales and spectral conclusions}
+\addcontentsline{toc}{subsection}{Scales and spectral conclusions}
 
 \para{Scale and hypotheses}
 As in Paper I, keep \(g_{\rm ph}^2,\lambda_{\rm ph}>0\)
@@ -42,6 +141,169 @@ compare different renormalized masses. The comparisons with
 the pure theory use the additional parameter choices in
 Theorem~\ref{sunheavy:entry}.
 
+\para{Ordinary fields at low energies}
+Write \(x=g^2/r=g_{\rm ph}^2/M\). For \(q>2\), with the choices
+of Theorem~\ref{magnetic:main}, the rescaled scalar spectral measure
+in \eqref{magnetic:weight} satisfies
+\[
+       c x^8 \ \le\ \widetilde\rho_O([cx,Cx])
+               \ \le\ \widetilde\rho_O([0,Cx]) \ \le\ C'x^8 .
+\]
+The weight is small but strictly positive in an interval of physical
+masses comparable to \(g_{\rm ph}^2\). The mass argument of
+\(\widetilde\rho_O\) is in units of \(M\) and the normalization is
+that of Theorem~\ref{sunlor:kl}. This gives an \emph{upper}
+bound on the gap. Theorem~\ref{sunpole:thm} excludes a massless
+current pole by bounding the inverse second moment of its spectral
+measure. Both statements allow a continuous tail down to zero.
+
+\para{Symmetry sectors}
+For \(q=3\), charge conjugation acts on the residual \(SU(2)\)
+links by an inner automorphism. The odd sector of the ordinary
+space has the lower bound \(cM\) by Theorem~\ref{suncond:theorem}.
+At all \(q>2\) we can enlarge the space to include charged
+observations. For fixed integer \(k\ne0\), the bottom \(m_{kq}\)
+of the sector of phase charge \(kq\) then obeys
+\[
+ c \le \liminf_{g\downarrow0}m_{kq}/M
+        \le \limsup_{g\downarrow0} m_{kq}/M \le |k|(q-1)
+\]
+by Corollary~\ref{suncond:baryon} and Theorem~\ref{chargewin:thm}.
+The charge window locates spectral support. The existence of an
+isolated particle would require additional information.
+
+\para{Spatial tori}
+Theorem~\ref{pugraph:gap} gives a positive continuum transfer gap
+at each fixed spatial section, for both the coupled and pure
+problems. In the units of that theorem its lower bound for sides
+\(v,w\ge1\) is \(e^{-Cvw}\). Letting the area tend to infinity
+exhausts this bound. Even a sharp calculation of the leading
+periodic level would leave the question of its visibility in a
+local correlation. The complementary estimate in
+Theorem~\ref{sunlowcount:theorem} supplies many low-lying levels
+on large sections and an upper bound of order \(g_{\rm ph}^2\)
+on the first periodic gap.
+
+\clearpage
+\subsection*{Outline of the argument}
+\addcontentsline{toc}{subsection}{Outline of the argument}
+
+\para{Separating the massive variables}
+In an adapted frame we condition on the \(H\) links at the terminal
+mesh. A microscopic product of fields with its contact terms need
+not admit a useful absolute bound. Theorem~\ref{suncond:theorem}
+replaces it, at a resolution chosen according to the separation,
+by a local measured observable. The argument bounds the change in
+a signed sum of activities before taking absolute values. It yields
+both \eqref{suncond:cov}, the conditional decay estimate, and
+\eqref{suncond:local}, a local approximation to the conditional mean.
+Symmetry forces this mean to vanish in the sectors giving the
+lower bounds at scale \(M\).
+
+\para{The remaining loop correlations}
+Theorem~\ref{suncond:reduction} places the entire spectral subspace
+of the enlargement below \(cM\), including any further zero modes,
+in the closed span of residual loop products. The residual marginal determines the time step on this subspace.
+On a finite graph, traces of words in the holonomies separate
+gauge orbits. An average over conjugations by two auxiliary
+holonomies then represents a product of traces as a limit of
+linear combinations of single traces. The gap on the enlarged
+space is thus equivalent to a common positive exponential decay
+rate for the centered reflected pair of every \emph{single}
+closed path trace. Prefactors may depend on the path.
+This condition suffices on the ordinary space. The marginal here
+is obtained by integrating the scalar and the massive links and
+retains their effects.
+
+\para{How the scalar couples to residual curvature}
+Classically the residual links fix a real radial profile. The
+leading contribution to the scalar test in
+Section~\ref{magnetic:section} comes from a loop of massive charged
+fields. Differentiating twice in a background curvature and once in
+the scalar source gives a coefficient multiplying the squared
+residual curvature. Controlling the remainder in a separated pair
+and using spectral positivity gives the small weight displayed
+above. Section~\ref{magtri:section} examines a three-point test on
+this longer length scale. The triangle, finite differences, current
+and charged Ward tests of the first part probe the interaction in
+complementary regimes.
+
+\para{The finite-area bound}
+In Theorem~\ref{pugraph:gap} the interface between two portions
+of a long cylinder is allowed to move around large fields. A
+bound on its slope controls the number of possible interfaces
+and the cost of filling a strip around one. The cost grows with
+the area of the section, which explains the volume dependence of
+\eqref{pugraph:area}.
+
+\para{Clustering and vacuum selection}
+Theorem~\ref{vacua:thm} decomposes the ordinary hierarchy into
+vacuum components. Selection by distant weights preserves the two
+separated cubic signals of Paper~I and gives clustering without
+a rate. Corollary~\ref{arealocal:continuum} would give a gap in
+selected limits from a uniform low-density entropy bound at a
+sequence of cutoffs. This criterion uses infinite-area pressure and
+can tolerate subextensive terms in the logarithm of a trace.
+The required entropy estimate is open.
+
+\clearpage
+\subsection*{Where the proof stops}
+\addcontentsline{toc}{subsection}{Where the proof stops}
+
+\para{The meaning of the box test}
+Take a periodic lattice box with temporal length \(t\) and spatial
+sides \(u,v\). Let \(p_i\) be the eigenvalues of the transfer
+through time \(t\), divided by their sum. Then
+\[
+ 1+d_n(t,u,v)=\frac{Z_n(t,u,v)^2}{Z_n(2t,u,v)}
+                   =\frac{1}{\sum_i p_i^2}.
+\]
+The bulk normalization cancels. A small \(d_n\) means a single
+level carries almost all the trace. Theorem~\ref{sunpr:theorem}
+uses positivity and interchange of the three directions to
+propagate a sufficiently small defect to larger boxes. For the
+coupled theory the criterion is \(x_*(l)<\sigma\) at a sufficiently
+large integer side \(l\), where \(x_*\) is the cutoff limit of
+the defect on the \(l,2l,2l\) box and
+\(0.07878<\sigma<0.07879\). Iteration gives the exponential
+rate \eqref{sunpr:gap}.
+
+\para{One sufficient inequality}
+For pure \(H\) in units of squared gauge coupling one, the
+corresponding continuum question is whether \emph{some} \(h>0\)
+satisfies
+\[
+        1+X_H(h)=\frac{Z_H(h,2h,2h)^2}{Z_H(2h,2h,2h)}
+                   \le \frac32 .
+\]
+The quotient denotes the limit of the periodic ratios in
+\eqref{sunbridge:pureref}, independent of the common bulk
+normalization. The threshold here is larger because the pure
+comparison also uses rotated periods, half-period translations
+and multiplicities. Theorem~\ref{sunhalf:test} would imply
+\(X_H(s)\to0\) as \(s\to\infty\). One could then fix a large
+box before invoking the heavy-field comparison in
+Corollary~\ref{sunheavy:pure} and the coupled transfer criterion.
+The resulting lower bound would be of order \(g_{\rm ph}^2\)
+at large \(M/g_{\rm ph}^2\).
+
+\para{Obstruction and status}
+For \(p=q-1\ge2\), the almost commuting holonomy triples of
+Theorem~\ref{sunsmall:theorem} give
+\[
+ \log(1+X_H(h))\sim
+   \max\!\left\{p-1,\frac{p^2-1}{4}\right\}\log(1/h)
+      \qquad(h\downarrow0).
+\]
+The test fails on sufficiently small boxes. The twisted calculation
+in Theorem~\ref{flux:thm} changes the spectrum, and projection
+onto neutral electric flux alone leaves the periodic obstruction.
+The large-side limit of \(X_H\) is unproved. The comparisons of
+periodic gaps and leading level counts in Theorems~\ref{thmatch:theorem}
+and~\ref{longsec:theorem} assume this limit. Part~\ref{further:part}
+contains provisional estimates awaiting review. No earlier result
+depends on that part.
+
 \para{Reading the two papers}
 Numbers beginning with \textbf{I.} refer to
 \emph{Continuum limits with one fundamental Higgs field and
@@ -49,75 +311,3 @@ the mass gap for \(SU(2)\)}. The cross-references link to
 \texttt{three-dimensional-higgs.pdf} when the two files are
 kept together in a reader that supports links between PDFs.
 All other numbered references are local to this paper.
-
-\clearpage
-\section*{Where the proof stops}
-\addcontentsline{toc}{section}{Where the proof stops}
-\para{The actual residual field}
-Theorem~\ref{suncond:reduction} puts the low spectral subspace
-of an enlargement in the closed span of residual loop products.
-A common positive exponential decay rate for the centered
-reflected pair of \emph{each individual closed path trace}
-would suffice. Prefactors can depend on the path.
-Here the residual law includes the effects of integrating
-the scalar and all massive link directions. No equality
-with a pure Wilson law is assumed.
-
-\para{A sufficient inequality in the pure theory}
-In pure \(H\) units with squared gauge coupling one, a
-separate route asks for one \(l>0\) such that
-\begin{equation*}
-                 \frac{Z_H(l,2l,2l)^2}{Z_H(2l,2l,2l)}
-                      \le\frac32 .
-\end{equation*}
-The volume subtraction cancels. The argument uses
-Theorem~\ref{sunhalf:test}, the comparison
-in Corollary~\ref{sunheavy:pure} and the transfer bound
-of Theorem~\ref{sunpr:theorem}. This would yield a lower
-bound of order \(g_{\rm ph}^2\) at large \(M/g_{\rm ph}^2\).
-The ratio diverges at small sides by
-Theorem~\ref{sunsmall:theorem}. The large-side hypothesis
-\(X_H(h)\to0\) in later results is also unproved.
-Under it, Theorems~\ref{thmatch:theorem} and
-\ref{longsec:theorem} match periodic gaps and leading
-level counts even on sections of unbounded aspect ratio.
-The existence of a periodic level does not by itself
-guarantee its visibility in a local correlation.
-
-\para{What can be shown without the pure inequality}
-For nonzero global charge \(kq\) the bounds in
-Corollary~\ref{suncond:baryon} and Theorem~\ref{chargewin:thm}
-put the bottom between \(cM\) and
-\((|k|(q-1)+o(1))M\) at fixed \(k\).
-For \(q=3\) the odd sector under charge conjugation
-also has the lower bound. Theorem~\ref{sunpole:thm}
-excludes a massless current pole at every rank.
-Theorem~\ref{magnetic:main} finds spectral weight in
-the ordinary scalar density at energies of order
-\(g_{\rm ph}^2\). This gives an upper bound on the gap.
-A continuous tail toward zero remains possible.
-Theorem~\ref{pugraph:gap} gives a strictly positive gap
-at each fixed spatial section, with a bound that
-deteriorates exponentially in the area.
-
-\para{A clustering limit and a second test}
-Theorem~\ref{vacua:thm} separates the possible vacuum
-components. Selecting by distant weights retains both
-cubic signals and gives clustering, with no rate asserted.
-A sufficient condition for a gap in these selected
-limits is the entropy bound in
-Corollary~\ref{arealocal:continuum}. It concerns the
-infinite-area pressure at each fixed cutoff and allows
-subextensive contributions to the logarithm of a trace.
-Theorem~\ref{flux:thm} computes a different small-box
-spectrum under a magnetic twist. Neutral electric
-projection alone leaves the periodic obstruction.
-
-\para{Further interaction tests}
-The first part studies a triangle in the doublet theory,
-a finite-difference test at general rank, a current at
-short distances and Ward identities with charged probes.
-Sections~\ref{magnetic:section} and~\ref{magtri:section}
-study how the scalar signal persists on a longer length
-scale. These arguments serve a different purpose from
-a lower bound on the spectrum.

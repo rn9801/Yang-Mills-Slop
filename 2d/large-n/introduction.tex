@@ -1,0 +1,145 @@
+\section*{Introduction}\label{sec:intro}
+\addcontentsline{toc}{section}{Introduction}
+
+In pure two-dimensional Yang--Mills theory on the plane, a simple
+Wilson loop enclosing area $A$ has large-rank value $e^{-\alpha A/2}$
+at area coupling $\alpha$.
+Inserting a dynamical Higgs field raises two questions. How much of
+this area law survives the change of gauge measure? What replaces
+the area law if we cut the loop open and contract the transport with
+a Higgs field at either end? With $U$ denoting parallel transport
+and $z$ a complex field in the fundamental representation, the two
+observables at positive mesh are
+\[
+ W_N(\ell)=\frac1N\Tr U_\ell,\qquad
+ M_N(\gamma)=\frac1N z(x)^*U_\gamma z(y),\qquad \gamma:x\to y.
+\]
+The distinction is visible even for a straight segment. It encloses
+no bounded face, yet its limiting value in the model below
+grows logarithmically at short distances and decays exponentially at
+long distances. The problem is to recover this dependence on the
+Euclidean geometry while retaining the exact calculus of planar loops.
+
+\para{The pure gauge theory}
+Wilson's lattice formulation \cite{wilson} makes the trace of a
+holonomy a basic gauge-invariant observable. In two dimensions the
+heat-kernel action has the decisive advantage that subdivision of a
+face amounts to convolution. The continuum constructions of
+Driver \cite{driver}, Gross, King and Sengupta \cite{gks}
+and Lévy \cite{levy} relate this finite graph description to
+parallel transport along paths. At large rank, independent face
+variables lead to freely independent unitary Brownian motions
+\cite{anshelevich,biane}. Lévy's planar master field
+\cite{levy-master} assigns a deterministic trace $\ph$ to each
+rectifiable loop. For a loop in general position one can compute
+the trace recursively by splitting at crossings. The equation of
+Makeenko and Migdal \cite{mm}, its two-dimensional formulation by
+Kazakov and Kostov \cite{kk}, and the rigorous treatments in
+\cite{dhk,levy-master} explain how an alternating variation of the
+four adjacent areas produces a product of two traces.
+
+\para{What changes in the presence of matter}
+In the expansion of 't~Hooft \cite{hooft}, a planar vacuum graph
+of the gauge field carries order $N^2$. A single boundary formed by
+a fundamental field lowers this order to $N$. This counting suggests
+that a fixed number of flavors should leave the leading loop law
+unchanged. It gives little information about the line, whose two
+endpoint fields already furnish a sum over $N$ colors. Even for a
+loop, a global bound of order $N L^2$ on the logarithmic cost of
+the scalar weight would fail to control the limit if the area $L^2$
+grew faster than the rank.
+
+Several constructions isolate parts of this problem. The continuum
+Abelian Higgs theory of Brydges, Fröhlich and Seiler \cite{bfs} and
+the gauge marginal estimates of Chandra and Chevyrev \cite{cc}
+address coupled fields in dimension two. On the lattice, Shen,
+Zhu and Zhu \cite{szz} obtain large-rank factorization for compact
+Higgs targets in a strong-coupling regime. Shen, Smith and Zhu
+\cite{ssz} derive lattice loop equations in which open Wilson lines
+enter the hierarchy. For ungauged vector fields, the large-$N$
+analysis of invariant Wick observables in \cite{vector} illustrates
+the role of the scalar self-interaction.
+
+Here the target is $\C^N$, the gauge group is $\SU(N)$ and the
+plaquette heat time goes to zero. We use the subtraction scheme
+of the companion draft \cite{planar}. The free diagonal $c_a$
+fixes the Wick polynomials and a separate counterterm
+$q_{N,a}=\alpha(1-N^{-2})Q_a$ compensates the magnetic energy.
+Both diverge logarithmically. Keeping the finite parts in
+\eqref{eq:cq} fixes the scale of the line. The estimates must
+hold uniformly in rank even on the smallest squares.
+
+\clearpage
+\para{The proposed limit}
+Fix $\alpha,v>0$ and take the subtraction mass
+$m\ge m_0(\alpha,v)$. Theorem~\ref{thm:main} concerns periodic
+squares of side $L$ at mesh $a$ with plaquette heat time $\alpha a^2$
+and Wick quartic coefficient $v/(2N)$. The dyadic limits
+$a\downarrow0$, $L\uparrow\infty$ and the rank limit
+$N\uparrow\infty$ can be taken at arbitrary relative rates.
+The same limiting moments result if one first selects periodic
+continuum cluster laws at each rank. Their uniqueness at fixed $N$
+is left open. For loops and endpoint-smeared lines the convergence
+is in every finite $L^p$. At prescribed, mutually distinct endpoints
+the assertion concerns Schwinger functions. The distinction matters
+because the scalar field has a divergent point variance.
+
+Write $u_\gamma$ for transport in a representation of the planar
+master field with trace $\tau$. In this representation we construct
+the renormalized magnetic Green kernel $\res_s$ at squared mass $s$.
+Subtracting the free diagonal at mass $m$ before removing the mesh
+gives a finite traced diagonal $h(s)$. Products factorize, with
+individual values for $\ell$ and for $\gamma:x\to y$, $x\ne y$,
+given by
+\[
+   \ph(\ell)=\tau(u_\ell),\qquad
+   \Lines_{s_*}(\gamma)=\tau\big(u_\gamma\res_{s_*}(y,x)\big),
+   \qquad s_*=m^2+v h(s_*).
+\]
+The root is unique in $[m^2-1,m^2+1]$. The same $h(s_*)$ is the
+limit of the normalized Wick square and the finite part of a short
+straight line in \eqref{eq:short}. The leading mass correction
+\eqref{eq:shiftasym} exhibits the dependence on $v$.
+
+The proof compares the coupled measure with two different reference
+laws. For a local gauge event $E$ in a fixed square,
+\eqref{eq:local} bounds its probability by
+$e^{C N}\Prb_{\rm pl}(E)^{1/4}$, where $\Prb_{\rm pl}$ is the pure
+planar law. On a fixed graph the probability of a fixed positive
+deviation of a normalized loop is $O(e^{-cN^2})$ under this law.
+The Gaussian estimate for a smeared line gives $O(e^{-cN})$, so the
+same comparison would be inconclusive. Choosing $s_*$ cancels the
+leading term in the bound on conditional relative entropy, reducing
+the local cost to $o(N)$ in \eqref{eq:localentropy}.
+
+\para{Geometric content}
+Both the traced line and the subtracted diagonal can be computed
+from closed loops.
+Theorem~\ref{cc:main} closes $\gamma$ by polygonal samples of a
+Brownian bridge and evaluates the resulting loops by their faces.
+At duration $t$ and $n$ steps a factor $n^{\alpha t/(4\pi)}$
+renormalizes the \emph{average} over bridges. This prescription
+requires no holonomy on an individual Brownian path. The connection
+with renormalized winding area in the Abelian theory \cite{sauzedde}
+appears in the first coefficient of the short-time expansion. At
+fixed distinct ends and large mass the leading geometry simplifies to
+a straight return chord. After division by the free Green function,
+the $s_*^{-1/4}$ coefficient for a polygon comes from segments shared
+with that chord (Theorems~\ref{thm:chord} and~\ref{thm:contact}).
+At fixed mass, Theorem~\ref{thm:straight} identifies the exponential
+decay rate of the straight line with the lower edge of a positive
+spectral measure. This rate pertains to that particular observable.
+
+\para{The local equation}
+At an isolated transverse interior crossing write the line as
+$A b C$, with $b$ the loop between visits. Theorem~\ref{thm:mm} gives
+$\cD\Lines_{s_*}(A b C)=\alpha\ph(b)\Lines_{s_*}(A C)$ for the
+localized variation in \eqref{eq:localD}. A global change of
+shape preserving face areas can change the line. The local identity
+survives because resampling a square of side $r$ away from the
+endpoints changes the closing kernel by $O(r^{1+\xi})$ in
+$L^2$ for some $\xi>0$. The change of transport contributes
+another factor $O(r)$, so the error is negligible on the $r^2$
+area scale. Theorems~\ref{thm:thin} and~\ref{thm:paths} give the
+associated jump of the first variation and the extension to
+rectifiable paths with regular transverse crossings.

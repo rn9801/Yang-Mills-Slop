@@ -26,6 +26,10 @@ independent of the auxiliaries.
 
 \subsection{A color-counting estimate}
 
+We use Gaussian Wick products and their pairing rule as in
+\cite{janson}. The point of the following count is to retain the
+dependence on both the moment order and the number of colors.
+
 Use a fixed observation square $I$ inside an enlarged square with a
 local frame. Let $R_I$ bound the frame and form constants there and
 the $r_i$ of cells meeting the enlargement. For a single unit cell
@@ -128,6 +132,11 @@ rounding up to an even integer.
 \end{proof}
 
 \subsection{Stability of the scalar tilt}
+We adapt the cutoff argument for lower tails of Wick polynomials
+in $P(\phi)_2$ theory \cite{simon}. The distinction between a cost
+of order $N$ and a cost sublinear in $N$ will enter the entropy
+estimate \eqref{eq:entropy}.
+
 For every fixed $b_0>0$ we claim
 \begin{align}
  \log\E_{\Gamma_s}\exp(-b_0 \cP)
@@ -217,7 +226,9 @@ with exponent $1/2$. For local scalar moments the same bounded
 volume case uses one copy in the tail argument below. Thus we may
 take $L/d$ a power of two at least two.
 
-Use reflections through rows and columns of sites. Given variables
+We use the chessboard estimate of reflection positivity
+\cite{rp}, in its site-reflection form for a lattice gauge theory
+\cite{os}. Reflect through rows and columns of sites. Given variables
 on a reflecting pair of opposite axes, the two halves in
 \eqref{eq:joint} are conditionally independent and have reflected
 laws. Edges along the axes and sites on them can be included in the

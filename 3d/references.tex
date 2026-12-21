@@ -1,34 +1,286 @@
+% The two papers share a bibliography source. Conditional entries keep
+% references specific to one manuscript out of the other manuscript.
+\phantomsection
 \addcontentsline{toc}{section}{References}
-\begin{thebibliography}{10}
-\bibitem{OAI}
-OpenAI, \emph{Continuum Yang--Mills theory}, manuscript received
-15 November 2026, 1,147 pages.
-\href{https://github.com/yang-mills-group/OpenAI-informal-20261115}{Archived manuscript and provenance}.
-We use Part I as the source for the block method, especially
-Sections 7--12 and 14--15. This manuscript treats four-dimensional
-theories. Its theorem does not supply the three-dimensional scalar
-estimates or the spectral bound discussed here.
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus 1pt}
+\interlinepenalty=10000
+
+\ifdefined\ProgressPaper
+\bibitem{AC}
+T.~Appelquist and J.~Carazzone,
+\href{https://doi.org/10.1103/PhysRevD.11.2856}{Infrared singularities and massive fields}.
+\emph{Phys. Rev. D} \textbf{11} (1975), 2856.
+\fi
+
+\bibitem{AL}
+P.~M. Aronow and P.~Lopatto,
+\href{https://github.com/pmaronow/3d-ym-torus/blob/93ebd0dfeb38912cd80b92804acbf34ccd40c7c4/3d-ym-torus.pdf}{The continuum limit of three-dimensional \(SU(2)\) lattice
+Yang--Mills theory on a torus}. Archived research manuscript,
+\href{https://github.com/pmaronow/3d-ym-torus/tree/93ebd0dfeb38912cd80b92804acbf34ccd40c7c4}{version 93ebd0d and provenance}.
+
+\ifdefined\ProgressPaper
+\bibitem{AW}
+P.~Austing and J.~F. Wheater,
+\href{https://doi.org/10.1088/1126-6708/2001/02/028}{The convergence of Yang--Mills integrals}.
+\emph{J. High Energy Phys.} \textbf{02} (2001), 028.
+\fi
+
 \bibitem{BA}
-T. Ba{\l}aban, Averaging operations for lattice gauge theories,
-\emph{Communications in Mathematical Physics} \textbf{98} (1985),
-17--51.
+T.~Ba{\l}aban,
+\href{https://doi.org/10.1007/BF01211042}{Averaging operations for lattice gauge theories}.
+\emph{Commun. Math. Phys.} \textbf{98} (1985), 17--51.
+
+\bibitem{BUV}
+T.~Ba{\l}aban,
+\href{https://doi.org/10.1007/BF01229380}{Ultraviolet stability of three-dimensional lattice pure gauge field theories}.
+\emph{Commun. Math. Phys.} \textbf{102} (1985), 255--275.
+
 \bibitem{BV}
-T. Ba{\l}aban, The variational problem and background fields in
-renormalization group method for lattice gauge theories,
-\emph{Communications in Mathematical Physics} \textbf{102} (1985),
-277--309.
+T.~Ba{\l}aban,
+\href{https://doi.org/10.1007/BF01229381}{The variational problem and background fields in renormalization group method for lattice gauge theories}.
+\emph{Commun. Math. Phys.} \textbf{102} (1985), 277--309.
+
+\ifdefined\ProgressPaper\else
+\bibitem{BL}
+T.~Ba{\l}aban,
+\href{https://doi.org/10.1007/BF01238433}{Large field renormalization. II. Localization, exponentiation, and bounds for the \(R\) operation}.
+\emph{Commun. Math. Phys.} \textbf{122} (1989), 355--392.
+
+\bibitem{BIJ}
+T.~Ba{\l}aban, J.~Imbrie and A.~Jaffe,
+\href{https://doi.org/10.1007/BF01206191}{Renormalization of the Higgs model: minimizers, propagators and the stability of mean field theory}.
+\emph{Commun. Math. Phys.} \textbf{97} (1985), 299--329.
+
+\bibitem{BIJcluster}
+T.~Ba{\l}aban, J.~Z. Imbrie and A.~Jaffe,
+\href{https://doi.org/10.1007/BF01225038}{Effective action and cluster properties of the abelian Higgs model}.
+\emph{Commun. Math. Phys.} \textbf{114} (1988), 257--315.
+\fi
+
+\bibitem{BIJB}
+T.~Ba{\l}aban, J.~Imbrie, A.~Jaffe and D.~Brydges,
+\href{https://doi.org/10.1016/0003-4916(84)90121-0}{The mass gap for Higgs models on a unit lattice}.
+\emph{Ann. Physics} \textbf{158} (1984), 281--319.
+
+\bibitem{Biskup}
+M.~Biskup,
+\href{https://arxiv.org/abs/math-ph/0610025v2}{Reflection positivity and phase transitions in lattice spin models}.
+In R.~Koteck\'y (ed.), \emph{Methods of Contemporary Mathematical
+Statistical Physics}, Lecture Notes in Math. \textbf{1970},
+Springer, 2009, pp.~1--86.
+
+\ifdefined\ProgressPaper\else
+\bibitem{BK}
+D.~C. Brydges and T.~Kennedy,
+\href{https://doi.org/10.1007/BF01010398}{Mayer expansions and the Hamilton--Jacobi equation}.
+\emph{J. Stat. Phys.} \textbf{48} (1987), 19--49.
+
+\bibitem{Caracciolo}
+S.~Caracciolo, G.~Curci, P.~Menotti and A.~Pelissetto,
+\href{https://doi.org/10.1016/0003-4916(90)90203-Z}{The energy-momentum tensor for lattice gauge theories}.
+\emph{Ann. Physics} \textbf{197} (1990), 119--153.
+
+\bibitem{CCHS}
+A.~Chandra, I.~Chevyrev, M.~Hairer and H.~Shen,
+\href{https://doi.org/10.1007/s00222-024-01264-2}{Stochastic quantisation of Yang--Mills--Higgs in 3D}.
+\emph{Invent. Math.} \textbf{237} (2024), 541--696.
+
+\bibitem{Chatterjee}
+S.~Chatterjee,
+\href{https://doi.org/10.2140/pmp.2026.7.339}{A scaling limit of \(SU(2)\) lattice Yang--Mills--Higgs theory}.
+\emph{Probab. Math. Phys.} \textbf{7} (2026), 339--381.
+
+\bibitem{CS}
+I.~Chevyrev and H.~Shen,
+\href{https://doi.org/10.1007/s00205-025-02163-3}{Uniqueness of gauge covariant renormalisation of stochastic 3D Yang--Mills--Higgs}.
+\emph{Arch. Ration. Mech. Anal.} \textbf{250} (2026), article~11.
+\fi
+
+\bibitem{CT}
+J.-M. Combes and L.~Thomas,
+\href{https://doi.org/10.1007/BF01646473}{Asymptotic behaviour of eigenfunctions for multiparticle Schr\"odinger operators}.
+\emph{Commun. Math. Phys.} \textbf{34} (1973), 251--270.
+
+\ifdefined\ProgressPaper
+\bibitem{Coste}
+A.~Coste, A.~Gonz\'alez-Arroyo, J.~Jurkiewicz and C.~P. Korthals Altes,
+\href{https://doi.org/10.1016/0550-3213(85)90064-1}{Zero-momentum contribution to Wilson loops in periodic boxes}.
+\emph{Nuclear Phys. B} \textbf{262} (1985), 67--94.
+\fi
+
+\bibitem{FP}
+R.~Fern\'andez and A.~Procacci,
+\href{https://doi.org/10.1007/s00220-007-0279-2}{Cluster expansion for abstract polymer models. New bounds from an old approach}.
+\emph{Commun. Math. Phys.} \textbf{274} (2007), 123--140.
+
+\ifdefined\ProgressPaper
+\bibitem{Feynman}
+R.~P. Feynman,
+\href{https://doi.org/10.1016/0550-3213(81)90005-5}{The qualitative behavior of Yang--Mills theory in \(2+1\) dimensions}.
+\emph{Nuclear Phys. B} \textbf{188} (1981), 479--512.
+\fi
+
+\bibitem{FS}
+E.~Fradkin and S.~H. Shenker,
+\href{https://doi.org/10.1103/PhysRevD.19.3682}{Phase diagrams of lattice gauge theories with Higgs fields}.
+\emph{Phys. Rev. D} \textbf{19} (1979), 3682--3697.
+
+\bibitem{FILS}
+J.~Fr\"ohlich, R.~Israel, E.~H. Lieb and B.~Simon,
+\href{https://doi.org/10.1007/BF01940327}{Phase transitions and reflection positivity. I. General theory and long range lattice models}.
+\emph{Commun. Math. Phys.} \textbf{62} (1978), 1--34.
+
+\bibitem{FMS}
+J.~Fr\"ohlich, G.~Morchio and F.~Strocchi,
+\href{https://doi.org/10.1016/0550-3213(81)90448-X}{Higgs phenomenon without symmetry breaking order parameter}.
+\emph{Nuclear Phys. B} \textbf{190} (1981), 553--582.
+
+\ifdefined\ProgressPaper\else
+\bibitem{Greenberg}
+O.~W. Greenberg,
+\href{https://doi.org/10.1016/0003-4916(61)90032-X}{Generalized free fields and models of local field theory}.
+\emph{Ann. Physics} \textbf{16} (1961), 158--176.
+\fi
+
+\ifdefined\ProgressPaper
+\bibitem{tHooft}
+G.~'t~Hooft,
+\href{https://doi.org/10.1016/0550-3213(79)90595-9}{A property of electric and magnetic flux in non-Abelian gauge theories}.
+\emph{Nuclear Phys. B} \textbf{153} (1979), 141--160.
+
+\bibitem{Kallen}
+G.~K\"all\'en, On the definition of the renormalization constants in quantum electrodynamics.
+\emph{Helv. Phys. Acta} \textbf{25} (1952), 417--434.
+
+\bibitem{KKN}
+D.~Karabali, C.~Kim and V.~P. Nair,
+\href{https://doi.org/10.1016/S0550-3213(98)00309-5}{Planar Yang--Mills theory: Hamiltonian, regulators and mass gap}.
+\emph{Nuclear Phys. B} \textbf{524} (1998), 661--694.
+\else
+\bibitem{KingI}
+C.~King,
+\href{https://doi.org/10.1007/BF01221651}{The \(U(1)\) Higgs model. I. The continuum limit}.
+\emph{Commun. Math. Phys.} \textbf{102} (1986), 649--677.
+
+\bibitem{KingII}
+C.~King,
+\href{https://doi.org/10.1007/BF01206942}{The \(U(1)\) Higgs model. II. The infinite volume limit}.
+\emph{Commun. Math. Phys.} \textbf{103} (1986), 323--349.
+\fi
+
+\bibitem{KP}
+R.~Koteck\'y and D.~Preiss,
+\href{https://doi.org/10.1007/BF01211762}{Cluster expansion for abstract polymer models}.
+\emph{Commun. Math. Phys.} \textbf{103} (1986), 491--498.
+
+\ifdefined\ProgressPaper
+\bibitem{Lehmann}
+H.~Lehmann,
+\href{https://doi.org/10.1007/BF02783624}{\"Uber Eigenschaften von Ausbreitungsfunktionen und Renormierungskonstanten quantisierter Felder}.
+\emph{Nuovo Cimento} \textbf{11} (1954), 342--357.
+\else
+\bibitem{LR}
+M.~Laine and A.~Rajantie,
+\href{https://doi.org/10.1016/S0550-3213(97)00709-8}{Lattice-continuum relations for 3d \(SU(N)\) + Higgs theories}.
+\emph{Nuclear Phys. B} \textbf{513} (1998), 471--489.
+\fi
+
+\bibitem{Luscher}
+M.~L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}.
+\emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292.
+
+\ifdefined\ProgressPaper
+\bibitem{LuscherTorus}
+M.~L\"uscher,
+\href{https://doi.org/10.1016/0550-3213(83)90436-4}{Some analytic results concerning the mass spectrum of Yang--Mills gauge theories on a torus}.
+\emph{Nuclear Phys. B} \textbf{219} (1983), 233--261.
+\fi
+
+\bibitem{MST}
+A.~Maas, R.~Sondenheimer and P.~T\"orek,
+\href{https://arxiv.org/abs/1709.07477}{On the observable spectrum of theories with a Brout--Englert--Higgs effect}.
+arXiv:1709.07477 (2017).
+
+\ifdefined\ProgressPaper
+\bibitem{MT}
+A.~Maas and P.~T\"orek,
+\href{https://arxiv.org/abs/1804.04453}{The spectrum of an \(SU(3)\) gauge theory with a fundamental Higgs field}.
+\emph{Ann. Physics} \textbf{397} (2018), 303, arXiv:1804.04453.
+\fi
+
+\bibitem{OAI}
+OpenAI, \emph{Continuum Yang--Mills theory}.
+Informal manuscript received by the Yang--Mills Group on
+15 November 2026, 1,147~pp.
+\href{https://github.com/yang-mills-group/OpenAI-informal-20261115}{Archived manuscript and provenance}.
+Part~I, \S\S7--12 and 14--15, is the source for the block
+method adapted in Paper~I.
+
 \bibitem{OS1}
-K. Osterwalder and R. Schrader, Axioms for Euclidean Green's functions,
-\emph{Communications in Mathematical Physics} \textbf{31} (1973),
-83--112.
+K.~Osterwalder and R.~Schrader,
+\href{https://doi.org/10.1007/BF01645738}{Axioms for Euclidean Green's functions}.
+\emph{Commun. Math. Phys.} \textbf{31} (1973), 83--112.
+
 \bibitem{OS2}
-K. Osterwalder and R. Schrader, Axioms for Euclidean Green's functions II,
-\emph{Communications in Mathematical Physics} \textbf{42} (1975),
-281--305.
+K.~Osterwalder and R.~Schrader,
+\href{https://doi.org/10.1007/BF01608978}{Axioms for Euclidean Green's functions II}.
+\emph{Commun. Math. Phys.} \textbf{42} (1975), 281--305.
+
 \bibitem{OSe}
-K. Osterwalder and E. Seiler, Gauge field theories on a lattice,
-\emph{Annals of Physics} \textbf{110} (1978), 440--471.
+K.~Osterwalder and E.~Seiler,
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}.
+\emph{Ann. Physics} \textbf{110} (1978), 440--471.
+
+\bibitem{PTW}
+O.~Philipsen, M.~Teper and H.~Wittig,
+\href{https://arxiv.org/abs/hep-lat/9602006}{On the mass spectrum of the \(SU(2)\) Higgs model in \(2+1\) dimensions}.
+\emph{Nuclear Phys. B} \textbf{469} (1996), 445, arXiv:hep-lat/9602006.
+
+\ifdefined\ProgressPaper
+\bibitem{Procesi}
+C.~Procesi,
+\href{https://doi.org/10.1016/0001-8708(76)90027-X}{The invariant theory of \(n\times n\) matrices}.
+\emph{Adv. Math.} \textbf{19} (1976), 306--381.
+
+\bibitem{Teper}
+M.~J. Teper,
+\href{https://doi.org/10.1103/PhysRevD.59.014512}{\(SU(N)\) gauge theories in \(2+1\) dimensions}.
+\emph{Phys. Rev. D} \textbf{59} (1999), 014512.
+\else
+\bibitem{SZZ}
+H.~Shen, R.~Zhu and X.~Zhu,
+\href{https://doi.org/10.1007/s00220-025-05528-7}{Langevin dynamics of lattice Yang--Mills--Higgs and applications}.
+\emph{Commun. Math. Phys.} \textbf{407} (2026), Paper No.~27,
+\href{https://arxiv.org/abs/2401.13299}{arXiv:2401.13299}.
+\fi
+
+\bibitem{Wick}
+G.~C. Wick,
+\href{https://doi.org/10.1103/PhysRev.80.268}{The evaluation of the collision matrix}.
+\emph{Phys. Rev.} \textbf{80} (1950), 268--272.
+
 \bibitem{Wilson}
-K. G. Wilson, Confinement of quarks,
-\emph{Physical Review D} \textbf{10} (1974), 2445--2459.
+K.~G. Wilson,
+\href{https://doi.org/10.1103/PhysRevD.10.2445}{Confinement of quarks}.
+\emph{Phys. Rev. D} \textbf{10} (1974), 2445--2459.
+
+\bibitem{ASI}
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM3/YM3_I.pdf}{Scalar fields from three-dimensional lattice Yang--Mills theory}.
+Working manuscript YM3~I, Alp\"oge--Sussman project,
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/tree/3932084a9b82fc79466b4a2faad9ec032b637445}{version 3932084 and provenance}.
+
+\ifdefined\ProgressPaper
+\bibitem{ASII}
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM3/YM3_II.pdf}{Curvature observables, dynamics, and conditional confinement in three-dimensional lattice Yang--Mills theory}.
+Working manuscript YM3~II, Alp\"oge--Sussman project,
+\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/tree/3932084a9b82fc79466b4a2faad9ec032b637445}{version 3932084 and provenance}.
+
+\bibitem{Yngvason}
+J.~Yngvason, On the decomposition of Wightman functionals in the Euclidean framework.
+\emph{Rep. Math. Phys.} \textbf{13} (1978), 101--115.
+\fi
 \end{thebibliography}
+\endgroup

@@ -1,60 +1,221 @@
+\thispagestyle{empty}
 \begin{center}
 {\LARGE\bfseries\color{ink}An interacting planar scaling limit for\\[4pt]
 Yang--Mills theory with one Higgs field\par}
 \vspace{6pt}
 {\large\color{accent}A proposed construction and mass-gap proof in the large-mass regime\par}
 \end{center}
-\medskip
-\textbf{Status.} This research draft has yet to undergo independent review. The claim below concerns a specific counterterm
-prescription, sequence of cutoffs and algebra of physical observations.
-All field-strength and scalar self-couplings in physical units remain
-strictly positive. Only the mass parameter is required to be sufficiently
-large compared with the interaction scales.
+\begingroup
+\small
+\para{Abstract}
+We study two-dimensional $SU(N)$ Yang--Mills theory with one fundamental
+complex scalar and a positive quartic coupling. For each fixed $N\ge2$
+we propose a construction of the infinite-volume continuum law at
+large subtraction mass, with the physical gauge and quartic couplings
+held fixed. A local gauge separates a transverse Gaussian field from
+a bounded remainder. After a cancellation in the scalar determinant,
+we estimate mixed derivatives of the integrated scalar weight and
+obtain a cluster expansion in cells of fixed physical size. The
+proposed limit agrees for heat-kernel and Wilson plaquette densities.
+We use conditional translations of the scalar to test both interactions
+and reflection positivity to infer a spectral gap for the physical
+observables. The argument is a research draft awaiting independent review.
+\par\endgroup
 
-\para{Proposed theorem}
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+For a simple planar loop enclosing area $A$, pure Yang--Mills theory
+assigns the holonomy a group heat kernel at time $g_{\rm ph}^2 A$
+in our convention \cite{Driver,GKS}. What remains of this description
+when a charged scalar can propagate across the loop? Even a Gaussian
+scalar changes the distribution of the links through a determinant
+that depends on closed walks of all lengths. A quartic potential leaves
+a further integral over the scalar. The problem is to control both
+effects as the mesh vanishes and to retain enough uniformity in the
+size of the region to resolve correlations at large distances.
+
+\para{Proposed main result}
 Fix $N\ge2$, one Higgs field in $\C^N$ in the fundamental representation
-of $SU(N)$, and arbitrary $g_{\rm ph},\lambda_{\rm ph}>0$.
-There is a reference length $\ell$ and a finite threshold for the
-subtraction mass $m_{\rm ph}$. Above that threshold take the lattice
-action of Section~\ref{sec:setting} with the group and unit conventions
-of Section~\ref{sec:su}. Either the heat-kernel gauge density or
-the Wilson density \eqref{eq:WilsonN} can be used. Take the
-thermodynamic limit first and then physical mesh $\ell\,2^{-n}$
-tending to zero. The argument gives the following conclusions.
-\begin{enumerate}[label=\arabic*.]
-\item The physical local measurements of Section~\ref{sec:physical}
-have a common plane limit. They include based holonomies, smeared
-fields transported to a common frame and restricted to color
-singlets, and renormalized local squares.
-\item The conditional Higgs law has a quartic translation response
-\eqref{eq:fourth}, and an antisymmetric second variation
-\eqref{eq:gaugedetection} detects the gauge connection.
+of $SU(N)$, and $g_{\rm ph},\lambda_{\rm ph}>0$. There is a reference
+length $\ell>0$ and a finite threshold for the subtraction mass
+$m_{\rm ph}$ such that the following assertions hold above the threshold.
+Use the action \eqref{eq:model} with the conventions of
+Section~\ref{sec:su}, taking either the heat kernel or
+\eqref{eq:WilsonN} at time $g_{\rm ph}^2(\ell a)^2$.
+First let the number of cells along each side of a periodic square
+tend to infinity through even integers. Then take the physical mesh
+$\ell a=\ell\,2^{-n}$ to zero.
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+\item The physical tests of Section~\ref{sec:physical} have a common
+joint limit on the plane. They include color invariants of based loop
+holonomies and smeared Higgs fields transported to a common root along
+rectilinear paths, and integrals of the Wick square over regions or
+interior coordinate segments.
+\item Given the rooted gauge data, the conditional Higgs law has the
+quartic translation response \eqref{eq:fourth}. Its antisymmetric mixed
+variation \eqref{eq:gaugedetection} determines the connection in the
+local frame.
 \item Connected correlations of the generating tests decay exponentially
-in physical distance. Time reflection reconstructs a nontrivial
-vacuum Hilbert space with a unique zero-energy vector up to multiples
-and spectrum on its orthogonal complement bounded below by a
-strictly positive number $\tau/\ell$.
+at a common positive rate. Time reflection reconstructs a Hilbert space
+with a unique vacuum up to multiples and a nonzero orthogonal complement
+on which the Hamiltonian is bounded below by $\tau/\ell>0$.
 \end{enumerate}
 
-\para{Scope}
-This is an existence and lower-bound argument. It supplies neither
-an exact particle mass nor a gap for every choice of renormalized
-quadratic term. A Mexican hat at the bare level does not prescribe
-that term. The proof uses $SU(N)$ and makes no claim for $U(N)$.
-The argument through Section~\ref{sec:su} uses only the coordinate
-symmetries of the square lattice for reconstruction.
+For example, fix a root $o$, a loop $\gamma$ based at $o$, a rectilinear
+path pattern carrying $x$ to $o$, and a smooth compactly supported test $f$.
+The quantities
+\[
+ W_\gamma=N^{-1}\Rea\tr U_\gamma,\qquad
+ \Phi_o(f)=\int f(x)P_{o,x}\phi(x)\,\dd x
+\]
+illustrate the role of the root. The trace is invariant. The second
+quantity transforms as a single vector at $o$, so one may take a
+bounded Fourier function of several such vectors and average over their
+common color rotation. No pointwise Higgs field is required.
 
-\para{Guide}
-Sections~\ref{sec:gauge}--\ref{sec:det} address the ultraviolet problem.
-The main estimates to check are the centered determinant bound and
-the mixed derivative estimate in Section~\ref{sec:mixed}. The latter
-permits the expansion in Sections~\ref{sec:activity}--\ref{sec:thermo}
-without a higher moment of the full unintegrated link weight.
-Sections~\ref{sec:physical}--\ref{sec:interact} identify the physical
-gap and test nontriviality. The last two steps of the main argument
-are the Wilson comparison and the extension from $SU(2)$ to $SU(N)$.
-Appendices~\ref{app:grid}--\ref{app:axes} give a further argument
-for matching counterterms, removing the dyadic restriction and
-comparing rotated probes. The main dyadic statement can be read
-independently of this extension.
+\clearpage
+\subsection*{Parameters and scope}
+The subtraction prescription is part of the statement. Write
+$g=\ell g_{\rm ph}$, $\lambda=\ell^2\lambda_{\rm ph}$ and
+$m=\ell m_{\rm ph}$. The free scalar variance $c_a$ fixes the Wick
+ordering. The second subtraction $q_a$ in \eqref{eq:q} is a sum over
+nonconstant Neumann modes of the reference square. In the fundamental
+representation the two divergences in cell units are
+\[
+ c_a=\frac{1}{2\pi}\log(1/a)+O_m(1),\qquad
+ q_a=\frac{c_Ng^2}{2\pi}\log(1/a)+O_{g,N}(1),
+ \qquad c_N=\frac{2(N^2-1)}{N}.
+\]
+The choice of $\ell$ fixes a finite part of $q_a/\ell^2$ in physical
+units. The bare radial potential consequently has a minimum at positive
+radius on sufficiently fine lattices, even in the large-mass regime.
+Its shape alone does not determine the renormalized mass. The claim gives
+a lower bound on the physical gap for this prescription, with no assertion
+about its exact value, smaller subtraction masses, uniformity in $N$, or
+the group $U(N)$.
+
+\subsection*{Relation to earlier work}
+\para{Two-dimensional gauge fields}
+Wilson's lattice formulation \cite{Wilson} has an especially explicit
+continuum interpretation in two dimensions. Gross, King and Sengupta
+\cite{GKS} and Driver \cite{Driver} constructed planar parallel transport
+probabilistically. Driver proved lattice convergence for loop expectations.
+The surface theory of L\'evy \cite{Levy} gives a consistent family of
+holonomy laws on graphs. We use the heat-kernel refinement property of
+this family for the pure gauge reference measure. Conditional independence
+of the refinements ends when one integrates the scalar across cell boundaries.
+
+There is also a description in terms of random distributional connections.
+Chevyrev \cite{Chevyrev} treated the two-dimensional torus.
+Chandra, Chevyrev, Hairer and Shen \cite{CCHS2} constructed a Langevin
+dynamic on gauge orbits, and Chevyrev and Shen \cite{CS} proved invariance
+and universality results for the pure gauge measure. A recent preprint
+of Chevyrev, Klose and Mohamed \cite{CKM} studies Coulomb gauge on the
+square by elliptic methods. Our application requires estimates conditional
+on arbitrary coarse boundary transports, coupled across successive meshes.
+The local construction of Section~\ref{sec:gauge} supplies these estimates
+directly from the heat-kernel bridges.
+
+\para{Coupled fields}
+Brydges, Fr\"ohlich and Seiler developed lattice inequalities and removed
+the cutoffs for the two-dimensional Abelian Higgs model
+\cite{BFS1,BFS2,BFS3}. King treated the continuum and infinite-volume
+limits of the $U(1)$ model \cite{King1,King2}. Ba{\l}aban, Imbrie and Jaffe
+studied its effective action and clustering \cite{BIJ}.
+More recent approaches include the analysis of the Abelian gauge marginal
+by Chandra and Chevyrev \cite{CC} and Sauzedde's study of the Brownian
+area in the Abelian Symanzik representation \cite{Sauzedde}. For $SU(N)$
+the holonomies in a cell need not commute. The refinement argument
+must preserve their ordered products while isolating the Gaussian part
+responsible for $q_a$.
+
+Shen, Zhu and Zhu \cite{SZZ} obtained exponential decay for lattice
+Yang--Mills--Higgs models at small inverse gauge coupling and suitable
+Higgs parameters. Here individual plaquette laws concentrate at the
+identity as the mesh decreases. The small gauge parameter in the
+expansion comes from mixing on a \emph{fixed physical square}.
+Chatterjee's $SU(2)$ scaling limit \cite{Chatterjee} yields Gaussian
+Proca fields in a regime with diverging fixed Higgs length. Our scalar
+has a fluctuating radius, and the translation test measures the surviving
+quartic term. The spectral question also depends on the choice of time.
+Stochastic quantization, as in the three-dimensional gauge--Higgs
+dynamics of \cite{CCHS3}, evolves fields in an auxiliary time. The
+Hamiltonian here generates translations in a coordinate of the
+Euclidean plane after reflection reconstruction \cite{OS1,OS2}.
+
+\clearpage
+\subsection*{Outline of the proof}
+\para{Local gauge and renormalization}
+We give the details for $SU(2)$ and isolate the changes for $SU(N)$
+in Section~\ref{sec:su}. Integrating the fine links of the pure gauge
+measure leaves one heat kernel $p_{g^2}$ per unit square. Given
+the unit edges, we couple the four-child subdivision of each face
+to Gaussian increments of fixed sum. After
+a gauge change, Proposition~\ref{prop:gauge} writes the scaled link
+logarithm as $T_a+R_a$. The transverse Gaussian $T_a$ produces the
+Neumann subtraction. The remainder is bounded with a stretched
+exponential tail and has summable increments \eqref{eq:Rscale}.
+Sections~\ref{sec:free}--\ref{sec:local} use this separation to
+estimate the linear and renormalized quadratic perturbations of
+the free scalar form.
+
+\para{Two estimates for the scalar integral}
+The two traces in \eqref{eq:ward} are individually singular. Their
+combination annihilates gradients by gauge invariance. This gives
+a multiplier bound vanishing at low momentum, which permits centering
+the quadratic vacuum term. A temporary positive shift controls the
+inverse in large fields and is compensated in the remaining scalar
+integral. Proposition~\ref{prop:det} then bounds the logarithm of
+the centered Gaussian factor from above by
+$C\sum_{i\in I}(1+\log r_i)^2$, where $I$ is the set of active
+cells and $r_i$ measures the size of the local gauge inputs.
+
+For the second estimate, let $t_i\in[0,1]$ turn on the interaction
+in cell $i$. For the integrated weight $Z(t)$ without insertions
+and any $S\subset I$, Proposition~\ref{prop:mixed} gives
+\[
+ \left|\Big(\prod_{i\in S}\partial_{t_i}\Big) Z(t)\right|
+ \le C\exp\!\left(C\sum_{i\in I}(1+\log r_i)^2\right)
+       \prod_{i\in S} \big(C m^{-\zeta} r_i^C\big).
+\]
+Gaussian transport \eqref{eq:transport} moves derivatives onto the
+residual Wick polynomial. The gain $m^{-\zeta}$ per distinct cell
+survives the gauge average by \eqref{eq:integrable}, with no factorial
+in $|S|$. This avoids a higher-moment assumption on the full link weight.
+
+\para{From finite regions to a gap}
+Analytic interpolation of the free covariance between separated
+regions gives the tree bound \eqref{eq:tree-weight}. The resulting
+smallness condition involves
+\[
+ \epsilon_{\mathrm{cell}}
+   = C_0\sup_{U\in SU(N)}|p_{g^2}(U)-1|+C(g,\lambda)m^{-\zeta}.
+\]
+First choose $\ell$ to make the heat kernel nearly constant, then
+increase $m_{\rm ph}$ at that fixed length. Exponential summability
+and convergence of individual activities yield Theorem~\ref{thm:cluster}.
+Site reflection in the original variables and density of the physical
+tests turn \eqref{eq:cluster} into \eqref{eq:gap}.
+
+\para{Testing the limiting law}
+For a smooth interior shift $th$, Proposition~\ref{prop:shift} gives
+a log density ratio with fourth derivative $-24\lambda\int |h|^4$.
+Interchanging the scalar profiles in a mixed second derivative cancels
+the multiplication terms and isolates the first-order covariant term.
+Conditioning further on the complementary field gives a one-dimensional
+law whose third and fourth cumulants cannot both vanish
+(Corollary~\ref{cor:linecumulant}). This last test concerns conditional
+moments. The shift identity also forces positive variance for a
+line integral of the Wick square on the reflection plane, ensuring
+that the reconstructed space contains excitations.
+
+\para{Comparison of cutoffs}
+Section~\ref{sec:wilson} compares Wilson and heat-kernel weights cell by
+cell. The truncated likelihood ratios converge in every finite $L^p$,
+and the exceptional mass in \eqref{eq:Y} absorbs the loss in the scalar
+estimates on the remaining cells. Only coordinate symmetries enter the preceding reconstruction.
+Appendices~\ref{app:grid}--\ref{app:axes} give a separate argument for
+arbitrary spacings and Euclidean covariance of the indicated probes,
+with the matched finite subtraction \eqref{eq:matched} and a possibly
+larger mass threshold.
 \clearpage
