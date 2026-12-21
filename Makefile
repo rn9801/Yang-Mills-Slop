@@ -4,10 +4,14 @@ PYTHON ?= python3
 export OPENBLAS_NUM_THREADS = 1
 export OMP_NUM_THREADS = 1
 
-.PHONY: all papers planar large-n weak three core progress guide check check-papers check-planar check-large-n check-three
-all: papers weak guide
-papers: planar large-n three
+PURE_TARGETS = determinant gapless weak-scales phases
+.PHONY: all papers planar large-n weak three core progress pure $(PURE_TARGETS) guide
+.PHONY: check check-papers check-planar check-large-n check-three check-pure
+
+all: guide
+papers: planar large-n weak three pure
 three: core progress
+pure: $(PURE_TARGETS)
 
 planar:
 	mkdir -p .build/planar docs
@@ -34,12 +38,22 @@ progress: core
 	cd 3d && $(LATEXMK) $(LATEX_FLAGS) -outdir=../.build/three progress.tex
 	cp .build/three/progress.pdf docs/higher-rank-mass-gap.pdf
 
+# Appendix C is an input of determinant-Wilson.tex, with no separate PDF.
+determinant: STEM = determinant-Wilson
+gapless: STEM = unitary-gaplessness
+weak-scales: STEM = SU-N-weak-coupling-note
+phases: STEM = SU-N-phase-transitions
+$(PURE_TARGETS):
+	mkdir -p .build/$(STEM) docs
+	cd pure-gauge && $(LATEXMK) $(LATEX_FLAGS) -outdir=../.build/$(STEM) $(STEM).tex
+	cp .build/$(STEM)/$(STEM).pdf docs/$(STEM).pdf
+
 guide: papers
 	mkdir -p .build/guide docs
 	cd guide && $(LATEXMK) $(LATEX_FLAGS) -outdir=../.build/guide main.tex
 	cp .build/guide/main.pdf docs/proof-guide.pdf
 
-check: check-planar check-large-n check-three
+check: check-planar check-large-n check-three check-pure
 
 check-papers: guide
 	$(PYTHON) -B guide/check_papers.py
@@ -52,3 +66,7 @@ check-large-n:
 
 check-three:
 	$(PYTHON) -B 3d/checks/run.py
+
+check-pure:
+	$(PYTHON) -B pure-gauge/checks.py
+	$(PYTHON) -B pure-gauge/check_block.py

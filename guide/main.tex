@@ -6,19 +6,26 @@
 \definecolor{teal}{HTML}{00675E}
 \definecolor{mist}{HTML}{E9F4F2}
 \definecolor{rust}{HTML}{8F361B}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{xr-hyper}
-\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={One fundamental Higgs field -- guide to the proposed continuum results}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Yang--Mills theory and Higgs fields -- guide to the arguments}]{hyperref}
+\externaldocument[rank-][nocite]{../.build/large-n/main}
+\externaldocument[det-][nocite]{../.build/determinant-Wilson/determinant-Wilson}
+\externaldocument[slab-][nocite]{../.build/unitary-gaplessness/unitary-gaplessness}
+\externaldocument[scales-][nocite]{../.build/SU-N-weak-coupling-note/SU-N-weak-coupling-note}
+\externaldocument[phase-][nocite]{../.build/SU-N-phase-transitions/SU-N-phase-transitions}
 \externaldocument[plane-][nocite]{../.build/planar/main}
 \externaldocument[core-][nocite]{../.build/three/main}
 \externaldocument[work-][nocite]{../.build/three/progress}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Yang--Mills theory with one fundamental Higgs field}
-\fancyhead[R]{\small\sffamily\color{teal}Guide to the drafts}
+\fancyhead[L]{\small\sffamily\color{ink}Yang--Mills theory and Higgs fields}
+\fancyhead[R]{\small\sffamily\color{teal}Guide to the arguments}
 \fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft \quad / \quad December 2026}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \linespread{1.06}\setlength{\parindent}{0pt}\setlength{\parskip}{5.8pt}
 \setlength{\emergencystretch}{2em}
-\newcommand{\topic}[2]{\pdfbookmark[1]{#1}{#2}{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{6pt}}
+\newcommand{\topic}[2]{\phantomsection\label{guide:#2}\pdfbookmark[1]{#1}{#2}{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{6pt}}
 \newcommand{\subt}[1]{\par\vspace{6pt}{\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
 \newcommand{\block}[1]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par}
 \newcommand{\source}[2]{\href{https://github.com/rn9801/Yang-Mills-Workspace/blob/main/#1}{#2}}
@@ -31,8 +38,14 @@
 \newcommand{\gp}{g_{\rm ph}^2}
 \newcommand{\la}{\lambda_{\rm ph}}
 \newcommand{\mg}{m_{\rm gap}}
+\newcommand{\rank}[2]{\source{2d/large-n/#1.tex}{#2}}
+\newcommand{\pure}[2]{\source{pure-gauge/#1.tex}{#2}}
+\newcommand{\gotoTopic}[2]{\hyperref[guide:#1]{#2}}
+\newcommand{\folio}[1]{\hyperref[guide:#1]{\pageref*{guide:#1}}}
 \begin{document}
-\topic{Which mass gaps are covered?}{scope}
+\input{overview}
+\clearpage
+\topic{Physical gaps at fixed rank}{scope}
 
 There is one field \(h\in\C^N\) in the fundamental representation of
 \(SU(N)\). Both physical interaction strengths stay strictly positive
@@ -71,7 +84,7 @@ forces its analytic quadratic kernel to vanish at zero momentum.
 This does not decide the spectrum of gauge-invariant states.
 
 \subt{How to use this guide}
-The three manuscripts are the \source{docs/planar-higgs.pdf}{planar
+The three papers compared here are the \source{docs/planar-higgs.pdf}{planar
 theory}, \source{docs/three-dimensional-higgs.pdf}{3D Paper I} on
 continuum limits and the doublet gap, and
 \source{docs/higher-rank-mass-gap.pdf}{3D Paper II} on higher rank.
@@ -131,6 +144,8 @@ also detects the gauge connection. Conditioning further on the
 complementary scalar field, \two{interaction}{Corollary~\ref*{plane-cor:linecumulant}}
 shows that the third and fourth cumulants of a linear Higgs
 measurement cannot both vanish.
+\clearpage
+\input{large-rank}
 \clearpage
 \topic{Three dimensions and the cutoff limit}{three}
 Write \(q=N\) in the general-rank chapters. Fix \(\gp,\la>0\)
@@ -304,7 +319,7 @@ The difficulty is controlling the growth when the spatial directions
 are also doubled.
 
 The \three{sun_pressure}{transfer argument} starts with the doubling
-method of \href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/tree/main/YM3}{Alp\"oge and Sussman}.
+method of \href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM3/YM3_II.pdf}{Alp\"oge and Sussman}.
 The \three{sun_skew}{half-period shifts} and
 \three{sun_half}{rotated trace bounds} improve the sufficient threshold.
 The \three{sun_heavy}{massive-field comparison} transfers a sufficiently
@@ -331,4 +346,6 @@ mass moment} for the current permits a continuous tail down to zero.
 The \source{3d/checks/README.md}{finite checks} test algebra, weights
 and selected inequalities. They do not evaluate the continuum ratio
 or validate the uniform estimates used to remove the cutoff.
+\clearpage
+\input{pure}
 \end{document}

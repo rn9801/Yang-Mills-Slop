@@ -1,0 +1,74 @@
+\topic{Loops and lines at large rank}{rank}
+The \source{docs/planar-large-n.pdf}{large-\(N\) manuscript}
+takes the mesh to zero and the volume and rank to infinity at
+arbitrary relative rates on the specified dyadic grids. In the
+\rank{model}{heat-kernel model} with metric \(-N\Tr(XY)\), keep
+area coupling \(\alpha>0\) and quartic parameter \(v>0\) fixed.
+The Wick coefficient is \(v/(2N)\). The subtraction mass must be
+sufficiently large independently of \(N\).
+
+\subt{What survives the limit}
+A normalized trace on a closed path \(\ell\) has the pure planar
+value \(\Phi(\ell)\). A simple loop of area \(A\) gives
+\(e^{-\alpha A/2}\). Its double traversal gives
+\((1-\alpha A)e^{-\alpha A}\). The \rank{polygons}{face calculation}
+extends to polygons with overlaps. The proof compares local
+\rank{master}{gauge concentration} at speed \(N^2\) with the
+\rank{tilt}{cost of one fundamental field} at speed \(N\).
+
+A \rank{lines}{line} \(\gamma\) from \(x\) to \(y\) carries
+\(z(x)^*U_\gamma z(y)/N\). Both endpoints of the random observable
+are tested. For \(x\ne y\), close the line by a polygonal Brownian
+bridge \(b^{(n)}\) of duration \(t\), with generator \(\Delta\).
+The \rank{circles}{bridge formula, Theorem~\ref*{rank-cc:main}},
+gives the limiting kernel at \(s=s_*=m^2+v h(s_*)\) in the form
+\[
+ \mathsf L_s(\gamma)=
+ \int_0^\infty \frac{e^{-st-|x-y|^2/(4t)+\alpha t c_{\rm pol}}}{4\pi t}
+ \lim_{n\to\infty}(n/t)^{\alpha t/(4\pi)}
+ \mathbb E^t_{y,x}\Phi(\gamma b^{(n)})\,\dd t .
+\]
+The renormalization multiplies the mean. The subtracted diagonal
+determines \(h\).
+
+\subt{A local Makeenko--Migdal equation}
+At a transverse double point let \(b\) be the segment between visits.
+For the alternating local area derivative in
+\rank{crossing}{Section~\ref*{rank-sec:crossing}}, with endpoints fixed,
+\[
+ \mathcal D\Phi(A b C)=\alpha\Phi(b)\Phi(AC),\qquad
+ \mathcal D\mathsf L_s(A b C)=\alpha\Phi(b)\mathsf L_s(AC).
+\]
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.88cm,font=\small,>=Latex]
+  \fill[mist] (0,0) rectangle (1.23,.89);
+  \fill[mist] (0,0) rectangle (-1.23,-.89);
+  \draw[ink!35] (-1.23,-.89) rectangle (1.23,.89);
+  \draw[ink!45,dashed] (-1.23,0)--(1.23,0);
+  \draw[ink,thick,->] (-1.42,0)--(-.98,0)--(-.65,.18)--(-.32,0)
+   --(.32,0)--(.65,-.18)--(.98,0)--(1.42,0);
+  \draw[ink,thick,->] (0,-1.03)--(0,1.03);
+  \node[teal] at (.65,.49) {\(+u\)};
+  \node[rust] at (-.65,.55) {\(-u\)};
+  \node[teal] at (-.65,-.49) {\(+u\)};
+  \node[rust] at (.65,-.55) {\(-u\)};
+  \node[right,text width=4.7cm,align=left,ink] at (1.68,0)
+    {Perturb two opposite arcs. The four sectors change area in alternating
+    order.};
+  \begin{scope}[xshift=8.9cm]
+    \draw[ink,very thick,->] (-1.18,0) node[left]{\(A\)}--(-.18,0);
+    \draw[ink,very thick,->] (0,0)--(0,.85) node[above]{\(C\)};
+    \draw[teal,very thick] (0,0)--(.75,0) arc[start angle=90,end angle=-90,radius=.46]--(.46,-.92) arc[start angle=-90,end angle=-180,radius=.46]--(0,0);
+    \fill[ink] (0,0) circle[radius=.05];
+    \node[teal] at (.72,-.48) {\(b\)};
+    \draw[teal,very thick,->] (.24,0)--(.69,0);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+The \source{2d/large-n/README.md}{worked examples} show how the
+cut at the crossing produces one closed loop and a remaining line.
+
+\block{The \source{docs/weak-higgs.pdf}{archived Gaussian note}
+takes a different limit at fixed rank. The preferred radius
+diverges and both couplings vanish. Its mass parameters belong
+to the resulting Gaussian theory.}

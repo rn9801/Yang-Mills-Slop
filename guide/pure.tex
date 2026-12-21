@@ -1,0 +1,129 @@
+\topic{Two uses of the determinant}{unitary}
+
+On the four-dimensional lattice the weight of a face with holonomy
+\(P_p\in U(N)\) is \(\exp(N\beta\,\operatorname{Re}\Tr P_p)\).
+Writing \(P_p=zV\) with \(V\in SU(N)\) leaves \(z\) coupled to \(V\)
+through the trace. The following two tests use the full Wilson law.
+
+\subt{External determinant charges}
+The \source{docs/determinant-Wilson.pdf}{loop paper},
+\pure{determinant-Wilson}{Theorem~\ref*{det-thm:main}},
+concerns \(W=\mathbb E\det U_{\partial R}\) for coordinate rectangles
+of area \(A\) and perimeter \(P\). At strong coupling it gives
+\(-\log W\) comparable to \(A\) in every translation-invariant
+Gibbs state. At sufficiently weak coupling it proposes
+\[
+ \frac{P}{96\beta}\ \le\ -\log W\ \le\ C_N\frac{P}{\beta}
+\]
+in a selected symmetric state. A spatial flow spreads the
+two endpoint charges, giving a one-step estimate independent of
+their separation. Two diagonal reflections remove the added phases.
+Appendix~\ref*{det-sec:diagonal} takes a thermodynamic limit before
+turning off an auxiliary interaction. That order of limits is
+part of the state construction.
+
+\subt{The shared geometric fact}
+For six good faces of a cube the transported face matrices form
+a loop of length at most \(6\pi/4<2\pi\). The unpublished short-loop
+argument in \pure{unitary-trace-lemma}{Appendix~\ref*{det-sec:short},
+Lemma~\ref*{det-lem:short}} shows that its total lifted phase is zero.
+This locates every defect next to a bad face without a loss in rank.
+At equality a single rank-one rotation can wind once.
+
+\subt{A local spectral test}
+The \source{docs/unitary-gaplessness.pdf}{two-slab note} starts with
+the noncompact Maxwell field. Two slabs agree on a growing box,
+but closedness and a Ward identity force their responses at the
+origin to differ. Absolute summability is impossible by
+\pure{unitary-gaplessness}{Proposition~\ref*{slab-prop:maxwell-long-range}}.
+For a summable Maxwell kernel \(K\) the two tests would give
+\begin{center}
+\begin{tikzpicture}[x=.37cm,y=.37cm,font=\small,>=Latex]
+  \foreach \shift in {0,20}{
+    \begin{scope}[xshift=\shift*.37cm]
+      \fill[mist] (-1.5,-1.5) rectangle (1.5,1.5);
+      \foreach \x in {-4,...,4}
+        \foreach \y in {-2,...,2}{
+           \fill[ink!32] (\x,\y) circle[radius=.045];
+           \pgfmathtruncatemacro{\included}{(\shift==0 && abs(\x)<2) || (\shift>0 && abs(\y)<2)}
+           \ifnum\included=1
+             \draw[teal,line width=.52pt,-{Latex[length=1.05mm]}] (\x,\y-.36)--(\x,\y+.36);
+           \fi
+        }
+      \ifnum\shift=0
+        \foreach \x in {-1.5,1.5}\draw[ink!62] (\x,-2.55)--(\x,2.55);
+        \node[right,ink] at (4.7,0) {\(\beta(Kf)_{12}(0)=1\)};
+      \else
+        \foreach \y in {-1.5,1.5}\draw[ink!62] (-4.5,\y)--(4.5,\y);
+        \node[right,ink] at (4.7,0) {\(\beta(Kg)_{12}(0)=0\)};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+The fields agree in the shaded square, which can grow arbitrarily
+large. In the compact case one fills dual currents, averages the
+logarithm cuts and removes the full static component in each direction.
+
+\block{In every periodic limit considered there, for \(\beta\ge10^4\)
+some component of \(\operatorname{Im}\Tr P_p\) detects arbitrarily low
+positive energies. This statement concerns the full \(U(N)\) theory
+at fixed spacing. It leaves the traceless sector open.}
+
+\clearpage
+\topic{Weak coupling and fixed coupling}{special}
+For pure \(SU(N)\) the action per face is
+\(t^{-2}(N-\operatorname{Re}\Tr P_p)\), with \(t=\sqrt{N/\beta}\).
+Keep the rank and spacing fixed. How large a rectangle or time
+interval can one control at a given \(t>0\)?
+
+\subt{Growing scales as the bare coupling decreases}
+The \source{docs/SU-N-weak-coupling-note.pdf}{weak-coupling note}
+starts with a periodic thermodynamic limit for each \(t\).
+\pure{SU-N-weak-coupling-note}{Theorem~\ref*{scales-thm:Mass-meso}}
+gives \(m_{\rm phys}\le C_{d,N}t^{2/(d+3)}\) in \(d\ge3\).
+For fundamental rectangles of area \(A=RT\) and perimeter \(P\),
+in \(d\ge4\) it gives
+\[
+ e^{-C t^2(P+t^{1/6}A)}\le w_t(R,T)\le e^{-c t^2 P}.
+\]
+For \(R\le t^{-1/6}\) the extra term is at most \(T\), even if
+\(T\) is arbitrarily large. At fixed \(t\), when both sides grow,
+it can dominate the perimeter. In the
+\pure{SU-N-weak-coupling-note}{static potential,
+Theorem~\ref*{scales-thm:stat}}, the long-time limit is taken at
+fixed separation before \(t\) tends to zero. For representation
+\(\pi\) with Hilbert--Schmidt Casimir \(C_\pi\) this yields
+\[
+ \lim_{t\downarrow0}t^{-2}\lim_{T\to\infty}
+ \frac{-\log w_{\pi,t}(R,T)}{T}
+ = C_\pi \int_{[-\pi,\pi]^{d-1}}
+ \frac{1-\cos(Rk_1)}{\sum_{j=1}^{d-1}4\sin^2(k_j/2)}
+ \frac{\dd^{d-1}k}{(2\pi)^{d-1}}.
+\]
+At \(R=1\) symmetry gives \(C_\pi/[2(d-1)]\). A
+\source{pure-gauge/checks.py}{finite check} compares a discrete
+momentum sum with an independent Poisson solve.
+
+\block{These bounds permit a small positive gap and a positive
+string tension at every fixed \(t>0\). The zero-gap criterion
+in Proposition~\ref*{scales-prop:Mass-gap} assumes uniform control
+of an iteration through arbitrarily many scales.}
+
+\subt{The proposed iteration in dimension five and higher}
+The \source{docs/SU-N-phase-transitions.pdf}{phase manuscript}
+addresses the fixed-coupling problem. Under a change of scale
+by \(L\) the leading fluctuation size gains a factor \(L^{2-d/2}\).
+The key step to review is
+\pure{SU-N-phase-transitions}{Proposition~\ref*{phase-prop:iteration}}.
+The large-field terms and the quadratic response must stay within
+the required bounds independently of how many steps follow.
+
+Sections~\ref*{phase-sec:tags}--\ref*{phase-sec:Mass} treat local
+insertions, Wilson loops and the two-distance spectral test. The
+weak-phase claim concerns a zero gap and perimeter bounds for each
+fixed nontrivial irreducible representation. The required coupling
+can depend on that representation. The strong-coupling
+area argument in Section~\ref*{phase-sec:strong} uses nontrivial
+central character. The two intervals leave the location, number
+and order of possible transitions undetermined.
