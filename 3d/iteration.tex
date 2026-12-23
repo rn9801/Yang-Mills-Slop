@@ -125,42 +125,79 @@ the stated uniform tails. In particular it does not identify
 a torus field globally with a field on the cover.
 
 \para{Receding bare cutoff}
-On the cover fix $m$ and $H\ge1$. For $n\ge m+H$ make a
-comparison evolution which starts at $m+H$ with $\mathcal R=0$
-and otherwise uses the very same prescribed data at the last
-$H$ steps. This is an auxiliary calculation on coefficients.
-It does not assert that the new evolution is a probability
-law. By \eqref{iter:contract} the discrepancy from the actual
-answer at $m$ is at most $4^{-H}$. For fixed $H$ the prescribed
-coefficients on this finite interval converge by
-Theorem~\ref{formal:main}, Proposition~\ref{rep:prop} and
-Section~\ref{flat:limits}. All local tests and supports can
-be kept fixed, including zero entries in the lists. For these
-$H$ steps the continuity proof applies starting with the two
-zero families, so the comparison answer at $m$ converges.
+The contraction \eqref{iter:contract} compares two remainders with
+the same prescribed coefficients. Moving the bare cutoff changes the
+coefficients as well. To separate the two effects, we first retain
+only the last $H$ integrations above a fixed level $m$ on the cover.
 
-Here and in using the discrepancy, labels can be chosen as
-finite rooted records of the operations forming the term.
-A leaf belongs to a prescribed term or to an input family at
-a recorded scale. A term involving no such input errors keeps
-the same label when that scale is changed to an earlier
-initialization. In a sum, product or connected list one
-retains the labels of the occurrences with their multiplicities.
-All groupings such as merging enlarged supports are made on
-these lists by the same geometric rule. Thus the finite-depth
-comparisons are in common spaces, by adjoining zero terms for
-every list using an omitted input. In particular, for each
-bounded set of anchors the comparison gives uniformly small
-label tails for the actual sequence by taking $H$ large and
-then using a finite truncation for that $H$. The two comparisons
-and completeness of the absolute-sum norm give the asserted
-limit. The suprema in the local convergence proof can be
-taken over the bounded tests on the relevant supports, or
-uniformly on compact amplitude sets in their finite-dimensional
-test spaces. With the position weight omitted the estimates are
-uniform over translations by keeping the translated source along
-with the label.
+For $n\geq m+H$ let $\mathcal R^{(H)}_{n,m}$ be the result of
+starting at $m+H$ with zero remainder and using the prescribed data
+of cutoff $n$ throughout. We perform this operation on coefficients.
+To compare the lists we label each occurrence by the finite record
+of operations producing it, including the scale of every input.
+Grouping supports uses the same geometric rules in both lists.
+We can therefore give a missing term coefficient zero, even when
+it occurs in a product or a connected sum. Terms independent of
+the omitted inputs keep their labels.
+
+By \eqref{iter:contract} the error in this truncation is at most
+$4^{-H}$. For fixed $H$ the prescribed data converge by
+Theorem~\ref{formal:main}, Proposition~\ref{rep:prop} and
+Section~\ref{flat:limits}. Applying Section~\ref{gas:continuity}
+at each of the $H$ steps, with the same tests and supports, gives
+convergence of the truncated lists. Thus on any bounded set of
+anchors the upper limit of the distance between two lists as both
+cutoffs recede is at most $2\cdot4^{-H}$. Taking $H$ large and then
+truncating the labels at that $H$ gives uniformly small tails for
+the original lists. Completeness of the absolute sum norm proves
+the assertion. The same proof allows suprema over bounded tests on
+the supports, or over compact sets of amplitudes in finite families.
+Without the position weight we can translate the source together
+with its label, so the bounds are uniform in the translation.
 \end{proof}
+
+\subsection{Comparison of two bare cutoffs}\label{iter:comparison}
+
+We can retain the contribution of each step to the preceding error.
+Write $\mathcal R_{n,j}$ for the remainder at level $j$ and compare
+cutoffs $n'>n>m$ on a common torus or on the cover. We use the
+normalised distance of \eqref{iter:contract} on the common lists.
+At a shared step $j$ put
+\begin{equation}\label{iter:defect}
+    D_j(n,n')=\|\mathcal F_{n,j}(\mathcal R_{n',j})
+                  -\mathcal F_{n',j}(\mathcal R_{n',j})\|_{j-1}\;.
+\end{equation}
+Here the incoming remainder is the same in both terms. At a level
+where the two inputs have different bare conventions we can instead
+stop the comparison before that step.
+
+\begin{lemma}[Propagation of the cutoff difference]\label{iter:two}
+Let $m<b\leq n$ and suppose the maps at $m<j\leq b$ act on the same
+unit balls with the same geometric predicates. Then
+\begin{equation}\label{iter:twobound}
+    \|\mathcal R_{n,m}-\mathcal R_{n',m}\|_m
+    \leq 2\cdot4^{-(b-m)}
+       +\sum_{j=m+1}^{b}4^{-(j-m-1)}D_j(n,n')\;.
+\end{equation}
+In particular, suppose $b=n-1$ and for constants $A,B\geq0$ and
+$0<\theta<1$ the defects are at most $A(1+j)^B\theta^{n-j}$
+uniformly in $n'>n$. For any $\max(\theta,1/4)<q<1$ the distance
+at $m$ is at most $C_{A,B,q,\theta}(1+m)^B q^{n-m}$.
+\end{lemma}
+\begin{proof}
+Denote the distance at $j$ by $d_j$. Inserting the first term of
+\eqref{iter:defect} between the two outputs and using
+\eqref{iter:contract} gives $d_{j-1}\leq d_j/4+D_j(n,n')$.
+Iteration from $d_b\leq2$ proves \eqref{iter:twobound}. For the
+second assertion replace $\theta$ by $q$ and put $k=j-m-1$.
+After division by $(1+m)^B q^{n-m}$ the sum is bounded by
+$(A/q)\sum_{k\geq0}(k+2)^B(4q)^{-k}$.
+\end{proof}
+
+The estimate \eqref{formal:diff} controls the formal coefficients.
+For the integrated lists we will allow a larger loss at high
+levels and use \eqref{iter:twobound} on only part of the interval.
+This leaves room to sum the costs of moving the sharp restrictions.
 
 We will need a locality observation concerning the sources.
 All terms depend on a test only through their recorded evaluations,

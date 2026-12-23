@@ -64,11 +64,46 @@ summable level bounds, with room for the polynomial coefficients.
 They apply uniformly also on a translate of a fixed bounded
 support.
 
-Each of these source contributions is local in a single physical
-point, both for its lattice evaluations and for the subtracted
-integral. In particular it is additive for disjoint supports.
-We have made no replacement of a finite quadrature sum by an
-integral without accounting for its error.
+Write $J_n$ for the sum of the source terms after both subtractions,
+on a fixed torus containing the supports or on the cover. Each
+summand depends on the tests at one physical point, so $J_n$ is
+additive on disjoint supports. We can also sum the differences of
+these terms at two cutoffs.
+
+\begin{lemma}[Subtracted source terms]\label{lim:contact-rate}
+For the $\theta_0$ of \eqref{formal:diff}, on the source ball above
+and for $n'>n$,
+\begin{equation}\label{lim:contact-bound}
+    |J_{n'}(\tau)-J_n(\tau)|\leq C |S(\tau)|\theta_0^n\;.
+\end{equation}
+The constant is independent of the period. The same rate holds for
+each fixed amplitude derivative on smaller balls.
+\end{lemma}
+\begin{proof}
+A contact recorded at $l$ uses the input at $l+1$. Its coefficient
+is obtained from lower loop orders by the single step operations
+in Section~\ref{formal:limits}. For each of the finitely many
+types we therefore have
+\[
+    |u_{n',l}-u_{n,l}|\leq C(1+l)^B\theta_0^{n-l-1}
+\]
+when $l<n$. Indeed we take the difference in one input at a time,
+use \eqref{formal:diff} on that input and polynomial bounds on the
+others. The finite projection modulo total derivatives is the same
+at both cutoffs.
+
+After subtraction the factor multiplying $u_{n,l}$ is bounded by
+$C|S(\tau)|L^{-l}$, since the quadrature error in the most singular
+term still leaves $a_l^5$. Thus the common levels and the additional
+levels together cost at most
+\[
+    C|S(\tau)|\left(
+       \theta_0^{n-1}\sum_{l<n}(1+l)^B(L\theta_0)^{-l}
+       +\sum_{l\geq n}(1+l)^B L^{-l}\right)\;.
+\]
+Both sums give \eqref{lim:contact-bound} since $L\theta_0>1$.
+Cauchy's formula gives the derivative assertion.
+\end{proof}
 
 \subsection{Limits and correlation bounds}
 \begin{theorem}\label{lim:theorem}
@@ -95,17 +130,17 @@ Section~\ref{ir:assumptions}. The limit is translation invariant.
 \end{theorem}
 
 \begin{proof}
-For $F_{n,T}$ use the local convergence of
-Theorems~\ref{iter:theorem} and~\ref{ir:theorem}. In taking
-the period to infinity use tilings fixed near the tests.
-The terminal estimates are uniform in the cutoff. For the
-remaining terms in \eqref{lim:identity} use the finite list
-of contacts at fixed $n$ and then the summable majorants
-just proved. This proves convergence and the bounds, since
-the mixed difference of every contact vanishes. Absolute
-convergence on finite amplitude balls or the normal family
-criterion gives local uniform convergence there. Cauchy's
-formula proves convergence of derivatives.
+On taking the period to infinity we choose tilings that agree near
+the supports. Theorems~\ref{iter:theorem} and~\ref{ir:theorem}
+then give the two successive limits of the terminal logarithm
+$F_{n,T}$. By \eqref{lim:identity} the only other contribution is
+$J_n$, whose limit exists by Lemma~\ref{lim:contact-rate}. Its
+mixed difference on separated supports vanishes. We obtain the
+first bound from the absolute contact sum and \eqref{ir:one},
+and the second from the terminal estimate with the decay rate of
+Theorem~\ref{pins:thm}. Local uniform convergence on finite amplitude
+balls follows by normality and gives convergence of derivatives by
+Cauchy's formula.
 
 For a fixed vector $u\in\R^3$ choose $u_n\in a_n\Z^3$ tending
 to $u$. The normalized infinite-volume logarithm at level $n$
@@ -123,6 +158,111 @@ The coordinate symmetries and the global right color symmetry
 are inherited directly.
 \end{proof}
 
+
+\subsection{The error in the terminal logarithm}\label{lim:terminal-error}
+
+To see what remains to be estimated, we separate the prescribed
+action from the two remainder families. Denote by $F_{n,T}[R]$
+the normalised terminal logarithm with the prescribed data of
+cutoff $n$ and remainder $R$. We use the same replacement at the
+source and at zero. Write $R_n=\mathcal R_{n,0}$ and let
+$\Delta_0=\|R_{n'}-R_n\|_0$ in the norm of
+Section~\ref{iter:comparison}, including the supremum on the
+source ball. The following estimate uses the common predicates
+and supports of that comparison. Define
+\[
+    P_{n,n',T}(\tau)=
+    |F_{n',T}[R_{n'}](\tau)-F_{n,T}[R_{n'}](\tau)|\;.
+\]
+Only the prescribed data change in this expression. On smaller
+source balls, at fixed physical couplings and for $n'>n\geq1$,
+\begin{equation}\label{lim:total-comparison}
+    |\mathcal W_{n',T}(\tau)-\mathcal W_{n,T}(\tau)|
+    \leq P_{n,n',T}(\tau)+C|S(\tau)|(\Delta_0+\theta_0^n)\;.
+\end{equation}
+
+Indeed \eqref{iter:contract} places both terminal remainders in
+the ball of radius $1/2$. At each point $R$ of the segment joining
+them we can thus vary $R$ by $z(R_{n'}-R_n)$ for
+$|z|\Delta_0\leq1/4$ and still satisfy (iii) of
+Section~\ref{ir:assumptions}. The short action stays fixed and we
+retain the source dependence of each label. The connected expansion
+of Theorem~\ref{ir:theorem} is holomorphic in $z$ by local uniform
+absolute convergence, since each occurrence of a remainder varies
+affinely before exponentiation or multiplication. By \eqref{ir:one}
+and Cauchy's estimate its derivative at zero is bounded by
+$4C|S(\tau)|\Delta_0$ when $\Delta_0>0$. Integrating along the
+segment and using \eqref{lim:contact-bound} proves
+\eqref{lim:total-comparison}. For identical remainders only the
+prescribed data and contacts need comparison.
+
+\begin{theorem}[Cutoff error for the doublet]\label{lim:uv-rate}
+Under the hypotheses of Theorem~\ref{lim:theorem} there are
+$C<\infty$ and $\eta>0$ independent of $n,n'$ and the period such
+that on any fixed smaller source ball, for $n'>n\geq1$,
+\begin{equation}\label{lim:rate}
+    |\mathcal W_{n',T}(\tau)-\mathcal W_{n,T}(\tau)|
+        \leq C |S(\tau)|a_n^\eta\;.
+\end{equation}
+The same bound holds after the thermodynamic limit, including
+comparison with $W$ in \eqref{lim:definition}. Each fixed amplitude
+derivative satisfies the corresponding estimate on smaller balls.
+\end{theorem}
+
+\begin{proof}
+By \eqref{lim:total-comparison} and \eqref{uv:zero} it remains
+to bound $P_{n,n',T}$. At this point the lattice spacing in the
+integral is one. A change of the Hessian in the Gaussian used to
+evaluate that integral would move all the measurable arguments
+once more. We keep the Gaussian of cutoff $n$ and insert the
+difference of the two exponents as a local perturbation.
+
+Write this difference as $\sum_i b_i$, including the prescribed
+short terms with their actual indicators and the signed difference
+of the bases divided by $g_*^2$. At positive depths the direct
+clipped term is identical. For a selected second row the difference
+of its two vectors is bounded by $C\theta^n$ in supremum, since
+the selector bounds the input lengths and we can sum the difference
+of the row kernels as in Section~\ref{uv:coeff}. Both vectors are
+bounded there. For an unselected row the contribution is zero.
+For the prescribed terms use the original good domains and the
+same coefficient estimate. Consequently the terms have fixed
+finite range at this scale and
+\[
+    \sup_x\sum_{i:\,x\in X_i}\|b_i\|_\infty\leq C_{g_*}\theta^n
+\]
+with all predicates included. We may increase $\theta<1$ here
+and below. The bound holds on unrestricted real fields and on
+the complex source ball.
+
+In the expansion of Section~\ref{ir:cluster} add the optional
+labels $e^{z b_i}-1$ with $|z|\leq c_{g_*}\theta^{-n}$.
+They are evaluated on the actual fields of that expansion, with
+the same deletion neighbourhoods as a bounded regular error.
+In particular no extra condition on a frozen tile is needed.
+Disjoint components still use disjoint integration variables,
+and taking the supremum of a new factor leaves the probability
+and frozen integral bounds unchanged. Its weight is at most
+$|z|\|b_i\|_\infty e^{|z|\|b_i\|_\infty}$. Each support meets
+at most a fixed number of tiles after enlargement and a given tile
+can be reached from at most $C_{g_*}$ sites. The extra sum in
+\eqref{ir:hits} is thus at most $C_{g_*}c_{g_*}$ for $c_{g_*}$
+sufficiently small. We choose it within the strict tree inequality,
+uniformly in the period. After subtraction at zero the remaining
+lists meet the source neighbourhood, giving an analytic logarithm
+bounded by $C_{g_*}|S(\tau)|$ on this disc. Its values at zero
+and one in $z$ are the two logarithms defining $P_{n,n',T}$,
+with their branches fixed by the zero source.
+
+For large $n$ Cauchy's estimate now gives
+$P_{n,n',T}\leq C_{g_*}|S(\tau)|\theta^n$. For the finitely many
+other $n$ we use the individual bounds of Theorem~\ref{lim:theorem}.
+Taking $\eta>0$ sufficiently small that $L^{-\eta}$ exceeds
+$\theta,\theta_0$ and $e^{-c}$ in \eqref{uv:zero} proves
+\eqref{lim:rate}. We can first let $T$ tend to infinity on both
+sides and then let $n'$ tend to infinity. Cauchy's formula in the
+source amplitudes proves the last assertion.
+\end{proof}
 
 \subsection{Joint distributions and growth}\label{lim:schwartz}
 Write $S_k^c$ for the $k$th polarized derivative of $W$ at zero,
@@ -188,10 +328,15 @@ $b_i$, since $1+|b_i|\le C(1+|X|)$ on the localized support.
 Both lattice sums converge at cost $C^k$. Tensor equality
 on the dense test subspace and absolute summability therefore
 give \eqref{lim:growth}. The argument works componentwise,
-allowing also the finite sum over field labels. With the same
-bounds the joint distributions of the finite cutoffs converge
-against compact tests after the indicated limits. The estimate
-on the cover extends this last convergence to Schwartz tests.
+allowing also the finite sum over field labels. For the difference
+between the infinite-volume distributions at cutoff $n$ and their
+limits we obtain the right hand side of \eqref{lim:growth} times
+$a_n^\eta$. Indeed on the product polydisc used for
+\eqref{lim:product} the logarithms differ by at most $Ck a_n^\eta$
+by \eqref{lim:rate}. Their exponentials differ by at most
+$e^{Ck}a_n^\eta$. Cauchy's estimate thus retains the mesh factor,
+and all subsequent frequency and position sums are independent
+of the cutoff.
 
 In particular we have the linear growth in distribution order
 and factorial bound used in the Osterwalder--Schrader criterion

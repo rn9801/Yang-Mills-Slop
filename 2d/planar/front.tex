@@ -211,10 +211,16 @@ line integral of the Wick square on the reflection plane, ensuring
 that the reconstructed space contains excitations.
 
 \para{Comparison of cutoffs}
-Section~\ref{sec:wilson} compares Wilson and heat-kernel weights cell by
-cell. The truncated likelihood ratios converge in every finite $L^p$,
-and the exceptional mass in \eqref{eq:Y} absorbs the loss in the scalar
-estimates on the remaining cells. Only coordinate symmetries enter the preceding reconstruction.
+For a fixed physical probe the change from the heat kernel to the
+Wilson action costs $O(a)$ at the same mesh
+(Proposition~\ref{prop:cell-comparison}). To compare different meshes
+we instead use \eqref{eq:planar-comparison}, which separates the
+tail of the connected expansion from the finitely many activities
+that remain. For an error bound we group clusters by their occupied
+cells and compare the scalar integrals before expanding them.
+Theorem~\ref{thm:mesh-rate} gives a positive power of the mesh
+for the indicated regular probes. Only coordinate symmetries enter
+the preceding reconstruction.
 Appendices~\ref{app:grid}--\ref{app:axes} give a separate argument for
 arbitrary spacings and Euclidean covariance of the indicated probes,
 with the matched finite subtraction \eqref{eq:matched} and a possibly

@@ -1,0 +1,406 @@
+\section{The error at a finite spacing}\label{sec:mesh-rate}
+
+A comparison of two meshes has to control the scalar integral on
+arbitrarily many cells. The estimate for a single connected activity
+is awkward for this purpose. Even expressing it as a cumulant of
+ordinary expectations can introduce a factorial in the number of
+groups. We will instead switch the interaction on in a finite set
+of cells and compare the two \emph{normalised expectations} there.
+Inclusion and exclusion then costs only a factor of two per cell.
+
+\begin{theorem}[Cutoff error on the plane]\label{thm:mesh-rate}
+Use the hypotheses of Theorem~\ref{thm:cluster} and the physical
+tests of Section~\ref{sec:physical} at fixed rank. Take a fixed
+finite product of the following observations, with the indicated
+averages over the root groups.
+\begin{enumerate}[label=(\roman*)]
+    \item Bounded Lipschitz functions of the loop matrices.
+    \item Characteristic functions of the transported linear tests.
+    \item Polynomials of fixed degree in the smeared Wick squares,
+    including the segment integrals.
+\end{enumerate}
+Use fixed rectilinear path patterns with Lipschitz dependence of
+their vertices on the integration variables, smooth weights and
+mesh rounding within $O(a)$ of the prescribed vertices. For
+$0<a'\leq a$ on the dyadic grids, after the thermodynamic limit,
+there are $C_F<\infty$ and $\eta_F>0$ such that
+\begin{equation}\label{eq:plane-rate}
+    \left|\E_a F_a-\E_{a'}F_{a'}\right|\leq C_F a^{\eta_F}\;.
+\end{equation}
+Either action can be used at either spacing. The same estimate
+holds with the second expectation replaced by the continuum value.
+The constants may depend on the physical parameters and the tests.
+\end{theorem}
+
+We first use the heat kernel. Take a finite set $S$ of cells and
+keep the interaction \eqref{eq:activation} only there, with the
+whole factor equal to one elsewhere. Keep all the inputs needed
+by the mark, whether or not their cells belong to $S$. Write $Z_a(S)$
+and $N_a(S)$ for the unmarked and marked integrals with respect
+to the plane reference law, with the vacuum convention
+\eqref{eq:logdet}. In particular $Z_a(\varnothing)=1$.
+The unit cells in $S$ carry the factor $p_iW_i(1)_{\rm sc}$.
+In particular the temporary shifts cancel before averaging over
+the gauge inputs. We will prove, uniformly in the locations of the cells, that for
+some $\sigma>0$ and $A_F<\infty$,
+\begin{equation}\label{eq:finite-activation}
+    |N_a(S)-N_{a'}(S)|+|Z_a(S)-Z_{a'}(S)|
+       \leq A_F^{1+|S|}a^\sigma\;.
+\end{equation}
+
+\subsection{Comparing the quadratic forms}
+
+Couple the two meshes as in Section~\ref{sec:gauge}, with the same
+unit edges. Use the maximum of the two sets of input bounds $K_i$
+in \eqref{eq:temp}, including the bounds for neighbouring pairs and
+the finitely many cells of the mark. The dyadic numbers $B_i$ are
+then common. At spacing $h=a,a'$ use the shift
+$\rho_{i,h}=q_{h,<B_i}$ computed at that spacing. The identity
+preceding \eqref{eq:nelson} is pointwise in the gauge inputs, so
+the dependence on both meshes is harmless.
+
+In this proof a polynomial bound means $C(1+|S|+\max_i K_i)^C$,
+with fixed powers, where the maximum includes the marked cells
+and a fixed neighbourhood. We denote such bounds by $P_*$. We
+may enlarge the $K_i$ by random variables with uniform stretched
+exponential tails as specified below. The estimates used in
+\eqref{eq:integrable} only require the original local bounds.
+We use $\sigma$ for a positive exponent which may decrease a
+finite number of times. In particular, a bound
+$P_*(M^{-\delta}+a^\epsilon(1+M)^b)$ with fixed positive
+$\delta,\epsilon$ and finite $b$ gives $P_*a^\sigma$ on taking
+$M$ a small inverse power of $a$.
+
+Identify the Fourier spaces with subspaces of $L^2(\R^2)$ by
+extension by zero. Denote the two sandwiched operators of
+\eqref{eq:logdet} at mesh $h$ by $B_{1,h},B_{2,h}$ and their sum
+by $B_h$. All cells in $S$ have $t_i=1$. We claim
+\begin{align}
+    \|B_{1,a}-B_{1,a'}\|_{\scrS_{5/2}}
+       +\|B_{2,a}-B_{2,a'}\|_{\scrS_{3/2}}
+       &\leq P_*a^\sigma,\label{eq:mesh-sandwich}\\
+    |\ell_a-\ell_{a'}|+\max_{i\in S}|\rho_{i,a}-\rho_{i,a'}|
+       &\leq P_*a^\sigma\;.\label{eq:mesh-log}
+\end{align}
+We omit maxima over empty sets. Here and below comparisons of random
+quantities are on the coupled input space.
+
+To see this, extend link components by their constant values on
+the half-open mesh squares. First,
+\[
+    \|R_a-R_{a'}\|_2\leq C K a^{1/2}
+\]
+on each cell. Indeed the increments in \eqref{eq:Rscale} at scales
+$h\leq a$ sum to this bound. For $h>a$ the interpolated increment has
+slope at most $CKh^{-1/2}$ inside each of its squares, and all its
+seams lie on both grids. The two samplings thus differ by at most
+$CKa h^{-1/2}$, summable with the same bound. We include the initial
+field and boundary values in this interpolation.
+
+For dyadic $M\leq1/(2a)$, write $A_{h,<M}=T_h^{<M}+R_h$ on each
+cell. The suprema and the discrete $H^{1/4}$ norms are bounded by
+$K(1+M)^C$, and
+\begin{equation}\label{eq:mesh-modes}
+    \|A_{a,<M}-A_{a',<M}\|_2\leq K(1+M)^C a^{1/2}\;.
+\end{equation}
+In fact the white noise test for a cosine mode $k$ differs from its
+continuum test in $L^2$ by $O(h(1+|k|))$. The standard deviation of
+the corresponding Gaussian difference has the same bound up to
+$g$. Dividing by $h(1+|k|)^3$ and taking the supremum over the modes
+at the two meshes gives a Gaussian tail by a union bound. We include
+this supremum in $K$. For the deterministic mode functions in
+\eqref{eq:T}, the difference quotient of a cosine differs from its
+derivative by $O(h(1+|k|)^2)$, and the inverse eigenvalue differs from
+$(\pi |k|)^{-2}$ by $O(h^2)$. The missing boundary tangents cost at
+most $O(h^{1/2}(1+|k|)^C)$ in $L^2$ even if estimated by the area
+of the boundary strip. Summing the finitely many modes proves
+\eqref{eq:mesh-modes}, also in every fixed moment for the Gaussian
+part. The eigenvalue estimate gives the shift difference in
+\eqref{eq:mesh-log} directly if $B_i\leq1/(2a)$. Otherwise
+$1/a\leq 2B_i\leq C K_{\max}^{P}$, where $K_{\max}=\max_i K_i$,
+and the bound $C(1+\log B_i)$ at both meshes suffices.
+
+In Lemma~\ref{lem:operators} we can now discard frequencies of the
+Gaussian field above $M$ at cost $P_* M^{-\delta}$. The shifts stay
+fixed in this operation, and only the subtraction $q_h$ is truncated.
+Discard external momenta larger than $M$ on either side at cost
+$P_*M^{-.01}$ in operator norm by \eqref{eq:Lest} and
+\eqref{eq:West}. On the remaining square of momenta the kernels
+are the forms on two plane waves divided by their free multipliers.
+Their differences are bounded by $P_*a^{1/2}(1+M)^C$. Indeed the
+sampled phases and their first differences vary from the continuum
+values on a mesh square by at most $Ca(1+M)^2$. The same estimate
+with a fixed polynomial holds for the inverse free multipliers.
+For the linear and quadratic coefficients use \eqref{eq:mesh-modes}
+and the supremum bounds, replacing the shifted argument in the
+quadratic term by the unshifted one at cost $O(P_*a(1+M)^C)$.
+The group Taylor remainder has the same bound by
+Lemma~\ref{lem:operators}. Integrating the squared kernel costs
+only a further power of $M$. Optimisation gives the operator norm
+estimate. For the linear part the passage from operator norm to
+$\scrS_{5/2}$ retains the power $1-(12/5)/(5/2)=1/25$ of this
+gain, by the uniform $\scrS_{12/5}$ bound. For the other part the
+passage to $\scrS_{3/2}$ retains $1-(7/5)/(3/2)=1/15$.
+This proves \eqref{eq:mesh-sandwich}.
+
+\subsection{The cancellation in the determinant}
+
+For the two terms of \eqref{eq:det-decomp} containing $B$ we can
+use \eqref{eq:mesh-sandwich} directly. The inverse of $1+B_h$
+on the common Fourier space has norm at most $P_*$ by
+\eqref{eq:stability} and the low link bound, with the identity
+on the complementary frequencies. The lower form bound persists
+on the segment between the two operators. Integrating the differential
+of $\cR$ on this segment and applying Schatten H\"older to each trace
+gives an error $P_*a^\sigma$. The Taylor trace errors have this
+bound separately.
+
+For the remaining quadratic term we need a rate for the multiplier
+of Lemma~\ref{lem:ward}. At $|p|\leq M$ and $4(1+M)\leq H\leq1/(2a)$
+we have
+\begin{equation}\label{eq:mesh-ward}
+    \|M_a(p)-M_{a'}(p)\|
+       \leq C\big((1+M)/H+a(1+H)^C\big)\;.
+\end{equation}
+Here $m$ is fixed. To verify the estimate use the zero row sum
+before comparing the two traces. In Fourier variables the matrix
+element of the linear link term in direction $j$ between momenta
+$k$ and $k+p$ has scalar factor
+\[
+    b_{h,j}(k,p)=h^{-1}\big(e^{-ih(k_j+p_j)}-e^{ihk_j}\big)
+\]
+up to a common sign, by the two orientations of the link.
+Consequently the second trace has integrand, up to constant
+colour pairings,
+\[
+    b_{h,i}(k,p)\overline{b_{h,j}(k,p)}
+    C_h(k)C_h(k+p)
+\]
+where $C_h(k)$ denotes the Fourier multiplier. The first trace
+is independent of $p$, so we subtract the integrand at $p=0$.
+For $|k|>H$ the distance of $k+tp$ from the reciprocal lattice is
+at least $|k|-M$ for $0\leq t\leq1$. Each link factor is $O(|k|)$
+there and its derivative is bounded. The covariance and its first
+derivative are $O(|k|^{-2})$ and $O(|k|^{-3})$ by the sine formula.
+The subtracted integrand is thus $O(M|k|^{-3})$. On $|k|\leq H$
+the two integrands differ by $O(a(1+H)^C)$ by Taylor's formula,
+since the mass is positive. Integration proves \eqref{eq:mesh-ward}.
+
+For clarity, first truncate both Gaussian fields at $B$, then
+cut the external momenta of the quadratic pairing at $M$. The
+costs are $P_*B^{-\delta}$ by \eqref{eq:wardtail} and
+$P_*(1+B)^C M^{-1/4}$ by the $H^{1/4}$ bounds and
+Lemma~\ref{lem:ward} with $\theta=1/16$. On the remaining momenta
+the Fourier transforms of the sampled fields differ by at most
+$P_*a^{1/2}(1+B+M)^C$, by integrating the step functions in
+\eqref{eq:mesh-modes} and allowing $CaM$ for the phase on a square.
+These bounds apply also under the Gaussian expectation in the
+subtraction, by the moment estimates just proved. We use
+\eqref{eq:mesh-ward}, choosing $H$ a sufficiently small inverse
+power of $a$, then $M$ a sufficiently small positive power of $H$,
+then $B$ a sufficiently small positive power of $M$, rounding down
+to dyadic values. Summing over the pairs in $S$ costs at most
+$|S|^2$. This proves \eqref{eq:mesh-log}.
+
+\subsection{A common Gaussian field for the scalar integrals}
+
+We now condition on the gauge inputs. Let $\mathcal X$ be one real
+isonormal Gaussian process on the common Fourier space, using the
+real structure $f(-p)=\overline{f(p)}$ and independent colours.
+For a lattice test $f_h$, realise the scalar pairing at mesh $h$ as
+\[
+    \mathcal X\big((1+B_h)^{-1/2}D_{m,h}^{-1}f_h\big)\;,
+\]
+where we identify a lattice test with its Fourier transform.
+The covariance is $\Sigma_h$. By \eqref{eq:mesh-sandwich} the two
+inverse square roots differ in operator norm by at most $P_*a^\sigma$.
+Indeed the integral representation with integrand
+$\pi^{-1}t^{-1/2}(1+B_h+t)^{-1}$ and the resolvent identity give
+a loss at most $C\|(1+B_h)^{-1}\|^{3/2}$ with the larger endpoint
+norm.
+
+For tests obtained by sampling the same smooth function $f$ on a
+fixed bounded support, the zero-extended free vectors satisfy
+\begin{equation}\label{eq:mesh-test}
+    \|D_{m,a}^{-1}f_a-D_{m,a'}^{-1}f_{a'}\|_2
+        \leq Ca\|f\|_{C^6}\;.
+\end{equation}
+In fact the nonzero translates of $\widehat f$ in the sampling
+formula sum to at most $Ch^6\|f\|_{C^6}$ on the zone, and the
+$L^2$ tail outside the zone is $O(h^5\|f\|_{C^6})$. The reciprocal
+square root of the free symbol differs from $(m^2+|p|^2)^{-1/2}$
+by at most $Ch^2|p|$ inside, using comparability of the two
+denominators. All constants are invariant under translation.
+
+Smooth the field at radius $1/J$ as in \eqref{eq:wickdiff}, with
+$1\leq J\leq a^{-1/2}$. The normalisation of the averaging kernel
+differs from its integral by at most $CaJ$ by summing its gradient
+bound on the support. Its $C^6$ norm and the cost of a translation
+of its centre per unit distance are polynomial in $J$. It follows
+from \eqref{eq:mesh-test} that the smoothed fields at centres within
+$Ca$ agree up to $C_p P_*(1+J)^C a^\sigma$ in conditional $L^p$,
+for each fixed finite $p$. Their individual norms are at most
+$C_p P_*(1+J)^C$. With $B_h=0$ the same comparison of the squared
+norms gives the estimate for their free Wick variances.
+
+For each cell integrate the two smoothed polynomials by dividing
+it into squares of mesh $a'$ and using the assigned vertex of the
+containing square at each resolution. The paired centres differ by
+at most $2a$. Expansion of the difference of the polynomials,
+including the shifts in \eqref{eq:mesh-log}, therefore gives
+the same type of estimate with another fixed power of $J$.
+For a segment we pair its intervals in physical length, allowing
+an end error of length $O(a)$. The same argument applies to smooth
+weights and to a rectangle with a boundary strip of area $O(a)$.
+Removing the smoothing costs $C_p P_* J^{-\delta}$ per cell
+or segment by \eqref{eq:wickdiff} and its proof for individual
+Wick powers. Taking $J$ a sufficiently small inverse power of $a$
+gives
+\begin{equation}\label{eq:mesh-scalar}
+    \|P_a-P_{a'}\|_{L^p(\mathcal X)}
+          +\|F_a-F_{a'}\|_{L^p(\mathcal X)}
+       \leq C_{p,F}P_* a^\sigma\;.
+\end{equation}
+Here $P_h$ is the sum in \eqref{eq:poly}. We detail the transport
+terms in this assertion.
+
+For any fixed finite pattern of axis paths the difference of the
+transport matrices on the two grids is bounded by $K a^\beta$,
+with $\beta=2/5$, uniformly in the rounded vertices in the observation
+rectangle. Indeed the strip estimates of Section~\ref{sec:gauge}
+are summable over refinements, and the endpoint rotations cost at
+most $K h^{1-\alpha}$ at each refinement after the last replacement.
+For earlier meshes we use unitarity and enlarge $K$ by a power
+of the inverse last replacement scale. The same strip argument
+bounds changes within a single grid for nearby parallel segments
+by $K(r+h)^\beta$ at displacement $r$, by comparison at the first
+dyadic scale comparable to $r+h$. Splitting at the finitely many
+unit edges gives the bound on the rectangle. Thus the lattice weights
+of a transported linear test differ by $O(K a^\beta)$ at points
+within $O(a)$, and oscillate by at most $CK(J^{-1}+a)^\beta$
+in a ball of radius $1/J$. We can smooth the step extension of the
+coarser weight and use this one smooth function at both meshes.
+The resulting $L^2$ error in the weights costs at most $C_pP_*$
+times that error in the Gaussian pairing, by the bounded inverse
+and $m\geq1$. The smoothed test has $C^6$ norm polynomial in $J$,
+so \eqref{eq:mesh-test} applies again. The Lipschitz bound for the
+phase and H\"older's inequality for the fixed products now give
+\eqref{eq:mesh-scalar}. Individual moments of the Wick integrals
+are bounded by $C_{p,F}P_*$ by comparison to smoothing at $J=1$.
+The estimates are uniform in the root rotations.
+
+The large power of the random bound in \eqref{eq:mesh-scalar}
+must stay outside the exponential. For this reason we use
+$|e^x-e^y|\leq |x-y|(e^x+e^y)$ on the real exponents
+$x=\ell_a-P_a$ and $y=\ell_{a'}-P_{a'}$. By H\"older's inequality,
+\eqref{eq:det-upper}, \eqref{eq:nelson} and \eqref{eq:mesh-log},
+the conditional difference of the two scalar integrals including
+the mark is bounded by
+\[
+    C_F a^\sigma P_*
+    \exp\left(C\sum_{i\in S}(1+\log r_i)^2\right)\;.
+\]
+Here the only random quantities inside the exponential are the
+local $r_i$ from the stability estimate. The possibly nonlocal
+constants for the finitely many prescribed paths occur only in
+$P_*$. The maximum of a finite set of random bounds has each fixed
+moment bounded by a constant times the number of bounds, since
+we can sum their moments. Cauchy--Schwarz and \eqref{eq:integrable}
+therefore bound the expectation by $C_F^{1+|S|}a^\sigma$ after
+increasing $C_F$. The unit heat densities are identical at both
+meshes and bounded by $1+\epsilon_g$ per cell. This proves
+\eqref{eq:finite-activation}, also with the mark omitted.
+
+\subsection{Removing the restriction to a finite set}
+
+We use the connected expansion a second time, keeping track of
+the cells on which a term depends. Put $B_h(S)=N_h(S)/Z_h(S)$.
+The unmarked cluster sum for $\log Z_h(S)$ is bounded in absolute
+value by $C|S|$, by summing first over an anchor in $S$.
+The sum for $B_h(S)$ is bounded by $C_F$ because it meets the
+mark. Both bounds are independent of $h$ and $S$, since deleting
+cell labels only decreases the absolute majorants. Consequently
+\eqref{eq:finite-activation} gives
+\[
+    |B_a(S)-B_{a'}(S)|\leq C_F^{1+|S|} a^\sigma\;.
+\]
+The finite set can be disconnected. This matters because we will
+also need the bound after deleting arbitrary subsets.
+
+For a finite set $U$ of cells let
+\[
+    b_h(U)=\sum_{S\subseteq U}(-1)^{|U|-|S|} B_h(S)\;.
+\]
+In the series for $B_h(S)$ a marked cluster occurs precisely when
+all its ordinary cell labels belong to $S$. Its coefficient is
+independent of the cells which have not been used, since the
+reference law stays fixed. Thus $b_h(U)$ sums the clusters whose
+ordinary labels occupy exactly $U$, with repetitions allowed.
+Absolute convergence gives $\E_h F_h=\sum_U b_h(U)$.
+
+Choose one cell of the mark as root and let $\ell(U)$ be the minimum
+number of nearest-neighbour bonds in a connected lattice graph
+containing the root and $U$, allowing auxiliary vertices. There is
+a $\zeta_0>0$ such that
+\begin{equation}\label{eq:cell-length}
+    \sum_U e^{\zeta_0\ell(U)}|b_h(U)|\leq C_F\;.
+\end{equation}
+Indeed in each term of the tree majorant \eqref{eq:tree-weight}
+connect the vertices along its tree and connect the polymers along
+a spanning tree of incompatibilities. Within the fixed mark we add
+a fixed connecting graph. An internal edge of maximum-norm length
+$d$ costs at most $2d$ bonds, and an incompatibility at most $2b_0$.
+There are at most as many edges as vertex occurrences. Hence a small
+multiple of the resulting length is paid by the edge and vertex
+weights in the proof of \eqref{eq:marked-tails}. This proves
+\eqref{eq:cell-length} before any cancellations in the cluster sum.
+
+There are at most $C^{R+1}$ sets of length at most an integer $R$.
+Indeed a depth first walk from the root visits all vertices of a
+minimal tree in at most $2R$ steps, and at most $2^{R+1}$ subsets
+of these vertices can be used. For such a set, $|U|\leq R+1$,
+so inclusion and exclusion costs at most another exponential in
+$R$. We have proved
+\[
+    |\E_a F_a-\E_{a'} F_{a'}|
+       \leq C_F\big(e^{-\zeta_0 R}+e^{b_F R}a^\sigma\big)
+\]
+with $b_F>0$. Taking the integer part of
+$\sigma\log(1/a)/(\zeta_0+b_F)$ gives \eqref{eq:plane-rate}
+for the heat law with exponent $\sigma\zeta_0/(\zeta_0+b_F)$.
+Proposition~\ref{prop:cell-comparison} gives the result for both
+actions after decreasing the exponent to at most one. Letting $a'$
+tend to zero gives the asserted error relative to the continuum law.
+
+\subsection{The class of tests and the choice of units}
+
+For a continuous function of the loop matrices on the compact product
+group we can use its modulus of continuity $\omega$. The infimum
+of $f(y)+M\dist(x,y)$ over $y$ approximates a real $f$ uniformly
+within $\sup_r(\omega(r)-Mr)$ and has Lipschitz constant $M$.
+In \eqref{eq:mesh-scalar} this costs a factor $1+M$, while the
+cluster tails use only the supremum of $f$. Thus for one such
+factor the error is bounded by
+\[
+    C_F\left((1+M)a^{\eta_F}+\sup_r(\omega(r)-Mr)\right)\;,
+\]
+with constants independent of $M\geq1$. We apply the estimate to
+real and imaginary parts and telescope finite products. A prescribed
+H\"older modulus gives a power. For an arbitrary continuous test the
+modulus enters the estimate.
+
+The same proof works at every fixed cell length $s\in[1,2]$ in
+Appendix~\ref{app:grid}, uniformly in $s$, with \eqref{eq:matched}.
+Indeed the error in $d_{a,s}-d_s$ there is $O(a)$. After removal
+of the quadratic singularity the bounded integrand in the Riemann
+sum has gradient $O(|x|^{-1})$, by the sine expansion. The innermost
+tiles cost $O(a^2)$, and summing the oscillations on the remaining
+tiles costs $O(a)$. For the subtracted homogeneous sum the tail of
+the tile errors beyond radius $1/a$ is bounded by integrating
+$C|x|^{-3}$ there. The extra Wick square in \eqref{eq:poly} therefore
+obeys the same comparison. All other constants use compact parameter
+ranges and a uniform choice of the smallness conditions. Once the
+equality of the plane limits for the different $s$ has been proved
+in Appendix~\ref{app:axes}, we can compare mesh $sa$ to its limit
+at that same $s$. This gives the rate at arbitrary spacings without
+a quantitative comparison of different cell lengths.

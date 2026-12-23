@@ -1222,7 +1222,59 @@ corrections converge with these bounds.
 \end{proof}
 
 
-\subsection{Comparison for the short Taylor coefficients}\label{gas:coefficients}
+\subsection{Change of the Gaussian variables}\label{gas:affine-comparison}
+
+In comparing cutoffs the number of blocks in $I$ can grow. A bound
+by the supremum of the Jacobian then loses a factor exponential in
+the dimension. We can avoid this loss by estimating directly the
+variation of the probability measure, including the contribution
+from the boundary of the balls.
+
+\begin{lemma}\label{gas:affine-variation}
+Let $Z=(Z_i)_{i\in I}$ have independent standard Gaussian blocks of
+dimensions $d_i$, each conditioned on the ball of radius $R\geq1$.
+Write $d=\sum_i d_i$. For $s\in[0,1]$ let $A_s$ be invertible real
+$d$ by $d$ matrices and $u_s$ vectors, both continuously
+differentiable in $s$. Put $B_s=A_s^{-1}\dot A_s$ and
+$v_s=A_s^{-1}\dot u_s$. For every Borel function $G$ of modulus
+at most one, with the Euclidean operator norm on matrices,
+\begin{align}
+    &\left|\mathbb E G(A_1Z+u_1)-\mathbb E G(A_0Z+u_0)\right|
+    \notag\\
+    &\quad\leq \int_0^1 \left[2d\|B_s\|+\sqrt d\,|v_s|
+      +\frac{d}{R}\big((R+\sqrt d)\|B_s\|+|v_s|\big)\right]\,ds\;.
+    \label{gas:affine-bound}
+\end{align}
+\end{lemma}
+\begin{proof}
+For smooth $G$ the derivative of the integrand in the expectation
+is the derivative of $z\mapsto G(A_sz+u_s)$ along $B_sz+v_s$.
+We integrate by parts on the product of balls. The Gaussian
+divergence is $\operatorname{Tr} B_s-z\cdot(B_sz+v_s)$, whose
+absolute mean is bounded by the first two terms since
+$\mathbb E|Z|^2\leq d$.
+
+On the face $|z_i|=R$ the ratio of Gaussian surface mass to Gaussian
+ball mass in block $i$ is at most $d_i/R$. Indeed the radial density
+before multiplication by the area element decreases with radius.
+The remaining blocks retain their probability laws, so the mean
+length of $z$ on this face is at most $R+\sqrt d$. Summing the
+absolute fluxes gives the last term. Integration in $s$ proves the
+estimate for smooth tests. Both endpoint laws have densities, so
+mollification and bounded convergence give the Borel case.
+\end{proof}
+
+With the exterior blocks fixed we can take $A_s$ to interpolate
+linearly between the two compressions $gD_b[I,I]$, since both have
+the same positive lower bound. The offset includes the contribution
+from the exterior blocks. For a bounded factor depending on the
+actual fields we apply \eqref{gas:affine-bound} after division by its
+supremum, keeping every predicate inside $G$. If the factor also
+changes at fixed fields, one must add its difference there. The
+estimate controls the change of variables alone. Summing it over
+lists still requires the bounds on the other factors.
+
+\subsection{Comparison for the short Taylor coefficients}
 
 The following observations concern only the distinguished terms
 \eqref{gas:bulk}. We use them to relate actual local formulas to

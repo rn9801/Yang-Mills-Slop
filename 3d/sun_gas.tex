@@ -1155,24 +1155,26 @@ using the same external data there. This proves the local
 continuity assertion and by induction the thermodynamic limit
 of the lists at fixed $n$.
 
-At fixed $m$ and $n\ge m+h$ start an auxiliary evolution with
-zero remainders at $m+h$ and the same prescribed data at its
-last $h$ steps. The difference at $m$ is at most $4^{-h}$
-in the normalized norm, uniformly in the period. For comparing
-labels retain the finite record of the operations generating
-each term. A term using an omitted input has zero coefficient
-in the auxiliary evolution. All other operations use the same
-fixed placement rules. At every fixed level the prescribed data
-converge by Theorem~\ref{sunjet:formal} and
-Proposition~\ref{sunjet:reps}, with common lists and summable
-tails. For fixed $h$ the auxiliary evolution therefore converges
-by the local continuity just proved. On a fixed torus there
-are only finitely many anchors. For simultaneous large periods
-and cutoffs use the same finite truncations of the last $h$
-steps on a bounded region. These operations use local lifts
-as soon as the period contains the finitely many retained reads.
-Taking $h$ large proves convergence and the asserted interchange
-of local limits, by completeness of the absolute-sum norm.
+We can now compare two cutoffs as in Section~\ref{iter:comparison}.
+With the two norms in \eqref{sungas:weights} divided by their
+respective bounds, the maximum of the resulting norms satisfies
+\eqref{iter:twobound} by \eqref{sungas:contract} on common steps.
+In the affine comparison above we can use Lemma~\ref{gas:affine-variation}
+with the block dimensions of this representation.
+
+For convergence alone we fix $m$ and start at $m+h\leq n$ with zero
+remainders, retaining the prescribed coefficients of cutoff $n$.
+The cost at $m$ is at most $4^{-h}$ uniformly in the period. As in
+Section~\ref{iter:section}, we retain the operations producing each
+label and put zero on every term using an omitted input. For fixed
+$h$ the prescribed data converge on common lists with summable tails
+by Theorem~\ref{sunjet:formal} and Proposition~\ref{sunjet:reps}.
+Local continuity at each step gives convergence of the truncated
+evolution. On a fixed torus there are finitely many anchors. When
+the period grows with $n$, each finite truncation over a bounded
+region agrees with its lift once the period contains all the retained
+arguments. Letting $h$ tend to infinity proves convergence and the
+interchange of the local limits by completeness of the absolute sum norm.
 For a hit bound on the regular error, pass to any smaller
 support exponent and sum the
 possible anchors in a ball of radius $CRd_R(X)$. The spare
@@ -1233,14 +1235,33 @@ function is
         -c_\lambda t g^{-2}\sum_x(|h_x|^2-1)_+\right].
 \]
 It is integrable on this fixed finite-dimensional space.
-For a given actual field the masks are fixed and the clipped
-base converges by the free coefficient limits. The absolute-sum
-convergence of the short and error lists gives convergence of
-the regular exponential and the forced sum. For the latter,
-telescoping at one occurrence bounds a change by the sum of
-the coefficient changes times the exponential of the two sums
-of bounds. This proves the $L^1$ statement by dominated
-convergence, including the supremum over smaller amplitude balls.
+To compare two cutoffs write $Q_n=\exp(-\mathcal B_n/g^2)$
+and let $p_n$ denote the density at this level. For fixed $m,T$
+let $\delta_\Phi$ be the sum of the suprema of the differences of
+the prescribed short terms, with their indicators, on the common
+lists. Write $\delta_R$ for the distance between the remainders
+in the normalised norm of \eqref{sungas:contract}. Then
+\begin{equation}\label{sungas:terminal-difference}
+    \|p_{n'}-p_n\|_1
+    \leq C_{m,T}\big(\|Q_{n'}-Q_n\|_1+\delta_\Phi+\delta_R\big)\;.
+\end{equation}
+Indeed the masks at fixed fields are identical. Replacing the base
+factor costs the first term by the two exponential bounds above.
+For the regular exponential we integrate its derivative on the
+segment between the exponents, whose difference is at most
+$\delta_\Phi+V_m g^P\delta_R$. For the forced sum we replace one
+factor at a time. Summing its difference costs at most
+$V_m w_g\delta_R$, and the remaining factors sum in absolute value
+to at most $\exp(2V_m w_g)$ after we drop the restrictions on them.
+The remaining base factor has uniformly bounded integral by the
+site estimate. This gives \eqref{sungas:terminal-difference}
+without division by any polymer weight.
+
+The free coefficient limits give pointwise convergence of $Q_n$
+and the site bound gives convergence in $L^1$. The two sums of
+differences tend to zero by the local list convergence on the
+finitely many anchors. These estimates hold also with suprema
+over smaller amplitude balls.
 
 The original density is positive at real tests, all kernels are
 positive and normalized, and the removed scalars are real
@@ -1308,13 +1329,140 @@ nonzero frequencies $2\pi k/a_l$ survive the difference and
 integration by parts six times in the largest coordinate gives a
 summable $|k|^{-6}$ bound. The worst prefactor costs $a_l^{-1}$
 apart from polynomial factors in $1+l$. Every unsubtracted
-type has $d+j-4\ge1$. Thus the series after subtraction converges
-locally uniformly by summable bounds. Combine this with
-Theorem~\ref{sunfixed:torus} at $m=0$ and apply Cauchy's formula.
-The contact estimates alone are uniform for compact physical
-supports as $T$ grows, by using the derivative $L^1$ norms on
-these supports. They require no terminal mixing assumption.
+type has $d+j-4\ge1$.
+
+In fact the subtracted sum has a geometric error. For the
+$\vartheta$ in the proof of Theorem~\ref{sunjet:formal} and
+$l<n<n'$, the difference of the contact coefficients is at most
+$C_L(1+l)^B\vartheta^{n-l-1}$. Each retained contact uses lower
+loop indices at $l+1$, so we apply the difference estimate there
+to one factor and the polynomial bounds to the others. The sum in
+Lemma~\ref{lim:contact-rate} with $\vartheta$ in place of $\theta_0$
+gives an error $O(\vartheta^n)$, uniform for compact physical
+supports as $T$ grows, since the quadrature estimate uses only
+derivative $L^1$ norms on those supports.
+
+For the remaining term we must keep $T$ fixed. Write $p_n(\tau)$
+for the level-zero density \eqref{sungas:density} at cutoff $n$
+and $\|\,\cdot\,\|_1$ for the norm in the product reference measure.
+On the smaller amplitude ball in Theorem~\ref{sunfixed:torus} all
+integrals have real part at least $c_T>0$, by the lower bound at
+zero and the estimate of the variation from zero. Integrating the
+derivative of the logarithm along the segment between the integrals
+thus bounds the difference of \eqref{sungas:W} by
+\begin{equation}\label{sungas:two}
+    C_T\left(\vartheta^n+\|p_{n'}(\tau)-p_n(\tau)\|_1
+                      +\|p_{n'}(0)-p_n(0)\|_1\right)\;.
+\end{equation}
+The two norms tend to zero by Theorem~\ref{sunfixed:torus}.
+Cauchy's formula on smaller balls gives convergence of the
+derivatives. The lower bound $c_T$ can deteriorate with the
+volume, so this comparison gives no uniform rate on growing tori.
 \end{proof}
+
+\subsection{Cutoff error at fixed rank and period}\label{sungas:quantitative}
+
+The loss from comparing the two terminal integrals at general rank
+can depend on their common volume. We give this dependence for
+the exponential of \eqref{sungas:W} to distinguish it from the
+error in the local coefficients, which is uniform in the volume.
+Denote that exponential by $G_{n,T}$ as in \eqref{sunloc:G}.
+
+\begin{theorem}\label{sungas:rate}
+At each fixed rank in the regime of Theorem~\ref{sungas:theorem}
+there exist $C<\infty$ and $\eta>0$ independent of the admitted
+period $T$ such that for $n'>n\geq1$ on the ordinary source ball
+\begin{equation}\label{sungas:G-rate}
+    |G_{n',T}(\tau)-G_{n,T}(\tau)|\leq e^{CT^3}a_n^\eta\;.
+\end{equation}
+For fixed $T$ the error relative to the ultraviolet limit in
+\eqref{sungas:W} is $O_T(a_n^\eta)$ on a common smaller ball,
+also for each fixed amplitude derivative on its interior.
+\end{theorem}
+
+\begin{proof}
+We first verify the estimate \eqref{uv:one} for the present maps.
+Four features of the argument depend on the representation.
+
+The coefficient bound of Section~\ref{uv:coeff} now starts with the
+difference estimate in the proof of Theorem~\ref{sunjet:formal}.
+We fix the lifts of Lemma~\ref{sunjet:lift} for both cutoffs. In
+Proposition~\ref{sunjet:reps} the invariant tensors at each degree
+belong to fixed finite dimensional spaces. The projections in those
+spaces and the changes of paths are linear in their coefficients,
+with the range losses bounded there. Consequently the difference
+of the short exponents, in the sums and on the charts of that
+proposition, costs $C g_j^{-A}\vartheta^{n-j}$. We allow a fixed
+increase of $\vartheta<1$.
+
+The clips and selectors are those of Section~\ref{energy:section}.
+In the predictor the polar projection \eqref{sunenergy:polar}
+and the tests of its domain use the physical input, independently
+of the depth. The determinant branch on regular boxes has the
+fixed margin in the proof of Proposition~\ref{sunenergy:prop}.
+At fixed actual displacements the likelihoods and all the fallback
+choices therefore agree. On the regular boxes derivatives of the
+analytic projection to any of the finitely many orders used in
+matching are bounded on a smaller chart. The estimates on $D_b$
+and the affine offsets thus follow from the same power difference
+identity in Section~\ref{uv:coeff}.
+
+The real Gaussian dimensions in \eqref{uv:shell} are now $q^2-1$
+and $2q$. Both are fixed. The rare tests have the disjoint
+subfamily constructed after \eqref{sungas:seed}. The bound for
+the change of the required exponent uses the six rows
+\eqref{energy:rows} with the chord estimate \eqref{sunenergy:chord}
+and the bounded scalar predictor. The site length controls every
+large exterior scalar and the frozen probability law has moments
+of every fixed order. Thus the integrated comparison of
+Section~\ref{uv:component} applies with \eqref{sungas:seed}.
+In the connected sums the analogue of the spare cover weight
+follows from \eqref{sungas:projection}, with the same factors
+of two per elementary occurrence. This gives the difference
+estimate through the extraction of \eqref{sungas:bulk}.
+
+Finally in the matching of \eqref{sungas:difference} the colour
+constraint is imposed on the same space of homogeneous coefficients
+at the two cutoffs. The exceptional primitive $P_{t'}(H)$ depends
+on the level alone. Its coefficient difference times the clipped
+edge difference costs at most
+$C g_j^{-A}\vartheta^{n-j}\mathcal W(\{y\})$ at a large edge
+assigned to $y$. As in Section~\ref{uv:sum} the remaining charge
+absorbs the linear factor. These are the estimates needed for
+\eqref{uv:one} in the norm of \eqref{sungas:contract}.
+Corollary~\ref{uv:common} now gives $\delta_R\leq Ce^{-cn}$
+at level zero, uniformly in $T$.
+
+For the terminal comparison put $V=T^3$. The direct coefficient is
+common at positive depth. The difference of the two selected
+second rows is bounded in supremum by $C\vartheta^n$ as in the
+proof of Theorem~\ref{lim:uv-rate}. The total change of the base
+exponent is therefore at most $CV\vartheta^n$ on all fields.
+The difference of the prescribed exponents costs the same by
+the coefficient bound at level zero. In
+\eqref{sungas:terminal-difference} each exponential majorant
+is bounded by $e^{CV}$ after integration, since the single-site
+majorant is integrable and the site parameters are fixed.
+We conclude that $\|p_{n'}-p_n\|_1\leq e^{CV-cn}$, decreasing $c$
+if necessary. The zero-source denominator is at least $e^{-CV}$.
+Indeed in the lower bound of Theorem~\ref{sunfixed:torus} one
+can use the product of fixed small balls at every site and link,
+since each of the three lengths is local.
+
+Subtracting the two quotients with these denominators costs at
+most $e^{CV-cn}$. The subtracted contact sums are bounded by $CV$
+and differ by at most $CV\vartheta^n$, by the calculation preceding
+\eqref{sungas:two} with the derivative integrals bounded by $CV$.
+Exponentiating these sums proves \eqref{sungas:G-rate} with
+$a_n=L^{-n}$ and sufficiently small $\eta>0$. At fixed $T$ the
+assertion for the logarithm follows from \eqref{sungas:two},
+and that for derivatives follows by Cauchy's formula.
+\end{proof}
+
+For example, one can let $T$ grow with $n$ while retaining an
+exponentially small cutoff error if $CT^3\leq \eta n\log L/2$.
+This compares two resolutions of the same torus. It gives no rate
+for a change of period.
 
 For the kinetic test one further consequence is useful. Denote by
 $Z_{n,T}(\tau,\theta b_*)$ the partition function with the single
@@ -1354,8 +1502,10 @@ each nonzero frequency vector separately. After the previous
 bound on plane waves this leaves the summable weight
 $\prod_j(1+|p_j|)^{-4}$ on the frequency indices $p_j\in\Z^3$,
 at cost $C_T^k$ times the supremum of the derivatives of total
-order at most $(K+14)k$. Hence the joint distributions converge
-on every smooth test by dominated convergence. The limiting
+order at most $(K+14)k$. Applying the same Cauchy estimate to
+the differences in Theorem~\ref{sungas:rate} gives the additional
+factor $a_n^\eta$ for the error in the joint distributions, since
+the Fourier weights are summable independently of $n$. The limiting
 hierarchy is translation invariant. For a physical torus
 translation approximate it by lattice translations in $a_n\Z^3$.
 The microscopic measure and integral subtractions respect these

@@ -1,0 +1,384 @@
+\section{Dependence of a block integral on the bare cutoff}\label{uv:section}
+
+In \eqref{iter:twobound} the term $D_j$ measures a change of the
+integration rule at a fixed level. The estimate needed on this term
+is considerably weaker than stability under iteration. In fact we can
+afford to lose any fixed power of the inverse coupling \emph{once},
+at the step where we compare the two rules. At subsequent steps we
+only compare two inputs to the same rule.
+
+We give the argument for the ordinary sources. The bounds below
+use the absolute estimates of Sections~\ref{gas:section}
+and~\ref{match:local}. In particular a difference on the fine
+fields will always be taken before dropping its predicates.
+We use the same lifts, paths, tests, supports and truncation orders
+at each fixed level in both constructions. We include potential
+stencils, even for coefficients which vanish. As in
+Section~\ref{gas:continuity}, labels with zero coefficient can be
+retained throughout.
+
+\begin{proposition}[One common step]\label{uv:step}
+Let $n'>n$ and $1\leq j<n$. With $g=g_j$ there are constants
+$A,C<\infty$ and $0<\theta<1$ independent of $j,n,n'$ and the
+period such that, on the unit ball of ordinary remainders,
+\begin{equation}\label{uv:one}
+    \|\mathcal F_{n,j}(\mathcal R)-\mathcal F_{n',j}(\mathcal R)\|_{j-1}
+        \leq C g^{-A}\theta^{n-j}\;.
+\end{equation}
+The assertion holds on the common source balls, with constants
+allowed to depend on the fixed parameters of the construction.
+\end{proposition}
+
+\subsection{Which coefficients change?}\label{uv:coeff}
+
+Put $\epsilon_j=\theta^{n-j}$, taking $\theta$ at least the
+$\theta_0$ of \eqref{formal:diff}. We use $C g^{-A}$ for bounds
+by a fixed power of $1/g$, with possibly different constants at
+different occurrences. In particular this includes any fixed
+polynomial in $1+j$, $b$ and $R$, by Section~\ref{setup:choices}.
+It will be essential below that the power does not grow with the
+number of factors in a connected component.
+
+The depth of the shallower construction is $n-j\geq1$.
+By Proposition~\ref{flat:prop} the differences of the flat arrays,
+including the auxiliary rows, cost $C\epsilon_j$ in exponential row
+and column sums. A fixed number of path moments is allowed by reducing
+the width. The direct coefficient $c_d$ is common at positive depth.
+Thus the clips, selectors, fine and noise profiles, predictor
+likelihoods, thresholds and geometric tests have precisely the
+same values at fixed physical fields. In particular, a selector
+in \eqref{energy:selector} uses the input lengths, which do not
+depend on $\ell$. The decision to include a row in
+\eqref{energy:affine-formula} uses its potential stencil.
+Neither decision involves a test of a varying numerical coefficient.
+
+We record in more detail how we use the estimates for the prescribed
+exponents. At one level the differences of their absolute coefficient
+lists, including any fixed number of derivatives on the regular
+charts used for matching, cost $C g^{-A}\epsilon_j$ in sums through
+a site. Here and below a derivative on a chart refers to the analytic
+formula with its indicator held fixed. To verify the assertion,
+start with \eqref{formal:diff}. In the construction of
+Proposition~\ref{rep:prop} a bounded linear lift applies to the
+difference, since both arguments belong to the same image. In a
+product we replace one coefficient at a time, using the original
+absolute estimates on the other coefficients. For a translation
+or a path the factors from a fixed order of differentiation or
+Taylor translation are polynomial in its length. These factors
+are summable at a smaller width. This proves the bound successively
+at the finitely many retained degrees, including the subtractions
+of lower degrees and the base rows. Cutting the paths afterwards
+retains the bound because we use the same cut in the two sums.
+A good box costs at most a polynomial in $1+R$ placements per
+site. On actual good fields the transports are unitary and the
+site variables are bounded. On the smaller complex charts the
+products along paths are bounded as in the proof of
+Proposition~\ref{rep:prop}. Cauchy's estimate there costs only
+inverse powers of the chart radii. The explicit coupling factors
+have bounded degree. This proves the assertion also for the
+suprema of the differences on the original good sets.
+
+The affine matrices and offsets of \eqref{gas:substitution}
+satisfy the same difference estimate, in row and column sums for
+the matrices and in supremum for the offsets. Indeed the selected
+rows in \eqref{energy:affine-formula} use bounded extensions of
+frozen inputs. In the targets, $v'$ has bounded direct components,
+and a selected second component has input lengths bounded by
+$t'\exp(\sigma_{\rm sel}\dist)$, which can be summed against
+the exponential row bound. For example, write $|M|_w$ for the
+larger absolute row and column sum with weight $e^{w\dist}$.
+If the difference bound holds at $w_0\leq\sigma_{\rm sel}$
+and individual bounds hold at $w_1>\sigma_{\rm sel}$, choose
+$0<\omega<1$ with $\omega w_0+(1-\omega)w_1>\sigma_{\rm sel}$.
+H\"older's inequality gives
+\[
+    |\Delta M|_{\sigma_{\rm sel}}
+       \leq |\Delta M|_{w_0}^\omega
+            |\Delta M|_{w_1}^{1-\omega}
+       \leq C\theta^{\omega(n-j)}\;.
+\]
+We can therefore replace $\theta$ by $\theta^\omega$ and keep
+the original selectors. This loss is made once on the flat
+arrays, before the calculation at the common step. For the other terms use
+\eqref{gas:gram} and the fixed analytic predictor margins on selected
+rows. In taking differences of matrix powers we use
+\[
+    T_1^k-T_0^k=\sum_{l=0}^{k-1}T_1^l(T_1-T_0)T_0^{k-l-1}\;.
+\]
+Thus \eqref{gas:powers} gives the additional factor
+$C k q_1^{k-1}$ at a common reduced width. This proves the bounds
+for $D_b,G_b,u$ and the paired diagonal logarithms. It also gives
+a summable bound for the difference of the long trace lists.
+For a list of $k$ matrix blocks retain the small factors
+$C_L e^{-c_L b}$ on all but the replaced block. The remaining
+sum over lengths is bounded by a polynomial in $1+R$ times
+\[
+    \sum_{k\geq1} k^2\big(C_L(1+R)^C e^{-c_L b}\big)^{k-1}\;,
+\]
+by the count following \eqref{gas:trace}. This estimate allows
+any of the fixed support exponents used there. It applies to the
+lists with $\mathcal T$ as well. No comparison of two extensive
+determinants is needed.
+
+\subsection{An integrated component}\label{uv:component}
+
+We compare a single component of \eqref{gas:first} before taking
+the connected logarithm. Fix its exterior fields, tags and frozen
+variables. In its list use $I$ as in Section~\ref{gas:continuity},
+including every active block on which an actual fine-field test,
+an inherited coefficient or a predictor decision depends. Keep the
+other Gaussian variables fixed for the moment. For the two cutoffs
+write
+\[
+    a_I=A_i Z_I+u_i,\qquad A_i=gD_{b,i}[I,I],\qquad i=0,1\;,
+\]
+where $u_i$ here includes the exterior contribution. We integrate
+over the same coordinates $a_I$ at both cutoffs. At fixed $a_I$
+the actual fine fields in the Borel factors agree, since their
+origins are the copied fields $\bar V,\bar H$. In particular there
+is no difference of values of an arbitrary bounded measurable
+incoming remainder at nearby arguments.
+
+Let $s$ be one plus the number of elementary occurrences with
+multiplicity, plus the total number of seeds, the sum of lengths
+of the determinant lists in blocks and the sum of the old cover
+costs of inherited labels. The total number of real coordinates
+read in the component is at most $C(1+R)^C s$ by the support
+rules and \eqref{gas:cover}. We write $D=Cg^{-A}s^C$ in the
+following estimates. The exponents in this notation are fixed.
+Under the two inverse maps on either image of the Gaussian product
+of balls, the two values of $Z_I$ differ by at most $D\epsilon_j$.
+This follows by subtracting the two affine equations and using
+$\|A_i^{-1}\|\leq C_L/g$ and $|Z_I|\leq C\sqrt{|I|}\,t/g$
+on its own ball product. The logarithms of the absolute Jacobians
+differ by at most $D\epsilon_j$, by integrating the trace of the
+inverse times the difference along the positive matrix segment.
+On the intersection of the images the Gaussian exponents also
+differ by at most $D\epsilon_j$. Thus the absolute difference of
+the densities there is bounded by $D\epsilon_j$ times their sum,
+by the elementary exponential difference inequality. The
+conditioning constants are common.
+
+We need the same small factor on the part of either image missed
+by the other, \emph{together with} the rare-event bound. Let $k$
+be the number of rare labels. For either endpoint select the disjoint
+test sets in the proof of \eqref{gas:rare}. In the original Gaussian
+coordinates at that endpoint, the missed part requires some block
+in $I$ to lie within $D\epsilon_j$ of the boundary of its ball.
+If $D\epsilon_j$ exceeds half the radius, the ordinary rare bound
+already suffices after multiplication by $2D\epsilon_j$.
+Otherwise a specified shell has probability at most
+\[
+    C_L(1+t/g)^C D\epsilon_j \exp(-c_L t^2/g^2)
+\]
+by radial integration. Discard at most one selected test set,
+the one meeting that block. All the other selected events are
+independent of the shell and of one another. The exponential of
+the shell pays for the discarded test. Summing over the blocks
+shows that the missed part with all rare tests costs at most
+\begin{equation}\label{uv:shell}
+    C g^{-A}s^C\epsilon_j
+       \exp\big(-c_L k g^{-2\eps}/(1+R)^3\big)\;.
+\end{equation}
+This argument integrates also the Gaussian coordinates outside
+$I$. The implication from a rare test to a large coordinate is
+used at the endpoint whose measure we integrate. On the intersection
+we can use the same implication with either density, since the
+actual test values agree. When $I$ is empty there is no missed part.
+
+It remains to compare the factors on the intersection. For an
+optional analytic exponent the change at fixed $Z$ costs
+$C g^{-A}\epsilon_j$ in the hit sum, by Section~\ref{uv:coeff}
+and the explicit rows of Section~\ref{gas:guards}. For the change
+in $Z$ we use the segment in the product of balls and the first
+derivative there. The analytic bounds after \eqref{gas:psi}
+give a hit sum at most $C g^{-A}$ for this derivative, with the
+polynomial count of coordinates included. The two coordinate
+errors of \eqref{gas:affine-difference} satisfy the same estimates
+by their linear and quadratic formulas. For the exponential minus
+one use the larger real part of the two endpoint exponents.
+Thus after removing the common factor $s^C\epsilon_j$, a single
+changed optional factor costs at most $C g^{-A}$ in the same
+weighted hit sum. For a power of an exponent this replaces one
+occurrence, leaving the other powers and the repetition factorial
+in place. The inherited and rare factors on the intersection have
+no change at all.
+
+For a required product $B_S$, the frozen normalisations, Haar
+factors at fixed displacements, likelihoods and profiles are
+identical. We can discard the term if a required test fails at
+these arguments. In the remaining exponential the difference of
+logarithms is bounded by
+\[
+    Cg^{-A}s^C\epsilon_j
+       \left(1+\mathcal W(D_S)+\sum_{x\ {\rm frozen\ in\ the\ product}}
+                     |h_x|^2\right)^C\;.
+\]
+Indeed in \eqref{energy:rows} all coefficients which change are
+flat arrays, products of such arrays or prescribed short terms
+on their tested domains. The direct costs are common. The
+unclipped rows are at most polynomial in the site fields,
+since transports are unitary and the scalar predictor uses a
+bounded projection. The exterior site fields read here are
+bounded on good sites and controlled on the others by the site
+part of \eqref{gas:charge}. In a required neighbourhood every
+such flag belongs to the same seed component. Active scalar
+displacements are bounded. The selected affine squares and the
+mean and trace terms obey the bounds of Section~\ref{uv:coeff}.
+These observations give the displayed estimate by taking one
+difference at a time. Multiplying by the sum of the endpoint
+bounds \eqref{gas:seed} absorbs the flag polynomial at a smaller
+rate. The frozen scalar probability laws have all fixed moments,
+so integrating the remaining polynomial costs at most another
+fixed power of $s$ and $1/g$. This uses only a single polynomial
+for the entire difference. In particular no unbounded power of
+a frozen variable is exponentiated.
+
+Together these estimates compare the integrated component by
+the original absolute products with reduced positive rates,
+times $C g^{-A}s^C\epsilon_j$, allowing in addition the
+replacement of one optional weight by the hit bound just described.
+To see this on the intersection, telescope the product once, then
+integrate against either endpoint density. All the small weights
+at the other positions are bounded by the sums of their endpoint
+majorants. For terms with no changed factor use the density
+difference and \eqref{uv:shell}. This also proves the estimate
+for arbitrary bounded measurable inherited inputs on their
+prescribed domains.
+
+\subsection{Summing the differences}\label{uv:sum}
+
+\begin{proof}[Proof of Proposition~\ref{uv:step}]
+We first sum the differences before matching. We explain the
+summation since taking an inverse power of $g$ at every occurrence
+would invalidate the tree estimate.
+
+Use the majorants of Section~\ref{gas:counting} at both endpoints.
+A polynomial in the total size $s$ of one component can be paid
+by an arbitrarily small exponential in $s$. For occurrences we use
+the spare factor of two in the tree bound, for seeds a fraction of
+$g^{-2\eps}|S|$, and for a determinant list a fraction of its
+exponential decay in the number of blocks. For old cover costs use
+part of the spare $e^{-d_R(X)/2}$ in \eqref{gas:project-hit}.
+This last estimate applies also to the single inherited term
+\eqref{gas:single}, since we need only a polynomial loss in $1/g$
+in the present comparison. A fixed number of extra choices of an
+occurrence, or of a site in its support, is covered by these same
+bounds and a polynomial in $1+R$.
+
+After division by $\epsilon_j$, the one exceptional optional
+weight in Section~\ref{uv:component} has hit sum at most $Cg^{-A}$
+at the required input exponent. Multiplying just that weight by
+$g^{A+1}$, with $A$ increased if necessary, makes this hit sum at
+most $Cg$. We can add it to the ordinary weights in
+\eqref{gas:tree-cond}, since $(1+R)^C g$ tends to zero. The
+terms using the added weight exactly once bound the sum with a
+single replacement. Undoing the multiplier therefore costs only
+one power $g^{-A-1}$. For terms without an exceptional position
+we simply sum the original majorants with the reduced rates.
+In both cases the differences of $u_\Gamma$ have hit sum at most
+$C g^{-A}\epsilon_j$. For $v_\Gamma$ we keep in addition a
+factor $\exp(-c_Lg^{-2\eps})$ and the pointwise flag weight of
+\eqref{gas:reserve}, with a smaller rate. Indeed a flag is still
+a seed in the changed component, even if the difference comes
+from its required exponential.
+
+All subsequent overlap conditions depend only on labels. In
+\eqref{gas:log} we replace one component at a time, using the same
+rescaling of its hit sum. In the exponential restoring exclusions
+we replace either a flagged component or one term of the logarithm.
+The remainder of the product contains an unchanged flagged
+component in the latter case. In the former case the changed
+component already has its flag bound. The disjoint flag sets add
+their charges, exactly as in \eqref{gas:reserve}. Thus both tree
+summations preserve the estimates after reducing the rate.
+There are only finitely many applications of the tree estimate,
+and we start with the corresponding finite reserve of support
+exponents. In separating the short terms \eqref{gas:bulk} we can
+bound their differences directly by the finite cumulant formula.
+At each of the boundedly many positions the Gaussian law of $Z$
+is common, and only the analytic exponents change. This costs
+$C g^{-A}\epsilon_j$ in the hit sum, including the finite tree
+count. Subtracting this list from the full logarithm gives the
+required bound on the regular part without needing a small
+Taylor remainder in the difference.
+
+We next verify that matching does not require a second comparison
+of the interacting integrals. The finite cumulants just considered
+are compared on the analytic charts of Section~\ref{match:error}.
+In the difference of an analytic expression, the estimates of
+Section~\ref{uv:coeff} hold also on the smaller polydiscs. Indeed
+the polynomial bound there on a matrix power follows by the same
+telescoping formula, since the strict norm bound holds there.
+For a fixed Taylor coefficient use Cauchy's estimate on these
+discs, and for a tail subtract the finitely many Taylor coefficients
+from the actual value. An external Taylor remainder is a fixed
+linear combination of evaluations and derivatives with the same
+test at both cutoffs. The required factors from derivatives,
+sums over displacements and explicit inverse couplings are all
+bounded by $C g^{-A}$. Where a full Gaussian moment has been
+added and subtracted, the polynomials are of fixed degree. Their
+moments and the difference of the moments are bounded by expanding
+the finite pairings with one coefficient replaced. In particular
+no estimate on the difference is inferred from the individual
+errors of an approximation.
+
+For the identities with indicators in Section~\ref{match:local}
+use the fixed linear choices in Lemma~\ref{alg:lift} and the
+construction of Lemma~\ref{rep:divergence}. The operations of
+translation, division on the image, and substitution of the paths
+through a fixed degree have at most polynomial cost in the range.
+For a difference this follows by applying the linear operations
+to the difference and replacing one slot in each multilinear
+operation. The choice of box and the set of translated indicators
+can include zero terms at each degree. The number of degree
+increases is fixed. This gives the bound $C g^{-A}\epsilon_j$
+for the regular correction and for the hit sum of changes of the
+small indicator corrections. The latter sum is inserted once as
+above when the corrections are attached to the forced terms.
+
+For the exceptional clipped difference the primitive is the
+same function at the two cutoffs. Only its coefficient changes.
+The assignment of an edge to a flag is also common. The sum of
+the absolute changes assigned to a site $y$ is bounded by
+$C g^{-A}\epsilon_j\mathcal W(\{y\})$, using \eqref{rep:lip}.
+In the difference of its two exponentials use the larger of
+their real parts. Both exponents spend at most half the available
+charge by \eqref{gas:localcharge}. The additional factor
+$\mathcal W(D)$ is absorbed by reducing the remaining rate.
+Enlargement and merging now use the same argument as in
+Section~\ref{gas:attachment} with one changed label.
+
+We have proved an anchored bound $C g^{-A}\epsilon_j$ and a forced
+hit bound $C g^{-A}\epsilon_j\exp(-c_Lg^{-2\eps})$. Division by
+$(g')^P$ costs a fixed power. Division by $w_{g'}$ is allowed since
+$g'=\sqrt L g$ and $g^{-2\eps}$ dominates $(g')^{-\eps}$.
+This proves \eqref{uv:one}.
+\end{proof}
+
+\begin{corollary}[Error at a common physical scale]\label{uv:common}
+For some $c>0$ and $C<\infty$, at level zero and uniformly on the
+admitted tori and the cover,
+\begin{equation}\label{uv:zero}
+    \|\mathcal R_{n,0}-\mathcal R_{n',0}\|_0\leq C e^{-cn}
+\end{equation}
+for $n'>n$. At any fixed level the same assertion holds with a
+constant depending on that level.
+\end{corollary}
+\begin{proof}
+Let $d=-\log\theta>0$. We take only
+$b_*=\lfloor\alpha n\rfloor$ common steps, where
+\[
+    \alpha=\frac{d}{2d+A\log L}\;.
+\]
+Then $L^{A\alpha/2}\theta^{1-\alpha}=e^{-d/2}$. On these steps
+$g_j^{-A}=g_*^{-A}L^{Aj/2}$. Applying \eqref{iter:twobound}
+with $b=b_*$ and summing the geometric weights gives at level $m$
+the bound
+\[
+    2\cdot4^{m-b_*}
+      +\frac{4}{3} C g_*^{-A} L^{A b_*/2}\theta^{n-b_*}\;.
+\]
+Thus $c=\min(\alpha\log 4,d/2)$ suffices at each fixed $m$.
+We enlarge the constant for the finitely many $n$ with $b_*\leq m$.
+\end{proof}
