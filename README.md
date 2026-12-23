@@ -1,3 +1,6 @@
+# Statement of Purpose
+This repo contains a collection of AI generated papers relating to Yang-Mills Theory. The problems solved here are all based on research questions I was interested in solving pre-AI, and I wanted to see which ones could be solved in one shot by AI. The papers were generated with ChatGPT Astra 6.3 on Ultra/Persistent mode with each manuscripts taking roughly between 0.5 and 3 hours to generate with almost no human input. These papers are not yet lean formalized and I do not claim to have a detailed understanding of them as of December 23rd 2026.
+
 # Yang–Mills theory and Higgs fields
 
 [**Guide to the arguments**](docs/proof-guide.pdf) · [Two dimensions](2d/README.md) · [Three dimensions](3d/README.md) · [Pure lattice gauge theory](pure-gauge/README.md) · [Literature](LITERATURE.md) · [Build and verification](BUILDING.md)
