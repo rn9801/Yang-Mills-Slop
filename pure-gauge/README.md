@@ -61,6 +61,6 @@ The classical strong-coupling results in §2 provide the comparison for represen
 
 ## Source history
 
-The [submission snapshot](https://github.com/rn9801/Yang-Mills-Workspace/tree/81e31a62d9cdfdf45c5f379384c7946d0a37bf07) retains all five supplied TeX/PDF pairs before editing. In that snapshot `U(N)-Gapless` is filed as `unitary-gaplessness`. The current edition integrates the short-loop note in Appendix C and builds four papers. The draft bylines remain blank.
+The [submission snapshot](https://github.com/rn9801/Yang-Mills-Slop/tree/81e31a62d9cdfdf45c5f379384c7946d0a37bf07) retains all five supplied TeX/PDF pairs before editing. In that snapshot `U(N)-Gapless` is filed as `unitary-gaplessness`. The current edition integrates the short-loop note in Appendix C and builds four papers. The draft bylines remain blank.
 
 Run `make pure` from the repository root to regenerate the four PDFs and `make check-pure` for [finite checks](checks.py) and [Gaussian blocking identities](check_block.py). The checks address specific normalizations and finite-dimensional identities. They cannot certify a thermodynamic limit, a uniform iteration or a phase transition.

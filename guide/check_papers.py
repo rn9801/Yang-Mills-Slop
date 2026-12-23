@@ -14,7 +14,7 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 BUILD = ROOT / ".build"
-GITHUB = "https://github.com/rn9801/Yang-Mills-Workspace/"
+GITHUB = "https://github.com/rn9801/Yang-Mills-Slop/"
 CORE = "three-dimensional-higgs"
 PROGRESS = "higher-rank-mass-gap"
 GUIDE = "proof-guide"
