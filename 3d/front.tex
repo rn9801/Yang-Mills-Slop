@@ -238,15 +238,22 @@ at nonzero Higgs radius. There are also two source subtractions in
 prescribes the current pair at coincidence. Their locality permits
 the reflection form to be evaluated on separated time halves.
 
-\para{Uniform control through the last block}
-Theorem~\ref{gas:theorem} represents the exact marginal by a regular
-part and a sum over regions covering large fields.
-Proposition~\ref{match:prop} compares the regular part with the
-prescribed next action. Uniform estimates on this comparison,
-including boundary terms from moving the tests for small fields,
-are the principal steps requiring scrutiny. The stability estimate
-\eqref{iter:contract} is used to sum the differences between
-successive cutoffs down to a common terminal mesh.
+\para{Changing the cutoff}
+At two cutoffs the block integrals use different prescribed actions.
+If we keep the action fixed, the remainder contracts by a factor
+$1/4$ at each step. We therefore compare the two actions on the
+same incoming remainder in \eqref{iter:defect}. The change of the
+Gaussian variables in this comparison has a boundary contribution
+from the restrictions to balls, even when the actual field tests
+are identical. Lemma~\ref{gas:affine-variation} bounds it for a
+finite set of blocks. The subtracted source terms converge
+geometrically by Lemma~\ref{lim:contact-rate}. For the full
+logarithm we obtain convergence by first keeping a fixed number
+of steps. To obtain a rate we let that number increase as a small
+fraction of the total depth. Theorem~\ref{lim:uv-rate} gives a
+positive power of the spacing for the doublet, uniformly in the
+period. Theorem~\ref{sungas:rate} gives a power at general rank
+with a volume-dependent prefactor.
 
 \para{Clustering and the spectrum}
 In the doublet case the remaining angular variables can be integrated
