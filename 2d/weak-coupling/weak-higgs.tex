@@ -195,10 +195,10 @@ Section~\ref{sec:integrate}, the error bound in~\eqref{eq:comparison} is
 In Section~\ref{sec:row} we spread each missing sum over a long interval
 on one side of the reflection axis. The resulting source and its mirror
 image have a difference of zero column sum and small Gaussian variance.
-Their pairings with the curvature are therefore close in probability.
-Since oriented curvature changes sign under reflection, positivity
-forces the sine of each pairing to be small in $L^2$. This removes
-the compensating source from the characteristic function.
+We estimate the difference of the two phases in $L^2$. Since
+oriented curvature changes sign under reflection, reflection positivity
+then bounds the error in removing the compensating source by
+$O(\sqrt a)$ for each fixed test.
 
 \partitle{Which masses survive the invariant projection?}
 Section~\ref{sec:gap} computes the covariance across a time reflection.
@@ -550,49 +550,73 @@ $0\le n<R$ and zero elsewhere. Let $D^-$ be its reflection under
 $n\mapsto -n-1$. Then $a^2\|D^\pm\|_2^2\le K a$.
 Both $D-D^+$ and $D^+-D^-$ satisfy all the requirements
 of Section~\ref{sec:integrate}.
-By~\eqref{eq:comparison} with $J=0$, the difference
-$A_+-A_-=\langle D^+-D^-,z\rangle$ tends to zero in probability,
-where $A_\pm=\langle D^\pm,z\rangle$. Indeed~\eqref{eq:comparison} holds for any fixed
-multiple of the sources, so the characteristic functions tend to one.
-L\'evy's continuity theorem \cite[Theorem~26.3]{Billingsley} gives
-convergence in law to the point mass at zero and hence convergence
-in probability.
-
-Reflection in row zero sends $P_{l,n}$ to $P_{l,-n-1}^{-1}$, by the
-horizontal product formula. Thus $A_+$ is supported in the upper
-half including row zero and reflects to $-A_-$. Reflection positivity
-applied to $\sin(tA_+)$ gives $\E[\sin(tA_+)\sin(tA_-)]\le0$, whence
+Write $A_\pm=\langle D^\pm,z\rangle$. We need to control the phase
+of $A_+$, whereas \eqref{eq:comparison} only controls the difference
+$A_+-A_-$. For $|t|\leq1$, applying that estimate with $J=0$ gives
+\begin{align*}
+    \E|e^{itA_+}-e^{itA_-}|^2
+        &=2\big(1-\re\E e^{it(A_+-A_-)}\big)\\
+        &\leq t^2a^2\|D^+-D^-\|_2^2+K a^2 L
+        \leq K a\;.
+\end{align*}
+Reflection in row zero sends $P_{l,n}$ to $P_{l,-n-1}^{-1}$
+by the horizontal product formula. Hence $A_+$, supported in the
+upper half including row zero, reflects to $-A_-$. Reflection
+positivity for $\sin(tA_+)$ gives
+$\E[\sin(tA_+)\sin(tA_-)]\leq0$, so
 \[
- \E\sin^2(tA_+)\le \E(\sin(tA_+)-\sin(tA_-))^2\longrightarrow 0.
+    \E\sin^2(tA_+)\leq \E|\sin(tA_+)-\sin(tA_-)|^2\leq K a\;.
 \]
-Here the convergence on the right follows from boundedness and convergence
-in probability of the difference of sines. Taking $t=1/2$ gives
-$\E|e^{i A_+}-1|^2=4\E\sin^2(A_+/2)\to0$. This permits restoring
-$D^+$ in the characteristic function. Its contribution to the quadratic
-form also vanishes by Cauchy--Schwarz. We have proved~\eqref{eq:comparison} with an
-$o(1)$ error for the original tests.
+Using $t/2$ in this bound gives $\E|e^{itA_+}-1|^2\leq 4Ka$.
+Consequently restoring $D^+$ in the characteristic function costs
+at most $2\sqrt{Ka}$ by Cauchy--Schwarz. Since $a\|D\|_2$ is bounded
+and $a\|D^+\|_2=O(\sqrt a)$, the same order suffices for the change
+of the quadratic form. We have proved \eqref{eq:comparison} for
+the original tests with error $O(\sqrt a)$.
 
 \clearpage
 \sect{Continuum covariance and physical gap}\label{sec:gap}
-For the scalar multiplier, rescale the Fourier variable to $p=ak$.
-The denominator after rescaling is $m^2+\sum_i|e^{iak_i}-1|^2/a^2$.
-For each vector species the inverse multiplier tends to
+It remains to compare the quadratic forms. In Fourier variables
+$p=ak$ the rescaled scalar denominator is
+$m^2+\sum_i|e^{iak_i}-1|^2/a^2$. For each vector species the
+limiting inverse is
 \[
- [(M_j^2+|k|^2)I_2-kk^{\mathsf T}]^{-1}
- =\frac{I_2+kk^{\mathsf T}/M_j^2}{|k|^2+M_j^2}.
+    [(M_j^2+|k|^2)I_2-kk^{\mathsf T}]^{-1}
+    =\frac{I_2+kk^{\mathsf T}/M_j^2}{|k|^2+M_j^2}\;.
 \]
-Indeed $d/a$ has symbol tending to $i(-k_2,k_1)$, and the Fourier
-measure factor $a^2$ cancels the squared $1/a$ from the link source
-relative to the Riemann sum. The rescaled inverse multipliers are bounded
-by the respective inverse squared masses. For a smooth compactly supported
-test $f$, $a^2\sum_x e^{-iak\cdot x}f(ax)$ converges to $\widehat f(k)$
-and is bounded by $K_j(1+|k|)^{-j}$ for every $j$ on the scaled Brillouin
-zone. This follows by repeated lattice summation by parts and
-$|e^{iak_i}-1|\ge 2a|k_i|/\pi$ there. Dominated convergence and
-$a^2\|D\|_2^2\to\int|C|^2$ now give Gaussian limits for all real linear
-combinations by the continuity theorem \cite{Billingsley}. The
-Cram\'er--Wold theorem \cite{CW} gives joint convergence for every
-finite family of tests.
+Indeed $d/a$ has limiting symbol $i(-k_2,k_1)$ and the measure
+factor $a^2$ cancels the squared $1/a$ from the link source relative
+to the Riemann sum. On the scaled Brillouin zone each rescaled
+difference symbol differs from its limit by at most $Ca|k|^2$.
+Thus the quadratic symbols differ by at most $Ca|k|^3$.
+The resolvent identity gives the same order for the inverses,
+since each inverse is bounded by the inverse squared mass.
+
+For a smooth compactly supported test $f$, Poisson summation gives
+\[
+    a^2\sum_x e^{-iak\cdot x} f(ax)
+    =\sum_{j\in\mathbb Z^2}\widehat f(k+2\pi j/a)\;.
+\]
+The terms $j\ne0$ sum to $O_r(a^r)$ for every $r>2$ uniformly
+on the zone, by rapid decay. Taking $r>4$ absorbs its area.
+The continuum integral outside the zone decays faster than any
+power of $a$, and the symbol error integrates to $O(a)$.
+Applying the same summation formula to $|C|^2$ at zero frequency
+gives this bound also for the curvature variance.
+
+Write $\Phi_a$ for the characteristic function of
+\eqref{eq:observables} and $\Phi_0$ for that of the stated Gaussian
+law. For fixed tests and $0<a'\leq a$ we obtain
+\begin{equation}\label{eq:weak-two}
+    \sup_{|t|\leq1}|\Phi_a(t)-\Phi_0(t)|\leq K\sqrt a,
+    \qquad \sup_{|t|\leq1}|\Phi_a(t)-\Phi_{a'}(t)|\leq 2K\sqrt a\;.
+\end{equation}
+The bounds hold for any of the prescribed thermodynamic limits.
+When $C=0$ the first comparison uses \eqref{eq:comparison}
+directly, so both errors are $O(a)$. Applying the continuity
+theorem \cite[Theorem~26.3]{Billingsley} to every fixed real
+linear combination gives joint convergence by the
+Cram\'er--Wold theorem \cite{CW}.
 
 \partitle{Time reflection}
 We compute the positive-time Hilbert space directly in the

@@ -159,46 +159,66 @@ For arbitrary ends the $L^p$ norm in \eqref{eq:nuL} is bounded locally
 by $C_p(1+\log_+(1/(|x-y|+a)))$.
 \end{proposition}
 \begin{proof}
-First, any fixed graph of coarse dyadic grid edges is represented
-by products of fine links. The law under $\mu_{\rm pl}$ is the exact
-coarse law. For any fixed trace polynomial the probability of
-deviation by a fixed amount from its master value is $O(e^{-cN^2})$
-by Proposition~\ref{prop:word}. This dominates the cost
-$e^{C N d^2}$ in \eqref{eq:local} for every fixed observing block.
-The conclusion also holds for a normalized trace with an insertion
-of the coarse capped Dirichlet inverse \eqref{eq:cap}, by uniform
-polynomial approximation on its fixed spectral interval. The finite
-factor converting to a kernel is included before setting the
-approximation tolerance.
+For a loop on a fixed dyadic graph we can compare all its
+refinements with a single number. Indeed the products along the
+subdivided edges have exactly the coarse law under $\mu_{\rm pl}$.
+Let $w$ be a fixed product of normalised traces of closed words
+on this graph and enclose the graph strictly inside a dyadic square
+of side $d\geq1$. For any refining mesh, $L\geq2d$ and
+$1\leq p<\infty$, we claim
+\begin{equation}\label{eq:coarse-word-error}
+    \|w-\ph(w)\|_{L^p(\nu)}\leq C_{p,w,d}N^{-1/2}\;.
+\end{equation}
+The constant may also depend on the fixed graph and couplings.
 
-Next choose a fixed large Dirichlet square around the measurements.
-By \eqref{eq:rnu}, with probability tending to one there is no
-stabilizing shift throughout it. By Lemma~\ref{lem:green} the error
-of replacing the global inverse by its Dirichlet version is arbitrarily
-small in probability as the margin grows, uniformly in the mesh.
-On the fixed square the unshifted fine and coarse operators both
-have the lower bound $s/2$ with probability tending to one. For the
-coarse operator, apply \eqref{eq:local} separately to the frame
-bounds on each of its finitely many unit patches, pulled back by
-edge subdivision. Increase $K_{\rm c}$ once for these fixed-size
-tests if necessary. The constants here are independent of the size
-of the large Dirichlet square.
+To see where the power of $N$ comes from, centre $w$ at its
+pure planar mean $\bar w_N$. The deviation event is gauge
+invariant. Combining \eqref{eq:tracecon} with \eqref{eq:local}
+gives, for a nonconstant word,
+\[
+    \Prb_\nu(|w-\bar w_N|>t)
+    \leq \min\big(1,4^{1/4}\exp(CNd^2-c_wN^2t^2)\big)\;.
+\]
+For $t\geq A/\sqrt N$, with $c_w A^2>2Cd^2$, the exponent is at
+most $-c_w N^2t^2/2$. Integrating the tail and using the
+$O_w(N^{-2})$ error in Proposition~\ref{prop:word} proves
+\eqref{eq:coarse-word-error}. In particular, at ranks $N,N'$ and
+any two such refinements, the expectations differ by at most
+$C_{w,d}(N^{-1/2}+(N')^{-1/2})$.
 
-On the event of these lower bounds, compare the fine and coarse
-regular kernels and paths as in the box proof of
-Theorem~\ref{thm:masterGreen}. For fixed tolerance the pure failure
-probability of the comparison \emph{with the lower bounds imposed}
-is at most $C e^{-MN}$ for arbitrary $M$ by taking the coarse mesh
-small enough, by Lemmas~\ref{lem:tests} and \ref{lem:galerkin}
-and the controlled frame estimates. This is a local orbit event.
-Choose $M$ after the large square and apply \eqref{eq:local}. This
-order is important because the cost there depends on its area.
-It proves the reduction to a fixed coarse graph. In the case of a
-loop one only needs the transport comparison. Now apply the first
-paragraph and Theorem~\ref{thm:masterGreen}. Uniformity follows by
-the continuity bounds and finite nets, with rounding on the coarse
-grid. The local logarithmic bound and uniform integrability follow
-from Lemma~\ref{lem:green} and \eqref{eq:rnu}, using a fixed larger
-observation frame for nearby arguments and unitarity for the path.
-This proves all the assertions.
+A fixed trace polynomial satisfies the same estimate by linearity
+and the triangle inequality. For the capped Dirichlet inverse
+\eqref{eq:cap} we first approximate on the fixed coarse spectral
+interval by a polynomial, including the finite factor converting
+to a kernel in the tolerance. This gives convergence on the coarse
+graph. The constant in \eqref{eq:coarse-word-error} depends on
+the polynomial, so this argument gives no uniform power of $N$
+for the inverse.
+
+For the line observables we still have to justify fixing the graph.
+We choose a large Dirichlet square about the measurements. By
+Lemma~\ref{lem:green} the error of restricting the inverse to this
+square becomes arbitrarily small in probability as the margin
+increases, uniformly in the mesh. On the chosen square the probability
+of any stabilising shift tends to zero by \eqref{eq:rnu}. Both
+unshifted operators have lower bound $s/2$ with probability tending
+to one. For the coarse operator we apply \eqref{eq:local} on each
+unit patch separately, pulling the frame bounds back by subdivision.
+We can thus choose $K_{\rm c}$ for these fixed size tests independently
+of the large square.
+
+With both lower bounds imposed, Lemmas~\ref{lem:tests}
+and~\ref{lem:galerkin} and the frame estimates give a pure failure
+probability at most $C e^{-MN}$ for the comparison of regular kernels
+and paths at fixed tolerance, as in Theorem~\ref{thm:masterGreen}.
+Since the cost in \eqref{eq:local} depends on the area, we choose
+$M>4Cd^2$ after fixing the observing square of side $d$, and only
+then take the coarse mesh sufficiently small. The failure probability
+under $\nu$ now tends to zero. For loops only the transport estimate
+is needed. The fixed graph comparison and Theorem~\ref{thm:masterGreen}
+give the stated limits. The continuity bounds allow finite nets with
+rounding on the coarse grid. Finally Lemma~\ref{lem:green} and
+\eqref{eq:rnu} give the local logarithmic bound and uniform
+integrability by using a common larger frame for nearby arguments
+and unitarity along the path.
 \end{proof}

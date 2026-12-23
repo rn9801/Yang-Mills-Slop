@@ -27,35 +27,55 @@ uniformly in the unit edges, for every fixed finite $p\ge1$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-For one plaquette with the heat law let $y$ be the likelihood ratio
-with the indicated angle cutoff. Both laws have outside mass at most
-$C e^{-c t^{-2\alpha}}$. This follows from the heat bound and from
-$1-\cos r\ge c r^2$ for $0\le r\le\pi$ with $z_t\asymp t^{3/2}$.
-The normalizing constant $z_t$ relative to the leading Gaussian
-normalization differs from one by $O(t)$: use the spherical radial
-volume element proportional to $\sin^2 r\,\dd r$, expand on the
-cutoff, and integrate $O(r^2+r^4/t)$ against the scaled Gaussian.
-There the local heat expression and the Taylor expansion of the
-cosine give
+We shall use the following stronger form of the first bound in
+\eqref{eq:Y}. For each fixed $1\leq p<\infty$, uniformly in the unit edges,
+\begin{equation}\label{eq:cell-likelihood}
+    \|Y_i\one_{E_i}-1\|_{L^p}\leq C_p a\;.
+\end{equation}
+The gain comes from centring the error on each plaquette. Adding
+the absolute errors would give a bound of order one.
+
+Under the heat law of one plaquette let $y$ be the ratio $w_t/p_t$
+cut off at angle $t^{1/2-\alpha}$. Both laws give the complement mass
+at most $C e^{-c t^{-2\alpha}}$, by the heat bound,
+$1-\cos r\geq c r^2$ on $[0,\pi]$ and $z_t\asymp t^{3/2}$.
+In the integral for $z_t$ the radial volume element is proportional
+to $\sin^2 r\,\dd r$. Expanding the cosine on the retained ball and
+integrating $O(r^2+r^4/t)$ against the scaled Gaussian gives a relative
+error $O(t)$ in the leading Gaussian normalisation. Hence the local
+heat formula gives $|\log(w_t/p_t)|\leq C(t+r^2+r^4/t)$ there.
+Since the right hand side is bounded and has $L^p$ norm $O_p(t)$,
 \[
- |\log(w_t/p_t)|\le C(t+r^2+r^4/t).
+    \|y-1\|_{L^p}\leq C_p t,\qquad |\E y-1|\leq C e^{-c t^{-2\alpha}}\;.
 \]
-In particular $y$ is bounded, $\E(y-1)^2=O(t^2)$, and
-$\E(y-1)=O(e^{-c t^{-2\alpha}})$. Thus for each fixed positive
-integer $k$, $\E y^k=1+O_k(t^2)$. A product of at most $D^2$
-independent $y$'s tends to one in every fixed finite $L^p$ by
-expanding even moments of the difference, since $D^2 t^2\to0$.
+
+Consider $s\leq a^{-2}$ independent copies and write $\eta_j=y_j-\E y$.
+In the $2k$-th moment of $\prod_j y_j-(\E y)^s$ each of the $2k$
+factors supplies a nonempty set of centred variables. Every surviving
+index occurs at least twice. If there are $b$ distinct indices, the
+total degree is therefore at least $\max(2k,2b)$. Each index has at
+most $2^{2k}$ possible sets of occurrences and $0\leq\E y\leq1$, so
+\[
+    \E\left|\prod_{j=1}^s y_j-(\E y)^s\right|^{2k}
+    \leq \sum_{b=1}^s \frac{(C_k s)^b}{b!}\,t^{\max(2k,2b)}
+    \leq C_{k,g} a^{2k}\;.
+\]
+For $b\leq k$ use $s^k t^{2k}=O_g(a^{2k})$, and for $b>k$ sum
+the exponential series in $st^2$. The error in replacing $(\E y)^s$
+by one is at most $Cs e^{-c t^{-2\alpha}}$.
 
 For central plaquette functions $f_p$ their conditional product
 expectation is the convolution of $p_t f_p$ over the plaquettes
 evaluated at the boundary product, divided by $p_{g^2}$ there.
 This follows by the same convolution disintegration, or the
 axial construction of Section~\ref{sec:gauge}. In particular, on
-half the plaquettes the angle law is dominated by a fixed multiple
-of the independent heat law, because the unused kernels convolve
-to $p_{g^2/2}$. Split into two halves and apply Hölder to the
-difference of the product from one to obtain the first claim.
-For the second use the union bound in the convolution with all
+half the plaquettes the conditional angle law is dominated by a
+fixed multiple of the independent heat law, since the unused kernels
+convolve to $p_{g^2/2}$. Writing $U,V$ for the products on the two
+halves, we apply H\"older's inequality to $(U-1)V+(V-1)$ with the
+bounds just proved at an even order at least $2p$. This proves
+\eqref{eq:cell-likelihood}. For the second bound of \eqref{eq:Y}
+we use the union bound in the convolution with all
 kernels replaced by $w_t$, one restricted to the tail. Its $L^1$
 norm is exponentially small. A second kernel has supremum at most
 $C t^{-3/2}$ and the others have integral one. Absorb the polynomial
@@ -95,30 +115,66 @@ of such cells in the averaged estimate, including through
 per crude cell, by the deterministic counting proof of
 \eqref{eq:integrable}.
 
-In \eqref{eq:analytic} the pure gauge label now costs at most
-$\epsilon_g+o(1)$ by conditional integration of $|p_iY_i-1|$.
-For scalar labels partition according to $E_i$. On the good cells
-the conditional $L^2$ bounds in \eqref{eq:Y} and Cauchy--Schwarz
-against the large-field factors cost a fixed constant per scalar
-cell. On the other cells use the crude deterministic estimate;
-the second bound in \eqref{eq:Y} absorbs the whole displayed cost.
-The integration is conditional on unit edges, so independence is
-available for the $Y_i$ on the different cells. The ordinary random
-bounds in the remaining expectation use only ordinary inputs,
-as just verified. Summing over the choice of exceptional cells costs
-at most $2^{|I|}$. This proves the same polymer smallness test for
-sufficiently fine lattices after increasing the required $m$ if
-necessary. For this comparison it suffices to use the physical
-probes, whose path factors are bounded, and the stated Wick integrals.
+We can now compare the two actions on the whole plane. The difficulty
+is that the number of cells diverges with the volume. We introduce
+one complex parameter for all the cells and differentiate only after
+taking the logarithm, so that a contributing cluster must meet a mark.
 
-Finally each fixed collection of cells has the same limiting
-expectations as for heat kernels. Expand its differences at zero
-and one as in Section~\ref{sec:fixedlimits}. Contributions containing
-any exceptional cell vanish by the preceding bound (the pure label
-case follows from \eqref{eq:Y} and the heat tail). On the remaining
-cells each likelihood ratio can be replaced by one at a cost $o(1)$
-by Hölder, \eqref{eq:Y}, and \eqref{eq:integrable}. The absolute
-cluster tails are uniform. This proves equality of the limiting
-physical laws and hence of the reconstructed gap assertion. No
-exchange of an unbounded-volume product of likelihood ratios with
-the continuum limit is involved.
+\begin{proposition}[Change of action at fixed mesh]\label{prop:cell-comparison}
+Under the smallness conditions of Theorem~\ref{thm:cluster}, with
+$g$ and then $m$ sufficiently large, let $F_a$ be a fixed product
+of the physical probes with the uniform mark bounds above. Use the
+same subtraction and the same probe for the two actions. For all
+sufficiently small dyadic $a$, on the admitted tori containing the
+supports and in the thermodynamic limit,
+\[
+    |\E_{\rm W}F_a-\E_{\rm heat}F_a|\leq C_F a\;.
+\]
+The constant may depend on the couplings, rank and probes.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:activation} replace $p_i$ by $p_i[1+z(Y_i-1)]$.
+For $|z|\leq c_0/a$ the pure gauge label costs at most
+$\epsilon_g+C_g c_0$ after conditional integration of its absolute
+value. Indeed \eqref{eq:cell-likelihood} controls the truncated ratio
+and \eqref{eq:Y} the discarded mass. We choose $c_0>0$ small enough
+to retain the strict inequality in the summability test.
+
+On each scalar cell split the extra factor as
+\[
+    1+z(Y_i\one_{E_i}-1)+zY_i\one_{E_i^c}\;.
+\]
+The first two terms together have bounded conditional $L^2$ norm by
+\eqref{eq:cell-likelihood}. For the last term the crude estimate above
+costs at most
+\[
+    C c_0 a^{-1}\exp\big(C(1+|\log a|)^{C_7}-c a^{-4\alpha}\big)
+\]
+after conditional integration. This tends to zero. To see that the
+bounds multiply, condition on the unit edges and expand according
+to the cells on which we use the last term. The ordinary bounds
+then depend only on the remaining inputs. On these inputs we apply
+Cauchy--Schwarz and \eqref{eq:integrable}, using independence between
+cells for the product of the squared likelihood factors. The same
+estimates allow the fixed physical marks, since the transports are
+bounded and the Wick integrals have the stated moment bounds.
+The sum over the choices costs at most $2^{|I|}$, which we include
+in the constant per scalar label in \eqref{eq:analytic} before
+choosing $m$.
+
+Thus the connected expansion of Section~\ref{sec:thermo} converges
+uniformly on this disc. The coefficient of a single mark for $F_a$
+in the logarithm is a holomorphic function $B(z)$ bounded by $C_F$
+independently of the period. It gives the two normalised expectations
+at zero and one. For $a<c_0/2$, Cauchy's estimate on circles of
+radius $c_0/(2a)$ centred on $[0,1]$ gives
+$|B(1)-B(0)|\leq 2C_F a/c_0$. At fixed mesh the individual activities
+have thermodynamic limits by the finite-dimensional argument of
+Section~\ref{sec:fixedlimits}, since the cell ratios are bounded at
+that mesh. The uniform cluster tails allow passage to the plane.
+\end{proof}
+
+It follows that the two limiting physical laws agree, including the
+bound on the reconstructed Hamiltonian. The estimate compares the
+actions at a common spacing. The change of spacing for the heat law
+is a separate term in the comparison.

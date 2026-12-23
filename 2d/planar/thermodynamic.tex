@@ -88,20 +88,60 @@ is independent of the probes.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-First take $C_0\epsilon_g<\epsilon_0/2$, then
-$C(g,\lambda)m^{-\zeta}<\epsilon_0/2$. These choices are independent
-of $a$ and the marks. The factor $e^{\Gamma}$ cancels in normalized
-expectations. The first mark coefficient of the log partition equals
-its normalized expectation, and the coefficient of $z_1 z_2$ equals
-the covariance. A contributing connected cluster meets both marks,
-which gives \eqref{eq:cluster} by the diameter bound and the fixed
-mark radii. More generally all joint expectations follow from the
-finitely many connected coefficients. Truncating the series by
-diameter and number of vertex occurrences has a uniformly small
-tail by the inflated bounds. At fixed truncation, the rooted
-geometries stabilize on large tori, and the individual limits follow
-from Section~\ref{sec:fixedlimits}. This proves the statements.
+We choose $g$ so that $C_0\epsilon_g<\epsilon_0/2$, and then $m$ so
+that $C(g,\lambda)m^{-\zeta}<\epsilon_0/2$. These choices are independent
+of the mesh and the marks. The constant $e^\Gamma$ cancels in the
+normalisation. In the logarithm the coefficient of $z_1$ is the
+first expectation and that of $z_1z_2$ is the covariance. Every
+cluster contributing to the latter meets both supports, so the
+diameter estimate gives \eqref{eq:cluster}, with the fixed radii
+absorbed in the prefactor. We can treat a finite product as one mark.
+
+To compare two cutoffs we keep the same unit cells and the same
+mark. On a torus we first lift clusters near the mark to the plane.
+For a cluster $\mathcal A=(A_1,\ldots,A_k)$ write $c(\mathcal A)$
+for the connected graph coefficient including $1/k!$, and $w_a(A)$
+for the activity, with the mark parameter removed. We sum only over
+clusters containing the mark exactly once. Let $s(\mathcal A)$ be
+the diameter in cell units plus the total number of vertex occurrences,
+and let $U(A)$ be the common majorant in \eqref{eq:tree-weight}.
+We sum the two cell labels before taking absolute values, as in
+that estimate. The inflated tree estimate gives, for some $\rho>0$,
+\begin{equation}\label{eq:marked-tails}
+    \sum_{\mathcal A}|c(\mathcal A)|e^{\rho s(\mathcal A)}
+    \prod_{j=1}^k U(A_j)\leq C_F\;.
+\end{equation}
+Here we divide out the fixed small mark parameter and use part of
+the exponential reserved for vertex occurrences. The estimate holds
+also with the periodic distance on a torus.
+
+For $R\geq1$ only finitely many clusters with $s\leq R$ occur
+near the fixed mark. Once the period is large enough their geometries
+agree with those on the plane. For two such expansions define
+$\delta_R$ to be the maximum of $|w(A)-w'(A)|/U(A)$ over the
+polymers of these clusters, omitting zero majorants and taking an
+empty maximum to be zero. Replacing one factor at a time in the
+product costs at most $k\delta_R\prod_j U(A_j)$. Since $k\leq s$,
+we can sum this bound by \eqref{eq:marked-tails}. Discarding the
+larger clusters in both expansions gives
+\begin{equation}\label{eq:planar-comparison}
+    |\E F-\E' F'|\leq C_F\big(e^{-\rho R}+\delta_R\big)\;.
+\end{equation}
+Each retained activity is a finite combination of the expectations
+in Section~\ref{sec:fixedlimits}. At fixed $R$ their differences tend
+to zero, first for increasing periods at fixed mesh and then for
+two vanishing meshes on the plane. Letting $R$ increase proves both
+limits.
 \end{proof}
+
+For example, suppose that for two dyadic meshes $a'\leq a$ the
+retained differences satisfy $\delta_R\leq C_F a^\eta e^{bR}$
+with $\eta>0$ and $b\geq0$. Choosing
+$R=\eta\log(1/a)/(\rho+b)$ in \eqref{eq:planar-comparison} would
+give an error of order $a^{\eta\rho/(\rho+b)}$ relative to the
+limit. We will obtain a power in Section~\ref{sec:mesh-rate} by
+grouping clusters according to the cells they occupy. In this way
+we need no relative estimate on a single activity.
 
 \para{Two consequences used in reconstruction}
 First, for any fixed finite region the gauge marginal of the limiting

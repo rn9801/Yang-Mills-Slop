@@ -1,0 +1,337 @@
+\section{An error bound in the joint limit}\label{sec:joint-rate}
+
+The order of choices in the proof of Proposition~\ref{prop:coupledG}
+has a quantitative consequence. We can let the graph used for the
+comparison grow very slowly with the rank. This loses much of the
+concentration in \eqref{eq:tracecon}, but places no restriction on
+the relative rates at which the three cutoffs are removed.
+
+\begin{theorem}\label{thm:joint-rate}
+Under the hypotheses of Theorem~\ref{thm:main} put
+\[
+    B=2^{\lfloor\log_2\min(a^{-1},L,(\log N)^{1/30})\rfloor}\;.
+\]
+Take $B$ sufficiently large. On fixed compact observation regions
+use polygons of bounded segment count, the indicated rounding,
+and bounded Lipschitz weights and Lipschitz vertex maps for
+integrated tests. For each fixed $1\leq p<\infty$ the errors in
+\eqref{eq:looplim}--\eqref{eq:wicklim} in $L^p(\nu)$ are at most
+$C_p B^{-\delta_p}$ for some $\delta_p>0$. The same form of bound
+holds for the error in expectations of fixed products of lines
+with prescribed mutually separated ends and loops. The constants
+may depend on the fixed couplings, tests and separation. For
+continuous weights and vertex maps one must also include their
+moduli of continuity, as specified below.
+\end{theorem}
+
+We use first the Gaussian observables in
+\eqref{eq:nuW}--\eqref{eq:nuL} at $s=s_*$. For two meshes it is
+convenient to compare both with a deterministic expression on a
+third mesh. We need no estimate on the speed of passage from
+matrix inequalities to the master representation in
+Lemma~\ref{lem:transfer}.
+
+\subsection{A growing Dirichlet square}
+
+Take a dyadic square $J$ of side $D$ between $C_0\log B$ and
+$2C_0\log B$ containing the observations with margin $D/4$.
+Use a grid origin common to the two spacings $a$ and $1/B$.
+The comparison of local laws uses a square of side at most $8D$,
+which fits since $L\geq B$. At either mesh we use the unshifted
+operator on $J$ only on the event that its lower bound is $s/2$.
+The exceptional probability under $\nu$ is at most $CD^2 e^{-cN}$.
+Indeed at the finer resolution \eqref{eq:rnu} excludes all shifts
+on the enlarged square at this cost. At the coarser resolution
+apply the patch test in the proof of \eqref{eq:mastergap} separately
+on each unit patch pulled back by subdivision. On that fixed patch
+the controlled bound at the chosen threshold beats the cost in
+\eqref{eq:local}, as in Proposition~\ref{prop:coupledG}. One can
+increase the fixed threshold and then the mass threshold once.
+Using the whole square in this last probability estimate would
+introduce an unwanted factor $D^2$ in the exponent.
+
+We justify the dependence on $D$ in the mesh comparison. In the
+following estimates $C$ in a polynomial may change, but every
+degree is fixed independently of $D,B,a,N$. We claim that outside
+a set of pure probability at most $C\exp(-N D^3)$ and on the
+two lower bounds, the regular Dirichlet kernels at corresponding
+vertices in the nested frames differ by at most
+\begin{equation}\label{eq:box-power}
+    C(1+D)^C B^{-\epsilon_1}
+\end{equation}
+for some $\epsilon_1>0$. Here regular means that we subtract the
+free Dirichlet kernel in that frame. We use only vertices in the
+central region. The same estimate holds for the transports of a
+fixed number of segments rounded at the two resolutions.
+
+\para{Dependence of the frame estimates on the side}
+Rescale $J$ to a unit square, with $\sigma=\sqrt\alpha D$.
+In the proof of Proposition~\ref{prop:frames} use at subdivision
+$h$ the tail parameter $u=C(1+D)^k h^{-\epsilon/2}$ in
+\eqref{eq:bmop}, the Gaussian net bounds and Lemma~\ref{lem:bridge},
+with a fixed sufficiently large $k$. Start at
+$h_0\asymp(1+D)^{-k'}$ with $k'$ sufficiently large compared with
+$k$. Then $\sigma h u\leq c_0$, the logarithmic factor in the
+standard deviation of $f_h$ is absorbed by $h^{-\epsilon/2}$,
+and the axial replacement meets its threshold since
+$C\sigma u\sqrt h\leq h^{1/4}$. The failure probabilities summed
+over polynomially many positions and dyadic levels are bounded
+by $C e^{-2ND^3}$. In \eqref{eq:candidate} the constants come
+from the bounded number of products and the first and second
+powers of $\sigma u h^{\epsilon/2}$, hence are polynomial in $1+D$.
+The induction there closes by increasing $k'$ once. At earlier
+levels the angle bound $\pi$ divided by $h_0$ and the Gaussian
+bounds suffice. The same choice in the triangle and strip
+estimates of Corollary~\ref{cor:segments} costs a polynomial in
+$1+D$, including the coordinate rescaling. The two resolutions
+are beyond the initial level for large $B$.
+
+For the shell estimates of Section~\ref{sec:forms} use the same
+polynomial factor in the Gaussian tail thresholds. For the centred
+quadratic part take the moment order at least
+$C N(1+D)^4 b^{1/4}$ on shell $b$ in the proof of
+\eqref{eq:shellY}. The two terms in the moment bound there cost
+at most a further polynomial in $1+D$ times the original shell
+bounds. Markov's inequality at twice this bound gives summable
+failure probabilities of the required size. The deterministic
+subtractions cost $\sigma^2$ and $\sigma^2(1+|\log D|)$.
+The interpolation and summation in Proposition~\ref{prop:form}
+use fixed powers of these constants. We have thus obtained
+polynomial bounds for the two forms and their frequency tails,
+with the original strictly positive decay exponents.
+
+\para{The rate on finitely many modes}
+For sine indices of size at most $P$ first keep Gaussian frequencies
+below $M$. Both cutoffs will be small powers of $B$. In the unit
+coordinates the cosine test against the white noise differs from
+its step approximation by at most $C h(1+|k|)$ in $L^2$ for mode
+$k$. Thus the two-vector net estimate, with an additional
+factor $C(1+D)^k$ in the threshold for a fixed large exponent,
+bounds all the matrix differences of the corresponding white
+noise coefficients by $C(1+D)^C(1+M)^C/B$. There are $O(M^2)$
+tests, and $D\geq C_0\log B$. This uses the same white noise in
+the nested construction. The inverse eigenvalues and first
+differences of these modes have errors bounded by
+$C(1+M)^C/B$ by the sine and cosine formulas.
+For the remainder in \eqref{eq:R}, the increments at or below
+the coarser spacing $h_c=1/(BD)$ sum to $O((1+D)^C h_c^{1/2})$.
+For each earlier increment at $h$ the transverse slope is at
+most $C(1+D)^C h^{-1/2}$ inside its squares, whose boundaries are
+common to both meshes. Summing the sampling errors
+$C(1+D)^C h_c h^{-1/2}$ gives the same bound. The initial term
+is included with its two boundary values.
+
+The error in the first expansion of \eqref{eq:finitepart} is
+$O(a)$, since the bounded difference integrand has gradient
+$O(1/|x|)$ and the omitted tile errors have sum $O(a)$.
+The free variance formula has the same accuracy for fixed masses.
+Indeed, in zone coordinates the difference of the inverse sine
+and inverse quadratic symbols at mass parameter $u$ changes from
+its value at zero by at most $C\min(1,u^2/|p|^2)$, by the fourth
+order dispersion error. Its integral is $O(u^2(1+|\log u|))$.
+For the quadratic symbol integrate on a fixed inner disk and
+use a bounded derivative in $u^2$ on the complement. These
+estimates include the finite shift between square and physical
+units.
+
+It follows by substitution in \eqref{eq:L} and \eqref{eq:W2}
+that each retained sine entry of the form difference costs at most
+\[
+    C(1+D)^C (1+P)^C
+       \left(M^{-\delta}+(1+M)^C B^{-1/2}\right)\;.
+\]
+Here the first term is the truncation error of
+Proposition~\ref{prop:form}. For the second, differences on the
+sine tests are bounded by their first two derivatives. All
+retained coefficients have polynomial suprema, so the link
+exponential remainder costs $O(h_c)$ times such a polynomial.
+The count of modes in taking operator norm costs another fixed
+power of $1+P$, independently of the dimension of a colour block.
+
+In Lemma~\ref{lem:galerkin} the projection error is at most
+$C(1+D)^C P^{-\eta}$, allowing a decrease of $\eta>0$. To verify
+the side dependence, use the sine basis on the unit square.
+Rescaling the form multiplies the physical squared mass by $D^2$.
+The lower bound becomes $sD^2/2$, and interpolation of the form
+bound with this lower bound uses only fixed powers as in the
+proof of Lemma~\ref{lem:green}. Free sine denominators are bounded
+below by $c(sD^2+|k|^2)$. The high tails of the endpoint columns
+are therefore bounded by summing
+$C\sum_{|k|>P}(1+|k|)^{-2-2\eta}$ for the square of the norm.
+At low frequencies the free multipliers and the rounded endpoint
+evaluations differ by $O((1+D+P)^C/B)$. The inverse difference
+identity now costs polynomial factors in $1+D$ and $1+P$.
+First take $M$ a sufficiently small power of $B$, then $P$ a
+sufficiently small power of $M$. This proves \eqref{eq:box-power}.
+The event that the resulting trace comparison fails on the two
+lower bounds is a local orbit event. In applying \eqref{eq:local}
+we use this event, so the auxiliary choice of nested frames need
+only exist under the disk law.
+
+\subsection{Reduction to traces on the coarser graph}
+
+Let $B$ now be any sufficiently large dyadic number satisfying
+\[
+    a\leq B^{-1},\qquad L\geq B,\qquad \log N\geq B^{30}\;.
+\]
+We will compare with an expression depending only on $B$ and the
+physical probes. Choose $D$ as above, using the same square each
+time for this $B$. We first pass from the full fine kernel to
+the unshifted Dirichlet kernel on $J$. When the shifts vanish
+there, Lemma~\ref{lem:green} bounds the error in $L^p$ on this
+event by $C_p e^{-cD}$, by \eqref{eq:rnu}. We can take $C_0$
+large. By \eqref{eq:local}, the exceptional probability for
+\eqref{eq:box-power} on the lower bounds is at most
+$C\exp(CND^2-ND^3/4)$. This estimate applies to differences of
+gauge-invariant traces after multiplying by the transports
+evaluated in their own frames. There is no comparison of matrix
+entries in unrelated frames.
+
+On the diagonal the free part after subtracting $c_a$ differs
+from the analogous coarser quantity by $O(B^{-1}+e^{-cD})$,
+by the variance comparison and the odd images. For the line
+estimate restrict first to $|x-y|\geq B^{-\xi}$, with $\xi>0$
+sufficiently small. The change of the free part when rounding
+the ends and changing meshes is bounded by a negative power
+of $B$. Indeed below momentum $P=B^{1/8}$, with a smooth cutoff,
+the integrand errors in the inverse symbol and the phase cost at
+most $C B^{-1}(1+P)^2$ after integration. The tail estimate in
+the proof of \eqref{eq:freek} costs $C_k(P|x-y|)^{-k}$ by summing
+the high annuli, for fixed $k>0$, and the same estimate holds in
+the continuum. We take $\xi<1/16$. The free kernel itself costs
+$O(1+\log B)$ here, so multiplying by a transport difference
+preserves a power. In the following bounds we allow a decrease
+of a positive exponent to absorb any fixed power of $\log B$.
+
+To compare ranks we approximate the coarse inverse by an explicit
+polynomial. For $H=H^{J,0}_{N,1/B,s}$ set $A=C_s B^2$, with the
+constant large enough that $H\leq A I$ by the lattice energy bound.
+On $H\geq s/2$ the polynomial
+\[
+    P_B(H)=A^{-1}\sum_{l=0}^{\lceil B^3\rceil}(I-H/A)^l
+\]
+has error at most $C_s e^{-c_s B}$ in operator norm. A kernel
+entry costs a further $B^2$. In this polynomial we replace
+$q_{N,1/B}$ by $q_{\infty,1/B}$. The shift is
+$O(N^{-2}(1+\log B))$, so both lower bounds are at least $s/4$
+for large $B$. The inverse identity and the same polynomial
+estimate with $s/4$ justify the replacement at cost
+$C_s B^2(e^{-c_s B}+N^{-2}(1+\log B))$.
+
+Expanding a normalised trace of this kernel with its return
+transport gives closed walks of length at most $C B^3$, with
+absolute coefficient sum at most $\exp(C B^3)$. Indeed every row
+of $I-H/A$ has a bounded sum of absolute scalar coefficients,
+including the diagonal. The factors $B^2/A$ are bounded. The same
+count applies to an ordinary polygonal loop without an inverse.
+In an axial tree on the square an edge uses at most $CDB$ face
+letters, by successive multiplication of plaquettes from the
+boundary. Each word therefore has at most $CB^5$ occurrences.
+The number of distinct walks used is at most $\exp(CB^3)$.
+We use this bound on coefficients also on the exceptional events,
+where we make no assertion about the quality of the polynomial.
+
+For a word of length $l$ the generators in the proof of
+Proposition~\ref{prop:word} have maximum absolute row sum at
+most $C l^2$ and their differences from the limiting generators
+at most $C l^2/N^2$. Indeed these bounds count the slots and
+ordered pairs of slots even after cutting. The sum of the face
+times is bounded by $\alpha D^2$. The integral formula for the
+difference of the exponentials gives a pure bias at most
+$N^{-2}\exp(C B^{12})$, uniformly over the walks. By
+\eqref{eq:tracecon} and \eqref{eq:local} the probability under
+$\nu$ of a deviation larger than $N^{-1/4}$ from the pure mean
+is at most
+\[
+    C\exp(CND^2-cN^{3/2}/B^{12})\;.
+\]
+For a constant word the error is zero. A union bound and the
+coefficient sum show that the
+polynomial traces can be replaced in every fixed $L^p$ by their
+deterministic master values at cost $O_p(B^{-1})$. Here the
+assumption $\log N\geq B^{30}$ also absorbs $\exp(C B^3)$
+on events of probability $CD^2 e^{-cN}$. The original fine
+observables on these events are controlled by their $L^{2p}$
+bounds in Proposition~\ref{prop:coupledG}, with at most a logarithm
+on the separated set.
+
+The resulting expression uses only the coarse square, rounded
+vertices, $c_{1/B}$ where appropriate and the master values of
+the polynomial words. Fix $B$ and send the three cutoffs to their
+limits in Proposition~\ref{prop:coupledG}. The same comparison
+applies with this fixed $B$ throughout. For a prescribed continuum
+vertex one uses its prescribed rounding at $1/B$ throughout, since
+the finer approximations are within $O(1/B)$ of it. We conclude
+by the triangle inequality that the errors in
+\eqref{eq:nuW}--\eqref{eq:nuL} are bounded by $C_p B^{-\delta}$
+for some $\delta>0$, uniformly on the specified sets, including
+the regular diagonal. This argument uses the qualitative limits
+to identify the deterministic answers. No speed in those limits
+has been assumed.
+
+\subsection{The entropy and the endpoint tests}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint-rate}]
+By the diagonal estimate with $p=2$, the first term in
+\eqref{eq:GP} divided by $NL^2$ has mean $O(B^{-2\delta})$.
+The second costs $O(N^{-1})$, and all terms involving $\rho$
+in \eqref{eq:GP} and \eqref{eq:nelson} cost $O(e^{-cN})$
+by \eqref{eq:rnu} and the choice of $K_{\rm c}$. The remaining
+term of \eqref{eq:nelson} costs $O((1+\log N)^2/N)$.
+The entropy argument of Section~\ref{sec:lines} thus gives,
+on any fixed observation square $I$, for some $\beta>0$,
+\[
+    N^{-1}\E_\nu\Ent(\lambda_{U,I}\mid\Gamma_{s,I})
+           \leq C_I B^{-\beta}\;.
+\]
+We spell out how this affects a smeared observation $Y$ of
+Proposition~\ref{prop:lines} with weight bounded by one.
+On $R_I\leq b$ the two matrix norm estimates there give a
+Gaussian tail at $0<t\leq1$ bounded by
+$2\exp(-cNt^2 b^{-C})$, by diagonalising the quadratic form.
+Apply the binary entropy inequality on this event. For
+$b=B^\zeta$ and $t=B^{-\zeta}$, choosing $\zeta>0$ with
+$(2+C)\zeta<\beta/2$, it gives
+\[
+    \Prb_\nu(|Y-\E_{\Gamma_s}Y|>t)
+      \leq \Prb_\nu(R_I>b)+ C B^{-\beta/2}\;.
+\]
+The first term has arbitrary power decay by the uniform moments.
+H\"older's inequality with the bounded $2p$-th moments therefore
+gives a power in $L^p$, uniformly in the weights with this bound.
+
+For the conditional means use the preceding trace comparison.
+The strip $|x-y|\leq 2B^{-\xi}$ costs at most
+$C_p B^{-2\xi}(1+\log B)$ in the Riemann sum and in the limiting
+integral by the logarithmic estimate, including the term of area
+$a^2$ at coincidence. Outside the strip the regular kernels and
+transports have fixed positive H\"older exponents in the common
+local frame. The free kernel costs a logarithm and its gradient
+at most $C B^\xi$ by \eqref{eq:freek} and \eqref{eq:Bessel}.
+Pairing every mesh square with its assigned vertex thus gives a
+power for the remaining quadrature error. For continuous weights
+and vertex maps with common modulus $\omega$ the additional error
+is bounded by $C(\omega(Ca)+\omega(Ca)^\gamma)$ for a sufficiently
+small fixed $\gamma>0$, since the logarithm is integrable and the
+path variation costs a power of the vertex displacement.
+The diagonal Wick test requires only the one-variable quadrature.
+H\"older's inequality gives the corresponding estimates on products.
+
+For distinct prescribed ends use the last argument of
+Proposition~\ref{prop:point} with smooth averages of radius
+$r=B^{-\zeta'}$ about the ends. They have total weight one
+and cost at most $C r^{-4}$ per line in the supremum norm.
+On the lattice we normalise their sampled masses, which differ
+from one by $O(a/r)$ for $a\ll r$. The endpoint estimate
+\eqref{eq:product}, the difference version of \eqref{eq:vertex}
+and Corollary~\ref{cor:segments} give an error $O(r^\lambda)$
+in expectation at the original separation, with a possibly
+smaller $\lambda>0$. The limiting kernels obey the same type of
+bound away from coincidence. For the Gaussian means we may use
+the pointwise trace comparison directly under the normalised
+averages. The error in replacing the smeared random variables
+by these means costs at most a fixed power of $r^{-1}$ times the
+preceding negative power of $B$, by multilinearity and the
+uniform moment bounds for weights bounded by one. Choosing
+$\zeta'$ sufficiently small proves the assertion.
+\end{proof}
