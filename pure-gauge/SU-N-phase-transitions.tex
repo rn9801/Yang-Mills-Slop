@@ -64,27 +64,62 @@ in dimension greater than four\par}
 \end{center}
 
 \begin{abstract}
-We study the Wilson action on $\mathbb Z^d$ at fixed lattice spacing,
-fixed $N\ge2$ and $d\ge5$. At strong coupling we recover a positive
-physical mass gap and two-sided area bounds for rectangular Wilson
-loops with nontrivial central character. At weak coupling we propose
-a proof of a gapless physical transfer spectrum and two-sided perimeter
-bounds for every fixed nontrivial irreducible representation.
-The principal estimate under review is the stability of the effective
-density through arbitrarily many changes of scale at fixed bare
-coupling. We use it to obtain summable correlations of bounded
-gauge-invariant local observables and uniqueness among
-translation-invariant Gibbs states. An ordered product along a
-loop controls its expectation. A comparison of correlations at two
-distances tests the spectrum. Subject to the same iteration, we also
-derive a corner correction for large rectangles and an $n^{-2d}$
-decay law for the covariance of the local plaquette energy.
+We compare the physical transfer gap and the cost of separating
+external charges at fixed lattice spacing. We recover the strong
+phase of the Wilson theory and propose a gapless weak phase in
+$d\ge5$. The weak-coupling argument depends on the uniform iteration
+in Proposition~\ref{prop:iteration}, which awaits independent review.
+The same estimate leads to uniqueness of the translation-invariant
+state, a corner correction for large loops and an $n^{-2d}$ decay
+law for the plaquette energy covariance.
 \end{abstract}
 
 \section{Introduction and main result}\label{sec:start}
 
+On periodic cubes in $\mathbb Z^d$ put $U_e\in\mathrm{SU}(N)$ on
+positive links, with inverse on reversed links. Write $U_p$ for the
+oriented product around a plaquette. Use the Wilson measure
+\cite{Wilson} with normalized Haar measure and each square counted once,
+\begin{equation}
+ d\mu_t=\frac1{Z_t}
+ \exp\left[-t^{-2}\sum_p\left(N-\operatorname{ReTr}U_p\right)\right]
+ \prod_e dU_e .
+ \label{eq:Wilson}
+\end{equation}
+Thus $\beta=N/t^2$. For a fixed irreducible unitary representation
+$\pi$, let $w(R,T)$ denote the expectation of
+$(\dim\pi)^{-1}\operatorname{Tr}\pi(U_\Gamma)$ around a coordinate
+rectangle $\Gamma$ of sides $R,T$ in lattice units. A physical gap
+means that $1$ is separated from the rest of the gauge-invariant
+transfer spectrum (Subsection~\ref{subsec:Mass-transfer}).
+
+\begin{theorem}[Proposed phase bounds]\label{thm:main}
+Fix $d\ge5$ and $N\ge2$. For each fixed irreducible unitary
+representation nontrivial on the centre, the following two
+regimes hold in the translation invariant infinite-volume state.
+There are numbers $0<\beta_{\rm s}<\beta_{\rm w}<\infty$ such that
+\begin{enumerate}
+\item For $0<\beta<\beta_{\rm s}$ the physical gap is positive
+and $e^{-C RT}\le w(R,T)\le e^{-c RT}$.
+\item For $\beta>\beta_{\rm w}$ the physical gap is zero and
+$e^{-C(R+T)}\le w(R,T)\le e^{-c(R+T)}$.
+The weak-coupling assertion also applies to each fixed nontrivial
+irreducible representation with trivial central character.
+\end{enumerate}
+Here $R,T\ge1$ are arbitrary and $0<c\le C<\infty$ may depend
+on $d,N,\pi,\beta$. In each regime the translation invariant Gibbs
+state is unique and is the limit of periodic cubes.
+\end{theorem}
+
+The bounds concern arbitrarily large rectangles at one fixed
+coupling. The weak threshold can depend on the representation.
+The proposed proof uses a scale factor $L^{2-d/2}$ strictly
+below one, so it gives no weak-phase conclusion in $d=4$.
+
+\clearpage
+\paragraph{Two probes of the vacuum.}
 A colour source and its conjugate can be held a distance $R$ apart
-for Euclidean time $T$. Wilson's prescription \cite{Wilson} measures
+for Euclidean time $T$. Wilson's prescription measures
 their interaction by the expectation $w(R,T)$ of a character around
 the resulting rectangle. If $-\log w$ grows like $RT$, the energy
 cost per unit time grows linearly with $R$. Growth like $R+T$ gives
@@ -113,53 +148,8 @@ fluctuation. Blocking by a factor $L$ changes its scale, to leading
 order, by $L^{2-d/2}$. In dimension five this already gives a
 factor $L^{-1/2}$ per step. The argument has to retain this gain
 while integrating large fluctuations and allowing a nontrivial
-Wilson line to cross many blocks. Theorem~\ref{thm:main} states
-the proposed result. Section~\ref{sec:strong} treats the classical
+Wilson line to cross many blocks. Section~\ref{sec:strong} treats the classical
 strong-coupling regime independently of the iteration.
-\clearpage
-
-\paragraph{Model and observables.}
-
-On $\mathbb Z^d$, $N\ge2$, put a matrix $U_e\in\mathrm{SU}(N)$ on
-each positive link, with the inverse on the reverse link. Let
-$U_p$ be the ordered product around an elementary plaquette.
-Use the Wilson density \cite{Wilson} on periodic cubes, with each plaquette counted
-once and normalized Haar measure on links,
-\begin{equation}
- d\mu_t=\frac1{Z_t}
- \exp\left[-t^{-2}\sum_p\left(N-\operatorname{ReTr}U_p\right)\right]
- \prod_e dU_e .
- \label{eq:Wilson}
-\end{equation}
-Thus the conventional coefficient $\beta$ of
-$\sum_p N^{-1}\operatorname{ReTr}U_p$ is $\beta=N/t^2$.
-For a fixed irreducible unitary representation $\pi$ let $w(R,T)$
-be the expectation of $(\dim\pi)^{-1}\operatorname{Tr}\pi(U_\Gamma)$
-for the oriented boundary $\Gamma$ of a coordinate rectangle of
-integer sides $R,T$ in lattice units. The fundamental representation
-is the principal example.
-Use the physical transfer operator on the gauge invariant
-reflection-positive Hilbert space, as defined in
-Subsection~\ref{subsec:Mass-transfer}. A gap means spectral separation
-of $1$ from the rest of its spectrum.
-
-\begin{theorem}[Proposed phase bounds]\label{thm:main}
-Fix $d\ge5$ and $N\ge2$. For each fixed irreducible unitary
-representation nontrivial on the centre, the following two
-regimes hold in the translation invariant infinite-volume state.
-There are numbers $0<\beta_{\rm s}<\beta_{\rm w}<\infty$ such that
-\begin{enumerate}
-\item For $0<\beta<\beta_{\rm s}$ the physical gap is positive
-and $e^{-C RT}\le w(R,T)\le e^{-c RT}$.
-\item For $\beta>\beta_{\rm w}$ the physical gap is zero and
-$e^{-C(R+T)}\le w(R,T)\le e^{-c(R+T)}$.
-The weak-coupling assertion also applies to each fixed nontrivial
-irreducible representation with trivial central character.
-\end{enumerate}
-Here $R,T\ge1$ are arbitrary and $0<c\le C<\infty$ may depend
-on $d,N,\pi,\beta$. In each regime the translation invariant Gibbs
-state is unique and is the limit of periodic cubes.
-\end{theorem}
 
 \paragraph{Scope.} The conclusion concerns disjoint intervals at
 fixed lattice spacing. Section~\ref{sec:end} gives separate boundary

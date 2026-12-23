@@ -2,6 +2,10 @@
 
 **Supplement to the [three-dimensional manuscripts](README.md) · Fixed lattice spacing · Research draft**
 
+## Main result at fixed spacing
+
+Integrating out the Higgs radius gives an exact positive marginal on compact SU(N) links with local SU(N−1) symmetry. The radial integral contributes the factor $Z(t)/Z(0)$ to the Wilson weight. Under the radial comparison hypothesis $\delta>0$, the block inequality $\Gamma_R(m)<1$ in (5) at an admissible positive rate $m$ gives a transfer gap of at least $m$ in lattice units. This holds at sufficiently strong coupling by (12). A rate bounded below in physical units along the proposed continuum trajectory remains open.
+
 ## Introduction
 
 A nonzero fundamental vector of $SU(N)$ has stabilizer $SU(N-1)$. For $N=2$ the vector fixes the entire gauge frame. For $N>2$ it leaves a gauge field which can carry fluctuations on scales far beyond the correlation length of the Higgs radius. Can one isolate the remaining infrared problem in a model with only compact variables, while retaining the effect of the fluctuating radius?

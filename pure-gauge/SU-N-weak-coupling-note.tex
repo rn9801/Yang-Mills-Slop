@@ -65,54 +65,59 @@
 \end{center}
 
 \begin{abstract}
-We study the physical transfer operator and rectangular Wilson loops in
-periodic thermodynamic limits at fixed finite rank. With Wilson parameter
-$\beta=N/t^2$, we obtain an upper bound of order $t^{2/(d+3)}$ on the
-gap in lattice units and a Gaussian asymptotic for fundamental loops of
-perimeter $o(t^{-1/6})$. In $d\ge4$ we prove two-sided perimeter
-bounds for arbitrarily long rectangles of width at most $t^{-1/6}$.
-For each fixed separation we compute the leading static potential in
-every fixed irreducible representation by taking the long-time limit first.
-We also give a conditional criterion for a zero gap at fixed coupling.
-It requires estimates on coarse densities at arbitrarily many scales.
+How far does the quadratic approximation to the Wilson action
+predict gauge-invariant measurements? We obtain a quantitative
+upper bound on the physical mass gap, a Gaussian limit for
+local curvature and loop estimates on growing scales. A separate
+long-time argument gives the leading static potential at each
+fixed separation. We also give a criterion for gaplessness at
+a fixed coupling, conditional on estimates at all scales.
 \end{abstract}
 
-\section*{Introduction}
-\addcontentsline{toc}{section}{Introduction}
+\section*{Introduction and main results}
+\addcontentsline{toc}{section}{Introduction and main results}
 
-Near the identity the Wilson plaquette action is quadratic to
-leading order. How far can one use that
-approximation to predict a gauge-invariant measurement? For a
-rectangular Wilson loop \cite{Wilson}, there are two natural tests.
-One may let the perimeter grow as the coupling decreases. One may
-also fix the distance between two static sources and let their
-propagation time tend to infinity at each coupling. The error in a
-fixed-loop expansion can grow faster than the propagation time.
-The second test therefore requires a separate estimate. A related
-question for the transfer operator is how far apart two bounded
-observables can be placed while retaining a detectable correlation.
-
-\paragraph{Model and order of limits.}
-Fix $N\ge2$ and $d\ge3$. On periodic cubes in $\mathbb Z^d$ we
-integrate $\mathrm{SU}(N)$ link variables against product Haar
-probability with weight
+Fix $N\ge2$ and $d\ge3$. Give the $\mathrm{SU}(N)$ links on
+periodic cubes in $\mathbb Z^d$ the Wilson weight \cite{Wilson}
 \[
- \exp\!\left\{-t^{-2}\sum_p(N-\operatorname{ReTr}U_p)\right\}.
+ \exp\!\left\{-t^{-2}\sum_p(N-\operatorname{ReTr}U_p)\right\},
+ \qquad \beta=N/t^2,
 \]
-Here $U_p$ is the ordered product of the link matrices around $p$,
-with inverse matrices on reversed links. Each geometric plaquette
-occurs once. The trace is unnormalized.
-For each $t>0$ choose any subsequential limit $\mu_t$ as the side
-of the cube tends to infinity. The direct estimates below are uniform
-over these choices. We then take $t\downarrow0$, keeping distances
-in lattice units throughout. No uniqueness hypothesis enters these
-estimates. We work at fixed lattice spacing.
+relative to product Haar probability. Here $U_p$ is the oriented
+product around a plaquette, each square is counted once and the
+trace is unnormalized. For each $t>0$ first take any periodic
+thermodynamic limit $\mu_t$. The direct bounds are uniform over
+these choices. The lattice spacing stays fixed.
 
-\paragraph{Status.}
-This draft awaits independent review. The arguments for the direct
-estimates in Sections~\ref{sec:Mass-meso} and~\ref{sec:Vstatic}
-are independent of the proposed fixed-coupling phase bounds in
-the companion manuscript \cite{Phases}.
+\paragraph{Gap and loops (Theorem~\ref{thm:Mass-meso}).}
+As $t\downarrow0$ the physical energy gap above the entire fixed
+space of the transfer operator satisfies
+\[
+             m_{\rm phys}(\mu_t)\le C_{d,N} t^{2/(d+3)} .
+\]
+Write $w_t$ for the expected normalized real trace around a
+rectangle $C$ of perimeter $P$ and $J_C$ for its oriented boundary
+current. With $\Delta$ the positive lattice Laplacian,
+\[
+ -\log w_t=\frac{N^2-1}{2N}\,t^2\langle J_C,\Delta^{-1}J_C\rangle(1+o(1))
+ \qquad\big(P=o(t^{-1/6})\big).
+\]
+In $d\ge4$ the cost $-\log w_t$ is comparable to $t^2P$ whenever
+the shorter side is at most $t^{-1/6}$, with the longer side unrestricted.
+
+\paragraph{Static potential (Theorem~\ref{thm:stat}).}
+For a fixed nontrivial irreducible representation $\pi$ and
+separation $R\ge1$, take the time length to infinity first.
+The potential is $t^2 C_\pi A_{d-1}(R)+o(t^2)$, where $C_\pi$
+is the quadratic Casimir and $A_{d-1}$ is the lattice potential
+kernel displayed on the next page.
+
+\paragraph{Fixed coupling.}
+The direct bounds allow a positive gap at each $t>0$.
+Proposition~\ref{prop:Mass-gap} gives a zero gap under a separate
+uniform blocking hypothesis left open here. This draft awaits
+independent review. Its direct estimates are independent of the
+phase argument in \cite{Phases}.
 
 \clearpage
 \subsection*{Results and their scope}
@@ -153,6 +158,7 @@ Theorem~\ref{thm:stat} gives, for every fixed $R\ge1$ and $d\ge3$,
 \[
  \lim_{t\downarrow0}t^{-2}
     \lim_{T\to\infty}\frac{-\log w_{\pi,t}(R,T)}{T}
+   = C_\pi A_{d-1}(R)
    = C_\pi\int_{[-\pi,\pi]^{d-1}}
        \frac{1-\cos(Rk_1)}{\sum_{i=1}^{d-1}4\sin^2(k_i/2)}
                        \frac{d^{d-1}k}{(2\pi)^{d-1}} .

@@ -10,21 +10,32 @@
 \noindent{\color{accent}\rule{\linewidth}{.75pt}}
 
 \para{Abstract}
-We study normalized Wilson loops and Higgs lines in the planar
-heat-kernel $\SU(N)$ model with one complex fundamental field.
-For fixed area coupling $\alpha>0$, Wick quartic coefficient
-$v/(2N)$ with $v>0$, and sufficiently large subtraction mass
-independent of rank, we propose a proof of joint convergence as
-the mesh vanishes and the volume and rank diverge.
-Products factorize. Loops retain the pure Yang--Mills master field
-$\ph$, while a line with a Higgs field at each end is given by
-a magnetic Green function in that field at a self-consistent
-squared mass $s_*$. We derive a formula in terms of polygonal
-Brownian bridges, a local Makeenko--Migdal equation for the line
-and a jump formula for its first variation.
+We propose a deterministic continuum limit for Wilson loops, Higgs
+lines and the Wick square in planar heat-kernel $\SU(N)$ theory with
+one fundamental scalar. Loops retain the pure Yang--Mills master field
+$\ph$. A line probes a renormalized magnetic Green function in that
+field. We compute it by closing the line with a Brownian bridge and
+derive a local Makeenko--Migdal equation.
+
+\para{Main result (Theorems~\ref{thm:main} and~\ref{thm:paths})}
+Fix $\alpha,v>0$ and $m\ge m_0(\alpha,v)$. Use plaquette heat
+time $\alpha a^2$ at mesh $a$ and Wick quartic coefficient $v/(2N)$.
+Let the dyadic mesh vanish while the dyadic period and rank grow
+at arbitrary relative rates. For rectifiable paths, write
+$M_N(x,y)=z(x)^*U_{\gamma_{xy}}z(y)/N$ and $B_N=|z|^2/N-c_a$
+as in \eqref{eq:cq}--\eqref{eq:obs}. In every finite $L^p$,
+\[
+ \frac{\Tr U_\ell}{N}\to\ph(\ell),\quad
+ \avint_x\avint_y f M_N\to\iint f(x,y)\Lines_{s_*}(\gamma_{xy})\dd x\dd y,
+ \quad \avint_x u B_N\to h(s_*)\int u .
+\]
+Here $\avint=a^2\sum$, the tests $f,u$ are continuous of compact
+support and the path family is continuous. Joint moments factorize.
+At mutually distinct fixed ends we treat only expectations of products.
+The equation $s=m^2+vh(s)$ has a unique root $s_*$ in $[m^2-1,m^2+1]$.
 
 \begin{center}
-\begin{tikzpicture}[x=1.02cm,y=.84cm,>=Latex]
+\begin{tikzpicture}[x=1.02cm,y=.77cm,>=Latex]
  \coordinate (x) at (0,0);
  \coordinate (y) at (9,0);
  \draw[ink,very thick] (x)--(1.3,1.1)--(3.1,.55)--(5.7,1.58)
@@ -38,16 +49,15 @@ and a jump formula for its first variation.
  \fill[ink] (x) circle (2pt) (y) circle (2pt);
  \node[left] at (x) {$x$};
  \node[right] at (y) {$y$};
- \node[ink,above] at (4.45,1.35) {prescribed line $\gamma$};
+ \node[ink,above] at (4.45,1.54) {prescribed line $\gamma$};
  \node[accent,below] at (4.55,-1.02) {polygonal return bridge $b^{(n)}$};
 \end{tikzpicture}
 \end{center}
 
 \para{Reading the line formula}
-Join $y$ back to $x$ by sampling a Brownian bridge of duration $t$
-and generator $\Delta$ at times $jt/n$, $0\le j\le n$.
-Join consecutive samples by straight segments.
-Compute the resulting loop by its faces. For $x\ne y$ our answer is
+Sample a Brownian bridge from $y$ to $x$ with generator $\Delta$
+at times $jt/n$, $0\le j\le n$. Join consecutive samples by straight
+segments. For $x\ne y$ the resulting loop gives
 \[
  \boxed{\displaystyle
  \Lines_{s_*}(\gamma)=
@@ -56,29 +66,20 @@ Compute the resulting loop by its faces. For $x\ne y$ our answer is
        (n/t)^{\alpha t/(4\pi)}\,
         \E_{y,x}^{t}\ph(\gamma b^{(n)})\dd t .}
 \]
-The factor $c_{\rm pol}=0.2427546512\ldots$ is fixed by the
-subtraction scheme. The power of $n$ multiplies the mean. The same
-return law with the free diagonal removed gives $h$ in
-$s_*=m^2+v h(s_*)$. See Theorems~\ref{cc:main} and \ref{as:main}.
+Here $c_{\rm pol}=0.2427546512\ldots$ depends on the subtraction
+scheme. The power of $n$ renormalizes the mean. The same return
+law with the free diagonal removed gives $h$ (Theorem~\ref{cc:main}).
 
-\para{Fixed endpoints at large mass}
-There is a simpler leading term when $d=|x-y|>0$ stays fixed.
-Theorem~\ref{thm:chord} gives
+\para{Crossing equation}
+At an isolated transverse interior crossing let $b$ be the loop
+between visits. With fixed ends and the local alternating area
+variation of Theorem~\ref{thm:mm},
 \[
-     \lim_{m\to\infty}\frac{\Lines_{s_*}(\gamma)}
-                       {K_0(\sqrt{s_*}\,d)/(2\pi)}
-                           =\ph(\gamma[yx]).
+ \cD\Lines_{s_*}(A b C)=\alpha\,\ph(b)\Lines_{s_*}(A C).
 \]
-Here $[yx]$ is the straight return chord. For a polygon the
-first correction of order $s_*^{-1/4}$ is a signed sum over
-segments shared with this chord, given in Theorem~\ref{thm:contact}.
-
-\para{Status and scope}
-Research draft, pending independent verification. The proof gives
-the same large-rank limit for every selection of the periodic
-continuum cluster laws described here. Uniqueness at fixed rank and
-smaller masses are outside the claim. Open-line random observables
-are smeared in the endpoints. Prescribed distinct endpoints are
-treated as Schwinger functions.
+\para{Status}
+Research draft awaiting review. These values persist if one first takes
+periodic continuum subsequences as in Section~\ref{sec:model}.
+Fixed-rank uniqueness remains open.
 
 \clearpage

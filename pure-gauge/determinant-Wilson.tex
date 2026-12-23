@@ -34,62 +34,36 @@ in four-dimensional $\mathrm U(N)$ lattice gauge theory\par}
 \end{center}
 
 \begin{abstract}
-We study rectangular Wilson loops in the determinant representation
-of $\mathrm U(N)$ on $\mathbb Z^4$ at fixed finite rank. We give
-an area bound in both directions at strong coupling for every
-translation-invariant Wilson Gibbs state. At weak coupling we
-construct a symmetric state in which the negative logarithm of the
-loop expectation is comparable to the perimeter divided by $\beta$,
-uniformly in both side lengths. The key estimate is a charged
-correlation across one time step bounded below by $1-C_N/\beta$
-independently of the separation of the charges. We obtain it by
-repairing an integer defect current separately on each spatial
-slice and proving a summable bound for correlations of observables
-odd under time reflection. Two diagonal reflections then remove
-the auxiliary phases from the loop. We give the construction of
-the state and its reflection inequalities in the appendices.
+For rectangular determinant loops in the four-dimensional Wilson
+theory we propose an area law in every translation-invariant Gibbs
+state at strong coupling and a perimeter law in a constructed
+symmetric state at weak coupling. Thus the determinant string
+tension changes from positive to zero. The key bound controls the
+cost of propagating two charges for one time step uniformly in
+their separation. We obtain it by repairing the integer defects
+of the determinant flux on each spatial slice and estimating
+correlations of observables odd under time reflection.
 \end{abstract}
 
 \section{Introduction and main results}
 \label{sec:main}
 
-A rectangular Wilson loop tests the cost of separating two static
-charges \cite{Wilson}. If a square has side $R$, an area law gives
-a cost of order $R^2$, while a perimeter law gives one of order $R$.
-To distinguish these behaviours at weak coupling, the estimate must
-remain informative as $R$ grows with the coupling held fixed. A
-small-field expansion for any fixed square would allow either answer.
+A Wilson rectangle measures the cost of separating two static
+charges \cite{Wilson}. Here the charge is the determinant character
+of $\mathrm U(N)$. We work on $\mathbb Z^4$ at unit lattice spacing,
+keeping $\beta$ fixed as the rectangle grows.
 
-The determinant gives a particularly simple charge with which to
-ask this question. On the centre, $\det(z I)=z^N$. Yet writing a link
-as $zV$ with $V\in\mathrm{SU}(N)$ does not decouple the model. In a
-plaquette the central phase multiplies the trace of the ordered
-product of the special-unitary factors inside the Wilson weight.
-Even the distribution of the determinant flux is therefore an
-interacting question. We keep the original group-valued links in
-the measure and lift only the phases used to construct a test
-observable.
-
-\paragraph{Conventions.}
-Assign $U_e\in\mathrm U(N)$ to each directed nearest-neighbor link
-of $\mathbb Z^4$, with $U_{-e}=U_e^*$. Write $P_p$ for the oriented
-product on a unit plaquette. The Wilson weight relative to product
-Haar probability is, in finite volume,
-\[
-              \exp\left(N\beta\sum_p
-                   \operatorname{Re}\operatorname{Tr}P_p\right).
-\]
-Each geometric plaquette is counted once, and the trace is unnormalized.
-In infinite volume this formula specifies the conditional law of
-any finite collection of links, keeping all plaquettes meeting it.
-A probability satisfying these conditional laws is a Wilson Gibbs state.
-For a coordinate rectangle with integer side lengths $R,T\ge1$ put
+Give each positive link a matrix $U_e\in\mathrm U(N)$ and set
+$U_{-e}=U_e^*$. The finite-volume Wilson weight relative to product
+Haar probability is $\exp(N\beta\sum_p\operatorname{Re}\Tr P_p)$,
+where $P_p$ is the oriented plaquette product, each square occurs
+once and the trace is unnormalized. A Wilson Gibbs state has the
+corresponding conditional laws on finite link sets, retaining every
+plaquette meeting the set. For integer sides $R,T\ge1$, put
 \[
  W_{R,T}=\mathbb E_\mu\det U_{\partial([0,R]\times[0,T])},
  \qquad A=RT,\qquad P=2(R+T).
 \]
-For $N>1$ the conclusion concerns the determinant character only.
-We use $c_N,C_N$ for positive constants which may change between bounds.
 
 \begin{theorem}\label{thm:main}
 Fix $1\le N<\infty$. For every $\beta>0$ there exists a
@@ -110,6 +84,20 @@ $\beta\ge\beta_+(N)$,
 \end{equation}
 \end{enumerate}
 \end{theorem}
+
+For the chosen states, Corollary~\ref{cor:tension} gives a static
+potential growing linearly up to constants in the first regime and
+bounded uniformly in the separation in the second. The second estimate
+uses the state of Appendix~\ref{sec:diagonal}.
+
+\clearpage
+\paragraph{Which charge and which state?}
+On the centre, $\det(z I)=z^N$. Writing a link as $zV$ with
+$V\in\mathrm{SU}(N)$ leaves the central phase coupled to the
+special-unitary plaquette trace in the action. We keep the original
+links and lift only the phases used in the test observable.
+For $N>1$ the theorem leaves the defining representation open.
+We use $c_N,C_N$ for positive constants which may change between bounds.
 
 The state for the second part is obtained in Appendix~\ref{sec:diagonal}
 by taking a thermodynamic limit and then sending an auxiliary interaction

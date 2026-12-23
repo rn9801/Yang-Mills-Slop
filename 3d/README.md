@@ -4,8 +4,12 @@
 
 | Manuscript | Read | Scope |
 | --- | --- | --- |
-| I. *Continuum limits with one fundamental Higgs field and the mass gap for SU(2)* | [PDF](../docs/three-dimensional-higgs.pdf) · [Source](main.tex) · [Introduction](front.tex) | Proposed construction at fixed rank and a proposed gap estimate for the doublet. |
-| II. *The higher-rank mass gap problem with one fundamental Higgs field* | [PDF](../docs/higher-rank-mass-gap.pdf) · [Source](progress.tex) · [Introduction](progress_front.tex) | Work in progress. Partial spectral estimates and conditional approaches to the remaining vacuum gap. |
+| I. *Continuum limits with one fundamental Higgs field and the mass gap for SU(2)* | [PDF](../docs/three-dimensional-higgs.pdf) · [Source](main.tex) · [Introduction](front.tex) | Joint Schwinger distributions of the Higgs density and current at fixed rank. The SU(2) gap is for the space they generate. |
+| II. *The higher-rank mass gap problem with one fundamental Higgs field* | [PDF](../docs/higher-rank-mass-gap.pdf) · [Source](progress.tex) · [Introduction](progress_front.tex) | Work in progress. Charged sectors in an enlarged space, residual loop correlations and spectral weight in the ordinary density. |
+
+**What the continuum limit specifies.** Paper I takes limits of all smeared Euclidean correlations of the scalar density and the global phase current, including the full custodial current for SU(2). The [source prescription](setup.tex) shifts the density and fixes the contact term when two current insertions coincide. Reflection positivity gives a Hilbert space and its time evolution. A joint probability measure for a continuum gauge potential and an elementary scalar is outside this claim.
+
+Paper II retains that space and [adjoins observables at fixed physical resolutions](sun_conditional.tex) along a further subsequence. These include transported determinants carrying nonzero charge and traces of loops of the residual links. The charge bounds refer to this enlargement. The low-energy spectral weight is already visible in the original scalar density.
 
 The papers concern the deep Higgs regime. Both physical couplings are positive. The cutoff limit at fixed physical parameters and a further large-mass limit are distinct steps.
 

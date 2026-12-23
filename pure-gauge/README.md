@@ -51,9 +51,13 @@ The [growing-scales note](../docs/SU-N-weak-coupling-note.pdf) starts with a per
 
 The static potential takes the long-time limit **first** at each fixed separation, then sends $t$ to zero. Uniformity over separation requires the further bounded-aspect-ratio input in §3.1. The fixed-coupling zero-gap criterion in Proposition 1.2 assumes uniform control of a family of block transformations.
 
-The [phase draft](../docs/SU-N-phase-transitions.pdf) tackles the fixed-coupling question for $d\ge5$. The strong-coupling proof in §2 is separate. At weak coupling the proposed control must survive arbitrarily many changes of scale. Proposition 7.1 is the central estimate awaiting independent review. Check the large-field bounds, the change of variables and the quadratic response in §§5–7 before using the final-torus and observable estimates in §§8–11. The growing-scales estimates alone do not supply the iteration.
+The [phase draft](../docs/SU-N-phase-transitions.pdf) asks whether a **fixed, positive weak coupling** gives a zero gap and perimeter bounds at arbitrarily large distances in $d\ge5$. Theorem 1.1 proposes both conclusions in the unique translation-invariant Gibbs state at that coupling. The loop claim covers every fixed nontrivial irreducible representation, including those with trivial central character. The threshold can depend on the representation.
 
-The proposed strong phase has a positive gap and area bounds for representations with nontrivial central character. The proposed weak phase has a zero gap and perimeter bounds for each fixed nontrivial irreducible representation. The weak-coupling threshold can depend on the representation. The two intervals leave open the locations and order of transitions and possible singularities of the pressure. The argument uses a dimension-dependent gain unavailable in $d=4$.
+The main step to check is the [density iteration in Proposition 7.1](SU-N-phase-transitions.tex#L3098-L3119). Blocking by a factor $L$ reduces the leading curvature fluctuation by $L^{2-d/2}$. The estimates in §§5–7 have to control large fields and the quadratic response uniformly through arbitrarily many steps. The factor becomes one in $d=4$.
+
+Two further predictions depend on the same iteration. [Section 13](SU-N-phase-transitions.tex#L4793-L4805) gives a limiting cost per unit perimeter for rectangles of arbitrary aspect ratio and a constant correction from the four corners for comparable sides. [Section 14](SU-N-phase-transitions.tex#L5363-L5374) predicts a strictly positive limit for the covariance of the local plaquette energy at separation $n$ multiplied by $n^{2d}$. Such a power law would itself exclude a positive physical gap.
+
+The classical strong-coupling results in §2 provide the comparison for representations with nontrivial central character. The number, locations and order of the transitions remain open here.
 
 ## Source history
 

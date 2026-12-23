@@ -43,38 +43,52 @@ fundamental Higgs field in two dimensions\par}
 \medskip
 
 \partitle{Abstract}
-We study a fundamental Higgs field of fluctuating length coupled to
-$SU(N)$ or $U(N)$ Wilson links on the square lattice, at fixed $N\ge2$.
-The preferred radius tends to infinity while the gauge and quartic
-couplings tend to zero, with two mass scales held fixed. We give an
-argument for convergence of joint characteristic functions to those of
-a massive scalar, $2N-1$ massive vector fields and white noise in the Lie
-algebra of the stabilizer. A reflection argument controls the curvature
-modes left undetermined by the local variation identities. In the
-invariant sector reconstructed from these Gaussian fields, the gap is
-the smaller of the radial and diagonal vector masses.
+We obtain a Gaussian scaling limit of the two-dimensional Wilson
+theory with one fundamental scalar of fluctuating length. The radius
+and the link components moving the Higgs direction give massive
+fields. The residual curvature gives white noise. A reflection
+argument controls the curvature modes left undetermined by the
+local variation identities.
 
-\section*{\color{ink}Introduction}
-How much of the spectrum predicted by a quadratic expansion about
-a large Higgs radius can one recover from gauge-invariant observables?
-For one fundamental field there are two distinct issues. Its direction
-can be aligned with a reference vector at every site, yet the choice of
-frame may leave a nontrivial subgroup free to act. Its length can
-fluctuate even after all angular coordinates have been removed.
-In the plane the first issue concerns the curvature of the remaining
-links, while the second supplies a propagating scalar.
+\section*{\color{ink}Introduction and main result}
+\partitle{Scaling}
+Fix $G=SU(N)$ or $U(N)$ with $N\ge2$ and fix $m,\mu>0$. At mesh
+$a$ choose the preferred radius $v=a^{-12}$, gauge coupling
+$g=\mu/v$ and quartic coupling $\lambda=m^2/(8v^2)$.
+At fixed $a$ take any weak limit along growing even periodic squares.
+Then send $a$ to zero. Both couplings vanish.
 
-We use Wilson's plaquette action \cite{Wilson}. Local gauge symmetry
-forces the expectation of the fundamental field to vanish in the
-gauge-invariant law \cite{Elitzur}. Haar invariance nevertheless
-allows us to align the field by a change of variables. The large
-parameter in the potential prescribes its preferred radius.
-The role of gauge-invariant observables in identifying a
-Higgs spectrum was emphasized by Fr\"ohlich, Morchio and
-Strocchi \cite{FMS}. The limit studied here follows one prescribed
-trajectory in the bare parameters. Questions about analyticity
-between regions of a lattice phase diagram, as studied by Fradkin and
-Shenker \cite{FS}, require different estimates.
+\partitle{What is constructed}
+Align the Higgs direction with $e_1$ and fix a tree, leaving a
+common action of $H=\{u\in G:ue_1=e_1\}$. The joint characteristic
+functions of the smeared variables \eqref{eq:observables} converge
+to those of independent centered Gaussian fields on $\R^2$.
+The radius fluctuation $|\phi|-v$ gives a scalar of mass $m$.
+The rescaled link components normal to $H$ give $2N-2$ Proca
+fields of mass $\mu/\sqrt2$ and one diagonal Proca field of mass
+\[
+ M_0=\mu\sqrt{(N-1)/N}\quad\text{for }SU(N),\qquad
+ M_0=\mu\quad\text{for }U(N).
+\]
+The rescaled curvature of the residual links gives white noise in
+$\operatorname{Lie}(H)$. The next page specifies all covariances.
+
+\partitle{Physical gap}
+In the $H$-invariant sector reconstructed from this limiting law
+the gap is $\min(m,M_0)$ (Section~\ref{sec:gap}). White noise
+contributes no excited states. For nontrivial $H$ the lighter
+off-diagonal modes cannot occur singly in this sector. The argument
+makes no assertion of convergence of lattice gaps.
+
+\partitle{Relation to earlier work}
+In Wilson's lattice formulation \cite{Wilson}, local gauge symmetry
+forces the expectation of the fundamental field to vanish \cite{Elitzur}.
+Haar invariance still allows us to align it by a change of variables.
+Fr\"ohlich, Morchio and Strocchi \cite{FMS} emphasized the role of
+invariant observables in identifying the spectrum. We follow a single
+trajectory in the bare parameters. Analyticity across a region of the
+phase diagram, as studied by Fradkin and Shenker \cite{FS}, would
+require different estimates.
 
 The closest comparison is Chatterjee's Gaussian scaling limit for
 $SU(2)$ with a fixed-length fundamental Higgs field \cite{Chatterjee}.
@@ -114,14 +128,14 @@ fluctuation $|\phi|-v$, the link components normal to $H$, and the
 curvature of the $H$ components with smooth compactly supported functions.
 A tree fixes the frames up to one common $H$ action.
 
-\partitle{Main result}
-At each $a$, take any weak subsequential thermodynamic limit of periodic
-square tori of even side tending to infinity. Then take $a\downarrow0$.
-For the smeared variables in \eqref{eq:observables}, all joint
-characteristic functions converge to those of independent centered
-Gaussian fields on $\R^2$. With Fourier transform
+\partitle{Covariances of the limiting fields}
+For any weak subsequential thermodynamic limit on even periodic
+squares, the joint characteristic function of \eqref{eq:observables}
+tends to $\exp(-Q/2)$ as $a\downarrow0$. Here $Q$ is the sum of
+the three covariance forms evaluated on the respective tests, with
+no cross terms. With Fourier transform
 $\widehat f(k)=\int_{\R^2} e^{-ik\cdot x} f(x)\,\dd x$ and inverse
-measure $\dd k/(2\pi)^2$, their covariance multipliers are
+measure $\dd k/(2\pi)^2$, the covariance multipliers are
 \[
 \begin{array}{ll}
 \text{radial fluctuation}& (|k|^2+m^2)^{-1},\\[2pt]

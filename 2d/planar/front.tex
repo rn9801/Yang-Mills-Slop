@@ -8,70 +8,71 @@ Yang--Mills theory with one Higgs field\par}
 \begingroup
 \small
 \para{Abstract}
-We study two-dimensional $SU(N)$ Yang--Mills theory with one fundamental
-complex scalar and a positive quartic coupling. For each fixed $N\ge2$
-we propose a construction of the infinite-volume continuum law at
-large subtraction mass, with the physical gauge and quartic couplings
-held fixed. A local gauge separates a transverse Gaussian field from
-a bounded remainder. After a cancellation in the scalar determinant,
-we estimate mixed derivatives of the integrated scalar weight and
-obtain a cluster expansion in cells of fixed physical size. The
-proposed limit agrees for heat-kernel and Wilson plaquette densities.
-We use conditional translations of the scalar to test both interactions
-and reflection positivity to infer a spectral gap for the physical
-observables. The argument is a research draft awaiting independent review.
+For fixed $N\ge2$ we propose a construction of two-dimensional
+$SU(N)$ Yang--Mills theory with one complex fundamental scalar at
+large subtraction mass. We obtain a joint probability law for gauge
+data and a distribution-valued Higgs field on the plane. The physical
+observables have the same limit for the heat-kernel and Wilson actions.
+Conditional translations of the scalar detect both interactions.
+A cluster expansion on cells of fixed physical size gives a positive
+spectral gap after reflection reconstruction. This research draft
+awaits independent verification.
 \par\endgroup
 
-\section*{Introduction}
-\addcontentsline{toc}{section}{Introduction}
-For a simple planar loop enclosing area $A$, pure Yang--Mills theory
-assigns the holonomy a group heat kernel at time $g_{\rm ph}^2 A$
-in our convention \cite{Driver,GKS}. What remains of this description
-when a charged scalar can propagate across the loop? Even a Gaussian
-scalar changes the distribution of the links through a determinant
-that depends on closed walks of all lengths. A quartic potential leaves
-a further integral over the scalar. The problem is to control both
-effects as the mesh vanishes and to retain enough uniformity in the
-size of the region to resolve correlations at large distances.
+\section*{Introduction and main result}
+\addcontentsline{toc}{section}{Introduction and main result}
+In pure Yang--Mills theory a simple planar loop of area $A$ has
+holonomy density $p_{g_{\rm ph}^2 A}$ \cite{Driver,GKS}. A charged
+scalar can propagate across its boundary. Even a Gaussian scalar
+changes the gauge law through a determinant involving closed walks
+of all lengths. We ask whether one can retain this coupling and a
+quartic interaction in the continuum and control correlations at
+arbitrarily large separations.
 
-\para{Proposed main result}
-Fix $N\ge2$, one Higgs field in $\C^N$ in the fundamental representation
-of $SU(N)$, and $g_{\rm ph},\lambda_{\rm ph}>0$. There is a reference
-length $\ell>0$ and a finite threshold for the subtraction mass
-$m_{\rm ph}$ such that the following assertions hold above the threshold.
-Use the action \eqref{eq:model} with the conventions of
-Section~\ref{sec:su}, taking either the heat kernel or
-\eqref{eq:WilsonN} at time $g_{\rm ph}^2(\ell a)^2$.
-First let the number of cells along each side of a periodic square
-tend to infinity through even integers. Then take the physical mesh
-$\ell a=\ell\,2^{-n}$ to zero.
-\begin{enumerate}[label=\arabic*.,itemsep=3pt]
-\item The physical tests of Section~\ref{sec:physical} have a common
-joint limit on the plane. They include color invariants of based loop
-holonomies and smeared Higgs fields transported to a common root along
-rectilinear paths, and integrals of the Wick square over regions or
-interior coordinate segments.
-\item Given the rooted gauge data, the conditional Higgs law has the
-quartic translation response \eqref{eq:fourth}. Its antisymmetric mixed
-variation \eqref{eq:gaugedetection} determines the connection in the
-local frame.
-\item Connected correlations of the generating tests decay exponentially
-at a common positive rate. Time reflection reconstructs a Hilbert space
-with a unique vacuum up to multiples and a nonzero orthogonal complement
-on which the Hamiltonian is bounded below by $\tau/\ell>0$.
-\end{enumerate}
+\para{Parameters and order of limits}
+Fix $N\ge2$ and $g_{\rm ph},\lambda_{\rm ph}>0$. Choose a reference
+length $\ell$ as in Section~\ref{sec:su} and take the subtraction
+mass $m_{\rm ph}$ sufficiently large. In \eqref{eq:model} use the
+free Wick subtraction $c_a$, the gauge subtraction \eqref{eq:q}
+with $3$ replaced by $2(N^2-1)/N$, and either the heat kernel or
+the Wilson weight \eqref{eq:WilsonN} at time
+$g_{\rm ph}^2(\ell a)^2$. First let the periodic square grow through
+even numbers of cells per side, then send $\ell a=\ell\,2^{-n}$ to zero.
 
-For example, fix a root $o$, a loop $\gamma$ based at $o$, a rectilinear
-path pattern carrying $x$ to $o$, and a smooth compactly supported test $f$.
-The quantities
+\para{The joint law}
+Theorem~\ref{thm:cluster} and Section~\ref{sec:physical} give a
+probability law on the plane for the gauge data in local cell frames
+and a $\C^N$-valued Higgs distribution $\phi\in H^{-\sigma}_{\rm loc}$
+for every $\sigma>0$. The gauge data determine parallel transports
+along rectilinear paths. For a loop $\gamma$ based at $o$, a path
+pattern carrying $x$ to $o$ and a smooth compactly supported $f$, write
 \[
  W_\gamma=N^{-1}\Rea\tr U_\gamma,\qquad
- \Phi_o(f)=\int f(x)P_{o,x}\phi(x)\,\dd x
+ \Phi_o(f)=\int f(x)P_{o,x}\phi(x)\,\dd x .
 \]
-illustrate the role of the root. The trace is invariant. The second
-quantity transforms as a single vector at $o$, so one may take a
-bounded Fourier function of several such vectors and average over their
-common color rotation. No pointwise Higgs field is required.
+The physical tests $F$ include joint invariants of the loop matrices
+and the vectors $\Phi_o(f)$ under a common color rotation at $o$.
+They also include the Wick square integrated against smooth weights
+on regions or interior coordinate segments. The same law $\nu$ gives
+the limit for both lattice actions,
+\[
+ \E_\nu F=\lim_{n\to\infty}\lim_{\substack{L\to\infty\\L\ {\rm even}}}
+                \E_{2^{-n},L} F_{2^{-n},L}
+\]
+where $L$ counts cells per side and $F_{a,L}$ denotes the lattice test.
+No point values of $\phi$ enter.
+
+\para{Interaction and spectrum}
+At fixed gauge data the log density ratio for the shift $\phi\mapsto
+\phi+th$ has fourth derivative $-24\lambda\int|h|^4$ in cell units
+for smooth interior shifts, where $\lambda=\ell^2\lambda_{\rm ph}$. The mixed variation \eqref{eq:gaugedetection}
+recovers the local connection. Connected correlations of the generating
+physical tests decay at a common exponential rate. Time reflection
+reconstructs a unique vacuum up to multiples and a nonzero excited
+space with Hamiltonian bounded below by $\tau/\ell>0$ in physical units
+\eqref{eq:gap}. The appendices extend the result to arbitrary spacings
+and Euclidean transformations of the specified probes with the matched
+finite subtraction \eqref{eq:matched} and a possibly larger mass threshold.
 
 \clearpage
 \subsection*{Parameters and scope}
